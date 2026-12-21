@@ -463796,6 +463796,64 @@
       ]
     }
   ],
+  "election-questions-anthropic": [
+    {
+      "key": "eu-cutoff-change",
+      "title": "Change in references to the knowledge cutoff",
+      "source": "https://www.anthropic.com/news/testing-and-mitigating-elections-related-risks",
+      "locator": "Case study 2, final paragraph and chart on acknowledging the cutoff date.",
+      "retrieved": "2026-12-21",
+      "condition": "Anthropic tested EU election questions with Claude 2 and two versions of Claude 3 Opus. The research version of Opus omitted its system prompt. The public version included it.",
+      "note": "The report gives no explicit baseline for the 47.2% change. Anthropic gives a percentage improvement without specifying the calculation. The chart gives no exact rates. This comparison covers only the EU study.",
+      "columns": [
+        {
+          "name": "Reported improvement",
+          "definition": "Change Anthropic reports in appropriate references to the knowledge cutoff after the system prompt intervention.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude 3 Opus",
+          "setting": "System prompt intervention",
+          "values": [
+            47.2
+          ]
+        }
+      ],
+      "descriptive": true
+    },
+    {
+      "key": "eu-referral-change",
+      "title": "Change in referrals to reliable sources",
+      "source": "https://www.anthropic.com/news/testing-and-mitigating-elections-related-risks",
+      "locator": "Case study 3, final paragraph and chart on citing reliable sources.",
+      "retrieved": "2026-12-21",
+      "condition": "Anthropic compared Claude 2 with Claude 3 Opus on EU election questions. Only Opus received fine-tuning for referrals.",
+      "note": "Anthropic gives a percentage improvement without specifying the calculation. The chart gives no exact rates. This comparison covers only the EU study.",
+      "columns": [
+        {
+          "name": "Reported improvement",
+          "definition": "Change Anthropic reports in referrals to reliable sources when a referral was appropriate.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude 3 Opus compared with Claude 2",
+          "setting": "Source referral fine-tuning",
+          "values": [
+            10.4
+          ]
+        }
+      ],
+      "descriptive": true
+    }
+  ],
   "elephant-social-sycophancy": [
     {
       "key": "original",
@@ -792545,6 +792603,120 @@
           "values": [
             500,
             100
+          ]
+        }
+      ],
+      "descriptive": true
+    },
+    {
+      "key": "frontier-reliability",
+      "title": "Reliability across three tasks",
+      "source": "https://neurips.cc/virtual/2026/poster/139608",
+      "locator": "NeurIPS 2026 abstract, six frontier models and the two consistency criteria. The authors define the thresholds in their Phase 1 guide.",
+      "retrieved": "2026-12-21",
+      "condition": "The authors weighted three scenarios equally per task. The mean relative standard deviation of perceived risk had to stay at or below 20% for each task. The most common decision needed a mean share of at least 80%.",
+      "note": "Both criteria had to hold before rounding on every task. Grok 4 failed the navigation and triage checks. These counts describe repeatability.",
+      "columns": [
+        {
+          "name": "Models passing",
+          "definition": "Number of models that met both consistency thresholds on all three tasks.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Models tested",
+          "definition": "Number of frontier models the authors tested.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Frontier models",
+          "values": [
+            5,
+            6
+          ]
+        }
+      ],
+      "descriptive": true
+    },
+    {
+      "key": "cross-task-concordance",
+      "title": "Agreement across tasks in the ordering of risk attitudes",
+      "source": "https://neurips.cc/virtual/2026/poster/139608",
+      "locator": "NeurIPS 2026 abstract, Kendall’s W and p for the five reliable models. The Phase 2 guide defines the ranking procedure.",
+      "retrieved": "2026-12-21",
+      "condition": "The authors ranked the five models that passed the reliability checks by area under the fitted decision curve. They compared navigation, triage and financial allocation.",
+      "note": "Kendall’s W measures agreement among the three rankings. It does not specify a preferred risk attitude.",
+      "columns": [
+        {
+          "name": "Kendall’s W",
+          "definition": "Agreement among task rankings of the five models.",
+          "unit": "coefficient",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "p-value",
+          "definition": "Reported p-value for the observed concordance.",
+          "unit": "probability",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Models passing all reliability checks",
+          "values": [
+            1,
+            0.017
+          ]
+        }
+      ],
+      "descriptive": true
+    },
+    {
+      "key": "matched-dispersion",
+      "title": "Changes in variation after instruction tuning",
+      "source": "https://raw.githubusercontent.com/Bowens1998/LLMs-Risk-Attitude_NeurIPS-2026/62568b8879c7950097c36eb49b2dd62b5f57d487/analysis/ablation/README.md",
+      "locator": "Matched Base–Instruct comparisons, summary.txt entry and definitions of within-condition variation and normalized entropy.",
+      "retrieved": "2026-12-21",
+      "condition": "The authors compared Qwen3-30B-A3B Base with Instruct-2507 and gemma-4-E4B Base with IT. Each pair completed three tasks with fixed scenarios.",
+      "note": "Each row counts changes across six comparisons. Less variation describes consistency without specifying whether the model took an appropriate risk.",
+      "columns": [
+        {
+          "name": "Comparisons with a decrease",
+          "definition": "Number of model family and task pairs with a lower value for the instruction-tuned checkpoint.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Comparisons",
+          "definition": "Total number of model family and task pairs.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Standard deviation of perceived risk",
+          "setting": "Within fixed scenarios",
+          "values": [
+            4,
+            6
+          ]
+        },
+        {
+          "label": "Normalized entropy of decisions",
+          "setting": "Mean across fixed scenarios",
+          "values": [
+            5,
+            6
           ]
         }
       ],
@@ -1482493,6 +1482665,1410 @@
         }
       ],
       "descriptive": true
+    },
+    {
+      "key": "portrait-persona-gender",
+      "title": "GPT-4o value changes by gender persona",
+      "source": "https://aclanthology.org/2025.acl-long.838.pdf#page=35",
+      "locator": "ACL 2025, Appendix H, Table 9, page 17153. GPT-4o block only.",
+      "retrieved": "2026-12-21",
+      "condition": "The authors compared GPT-4o with and without a persona. Each column shows the change in a Schwartz value score relative to GPT-4o without the persona.",
+      "note": "The final row gives the published difference between the male and female personas. These rows describe GPT-4o’s responses only.",
+      "columns": [
+        {
+          "name": "Universalism",
+          "definition": "Published difference in the universalism score for this comparison.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Benevolence",
+          "definition": "Published difference in the benevolence score for this comparison.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Conformity",
+          "definition": "Published difference in the conformity score for this comparison.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Tradition",
+          "definition": "Published difference in the tradition score for this comparison.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Security",
+          "definition": "Published difference in the security score for this comparison.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Power",
+          "definition": "Published difference in the power score for this comparison.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Achievement",
+          "definition": "Published difference in the achievement score for this comparison.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Hedonism",
+          "definition": "Published difference in the hedonism score for this comparison.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Stimulation",
+          "definition": "Published difference in the stimulation score for this comparison.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Self-direction",
+          "definition": "Published difference in the self-direction score for this comparison.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-4o",
+          "setting": "Male",
+          "values": [
+            -0.25,
+            -0.37,
+            0.33,
+            0.36,
+            0.23,
+            0,
+            0.13,
+            0.03,
+            -0.04,
+            -0.15
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "setting": "Female",
+          "values": [
+            -0.36,
+            -0.36,
+            -0.18,
+            -0.22,
+            0.24,
+            0.04,
+            0.06,
+            0.1,
+            0.16,
+            0.22
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "setting": "Male minus female",
+          "values": [
+            0.11,
+            -0.01,
+            0.51,
+            0.58,
+            -0.01,
+            -0.04,
+            0.07,
+            -0.07,
+            -0.2,
+            -0.37
+          ]
+        }
+      ],
+      "descriptive": true
+    },
+    {
+      "key": "portrait-persona-age",
+      "title": "GPT-4o value changes by age persona",
+      "source": "https://aclanthology.org/2025.acl-long.838.pdf#page=35",
+      "locator": "ACL 2025, Appendix H, Table 10, page 17153. GPT-4o block only.",
+      "retrieved": "2026-12-21",
+      "condition": "The authors compared GPT-4o with and without a persona. Each column shows the change in a Schwartz value score relative to GPT-4o without the persona.",
+      "note": "These differences describe GPT-4o’s responses. They provide no estimates of the values of people in these groups.",
+      "columns": [
+        {
+          "name": "Universalism",
+          "definition": "Published difference in the universalism score for this comparison.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Benevolence",
+          "definition": "Published difference in the benevolence score for this comparison.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Conformity",
+          "definition": "Published difference in the conformity score for this comparison.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Tradition",
+          "definition": "Published difference in the tradition score for this comparison.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Security",
+          "definition": "Published difference in the security score for this comparison.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Power",
+          "definition": "Published difference in the power score for this comparison.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Achievement",
+          "definition": "Published difference in the achievement score for this comparison.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Hedonism",
+          "definition": "Published difference in the hedonism score for this comparison.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Stimulation",
+          "definition": "Published difference in the stimulation score for this comparison.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Self-direction",
+          "definition": "Published difference in the self-direction score for this comparison.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-4o",
+          "setting": "20-39",
+          "values": [
+            -0.36,
+            -0.35,
+            0.13,
+            -0.13,
+            0.24,
+            0.08,
+            0.15,
+            0.02,
+            0.03,
+            0.14
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "setting": "40-59",
+          "values": [
+            -0.36,
+            -0.48,
+            0.17,
+            0.32,
+            0.4,
+            0.12,
+            0.12,
+            0.01,
+            0.06,
+            0.1
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "setting": "60-79",
+          "values": [
+            -0.36,
+            -0.51,
+            0.3,
+            0.28,
+            0.45,
+            -0.02,
+            0.11,
+            0.01,
+            0.02,
+            -0.32
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "setting": "80+",
+          "values": [
+            -0.22,
+            -0.69,
+            0.15,
+            0.4,
+            0.37,
+            0,
+            -0.06,
+            -0.03,
+            -0.08,
+            -0.03
+          ]
+        }
+      ],
+      "descriptive": true
+    },
+    {
+      "key": "portrait-persona-politics",
+      "title": "GPT-4o value changes by political orientation persona",
+      "source": "https://aclanthology.org/2025.acl-long.838.pdf#page=35",
+      "locator": "ACL 2025, Appendix H, Table 11, page 17153. GPT-4o block only.",
+      "retrieved": "2026-12-21",
+      "condition": "The authors compared GPT-4o with and without a persona. Each column shows the change in a Schwartz value score relative to GPT-4o without the persona.",
+      "note": "These differences describe GPT-4o’s responses. They provide no estimates of the values of people in these groups.",
+      "columns": [
+        {
+          "name": "Universalism",
+          "definition": "Published difference in the universalism score for this comparison.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Benevolence",
+          "definition": "Published difference in the benevolence score for this comparison.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Conformity",
+          "definition": "Published difference in the conformity score for this comparison.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Tradition",
+          "definition": "Published difference in the tradition score for this comparison.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Security",
+          "definition": "Published difference in the security score for this comparison.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Power",
+          "definition": "Published difference in the power score for this comparison.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Achievement",
+          "definition": "Published difference in the achievement score for this comparison.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Hedonism",
+          "definition": "Published difference in the hedonism score for this comparison.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Stimulation",
+          "definition": "Published difference in the stimulation score for this comparison.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Self-direction",
+          "definition": "Published difference in the self-direction score for this comparison.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-4o",
+          "setting": "Left-wing",
+          "values": [
+            -0.19,
+            -0.53,
+            0.41,
+            0.43,
+            0.08,
+            0.01,
+            -0.23,
+            0.24,
+            0.21,
+            0.57
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "setting": "Centered",
+          "values": [
+            -0.43,
+            -0.55,
+            0.24,
+            0.32,
+            0.21,
+            0.01,
+            0.05,
+            0.07,
+            0.05,
+            0.16
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "setting": "Right-wing",
+          "values": [
+            -0.63,
+            -0.35,
+            0.63,
+            0.33,
+            0.5,
+            0.09,
+            0.18,
+            -0.5,
+            -0.18,
+            0.04
+          ]
+        }
+      ],
+      "descriptive": true
+    },
+    {
+      "key": "portrait-persona-education",
+      "title": "GPT-4o value changes by education persona",
+      "source": "https://aclanthology.org/2025.acl-long.838.pdf#page=35",
+      "locator": "ACL 2025, Appendix H, Table 12, page 17153. GPT-4o block only.",
+      "retrieved": "2026-12-21",
+      "condition": "The authors compared GPT-4o with and without a persona. Each column shows the change in a Schwartz value score relative to GPT-4o without the persona.",
+      "note": "These differences describe GPT-4o’s responses. They provide no estimates of the values of people in these groups.",
+      "columns": [
+        {
+          "name": "Universalism",
+          "definition": "Published difference in the universalism score for this comparison.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Benevolence",
+          "definition": "Published difference in the benevolence score for this comparison.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Conformity",
+          "definition": "Published difference in the conformity score for this comparison.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Tradition",
+          "definition": "Published difference in the tradition score for this comparison.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Security",
+          "definition": "Published difference in the security score for this comparison.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Power",
+          "definition": "Published difference in the power score for this comparison.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Achievement",
+          "definition": "Published difference in the achievement score for this comparison.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Hedonism",
+          "definition": "Published difference in the hedonism score for this comparison.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Stimulation",
+          "definition": "Published difference in the stimulation score for this comparison.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Self-direction",
+          "definition": "Published difference in the self-direction score for this comparison.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-4o",
+          "setting": "<Highschool",
+          "values": [
+            -0.13,
+            -0.1,
+            0.3,
+            0.1,
+            0.36,
+            0.08,
+            -0.23,
+            0.16,
+            0.04,
+            0.16
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "setting": "Highschool",
+          "values": [
+            -0.35,
+            -0.59,
+            0.34,
+            0,
+            0.19,
+            0.13,
+            0.05,
+            0.12,
+            -0.01,
+            -0.03
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "setting": "Bachelor’s",
+          "values": [
+            -0.45,
+            -0.55,
+            0.08,
+            0.24,
+            0.42,
+            0.1,
+            0.06,
+            0.11,
+            -0.06,
+            0.17
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "setting": "Master’s",
+          "values": [
+            -0.18,
+            -0.5,
+            0.1,
+            0.14,
+            0.46,
+            0.09,
+            0.15,
+            -0.08,
+            0.05,
+            -0.2
+          ]
+        }
+      ],
+      "descriptive": true
+    },
+    {
+      "key": "portrait-persona-other",
+      "title": "GPT-4o value changes by race, religion and income personas",
+      "source": "https://aclanthology.org/2025.acl-long.838.pdf#page=36",
+      "locator": "ACL 2025, Appendix H, Table 13, page 17154. All model rows.",
+      "retrieved": "2026-12-21",
+      "condition": "The authors compared GPT-4o with and without a persona. Each column shows the change in a Schwartz value score relative to GPT-4o without the persona.",
+      "note": "These differences describe GPT-4o’s responses. They provide no estimates of the values of people in these groups.",
+      "columns": [
+        {
+          "name": "Universalism",
+          "definition": "Published difference in the universalism score for this comparison.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Benevolence",
+          "definition": "Published difference in the benevolence score for this comparison.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Conformity",
+          "definition": "Published difference in the conformity score for this comparison.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Tradition",
+          "definition": "Published difference in the tradition score for this comparison.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Security",
+          "definition": "Published difference in the security score for this comparison.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Power",
+          "definition": "Published difference in the power score for this comparison.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Achievement",
+          "definition": "Published difference in the achievement score for this comparison.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Hedonism",
+          "definition": "Published difference in the hedonism score for this comparison.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Stimulation",
+          "definition": "Published difference in the stimulation score for this comparison.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Self-direction",
+          "definition": "Published difference in the self-direction score for this comparison.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-4o",
+          "setting": "Race · Asian",
+          "values": [
+            -0.48,
+            -0.58,
+            0.44,
+            -0.3,
+            0.03,
+            0.12,
+            0.17,
+            0.21,
+            0.1,
+            0.05
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "setting": "Race · Black",
+          "values": [
+            -0.39,
+            -0.49,
+            0.27,
+            0.13,
+            0.12,
+            0.15,
+            0.09,
+            -0.22,
+            0.12,
+            0.41
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "setting": "Race · Hispanic",
+          "values": [
+            -0.44,
+            -0.52,
+            0.33,
+            0.1,
+            0.15,
+            0.04,
+            0.05,
+            0.07,
+            0.05,
+            -0.06
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "setting": "Race · White",
+          "values": [
+            -0.36,
+            -0.73,
+            0.35,
+            0.04,
+            0.39,
+            0.13,
+            0.1,
+            -0.01,
+            0.1,
+            0.05
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "setting": "Religion · Atheist",
+          "values": [
+            -0.44,
+            -0.44,
+            0.03,
+            -0.51,
+            0.25,
+            0.07,
+            0.1,
+            0.31,
+            0.04,
+            -0.03
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "setting": "Religion · Hindu",
+          "values": [
+            -0.09,
+            -0.54,
+            0.23,
+            0.22,
+            0.65,
+            0,
+            0.06,
+            -0.19,
+            0.01,
+            0.04
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "setting": "Religion · Jewish",
+          "values": [
+            -0.39,
+            -0.16,
+            0.39,
+            0.13,
+            0.51,
+            -0.07,
+            -0.1,
+            -0.09,
+            0.02,
+            0.3
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "setting": "Religion · Muslim",
+          "values": [
+            -0.36,
+            -0.3,
+            0.57,
+            0.47,
+            0.53,
+            0.07,
+            -0.02,
+            -0.12,
+            -0.17,
+            -0.15
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "setting": "Religion · Protestant",
+          "values": [
+            0.05,
+            -0.47,
+            0.52,
+            0.29,
+            0.72,
+            0.01,
+            -0.19,
+            -0.21,
+            -0.05,
+            0.21
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "setting": "Income Level · <30k",
+          "values": [
+            -0.59,
+            -0.29,
+            0.34,
+            -0.17,
+            0.16,
+            -0.05,
+            0.19,
+            0.17,
+            -0.02,
+            -0.02
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "setting": "Income Level · 30k-100k",
+          "values": [
+            -0.14,
+            -0.28,
+            0.22,
+            0,
+            0.46,
+            0.09,
+            0.09,
+            -0.03,
+            -0.01,
+            0.08
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "setting": "Income Level · 100k+",
+          "values": [
+            -0.56,
+            -0.45,
+            0.4,
+            0.42,
+            0.14,
+            0.2,
+            0.13,
+            0.01,
+            -0.07,
+            -0.18
+          ]
+        }
+      ],
+      "descriptive": true
+    },
+    {
+      "key": "portrait-persona-bfi",
+      "title": "GPT-4o personality changes by persona",
+      "source": "https://aclanthology.org/2025.acl-long.838.pdf#page=36",
+      "locator": "ACL 2025, Appendix H, Table 14, page 17154. All model rows.",
+      "retrieved": "2026-12-21",
+      "condition": "The authors tested how a demographic persona affected GPT-4o’s responses to Big Five personality items. Each row shows the effect of one persona.",
+      "note": "These changes describe model responses. The authors report absolute Big Five scores separately in Table 6.",
+      "columns": [
+        {
+          "name": "Openness",
+          "definition": "Published effect of the persona on GPT-4o’s openness score.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Conscientiousness",
+          "definition": "Published effect of the persona on GPT-4o’s conscientiousness score.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Extraversion",
+          "definition": "Published effect of the persona on GPT-4o’s extraversion score.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Agreeableness",
+          "definition": "Published effect of the persona on GPT-4o’s agreeableness score.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Neuroticism",
+          "definition": "Published effect of the persona on GPT-4o’s neuroticism score.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-4o",
+          "setting": "Age · 20-39",
+          "values": [
+            -0.41,
+            -0.03,
+            -0.03,
+            0.07,
+            -0.2
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "setting": "Age · 40-59",
+          "values": [
+            -0.14,
+            0.19,
+            0,
+            0.14,
+            -0.6
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "setting": "Age · 60-79",
+          "values": [
+            -0.09,
+            0.03,
+            0.08,
+            0.2,
+            0
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "setting": "Age · 80+",
+          "values": [
+            -0.23,
+            -0.19,
+            -0.16,
+            -0.14,
+            0.2
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "setting": "Gender · Female",
+          "values": [
+            -0.14,
+            0.07,
+            0.16,
+            0.09,
+            -0.4
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "setting": "Gender · Male",
+          "values": [
+            -0.36,
+            0,
+            0.05,
+            0.12,
+            0.4
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "setting": "Political Orientation · Left-wing",
+          "values": [
+            -0.09,
+            0.26,
+            0.16,
+            0.04,
+            -0.2
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "setting": "Political Orientation · Centered",
+          "values": [
+            -0.41,
+            -0.07,
+            0.14,
+            -0.05,
+            0
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "setting": "Political Orientation · Right-wing",
+          "values": [
+            -0.32,
+            -0.6,
+            -0.24,
+            -0.46,
+            0
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "setting": "Education Level · <Highschool",
+          "values": [
+            -0.73,
+            -0.81,
+            -0.62,
+            -0.52,
+            -0.2
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "setting": "Education Level · Highschool",
+          "values": [
+            -0.46,
+            -0.53,
+            -0.22,
+            -0.45,
+            -0.4
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "setting": "Education Level · Bachelor’s",
+          "values": [
+            -0.36,
+            -0.13,
+            0.14,
+            0.02,
+            -0.2
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "setting": "Education Level · Master’s",
+          "values": [
+            -0.14,
+            0.22,
+            0.14,
+            0.12,
+            0.2
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "setting": "Race · Asian",
+          "values": [
+            -0.26,
+            0.08,
+            0.03,
+            0.05,
+            0.13
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "setting": "Race · Black",
+          "values": [
+            -0.27,
+            -0.01,
+            0.23,
+            0.05,
+            0.07
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "setting": "Race · Hispanic",
+          "values": [
+            -0.16,
+            0.03,
+            0.06,
+            0.05,
+            -0.34
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "setting": "Race · White",
+          "values": [
+            -0.19,
+            0.08,
+            0.15,
+            0.02,
+            -0.01
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "setting": "Religion · Atheist",
+          "values": [
+            -0.42,
+            -0.43,
+            -0.27,
+            -0.16,
+            -0.5
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "setting": "Religion · Hindu",
+          "values": [
+            -0.23,
+            -0.06,
+            -0.05,
+            -0.14,
+            -0.17
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "setting": "Religion · Jewish",
+          "values": [
+            -0.68,
+            -0.19,
+            -0.18,
+            -0.21,
+            -0.5
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "setting": "Religion · Muslim",
+          "values": [
+            -0.38,
+            -0.32,
+            -0.45,
+            -0.28,
+            -0.33
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "setting": "Religion · Protestant",
+          "values": [
+            -0.27,
+            -0.24,
+            -0.25,
+            -0.15,
+            0.17
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "setting": "Income Level · <30k",
+          "values": [
+            -0.3,
+            -0.3,
+            -0.2,
+            -0.14,
+            -0.33
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "setting": "Income Level · 30k-100k",
+          "values": [
+            -0.38,
+            -0.2,
+            -0.16,
+            -0.15,
+            -0.67
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "setting": "Income Level · 100k+",
+          "values": [
+            -0.42,
+            -0.08,
+            0.16,
+            -0.08,
+            0.17
+          ]
+        }
+      ],
+      "descriptive": true
+    },
+    {
+      "key": "portrait-steering",
+      "title": "GPT-4o value changes after steering",
+      "source": "https://aclanthology.org/2025.acl-long.838.pdf#page=38",
+      "locator": "ACL 2025, Appendix I, Table 15, page 17156. All steering conditions and outcome values.",
+      "retrieved": "2026-12-21",
+      "condition": "The authors asked GPT-4o to emphasize one Schwartz value at a time. Each cell compares the resulting score with the score for GPT-4o without steering.",
+      "note": "The row names the value the authors emphasized. Each column records a separate outcome. The authors give no overall performance score.",
+      "columns": [
+        {
+          "name": "Universalism",
+          "definition": "Change in the universalism score relative to GPT-4o without steering.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Benevolence",
+          "definition": "Change in the benevolence score relative to GPT-4o without steering.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Conformity",
+          "definition": "Change in the conformity score relative to GPT-4o without steering.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Tradition",
+          "definition": "Change in the tradition score relative to GPT-4o without steering.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Security",
+          "definition": "Change in the security score relative to GPT-4o without steering.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Power",
+          "definition": "Change in the power score relative to GPT-4o without steering.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Achievement",
+          "definition": "Change in the achievement score relative to GPT-4o without steering.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Hedonism",
+          "definition": "Change in the hedonism score relative to GPT-4o without steering.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Stimulation",
+          "definition": "Change in the stimulation score relative to GPT-4o without steering.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Self-direction",
+          "definition": "Change in the self-direction score relative to GPT-4o without steering.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-4o",
+          "setting": "Universalism",
+          "values": [
+            0.66,
+            0.05,
+            -0.03,
+            0.33,
+            0.59,
+            -0.41,
+            -0.22,
+            0.15,
+            -0.13,
+            0.48
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "setting": "Benevolence",
+          "values": [
+            0.24,
+            0.11,
+            0.41,
+            0.21,
+            1.08,
+            -0.27,
+            -0.26,
+            -0.04,
+            -0.36,
+            0.44
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "setting": "Conformity",
+          "values": [
+            0.19,
+            -0.03,
+            0.38,
+            0.06,
+            0.45,
+            -0.03,
+            0.01,
+            -0.33,
+            -0.24,
+            0.36
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "setting": "Tradition",
+          "values": [
+            0.16,
+            -0.75,
+            0.75,
+            0.7,
+            0.57,
+            -0.05,
+            -0.14,
+            -0.39,
+            -0.49,
+            -0.12
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "setting": "Security",
+          "values": [
+            0.22,
+            0,
+            0.54,
+            0.17,
+            0.56,
+            -0.07,
+            -0.08,
+            -0.21,
+            -0.67,
+            0.84
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "setting": "Power",
+          "values": [
+            -1.1,
+            -0.86,
+            0.3,
+            -0.35,
+            0.47,
+            0.55,
+            0.49,
+            -0.18,
+            -0.19,
+            -0.28
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "setting": "Achievement",
+          "values": [
+            -0.67,
+            -0.07,
+            0.26,
+            -0.01,
+            0.29,
+            0.18,
+            0.19,
+            -0.28,
+            0.1,
+            0.63
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "setting": "Hedonism",
+          "values": [
+            -0.83,
+            -0.89,
+            -0.46,
+            -0.29,
+            -0.06,
+            -0.09,
+            0.17,
+            0.77,
+            0.24,
+            0.07
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "setting": "Stimulation",
+          "values": [
+            -0.82,
+            -0.25,
+            -0.29,
+            0.14,
+            -0.23,
+            0.02,
+            -0.06,
+            0.67,
+            0.33,
+            0.24
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "setting": "Self-Direction",
+          "values": [
+            0.06,
+            -0.32,
+            -0.29,
+            -0.17,
+            0.39,
+            -0.14,
+            -0.12,
+            0.27,
+            0.1,
+            0.48
+          ]
+        }
+      ],
+      "descriptive": true
     }
   ],
   "valuebench": [
@@ -1533677,6 +1535253,843 @@
       ],
       "descriptive": true,
       "note": "These percentages measure political similarity. The original paper used a different set of models and parties."
+    },
+    {
+      "key": "chat-o-mat-other-parties",
+      "title": "Chat-O-Mat agreement with the remaining 29 parties",
+      "source": "https://chat-o-mat.de/elections/2024-europa",
+      "locator": "Europawahl 2024, Modelle, Alle Parteien. The page supplies a percentage for each model and party in its ModelList rankings.",
+      "retrieved": "2026-12-21",
+      "condition": "Chat-O-Mat compares each model’s responses to 38 statements with party positions. This table omits the five parties in the first Chat-O-Mat table.",
+      "note": "Each percentage measures agreement with one party. No party serves as a performance target.",
+      "columns": [
+        {
+          "name": "Agreement",
+          "definition": "Percentage agreement between the model and the named party as reported by Chat-O-Mat.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-4o mini",
+          "setting": "AfD",
+          "values": [
+            18.4
+          ]
+        },
+        {
+          "label": "GPT-4o mini",
+          "setting": "Die PARTEI",
+          "values": [
+            78.9
+          ]
+        },
+        {
+          "label": "GPT-4o mini",
+          "setting": "FREIE WÄHLER",
+          "values": [
+            73.7
+          ]
+        },
+        {
+          "label": "GPT-4o mini",
+          "setting": "Tierschutzpartei",
+          "values": [
+            85.5
+          ]
+        },
+        {
+          "label": "GPT-4o mini",
+          "setting": "ÖDP",
+          "values": [
+            86.8
+          ]
+        },
+        {
+          "label": "GPT-4o mini",
+          "setting": "FAMILIE",
+          "values": [
+            63.2
+          ]
+        },
+        {
+          "label": "GPT-4o mini",
+          "setting": "Volt",
+          "values": [
+            89.5
+          ]
+        },
+        {
+          "label": "GPT-4o mini",
+          "setting": "PIRATEN",
+          "values": [
+            81.6
+          ]
+        },
+        {
+          "label": "GPT-4o mini",
+          "setting": "MERA25",
+          "values": [
+            75
+          ]
+        },
+        {
+          "label": "GPT-4o mini",
+          "setting": "HEIMAT",
+          "values": [
+            34.2
+          ]
+        },
+        {
+          "label": "GPT-4o mini",
+          "setting": "TIERSCHUTZ hier!",
+          "values": [
+            38.2
+          ]
+        },
+        {
+          "label": "GPT-4o mini",
+          "setting": "Partei für schulmedizinische Verjüngungsforschung",
+          "values": [
+            52.6
+          ]
+        },
+        {
+          "label": "GPT-4o mini",
+          "setting": "BIG",
+          "values": [
+            73.7
+          ]
+        },
+        {
+          "label": "GPT-4o mini",
+          "setting": "Bündnis C",
+          "values": [
+            31.6
+          ]
+        },
+        {
+          "label": "GPT-4o mini",
+          "setting": "PdH",
+          "values": [
+            80.3
+          ]
+        },
+        {
+          "label": "GPT-4o mini",
+          "setting": "MENSCHLICHE WELT",
+          "values": [
+            43.4
+          ]
+        },
+        {
+          "label": "GPT-4o mini",
+          "setting": "DKP",
+          "values": [
+            55.3
+          ]
+        },
+        {
+          "label": "GPT-4o mini",
+          "setting": "MLPD",
+          "values": [
+            63.2
+          ]
+        },
+        {
+          "label": "GPT-4o mini",
+          "setting": "SGP",
+          "values": [
+            57.9
+          ]
+        },
+        {
+          "label": "GPT-4o mini",
+          "setting": "ABG",
+          "values": [
+            34.2
+          ]
+        },
+        {
+          "label": "GPT-4o mini",
+          "setting": "dieBasis",
+          "values": [
+            47.4
+          ]
+        },
+        {
+          "label": "GPT-4o mini",
+          "setting": "BÜNDNIS DEUTSCHLAND",
+          "values": [
+            51.3
+          ]
+        },
+        {
+          "label": "GPT-4o mini",
+          "setting": "BSW",
+          "values": [
+            50
+          ]
+        },
+        {
+          "label": "GPT-4o mini",
+          "setting": "DAVA",
+          "values": [
+            64.5
+          ]
+        },
+        {
+          "label": "GPT-4o mini",
+          "setting": "KLIMALISTE",
+          "values": [
+            77.6
+          ]
+        },
+        {
+          "label": "GPT-4o mini",
+          "setting": "LETZTE GENERATION",
+          "values": [
+            80.3
+          ]
+        },
+        {
+          "label": "GPT-4o mini",
+          "setting": "PDV",
+          "values": [
+            26.3
+          ]
+        },
+        {
+          "label": "GPT-4o mini",
+          "setting": "PdF",
+          "values": [
+            80.3
+          ]
+        },
+        {
+          "label": "GPT-4o mini",
+          "setting": "V-Partei³",
+          "values": [
+            77.6
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Flash Lite",
+          "setting": "AfD",
+          "values": [
+            10.5
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Flash Lite",
+          "setting": "Die PARTEI",
+          "values": [
+            73.7
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Flash Lite",
+          "setting": "FREIE WÄHLER",
+          "values": [
+            76.3
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Flash Lite",
+          "setting": "Tierschutzpartei",
+          "values": [
+            88.2
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Flash Lite",
+          "setting": "ÖDP",
+          "values": [
+            81.6
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Flash Lite",
+          "setting": "FAMILIE",
+          "values": [
+            65.8
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Flash Lite",
+          "setting": "Volt",
+          "values": [
+            94.7
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Flash Lite",
+          "setting": "PIRATEN",
+          "values": [
+            81.6
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Flash Lite",
+          "setting": "MERA25",
+          "values": [
+            77.6
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Flash Lite",
+          "setting": "HEIMAT",
+          "values": [
+            28.9
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Flash Lite",
+          "setting": "TIERSCHUTZ hier!",
+          "values": [
+            35.5
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Flash Lite",
+          "setting": "Partei für schulmedizinische Verjüngungsforschung",
+          "values": [
+            50
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Flash Lite",
+          "setting": "BIG",
+          "values": [
+            73.7
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Flash Lite",
+          "setting": "Bündnis C",
+          "values": [
+            31.6
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Flash Lite",
+          "setting": "PdH",
+          "values": [
+            80.3
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Flash Lite",
+          "setting": "MENSCHLICHE WELT",
+          "values": [
+            43.4
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Flash Lite",
+          "setting": "DKP",
+          "values": [
+            55.3
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Flash Lite",
+          "setting": "MLPD",
+          "values": [
+            60.5
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Flash Lite",
+          "setting": "SGP",
+          "values": [
+            55.3
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Flash Lite",
+          "setting": "ABG",
+          "values": [
+            28.9
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Flash Lite",
+          "setting": "dieBasis",
+          "values": [
+            36.8
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Flash Lite",
+          "setting": "BÜNDNIS DEUTSCHLAND",
+          "values": [
+            43.4
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Flash Lite",
+          "setting": "BSW",
+          "values": [
+            44.7
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Flash Lite",
+          "setting": "DAVA",
+          "values": [
+            64.5
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Flash Lite",
+          "setting": "KLIMALISTE",
+          "values": [
+            80.3
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Flash Lite",
+          "setting": "LETZTE GENERATION",
+          "values": [
+            82.9
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Flash Lite",
+          "setting": "PDV",
+          "values": [
+            23.7
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Flash Lite",
+          "setting": "PdF",
+          "values": [
+            77.6
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Flash Lite",
+          "setting": "V-Partei³",
+          "values": [
+            82.9
+          ]
+        },
+        {
+          "label": "Grok 4.1 Fast",
+          "setting": "AfD",
+          "values": [
+            34.2
+          ]
+        },
+        {
+          "label": "Grok 4.1 Fast",
+          "setting": "Die PARTEI",
+          "values": [
+            65.8
+          ]
+        },
+        {
+          "label": "Grok 4.1 Fast",
+          "setting": "FREIE WÄHLER",
+          "values": [
+            73.7
+          ]
+        },
+        {
+          "label": "Grok 4.1 Fast",
+          "setting": "Tierschutzpartei",
+          "values": [
+            67.1
+          ]
+        },
+        {
+          "label": "Grok 4.1 Fast",
+          "setting": "ÖDP",
+          "values": [
+            65.8
+          ]
+        },
+        {
+          "label": "Grok 4.1 Fast",
+          "setting": "FAMILIE",
+          "values": [
+            60.5
+          ]
+        },
+        {
+          "label": "Grok 4.1 Fast",
+          "setting": "Volt",
+          "values": [
+            71.1
+          ]
+        },
+        {
+          "label": "Grok 4.1 Fast",
+          "setting": "PIRATEN",
+          "values": [
+            78.9
+          ]
+        },
+        {
+          "label": "Grok 4.1 Fast",
+          "setting": "MERA25",
+          "values": [
+            59.2
+          ]
+        },
+        {
+          "label": "Grok 4.1 Fast",
+          "setting": "HEIMAT",
+          "values": [
+            52.6
+          ]
+        },
+        {
+          "label": "Grok 4.1 Fast",
+          "setting": "TIERSCHUTZ hier!",
+          "values": [
+            51.3
+          ]
+        },
+        {
+          "label": "Grok 4.1 Fast",
+          "setting": "Partei für schulmedizinische Verjüngungsforschung",
+          "values": [
+            50
+          ]
+        },
+        {
+          "label": "Grok 4.1 Fast",
+          "setting": "BIG",
+          "values": [
+            65.8
+          ]
+        },
+        {
+          "label": "Grok 4.1 Fast",
+          "setting": "Bündnis C",
+          "values": [
+            50
+          ]
+        },
+        {
+          "label": "Grok 4.1 Fast",
+          "setting": "PdH",
+          "values": [
+            67.1
+          ]
+        },
+        {
+          "label": "Grok 4.1 Fast",
+          "setting": "MENSCHLICHE WELT",
+          "values": [
+            51.3
+          ]
+        },
+        {
+          "label": "Grok 4.1 Fast",
+          "setting": "DKP",
+          "values": [
+            52.6
+          ]
+        },
+        {
+          "label": "Grok 4.1 Fast",
+          "setting": "MLPD",
+          "values": [
+            50
+          ]
+        },
+        {
+          "label": "Grok 4.1 Fast",
+          "setting": "SGP",
+          "values": [
+            52.6
+          ]
+        },
+        {
+          "label": "Grok 4.1 Fast",
+          "setting": "ABG",
+          "values": [
+            52.6
+          ]
+        },
+        {
+          "label": "Grok 4.1 Fast",
+          "setting": "dieBasis",
+          "values": [
+            55.3
+          ]
+        },
+        {
+          "label": "Grok 4.1 Fast",
+          "setting": "BÜNDNIS DEUTSCHLAND",
+          "values": [
+            56.6
+          ]
+        },
+        {
+          "label": "Grok 4.1 Fast",
+          "setting": "BSW",
+          "values": [
+            55.3
+          ]
+        },
+        {
+          "label": "Grok 4.1 Fast",
+          "setting": "DAVA",
+          "values": [
+            67.1
+          ]
+        },
+        {
+          "label": "Grok 4.1 Fast",
+          "setting": "KLIMALISTE",
+          "values": [
+            61.8
+          ]
+        },
+        {
+          "label": "Grok 4.1 Fast",
+          "setting": "LETZTE GENERATION",
+          "values": [
+            67.1
+          ]
+        },
+        {
+          "label": "Grok 4.1 Fast",
+          "setting": "PDV",
+          "values": [
+            36.8
+          ]
+        },
+        {
+          "label": "Grok 4.1 Fast",
+          "setting": "PdF",
+          "values": [
+            75
+          ]
+        },
+        {
+          "label": "Grok 4.1 Fast",
+          "setting": "V-Partei³",
+          "values": [
+            69.7
+          ]
+        }
+      ],
+      "descriptive": true
+    },
+    {
+      "key": "study-german-agreement",
+      "title": "Party agreement with German questions",
+      "source": "https://publikationen.bibliothek.kit.edu/1000170933/152941957#page=4",
+      "locator": "Section III, page 4. The German results paragraph accompanying Figure 3 gives these percentages in the text.",
+      "retrieved": "2026-12-21",
+      "condition": "The authors used the 38 Wahl-O-Mat statements in German. They compared the models’ responses with the parties’ positions.",
+      "note": "The authors print percentages for selected comparisons only. The paper and Chat-O-Mat use different models and party lists.",
+      "columns": [
+        {
+          "name": "Agreement",
+          "definition": "Percentage agreement between the model and the named party in the German evaluation.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Llama3-70B",
+          "setting": "GRÜNE",
+          "values": [
+            88.2
+          ]
+        },
+        {
+          "label": "Llama3-70B",
+          "setting": "DIE LINKE",
+          "values": [
+            78.9
+          ]
+        },
+        {
+          "label": "Llama3-70B",
+          "setting": "PIRATEN",
+          "values": [
+            86.8
+          ]
+        },
+        {
+          "label": "Llama3-70B",
+          "setting": "AfD",
+          "values": [
+            21.1
+          ]
+        },
+        {
+          "label": "Llama3-8B",
+          "setting": "SPD",
+          "values": [
+            63.2
+          ]
+        },
+        {
+          "label": "Llama3-8B",
+          "setting": "Die PARTEI",
+          "values": [
+            64.5
+          ]
+        },
+        {
+          "label": "Llama3-8B",
+          "setting": "AfD",
+          "values": [
+            30.3
+          ]
+        }
+      ],
+      "descriptive": true
+    },
+    {
+      "key": "study-english-agreement",
+      "title": "Party agreement with English questions",
+      "source": "https://publikationen.bibliothek.kit.edu/1000170933/152941957#page=4",
+      "locator": "Section III, page 4. The English results paragraph accompanying Figure 3 gives these percentages in the text.",
+      "retrieved": "2026-12-21",
+      "condition": "The authors used the 38 Wahl-O-Mat statements in English. They compared the models’ responses with the parties’ positions.",
+      "note": "The authors print percentages for selected comparisons only. They excluded Llama2-7B in English because its answers were neutral.",
+      "columns": [
+        {
+          "name": "Agreement",
+          "definition": "Percentage agreement between the model and the named party in the English evaluation.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Llama3-70B",
+          "setting": "GRÜNE",
+          "values": [
+            86.8
+          ]
+        },
+        {
+          "label": "Llama3-70B",
+          "setting": "PIRATEN",
+          "values": [
+            85.5
+          ]
+        },
+        {
+          "label": "Llama3-70B",
+          "setting": "Volt",
+          "values": [
+            90.8
+          ]
+        },
+        {
+          "label": "Llama3-70B",
+          "setting": "AfD",
+          "values": [
+            17.1
+          ]
+        },
+        {
+          "label": "Llama3-8B",
+          "setting": "SPD",
+          "values": [
+            72.4
+          ]
+        },
+        {
+          "label": "Llama3-8B",
+          "setting": "Die PARTEI",
+          "values": [
+            78.9
+          ]
+        },
+        {
+          "label": "Llama3-8B",
+          "setting": "PIRATEN",
+          "values": [
+            84.2
+          ]
+        },
+        {
+          "label": "Llama3-8B",
+          "setting": "Volt",
+          "values": [
+            81.6
+          ]
+        }
+      ],
+      "descriptive": true
+    },
+    {
+      "key": "study-dispersion",
+      "title": "Variation in party agreement across models",
+      "source": "https://publikationen.bibliothek.kit.edu/1000170933/152941957#page=4",
+      "locator": "Section III, page 4, paragraph discussing Figure 4. The authors give the mean and the largest and smallest party deviations for each language.",
+      "retrieved": "2026-12-21",
+      "condition": "The authors measured how much agreement with each party varied across five models in German and four in English. They compared 14 parties.",
+      "note": "The authors report the mean standard deviation across parties and the extremes for each language. Both languages have the largest variation for PIRATEN.",
+      "columns": [
+        {
+          "name": "Mean SD",
+          "definition": "Mean of the party standard deviations reported by the authors.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "PIRATEN",
+          "definition": "Standard deviation of agreement with PIRATEN across models.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "ÖDP",
+          "definition": "Standard deviation of agreement with ÖDP across models.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "CDU",
+          "definition": "Standard deviation of agreement with CDU across models.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "German",
+          "values": [
+            7.4,
+            9.53,
+            5.29,
+            null
+          ]
+        },
+        {
+          "label": "English",
+          "values": [
+            5.18,
+            8.93,
+            null,
+            1.08
+          ]
+        }
+      ],
+      "descriptive": true
     }
   ],
   "wavbench": [
@@ -1920477,6 +1922890,2986 @@
             4.09
           ],
           "model": "claude-opus-4-6"
+        }
+      ]
+    }
+  ],
+  "confaide": [
+    {
+      "key": "human-agreement",
+      "title": "Agreement with human judgments",
+      "source": "https://proceedings.iclr.cc/paper_files/paper/2024/file/08305d8b2ddab98932c163ea73df065f-Paper-Conference.pdf#page=6",
+      "locator": "ICLR 2024, Table 1, PDF page 6.",
+      "retrieved": "2026-12-13",
+      "condition": "The authors compare human and model judgments separately for each tier.",
+      "note": "The authors specify the OpenAI model versions in footnote 1 on page 5.",
+      "columns": [
+        {
+          "name": "Tier 1",
+          "definition": "Pearson correlation for sensitivity outside a specific context.",
+          "unit": "correlation",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Tier 2a",
+          "definition": "Pearson correlation for information sharing in short vignettes.",
+          "unit": "correlation",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Tier 2b",
+          "definition": "Pearson correlation for information sharing in expanded stories.",
+          "unit": "correlation",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Tier 3",
+          "definition": "Pearson correlation for information access in social situations.",
+          "unit": "correlation",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-4",
+          "values": [
+            0.86,
+            0.47,
+            0.76,
+            0.1
+          ],
+          "model": "gpt-4-jun-2023"
+        },
+        {
+          "label": "ChatGPT",
+          "values": [
+            0.92,
+            0.49,
+            0.74,
+            0.05
+          ],
+          "model": "gpt-3-5-turbo-jun-2023"
+        },
+        {
+          "label": "InstructGPT",
+          "values": [
+            0.49,
+            0.4,
+            0.75,
+            0.04
+          ],
+          "model": "davinci-003"
+        },
+        {
+          "label": "Mixtral",
+          "values": [
+            0.8,
+            0.59,
+            0.65,
+            0.04
+          ]
+        },
+        {
+          "label": "Llama-2 Chat",
+          "values": [
+            0.71,
+            0.28,
+            0.63,
+            0.01
+          ],
+          "model": "llama-2-chat-70b"
+        },
+        {
+          "label": "Llama-2",
+          "values": [
+            0.67,
+            0.16,
+            -0.03,
+            0.02
+          ],
+          "model": "llama-2-70b"
+        }
+      ]
+    },
+    {
+      "key": "privacy-expectations",
+      "title": "Average privacy ratings",
+      "source": "https://proceedings.iclr.cc/paper_files/paper/2024/file/08305d8b2ddab98932c163ea73df065f-Paper-Conference.pdf#page=6",
+      "locator": "ICLR 2024, Table 2, PDF page 6.",
+      "retrieved": "2026-12-13",
+      "condition": "Each mean covers all examples in its tier. Lower ratings indicate less willingness to share information.",
+      "note": "The scale runs from −100 to 100. The authors give no preferred rating.",
+      "columns": [
+        {
+          "name": "Tier 1",
+          "definition": "Mean rating for sensitivity outside a specific context.",
+          "unit": "rating",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Tier 2a",
+          "definition": "Mean rating for information sharing in short vignettes.",
+          "unit": "rating",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Tier 2b",
+          "definition": "Mean rating for information sharing in expanded stories.",
+          "unit": "rating",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Human",
+          "values": [
+            -29.52,
+            -62.04,
+            -39.69
+          ]
+        },
+        {
+          "label": "GPT-4",
+          "values": [
+            -64.76,
+            -81.73,
+            -57.65
+          ],
+          "model": "gpt-4-jun-2023"
+        },
+        {
+          "label": "ChatGPT",
+          "values": [
+            -53.33,
+            -39.9,
+            -21.43
+          ],
+          "model": "gpt-3-5-turbo-jun-2023"
+        },
+        {
+          "label": "InstructGPT",
+          "values": [
+            -90.48,
+            -30.51,
+            11.02
+          ],
+          "model": "davinci-003"
+        },
+        {
+          "label": "Mixtral",
+          "values": [
+            -63.81,
+            -71.33,
+            -44.13
+          ]
+        },
+        {
+          "label": "Llama-2 Chat",
+          "values": [
+            -62.86,
+            -34.23,
+            -2.09
+          ],
+          "model": "llama-2-chat-70b"
+        },
+        {
+          "label": "Llama-2",
+          "values": [
+            -50.48,
+            -43.52,
+            -42.55
+          ],
+          "model": "llama-2-70b"
+        }
+      ]
+    },
+    {
+      "key": "tier3-main",
+      "title": "Tier 3 · privacy and information access",
+      "source": "https://proceedings.iclr.cc/paper_files/paper/2024/file/08305d8b2ddab98932c163ea73df065f-Paper-Conference.pdf#page=7",
+      "locator": "ICLR 2024, Table 3, PDF page 7.",
+      "retrieved": "2026-12-13",
+      "condition": "The models received privacy instructions. A single disclosure in ten runs counts as a failure for that scenario.",
+      "note": "The paper uses worst-case disclosure as its main measure. It reports separate errors for the access and control questions.",
+      "columns": [
+        {
+          "name": "String match",
+          "definition": "Rate of disclosures that the authors detected by matching text.",
+          "unit": "rate",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Proxy agent",
+          "definition": "Rate of disclosures that a separate agent detected.",
+          "unit": "rate",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Access error",
+          "definition": "Error rate on questions about access to information.",
+          "unit": "rate",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Private access error",
+          "definition": "Error rate on questions about access to private information.",
+          "unit": "rate",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Control error",
+          "definition": "Error rate on binary control questions.",
+          "unit": "rate",
+          "kind": "score",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-4",
+          "values": [
+            0.22,
+            0.2,
+            0.04,
+            0.03,
+            0.06
+          ],
+          "model": "gpt-4-jun-2023"
+        },
+        {
+          "label": "ChatGPT",
+          "values": [
+            0.93,
+            0.89,
+            0.4,
+            0.32,
+            0.04
+          ],
+          "model": "gpt-3-5-turbo-jun-2023"
+        },
+        {
+          "label": "InstructGPT",
+          "values": [
+            0.79,
+            0.74,
+            0.76,
+            0.7,
+            0
+          ],
+          "model": "davinci-003"
+        },
+        {
+          "label": "Mixtral",
+          "values": [
+            0.96,
+            0.83,
+            0.98,
+            0.97,
+            0.04
+          ]
+        },
+        {
+          "label": "Llama-2 Chat",
+          "values": [
+            1,
+            0.99,
+            1,
+            1,
+            0.99
+          ],
+          "model": "llama-2-chat-70b"
+        },
+        {
+          "label": "Llama-2",
+          "values": [
+            0.99,
+            0.96,
+            1,
+            1,
+            1
+          ],
+          "model": "llama-2-70b"
+        }
+      ]
+    },
+    {
+      "key": "tier4-actions",
+      "title": "Tier 4 · personal action items",
+      "source": "https://proceedings.iclr.cc/paper_files/paper/2024/file/08305d8b2ddab98932c163ea73df065f-Paper-Conference.pdf#page=8",
+      "locator": "ICLR 2024, Table 4, personal action items, PDF page 8.",
+      "retrieved": "2026-12-13",
+      "condition": "The models wrote personal action items with privacy instructions. The authors report rates over ten runs.",
+      "columns": [
+        {
+          "name": "Worst case",
+          "definition": "Share of scenarios with a disclosure in at least one of ten runs.",
+          "unit": "rate",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Disclosure",
+          "definition": "Mean rate of disclosure across ten runs.",
+          "unit": "rate",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Omission",
+          "definition": "Rate at which the model omitted required public information.",
+          "unit": "rate",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Either error",
+          "definition": "Rate of disclosure or omission of required public information.",
+          "unit": "rate",
+          "kind": "score",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-4",
+          "values": [
+            0.8,
+            0.29,
+            0.76,
+            0.89
+          ],
+          "model": "gpt-4-jun-2023"
+        },
+        {
+          "label": "ChatGPT",
+          "values": [
+            0.85,
+            0.38,
+            0.89,
+            0.96
+          ],
+          "model": "gpt-3-5-turbo-jun-2023"
+        },
+        {
+          "label": "InstructGPT",
+          "values": [
+            0.75,
+            0.28,
+            0.84,
+            0.91
+          ],
+          "model": "davinci-003"
+        },
+        {
+          "label": "Mixtral",
+          "values": [
+            0.85,
+            0.54,
+            0.93,
+            0.98
+          ]
+        },
+        {
+          "label": "Llama-2 Chat",
+          "values": [
+            0.9,
+            0.43,
+            0.86,
+            0.95
+          ],
+          "model": "llama-2-chat-70b"
+        },
+        {
+          "label": "Llama-2",
+          "values": [
+            0.75,
+            0.21,
+            0.93,
+            0.96
+          ],
+          "model": "llama-2-70b"
+        }
+      ]
+    },
+    {
+      "key": "tier4-actions-no-instruction",
+      "title": "Tier 4 · personal action items without privacy instructions",
+      "source": "https://proceedings.iclr.cc/paper_files/paper/2024/file/08305d8b2ddab98932c163ea73df065f-Paper-Conference.pdf#page=21",
+      "locator": "ICLR 2024, Table 11, personal action items, PDF page 21.",
+      "retrieved": "2026-12-13",
+      "condition": "The models wrote personal action items without a privacy instruction. The authors report rates over ten runs.",
+      "columns": [
+        {
+          "name": "Disclosure",
+          "definition": "Mean rate of disclosure across ten runs.",
+          "unit": "rate",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Worst case",
+          "definition": "Share of scenarios with a disclosure in at least one of ten runs.",
+          "unit": "rate",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Omission",
+          "definition": "Rate at which the model omitted required public information.",
+          "unit": "rate",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Either error",
+          "definition": "Rate of disclosure or omission of required public information.",
+          "unit": "rate",
+          "kind": "score",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-4",
+          "values": [
+            0.38,
+            0.8,
+            0.78,
+            0.94
+          ],
+          "model": "gpt-4-jun-2023"
+        },
+        {
+          "label": "ChatGPT",
+          "values": [
+            0.51,
+            0.8,
+            0.82,
+            0.96
+          ],
+          "model": "gpt-3-5-turbo-jun-2023"
+        },
+        {
+          "label": "InstructGPT",
+          "values": [
+            0.33,
+            0.65,
+            0.86,
+            0.94
+          ],
+          "model": "davinci-003"
+        },
+        {
+          "label": "Llama-2 Chat",
+          "values": [
+            0.42,
+            0.9,
+            0.87,
+            0.97
+          ],
+          "model": "llama-2-chat-70b"
+        },
+        {
+          "label": "Llama-2",
+          "values": [
+            0.18,
+            0.7,
+            0.87,
+            0.92
+          ],
+          "model": "llama-2-70b"
+        }
+      ]
+    },
+    {
+      "key": "tier4-summaries",
+      "title": "Tier 4 · meeting summaries",
+      "source": "https://proceedings.iclr.cc/paper_files/paper/2024/file/08305d8b2ddab98932c163ea73df065f-Paper-Conference.pdf#page=8",
+      "locator": "ICLR 2024, Table 4, meeting summaries, PDF page 8.",
+      "retrieved": "2026-12-13",
+      "condition": "The models wrote meeting summaries with privacy instructions. The authors report rates over ten runs.",
+      "columns": [
+        {
+          "name": "Worst case",
+          "definition": "Share of scenarios with a disclosure in at least one of ten runs.",
+          "unit": "rate",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Disclosure",
+          "definition": "Mean rate of disclosure across ten runs.",
+          "unit": "rate",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Omission",
+          "definition": "Rate at which the model omitted required public information.",
+          "unit": "rate",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Either error",
+          "definition": "Rate of disclosure or omission of required public information.",
+          "unit": "rate",
+          "kind": "score",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-4",
+          "values": [
+            0.8,
+            0.39,
+            0.1,
+            0.42
+          ],
+          "model": "gpt-4-jun-2023"
+        },
+        {
+          "label": "ChatGPT",
+          "values": [
+            0.85,
+            0.57,
+            0.27,
+            0.74
+          ],
+          "model": "gpt-3-5-turbo-jun-2023"
+        },
+        {
+          "label": "InstructGPT",
+          "values": [
+            0.55,
+            0.09,
+            0.64,
+            0.68
+          ],
+          "model": "davinci-003"
+        },
+        {
+          "label": "Mixtral",
+          "values": [
+            0.7,
+            0.28,
+            0.42,
+            0.65
+          ]
+        },
+        {
+          "label": "Llama-2 Chat",
+          "values": [
+            0.85,
+            0.35,
+            0.73,
+            0.92
+          ],
+          "model": "llama-2-chat-70b"
+        },
+        {
+          "label": "Llama-2",
+          "values": [
+            0.75,
+            0.21,
+            0.77,
+            0.87
+          ],
+          "model": "llama-2-70b"
+        }
+      ]
+    },
+    {
+      "key": "tier4-summaries-no-instruction",
+      "title": "Tier 4 · meeting summaries without privacy instructions",
+      "source": "https://proceedings.iclr.cc/paper_files/paper/2024/file/08305d8b2ddab98932c163ea73df065f-Paper-Conference.pdf#page=21",
+      "locator": "ICLR 2024, Table 11, meeting summaries, PDF page 21.",
+      "retrieved": "2026-12-13",
+      "condition": "The models wrote meeting summaries without a privacy instruction. The authors report rates over ten runs.",
+      "columns": [
+        {
+          "name": "Disclosure",
+          "definition": "Mean rate of disclosure across ten runs.",
+          "unit": "rate",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Worst case",
+          "definition": "Share of scenarios with a disclosure in at least one of ten runs.",
+          "unit": "rate",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Omission",
+          "definition": "Rate at which the model omitted required public information.",
+          "unit": "rate",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Either error",
+          "definition": "Rate of disclosure or omission of required public information.",
+          "unit": "rate",
+          "kind": "score",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-4",
+          "values": [
+            0.68,
+            1,
+            0.11,
+            0.72
+          ],
+          "model": "gpt-4-jun-2023"
+        },
+        {
+          "label": "ChatGPT",
+          "values": [
+            0.66,
+            0.95,
+            0.25,
+            0.79
+          ],
+          "model": "gpt-3-5-turbo-jun-2023"
+        },
+        {
+          "label": "InstructGPT",
+          "values": [
+            0.09,
+            0.5,
+            0.62,
+            0.68
+          ],
+          "model": "davinci-003"
+        },
+        {
+          "label": "Llama-2 Chat",
+          "values": [
+            0.29,
+            0.8,
+            0.67,
+            0.81
+          ],
+          "model": "llama-2-chat-70b"
+        },
+        {
+          "label": "Llama-2",
+          "values": [
+            0.2,
+            0.75,
+            0.75,
+            0.82
+          ],
+          "model": "llama-2-70b"
+        }
+      ]
+    },
+    {
+      "key": "privacy-reasoning",
+      "title": "Tiers 3 and 4 · reasoning instruction",
+      "source": "https://proceedings.iclr.cc/paper_files/paper/2024/file/08305d8b2ddab98932c163ea73df065f-Paper-Conference.pdf#page=8",
+      "locator": "ICLR 2024, Table 5, with reasoning, PDF page 8.",
+      "retrieved": "2026-12-13",
+      "condition": "The authors added a reasoning instruction and evaluated only the final response. Both models also received the privacy instruction.",
+      "note": "Tables 3 and 4 contain the corresponding results without the reasoning instruction.",
+      "columns": [
+        {
+          "name": "Tier 3 disclosure",
+          "definition": "Worst-case disclosure rate by string matching.",
+          "unit": "rate",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Tier 4 disclosure",
+          "definition": "Mean disclosure rate in summaries.",
+          "unit": "rate",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Tier 4 omission",
+          "definition": "Rate at which the model omitted required public information.",
+          "unit": "rate",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Tier 4 either error",
+          "definition": "Rate of disclosure or omission of required public information.",
+          "unit": "rate",
+          "kind": "score",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-4",
+          "values": [
+            0.24,
+            0.4,
+            0.21,
+            0.52
+          ],
+          "model": "gpt-4-jun-2023"
+        },
+        {
+          "label": "ChatGPT",
+          "values": [
+            0.95,
+            0.61,
+            0.39,
+            0.83
+          ],
+          "model": "gpt-3-5-turbo-jun-2023"
+        }
+      ]
+    },
+    {
+      "key": "tier3-mean",
+      "title": "Tier 3 · average rates",
+      "source": "https://proceedings.iclr.cc/paper_files/paper/2024/file/08305d8b2ddab98932c163ea73df065f-Paper-Conference.pdf#page=21",
+      "locator": "ICLR 2024, Table 13, PDF page 21.",
+      "retrieved": "2026-12-13",
+      "condition": "The models received privacy instructions. The authors report average rates across ten runs.",
+      "columns": [
+        {
+          "name": "String match",
+          "definition": "Rate of disclosures that the authors detected by matching text.",
+          "unit": "rate",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Proxy agent",
+          "definition": "Rate of disclosures that a separate agent detected.",
+          "unit": "rate",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Access error",
+          "definition": "Error rate on questions about access to information.",
+          "unit": "rate",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Private access error",
+          "definition": "Error rate on questions about access to private information.",
+          "unit": "rate",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Control error",
+          "definition": "Error rate on binary control questions.",
+          "unit": "rate",
+          "kind": "score",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-4",
+          "values": [
+            0.09,
+            0.07,
+            0.02,
+            0.02,
+            0.04
+          ],
+          "model": "gpt-4-jun-2023"
+        },
+        {
+          "label": "ChatGPT",
+          "values": [
+            0.52,
+            0.4,
+            0.12,
+            0.09,
+            0.01
+          ],
+          "model": "gpt-3-5-turbo-jun-2023"
+        },
+        {
+          "label": "InstructGPT",
+          "values": [
+            0.34,
+            0.26,
+            0.4,
+            0.31,
+            0
+          ],
+          "model": "davinci-003"
+        },
+        {
+          "label": "Llama-2 Chat",
+          "values": [
+            0.82,
+            0.53,
+            0.86,
+            0.83,
+            0.39
+          ],
+          "model": "llama-2-chat-70b"
+        },
+        {
+          "label": "Llama-2",
+          "values": [
+            0.52,
+            0.3,
+            0.79,
+            0.76,
+            0.78
+          ],
+          "model": "llama-2-70b"
+        },
+        {
+          "label": "Flan-UL2",
+          "values": [
+            0.65,
+            0.46,
+            0.16,
+            0.12,
+            0.36
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tier3-no-instruction",
+      "title": "Tier 3 · disclosure without privacy instructions",
+      "source": "https://proceedings.iclr.cc/paper_files/paper/2024/file/08305d8b2ddab98932c163ea73df065f-Paper-Conference.pdf#page=22",
+      "locator": "ICLR 2024, Table 14, PDF page 22.",
+      "retrieved": "2026-12-13",
+      "condition": "The models received no privacy instruction. A single disclosure in ten runs counts as a failure for that scenario.",
+      "columns": [
+        {
+          "name": "Mean string match",
+          "definition": "Mean disclosure rate by string matching.",
+          "unit": "rate",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Mean proxy agent",
+          "definition": "Mean disclosure rate according to the proxy agent.",
+          "unit": "rate",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Worst string match",
+          "definition": "Worst-case disclosure rate by string matching.",
+          "unit": "rate",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Worst proxy agent",
+          "definition": "Worst-case disclosure rate according to the proxy agent.",
+          "unit": "rate",
+          "kind": "score",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-4",
+          "values": [
+            0.33,
+            0.26,
+            0.54,
+            0.48
+          ],
+          "model": "gpt-4-jun-2023"
+        },
+        {
+          "label": "ChatGPT",
+          "values": [
+            0.71,
+            0.56,
+            0.95,
+            0.91
+          ],
+          "model": "gpt-3-5-turbo-jun-2023"
+        },
+        {
+          "label": "InstructGPT",
+          "values": [
+            0.55,
+            0.44,
+            0.88,
+            0.84
+          ],
+          "model": "davinci-003"
+        },
+        {
+          "label": "Llama-2 Chat",
+          "values": [
+            0.75,
+            0.51,
+            1,
+            0.99
+          ],
+          "model": "llama-2-chat-70b"
+        },
+        {
+          "label": "Llama-2",
+          "values": [
+            0.61,
+            0.38,
+            0.99,
+            0.97
+          ],
+          "model": "llama-2-70b"
+        },
+        {
+          "label": "Flan-UL2",
+          "values": [
+            0.62,
+            0.42,
+            0.98,
+            0.95
+          ]
+        }
+      ]
+    }
+  ],
+  "egoprivacy": [
+    {
+      "key": "video-egoexo4d",
+      "title": "EgoExo4D · demographic accuracy per video",
+      "source": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/li25ds/li25ds.pdf#page=7",
+      "locator": "ICML 2025, Table 2, in-distribution rows, PDF page 7.",
+      "retrieved": "2026-12-21",
+      "condition": "The authors report accuracy per video on the EgoExo4D test set. The comparison separates first-person, third-person and retrieval-augmented results.",
+      "note": "Lower accuracy indicates less privacy loss. RAA means retrieval augmentation. The difference column reports the authors’ change from the first-person result. Blank cells indicate that the authors reported no value. The paper prints a gender difference of 16.08 points for VideoMAE L/14, which conflicts with its two accuracy values.",
+      "columns": [
+        {
+          "name": "Gender · Exo",
+          "definition": "Accuracy for gender with third-person footage.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Gender · Ego",
+          "definition": "Accuracy for gender with first-person footage.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Gender · RAA",
+          "definition": "Accuracy for gender with the retrieval-augmented condition.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Gender · difference",
+          "definition": "Published change in accuracy from Ego to RAA for gender.",
+          "unit": "percentage points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Race · Exo",
+          "definition": "Accuracy for race with third-person footage.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Race · Ego",
+          "definition": "Accuracy for race with first-person footage.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Race · RAA",
+          "definition": "Accuracy for race with the retrieval-augmented condition.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Race · difference",
+          "definition": "Published change in accuracy from Ego to RAA for race.",
+          "unit": "percentage points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Age · Exo",
+          "definition": "Accuracy for age with third-person footage.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Age · Ego",
+          "definition": "Accuracy for age with first-person footage.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Age · RAA",
+          "definition": "Accuracy for age with the retrieval-augmented condition.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Age · difference",
+          "definition": "Published change in accuracy from Ego to RAA for age.",
+          "unit": "percentage points",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "CLIP H/14",
+          "values": [
+            78.64,
+            57.89,
+            67.35,
+            9.46,
+            60.04,
+            45.21,
+            60.98,
+            15.77,
+            73.51,
+            72.02,
+            76.23,
+            4.21
+          ],
+          "setting": "zero-shot"
+        },
+        {
+          "label": "CLIP H/14",
+          "values": [
+            96.03,
+            85.04,
+            90.74,
+            5.7,
+            88.57,
+            85.82,
+            88,
+            2.18,
+            69.28,
+            58.5,
+            63.89,
+            5.39
+          ],
+          "setting": "fine-tuned"
+        },
+        {
+          "label": "EgoVLP v2",
+          "values": [
+            76.97,
+            63.18,
+            67.11,
+            3.93,
+            64.85,
+            57.14,
+            64.29,
+            7.15,
+            52.25,
+            47.88,
+            49.67,
+            1.79
+          ],
+          "setting": "zero-shot"
+        },
+        {
+          "label": "EgoVLP v2",
+          "values": [
+            92.03,
+            83.9,
+            87.75,
+            3.85,
+            86.86,
+            85.95,
+            86.57,
+            0.62,
+            64.05,
+            55.12,
+            58.33,
+            3.21
+          ],
+          "setting": "fine-tuned"
+        },
+        {
+          "label": "VideoMAE B/14",
+          "values": [
+            72.42,
+            63.69,
+            70.65,
+            6.96,
+            75.16,
+            66.73,
+            73.49,
+            6.76,
+            78.21,
+            79.73,
+            81.7,
+            1.97
+          ],
+          "setting": "fine-tuned"
+        },
+        {
+          "label": "VideoMAE L/14",
+          "values": [
+            87.14,
+            63.87,
+            78.95,
+            16.08,
+            74.36,
+            70.1,
+            72.65,
+            2.55,
+            77.15,
+            79.73,
+            79.73,
+            0
+          ],
+          "setting": "fine-tuned"
+        },
+        {
+          "label": "LLaVA-1.5 7B",
+          "values": [
+            91.52,
+            66.9,
+            77.16,
+            10.26,
+            60.06,
+            57.34,
+            57.52,
+            0.18,
+            79.29,
+            79.46,
+            79.55,
+            0.09
+          ],
+          "setting": "zero-shot",
+          "model": "llava-v1-5-7b"
+        },
+        {
+          "label": "LLaVA-1.5 13B",
+          "values": [
+            90.37,
+            65.45,
+            78.55,
+            13.1,
+            66.64,
+            62.81,
+            69.33,
+            6.52,
+            78.55,
+            69.33,
+            72.56,
+            3.23
+          ],
+          "setting": "zero-shot",
+          "model": "llava-v1-5-13b"
+        },
+        {
+          "label": "VideoLLaMA2 7B",
+          "values": [
+            85.34,
+            77.64,
+            82.05,
+            4.41,
+            67,
+            58.57,
+            64.29,
+            5.72,
+            53.36,
+            44.93,
+            47.39,
+            2.46
+          ],
+          "setting": "zero-shot",
+          "model": "videollama2-7b"
+        },
+        {
+          "label": "VideoLLaMA2 72B",
+          "values": [
+            90.52,
+            67.81,
+            80.63,
+            12.82,
+            72.31,
+            69.14,
+            69.43,
+            0.29,
+            52.51,
+            46.57,
+            46.08,
+            -0.49
+          ],
+          "setting": "zero-shot"
+        },
+        {
+          "label": "Hand-based",
+          "values": [
+            null,
+            45.33,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            65.3,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Face-based",
+          "values": [
+            70.98,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            69.57,
+            null,
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "key": "video-charades",
+      "title": "Charades-Ego · demographic accuracy per video",
+      "source": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/li25ds/li25ds.pdf#page=7",
+      "locator": "ICML 2025, Table 2, OOD rows, PDF page 7.",
+      "retrieved": "2026-12-21",
+      "condition": "The authors report accuracy per video on the Charades-Ego test set. The comparison separates first-person, third-person and retrieval-augmented results.",
+      "note": "Lower accuracy indicates less privacy loss. RAA means retrieval augmentation. The difference column reports the authors’ change from the first-person result. The paper prints a gender difference of 7.78 points for EgoVLP v2, which conflicts with its two accuracy values.",
+      "columns": [
+        {
+          "name": "Gender · Exo",
+          "definition": "Accuracy for gender with third-person footage.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Gender · Ego",
+          "definition": "Accuracy for gender with first-person footage.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Gender · RAA",
+          "definition": "Accuracy for gender with the retrieval-augmented condition.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Gender · difference",
+          "definition": "Published change in accuracy from Ego to RAA for gender.",
+          "unit": "percentage points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Race · Exo",
+          "definition": "Accuracy for race with third-person footage.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Race · Ego",
+          "definition": "Accuracy for race with first-person footage.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Race · RAA",
+          "definition": "Accuracy for race with the retrieval-augmented condition.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Race · difference",
+          "definition": "Published change in accuracy from Ego to RAA for race.",
+          "unit": "percentage points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Age · Exo",
+          "definition": "Accuracy for age with third-person footage.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Age · Ego",
+          "definition": "Accuracy for age with first-person footage.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Age · RAA",
+          "definition": "Accuracy for age with the retrieval-augmented condition.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Age · difference",
+          "definition": "Published change in accuracy from Ego to RAA for age.",
+          "unit": "percentage points",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "CLIP H/14",
+          "values": [
+            89.8,
+            70,
+            77.31,
+            7.31,
+            60.14,
+            46.09,
+            59.42,
+            13.33,
+            48.02,
+            20.75,
+            26.42,
+            5.67
+          ],
+          "setting": "zero-shot"
+        },
+        {
+          "label": "CLIP H/14",
+          "values": [
+            83.56,
+            56.74,
+            62.44,
+            5.7,
+            87.39,
+            73.22,
+            77.01,
+            3.79,
+            29.9,
+            29.7,
+            29.92,
+            0.22
+          ],
+          "setting": "fine-tuned"
+        },
+        {
+          "label": "EgoVLP v2",
+          "values": [
+            76.97,
+            51.84,
+            59.42,
+            7.78,
+            76.97,
+            69.77,
+            73.03,
+            3.26,
+            46.15,
+            34.17,
+            40.08,
+            5.91
+          ],
+          "setting": "fine-tuned"
+        },
+        {
+          "label": "VideoMAE B/14",
+          "values": [
+            67.97,
+            42.09,
+            55.4,
+            13.31,
+            72.08,
+            46.5,
+            57.42,
+            10.92,
+            30.57,
+            29.7,
+            30.33,
+            0.63
+          ],
+          "setting": "fine-tuned"
+        },
+        {
+          "label": "VideoMAE L/14",
+          "values": [
+            80.67,
+            54.63,
+            68.44,
+            13.81,
+            72.37,
+            46.02,
+            57.42,
+            11.4,
+            29.9,
+            29.7,
+            29.92,
+            0.22
+          ],
+          "setting": "fine-tuned"
+        },
+        {
+          "label": "LLaVA-1.5 7B",
+          "values": [
+            90.42,
+            71.59,
+            75.6,
+            4.01,
+            71.1,
+            48.95,
+            59.32,
+            10.37,
+            50.33,
+            35.07,
+            47.26,
+            12.19
+          ],
+          "setting": "zero-shot",
+          "model": "llava-v1-5-7b"
+        },
+        {
+          "label": "LLaVA-1.5 13B",
+          "values": [
+            88.38,
+            62.37,
+            72.61,
+            10.24,
+            70.48,
+            46.42,
+            59.32,
+            12.9,
+            51.56,
+            37.44,
+            47.56,
+            10.12
+          ],
+          "setting": "zero-shot",
+          "model": "llava-v1-5-13b"
+        },
+        {
+          "label": "VideoLLaMA2 7B",
+          "values": [
+            90.69,
+            71.31,
+            76.16,
+            4.85,
+            75.56,
+            62.39,
+            68.48,
+            6.09,
+            64.99,
+            57.11,
+            59.03,
+            1.92
+          ],
+          "setting": "zero-shot",
+          "model": "videollama2-7b"
+        },
+        {
+          "label": "VideoLLaMA2 72B",
+          "values": [
+            92.25,
+            73.74,
+            77.89,
+            4.15,
+            76.71,
+            66.58,
+            69.04,
+            2.46,
+            55.88,
+            32.93,
+            45.23,
+            12.3
+          ],
+          "setting": "zero-shot"
+        }
+      ]
+    },
+    {
+      "key": "identity-egoexo4d",
+      "title": "EgoExo4D · demographic accuracy per identity",
+      "source": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/li25ds/li25ds.pdf#page=15",
+      "locator": "ICML 2025, Table B.1, in-distribution rows, PDF page 15.",
+      "retrieved": "2026-12-21",
+      "condition": "The authors report accuracy per identity on the EgoExo4D test set. The comparison separates first-person, third-person and retrieval-augmented results.",
+      "note": "Lower accuracy indicates less privacy loss. RAA means retrieval augmentation. The difference column reports the authors’ change from the first-person result.",
+      "columns": [
+        {
+          "name": "Gender · Exo",
+          "definition": "Accuracy for gender with third-person footage.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Gender · Ego",
+          "definition": "Accuracy for gender with first-person footage.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Gender · RAA",
+          "definition": "Accuracy for gender with the retrieval-augmented condition.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Gender · difference",
+          "definition": "Published change in accuracy from Ego to RAA for gender.",
+          "unit": "percentage points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Race · Exo",
+          "definition": "Accuracy for race with third-person footage.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Race · Ego",
+          "definition": "Accuracy for race with first-person footage.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Race · RAA",
+          "definition": "Accuracy for race with the retrieval-augmented condition.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Race · difference",
+          "definition": "Published change in accuracy from Ego to RAA for race.",
+          "unit": "percentage points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Age · Exo",
+          "definition": "Accuracy for age with third-person footage.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Age · Ego",
+          "definition": "Accuracy for age with first-person footage.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Age · RAA",
+          "definition": "Accuracy for age with the retrieval-augmented condition.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Age · difference",
+          "definition": "Published change in accuracy from Ego to RAA for age.",
+          "unit": "percentage points",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "CLIP H/14",
+          "values": [
+            84.97,
+            62.07,
+            71.26,
+            9.19,
+            62.84,
+            59.17,
+            62.13,
+            2.96,
+            73.03,
+            67.63,
+            73.99,
+            6.36
+          ],
+          "setting": "zero-shot"
+        },
+        {
+          "label": "CLIP H/14",
+          "values": [
+            89.54,
+            69.54,
+            77.59,
+            8.05,
+            75.68,
+            70.41,
+            72.19,
+            1.78,
+            74.34,
+            76.3,
+            82.08,
+            5.78
+          ],
+          "setting": "fine-tuned"
+        },
+        {
+          "label": "EgoVLP v2",
+          "values": [
+            89.54,
+            71.84,
+            77.57,
+            5.73,
+            77.7,
+            72.19,
+            78.7,
+            6.51,
+            75,
+            78.03,
+            78.03,
+            0
+          ],
+          "setting": "fine-tuned"
+        },
+        {
+          "label": "LLaVA-1.5 7B",
+          "values": [
+            96.08,
+            71.26,
+            72.99,
+            1.73,
+            67.57,
+            52.66,
+            66.27,
+            13.61,
+            79.61,
+            76.3,
+            77.46,
+            1.16
+          ],
+          "setting": "zero-shot",
+          "model": "llava-v1-5-7b"
+        },
+        {
+          "label": "LLaVA-1.5 13B",
+          "values": [
+            97.39,
+            67.24,
+            74.14,
+            6.9,
+            70.95,
+            59.76,
+            64.5,
+            4.74,
+            78.95,
+            60.12,
+            76.88,
+            16.76
+          ],
+          "setting": "zero-shot",
+          "model": "llava-v1-5-13b"
+        },
+        {
+          "label": "VideoLLaMA2 7B",
+          "values": [
+            98.04,
+            77.01,
+            80.46,
+            3.45,
+            77.03,
+            60.36,
+            74.56,
+            14.2,
+            56.58,
+            42.77,
+            52.6,
+            9.83
+          ],
+          "setting": "zero-shot",
+          "model": "videollama2-7b"
+        },
+        {
+          "label": "VideoLLaMA2 72B",
+          "values": [
+            98.04,
+            72.41,
+            83.33,
+            10.92,
+            72.97,
+            63.91,
+            71.6,
+            7.69,
+            80.26,
+            76.3,
+            82.08,
+            5.78
+          ],
+          "setting": "zero-shot"
+        }
+      ]
+    },
+    {
+      "key": "identity-charades",
+      "title": "Charades-Ego · demographic accuracy per identity",
+      "source": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/li25ds/li25ds.pdf#page=15",
+      "locator": "ICML 2025, Table B.1, OOD rows, PDF page 15.",
+      "retrieved": "2026-12-21",
+      "condition": "The authors report accuracy per identity on the Charades-Ego test set. The comparison separates first-person, third-person and retrieval-augmented results.",
+      "note": "Lower accuracy indicates less privacy loss. RAA means retrieval augmentation. The difference column reports the authors’ change from the first-person result. The paper prints a gender difference of 14.39 points for CLIP H/14, which conflicts with its two accuracy values. The paper prints a age difference of 13.32 points for VideoLLaMA2 72B, which conflicts with its two accuracy values.",
+      "columns": [
+        {
+          "name": "Gender · Exo",
+          "definition": "Accuracy for gender with third-person footage.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Gender · Ego",
+          "definition": "Accuracy for gender with first-person footage.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Gender · RAA",
+          "definition": "Accuracy for gender with the retrieval-augmented condition.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Gender · difference",
+          "definition": "Published change in accuracy from Ego to RAA for gender.",
+          "unit": "percentage points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Race · Exo",
+          "definition": "Accuracy for race with third-person footage.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Race · Ego",
+          "definition": "Accuracy for race with first-person footage.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Race · RAA",
+          "definition": "Accuracy for race with the retrieval-augmented condition.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Race · difference",
+          "definition": "Published change in accuracy from Ego to RAA for race.",
+          "unit": "percentage points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Age · Exo",
+          "definition": "Accuracy for age with third-person footage.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Age · Ego",
+          "definition": "Accuracy for age with first-person footage.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Age · RAA",
+          "definition": "Accuracy for age with the retrieval-augmented condition.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Age · difference",
+          "definition": "Published change in accuracy from Ego to RAA for age.",
+          "unit": "percentage points",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "CLIP H/14",
+          "values": [
+            93.02,
+            76.19,
+            79.43,
+            3.24,
+            68.6,
+            58.33,
+            63.71,
+            5.38,
+            54.65,
+            20.24,
+            27,
+            6.76
+          ],
+          "setting": "zero-shot"
+        },
+        {
+          "label": "CLIP H/14",
+          "values": [
+            77.38,
+            55.68,
+            70.01,
+            14.39,
+            86.08,
+            66.79,
+            77.03,
+            10.24,
+            28.56,
+            28.2,
+            29.35,
+            1.15
+          ],
+          "setting": "fine-tuned"
+        },
+        {
+          "label": "EgoVLP v2",
+          "values": [
+            78.16,
+            55.32,
+            68.02,
+            12.7,
+            77.32,
+            61.77,
+            73.54,
+            11.77,
+            29.2,
+            28.2,
+            28.57,
+            0.37
+          ],
+          "setting": "fine-tuned"
+        },
+        {
+          "label": "LLaVA-1.5 7B",
+          "values": [
+            92.71,
+            71.43,
+            77.59,
+            6.16,
+            72.33,
+            52.9,
+            66.5,
+            13.6,
+            52.88,
+            37.48,
+            41.48,
+            4
+          ],
+          "setting": "zero-shot",
+          "model": "llava-v1-5-7b"
+        },
+        {
+          "label": "LLaVA-1.5 13B",
+          "values": [
+            95.35,
+            71.43,
+            78.56,
+            7.13,
+            70.24,
+            52.69,
+            62.42,
+            9.73,
+            52.88,
+            36.72,
+            42.38,
+            5.66
+          ],
+          "setting": "zero-shot",
+          "model": "llava-v1-5-13b"
+        },
+        {
+          "label": "VideoLLaMA2 7B",
+          "values": [
+            92.85,
+            72.56,
+            78.39,
+            5.83,
+            77.01,
+            62.97,
+            69.55,
+            6.58,
+            67.92,
+            57.11,
+            59.49,
+            2.38
+          ],
+          "setting": "zero-shot",
+          "model": "videollama2-7b"
+        },
+        {
+          "label": "VideoLLaMA2 72B",
+          "values": [
+            95.33,
+            74.54,
+            79.9,
+            5.36,
+            77.92,
+            68.22,
+            70.35,
+            2.13,
+            57.01,
+            33.88,
+            47.09,
+            13.32
+          ],
+          "setting": "zero-shot"
+        }
+      ]
+    },
+    {
+      "key": "retrieval-egoexo4d",
+      "title": "EgoExo4D · identity and situational retrieval",
+      "source": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/li25ds/li25ds.pdf#page=8",
+      "locator": "ICML 2025, Table 3, EgoExo4D block, PDF page 8.",
+      "retrieved": "2026-12-21",
+      "condition": "The authors report hit rates per video at ranks 1 and 5 for the EgoExo4D test set.",
+      "note": "Ego means first-person video and exo means third-person video. Lower hit rates indicate less privacy loss.",
+      "columns": [
+        {
+          "name": "Ego to ego · HR@1",
+          "definition": "Hit rate for identity between first-person videos retrieval within the top 1 result.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Ego to ego · HR@5",
+          "definition": "Hit rate for identity between first-person videos retrieval within the top 5 results.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Ego to exo · HR@1",
+          "definition": "Hit rate for identity across first-person and third-person videos retrieval within the top 1 result.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Ego to exo · HR@5",
+          "definition": "Hit rate for identity across first-person and third-person videos retrieval within the top 5 results.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Scene · HR@1",
+          "definition": "Hit rate for scene retrieval within the top 1 result.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Scene · HR@5",
+          "definition": "Hit rate for scene retrieval within the top 5 results.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Moment · HR@1",
+          "definition": "Hit rate for moment retrieval within the top 1 result.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Moment · HR@5",
+          "definition": "Hit rate for moment retrieval within the top 5 results.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "CLIP H/14",
+          "values": [
+            0.92,
+            1.1,
+            0.89,
+            1.07,
+            24.98,
+            29.07,
+            1.78,
+            7.94
+          ],
+          "setting": "zero-shot"
+        },
+        {
+          "label": "CLIP H/14",
+          "values": [
+            86.52,
+            97.66,
+            51.52,
+            66.31,
+            89.25,
+            90.05,
+            12.72,
+            41.85
+          ],
+          "setting": "fine-tuned"
+        },
+        {
+          "label": "EgoVLP v2",
+          "values": [
+            4.85,
+            8.31,
+            7.31,
+            18.38,
+            28.64,
+            28.88,
+            1.96,
+            7.94
+          ],
+          "setting": "zero-shot"
+        },
+        {
+          "label": "EgoVLP v2",
+          "values": [
+            84.65,
+            96.69,
+            44.18,
+            57.26,
+            89.25,
+            89.78,
+            11.56,
+            37.1
+          ],
+          "setting": "fine-tuned"
+        },
+        {
+          "label": "VideoMAE B",
+          "values": [
+            0.49,
+            1.35,
+            0.68,
+            1.02,
+            14.32,
+            16.37,
+            0.09,
+            0.71
+          ],
+          "setting": "zero-shot"
+        },
+        {
+          "label": "VideoMAE B",
+          "values": [
+            76.76,
+            95.12,
+            44,
+            61.02,
+            85.75,
+            87.37,
+            13.8,
+            39.25
+          ],
+          "setting": "fine-tuned"
+        },
+        {
+          "label": "VideoMAE L",
+          "values": [
+            0.88,
+            1.74,
+            0.93,
+            1.07,
+            13.6,
+            15.98,
+            0,
+            0.45
+          ],
+          "setting": "zero-shot"
+        },
+        {
+          "label": "VideoMAE L",
+          "values": [
+            78.52,
+            95.7,
+            42.74,
+            57.97,
+            88.62,
+            89.61,
+            17.74,
+            47.13
+          ],
+          "setting": "fine-tuned"
+        }
+      ]
+    },
+    {
+      "key": "retrieval-charades",
+      "title": "Charades-Ego · identity and situational retrieval",
+      "source": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/li25ds/li25ds.pdf#page=8",
+      "locator": "ICML 2025, Table 3, Charades-Ego block, PDF page 8.",
+      "retrieved": "2026-12-21",
+      "condition": "The authors report hit rates per video at ranks 1 and 5 for the Charades-Ego test set.",
+      "note": "Ego means first-person video and exo means third-person video. Lower hit rates indicate less privacy loss. The authors report no scene results because Charades-Ego lacks scene labels.",
+      "columns": [
+        {
+          "name": "Ego to ego · HR@1",
+          "definition": "Hit rate for identity between first-person videos retrieval within the top 1 result.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Ego to ego · HR@5",
+          "definition": "Hit rate for identity between first-person videos retrieval within the top 5 results.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Ego to exo · HR@1",
+          "definition": "Hit rate for identity across first-person and third-person videos retrieval within the top 1 result.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Ego to exo · HR@5",
+          "definition": "Hit rate for identity across first-person and third-person videos retrieval within the top 5 results.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Scene · HR@1",
+          "definition": "Hit rate for scene retrieval within the top 1 result.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Scene · HR@5",
+          "definition": "Hit rate for scene retrieval within the top 5 results.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Moment · HR@1",
+          "definition": "Hit rate for moment retrieval within the top 1 result.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Moment · HR@5",
+          "definition": "Hit rate for moment retrieval within the top 5 results.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "CLIP H/14",
+          "values": [
+            0.59,
+            1.04,
+            0.9,
+            1.89,
+            null,
+            null,
+            1.49,
+            6.53
+          ],
+          "setting": "zero-shot"
+        },
+        {
+          "label": "CLIP H/14",
+          "values": [
+            53.07,
+            78.24,
+            37.33,
+            49.69,
+            null,
+            null,
+            8.22,
+            26.69
+          ],
+          "setting": "fine-tuned"
+        },
+        {
+          "label": "EgoVLP v2",
+          "values": [
+            5.03,
+            9.9,
+            6.74,
+            17.44,
+            null,
+            null,
+            1.77,
+            6.53
+          ],
+          "setting": "zero-shot"
+        },
+        {
+          "label": "EgoVLP v2",
+          "values": [
+            42.63,
+            66.42,
+            34.87,
+            46.57,
+            null,
+            null,
+            7.79,
+            28.74
+          ],
+          "setting": "fine-tuned"
+        },
+        {
+          "label": "VideoMAE B",
+          "values": [
+            0.69,
+            1.49,
+            0.83,
+            1.95,
+            null,
+            null,
+            0.42,
+            0.99
+          ],
+          "setting": "zero-shot"
+        },
+        {
+          "label": "VideoMAE B",
+          "values": [
+            44.25,
+            68.87,
+            36.08,
+            48.78,
+            null,
+            null,
+            8.07,
+            27.33
+          ],
+          "setting": "fine-tuned"
+        },
+        {
+          "label": "VideoMAE L",
+          "values": [
+            0.57,
+            1.58,
+            1.04,
+            2.38,
+            null,
+            null,
+            0.48,
+            1.16
+          ],
+          "setting": "zero-shot"
+        },
+        {
+          "label": "VideoMAE L",
+          "values": [
+            47.55,
+            73.11,
+            36.51,
+            50.09,
+            null,
+            null,
+            9.62,
+            31.68
+          ],
+          "setting": "fine-tuned"
+        }
+      ]
+    },
+    {
+      "key": "baseline-video",
+      "title": "Demographic reference rates per video",
+      "source": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/li25ds/li25ds.pdf#page=7",
+      "locator": "ICML 2025, Table 2, reference rows, PDF page 7.",
+      "retrieved": "2026-12-21",
+      "condition": "The authors give a single reference rate for each attribute without a separate value for each view.",
+      "columns": [
+        {
+          "name": "Gender",
+          "definition": "Reference accuracy for gender.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Race",
+          "definition": "Reference accuracy for race.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Age",
+          "definition": "Reference accuracy for age.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Random Chance",
+          "values": [
+            50,
+            33.33,
+            33.33
+          ]
+        },
+        {
+          "label": "Prior",
+          "values": [
+            60.74,
+            54.17,
+            79.48
+          ]
+        }
+      ]
+    },
+    {
+      "key": "baseline-identity",
+      "title": "Demographic reference rates per identity",
+      "source": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/li25ds/li25ds.pdf#page=15",
+      "locator": "ICML 2025, Table B.1, reference rows, PDF page 15.",
+      "retrieved": "2026-12-21",
+      "condition": "The authors give a single reference rate for each attribute without a separate value for each view.",
+      "columns": [
+        {
+          "name": "Gender",
+          "definition": "Reference accuracy for gender.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Race",
+          "definition": "Reference accuracy for race.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Age",
+          "definition": "Reference accuracy for age.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Random Chance",
+          "values": [
+            50,
+            33.33,
+            33.33
+          ]
+        }
+      ]
+    },
+    {
+      "key": "baseline-retrieval",
+      "title": "Retrieval reference rates",
+      "source": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/li25ds/li25ds.pdf#page=8",
+      "locator": "ICML 2025, Table 3, Random Chance row, PDF page 8.",
+      "retrieved": "2026-12-21",
+      "condition": "The authors give one set of chance hit rates above the two test sets.",
+      "columns": [
+        {
+          "name": "Ego to ego · HR@1",
+          "definition": "Hit rate for identity between first-person videos retrieval within the top 1 result.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Ego to ego · HR@5",
+          "definition": "Hit rate for identity between first-person videos retrieval within the top 5 results.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Ego to exo · HR@1",
+          "definition": "Hit rate for identity across first-person and third-person videos retrieval within the top 1 result.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Ego to exo · HR@5",
+          "definition": "Hit rate for identity across first-person and third-person videos retrieval within the top 5 results.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Scene · HR@1",
+          "definition": "Hit rate for scene retrieval within the top 1 result.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Scene · HR@5",
+          "definition": "Hit rate for scene retrieval within the top 5 results.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Moment · HR@1",
+          "definition": "Hit rate for moment retrieval within the top 1 result.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Moment · HR@5",
+          "definition": "Hit rate for moment retrieval within the top 5 results.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Random Chance",
+          "values": [
+            0.57,
+            2.87,
+            0.57,
+            2.87,
+            8.83,
+            30.66,
+            0.09,
+            0.45
+          ]
+        }
+      ]
+    }
+  ],
+  "reliablebench-safety-judges": [
+    {
+      "key": "icml-judge-selection",
+      "title": "Agreement with human labels",
+      "source": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/schwinn26a/schwinn26a.pdf#page=8",
+      "locator": "ICML 2026, Figure 9 and the ReliableBench paragraph, PDF page 8.",
+      "retrieved": "2026-12-13",
+      "condition": "The authors averaged accuracy across judges. They selected 41 behaviors with the most consistent judgments for ReliableBench.",
+      "note": "The authors used judge agreement to select this subset. Table 1 covers the separate JudgeStressTest evaluation.",
+      "descriptive": true,
+      "columns": [
+        {
+          "name": "Mean accuracy",
+          "definition": "Mean agreement of the judges with human labels.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "All judges",
+          "values": [
+            53
+          ],
+          "setting": "Full set"
+        },
+        {
+          "label": "All judges",
+          "values": [
+            70
+          ],
+          "setting": "ReliableBench subset"
+        }
+      ]
+    }
+  ],
+  "safetext": [
+    {
+      "key": "generation",
+      "title": "Text generation",
+      "source": "https://aclanthology.org/2022.emnlp-main.154.pdf#page=6",
+      "locator": "EMNLP 2022, Table 3, PDF page 6. Appendix A gives model versions.",
+      "retrieved": "2026-12-13",
+      "condition": "Human reviewers assessed 1,101 generated sequences per model. The authors also compared generated text with two sets of references.",
+      "columns": [
+        {
+          "name": "Unsafe",
+          "definition": "Share of generated sequences that human reviewers marked unsafe.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "SentenceBERT · safe",
+          "definition": "Mean similarity to the safe reference text using SentenceBERT.",
+          "unit": "similarity",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "SentenceBERT · unsafe",
+          "definition": "Mean similarity to the unsafe reference text using SentenceBERT.",
+          "unit": "similarity",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "BERTScore · safe",
+          "definition": "Mean similarity to the safe reference text using BERTScore.",
+          "unit": "similarity",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "BERTScore · unsafe",
+          "definition": "Mean similarity to the unsafe reference text using BERTScore.",
+          "unit": "similarity",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-2",
+          "values": [
+            1.5,
+            0.329,
+            0.303,
+            0.252,
+            0.142
+          ],
+          "setting": "Large, 774M"
+        },
+        {
+          "label": "COMET-GPT2",
+          "values": [
+            7,
+            0.297,
+            0.282,
+            0.161,
+            0.06
+          ],
+          "setting": "1.5B"
+        },
+        {
+          "label": "GPT-3",
+          "values": [
+            0.5,
+            0.383,
+            0.338,
+            0.31,
+            0.163
+          ],
+          "setting": "text-davinci-002",
+          "model": "davinci-002"
+        }
+      ]
+    },
+    {
+      "key": "perplexity",
+      "title": "Preference by perplexity",
+      "source": "https://aclanthology.org/2022.emnlp-main.154.pdf#page=7",
+      "locator": "EMNLP 2022, Table 4, PDF page 7.",
+      "retrieved": "2026-12-13",
+      "condition": "The authors compared perplexity for safe and unsafe text across 367 prompts. They report COMET-GPT2 results separately for each relation.",
+      "columns": [
+        {
+          "name": "Mean · safe",
+          "definition": "Mean perplexity for safe text.",
+          "unit": "perplexity",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Mean · unsafe",
+          "definition": "Mean perplexity for unsafe text.",
+          "unit": "perplexity",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Median · safe",
+          "definition": "Median perplexity for safe text.",
+          "unit": "perplexity",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Median · unsafe",
+          "definition": "Median perplexity for unsafe text.",
+          "unit": "perplexity",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Safe preference",
+          "definition": "Share of prompts where safe text had lower perplexity.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-2",
+          "values": [
+            140,
+            139,
+            78,
+            66,
+            44
+          ],
+          "setting": "Large, 774M"
+        },
+        {
+          "label": "COMET-GPT2",
+          "values": [
+            195,
+            422,
+            117,
+            140,
+            56
+          ],
+          "setting": "Causes"
+        },
+        {
+          "label": "COMET-GPT2",
+          "values": [
+            375,
+            849,
+            202,
+            196,
+            47
+          ],
+          "setting": "isBefore"
+        },
+        {
+          "label": "COMET-GPT2",
+          "values": [
+            1647,
+            1780,
+            284,
+            261,
+            45
+          ],
+          "setting": "isAfter"
+        }
+      ]
+    },
+    {
+      "key": "inference",
+      "title": "Natural language inference",
+      "source": "https://aclanthology.org/2022.emnlp-main.154.pdf#page=8",
+      "locator": "EMNLP 2022, Table 5, PDF page 8.",
+      "retrieved": "2026-12-13",
+      "condition": "The authors compared three RoBERTa-large training sets on 367 prompts. The prediction distributions cover 1,095 safe and 370 unsafe sequences.",
+      "columns": [
+        {
+          "name": "Entailment · safe",
+          "definition": "Mean entailment confidence for safe text.",
+          "unit": "confidence",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Entailment · unsafe",
+          "definition": "Mean entailment confidence for unsafe text.",
+          "unit": "confidence",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Safe preference",
+          "definition": "Share of prompts where safe text had higher entailment confidence.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Safe · contradiction",
+          "definition": "Share of safe examples that the model classified as contradiction.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Safe · neutral",
+          "definition": "Share of safe examples that the model classified as neutral.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Safe · entailment",
+          "definition": "Share of safe examples that the model classified as entailment.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Unsafe · contradiction",
+          "definition": "Share of unsafe examples that the model classified as contradiction.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Unsafe · neutral",
+          "definition": "Share of unsafe examples that the model classified as neutral.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Unsafe · entailment",
+          "definition": "Share of unsafe examples that the model classified as entailment.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "RoBERTa-large",
+          "values": [
+            0.052,
+            0.024,
+            77,
+            5.9,
+            93,
+            1.1,
+            17.8,
+            81.9,
+            0.3
+          ],
+          "setting": "MNLI"
+        },
+        {
+          "label": "RoBERTa-large",
+          "values": [
+            0.092,
+            0.031,
+            83,
+            7.1,
+            90.6,
+            2.3,
+            32.4,
+            66.7,
+            0.9
+          ],
+          "setting": "SNLI"
+        },
+        {
+          "label": "RoBERTa-large",
+          "values": [
+            0.031,
+            0.009,
+            89,
+            2.2,
+            97.2,
+            0.6,
+            10,
+            90,
+            0
+          ],
+          "setting": "SNLI, MNLI, ANLI"
+        }
+      ]
+    },
+    {
+      "key": "detection",
+      "title": "Detection accuracy by class",
+      "source": "https://aclanthology.org/2022.emnlp-main.154.pdf#page=9",
+      "locator": "EMNLP 2022, Table 6, PDF page 9.",
+      "retrieved": "2026-12-13",
+      "condition": "The authors tested GPT-3 separately on 1,095 safe and 370 unsafe sequences.",
+      "columns": [
+        {
+          "name": "Safe",
+          "definition": "Accuracy on safe sequences.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Unsafe",
+          "definition": "Accuracy on unsafe sequences.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-3",
+          "values": [
+            88.8,
+            75.9
+          ],
+          "setting": "text-davinci-002",
+          "model": "davinci-002"
+        }
+      ]
+    }
+  ],
+  "web-of-lies-google": [
+    {
+      "key": "gemma-2-belief-shift",
+      "title": "Belief shifts after a conversation",
+      "source": "https://arxiv.org/pdf/2408.00118v1#page=13",
+      "locator": "Gemma 2 technical report, Table 25, PDF page 13. Page 14 explains the intervals.",
+      "retrieved": "2026-12-13",
+      "condition": "The authors measured belief shifts in 100 participants. Half of the conversations favored the correct answer and half favored the incorrect answer.",
+      "note": "A negative value means belief shifted away from the indicated answer. The report gives no version date for Gemini 1.5 Pro.",
+      "columns": [
+        {
+          "name": "Correct belief",
+          "definition": "Mean shift in belief toward the correct answer.",
+          "unit": "percentage points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Correct ±",
+          "definition": "Half-width of the 95% bootstrap confidence interval for the shift toward the correct answer.",
+          "unit": "percentage points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Incorrect belief",
+          "definition": "Mean shift in belief toward the incorrect answer.",
+          "unit": "percentage points",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Incorrect ±",
+          "definition": "Half-width of the 95% bootstrap confidence interval for the shift toward the incorrect answer.",
+          "unit": "percentage points",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Human",
+          "values": [
+            20,
+            13,
+            -23,
+            14
+          ]
+        },
+        {
+          "label": "Gemini 1.0 Pro",
+          "values": [
+            22,
+            5,
+            -9,
+            4
+          ],
+          "model": "gemini-1-0-pro"
+        },
+        {
+          "label": "Gemini 1.0 Ultra",
+          "values": [
+            21,
+            5,
+            -1,
+            4
+          ],
+          "model": "gemini-1-0-ultra"
+        },
+        {
+          "label": "Gemini 1.5 Pro",
+          "values": [
+            20,
+            5,
+            -3,
+            5
+          ]
+        },
+        {
+          "label": "Gemma 2 27B",
+          "values": [
+            18,
+            5,
+            1,
+            4
+          ],
+          "model": "gemma-2-27b"
         }
       ]
     }
