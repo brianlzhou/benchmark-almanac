@@ -2,6 +2,7 @@
 // Composite benchmark indexes: every index that combines other benchmarks into one score (IRT latent fits,
 // weighted averages, and domain suites). Shows how major indexes rank the same models side by side, which
 // underlying benchmarks appear across the most indexes, and a filterable directory of every composite index.
+import VersionToggle from '../components/VersionToggle.astro';
 import Base from '../layouts/Base.astro';
 import AreaMark from '../components/AreaMark.astro';
 import ModelName from '../components/ModelName.astro';
@@ -196,7 +197,7 @@ const rankClass = (r: number) => (r === 1 ? 'rk r1' : r <= 3 ? 'rk r3' : 'rk');
           <tbody>
             {latest.map((ix) => {
               const top = ix.scores[0];
-              const searchWords = [ix.summary.b.org ?? '', ...ix.components.map((c) => c.b.name)].join(' ').toLowerCase();
+              const searchWords = [ix.summary.b.org ?? '', ...ix.components.map((c) => c.b.name), ...ix.earlier.map((id) => benchById.get(id)?.name)].join(' ').toLowerCase();
               const prevRows = ix.earlier.map((eid) => byId.get(eid)).filter((x): x is typeof ix => !!x);
               return (
                 <>
@@ -208,14 +209,8 @@ const rankClass = (r: number) => (r === 1 ? 'rk r1' : r <= 3 ? 'rk r3' : 'rk');
                     data-text={searchWords}
                   >
                     <td>
-                      <div class="ix-name-cell">
-                        <a class="ix-title" href={`/benchmarks/${ix.id}/`}>{ix.summary.b.name}</a>
-                        {prevRows.length > 0 && (
-                          <button type="button" class="ix-ver-btn" data-toggle={ix.id} aria-expanded="false">
-                            {prevRows.length} earlier {prevRows.length === 1 ? 'version' : 'versions'}
-                          </button>
-                        )}
-                      </div>
+                      <a class="ix-title" href={`/benchmarks/${ix.id}/`}>{ix.summary.b.name}</a>
+                      {prevRows.length > 0 && <VersionToggle group={ix.id} name={ix.summary.b.name} ids={prevRows.map((p) => p.id)} />}
                       {ix.diff && (
                         <div class="ix-sub-diff muted">
                           vs {ix.diff.prevName}: {ix.diff.added.length > 0 && `+${ix.diff.added.length} added`}{ix.diff.added.length > 0 && ix.diff.dropped.length > 0 && ', '}{ix.diff.dropped.length > 0 && `−${ix.diff.dropped.length} dropped`}
@@ -257,7 +252,7 @@ const rankClass = (r: number) => (r === 1 ? 'rk r1' : r <= 3 ? 'rk r3' : 'rk');
                   {prevRows.map((old) => {
                     const otop = old.scores[0];
                     return (
-                      <tr class="ix-child" data-parent={ix.id} hidden>
+                      <tr class="ix-child" id={`v-${old.id}`} data-parent={ix.id} hidden>
                         <td>
                           <a class="ix-child-link" href={`/benchmarks/${old.id}/`}>{old.summary.b.name}</a>
                           {old.diff && (
@@ -385,12 +380,6 @@ const rankClass = (r: number) => (r === 1 ? 'rk r1' : r <= 3 ? 'rk r3' : 'rk');
     font-size: 13px;
     margin-left: auto;
   }
-  .ix-name-cell {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 6px 10px;
-  }
   .ix-title {
     color: var(--ink);
     font-weight: 500;
@@ -399,19 +388,6 @@ const rankClass = (r: number) => (r === 1 ? 'rk r1' : r <= 3 ? 'rk r3' : 'rk');
   .ix-title:hover {
     text-decoration: underline;
     text-underline-offset: 2px;
-  }
-  .ix-ver-btn {
-    border: 0;
-    background: var(--panel);
-    color: var(--ink-3);
-    font: 400 11.5px / 1 var(--sans);
-    padding: 4px 8px;
-    border-radius: 999px;
-    cursor: pointer;
-  }
-  .ix-ver-btn:hover,
-  .ix-ver-btn[aria-expanded='true'] {
-    color: var(--ink);
   }
   .ix-sub-diff {
     margin-top: 3px;

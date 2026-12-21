@@ -468,7 +468,7 @@ const lastAdded = lastAddedDate ? humanDate(lastAddedDate).replace(/, \d{4}$/, '
     box-shadow: 0 1px 0 var(--line);
   }
   .bx .nm {
-    min-width: 200px;
+    min-width: 232px;
   }
   .bx .nm > a {
     font-weight: 500;
@@ -486,13 +486,10 @@ const lastAdded = lastAddedDate ? humanDate(lastAddedDate).replace(/, \d{4}$/, '
     overflow: hidden;
   }
   .bx .vtag {
-    margin-left: 8px;
-    padding: 2px 6px;
-    border-radius: 5px;
-    background: var(--panel);
+    margin-inline-start: 5px;
     color: var(--ink-3);
-    font: 500 11.5px/1 var(--mono);
-    vertical-align: 1px;
+    font: 400 12.5px/1.35 var(--sans);
+    overflow-wrap: anywhere;
   }
   .bx .etag {
     display: inline-flex;
@@ -520,43 +517,6 @@ const lastAdded = lastAddedDate ? humanDate(lastAddedDate).replace(/, \d{4}$/, '
   }
   .bx .best-prod .bm {
     color: var(--ink-2);
-  }
-  /* the disclosure for a family's earlier versions */
-  .bx .vt {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    margin: 6px 0 0 -4px;
-    padding: 3px 8px 3px 4px;
-    border: 0;
-    border-radius: 6px;
-    background: none;
-    color: var(--ink-2);
-    font: 500 12.5px/1.2 var(--sans);
-    cursor: pointer;
-    transition: background-color 140ms ease;
-  }
-  .bx .vt:hover {
-    background: var(--panel);
-  }
-  .bx .vt:focus-visible {
-    outline: 2px solid var(--ink-3);
-    outline-offset: 1px;
-  }
-  .bx .vt svg {
-    flex: none;
-    color: var(--ink-3);
-    transition: transform 160ms cubic-bezier(0.2, 0, 0, 1);
-  }
-  .bx .vt[aria-expanded='true'] svg {
-    transform: rotate(90deg);
-  }
-  .bx .vlist {
-    color: var(--ink-4);
-    font-weight: 400;
-  }
-  .bx .vt[aria-expanded='true'] .vlist {
-    display: none;
   }
   /* earlier versions sit under their family, joined by a tree line */
   .bx .bt tr.ver td {
@@ -591,14 +551,12 @@ const lastAdded = lastAddedDate ? humanDate(lastAddedDate).replace(/, \d{4}$/, '
   .bx tr.last .tree {
     bottom: 50%;
   }
+  .bx tr.last .tree::after {
+    top: 100%;
+  }
   .bx tr.ver .desc {
     margin-top: 1px;
     font-size: 12.5px;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .bx .vt svg {
-      transition: none;
-    }
   }
   .bx .org {
     font-size: 13.5px;
@@ -670,7 +628,7 @@ const lastAdded = lastAddedDate ? humanDate(lastAddedDate).replace(/, \d{4}$/, '
       display: none;
     }
   }
-  @media (max-width: 1120px) {
+  @media (max-width: 1190px) {
     .bx .bt th:nth-child(9),
     .bx .bt td:nth-child(9),
     .bx .bt th:nth-child(10),
@@ -678,7 +636,7 @@ const lastAdded = lastAddedDate ? humanDate(lastAddedDate).replace(/, \d{4}$/, '
       display: none;
     }
   }
-  /* phones: the model name moves under the mark and score, and the version list folds away */
+  /* phones: the model name moves under the mark and score with room for the version control */
   @media (max-width: 640px) {
     .bx .best {
       flex-wrap: wrap;
@@ -690,9 +648,6 @@ const lastAdded = lastAddedDate ? humanDate(lastAddedDate).replace(/, \d{4}$/, '
       max-width: 120px;
       font-size: 12.5px;
       color: var(--ink-2);
-    }
-    .bx .vlist {
-      display: none;
     }
     .bx .bt th,
     .bx .bt td {
@@ -755,7 +710,7 @@ const lastAdded = lastAddedDate ? humanDate(lastAddedDate).replace(/, \d{4}$/, '
       font-size: 16px;
     }
   }
-  @media (max-width: 900px) {
+  @media (max-width: 1024px) {
     /* the count columns hide here, so their window does too */
     .bx [data-view-only] {
       display: none;
@@ -792,5 +747,24 @@ const lastAdded = lastAddedDate ? humanDate(lastAddedDate).replace(/, \d{4}$/, '
   }
   .ki-mark.fixed {
     color: var(--ink-4);
+  }
+  /* On small phones the Status filter still covers this column. */
+  @media (max-width: 490px) {
+    .bx .bt th:nth-child(5),
+    .bx .bt td:nth-child(5) {
+      display: none;
+    }
+    .bx .bt {
+      table-layout: fixed;
+    }
+    .bx .bt th:first-child {
+      width: 60%;
+    }
+    .bx .bt .best-c {
+      min-width: 0;
+    }
+    .bx .bt .bm {
+      max-width: 100%;
+    }
   }
 </style>
