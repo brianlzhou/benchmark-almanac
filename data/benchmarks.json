@@ -100034,6 +100034,39 @@
     "note": "Among 11 published entries in the Almanac, GPT-4 (snapshot unspecified) had the highest overall score (85.9). On “Interdisciplinary Domain”, Claude 2 scored 91.2 and GPT-4 (snapshot unspecified) scored 89.5."
   },
   {
+    "id": "dr-bench-deep-research",
+    "name": "Dr. Bench (Shanghai AI Lab)",
+    "category": "tool-use",
+    "subcategory": "tools-deep-research",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Agents research 214 English prompts and write reports with citations. GPT-4o judges each report against expert rubrics. The score also accounts for topical focus and matches to trusted sources.",
+    "org": "Shanghai Artificial Intelligence Laboratory and university collaborators",
+    "released": "2025-10-02",
+    "links": {
+      "paper": "https://arxiv.org/abs/2510.02190",
+      "repo": "https://github.com/EVIGBYEN/DrBench",
+      "dataset": "https://github.com/EVIGBYEN/DrBench/blob/main/DrBench.jsonl"
+    },
+    "access": "public",
+    "note": "The paper compares five deep research systems, Kimi K2 and seven models with web search. It reports scores for ten domains and leaves three prompts unclassified.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "IntegratedScore",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2510.02190",
+      "https://arxiv.org/html/2510.02190v2#S4.T1",
+      "https://arxiv.org/html/2510.02190v2#S5.SS1",
+      "https://arxiv.org/html/2510.02190v2#A1.T4",
+      "https://arxiv.org/html/2510.02190v2#A5.T5",
+      "https://github.com/EVIGBYEN/DrBench/blob/main/DrBench.jsonl"
+    ],
+    "added": "2026-12-21",
+    "productScope": "mixed"
+  },
+  {
     "id": "dr-spider",
     "name": "Dr.Spider",
     "category": "coding",
@@ -115382,6 +115415,43 @@
       "https://elainezhao92.github.io/ESGAgent-webpage"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "esgenius",
+    "name": "ESGenius",
+    "category": "domain-legal-finance-medical",
+    "subcategory": "domain-finance",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "Models answer 1,136 English multiple-choice questions about environmental, social and governance (ESG) standards. Topics include carbon accounting, workplace safety and board independence. Experts checked the questions against passages from 231 documents.",
+    "org": "Alibaba-NTU Global e-Sustainability CorpLab and Alibaba Group",
+    "released": "2025-06-02",
+    "links": {
+      "paper": "https://arxiv.org/abs/2506.01646",
+      "site": "https://angel-ntu.github.io/ESGenius/",
+      "repo": "https://github.com/ANGEL-NTU/ESGenius",
+      "dataset": "https://huggingface.co/datasets/cy0307/ESGenius",
+      "leaderboard": "https://arxiv.org/html/2506.01646v2#A3.T2"
+    },
+    "access": "public",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Zero-shot exact-match accuracy",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2506.01646v2#S4",
+      "https://arxiv.org/html/2506.01646v2#A3.T2",
+      "https://arxiv.org/html/2506.01646v2#A3.F3",
+      "https://arxiv.org/html/2506.01646v2#S4.SS2.SSS2",
+      "https://arxiv.org/html/2506.01646v2#S4.SS2.SSS5",
+      "https://arxiv.org/html/2506.01646v2#A1.SS1.SSS0.Px5",
+      "https://arxiv.org/abs/2506.01646",
+      "https://github.com/ANGEL-NTU/ESGenius",
+      "https://huggingface.co/datasets/cy0307/ESGenius"
+    ],
+    "note": "The authors used Qwen Max to generate candidate questions and screen for difficulty. They tested 50 models without reference material. For 43 models, they also supplied each question’s supporting passage and reported the relative change in accuracy. Section 4.2.2 calls 83.36% the highest accuracy with passages. Table 2 and Section 4.2.5 give Gemma 3 12B Instruct 83.80%.",
+    "added": "2026-12-21"
   },
   {
     "id": "esi-bench",
