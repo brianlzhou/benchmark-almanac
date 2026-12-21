@@ -4,7 +4,7 @@
 // cost is US dollars per task, tokens is output tokens per task, and steps is agent steps per task.
 import type { Leaderboard } from './types.ts';
 import { num, tables } from '../lib/html.ts';
-import { fetchText } from '../lib/util.ts';
+import { checkedWayback } from '../lib/boards/checked-wayback.ts';
 
 const SNAPSHOT = '20260909171121';
 const URL = `https://web.archive.org/web/${SNAPSHOT}/https://cursor.com/cursorbench`;
@@ -14,6 +14,7 @@ const board: Leaderboard = {
   benchmark: 'cursorbench-3-2',
   url: URL,
   feed: FEED,
+  headline: 'The Internet Archive captured this edition on September 9, 2026. Later checks verify the same results.',
   terms: "Cursor's robots.txt allows the leaderboard. Cursor's terms restrict automated extraction. The Internet Archive preserves this public Cursor table and chart, and Benchmark Almanac credits and links Cursor as the source.",
   reference: ['Cursor'],
   stats: { steps: { name: 'Steps per task', unit: 'count', better: 'lower' } },
@@ -23,7 +24,7 @@ const board: Leaderboard = {
     y: { key: 'score', label: 'CursorBench 3.2 score', unit: '%', better: 'higher' },
   },
   async fetch() {
-    const html = await fetchText(FEED);
+    const html = await checkedWayback(FEED, '34fb8ca7760a03c37756f4bc955d93943f853bc34072d2a7b0bd70b81d446c2e');
     if (!/<h1[^>]*>CursorBench 3\.2<\/h1>/.test(html)) throw new Error('Archived CursorBench page is not 3.2');
     const table = tables(html).find((t) => t[0]?.map((c) => c.text).join('|') === '|Model|Score|Cost Cost / task|Tokens Tokens / task|Steps Steps / task');
     if (!table || table.length < 67) throw new Error(`Missing CursorBench 3.2 results: found ${table?.length ?? 0} rows`);

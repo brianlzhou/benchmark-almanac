@@ -3,7 +3,7 @@
 // the last Internet Archive snapshot of the 1.0 board (2025-11-05) and its embedded Next.js RSC leaderboard array.
 // Accuracy and its standard error are stored as percentages (0 to 100). Multi-model rows keep their full model list.
 import type { Leaderboard, LeaderboardRow } from './types.ts';
-import { fetchText } from '../lib/util.ts';
+import { checkedWayback } from '../lib/boards/checked-wayback.ts';
 
 const SNAPSHOT = '20251105134649';
 const URL = 'https://www.tbench.ai/';
@@ -25,6 +25,7 @@ const board: Leaderboard = {
   benchmark: 'terminal-bench',
   url: URL,
   feed: `${FEED} (embedded RSC rows, terminal-bench-core==0.1.1)`,
+  headline: 'The Internet Archive captured this edition on November 5, 2025. Later checks verify the same results.',
   terms: 'Public Terminal-Bench 1.0 leaderboard preserved by the Internet Archive. The Terminal-Bench repository is Apache-2.0.',
   harnesses: 'system',
   reference: ['Terminus 1', 'Terminus 2'],
@@ -34,7 +35,7 @@ const board: Leaderboard = {
     'codex-mini-latest': 'codex-mini-2025-05-16',
   },
   async fetch() {
-    const html = await fetchText(FEED);
+    const html = await checkedWayback(FEED, 'ab6fac23f0a522beed33a6f9adc3a27172a5a3316e0af2f7adb9448d5983883e');
     if (!html.includes('terminal-bench-core==0.1.1')) throw new Error('Archived Terminal-Bench page is not version 1.0');
     const joined = [...html.matchAll(/self\.__next_f\.push\(\[1,"((?:\\.|[^"\\])*)"\]\)/g)]
       .map((m) => JSON.parse(`"${m[1]}"`) as string)
