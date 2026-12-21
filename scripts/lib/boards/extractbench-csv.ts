@@ -115,10 +115,14 @@ function perfect(r: Row, window: string) {
 // The publisher added Mistral 5 Flash and Nano. Blank grounding costs
 // mean unavailable or unpriced. Zero means included (docs/extractbench.md).
 const mistralPro = '65cf3035cb769f92cb934fe48258755139d3c59e2c2e45a82aac268546d7c645';
+// This release adds seven Hy4 records to the Mistral release. The
+// authors leave the overall and charts_and_maps base costs unreported.
+const codeBuddyPro = '64691558a295fecc00df596385083037eb304b4133967c32caf679f1614f83b1';
 const digest = (body: string) => createHash('sha256').update(body).digest('hex');
 
 export function proRows(body: string, parse: Parser): LeaderboardRow[] {
-  const reviewedBlanks = digest(body) === mistralPro;
+  const hash = digest(body);
+  const reviewedBlanks = hash === mistralPro || hash === codeBuddyPro;
   const groups = new Map<string, Map<string, Row>>();
   for (const r of feed(body, parse, timed)) {
     const key = JSON.stringify([r.Provider, r.Category, r.Pipeline, r.Reasoning]);
@@ -144,6 +148,8 @@ export function proRows(body: string, parse: Parser): LeaderboardRow[] {
         if (coverage !== '') for (const k of confidence) number(part, k + '@' + w);
       }
       for (const k of [...costs, 'Latency_S_Per_Doc']) {
+        if (k === 'Cost_Per_Page' && part[k] === '' && hash === codeBuddyPro &&
+            part.Pipeline === 'codebuddy_extract_hy4_evidence' && ['all', 'charts_and_maps'].includes(part.Challenge)) continue;
         if (k === 'Grounding_Added_Cost_Per_Page' && part[k] === '' && reviewedBlanks) continue;
         if (k === 'Cost_Per_Page' || k === 'Grounding_Added_Cost_Per_Page' || part[k] !== '') number(part, k);
       }
@@ -205,7 +211,7 @@ export function reviewedProRows(body: string, parse: Parser): LeaderboardRow[] {
   // Accept only the reviewed post-withdrawal snapshots. The earlier timed results
   // remain in the separate dated table, including the original CodeBuddy run.
   const hash = digest(body);
-  const revised = hash === mistralPro || hash === '652fe071bb07d504160dd591a63a6bfbb18c938a8b0dedd6c9ef8c6b950f0d54';
+  const revised = hash === codeBuddyPro || hash === mistralPro || hash === '652fe071bb07d504160dd591a63a6bfbb18c938a8b0dedd6c9ef8c6b950f0d54';
   if (revised) {
     check(!rows.some(r => r.harness === 'pi_extract_hy4_vision_evidence') &&
       rows.some(r => r.model === 'PageIndex Page Extract 2 Pro' && r.harness === 'pageindex_page_extract_2_pro' &&

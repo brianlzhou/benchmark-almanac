@@ -17,5 +17,8 @@ jobs:
       - run: npm ci
       # the data check, then astro check for type errors
       - run: npm run check
+        # Astro checks the full catalog. The default 4 GiB heap ran out during type analysis.
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144
       - run: npm test
       - run: npm run build

@@ -2,7 +2,7 @@ import type { Leaderboard } from './types.ts';
 import { paperChartRows } from '../lib/boards/arxiv-throttled.ts';
 import { completePaperScores, type PaperComponents } from '../lib/boards/complete-paper-scores.ts';
 
-// Table 2 — HTML anchor Sx5.T2 at https://arxiv.org/html/2508.20973, 'Model performance under target planning and dialogue guidance'
+// Table 2 — HTML anchor Sx5.T2 at https://arxiv.org/html/2508.20973v1, 'Model performance under target planning and dialogue guidance'
 const rows: PaperComponents[] = [
   {
     model: 'Qwen2.5-7B-Instruct',
@@ -568,8 +568,8 @@ const rows: PaperComponents[] = [
 
 const board: Leaderboard = {
   benchmark: 'proactiveeval',
-  url: 'https://arxiv.org/abs/2508.20973',
-  feed: 'https://arxiv.org/html/2508.20973',
+  url: 'https://arxiv.org/abs/2508.20973v1',
+  feed: 'https://arxiv.org/html/2508.20973v1',
   terms: 'Results from arXiv:2508.20973.',
   static: 'paper',
   headline:
@@ -605,7 +605,7 @@ const board: Leaderboard = {
   async fetch() {
     return paperChartRows(
       board.feed,
-      'edacba33f7271f28ef86a009942b33d5213703859c95b149f8c376fd2a1ec639',
+      '6aacd4edc8344844a4f2e1881c130f2a826b2f2f0bb7f0210ef2125233e1e16e',
       completePaperScores(rows, { kind: 'mean', keys: ['targetPlanning', 'dialogueGuidance'] }),
     );
   },
