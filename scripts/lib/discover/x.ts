@@ -153,22 +153,67 @@ export function jsonObjects(s: string): unknown[] {
   return out;
 }
 
-/**
- * The launches in Grok's JSON answer, without X links. Grok sometimes leaves out the structured answer, or fills it
- * with an empty placeholder, and writes its answers one after another in the text instead. On 2026-11-23 that broke
- * 11 of 16 runs ("Unexpected non-whitespace character after JSON"), so every answer in the text counts too.
- */
+const hasPost = (l: XLaunch) => typeof l?.name === 'string' && !!l.name.trim() &&
+  !/^(?:pending|placeholder|tbd|unknown|n\/a)$/i.test(l.name.trim()) &&
+  typeof l.post_url === 'string' && /^https:\/\/(?:x|twitter)\.com\/\w+\/status\/\d+(?:[/?#]\S*)?$/.test(l.post_url);
+
+function reportedError(d: Record<string, unknown>) {
+  return (d.is_error !== undefined && d.is_error !== false) || (d.isError !== undefined && d.isError !== false) ||
+    (d.subtype !== undefined && d.subtype !== 'success') || d.success === false || d.ok === false ||
+    Boolean(d.error || d.structuredOutputError) ||
+    (d.errors != null && (!Array.isArray(d.errors) || d.errors.length > 0)) ||
+    [d.stopReason, d.stop_reason, d.status].some(s => s != null &&
+      (typeof s !== 'string' || /error|fail|abort|cancel|truncat|incomplete|timeout|max[_ -]?(tokens|turns)|length|content_filter/i.test(s)));
+}
+
+/** A zero exit code can still carry a provider error. Only a complete answer can retire a search.
+ * Older CLI versions sometimes supplied the answer in text alone. An explicit structured result wins. */
+function coverageError(stdout: string): string | undefined {
+  const invalid = 'invalid Grok answer';
+  try {
+    const d = JSON.parse(stdout);
+    if (!d || typeof d !== 'object' || Array.isArray(d)) return invalid;
+    if (d.text !== undefined && typeof d.text !== 'string') return invalid;
+    if (d.type !== undefined && d.type !== 'result') return invalid;
+    if (reportedError(d)) return 'Grok reported an error';
+    const answer = Object.hasOwn(d, 'structuredOutput') ? d.structuredOutput : JSON.parse(d.text);
+    if (!Array.isArray(answer?.launches) || reportedError(answer)) return invalid;
+    for (const l of answer.launches) {
+      if (!hasPost(l) || typeof l.date !== 'string' || !l.date.trim() ||
+          !Array.isArray(l.links) || !l.links.every((s: unknown) => typeof s === 'string') ||
+          (l.org !== undefined && typeof l.org !== 'string') ||
+          (l.summary !== undefined && typeof l.summary !== 'string') ||
+          (l.likes !== undefined && !Number.isInteger(l.likes))) return invalid;
+    }
+  } catch {
+    return invalid;
+  }
+}
+
+/** On 2026-11-23 Grok wrote several answers in the text, sometimes followed by a broken one.
+ * Keep links from earlier attempts even on failure. Each lead still needs independent verification. */
 export function xLaunches(stdout: string): XLaunch[] {
-  const d = (jsonObjects(stdout).at(-1) ?? {}) as { structuredOutput?: { launches?: XLaunch[] }; text?: string };
-  const answers = [d.structuredOutput, ...jsonObjects(d.text ?? '')] as ({ launches?: XLaunch[] } | undefined)[];
   const byPost = new Map<string, XLaunch>();
-  for (const a of answers)
-    for (const l of Array.isArray(a?.launches) ? a.launches : [])
-      if (typeof l?.name === 'string' && l.name.trim() && typeof l.post_url === 'string' && /^https:\/\/(?:x|twitter)\.com\/\w+\/status\/\d+/.test(l.post_url))
-        byPost.set(l.post_url, {
-          ...l,
-          links: [...new Set((Array.isArray(l.links) ? l.links : []).filter(projectLink))],
-        });
+  for (const d of jsonObjects(stdout) as { structuredOutput?: unknown; text?: unknown }[]) {
+    const text = typeof d.text === 'string' ? d.text : '';
+    const answers = [d.structuredOutput, ...jsonObjects(text)] as ({ launches?: XLaunch[] } | undefined)[];
+    for (const a of answers) for (const l of Array.isArray(a?.launches) ? a.launches : []) {
+      if (!hasPost(l)) continue;
+      const id = l.post_url + ' ' + key(l.name);
+      const previous = byPost.get(id);
+      const links = (Array.isArray(l.links) ? l.links : []).filter(projectLink);
+      byPost.set(id, {
+        ...previous,
+        name: l.name,
+        post_url: l.post_url,
+        links: [...new Set([...(previous?.links ?? []), ...links])],
+        date: typeof l.date === 'string' && l.date ? l.date : (previous?.date ?? ''),
+        ...(typeof l.org === 'string' && l.org ? { org: l.org } : {}),
+        ...(typeof l.summary === 'string' && l.summary ? { summary: l.summary } : {}),
+        ...(Number.isInteger(l.likes) ? { likes: l.likes } : {}),
+      });
+    }
+  }
   return [...byPost.values()];
 }
 
@@ -212,8 +257,7 @@ export async function xGrok(r: Reader) {
     r.note('Grok Build is not installed here, so X was not searched');
     return;
   }
-  const started = Date.now();
-  const ask = async ({ day, part }: XSlice): Promise<XLaunch[]> => {
+  return scanX(r, async ({ day, part }) => {
     // an empty folder, so Grok has no project files or rules to read
     const dir = mkdtempSync(join(tmpdir(), 'grok-x-'));
     try {
@@ -237,12 +281,15 @@ export async function xGrok(r: Reader) {
         ],
         { cwd: dir, signal: r.signal, timeout: RUN_SECONDS * 1000, maxBuffer: 32 * 1024 * 1024 },
       );
-      return xLaunches(stdout);
+      return stdout;
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
-  };
+  });
+}
 
+export async function scanX(r: Reader, ask: (slice: XSlice) => Promise<string>) {
+  const started = Date.now();
   // Only finished days (UTC) are searched, so a launch is found the day after its post. Runs an earlier scan
   // finished are skipped, so a scan after a failure makes only the runs that failed. The oldest day goes first,
   // since it leaves the window next.
@@ -252,7 +299,13 @@ export async function xGrok(r: Reader) {
   const got = await pool(slices, AT_ONCE, started + (X_SECONDS - RUN_SECONDS - 180) * 1000, async (s) => {
     const t0 = Date.now();
     try {
-      return await ask(s);
+      const stdout = await ask(s);
+      return { launches: xLaunches(stdout), error: coverageError(stdout) };
+    } catch (e) {
+      // execFile rejects a nonzero exit, but its stdout may include an earlier valid answer.
+      const stdout = (e as { stdout?: unknown })?.stdout;
+      if (typeof stdout !== 'string' || !stdout) throw e;
+      return { launches: xLaunches(stdout), error: why(e) };
     } finally {
       timing.push(`${sliceId(s)} ${Math.round((Date.now() - t0) / 1000)} s`);
     }
@@ -262,18 +315,18 @@ export async function xGrok(r: Reader) {
     const id = sliceId(slices[i]);
     if (!g) failed.push(`${id}: not started in time`);
     else if (g.status === 'rejected') failed.push(`${id}: ${why(g.reason)}`);
+    else if (g.value.error !== undefined) failed.push(`${id}: ${g.value.error}`);
     else done.add(id);
   });
   // a finished run is kept even when another run fails, so the next scan does not repeat it
   seen[DONE] = [...done].sort();
   if (timing.length) r.note(`Grok runs: ${timing.join(', ')}`);
   for (const f of failed) r.note(`failed ${f}`);
-  if (slices.length && failed.length === slices.length) throw new Error(`every X search failed (${failed.length})`);
 
   const seenNames = new Map<string, XLaunch>();
   for (const g of got)
     if (g?.status === 'fulfilled')
-      for (const l of g.value) {
+      for (const l of g.value.launches) {
         const had = seenNames.get(key(l.name));
         if (had) had.links = [...new Set([...had.links, ...l.links])];
         else seenNames.set(key(l.name), l);
@@ -309,5 +362,6 @@ export async function xGrok(r: Reader) {
     );
   }
   // a scan with a failed run is a failed scan, so the maintainer's job tries again, but the finds above still count
+  if (slices.length && failed.length === slices.length) throw new Error(`every X search failed (${failed.length})`);
   if (failed.length) throw new Error(`${failed.length} of ${slices.length} X searches failed`);
 }

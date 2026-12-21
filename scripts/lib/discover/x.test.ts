@@ -1,7 +1,8 @@
 // Tests for reading Grok's X search answer: run with `npm test`.
-import { test } from 'node:test';
+import { test, type TestContext } from 'node:test';
 import assert from 'node:assert/strict';
-import { X_SEARCHES, postLinks, verifiedLaunchLinks, xLaunches, xPrompt, xSlices } from './x.ts';
+import { FROM, TODAY, makeReader, seen } from './core.ts';
+import { scanX, sliceId, type XPart, X_SEARCHES, postLinks, verifiedLaunchLinks, xLaunches, xPrompt, xSlices } from './x.ts';
 
 test('makes one run for each part and day, newest first, and skips the runs an earlier scan finished', () => {
   const got = xSlices('2026-11-20', '2026-11-22', ['2026-11-21 launches']);
@@ -74,4 +75,108 @@ test('X leads require matching visible evidence without mirror reads, redirects 
   assert.deepEqual(requested, ['https://example.org/fail', 'https://example.org/script', 'https://example.org/real']);
   assert.deepEqual(await verifiedLaunchLinks(reader, { ...launch, links: [] }), []);
   assert.deepEqual(await verifiedLaunchLinks(reader, { ...launch, name: 'Other Bench' }), []);
+});
+
+const empty = JSON.stringify({ launches: [] });
+const project = 'https://example.org/frozen';
+const lead = { name: 'Fixture Bench', post_url: 'https://x.com/lab/status/123', links: [project], date: '2026-12-20' };
+const placeholder = { name: 'pending', post_url: '', links: [], date: '' };
+const envelope = (launches: unknown[], extra = {}) =>
+  JSON.stringify({ type: 'result', subtype: 'success', is_error: false, structuredOutput: { launches }, ...extra });
+
+// Leave just the specified searches due. The provider and all evidence reads stay local.
+function fixture(t: TestContext, due: XPart[]) {
+  const previous = seen.xSlices;
+  const last = new Date(Date.parse(TODAY) - 86_400_000).toISOString().slice(0, 10);
+  const all = xSlices(FROM, last);
+  seen.xSlices = all.filter(s => s.day !== last || !due.includes(s.part)).map(sliceId);
+  const reader = makeReader('x', new AbortController().signal);
+  t.after(() => {
+    reader.close(false);
+    if (previous) seen.xSlices = previous;
+    else delete seen.xSlices;
+  });
+  const requests: string[] = [];
+  const leads: string[] = [];
+  reader.text = async (url, options) => {
+    requests.push(url);
+    return url === project && options?.redirect === 'error' ? '<h1>Fixture Bench</h1>' : '<p>Unrelated text</p>';
+  };
+  reader.add = c => { leads.push(c.url); };
+  const remaining = () => xSlices(FROM, last, seen.xSlices).map(s => s.part).sort();
+  return { reader, requests, leads, remaining };
+}
+
+test('X retries only failed searches, including zero-exit errors and malformed answers', async t => {
+  const { reader, remaining, leads } = fixture(t, ['fields', 'launches', 'names', 'releases', 'bench']);
+  const answers = {
+    fields: envelope([], { is_error: true, subtype: 'error_max_structured_output_retries', text: empty + empty }),
+    launches: envelope([placeholder]),
+    names: envelope([], { structuredOutput: null, text: empty }),
+    releases: envelope([]),
+    bench: JSON.stringify({ text: empty }),
+  };
+  await assert.rejects(scanX(reader, async s => answers[s.part]), /3 of 5 X searches failed/);
+  assert.deepEqual(remaining(), ['fields', 'launches', 'names']);
+  assert.deepEqual(leads, []);
+  const retried: string[] = [];
+  await scanX(reader, async s => { retried.push(s.part); return envelope([]); });
+  assert.deepEqual(retried.sort(), ['fields', 'launches', 'names']);
+  assert.deepEqual(remaining(), []);
+});
+
+test('X keeps a search due after a provider error, a malformed envelope or a bad launch row', async t => {
+  const { reader, remaining } = fixture(t, ['bench']);
+  for (const answer of [
+    '', 'not JSON', '{}', 'null', '[]', envelope([]) + '{', envelope([]) + envelope([]),
+    JSON.stringify({ text: empty + empty }), JSON.stringify({ text: 'pending' }),
+    envelope([], { is_error: true }), envelope([], { subtype: 'error_max_turns' }),
+    envelope([], { is_error: 0 }), envelope([], { errors: {} }), envelope([], { text: {} }),
+    envelope([], { stopReason: 'max_tokens' }), envelope([], { stop_reason: 'length' }),
+    envelope([], { type: 'error' }), envelope([], { status: 'failed' }), envelope([], { error: 'failed' }),
+    envelope([], { structuredOutput: { error: 'failed', launches: [] } }),
+    envelope([], { structuredOutputError: 'invalid JSON' }), envelope([], { errors: ['failed'] }),
+    envelope([], { structuredOutput: {}, text: empty }), envelope([], { structuredOutput: { launches: {} } }),
+    envelope([null]), envelope([{ ...lead, name: 'pending' }]), envelope([{ ...lead, date: '' }]),
+    envelope([{ ...lead, post_url: lead.post_url + 'abc' }]), envelope([{ ...lead, links: [null] }]),
+    envelope([{ ...lead, summary: {} }]),
+  ]) {
+    await assert.rejects(scanX(reader, async () => answer), /every X search failed/);
+    assert.deepEqual(remaining(), ['bench']);
+  }
+});
+
+test('X verifies partial leads before reporting failure even when no search finished', async t => {
+  const { reader, remaining, leads, requests } = fixture(t, ['fields']);
+  const earlier = JSON.stringify({ launches: [{ ...lead, links: [project + '-other', project, 'https://t.co/a'] }] });
+  const retry = JSON.stringify({ launches: [{ ...lead, links: [] }, placeholder] });
+  const failed = JSON.stringify({ text: earlier + retry + '{"launches":[', structuredOutput: null, is_error: true });
+  await assert.rejects(scanX(reader, async () => failed), /every X search failed/);
+  assert.deepEqual(remaining(), ['fields']);
+  assert.deepEqual(requests, [project + '-other', project]);
+  assert.deepEqual(leads, [project]);
+  await assert.rejects(scanX(reader, async () => { throw Object.assign(new Error('exit 1'), { stdout: envelope([lead]) }); }),
+    /every X search failed/);
+  assert.deepEqual(remaining(), ['fields']);
+  assert.deepEqual(leads, [project, project]);
+  await scanX(reader, async () => envelope([lead]));
+  assert.deepEqual(remaining(), []);
+  assert.deepEqual(leads, [project, project, project]);
+});
+
+test('X keeps independent launches and links from earlier attempts without retiring incomplete searches', async t => {
+  const { reader, remaining, leads } = fixture(t, ['names']);
+  const other = { ...lead, name: 'Other Bench', links: [project + '-other'] };
+  const multiple = envelope([lead]) + envelope([other]);
+  assert.deepEqual(xLaunches(multiple), [lead, other]);
+  const updated = { ...lead, links: [project + '-new'], org: 'Fixture Lab' };
+  assert.deepEqual(xLaunches(envelope([lead]) + envelope([updated])), [{ ...updated, links: [project, ...updated.links] }]);
+  await assert.rejects(scanX(reader, async () => multiple), /every X search failed/);
+  await assert.rejects(scanX(reader, async () => envelope([placeholder, lead])), /every X search failed/);
+  assert.deepEqual(remaining(), ['names']);
+  assert.deepEqual(leads, [project, project]);
+  // A clean structured result is authoritative even if the text records an earlier attempt.
+  await scanX(reader, async () => envelope([], { errors: [], text: JSON.stringify({ launches: [lead] }) }));
+  assert.deepEqual(remaining(), []);
+  assert.deepEqual(leads, [project, project, project]);
 });
