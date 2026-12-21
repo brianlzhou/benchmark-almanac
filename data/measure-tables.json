@@ -675462,6 +675462,74 @@
       ]
     }
   ],
+  "historical-systems-bugs": [
+    {
+      "key": "interim-attempts",
+      "title": "Graded attempts by task",
+      "source": "https://hub.harborframework.com/orgs/morris-biotech/datasets/historical-systems-bugs/2/readme",
+      "locator": "Revision 2 README, Difficulty table, Linux and Unikraft rows. Revision 1 prints the same counts.",
+      "retrieved": "2026-12-21",
+      "condition": "The authors ran Full-KV Qwen3.8-27B with OpenCode 1.18.35 at maximum reasoning effort. Each row counts graded attempts for one task.",
+      "note": "The text says 12 attempts per task, but the Linux row lists 21 graded attempts. The grading revision remains unclear. Outcome counts can overlap.",
+      "descriptive": true,
+      "columns": [
+        {
+          "name": "Attempts graded",
+          "definition": "The authors graded this many attempts on the task.",
+          "unit": "attempts",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Passed",
+          "definition": "The authors counted this many attempts as passes.",
+          "unit": "attempts",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Some target case passed",
+          "definition": "This many attempts passed at least one target case.",
+          "unit": "attempts",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "An existing case broken",
+          "definition": "This many attempts broke at least one existing case.",
+          "unit": "attempts",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen3.8-27B",
+          "model": "qwen-3-8-27b",
+          "harnessId": "opencode",
+          "setting": "Linux, OpenCode 1.18.35, Full-KV, maximum reasoning effort",
+          "values": [
+            21,
+            3,
+            10,
+            4
+          ]
+        },
+        {
+          "label": "Qwen3.8-27B",
+          "model": "qwen-3-8-27b",
+          "harnessId": "opencode",
+          "setting": "Unikraft, OpenCode 1.18.35, Full-KV, maximum reasoning effort",
+          "values": [
+            12,
+            2,
+            4,
+            2
+          ]
+        }
+      ]
+    }
+  ],
   "hle-diamond": [
     {
       "key": "cais-hle-diamond",
