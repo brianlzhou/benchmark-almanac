@@ -1,22 +1,23 @@
 ---
-import { reportAdditions } from '../lib/card-citations.ts';
-import { qlink } from '../lib/qlink.ts';
+import { reportAdditions, compareCitations } from '../lib/card-citations.ts';
+import CardResults from '../components/CardResults.astro';
+import CardComparison from '../components/CardComparison.astro';
+import type { Card } from '../lib/types.ts';
 import Base from '../layouts/Base.astro';
 import AreaShare from '../components/AreaShare.astro';
 import LabMark from '../components/LabMark.astro';
-import { cards, systemCards, harnessById, measureOf, labById, modelById, benchById } from '../lib/data.ts';
+import { cards, systemCards, labById, modelById } from '../lib/data.ts';
 import { SECTION_NAMES, SECTION_ORDER } from '../lib/taxonomy.ts';
-import { fullDate, shortNum, humanDate } from '../lib/format.ts';
+import { fullDate, humanDate } from '../lib/format.ts';
 import { featuredIds } from '../lib/routes.ts';
 
 // what each card added and dropped against the same lab's previous card of the same size
-const prev = new Map<string, string[]>();
+const prev = new Map<string, Card>();
 const rows = cards.map((c) => {
   const k = `${c.lab}|${c.tier === 'small' || c.tier === 'open-weights' ? 'small' : 'big'}`;
-  const names = [...new Set(c.results.map((r) => r.benchmark))];
-  const p = prev.get(k);
-  prev.set(k, names);
-  return { c, added: p ? names.filter((n) => !p.includes(n)) : [], dropped: p ? p.filter((n) => !names.includes(n)) : [], first: !p };
+  const previous = prev.get(k);
+  prev.set(k, c);
+  return { c, ...compareCitations(c, previous) };
 });
 rows.reverse();
 const years = [...new Set(rows.map((r) => r.c.date.slice(0, 4)))];
@@ -29,22 +30,15 @@ const newest = humanDate(cards.reduce((m, c) => (c.date > m ? c.date : m), '')).
 // compared with the last full document and never counts as one.
 const tierOf = new Map(cards.map((c) => [c.model, c.tier === 'small' || c.tier === 'open-weights' ? 'small' : 'big']));
 const cardById = new Map(cards.map((c) => [c.id, c]));
-const prevDoc = new Map<string, string[]>();
-const docDiff = new Map<string, { added: Set<string>; dropped: string[]; first: boolean; addendum: boolean }>();
+const prevDoc = new Map<string, Card>();
+const docDiff = new Map<string, ReturnType<typeof compareCitations>>();
 for (const d of systemCards) {
   const addendum = /addendum/.test(d.doc ?? '');
   const kind = (d.doc ?? 'system card').replace(' addendum', '');
   const size = tierOf.get(d.model) ?? (d.release ? tierOf.get(cardById.get(d.release)?.model ?? '') : undefined) ?? 'big';
   const k = `${d.lab}|${kind}|${size}`;
-  const names = [...new Set(d.results.map((r) => r.benchmark))];
-  const p = prevDoc.get(k);
-  if (!addendum) prevDoc.set(k, names);
-  docDiff.set(d.id, {
-    added: new Set(p ? names.filter((n) => !p.includes(n)) : []),
-    dropped: p && !addendum ? p.filter((n) => !names.includes(n)) : [],
-    first: !p,
-    addendum,
-  });
+  docDiff.set(d.id, compareCitations(d, prevDoc.get(k), addendum));
+  if (!addendum) prevDoc.set(k, d);
 }
 // the longer documents published with each launch post, and what they add to its headline results
 const docsFor = (c: (typeof cards)[number]) => {
@@ -62,16 +56,16 @@ const docsFor = (c: (typeof cards)[number]) => {
 };
 ---
 
-<Base title="Model cards" description="Every lab model card we read, what each one reports, and what it added or dropped since the lab's previous card.">
+<Base title="Model cards" description="Every lab model card we read, what each one reports, and how it compares with the lab's previous card.">
   <div class="page">
     <header class="head">
       <h1>Model cards</h1>
       <p class="lede">
-        We've read {cards.length} launch posts{systemCards.length > 0 && ` and ${systemCards.length} system cards`} from {docLabs} labs, with the newest one posted on {newest}. Each post shows the benchmarks it headlines and what changed since that lab's last one.{systemCards.length > 0 && ' Expand a system card, model card or technical report to see additional benchmarks and results by measure.'}
+        We've read {cards.length} launch posts{systemCards.length > 0 && ` and ${systemCards.length} system cards`} from {docLabs} labs, with the newest one posted on {newest}. Each post lists the benchmarks the lab highlighted at launch.{systemCards.length > 0 && ' Expand a system card, model card or technical report to see additional benchmarks and results by measure.'}
       </p>
       <p class="key">
         <span class="new-dot" aria-hidden="true"></span>
-        A green dot means the benchmark is new since that lab’s last post or document of the same kind, for a model of the same size.
+        A green dot marks a benchmark absent from the lab’s previous document of the same kind and model size group.
       </p>
     </header>
 
@@ -88,7 +82,7 @@ const docsFor = (c: (typeof cards)[number]) => {
           <ol class="cl">
             {rows
               .filter((r) => r.c.date.startsWith(y))
-              .map(({ c, added, dropped, first }) => {
+              .map(({ c, added, dropped, previous }) => {
                 const m = modelById.get(c.model);
                 return (
                   <li id={c.id}>
@@ -104,25 +98,8 @@ const docsFor = (c: (typeof cards)[number]) => {
                           </a>
                         )}
                       </div>
-                      <ul class="chips">
-                        {c.results.map((r) => (
-                          <li class:list={{ add: !first && added.includes(r.benchmark) }}>
-                            <a {...qlink(`/benchmarks/${r.benchmark}/?pool=all`)}>{benchById.get(r.benchmark)?.name}{r.measure && ` · ${measureOf(r.benchmark, r.measure)?.name ?? r.measure}`}</a>
-                            {r.mixedHarnesses ? <span class="muted">Multiple harnesses</span> : r.harnessId && <a href={`/harnesses/${r.harnessId}/#lab-results`}>{harnessById.get(r.harnessId)?.name}</a>}
-                            {r.score != null && <span class="sc">{r.harnessId || r.mixedHarnesses ? r.score : shortNum(r.score)}</span>}
-                          </li>
-                        ))}
-                      </ul>
-                      {dropped.length > 0 && (
-                        <p class="dropped">
-                          Dropped since the last post:{' '}
-                          {dropped.map((b, i) => (
-                            <>
-                              <a href={`/benchmarks/${b}/`}>{benchById.get(b)?.name}</a>{i < dropped.length - 1 ? ', ' : ''}
-                            </>
-                          ))}
-                        </p>
-                      )}
+                      <CardResults results={c.results} added={added} />
+                      <CardComparison previous={previous} omitted={dropped} />
                       {docsFor(c).map(({ d, extra, fresh, diff, groups }) => (
                         <details class="sys">
                           <summary>
@@ -131,7 +108,7 @@ const docsFor = (c: (typeof cards)[number]) => {
                               {d.model !== c.model && `${modelById.get(d.model)?.name ?? d.model}: `}Its {d.doc ?? 'system card'}{extra > 0 && ` adds ${extra} ${extra === 1 ? 'benchmark' : 'benchmarks'}`}
                             </span>
                             {fresh > 0 && <span class="fresh">{fresh} new</span>}
-                            {diff.dropped.length > 0 && <span class="muted">{diff.dropped.length} dropped</span>}
+                            {diff.dropped.length > 0 && <span class="muted">{diff.dropped.length} omitted</span>}
                             <span class="muted">{d.results.length} {d.results.length === 1 ? 'result' : 'results'} in all</span>
                           </summary>
                           <div class="sys-b">
@@ -139,27 +116,10 @@ const docsFor = (c: (typeof cards)[number]) => {
                             {groups.map(([sec, rs]) => (
                               <div class="sec">
                                 <h3>{SECTION_NAMES[sec] ?? sec}</h3>
-                                <ul class="chips">
-                                  {rs.map((r) => (
-                                    <li class:list={{ add: !diff.first && diff.added.has(r.benchmark) }}>
-                                      <a {...qlink(`/benchmarks/${r.benchmark}/?pool=all`)}>{benchById.get(r.benchmark)?.name ?? r.benchmark}{r.measure && ` · ${measureOf(r.benchmark, r.measure)?.name ?? r.measure}`}</a>
-                                      {r.mixedHarnesses ? <span class="muted">Multiple harnesses</span> : r.harnessId && <a href={`/harnesses/${r.harnessId}/#lab-results`}>{harnessById.get(r.harnessId)?.name}</a>}
-                                      {r.score != null && <span class="sc">{r.harnessId || r.mixedHarnesses ? r.score : shortNum(r.score)}</span>}
-                                    </li>
-                                  ))}
-                                </ul>
+                                <CardResults results={rs} added={diff.added} />
                               </div>
                             ))}
-                            {diff.dropped.length > 0 && (
-                              <p class="dropped">
-                                Dropped since the lab’s previous {(d.doc ?? 'system card').replace(' addendum', '')}:{' '}
-                                {diff.dropped.map((b, i) => (
-                                  <>
-                                    <a href={`/benchmarks/${b}/`}>{benchById.get(b)?.name ?? b}</a>{i < diff.dropped.length - 1 ? ', ' : ''}
-                                  </>
-                                ))}
-                              </p>
-                            )}
+                            <CardComparison previous={diff.previous} omitted={diff.dropped} />
                           </div>
                         </details>
                       ))}
@@ -184,7 +144,7 @@ const docsFor = (c: (typeof cards)[number]) => {
   }
   .cl > li {
     display: grid;
-    grid-template-columns: 120px 1fr;
+    grid-template-columns: 120px minmax(0, 1fr);
     gap: 24px;
     scroll-margin-top: 90px;
   }
@@ -204,6 +164,7 @@ const docsFor = (c: (typeof cards)[number]) => {
     font-weight: 500;
   }
   .title a {
+    overflow-wrap: anywhere;
     text-decoration: none;
   }
   .doc {
@@ -213,40 +174,6 @@ const docsFor = (c: (typeof cards)[number]) => {
     text-decoration: underline !important;
     text-decoration-color: var(--ink-4) !important;
   }
-  /* each benchmark sits in its own soft tile, with its score in mono, so long lists stay easy to scan */
-  .chips {
-    list-style: none;
-    padding: 0;
-    margin: 10px 0 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  .chips li {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 6px;
-    min-width: 0;
-    padding: 5px 9px;
-    border-radius: 7px;
-    background: var(--panel);
-    font-size: 13.5px;
-    line-height: 1.3;
-  }
-  .chips a {
-    color: var(--ink);
-    text-decoration: none;
-    overflow-wrap: anywhere;
-  }
-  .chips a:hover {
-    text-decoration: underline;
-  }
-  .chips .sc {
-    font: 400 12px var(--mono);
-    color: var(--ink-3);
-  }
-  /* new since the lab's previous post: a green dot before the name */
-  .chips li.add a::before,
   .new-dot {
     content: '';
     display: inline-block;
@@ -270,19 +197,16 @@ const docsFor = (c: (typeof cards)[number]) => {
     color: var(--status-good);
     font-weight: 500;
   }
-  .dropped {
-    margin-top: 10px;
-    font-size: 13px;
-    color: var(--ink-3);
-  }
   /* a launch post's system card, folded */
   .sys {
     margin-top: 12px;
   }
-  .sys summary {
+  .sys > summary {
     display: inline-flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 8px;
+    gap: 4px 10px;
+    max-width: 100%;
     margin-left: -6px;
     padding: 4px 8px 4px 6px;
     border-radius: 7px;
@@ -293,20 +217,21 @@ const docsFor = (c: (typeof cards)[number]) => {
     list-style: none;
     transition: background-color 140ms ease;
   }
-  .sys summary::-webkit-details-marker {
+  .sys > summary::-webkit-details-marker {
     display: none;
   }
-  .sys summary:hover {
+  .sys > summary:hover {
     background: var(--panel);
   }
-  .sys summary svg {
+  .sys > summary svg {
+    flex: none;
     color: var(--ink-3);
     transition: transform 160ms cubic-bezier(0.2, 0, 0, 1);
   }
-  .sys[open] summary svg {
+  .sys[open] > summary svg {
     transform: rotate(90deg);
   }
-  .sys summary .muted {
+  .sys > summary .muted {
     font-weight: 400;
   }
   .sys-b {
@@ -320,17 +245,27 @@ const docsFor = (c: (typeof cards)[number]) => {
     color: var(--ink-3);
     margin: 0;
   }
-  .sec .chips {
+  .sec :global(.chips) {
     margin-top: 6px;
   }
   @media (prefers-reduced-motion: reduce) {
-    .sys summary svg {
+    .sys > summary svg {
       transition: none;
     }
   }
   @media (max-width: 720px) {
+    .sys > summary {
+      position: relative;
+      padding-left: 24px;
+    }
+    .sys > summary svg {
+      position: absolute;
+      left: 6px;
+      top: 9px;
+    }
+    .sys > summary span:first-of-type { flex-basis: 100%; }
     .cl > li {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 6px;
     }
   }

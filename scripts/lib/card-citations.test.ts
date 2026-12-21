@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { citationsByBenchmark, citationRows, reportAdditions, reportedCount, reportedSection } from '../../src/lib/card-citations.ts';
+import { compareCitations, citationsByBenchmark, citationRows, reportAdditions, reportedCount, reportedSection } from '../../src/lib/card-citations.ts';
 import type { Card } from '../../src/lib/types.ts';
 
 const report: Card = {
@@ -71,4 +71,20 @@ test('only separate measures get the no-overall-score explanation', () => {
   assert.deepEqual(reportedSection(measures, []), { href: '#launch-results', measuresOnly: true });
   assert.deepEqual(reportedSection(measures, headline), { href: '#document-results', measuresOnly: false });
   assert.deepEqual(reportedSection([...measures, ...headline], []), { href: '#launch-results', measuresOnly: false });
+});
+
+test('a comparison names its previous document and counts a benchmark once across runs', () => {
+  const prior = { ...report, results: [report.results[0], report.results[0], report.results[1]] };
+  const run = { benchmark: 'c', score: 0, unit: '%' };
+  const current = { ...update, results: [report.results[1], run, { ...run, harnessId: 'other' }] };
+  const diff = compareCitations(current, prior);
+  assert.equal(diff.previous, prior);
+  assert.deepEqual([...diff.added], ['c']);
+  assert.deepEqual(diff.dropped, ['a']);
+  assert.deepEqual(compareCitations(current, prior, true).dropped, []);
+  assert.deepEqual([...compareCitations(current, prior, true).added], ['c']);
+  const first = compareCitations(current);
+  assert.equal(first.previous, undefined);
+  assert.equal(first.added.size, 0);
+  assert.deepEqual(first.dropped, []);
 });

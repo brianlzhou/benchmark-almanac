@@ -55,3 +55,12 @@ export function reportAdditions(launch: readonly CardResult[], report: readonly 
   const shown = report.filter((r) => extraIds.has(r.benchmark) || measured.has(r.benchmark));
   return { extraIds, shown };
 }
+
+/** Count distinct benchmarks across settings. An addendum only covers changes. */
+export function compareCitations(card: Card, previous?: Card, addendum = false) {
+  const now = new Set(card.results.map(r => r.benchmark));
+  const prior = new Set(previous?.results.map(r => r.benchmark));
+  const added = new Set(previous ? [...now].filter(id => !prior.has(id)) : []);
+  const dropped = addendum ? [] : [...prior].filter(id => !now.has(id));
+  return { previous, added, dropped };
+}
