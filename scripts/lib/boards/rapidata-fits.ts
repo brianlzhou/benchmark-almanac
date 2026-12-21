@@ -3,6 +3,7 @@
 import { createHash } from 'node:crypto';
 import { isDeepStrictEqual } from 'node:util';
 import type { BoardStat, Leaderboard, LeaderboardRow } from '../../leaderboards/types.ts';
+import { rapidataPreview } from './rapidata-preview.ts';
 import { fetchText } from '../util.ts';
 import { jsonAfter, nextFlight, text } from '../html.ts';
 import {
@@ -19,7 +20,7 @@ export interface FitSpec {
   summary: string;
   unit: Unit;
   refit?: { id: string; name: string };
-  unscored?: [id: string, model: string, lab: string];
+  unscored?: [id: string, model: string, lab: string, cost?: { unit: 'UsdPerMillionTokens'; amountUsd: number }];
   axes: [id: string, name: string, inverse: boolean, weight: number, include: string[], exclude: string[]][];
   // Default price unit unless a price was missing or billed per million tokens.
   participantIdsSha256: string;
@@ -124,6 +125,9 @@ export function readFit(spec: FitSpec, input: unknown, page: string) {
     page.includes('You are viewing an archived release.') === archive, 'unexpected edition');
   const { items, totalResponses } = activeFit(spec, input);
   const ranks = visibleRanks(page, archive);
+  // In the sortable table the logo and the model column both carry
+  // the complete model name. Check both against the same participant.
+  const table = rapidataPreview(page, spec.axes.length !== 1);
   const ids = new Set<string>(), labels = new Map<string, Participant>();
   const rows: LeaderboardRow[] = [], evaluating: string[] = [], preview: string[] = [];
   let responses = 0, wins = 0, matches = 0, last = Infinity, rank = 0;
@@ -137,9 +141,13 @@ export function readFit(spec: FitSpec, input: unknown, page: string) {
         r.licenseType === 'Proprietary'), 'invalid participant or duplicate identity');
     ids.add(id);
     labels.set(name, r);
+    if (spec.unscored && (id === spec.unscored[0] || name === spec.unscored[1])) {
+      check(isDeepStrictEqual(spec.unscored.slice(0, 3), [id, name, lab]), 'changed registered participant');
+    }
     if (score === null) {
-      check(isDeepStrictEqual(spec.unscored, [id, name, lab]) && !r.isEvaluating && r.wins === 0 && totalMatches === 0 &&
-        responseCount === 0 && (ci as unknown) === '$undefined' && cost === null, 'unexpected unscored participant');
+      check(isDeepStrictEqual(spec.unscored?.slice(0, 3), [id, name, lab]) && !r.isEvaluating && r.wins === 0 && totalMatches === 0 &&
+        responseCount === 0 && (ci as unknown) === '$undefined' && isDeepStrictEqual(cost, spec.unscored?.[3] ?? null),
+        'unexpected unscored participant');
       registration = name;
       continue;
     }
@@ -172,7 +180,7 @@ export function readFit(spec: FitSpec, input: unknown, page: string) {
     const open = r.licenseType === null ? undefined : r.licenseType === 'OpenSource';
     if (preview.length < 12) {
       check(Math.round(ci.lowerOffset) === Math.round(ci.upperOffset), 'ambiguous display interval');
-      const shown = [name, ...(open ? ['Open Weights'] : []), lab, displayed, '±' + Math.round(ci.lowerOffset), '—'];
+      const shown = [name, ...(table.logo ? [name] : []), ...(open ? ['Open Weights'] : []), lab, displayed, '±' + Math.round(ci.lowerOffset), '—'];
       preview.push((archive ? '' : published + ' ') + shown.join(' '));
     }
     const row = {
@@ -196,12 +204,10 @@ export function readFit(spec: FitSpec, input: unknown, page: string) {
   check(ranks.size === rows.length && rows.length >= spec.previous.length, 'incomplete model selector');
   // Use the visible table for the first twelve ratings and margins. Read rank
   // numbers from the selector alone when that source agrees with the ratings.
-  const prefix = 'Organization Score 95% CI Interval Responses ' + (spec.axes.length === 1 ? '' : 'Dimensions ');
-  const parts = page.split(prefix);
-  const end = ' Show all ' + rows.length + ' models';
-  check(parts.length === 2 && parts[1].includes(end), 'missing table preview');
-  const visible = parts[1].split(end)[0].split(' — ').map((value, i, all) => {
+  check(table.count === rows.length, 'wrong preview count');
+  const visible = table.text.split(' — ').map((value, i, all) => {
     const entry = i === all.length - 1 ? value : value + ' —';
+    check(/^\d+ /.test(entry), 'missing preview rank');
     return archive ? entry.replace(/^\d+ /, '') : entry;
   });
   check(isDeepStrictEqual(visible, preview), 'visible ratings disagree');
