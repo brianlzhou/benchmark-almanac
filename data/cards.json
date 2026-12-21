@@ -66528,5 +66528,94 @@
         "measure": "no-tools-unspecified"
       }
     ]
+  },
+  {
+    "id": "meta-muse-voice-transcribe-1-0-2026-09-01",
+    "lab": "meta",
+    "model": "muse-voice-transcribe-1-0",
+    "date": "2026-09-01",
+    "title": "Introducing Muse Voice Transcribe",
+    "url": "https://research.meta.ai/blog/introducing-muse-voice-transcribe",
+    "notes": "Meta reports the word error rate for the final transcript from streaming audio. The separate 17.5% diarization error rate averages AMI-IHM, AMI-SDM and VoxConverse.",
+    "results": [
+      {
+        "benchmark": "aa-wer",
+        "score": 3.1,
+        "unit": "%",
+        "as_written": "Artificial Analysis streaming word error rate, final transcription"
+      }
+    ],
+    "tier": "small"
+  },
+  {
+    "id": "nace-ai-drex-max-v2-2026-12-11",
+    "lab": "nace-ai",
+    "model": "drex-max-v2",
+    "date": "2026-12-11",
+    "title": "Introducing Drex Max v2: our strongest decision model",
+    "url": "https://www.nace.ai/blog/drex-max-v2",
+    "notes": "Nace.AI reports the public Decision Index. Its chance correction gives random guesses a score of zero. Version 0.4 retains the public 0.3 suite and uses private tests for the Full score. The table reports a separate HLE result without identifying the question set.",
+    "results": [
+      {
+        "benchmark": "decision-index-v0-3",
+        "score": 71.8,
+        "unit": "index",
+        "as_written": "Decision Index (public), chance-corrected skill"
+      },
+      {
+        "benchmark": "jevbench",
+        "score": 93.5,
+        "unit": "%",
+        "as_written": "JevBench"
+      },
+      {
+        "benchmark": "mmlu-pro",
+        "score": 77.7,
+        "unit": "%",
+        "as_written": "MMLU-Pro"
+      },
+      {
+        "benchmark": "arc-challenge",
+        "score": 97.9,
+        "unit": "%",
+        "as_written": "ARC-Challenge"
+      },
+      {
+        "benchmark": "arc-easy",
+        "score": 99.2,
+        "unit": "%",
+        "as_written": "ARC-Easy"
+      },
+      {
+        "benchmark": "hellaswag",
+        "score": 98.2,
+        "unit": "%",
+        "as_written": "HellaSwag"
+      },
+      {
+        "benchmark": "when2call",
+        "score": 91.8,
+        "unit": "%",
+        "as_written": "When2Call"
+      }
+    ]
+  },
+  {
+    "id": "tu-darmstadt-gps-vla-1x-2026-12-11",
+    "lab": "tu-darmstadt",
+    "model": "gps-vla-1x",
+    "date": "2026-12-11",
+    "title": "GPS-VLA: Grounded Perceptual and Symbolic Memory for Vision-Language-Action Models",
+    "url": "https://huggingface.co/manasmishra/GPS-VLA",
+    "tier": "open-weights",
+    "notes": "The authors trained this checkpoint on 1,600 official demonstrations. They evaluated multiple checkpoints on the test split during development. RoboMME lists their 2.2× checkpoint separately for reference because test failures guided the choice of additional training data.",
+    "results": [
+      {
+        "benchmark": "robomme",
+        "score": 77.7,
+        "unit": "%",
+        "as_written": "RoboMME test, 3 seeds, 77.7 ± 0.3, gps_vla_1x/119999"
+      }
+    ]
   }
 ]

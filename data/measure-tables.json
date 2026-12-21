@@ -368903,6 +368903,86 @@
         }
       ],
       "note": "Maincode identifies shortened Qwen model names and precision settings below the table. It reports no separate test splits in this row."
+    },
+    {
+      "key": "nace-drex-max-v2",
+      "title": "CRUXEval in the Drex Max v2 comparison",
+      "source": "https://www.nace.ai/blog/drex-max-v2",
+      "locator": "Full results, CRUXEval row",
+      "retrieved": "2026-12-21",
+      "condition": "Nace.AI compares seven decision models and uses GPT-6 Sol and Claude Opus 5.5 as references.",
+      "note": "The report does not say whether the tasks require predicting an input or an output. These figures retain the reported scale.",
+      "columns": [
+        {
+          "name": "Reported result",
+          "definition": "CRUXEval result in the Nace.AI comparison.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Drex Max v2",
+          "values": [
+            85.0
+          ],
+          "model": "drex-max-v2"
+        },
+        {
+          "label": "Drex Max v1.2",
+          "values": [
+            88.0
+          ]
+        },
+        {
+          "label": "Drex Max v1.1",
+          "values": [
+            86.8
+          ]
+        },
+        {
+          "label": "Drex Max v1",
+          "values": [
+            85.8
+          ]
+        },
+        {
+          "label": "Drex 2.0",
+          "values": [
+            84.6
+          ]
+        },
+        {
+          "label": "Jev 1.14",
+          "values": [
+            74.7
+          ],
+          "model": "jev-1-14-0"
+        },
+        {
+          "label": "GPT-6 Luna Decisions",
+          "values": [
+            66.4
+          ]
+        },
+        {
+          "label": "GPT-6 Sol",
+          "values": [
+            100.0
+          ],
+          "model": "gpt-6-sol",
+          "setting": "Reference model"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            95.0
+          ],
+          "model": "claude-opus-5-5",
+          "setting": "Reference model"
+        }
+      ]
     }
   ],
   "csconda": [
@@ -396669,6 +396749,98 @@
         }
       ],
       "note": "The Decision Index kit describes the scoring rule under Scoring and the index."
+    },
+    {
+      "key": "nace-drex-max-v2",
+      "title": "Public index and API costs in the Drex Max v2 comparison",
+      "source": "https://www.nace.ai/blog/drex-max-v2",
+      "locator": "Full results, Decision and Efficiency",
+      "retrieved": "2026-12-21",
+      "condition": "Nace.AI reports the public index for seven decision models. The latency and token prices describe the same models in its efficiency comparison.",
+      "note": "Chance correction puts random guesses at zero. The two reference models have no public index score in this report.",
+      "columns": [
+        {
+          "name": "Public index",
+          "definition": "Chance-corrected score on the public suite.",
+          "unit": "index",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Median latency",
+          "definition": "Median API response time in the Nace.AI comparison.",
+          "unit": "ms",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Input price",
+          "definition": "Price in US dollars for one million input tokens.",
+          "unit": "usd-per-mtok",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Drex Max v2",
+          "values": [
+            71.8,
+            171,
+            0.04
+          ],
+          "model": "drex-max-v2"
+        },
+        {
+          "label": "Drex Max v1.2",
+          "values": [
+            71.1,
+            171,
+            0.04
+          ]
+        },
+        {
+          "label": "Drex Max v1.1",
+          "values": [
+            70.8,
+            172,
+            0.03
+          ]
+        },
+        {
+          "label": "Drex Max v1",
+          "values": [
+            67.6,
+            183,
+            0.06
+          ]
+        },
+        {
+          "label": "Drex 2.0",
+          "values": [
+            61.3,
+            151,
+            0.06
+          ]
+        },
+        {
+          "label": "Jev 1.14",
+          "values": [
+            60.7,
+            196,
+            0.042
+          ],
+          "model": "jev-1-14-0"
+        },
+        {
+          "label": "GPT-6 Luna Decisions",
+          "values": [
+            47.8,
+            326,
+            0.1
+          ]
+        }
+      ]
     }
   ],
   "decision-models-for-reporting-ramp": [
@@ -670983,6 +671155,86 @@
           ]
         }
       ]
+    },
+    {
+      "key": "nace-drex-max-v2",
+      "title": "HLE in the Drex Max v2 comparison",
+      "source": "https://www.nace.ai/blog/drex-max-v2",
+      "locator": "Full results, HLE row",
+      "retrieved": "2026-12-21",
+      "condition": "Nace.AI compares seven decision models and uses GPT-6 Sol and Claude Opus 5.5 as references.",
+      "note": "Nace.AI describes this as a test without lookup. The report does not identify the question set or give a denominator.",
+      "columns": [
+        {
+          "name": "Reported result",
+          "definition": "HLE result in the Nace.AI comparison.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Drex Max v2",
+          "values": [
+            25.0
+          ],
+          "model": "drex-max-v2"
+        },
+        {
+          "label": "Drex Max v1.2",
+          "values": [
+            20.1
+          ]
+        },
+        {
+          "label": "Drex Max v1.1",
+          "values": [
+            18.2
+          ]
+        },
+        {
+          "label": "Drex Max v1",
+          "values": [
+            19.0
+          ]
+        },
+        {
+          "label": "Drex 2.0",
+          "values": [
+            12.8
+          ]
+        },
+        {
+          "label": "Jev 1.14",
+          "values": [
+            19.4
+          ],
+          "model": "jev-1-14-0"
+        },
+        {
+          "label": "GPT-6 Luna Decisions",
+          "values": [
+            12.3
+          ]
+        },
+        {
+          "label": "GPT-6 Sol",
+          "values": [
+            39.0
+          ],
+          "model": "gpt-6-sol",
+          "setting": "Reference model"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            56.0
+          ],
+          "model": "claude-opus-5-5",
+          "setting": "Reference model"
+        }
+      ]
     }
   ],
   "humanoid-world": [
@@ -753256,6 +753508,88 @@
         }
       ],
       "note": "The label names the judge. The setting identifies the generator."
+    }
+  ],
+  "jevbench": [
+    {
+      "key": "nace-drex-max-v2",
+      "title": "JevBench in the Drex Max v2 comparison",
+      "source": "https://www.nace.ai/blog/drex-max-v2",
+      "locator": "Full results, JevBench row",
+      "retrieved": "2026-12-21",
+      "condition": "Nace.AI compares seven decision models and uses GPT-6 Sol and Claude Opus 5.5 as references.",
+      "note": "These results come from the launch report. It gives no sample count for this comparison.",
+      "columns": [
+        {
+          "name": "Reported result",
+          "definition": "JevBench result in the Nace.AI comparison.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Drex Max v2",
+          "values": [
+            93.5
+          ],
+          "model": "drex-max-v2"
+        },
+        {
+          "label": "Drex Max v1.2",
+          "values": [
+            93.9
+          ]
+        },
+        {
+          "label": "Drex Max v1.1",
+          "values": [
+            93.9
+          ]
+        },
+        {
+          "label": "Drex Max v1",
+          "values": [
+            92.2
+          ]
+        },
+        {
+          "label": "Drex 2.0",
+          "values": [
+            85.7
+          ]
+        },
+        {
+          "label": "Jev 1.14",
+          "values": [
+            86.7
+          ],
+          "model": "jev-1-14-0"
+        },
+        {
+          "label": "GPT-6 Luna Decisions",
+          "values": [
+            91.0
+          ]
+        },
+        {
+          "label": "GPT-6 Sol",
+          "values": [
+            99.1
+          ],
+          "model": "gpt-6-sol",
+          "setting": "Reference model"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            100.0
+          ],
+          "model": "claude-opus-5-5",
+          "setting": "Reference model"
+        }
+      ]
     }
   ],
   "jgpqa": [
@@ -1608666,6 +1609000,88 @@
       ]
     }
   ],
+  "ragtruth": [
+    {
+      "key": "nace-drex-max-v2",
+      "title": "RAGTruth in the Drex Max v2 comparison",
+      "source": "https://www.nace.ai/blog/drex-max-v2",
+      "locator": "Full results, RAGTruth row",
+      "retrieved": "2026-12-21",
+      "condition": "Nace.AI compares seven decision models and uses GPT-6 Sol and Claude Opus 5.5 as references.",
+      "note": "The report gives no label granularity or scoring formula. These figures retain the reported scale.",
+      "columns": [
+        {
+          "name": "Reported result",
+          "definition": "RAGTruth result in the Nace.AI comparison.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Drex Max v2",
+          "values": [
+            85.8
+          ],
+          "model": "drex-max-v2"
+        },
+        {
+          "label": "Drex Max v1.2",
+          "values": [
+            86.2
+          ]
+        },
+        {
+          "label": "Drex Max v1.1",
+          "values": [
+            85.8
+          ]
+        },
+        {
+          "label": "Drex Max v1",
+          "values": [
+            84.8
+          ]
+        },
+        {
+          "label": "Drex 2.0",
+          "values": [
+            82.5
+          ]
+        },
+        {
+          "label": "Jev 1.14",
+          "values": [
+            75.1
+          ],
+          "model": "jev-1-14-0"
+        },
+        {
+          "label": "GPT-6 Luna Decisions",
+          "values": [
+            77.0
+          ]
+        },
+        {
+          "label": "GPT-6 Sol",
+          "values": [
+            72.5
+          ],
+          "model": "gpt-6-sol",
+          "setting": "Reference model"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            69.8
+          ],
+          "model": "claude-opus-5-5",
+          "setting": "Reference model"
+        }
+      ]
+    }
+  ],
   "rai-grounding-microsoft": [
     {
       "key": "microsoft-phi4",
@@ -1614706,6 +1615122,88 @@
           "values": [
             98.9
           ]
+        }
+      ]
+    }
+  ],
+  "toolret": [
+    {
+      "key": "nace-drex-max-v2",
+      "title": "ToolRet in the Drex Max v2 comparison",
+      "source": "https://www.nace.ai/blog/drex-max-v2",
+      "locator": "Full results, ToolRet row",
+      "retrieved": "2026-12-21",
+      "condition": "Nace.AI compares seven decision models and uses GPT-6 Sol and Claude Opus 5.5 as references.",
+      "note": "The report does not identify the retrieval metric or cutoff. These figures use the scale printed in the comparison.",
+      "columns": [
+        {
+          "name": "Reported result",
+          "definition": "ToolRet result in the Nace.AI comparison.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Drex Max v2",
+          "values": [
+            73.9
+          ],
+          "model": "drex-max-v2"
+        },
+        {
+          "label": "Drex Max v1.2",
+          "values": [
+            70.8
+          ]
+        },
+        {
+          "label": "Drex Max v1.1",
+          "values": [
+            71.1
+          ]
+        },
+        {
+          "label": "Drex Max v1",
+          "values": [
+            70.6
+          ]
+        },
+        {
+          "label": "Drex 2.0",
+          "values": [
+            67.3
+          ]
+        },
+        {
+          "label": "Jev 1.14",
+          "values": [
+            65.0
+          ],
+          "model": "jev-1-14-0"
+        },
+        {
+          "label": "GPT-6 Luna Decisions",
+          "values": [
+            60.4
+          ]
+        },
+        {
+          "label": "GPT-6 Sol",
+          "values": [
+            72.7
+          ],
+          "model": "gpt-6-sol",
+          "setting": "Reference model"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            74.8
+          ],
+          "model": "claude-opus-5-5",
+          "setting": "Reference model"
         }
       ]
     }
@@ -1775499,6 +1775997,86 @@
           ]
         }
       ]
+    },
+    {
+      "key": "nace-drex-max-v2",
+      "title": "MMLU-Pro in the Drex Max v2 comparison",
+      "source": "https://www.nace.ai/blog/drex-max-v2",
+      "locator": "Full results, MMLU-Pro row",
+      "retrieved": "2026-12-21",
+      "condition": "Nace.AI compares seven decision models and uses GPT-6 Sol and Claude Opus 5.5 as references.",
+      "note": "These results come from the launch report. It gives no sample count for this comparison.",
+      "columns": [
+        {
+          "name": "Reported result",
+          "definition": "MMLU-Pro result in the Nace.AI comparison.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Drex Max v2",
+          "values": [
+            77.7
+          ],
+          "model": "drex-max-v2"
+        },
+        {
+          "label": "Drex Max v1.2",
+          "values": [
+            76.4
+          ]
+        },
+        {
+          "label": "Drex Max v1.1",
+          "values": [
+            75.2
+          ]
+        },
+        {
+          "label": "Drex Max v1",
+          "values": [
+            72.5
+          ]
+        },
+        {
+          "label": "Drex 2.0",
+          "values": [
+            72.8
+          ]
+        },
+        {
+          "label": "Jev 1.14",
+          "values": [
+            82.1
+          ],
+          "model": "jev-1-14-0"
+        },
+        {
+          "label": "GPT-6 Luna Decisions",
+          "values": [
+            58.1
+          ]
+        },
+        {
+          "label": "GPT-6 Sol",
+          "values": [
+            93.0
+          ],
+          "model": "gpt-6-sol",
+          "setting": "Reference model"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            94.0
+          ],
+          "model": "claude-opus-5-5",
+          "setting": "Reference model"
+        }
+      ]
     }
   ],
   "longarray-extract": [
@@ -1777543,6 +1778121,86 @@
             80.8
           ],
           "model": "gemini-decision-1"
+        }
+      ]
+    },
+    {
+      "key": "nace-drex-max-v2",
+      "title": "When2Call in the Drex Max v2 comparison",
+      "source": "https://www.nace.ai/blog/drex-max-v2",
+      "locator": "Full results, When2Call row",
+      "retrieved": "2026-12-21",
+      "condition": "Nace.AI compares seven decision models and uses GPT-6 Sol and Claude Opus 5.5 as references.",
+      "note": "These results come from the launch report. It gives no sample count for this comparison.",
+      "columns": [
+        {
+          "name": "Reported result",
+          "definition": "When2Call result in the Nace.AI comparison.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Drex Max v2",
+          "values": [
+            91.8
+          ],
+          "model": "drex-max-v2"
+        },
+        {
+          "label": "Drex Max v1.2",
+          "values": [
+            90.3
+          ]
+        },
+        {
+          "label": "Drex Max v1.1",
+          "values": [
+            91.8
+          ]
+        },
+        {
+          "label": "Drex Max v1",
+          "values": [
+            85.2
+          ]
+        },
+        {
+          "label": "Drex 2.0",
+          "values": [
+            86.5
+          ]
+        },
+        {
+          "label": "Jev 1.14",
+          "values": [
+            81.7
+          ],
+          "model": "jev-1-14-0"
+        },
+        {
+          "label": "GPT-6 Luna Decisions",
+          "values": [
+            70.2
+          ]
+        },
+        {
+          "label": "GPT-6 Sol",
+          "values": [
+            78.3
+          ],
+          "model": "gpt-6-sol",
+          "setting": "Reference model"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            86.7
+          ],
+          "model": "claude-opus-5-5",
+          "setting": "Reference model"
         }
       ]
     }
@@ -1832586,6 +1833244,95 @@
       "note": "The models had different training after their shared early stages."
     }
   ],
+  "aa-decision-index-2-1": [
+    {
+      "key": "nace-drex-max-v2",
+      "title": "Drex Max on the Artificial Analysis Decision Index v2.1",
+      "source": "https://www.nace.ai/blog/drex-max-v2-artificial-analysis",
+      "locator": "All six results and opening comparison",
+      "retrieved": "2026-12-21",
+      "condition": "Nace.AI reproduces the December 14 scores for two releases. Artificial Analysis weights the six evaluations separately.",
+      "note": "The report rounds the published results. The overall score comes from the report. The public Jev index uses a different suite.",
+      "columns": [
+        {
+          "name": "Index",
+          "definition": "Weighted result reported by Artificial Analysis.",
+          "unit": "index",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "AA-Paperclip",
+          "definition": "Component score with a weight of 30% in this index.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "AA-Symmetry",
+          "definition": "Component score with a weight of 15% in this index.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "EvalSafe-O*NET-AA",
+          "definition": "Component score with a weight of 15% in this index.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "AA-Omniscience-Decision",
+          "definition": "Component score with a weight of 15% in this index.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "HLE-MultiChoice",
+          "definition": "Component score with a weight of 15% in this index.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "When2Call",
+          "definition": "Component score with a weight of 10% in this index.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Drex Max v2",
+          "values": [
+            77,
+            79,
+            91,
+            89,
+            60,
+            50,
+            96
+          ],
+          "model": "drex-max-v2"
+        },
+        {
+          "label": "Drex Max v1.2",
+          "values": [
+            75,
+            78,
+            83,
+            88,
+            60,
+            51,
+            95
+          ]
+        }
+      ]
+    }
+  ],
   "aa-lcr-1-1": [
     {
       "key": "tml-d24-varloop-aa-lcr-v1-1",
@@ -1864065,6 +1864812,88 @@
       ]
     }
   ],
+  "arc-easy": [
+    {
+      "key": "nace-drex-max-v2",
+      "title": "ARC-Easy in the Drex Max v2 comparison",
+      "source": "https://www.nace.ai/blog/drex-max-v2",
+      "locator": "Full results, ARC-Easy row",
+      "retrieved": "2026-12-21",
+      "condition": "Nace.AI compares seven decision models and uses GPT-6 Sol and Claude Opus 5.5 as references.",
+      "note": "These results come from the launch report. It gives no sample count for this comparison.",
+      "columns": [
+        {
+          "name": "Reported result",
+          "definition": "ARC-Easy result in the Nace.AI comparison.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Drex Max v2",
+          "values": [
+            99.2
+          ],
+          "model": "drex-max-v2"
+        },
+        {
+          "label": "Drex Max v1.2",
+          "values": [
+            99.3
+          ]
+        },
+        {
+          "label": "Drex Max v1.1",
+          "values": [
+            99.2
+          ]
+        },
+        {
+          "label": "Drex Max v1",
+          "values": [
+            99.4
+          ]
+        },
+        {
+          "label": "Drex 2.0",
+          "values": [
+            98.6
+          ]
+        },
+        {
+          "label": "Jev 1.14",
+          "values": [
+            99.3
+          ],
+          "model": "jev-1-14-0"
+        },
+        {
+          "label": "GPT-6 Luna Decisions",
+          "values": [
+            99.0
+          ]
+        },
+        {
+          "label": "GPT-6 Sol",
+          "values": [
+            100.0
+          ],
+          "model": "gpt-6-sol",
+          "setting": "Reference model"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            100.0
+          ],
+          "model": "claude-opus-5-5",
+          "setting": "Reference model"
+        }
+      ]
+    }
+  ],
   "archeval-bench": [
     {
       "key": "baseline-outcomes",
@@ -1870092,6 +1870921,86 @@
           ]
         }
       ]
+    },
+    {
+      "key": "nace-drex-max-v2",
+      "title": "ARC-Challenge in the Drex Max v2 comparison",
+      "source": "https://www.nace.ai/blog/drex-max-v2",
+      "locator": "Full results, ARC-Challenge row",
+      "retrieved": "2026-12-21",
+      "condition": "Nace.AI compares seven decision models and uses GPT-6 Sol and Claude Opus 5.5 as references.",
+      "note": "These results come from the launch report. It gives no sample count for this comparison.",
+      "columns": [
+        {
+          "name": "Reported result",
+          "definition": "ARC-Challenge result in the Nace.AI comparison.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Drex Max v2",
+          "values": [
+            97.9
+          ],
+          "model": "drex-max-v2"
+        },
+        {
+          "label": "Drex Max v1.2",
+          "values": [
+            97.7
+          ]
+        },
+        {
+          "label": "Drex Max v1.1",
+          "values": [
+            96.8
+          ]
+        },
+        {
+          "label": "Drex Max v1",
+          "values": [
+            97.4
+          ]
+        },
+        {
+          "label": "Drex 2.0",
+          "values": [
+            96.8
+          ]
+        },
+        {
+          "label": "Jev 1.14",
+          "values": [
+            97.6
+          ],
+          "model": "jev-1-14-0"
+        },
+        {
+          "label": "GPT-6 Luna Decisions",
+          "values": [
+            96.9
+          ]
+        },
+        {
+          "label": "GPT-6 Sol",
+          "values": [
+            99.0
+          ],
+          "model": "gpt-6-sol",
+          "setting": "Reference model"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            98.0
+          ],
+          "model": "claude-opus-5-5",
+          "setting": "Reference model"
+        }
+      ]
     }
   ],
   "big-bench-extra-hard": [
@@ -1872307,6 +1873216,86 @@
           "values": [
             93.9
           ]
+        }
+      ]
+    },
+    {
+      "key": "nace-drex-max-v2",
+      "title": "HellaSwag in the Drex Max v2 comparison",
+      "source": "https://www.nace.ai/blog/drex-max-v2",
+      "locator": "Full results, HellaSwag row",
+      "retrieved": "2026-12-21",
+      "condition": "Nace.AI compares seven decision models and uses GPT-6 Sol and Claude Opus 5.5 as references.",
+      "note": "These results come from the launch report. It gives no sample count for this comparison.",
+      "columns": [
+        {
+          "name": "Reported result",
+          "definition": "HellaSwag result in the Nace.AI comparison.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Drex Max v2",
+          "values": [
+            98.2
+          ],
+          "model": "drex-max-v2"
+        },
+        {
+          "label": "Drex Max v1.2",
+          "values": [
+            97.6
+          ]
+        },
+        {
+          "label": "Drex Max v1.1",
+          "values": [
+            98.1
+          ]
+        },
+        {
+          "label": "Drex Max v1",
+          "values": [
+            97.9
+          ]
+        },
+        {
+          "label": "Drex 2.0",
+          "values": [
+            95.9
+          ]
+        },
+        {
+          "label": "Jev 1.14",
+          "values": [
+            94.3
+          ],
+          "model": "jev-1-14-0"
+        },
+        {
+          "label": "GPT-6 Luna Decisions",
+          "values": [
+            91.4
+          ]
+        },
+        {
+          "label": "GPT-6 Sol",
+          "values": [
+            93.0
+          ],
+          "model": "gpt-6-sol",
+          "setting": "Reference model"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            96.0
+          ],
+          "model": "claude-opus-5-5",
+          "setting": "Reference model"
         }
       ]
     }
