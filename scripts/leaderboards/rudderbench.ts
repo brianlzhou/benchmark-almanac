@@ -1,7 +1,18 @@
 import type { Leaderboard, LeaderboardRow, BoardStat } from './types.ts';
 import { paperHtml, PAPER_TERMS } from '../lib/boards/arxiv-throttled.ts';
 import { tables } from '../lib/html.ts';
-const feed='https://arxiv.org/html/2612.09477';
+import { reviewedTable } from '../lib/boards/doi-source-table.ts';
+
+// The December 14 revision replaced the results tables and their numbering.
+// Keep the December 6 edition, including the control and timing columns.
+const feed='https://arxiv.org/html/2612.09477v1';
+const reviewed = {
+  'S8.T9': '83720b314d9c645d3647', 'S8.T10': 'd6cd998a2e2a3b9e1201',
+  'A1.T15': 'b330c3cf4442366563cf', 'S6.T7': '46ec380d1b89c7f517ff',
+  'A2.T17': 'f0e85e97528f507befe7', 'A2.T18': '507847791d91c5f739bd',
+  'A2.T19': '7caa58db24f9f1e80274', 'A2.T20': 'ee92d6bc86f18b06cebe',
+  'A2.T21': '14e631f08af75f9a4a5f', 'A3.T24': 'ddb1b2d943a45cbeda9e',
+};
 
 const stats:Record<string,BoardStat>={};
 function measure(key:string,name:string,unit='count',better?:'higher'|'lower'){
@@ -52,10 +63,12 @@ export default {
   async fetch(){
     const html=await paperHtml(feed);
     check(html.includes('RudderBench') && html.includes('2,200') && html.includes('48,400'));
-    function find(id:string,offset:number,width:number,head:string){
+    function find(id:keyof typeof reviewed,offset:number,width:number,head:string){
       const segment=html.split('id="'+id+'"');
       check(segment.length===2);
-      const table=tables(segment[1].split('</figure>')[0])[0].map(r=>r.map(c=>c.text));
+      const matches = tables(segment[1].split('</figure>')[0]);
+      check(matches.length === 1);
+      const table = reviewedTable([matches[0].map(r => r.map(c => c.text))], reviewed[id]);
       check(table[offset-1].join(' ').includes(head) && (table.length===offset+22 || (table.length===offset+23 && table.at(-1)?.[0]==='Total')));
       const lines=table.slice(offset,offset+22);check(lines.every(r=>r.length===width && r[0]));
       const result=new Map(lines.map(r=>[key(r[0]),r]));
