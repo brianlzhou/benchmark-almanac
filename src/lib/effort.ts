@@ -64,10 +64,11 @@ export function effortRank(setting: string | null | undefined): number {
   return (word ? LEVELS.indexOf(word[1]) + 1 : 0) * 1e6 + (budget ? Number(budget[1]) : 0);
 }
 
-// These settings distinguish media resolutions, audio, providers and dated
+// These settings distinguish tool access, resolution, audio, providers and dated
 // variants. The Scores by setting table keeps each result without ordering
 // the labels as reasoning budgets. Cost comparisons remain available.
-const mediaSettings = new Set([
+const nonEffortSettings = new Set([
+  'workgrade-v1',
   'lmarena-image-edit', 'lmarena-text-to-image', 'lmarena-image-to-video', 'lmarena-text-to-video', 'lmarena-video-edit',
 ]);
 
@@ -109,7 +110,7 @@ export function effortView(benchmark: string, entries: EntryView = 'every'): Eff
   const mode: EffortView['mode'] | null =
     costed.length >= 8 && costModels.size >= 4 && sign === 1
       ? 'cost'
-      : !mediaSettings.has(benchmark) && [...groups.values()].filter((g) => new Set(g.map((r) => r.setting)).size >= 2).length >= 3
+      : !nonEffortSettings.has(benchmark) && [...groups.values()].filter((g) => new Set(g.map((r) => r.setting)).size >= 2).length >= 3
         ? 'ladder'
         : null;
   if (!mode) return null;
