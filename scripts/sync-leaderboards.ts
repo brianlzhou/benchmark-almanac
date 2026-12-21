@@ -286,7 +286,7 @@ function readsStaticToday(id: string, retrieved: string | undefined): boolean {
 const dir = join(ROOT, 'scripts', 'leaderboards');
 const files = readdirSync(dir).filter((f) => f.endsWith('.ts') && f !== 'types.ts');
 let failed = 0;
-const paused = new Set(Object.keys(store.boards).filter((id) => pausedBoard(store.boards[id])));
+const paused = new Set(Object.keys(store.boards).filter((id) => pausedBoard(store.boards[id], id)));
 const seen = new Set<string>();
 for (const f of files) {
   let board: Leaderboard | undefined;
@@ -553,7 +553,7 @@ if (!dry && !scoped) {
   // on a full run, a board whose importer file is gone loses its rows
   if (!only)
     for (const id of Object.keys(store.boards))
-      if (!seen.has(id) && !pausedBoard(store.boards[id])) {
+      if (!seen.has(id) && !pausedBoard(store.boards[id], id)) {
         console.log(`  ${id}: no importer any more, rows removed`);
         delete store.boards[id];
       }

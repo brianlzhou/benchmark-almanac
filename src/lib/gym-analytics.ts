@@ -94,7 +94,7 @@ export function computeGymRows(input: GymAnalyticsInput): GymRow[] {
       released: b.released ?? '',
       gymScope: scope,
       hasBoard: !!board,
-      boardKind: boardKindOf(board, input.asOf),
+      boardKind: boardKindOf(board, input.asOf, b.id),
     });
   };
 

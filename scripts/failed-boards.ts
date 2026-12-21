@@ -7,6 +7,6 @@ import { dataPath, readJson, today } from './lib/util.ts';
 
 const lb = readJson<{ boards: Record<string, { url?: string; feed?: string; failed?: { date: string } }>; unread?: Record<string, { date: string }> }>(dataPath('scores', 'leaderboards.json'));
 console.log([...Object.entries(lb.boards), ...Object.entries(lb.unread ?? {}).map(([id, u]) => [id, { failed: u }] as const)]
-  .filter(([id, b]) => b.failed?.date === today() && !pausedBoard(lb.boards[id]))
+  .filter(([id, b]) => b.failed?.date === today() && !pausedBoard(lb.boards[id], id))
   .map(([id]) => id)
   .join(','));

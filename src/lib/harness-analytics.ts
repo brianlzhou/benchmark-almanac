@@ -452,7 +452,7 @@ export function computeAllHarnessEvals(input: HarnessEvalInput): HarnessEvalReco
 
     const bAllLifts = liftsByBench.get(b.id) ?? [];
     const bCanonLifts = canonLiftsByBench.get(b.id) ?? [];
-    const boardKind = b.descriptiveHarnesses?.length ? 'comparison' : boardKindOf(board, input.asOf);
+    const boardKind = b.descriptiveHarnesses?.length ? 'comparison' : boardKindOf(board, input.asOf, b.id);
     const topLift = bCanonLifts.find((l) => l.spread > 0) ?? bAllLifts.find((l) => l.spread > 0) ?? null;
 
     out.push({

@@ -2,6 +2,7 @@
 // The score is strict F1 for joint disorder identification and normalization on 100 unseen notes. Both the span and the code must match. Separate attribute scores appear for submissions the system reports identify.
 // The source digest guards the reviewed values. Recheck the table if it changes.
 import { createHash } from 'node:crypto';
+import { pausedBoard } from '../../src/lib/source-pauses.ts';
 import type { Leaderboard, LeaderboardRow } from './types.ts';
 import { fetchBytes } from '../lib/util.ts';
 import { checked } from '../lib/boards/arxiv-span-tables.ts';
@@ -53,6 +54,7 @@ const board: Leaderboard = {
     "autoFWA": {"name": "Predicted spans, F1 × weighted accuracy", "unit": "score", "better": "higher"},
   },
   async fetch() {
+    if (pausedBoard(board)) throw new Error('Automated reads paused pending permission');
     const source = await fetchBytes(feed);
     if (createHash('sha256').update(new Uint8Array(source)).digest('hex') !== digest) {
       throw new Error('The source changed. Review the cited table before updating the scores.');

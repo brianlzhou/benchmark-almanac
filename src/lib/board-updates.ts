@@ -20,9 +20,9 @@ export function daysSinceRead(board: BoardRead, lastSync?: string | null) {
 
 // A deliberate pause applies immediately. For failures and local readers the
 // threshold is relative to the last sync, so the same snapshot always agrees.
-export function boardKindOf(board?: BoardRead, lastSync?: string | null): BoardKind {
+export function boardKindOf(board?: BoardRead, lastSync?: string | null, id?: string): BoardKind {
   if (!board) return 'none';
-  if (pausedBoard(board)) return 'paused';
+  if (pausedBoard(board, id)) return 'paused';
   if ((board.failed || board.local) && daysSinceRead(board, lastSync) >= STOPPED_AFTER) return 'stopped';
   // A fixed paper can also have an active feed of results from later runs.
   return board.static === 'paper' && !board.sources ? 'paper' : 'live';

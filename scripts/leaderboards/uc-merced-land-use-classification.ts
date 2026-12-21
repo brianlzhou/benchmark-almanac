@@ -1,5 +1,6 @@
 // The studies evaluate all 21 UC Merced classes. Keep their reported top-1 accuracy and
 // identify the training protocol. Do not substitute a perturbed test set or fusion ablation.
+import { pausedBoard } from '../../src/lib/source-pauses.ts';
 import type { Leaderboard, LeaderboardRow } from './types.ts';
 import { fetchText } from '../lib/util.ts';
 import { text } from '../lib/html.ts';
@@ -44,6 +45,7 @@ const board: Leaderboard = {
     flops: { name: 'Floating point operations', unit: 'billions' },
   },
   async fetch() {
+    if (pausedBoard(board)) throw new Error('Automated reads paused pending permission');
     const [report, mobile] = await Promise.all([fetchText(feed), fetchText(second)]);
     const [, columns, ...all] = jatsTable(report, 'Tab11', 33, 11);
     const [hyperHeader, ...settings] = jatsTable(report, 'Tab9', 13, 5);

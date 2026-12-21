@@ -42,9 +42,26 @@ export function pausedHost(host: string): boolean {
   return h === 'voicearena.com' || h.endsWith('.voicearena.com') || h === 'jguiopqbizuxlsehhjlc.supabase.co';
 }
 
+// PMC directs automated readers to its data services. The article URL is still
+// useful as a citation. https://pmc.ncbi.nlm.nih.gov/about/copyright/
+function pmcArticle(url?: string): string | undefined {
+  if (!url || !URL.canParse(url)) return;
+  const { hostname, pathname } = new URL(url);
+  if (hostname.replace(/\.+$/, '') !== 'pmc.ncbi.nlm.nih.gov') return;
+  return /^\/articles\/PMC(\d+)\/?$/.exec(pathname)?.[1];
+}
+
+function articleService(id: string, feed?: string): boolean {
+  return feed === 'https://www.ebi.ac.uk/europepmc/webservices/rest/PMC' + id + '/fullTextXML' ||
+    feed === 'https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/PMC' + id + '/unicode' ||
+    feed === 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=' + id + '&retmode=xml' ||
+    feed === 'https://pmc.ncbi.nlm.nih.gov/api/oai/v1/mh/?verb=GetRecord&identifier=oai:pubmedcentral.nih.gov:' + id + '&metadataPrefix=pmc';
+}
+
 export function pausedURL(url?: string): boolean {
   if (!url || !URL.canParse(url)) return false;
   const { hostname, pathname } = new URL(url);
+  if (hostname.replace(/\.+$/, '') === 'pmc.ncbi.nlm.nih.gov' && /^\/articles(?:\/|$)/.test(pathname)) return true;
   // See section 3 of https://www.nvidia.com/en-us/about-nvidia/terms-of-service/ for extraction restrictions.
   if (hostname.replace(/\.+$/, '') === 'research.nvidia.com' && /^\/benchmarks\/sol-execbench(?:\/|$)/.test(pathname)) return true;
   // The public dashboard allows readers. The app excludes /api in robots.txt (2026-12-17).
@@ -54,7 +71,19 @@ export function pausedURL(url?: string): boolean {
   return pausedHost(hostname);
 }
 
-export function pausedBoard(board?: { url?: string; feed?: string }): boolean {
+// These readers also use PMC article pages outside the declared feed. Several
+// forecasts share the same article and figure, so a URL pair cannot identify them.
+const extraArticleReads = new Set([
+  'n2c2-2022-assessment-plan-reasoning',
+  'semeval-2015-clinical-text',
+  'stepup-gym-attendance-forecasts',
+  'uc-merced-land-use-classification',
+]);
+
+export function pausedBoard(board?: { benchmark?: string; url?: string; feed?: string }, id = board?.benchmark): boolean {
+  if (id && extraArticleReads.has(id)) return true;
+  const article = pmcArticle(board?.url);
+  if (article && articleService(article, board?.feed)) return false;
   // This reader cites the Cekura board but only reads the independent GitHub release.
   if (board?.url === 'https://benchmarks.cekura.ai/red-team' &&
       board.feed === 'https://raw.githubusercontent.com/cekura-ai/cekura-bench/main/results/red-team/voice-2026-11-27/results.json') return false;

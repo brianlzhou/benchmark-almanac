@@ -21,14 +21,14 @@ type Board = { url?: string; feed?: string; retrieved?: string; local?: true; fa
 const lb = readJson<{ boards: Record<string, Board>; unread?: Record<string, { since: string; date: string; error: string }> }>(dataPath('scores', 'leaderboards.json'));
 // importers that have failed every read, so their boards have no facts and no `failed` record (listed from 2026-11-23)
 const unread = Object.entries(lb.unread ?? {}).sort((a, b) => a[1].since.localeCompare(b[1].since) || a[0].localeCompare(b[0]));
-const paused = Object.entries(lb.boards).filter(([, b]) => pausedBoard(b));
+const paused = Object.entries(lb.boards).filter(([id, b]) => pausedBoard(b, id));
 const failing = Object.entries(lb.boards)
-  .filter(([, b]) => b.failed && !pausedBoard(b))
+  .filter(([id, b]) => b.failed && !pausedBoard(b, id))
   .map(([id, b]) => ({ id, since: b.retrieved ?? '', error: b.failed!.error, url: b.url ?? '' }))
   .sort((a, b) => a.since.localeCompare(b.since));
 // the GitHub sync skips these, so a stale one means the maintainer's computer hasn't run its daily read
 const staleLocal = Object.entries(lb.boards)
-  .filter(([, b]) => b.local && !pausedBoard(b) && !b.failed && b.retrieved && days(b.retrieved, now) >= 3)
+  .filter(([id, b]) => b.local && !pausedBoard(b, id) && !b.failed && b.retrieved && days(b.retrieved, now) >= 3)
   .sort((a, b) => (a[1].retrieved ?? '').localeCompare(b[1].retrieved ?? ''));
 
 const review = opt<{ boards: Record<string, { field: string; kind: string; why: string }[]> }>(dataPath('scores', 'field-review.json'), { boards: {} }).boards;
