@@ -1,7 +1,8 @@
 // Tests for reading registries and hubs: run with `npm test`.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { resultsModels, parseHfSpaces, parseEuroEvalConfig, parseHfCollections, parseAwesomeBenchmarkLinks } from './registries.ts';
+import type { Find, Reader } from './core.ts';
+import { resultsModels, parseHfSpaces, parseEuroEvalConfig, parseHfCollections, awesomeAiBenchmarks, parseAwesomeBenchmarkLinks } from './registries.ts';
 
 test('a dataset card whose results table names current models from two labs', () => {
   // ShadowBench's card, 2026-11-05
@@ -106,4 +107,86 @@ test('benchmark link filters match hostnames and reject malformed links and cred
     'https://mobile.twitter.com/person', 'https://name:password@example.org', 'https://?', 'https://img.shields.io/badge'];
   const links = parseAwesomeBenchmarkLinks(input.map((url, i) => '[Eval ' + i + '](' + url + ')').join('\n'));
   assert.deepEqual(links.map(x => x.url), input.slice(0, 2));
+});
+
+test('wrapped project links use source identities, even when the same bare repository name occurs twice', () => {
+  const urls = [
+    'https://github.com/one/Shared',
+    'https://huggingface.co/datasets/two/Shared',
+    'https://github.com/three/Shared',
+    'https://arxiv.org/abs/2510.02190',
+    'https://github.com/four/Other',
+  ];
+  const labels = ['project page', 'dataset', 'project page', 'paper', 'project page'];
+  const md = urls.map((url, i) => '[[' + labels[i] + '](' + url + ')]').join('\n');
+  const links = parseAwesomeBenchmarkLinks(md + '\n' + md);
+  assert.deepEqual(links.map(x => x.url), urls);
+  assert.deepEqual(links.map(x => x.name), [
+    'GitHub one/Shared', 'Hugging Face datasets/two/Shared', 'GitHub three/Shared', 'arXiv 2510.02190', 'GitHub four/Other',
+  ]);
+});
+
+test('wrapped links keep real names and apply the usual link restrictions', () => {
+  const input = [
+    '[[FirstBench](https://github.com/one/first)]',
+    '[[project page](https://github.com.example.org/one/first)]',
+    '[[paper](https://arxiv.org/abs/2612.no-paper)]',
+    '[[paper](https://arxiv.org/abs/2612.12345-title)]',
+    '[[project page](https://x.com/project)]',
+    '[dataset](https://huggingface.co/datasets/two/first)',
+  ];
+  assert.deepEqual(parseAwesomeBenchmarkLinks(input.join('\n')), [{ name: 'FirstBench', url: 'https://github.com/one/first' }]);
+});
+
+test('the dated list keeps one full title with just its own links and preserves URL history', () => {
+  const paper = 'https://aclanthology.org/2025.test.1/';
+  const repo = 'https://github.com/example/one';
+  const dataset = 'https://huggingface.co/datasets/example/one';
+  const other = 'https://github.com/second/one';
+  const site = 'https://second.github.io/one/';
+  const lines = [
+    '- [2025/06] ***First*: Round one.** *Authors.* [[paper](' + paper + ')] [[project page](' + repo + ')] [[dataset](' + dataset + ')]',
+    '- [2025/07] **First: Round two.** *Authors.* [[project page](' + other + ')] [[website](' + site + ')]',
+  ];
+  assert.deepEqual(parseAwesomeBenchmarkLinks([...lines, ...lines].join('\n')), [
+    { name: 'First: Round one', url: paper, repo, dataset, refs: [paper, repo, dataset] },
+    { name: 'First: Round two', url: other, repo: other, site, refs: [other, site] },
+  ]);
+});
+
+test('the list filters paused and private URLs before associating links', () => {
+  const repo = 'https://github.com/demo/example';
+  for (const bad of [
+    'https://localhost/page', 'http://127.0.0.1/path', 'https://site.local/xyz', 'https://name@demo.org/',
+    'https://blog.x.com./post', 'https://t.co/abc', 'https://www.cekura.ai/page', 'https://voicearena.com/',
+  ]) {
+    assert.deepEqual(parseAwesomeBenchmarkLinks(
+      '- [2025/01] **Safe name.** [[website](' + bad + ')] [[code](' + repo + ')]\n[Sample Bench](' + bad + ')',
+    ), [{ name: 'Safe name', url: repo, repo, refs: [repo] }]);
+  }
+  assert.deepEqual(parseAwesomeBenchmarkLinks('- [2025/01] **Bad paper** [[paper](https://arxiv.org/abs/2612.not-a-paper)]'), []);
+});
+
+test('an existing paper gains a website once without dropping the old URL history', async () => {
+  const paper = 'https://arxiv.org/abs/2501.12400', repo = 'https://github.com/demo/first', site = 'https://first.example.org/';
+  const prefix = 'zhangxjohn/LLM-Agent-Benchmark-List:';
+  const old = new Set([prefix + paper, prefix + repo]);
+  const added: Find[] = [];
+  const reader = {
+    async text(url: string) {
+      if (!url.includes('zhangxjohn/')) return '[ExampleBench](https://github.com/other/example)';
+      return '- [2025/01] **First: A comparison.** [[paper](' + paper + ')] [[project page](' + repo + ')] [[website](' + site + ')]';
+    },
+    read() {},
+    async fresh(_name: string, ids: string[]) { return ids.filter(k => k.startsWith(prefix) && !old.has(k)); },
+    remember(_name: string, ids: string[]) {
+      assert.deepEqual(ids.filter(k => k.startsWith(prefix)), [prefix + paper, prefix + repo, prefix + site]);
+      for (const id of ids) old.add(id);
+    },
+    add(c: Find) { added.push(c); },
+  } as unknown as Reader;
+  await awesomeAiBenchmarks(reader);
+  await awesomeAiBenchmarks(reader);
+  assert.equal(added.length, 1);
+  assert.deepEqual([added[0].key, added[0].url, added[0].repo, added[0].site], ['2501.12400', paper, repo, site]);
 });

@@ -496,3 +496,12 @@ test('parseAlphaxivFeed skips withdrawn papers, deduplicates, and extracts votes
   assert.equal(parsed[0].repo, 'https://github.com/org/novabench');
   assert.equal(parsed[0].org, 'Stanford');
 });
+
+test('alphaXiv rejects nonidentifiers before audit discovery and groups versions under the base ID', () => {
+  const ids = [
+    '2612.evidence-grounding-global-caution', '2612.12345-extra', '2612.123456', '2613.12345',
+    '2612.12345?search', '2612.12345v0', '2612.12345v2', '2612.12345', ' 1204.1234 ', 'cs.CL/0101001v3',
+  ];
+  const rows = parseAlphaxivFeed(ids.map(universal_paper_id => ({ universal_paper_id, title: 'An audit' })));
+  assert.deepEqual(rows.map(r => r.arxiv), ['2612.12345', '1204.1234', 'cs.CL/0101001']);
+});

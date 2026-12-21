@@ -725,7 +725,8 @@ export function parseAlphaxivFeed(papers: AlphaxivPaper[]): {
   const out: { arxiv: string; title: string; abstract: string; date: string; votes: number; repo?: string; stars?: number; org?: string }[] = [];
   const seenIds = new Set<string>();
   for (const p of papers) {
-    const arxiv = p.universal_paper_id?.trim() ?? '';
+    // An alphaXiv slug is not an arXiv identifier. Validate before constructing either queue's links.
+    const arxiv = p.universal_paper_id?.trim().match(/^(\d{2}(?:0[1-9]|1[0-2])\.\d{4,5}|[a-z-]+(?:\.[a-z]{2})?\/\d{7})(?:v[1-9]\d*)?$/i)?.[1];
     const title = (p.title ?? '').replace(/\s+/g, ' ').trim();
     if (!arxiv || !title || p.withdrawn || seenIds.has(arxiv)) continue;
     seenIds.add(arxiv);

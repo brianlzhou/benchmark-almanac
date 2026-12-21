@@ -22,6 +22,7 @@ interface Candidate {
   org?: string;
   repo?: string;
   site?: string;
+  dataset?: string;
   arxiv?: string;
   upvotes?: number;
   stars?: number;
@@ -211,7 +212,9 @@ const waitingPapers = ((discoveredJson as unknown as { papers?: PaperFind[] }).p
                   {c.title !== c.name && <p class="ct">{c.title}</p>}
                   <p class="cm">
                     {meta(c)}
-                    {c.repo && <a class="repo" href={c.repo}>{c.repo.replace(/^https?:\/\/(www\.)?(github\.com\/)?/, '')}</a>}
+                    {c.site && c.site !== c.url && <a class="repo" href={c.site}>Website</a>}
+                    {c.dataset && <a class="repo" href={c.dataset}>Dataset</a>}
+                    {c.repo && c.repo !== c.url && <a class="repo" href={c.repo}>{c.repo.replace(/^https?:\/\/(www\.)?(github\.com\/)?/, '')}</a>}
                   </p>
                 </div>
               </li>
@@ -237,7 +240,12 @@ const waitingPapers = ((discoveredJson as unknown as { papers?: PaperFind[] }).p
                 {watch.map((c) => (
                   <tr>
                     <td class="r muted">{c.score}</td>
-                    <td><a href={c.url}>{c.name}</a>{c.org && <span class="muted"> {c.org}</span>}</td>
+                    <td>
+                      <a href={c.url}>{c.name}</a>{c.org && <span class="muted"> {c.org}</span>}
+                      {c.site && c.site !== c.url && <a class="extra" href={c.site}>Website</a>}
+                      {c.dataset && <a class="extra" href={c.dataset}>Dataset</a>}
+                      {c.repo && c.repo !== c.url && <a class="extra" href={c.repo}>Code</a>}
+                    </td>
                     <td class="muted">{where(c).join(', ')}</td>
                     <td class="muted num nowrap">{fullDate(c.first)}</td>
                   </tr>
@@ -425,6 +433,11 @@ const waitingPapers = ((discoveredJson as unknown as { papers?: PaperFind[] }).p
     margin-top: 4px;
     color: var(--ink-3);
     font-size: 13.5px;
+  }
+  .extra {
+    margin-inline-start: 0.6em;
+    font-size: 0.9em;
+    color: var(--ink-2);
   }
   .repo {
     display: block;
