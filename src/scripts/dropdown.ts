@@ -42,17 +42,27 @@ function enhance(root: HTMLElement) {
     list.setAttribute('aria-activedescendant', vis[active].id);
     vis[active].scrollIntoView({ block: 'nearest' });
   };
+  const position = () => {
+    // A wide list can overflow at both button edges on a phone. In that case
+    // anchor to the viewport gutter, even as the list narrows during search.
+    panel.style.removeProperty('left');
+    panel.classList.remove('right');
+    const rect = panel.getBoundingClientRect();
+    if (rect.right <= document.documentElement.clientWidth - 8) return;
+    if (button.getBoundingClientRect().right - rect.width >= 8) panel.classList.add('right');
+    else panel.style.left = (8 - rect.left) + 'px';
+  };
   const open = () => {
     panel.hidden = false;
     button.setAttribute('aria-expanded', 'true');
-    // keep the panel on screen: open to the left when there is no room to the right
-    panel.classList.remove('right');
-    if (panel.getBoundingClientRect().right > window.innerWidth - 8) panel.classList.add('right');
+    position();
+    window.addEventListener('resize', position);
     const vis = visible();
     setActive(Math.max(0, vis.findIndex((li) => (multi ? picked().has(li.dataset.value ?? '') : li.dataset.value === select.value))));
     (search ?? list).focus();
   };
   const close = (refocus = true) => {
+    window.removeEventListener('resize', position);
     panel.hidden = true;
     button.setAttribute('aria-expanded', 'false');
     if (search) {
@@ -79,7 +89,7 @@ function enhance(root: HTMLElement) {
   };
   const filter = (q: string) => {
     const t = q.trim().toLowerCase();
-    for (const li of items) li.hidden = !!t && !(li.textContent ?? '').toLowerCase().includes(t);
+    for (const li of items) li.hidden = !!t && !(li.getAttribute('aria-label') ?? li.textContent ?? '').toLowerCase().includes(t);
     for (const h of heads) {
       let n = h.nextElementSibling as HTMLLIElement | null;
       let any = false;
@@ -90,6 +100,7 @@ function enhance(root: HTMLElement) {
       h.hidden = !any;
     }
     if (none) none.hidden = visible().length > 0;
+    if (!panel.hidden && !t) position();
     setActive(0);
   };
 
