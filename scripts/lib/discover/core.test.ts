@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { paperLocation } from '../paper-location.ts';
 import { reviewedLinkLookup } from '../../../src/lib/discovery-links.ts';
-import { papersForCatalog, TODAY, knownFind, stageA, stageB, introBench, paperName, type Candidate } from './core.ts';
+import { byKey, makeReader, touched, papersForCatalog, TODAY, knownFind, stageA, stageB, introBench, paperName, type Candidate } from './core.ts';
 
 test('a cataloged benchmark with no paper link meets a paper with its name as known', () => {
   // GDPx is cataloged from SemiAnalysis's post and site, with no paper. The paper then waits on the New page,
@@ -159,4 +159,27 @@ test('a reviewed paper title requires one exact primary link and no conflicting 
   assert.equal(reviewedLinkLookup([b], [{ url }])(c), undefined);
   for (const changed of [{ links: {} }, { id: 'other' }, { version: '2' }, { successor: 'next' }])
     assert.equal(reviewedLinkLookup([{ ...b, ...changed }], [])(c), undefined);
+});
+
+test('a curated listing adds evidence without replacing a confirmed Space owner', t => {
+  const key = 'examplemirrorcheck';
+  const reader = makeReader('example', new AbortController().signal);
+  const lead = { key, name: 'ExampleMirrorCheck', title: 'ExampleMirrorCheck', url: 'https://huggingface.co/spaces/Owner/example', org: 'Owner' };
+  assert(!byKey.has(key));
+  t.after(() => {
+    const saved = byKey.get(key);
+    if (saved) touched.delete(saved);
+    byKey.delete(key);
+    reader.close(false);
+  });
+  reader.add(lead, { feed: 'Hugging Face Spaces' });
+  const curated = { source: 'Mirror', url: 'https://mirror.example.org/entry' };
+  reader.add({ ...lead, url: curated.url, org: 'Mirror' }, { curated });
+  assert.equal(byKey.get(key)?.org, lead.org);
+  assert.deepEqual(byKey.get(key)?.curated, [curated]);
+  reader.add({ ...lead, org: 'Updated maker' }, { feed: 'Hugging Face Spaces' });
+  assert.equal(byKey.get(key)?.org, 'Updated maker');
+  // An owner that does not match the Space URL has no such protection.
+  reader.add({ ...lead, url: curated.url, org: 'Mirror' }, { curated });
+  assert.equal(byKey.get(key)?.org, 'Mirror');
 });

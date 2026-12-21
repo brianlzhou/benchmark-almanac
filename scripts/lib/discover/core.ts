@@ -28,6 +28,7 @@ export interface Candidate {
   repo?: string;
   /** A live leaderboard or benchmark site that the source links beside its own page (an arXiv comment's "Leaderboard:" link). */
   site?: string;
+  dataset?: string;
   arxiv?: string;
   upvotes?: number;
   stars?: number;
@@ -415,9 +416,14 @@ function upsert(c: Find, how: How): { known: string } | { candidate: Candidate }
   // and a paper first listed under its system's name ("GeoFaham") takes the benchmark's name ("GeoFaham-Bench")
   else if (c.key === cur.key && c.name !== c.title && benchLike(c.name) && !benchLike(cur.name)) cur.name = c.name;
   if (twin) cur.sameNameAs = twin;
-  if (c.org) cur.org = c.org;
+  // A curated listing on another site can name its own publisher as the maker.
+  // Keep a Space owner confirmed by both the original feed and the URL.
+  const spaceOwner = cur.org && cur.feeds.includes('Hugging Face Spaces') &&
+    cur.url.startsWith('https://huggingface.co/spaces/' + cur.org + '/');
+  if (c.org && !(how.curated && spaceOwner && cur.url !== c.url)) cur.org = c.org;
   if (c.repo) cur.repo = c.repo;
   if (c.site) cur.site = c.site;
+  if (c.dataset) cur.dataset = c.dataset;
   if (c.arxiv) cur.arxiv = c.arxiv;
   if (c.upvotes !== undefined) cur.upvotes = c.upvotes;
   if (c.stars !== undefined) cur.stars = c.stars;

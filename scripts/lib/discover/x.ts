@@ -13,7 +13,7 @@ import { homedir, tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
 import { text as visibleText } from '../html.ts';
-import { pausedURL } from '../../../src/lib/source-pauses.ts';
+import { projectLink } from './project-link.ts';
 import { key } from '../util.ts';
 import { FROM, TODAY, GENERAL, NICHE, arxivId, githubRepo, seen, type Reader } from './core.ts';
 
@@ -110,16 +110,6 @@ async function pool<T, R>(items: T[], n: number, stopAt: number, fn: (item: T) =
   };
   await Promise.all(Array.from({ length: Math.min(n, items.length) }, worker));
   return out;
-}
-
-// Exclude X and its shortener even when a proposed URL uses a subdomain or a trailing dot.
-function projectLink(raw: unknown): raw is string {
-  if (typeof raw !== 'string' || !URL.canParse(raw)) return false;
-  const u = new URL(raw);
-  const host = u.hostname.toLowerCase().replace(/\.+$/, '');
-  return /^https?:$/.test(u.protocol) && !u.username && !u.password && !u.port &&
-    !/(?:^|\.)(?:x\.com|twitter\.com|t\.co|fxtwitter\.com|vxtwitter\.com|localhost|local|internal)$/.test(host) &&
-    /\.[a-z][a-z0-9-]+$/.test(host) && !pausedURL(raw);
 }
 
 const flat = (s: string) => s.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');

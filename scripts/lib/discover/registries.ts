@@ -5,6 +5,7 @@ import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { key, githubHeaders, readJson, dataPath, daysAgo } from '../util.ts';
+import { projectLink } from './project-link.ts';
 import { parseSitemap } from './sites.ts';
 import { FROM, GENERAL, NICHE, KNOWN_ORGS, seen, knownId, names, hubStageA, humanize, arxivId, githubRepo, isoDate, type Reader } from './core.ts';
 
@@ -798,12 +799,15 @@ const AWESOME_BENCH_REPOS = [
   { repo: 'panilya/awesome-ai-benchmarks', label: 'awesome-ai-benchmarks' },
   { repo: 'zhangxjohn/LLM-Agent-Benchmark-List', label: 'LLM-Agent-Benchmark-List' },
 ];
-const GENERIC_LINK_TEXT = /^(?:paper|code|github|repo|dataset|leaderboard|website|homepage|link|arxiv|pdf|hf|huggingface|here|blog|demo|docs?|project)$/i;
+const GENERIC_LINK_TEXT = /^(?:paper|code|github|repo|dataset|leaderboard|website|homepage|link|arxiv|pdf|hf|huggingface|here|blog|demo|docs?|project(?: page)?)$/i;
 interface BenchmarkLink {
   name: string;
   url: string;
   site?: string;
   repo?: string;
+  dataset?: string;
+  /** Keep the original URL history even when a single list item supplies several links. */
+  refs?: string[];
 }
 
 // One list uses markdown links. The other has a bold name, a description and
@@ -812,10 +816,8 @@ export function parseAwesomeBenchmarkLinks(md: string): BenchmarkLink[] {
   const out: BenchmarkLink[] = [];
   const seenUrls = new Set<string>();
   function allowedLink(url: string) {
-    if (!URL.canParse(url)) return false;
-    const { protocol, username, password, hostname } = new URL(url);
-    return (protocol === 'https:' || protocol === 'http:') && !username && !password &&
-      !/(?:^|\.)(?:artificialanalysis\.ai|img\.shields\.io|x\.com|twitter\.com)$/i.test(hostname.replace(/\.+$/, ''));
+    return projectLink(url) &&
+      !/(?:^|\.)(?:artificialanalysis\.ai|img\.shields\.io)$/i.test(new URL(url).hostname.replace(/\.+$/, ''));
   }
   for (const m of md.matchAll(/^-\s+\*\*([^*\n]{2,100})\*\*\s+-\s+[^\n]*\n((?:[ \t]+-[^\n]*(?:\n|$))+)/gm)) {
     const name = m[1].trim();
@@ -830,11 +832,47 @@ export function parseAwesomeBenchmarkLinks(md: string): BenchmarkLink[] {
     for (const link of fields.values()) seenUrls.add(link);
     out.push({ name, url, ...(site && site !== url ? { site } : {}), ...(repo ? { repo } : {}) });
   }
-  for (const m of md.matchAll(/\[([^\]\n]{3,60})\]\((https?:\/\/[^)\s]+)\)/g)) {
-    const name = m[1].replace(/[*_`]+/g, '').trim();
-    const url = m[2].trim();
-    if (GENERIC_LINK_TEXT.test(name) || !allowedLink(url)) continue;
-    if (seenUrls.has(url) || key(name).length < 3) continue;
+  // Each dated entry in LLM-Agent-Benchmark-List has a bold paper title and
+  // bracketed links on that same line. Never join entries on a generic label.
+  for (const m of md.matchAll(/^- \[\d{4}\/\d\d\] \*\*([^\n]+?)\*\*([^\n]*)/gm)) {
+    const name = m[1].replace(/[*]+/g, '').trim().replace(/\.$/, '');
+    if (key(name).length < 3 || GENERIC_LINK_TEXT.test(name)) continue;
+    const links = [...m[2].matchAll(/\[\[(paper|code|project page|website|dataset)\]\((https?:\/\/[^)\s]+)\)\]/gi)]
+      .filter(([, , url]) => allowedLink(url));
+    const fields = new Map(links.map(([, kind, url]) => [kind.toLowerCase(), url]));
+    if (!fields.size || fields.size !== links.length) continue;
+    const paper = fields.get('paper');
+    if (paper && new URL(paper).hostname === 'arxiv.org' &&
+        !/^\/(?:abs|pdf|html|ftp\/arxiv\/papers\/\d{4})\/\d{2}(?:0[1-9]|1[0-2])\.\d{4,5}(?:v[1-9]\d*)?(?:\.pdf)?$/.test(new URL(paper).pathname)) continue;
+    const project = fields.get('project page');
+    const repo = githubRepo(fields.get('code') ?? '') ?? githubRepo(project ?? '');
+    const site = fields.get('website') ?? (project && !githubRepo(project) ? project : undefined);
+    const dataset = fields.get('dataset');
+    const url = paper ?? project ?? fields.get('code') ?? site ?? dataset;
+    if (!url || (!paper && !repo && !dataset && !fields.has('website'))) continue;
+    const refs = [...new Set(fields.values())];
+    if (refs.every(ref => seenUrls.has(ref))) continue;
+    for (const ref of refs) seenUrls.add(ref);
+    out.push({ name, url, refs, ...(repo ? { repo } : {}), ...(site && site !== url ? { site } : {}),
+      ...(dataset && dataset !== url ? { dataset } : {}) });
+  }
+  // Some lists wrap generic links in a second pair of brackets. Using "[project page"
+  // as a name joins unrelated repositories in the discovery queue.
+  for (const m of md.matchAll(/\[(\[)?([^\[\]\n]{3,60})\]\((https?:\/\/[^)\s]+)\)/g)) {
+    let name = m[2].replace(/[*_`]+/g, '').trim();
+    const url = m[3].trim();
+    if (!allowedLink(url) || seenUrls.has(url)) continue;
+    if (GENERIC_LINK_TEXT.test(name)) {
+      if (!m[1] && !/^project page$/i.test(name)) continue;
+      const { hostname, pathname } = new URL(url);
+      const path = pathname.slice(1).replace(/\/$/, '');
+      const paper = path.match(/^(?:abs|pdf|html)\/(\d{4}\.\d{4,5})(?:v[1-9]\d*)?(?:\.pdf)?$/)?.[1];
+      if (hostname === 'arxiv.org' && paper) name = 'arXiv ' + paper;
+      else if (hostname === 'github.com' && /^[\w.-]+\/[\w.-]+$/.test(path)) name = 'GitHub ' + path;
+      else if (hostname === 'huggingface.co' && /^(?:datasets|spaces)\/[\w.-]+\/[\w.-]+$/.test(path)) name = 'Hugging Face ' + path;
+      else continue;
+    }
+    if (key(name).length < 3) continue;
     if (!(names(name).length || /\b(bench|eval|arena|exam|gym|leaderboard)\b/i.test(name) || /arxiv\.org|github\.com|huggingface\.co/.test(url))) continue;
     seenUrls.add(url);
     out.push({ name, url });
@@ -843,23 +881,23 @@ export function parseAwesomeBenchmarkLinks(md: string): BenchmarkLink[] {
 }
 export async function awesomeAiBenchmarks(r: Reader) {
   const raw = { headers: { ...githubHeaders(), accept: 'application/vnd.github.raw' } };
-  const all: (BenchmarkLink & { id: string; label: string })[] = [];
+  const all: (BenchmarkLink & { ids: string[]; label: string })[] = [];
   for (const spec of AWESOME_BENCH_REPOS) {
     const md = await r.text(`https://api.github.com/repos/${spec.repo}/readme`, raw);
     const links = parseAwesomeBenchmarkLinks(md);
     if (!links.length) throw new Error('No benchmark links in ' + spec.repo);
     for (const row of links) {
-      const ref = spec.repo === 'panilya/awesome-ai-benchmarks' ? key(row.name) : row.url;
-      all.push({ ...row, id: `${spec.repo}:${ref}`, label: spec.label });
+      const refs = spec.repo === 'panilya/awesome-ai-benchmarks' ? [key(row.name)] : row.refs ?? [row.url];
+      all.push({ ...row, ids: refs.map(ref => spec.repo + ':' + ref), label: spec.label });
     }
   }
   r.read(all.length);
-  const byId = new Map(all.map((x) => [x.id, x]));
-  const ids = [...byId.keys()];
-  for (const id of await r.fresh('awesomeAiBenchmarks', ids)) {
-    const x = byId.get(id)!;
+  const ids = [...new Set(all.flatMap(x => x.ids))];
+  const fresh = new Set(await r.fresh('awesomeAiBenchmarks', ids));
+  for (const x of all) {
+    if (!x.ids.some(id => fresh.has(id))) continue;
     r.add(
-      { key: arxivId(x.url) ?? key(x.name), name: x.name, title: x.name, url: x.url, arxiv: arxivId(x.url), repo: x.repo ?? githubRepo(x.url), site: x.site, stageA: 5, general: true, niche: NICHE.test(x.name) },
+      { key: arxivId(x.url) ?? key(x.name), name: x.name, title: x.name, url: x.url, arxiv: arxivId(x.url), repo: x.repo ?? githubRepo(x.url), site: x.site, dataset: x.dataset, stageA: 5, general: true, niche: NICHE.test(x.name) },
       { feed: x.label },
     );
   }
