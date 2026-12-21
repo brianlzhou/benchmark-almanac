@@ -10,11 +10,54 @@ import { XBENCH_ALIASES, XBENCH_API, XBENCH_TERMS, xbenchApi } from './xbench-sc
 const PATH = 'one-millions?sort=passRate:desc&pagination[limit]=100&populate[model][populate]=company';
 
 interface Entry {
-  type?: string;
-  passRate?: number;
-  average?: number | null;
-  economicValue?: string | number | null;
-  model?: { name?: string; pricingInput?: number; pricingOutput?: number };
+  id: number;
+  type: string;
+  publishedAt: string;
+  passRate: number;
+  average: number;
+  economicValue: string | number;
+  model: { name: string; pricingInput: number; pricingOutput: number; releaseDate: string };
+}
+interface Report {
+  data: Entry[];
+  meta: { pagination: { start: number; limit: number; total: number } };
+}
+const date = (s: string) => /^\d{4}-\d\d-\d\d$/.test(s) && Number.isFinite(Date.parse(s)) &&
+  new Date(s).toISOString().slice(0, 10) === s;
+const nonnegative = (n: number) => Number.isFinite(n) && n >= 0;
+const percent = (n: number) => nonnegative(n) && n <= 100;
+
+export function readOneMillion(report: Report): LeaderboardRow[] {
+  const page = report?.meta?.pagination;
+  // The complete December 21 listing has 13 entries. The site only shows ten at a time.
+  if (!Array.isArray(report?.data) || report.data.length < 13 || page?.start !== 0 ||
+      !Number.isInteger(page.limit) || page.total !== report.data.length || page.total > page.limit)
+    throw new Error('OneMillion: incomplete listing or pagination changed');
+  const ids = new Set<number>();
+  const observations = new Set<string>();
+  return report.data.map(e => {
+    const model = e?.model?.name?.trim();
+    const published = e?.publishedAt?.slice(0, 10);
+    if (!model || !Number.isSafeInteger(e.id) || e.id <= 0 || ids.has(e.id) || e.type !== 'Base' ||
+        !date(published) || !/T\d\d:\d\d:\d\d(?:\.\d+)?Z$/.test(e.publishedAt) || !Number.isFinite(Date.parse(e.publishedAt)) ||
+        !date(e.model.releaseDate)) throw new Error('OneMillion: invalid identity, type or date');
+    const key = model + '\t' + published;
+    if (observations.has(key)) throw new Error('OneMillion: duplicate observation for ' + model);
+    ids.add(e.id);
+    observations.add(key);
+    const value = typeof e.economicValue === 'string' && /^\d+(?:\.\d+)?$/.test(e.economicValue) ?
+      Number(e.economicValue) : e.economicValue;
+    if (typeof value !== 'number' || !nonnegative(value) || !percent(e.passRate) || !percent(e.average) ||
+        !nonnegative(e.model.pricingInput) || !nonnegative(e.model.pricingOutput))
+      throw new Error('OneMillion: incomplete measurements for ' + model);
+    // xbench posts more than one Base result for the same checkpoint. Identify each by its
+    // publication day. This field does not establish when xbench ran the evaluation.
+    return {
+      model, setting: 'Base · published ' + published, score: e.passRate, reportedRelease: e.model.releaseDate,
+      preserveSourceNumbers: true,
+      metrics: { average: e.average, priceIn: e.model.pricingInput, priceOut: e.model.pricingOutput, value },
+    };
+  });
 }
 
 const board: Leaderboard = {
@@ -29,26 +72,9 @@ const board: Leaderboard = {
     priceOut: { name: 'Output price per million tokens', unit: 'usd-per-mtok', better: 'lower' },
     value: { name: 'Economic value of passed tasks', unit: 'usd', better: 'higher' },
   },
+  headline: 'Pass rate across the tasks. The dates beside the Base results identify when xbench published each entry. The feed gives no run dates.',
   async fetch() {
-    const { data } = await xbenchApi<{ data: Entry[] }>(PATH);
-    const rows: LeaderboardRow[] = [];
-    for (const e of data) {
-      const model = e.model?.name?.trim();
-      if (!model || typeof e.passRate !== 'number') continue;
-      const metrics: Record<string, number> = {};
-      if (typeof e.average === 'number') metrics.average = e.average;
-      if (typeof e.model?.pricingInput === 'number') metrics.priceIn = e.model.pricingInput;
-      if (typeof e.model?.pricingOutput === 'number') metrics.priceOut = e.model.pricingOutput;
-      const value = Number(e.economicValue);
-      if (e.economicValue != null && e.economicValue !== '' && Number.isFinite(value)) metrics.value = value;
-      rows.push({
-        model,
-        score: e.passRate,
-        setting: e.type && e.type !== 'Base' ? e.type : undefined,
-        ...(Object.keys(metrics).length ? { metrics } : {}),
-      });
-    }
-    return rows;
+    return readOneMillion(await xbenchApi<Report>(PATH));
   },
 };
 export default board;

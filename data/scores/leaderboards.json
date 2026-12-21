@@ -577329,6 +577329,7 @@
       "url": "https://xbench.org/profession/onemillion",
       "feed": "https://admin.xbench-ai.com/api/one-millions?sort=passRate:desc&pagination[limit]=100&populate[model][populate]=company",
       "terms": "Public JSON API and bundle data of the xbench.org app; robots.txt on both hosts allows all paths and the site states no terms.",
+      "headline": "Pass rate across the tasks. The dates beside the Base results identify when xbench published each entry. The feed gives no run dates.",
       "retrieved": "2026-12-21",
       "rows": 13,
       "unmatched": [],
@@ -759175,6 +759176,7 @@
       "url": "https://www.kaggle.com/experimental/sae",
       "feed": "https://www.kaggle.com/api/v1/agentExam/TopAgents",
       "terms": "Kaggle's public leaderboard endpoint. Kaggle's terms of use apply.",
+      "headline": "Kaggle lists 25 agents by their best exam score. When more agents tie, the names in that list can change.",
       "retrieved": "2026-12-21",
       "rows": 17,
       "unmatched": [
@@ -759189,7 +759191,14 @@
       "reference": [
         "Agent"
       ],
-      "harnesses": "system"
+      "harnesses": "system",
+      "stats": {
+        "totalExams": {
+          "name": "Exams completed",
+          "unit": "count",
+          "note": "The best score comes from these exams."
+        }
+      }
     },
     "stanford-cars": {
       "url": "https://huggingface.co/spaces/mteb/leaderboard",
