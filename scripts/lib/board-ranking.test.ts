@@ -1,8 +1,34 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { boardRanks, sharedLead } from '../../src/lib/board-ranking.ts';
+import { bestPublishedEntries, boardRanks, publishedKey, sharedLead } from '../../src/lib/board-ranking.ts';
 
 const board = (...scores: number[]) => scores.map(value => ({ value }));
+
+test('published entries keep the best complete run per label, including unlisted systems and tied runs', () => {
+  const rows = [
+    { name: 'A', value: 3, cost: 1 },
+    { name: 'A', value: 6, cost: 7 },
+    { name: 'Agent + A', value: 6, cost: 2 },
+    { name: 'Unlisted', value: 0, cost: 0 },
+    { name: 'A', value: 6, cost: 5 },
+  ];
+  const label = (x: typeof rows[number]) => x.name;
+  const higher = bestPublishedEntries(rows, label, 'higher');
+  assert.deepEqual([...higher.values()], [rows[1], rows[2], rows[3]]);
+  assert.deepEqual(boardRanks([...higher.values()]), [1, 1, 3]);
+  assert.equal(bestPublishedEntries(rows, label, 'lower').get(publishedKey({}, 'A')), rows[0]);
+  assert.equal(bestPublishedEntries([], label, 'lower').size, 0);
+});
+
+test('versions with identical labels and hosted products remain distinct in the measures view', () => {
+  const rows = [
+    { model: 'may', value: 4 }, { model: 'aug', value: 3 }, { model: 'may', value: 6 },
+    { model: 'may', product: 'editor', value: 8 },
+    { model: '', product: 'editor', value: 7 }, { model: '', value: 9 },
+  ];
+  const best = bestPublishedEntries(rows, r => r.model ? 'GPT-4o' : 'Undisclosed', 'higher');
+  assert.deepEqual([...best.values()], [rows[2], rows[1], rows[3], rows[4], rows[5]]);
+});
 
 test('count the winners in each displayed view, including unlisted systems', () => {
   const rows = board(100, 100, 98, 98, 96);

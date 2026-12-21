@@ -48,7 +48,7 @@ import { poolViews, aheadElsewhere, firstPast, newerClaims } from '../../lib/poo
 import { frontierAttrs } from '../../lib/frontier.ts';
 import { progressFile } from '../../lib/progress-data.ts';
 import { AREA_BY_ID, CATEGORY_NAMES, SUB_BY_ID, LEVEL_BY_ID, SCORING_BY_ID, FORMAT_BY_ID, SECTION_NAMES, RANKED_BY_PEOPLE_OR_MATCHES } from '../../lib/taxonomy.ts';
-import { boardRanks, sharedLead } from '../../lib/board-ranking.ts';
+import { bestPublishedEntries, boardRanks, sharedLead } from '../../lib/board-ranking.ts';
 import { leaderLine, lifeLine, setAsOf } from '../../lib/findings.ts';
 import { monthYear, fullDate, humanDate, longMonthYear, proseDates, boardScore as fmt, boardCost, boardDetail, count, repoName, hostname, shortNum, detailedPercent } from '../../lib/format.ts';
 import githubJson from '../../../data/github.json';
@@ -371,6 +371,15 @@ const sameTie = sharedLead(s.sameHarness ?? [], unit, 'models');
 const productTie = sharedLead(s.productBoard, unit, 'products');
 // every chart of the official board follows the Entries switch: one render per view, shown by CSS
 const officialRuns = leaderboardRunsFor(b.id);
+// The model ranking can open on a different source. Link to the publisher's entries using
+// exactly the same selection as BoardMeasures, even if none of the names match our model list.
+const published = bestPublishedEntries(officialRuns, entryLabel, b.better ?? 'higher');
+const hostedOnly = separateProducts && officialRuns.every(r => r.product);
+const publishedLink = official && s.shownSource !== 'leaderboard' && published.size > 0
+  ? hostedOnly ? '#hosted-products' : '#published-results'
+  : undefined;
+const publishedCount = hostedOnly ? s.productBoard.length : published.size;
+const publishedLabel = hostedOnly ? 'Hosted product' : named ? named.short : fixed === 'report' ? 'Report' : fixed === 'paper' ? 'Paper' : 'Leaderboard';
 const runViews = views.map((v) => {
   const e = v.key === 'every' ? effort : effortView(b.id, v.key as EntryView);
   const scores = officialRuns.filter(r => inEntryView(r, v.key as EntryView));
@@ -881,6 +890,12 @@ const cite = {
               </div>
             </div>
           )}
+          {publishedLink && (
+            <a class="stat published-link" href={publishedLink}>
+              <div class="v">{publishedCount.toLocaleString('en-US')}</div>
+              <div class="l">{publishedLabel} <span>{publishedCount === 1 ? 'entry' : 'entries'}<span aria-hidden="true"> ↓</span></span></div>
+            </a>
+          )}
           {s.cites.length > 0 && (
             <div class="stat">
               <div class="v">{s.cites.length}</div>
@@ -1193,10 +1208,10 @@ const cite = {
           {both && (
             <div class="pool-headline">
               <p class="also">
+                {publishedLink && (
+                  <><a href={publishedLink}>View {count(publishedCount, 'entry', 'entries')} from {boardIs}</a>.{' '}</>
+                )}
                 {[
-                  s.shownSource !== 'leaderboard' && s.leaderboardBoard.length + s.unlisted.length
-                    ? `${named ? named.title : fixed ? `The benchmark’s ${fixed}` : "The benchmark's own leaderboard"} has ${s.unlisted.length ? `${count(s.leaderboardBoard.length + s.unlisted.length, 'entry', 'entries')}, ${s.leaderboardBoard.length} of them models we track` : count(s.leaderboardBoard.length, 'model')}.`
-                    : '',
                   s.boardSource !== 'epoch' && s.epochBoard.length ? `Epoch AI has run ${count(s.epochBoard.length, 'model')}.` : '',
                   s.boardSource !== 'collected' && s.viaBoard.length ? `Epoch AI copied scores for ${count(s.viaBoard.length, 'model')} from ${viaName}.` : '',
                   s.boardSource !== 'card' && s.cardBoard.length ? `Labs report scores for ${count(s.cardBoard.length, 'model')} in their cards.` : '',
@@ -1204,7 +1219,7 @@ const cite = {
                 ]
                   .filter(Boolean)
                   .join(' ')}{' '}
-                {poolOn ? 'Switch the scores above to rank them together.' : 'We plot every source in the charts below.'}
+                {poolOn ? 'Switch sources above to compare the models we track.' : 'We plot every source in the charts below.'}
               </p>
             </div>
           )}
@@ -1295,7 +1310,7 @@ const cite = {
 
     {catViews.length > 0 && <ArenaCategories views={catViews} overall={s.leaderboardBoard.length ? s.leaderboardBoard : s.board} unit={unit} arena={catOwner} />}
     {partViews.length > 0 && <ArenaCategories kind="parts" views={partViews} overall={s.leaderboardBoard.length ? s.leaderboardBoard : s.board} unit={unit} arena={boardIs} />}
-    {official && <BoardMeasures benchmark={b.id} unit={unit} better={b.better ?? 'higher'} boardName={boardIs} />}
+    {official && <BoardMeasures benchmark={b.id} unit={unit} better={b.better ?? 'higher'} boardName={boardIs} best={published} alternate={publishedLink === '#published-results'} />}
 
     {
       boardChart && runViews.map(({ key, runs: boardChartRuns }) => boardChartRuns.length >= 4 && (
@@ -1999,6 +2014,22 @@ const cite = {
   .stats {
     margin-bottom: 96px;
   }
+  .published-link {
+    text-decoration: none;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+  }
+  .published-link .l {
+    color: var(--ink-2);
+    text-decoration: underline;
+    text-decoration-color: var(--ink-4);
+    text-underline-offset: 3px;
+  }
+  .published-link:is(:hover, :focus-visible) .l {
+    color: var(--ink);
+    text-decoration-color: currentColor;
+  }
+  .published-link .l > span { white-space: nowrap; }
   /* the board's view switch and its error bars switch, centered on one line (.ctl-row) */
   .view-ctl {
     gap: 10px 20px;
