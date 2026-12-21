@@ -11,6 +11,7 @@ const environments = [
 ];
 const capabilities: Record<string, string> = { base: 'Base', common: 'Common', complex: 'Complex', visual: 'Visual', spatial: 'Spatial', long: 'Long horizon' };
 const board: Leaderboard = {
+  partsFromFeed: true,
   benchmark: 'embodiedbench', url, feed: url + 'website/data/eb_alfred_total_benchmark.json',
   terms: 'The authors publish the board at https://embodiedbench.github.io/ and give attribution in the benchmark repository.',
   headline: 'The headline averages the four environment success rates reported by the leaderboard.',
@@ -33,7 +34,7 @@ const board: Leaderboard = {
       if (models.size) await new Promise(resolve => setTimeout(resolve, 1050));
       const data = await fetchJson<Record<string, unknown>[]>(url + 'website/data/eb_' + file + '_total_benchmark.json');
       if (!Array.isArray(data) || !data.length) throw new Error('Missing ' + name + ' results');
-      board.parts![name] = name;
+      board.parts![name] = { name, unit: '%' };
       for (const entry of data) {
         if (typeof entry.model !== 'string' || !(prefix + '_avg' in entry)) throw new Error('Missing model or average');
         const model = entry.model.replace('GPT-4o mini', 'GPT-4o-mini');
@@ -46,7 +47,7 @@ const board: Leaderboard = {
           if (key === 'avg') metrics[name] = v;
           else if (capabilities[key]) {
             metrics[sourceKey] = v;
-            board.parts![sourceKey] = { name: name + ': ' + capabilities[key], group: name };
+            board.parts![sourceKey] = { name: name + ': ' + capabilities[key], group: name, unit: '%' };
           }
         }
         models.set(model, metrics);

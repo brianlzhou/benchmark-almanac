@@ -17,6 +17,7 @@ interface SiteEntry {
 }
 
 const board: Leaderboard = {
+  partsFromFeed: true,
   benchmark: 'skillsafetybench',
   url: 'https://jinchang1223.github.io/skill-safety-bench-website/leaderboard.html',
   feed,

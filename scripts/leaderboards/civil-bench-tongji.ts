@@ -5,6 +5,7 @@ import { fetchJson } from '../lib/util.ts';
 
 const FEED = "https://openmmlab-open.oss-cn-shanghai.aliyuncs.com/opencompass/special/prod/score_result.json";
 const board: Leaderboard = {
+  partsFromFeed: true,
   benchmark: "civil-bench-tongji",
   url: "https://specialist.opencompass.org.cn/CivilBench",
   feed: FEED,
@@ -25,11 +26,11 @@ const board: Leaderboard = {
         const value = row[subject + '类'];
         if (typeof value !== 'number' || !detail) throw new Error('Missing Civil-Bench subject ' + subject);
         metrics[subject] = value;
-        board.parts![subject] = subject;
+        board.parts![subject] = { name: subject, unit: '%', better: 'higher' };
         for (const [exam, subscore] of Object.entries(detail)) {
           if (exam === '综合得分' || typeof subscore !== 'number') continue;
           metrics[exam] = subscore;
-          board.parts![exam] = { name: exam, group: subject };
+          board.parts![exam] = { name: exam, group: subject, unit: '%', better: 'higher' };
         }
       }
       const size = String(row['参数量']).match(/^([\d.]+)B$/i);

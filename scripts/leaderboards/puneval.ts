@@ -19,6 +19,7 @@ for (const [group, keys] of Object.entries(staticGroups)) for (const key of keys
 const categories = { hom: 'Homographic', het: 'Heterographic', hom_pun: 'Homographic pun', het_pun: 'Heterographic pun', non_pun: 'Non-pun' };
 type Tree = { [key: string]: number | null | Tree };
 const board: Leaderboard = {
+  partsFromFeed: true,
   benchmark: 'puneval', url: 'https://github.com/Zhijun-Xu/PunEval/tree/main/results', feed, parts,
   terms: 'The authors publish the metrics on GitHub (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service).',
   headline: 'The tasks use different metrics, so the headline is the homographic pun recognition true positive rate with the pun-biased prompt.',
@@ -36,7 +37,7 @@ const board: Leaderboard = {
           if (!Number.isFinite(value)) throw new Error('Missing metric in ' + path.join(' '));
           const key = path.join('_').replace(/[^a-z0-9_]/gi,'');
           metrics[key] = value;
-          parts[key] = { name: path.slice(1).join(': '), group: labels[0], unit: 'score' };
+          parts[key] = { ...parts[key], name: path.slice(1).join(': '), group: labels[0], unit: 'score' };
         }
       }
     }
