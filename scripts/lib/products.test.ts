@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readJson, dataPath } from './util.ts';
+import { indexParticipants } from '../../src/lib/measure-participants.ts';
+import type { MeasureTables } from '../../src/lib/measure-tables.ts';
 import { readScores } from './scores.ts';
 import { DEDICATED_HARNESS_BENCHMARKS } from '../../src/lib/harness-analytics.ts';
 import {
@@ -175,8 +177,18 @@ test('real data/products.json has zero empty stubs, covers personal-agent kind, 
 
   const idx = buildProductIndex(products);
   const sc = computeProductScorecard({ benchmarks, models, labs, products, boards: lb.boards, rows, areaOf: (c) => c ?? 'other' });
-  const empty = sc.filter((p) => p.benchmarksCovered === 0);
-  assert.deepEqual(empty.map((p) => p.id), []);
+  // Keep every prior leaderboard participant covered. A product whose only
+  // result is a separate study must have an explicit, scored source row.
+  const studyOnly = sc.filter(p => p.benchmarksCovered === 0);
+  assert.deepEqual(studyOnly.map(p => p.id), ['lusor-cloud']);
+  const tables = readJson<MeasureTables>(dataPath('measure-tables.json'));
+  const participants = indexParticipants(tables).product;
+  for (const product of studyOnly) {
+    const studies = participants.get(product.id) ?? [];
+    assert.ok(studies.some(({ table, entries }) => entries.some(({ row }) =>
+      table.columns.some((column, i) => column.kind === 'score' && Number.isFinite(row.values[i])))),
+    'No task scores for ' + product.id);
+  }
 
   // Ensure Kaggle essay competition competitor "Devin" is not credited to Cognition Devin
   const devin = sc.find((p) => p.id === 'devin')!;
@@ -222,6 +234,10 @@ test('Board aliases require the exact product, board and harness on an unlisted 
   const board = { url: 'https://example.com' };
   const match = (benchmark: string, name: string, harness: string | null = null, model = '') =>
     productForRow(idx, { benchmark, name, harness, model }, board)?.id;
+  assert.equal(match('androidworld', 'Lusor Cloud'), 'lusor-cloud');
+  assert.equal(match('androidworld', 'Lusor Local'), undefined);
+  assert.equal(match('androidworld', 'Lusor'), undefined);
+  assert.equal(match('unrelated', 'Lusor Cloud'), undefined);
   assert.equal(match('slidebench-org', 'AutoPresent', 'AutoPresent'), 'autopresent-powerpoint');
   assert.equal(match('slidesgen-bench', 'AutoPresent', 'AutoPresent'), undefined);
   assert.equal(match('slidebench-org', 'AutoPresent', 'Other'), undefined);

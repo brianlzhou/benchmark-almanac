@@ -1,6 +1,7 @@
 ---
 // Hosted AI product evaluations, cross-benchmark product scorecards and product-vs-raw-API lifts.
 // Computes every metric live from data/ via src/lib/products.ts.
+import { studiesFor } from '../lib/measure-table-data.ts';
 import { boardLabel } from '../lib/fixed-sources.ts';
 import Base from '../layouts/Base.astro';
 import AreaMark from '../components/AreaMark.astro';
@@ -24,6 +25,7 @@ const evals = allProductEvals();
 const scorecard = productScorecard();
 const makerByProduct = new Map(scorecard.map((p) => [p.id, p.makerName]));
 const activeProducts = scorecard.filter((p) => p.benchmarksCovered > 0);
+const studyProducts = scorecard.filter(p => !p.benchmarksCovered && studiesFor('product', p.id).length);
 const lifts = productVsApiLifts();
 const trend = productTrendByYear();
 
@@ -333,6 +335,14 @@ const shortDate = (iso: string | null) => {
       <p class="px-foot muted">
         * Board read date shown where the leaderboard does not publish individual run dates. Hybrid coding products linked with "Harness" also ship installable CLI scaffolds tracked on <a href="/harnesses/">Harnesses</a>.
       </p>
+      {studyProducts.length > 0 && (
+        <p class="px-foot">
+          Products with separate task results outside the rankings include{' '}
+          {studyProducts.map((p, i) => (
+            <>{i > 0 && ', '}<a href={`/products/${p.id}/`}>{p.name}</a></>
+          ))}.
+        </p>
+      )}
     </section>
 
     <section id="lifts">
