@@ -12,6 +12,7 @@ import Dropdown from './Dropdown.astro';
 import { labColor, agentTint } from '../lib/palette.ts';
 import { boardCost } from '../lib/format.ts';
 import type { Score } from '../lib/types.ts';
+import { measureGroups, measureLabel, type BoardMeasure as Measure } from '../lib/measure-groups.ts';
 
 interface Props {
   benchmark: string;
@@ -24,15 +25,6 @@ interface Props {
 const { benchmark, unit, better, boardName } = Astro.props;
 const board = LEADERBOARDS[benchmark];
 
-interface Measure {
-  shared?: boolean;
-  key: string;
-  name: string;
-  unit: string;
-  better?: 'higher' | 'lower';
-  group: 'Headline' | 'Parts' | 'Other measures' | 'Not yet labeled';
-  note?: string;
-}
 // intervals and spreads describe another number, so they are never a measure of their own
 const SKIP = /^(low|high|lo|hi|lower|upper|ci\d*|ciLow|ciHigh|stderr|std|sd|se|var|variance|rankLow|rankHigh)$|^(low|high|lo|hi|lower|upper|ci\d*|stderr|std|sd|se|var|variance)[:_\s-]|(^|[_\s:-])(lo|hi|low|high|lower|upper|ci\d*|se|sd|std|stderr|var|variance)$|[a-zA-Z0-9](Lo|Hi|Low|High|Lower|Upper|Ci\d*|Se|Sd|Std|Stderr|Var|Variance|LowerBound|UpperBound)$/;
 const human = (k: string) => {
@@ -80,7 +72,7 @@ for (const [k, n] of seen) {
   const bm = board?.measures?.[k] ? benchMeasures.find((m) => m.id === board.measures![k]) : undefined;
   if (k === 'cost' && hasCost) candidates.push({ key: k, name: boardCostLabel(benchmark, board?.costPer), unit: 'usd', better: 'lower', group: 'Other measures' });
   else if (k === 'tokens' && hasTokens) candidates.push({ key: k, name: 'Output tokens per task', unit: 'tokens', better: 'lower', group: 'Other measures' });
-  else if (p) candidates.push({ key: k, name: p.name, unit: p.unit ?? unit, better: p.better ?? better, group: 'Parts', note: p.note });
+  else if (p) candidates.push({ key: k, name: p.name, unit: p.unit ?? unit, better: p.better ?? better, group: 'Parts', partGroup: p.group?.trim() || undefined, note: p.note });
   else if (st) candidates.push({ key: k, name: st.name, unit: st.unit ?? '', better: st.better, group: 'Other measures', note: st.note });
   else if (bm) candidates.push({ key: k, name: bm.name, unit: bm.unit ?? unit, better: bm.better ?? better, group: 'Other measures', note: bm.note });
   else if (ax) candidates.push({ key: k, name: ax.label, unit: ax.unit ?? '', better: ax.better, group: 'Other measures' });
@@ -120,7 +112,7 @@ const singles = available.flatMap((m) => {
   const value = m.key === 'cost' && hasCost ? boardCost(x)
     : unit === '%' ? x + '%' : unit === 'usd' || unit === '$' ? '$' + x
     : !unit || unit === 'score' || unit === 'count' ? String(x) : x + ' ' + unit;
-  return [{ name: m.name, note: m.note, entry: entryLabel(run), setting: run.setting, value }];
+  return [{ name: m.name, partGroup: m.partGroup, note: m.note, entry: entryLabel(run), setting: run.setting, value }];
 });
 
 const rows = runs.map((s) => {
@@ -139,10 +131,10 @@ const rows = runs.map((s) => {
 });
 const labs = [...new Set(rows.flatMap((r) => (r.lab ? [r.lab] : [])))].map((id) => ({ id, name: labById.get(id)?.name ?? id }));
 // the dropdowns list measures under their group's title
-const options = ORDER.flatMap((g) => {
-  const ms = measures.filter((m) => m.group === g);
-  return ms.length ? [{ value: `#${g}`, label: g, heading: true }, ...ms.map((m) => ({ value: m.key, label: m.name }))] : [];
-});
+const options = measureGroups(measures).flatMap(({ title, items }, i) => [
+  { value: `#${i}`, label: title, heading: true },
+  ...items.map((m) => ({ value: m.key, label: m.name, accessibleLabel: m.partGroup ? measureLabel(m) : undefined })),
+]);
 const defaults = prior.length >= 3 ? measures.filter((m) => count(m) >= 3) : measures;
 const second = defaults.find((m) => m.group !== 'Headline' && m.group !== 'Parts') ?? defaults[1];
 const search = measures.length > 10;
@@ -223,7 +215,7 @@ const intro =
       <tbody>
         {singles.map((m) => (
           <tr>
-            <th scope="row">{m.name}{m.note && <small>{m.note}</small>}</th>
+            <th scope="row">{m.partGroup && <small>{m.partGroup}</small>}{m.name}{m.note && <small>{m.note}</small>}</th>
             <td>{m.entry}{m.setting && <small>{m.setting}</small>}</td>
             <td>{m.value}</td>
           </tr>
@@ -235,6 +227,7 @@ const intro =
 
 <script>
   import { sharedRanks } from '../lib/score-eligibility.ts';
+  import { measureGroups, measureLabel, type BoardMeasure as M } from '../lib/measure-groups.ts';
   import { boardDetail, detailedPercent } from '../lib/format.ts';
 
   // Keep a nonzero rate visible, even in a column whose typical value rounds to a whole percent.
@@ -243,7 +236,7 @@ const intro =
     const endpoint = (rounded === 0 || rounded === 100) && rounded !== x;
     return (detailedPercent(x) ?? (endpoint ? String(x) : text)) + '%';
   };
-  type M = { shared?: boolean; key: string; name: string; unit: string; better?: 'higher' | 'lower'; group: string; note?: string };
+
   type R = { n: string; s: string; lab: string; c: string; listed: boolean; v: Record<string, number> };
   const fmt = (x: number, unit: string) => {
     const a = Math.abs(x);
@@ -284,6 +277,9 @@ const intro =
   for (const root of document.querySelectorAll<HTMLElement>('[data-msr]')) {
     const { measures, rows } = JSON.parse(root.querySelector('[data-msr-data]')!.textContent!) as { measures: M[]; rows: R[] };
     const byKey = new Map(measures.map((m) => [m.key, m]));
+    const groups = measureGroups(measures);
+    const columns = groups.flatMap(({ items }) => items);
+    const hasGroups = measures.some((m) => m.partGroup);
     const q = <T extends Element>(s: string) => root.querySelector<T>(s)!;
     const rankSel = q<HTMLSelectElement>('[data-msr-rank]');
     const xSel = q<HTMLSelectElement>('[data-msr-x]');
@@ -313,7 +309,7 @@ const intro =
       const more = q<HTMLButtonElement>('[data-msr-more]');
       more.hidden = have.length <= 15;
       more.textContent = showAll ? 'Show the top 15' : `Show all ${have.length}`;
-      note.textContent = `${m.name}${unitLabel(m)}: ${m.better ? (m.better === 'lower' ? 'lower is better.' : 'higher is better.') : 'direction not declared, so the largest value is first.'} ${have.length} of ${rows.length} entries have it.${m.note ? ` ${m.note}` : ''}`;
+      note.textContent = `${measureLabel(m)}${unitLabel(m)}: ${m.better ? (m.better === 'lower' ? 'lower is better.' : 'higher is better.') : 'direction not declared, so the largest value is first.'} ${have.length} of ${rows.length} entries have it.${m.note ? ` ${m.note}` : ''}`;
     };
 
     // table: every measure a column, sorted by any of them
@@ -326,11 +322,55 @@ const intro =
         if (y === undefined) return -1;
         return sortDir * (x - y);
       });
-      const head = `<thead><tr><th class="msr-first">Entry</th>${measures.map((m) => `<th><button type="button" data-sort="${m.key}" title="${m.better ? (m.better === 'lower' ? 'Lower is better' : 'Higher is better') : 'Direction not declared'}">${m.name}${unitLabel(m)}${sortKey === m.key ? (sortDir < 0 ? ' ▾' : ' ▴') : ''}</button></th>`).join('')}</tr></thead>`;
+      const table = q<HTMLTableElement>('[data-msr-table]');
+      table.replaceChildren();
+      if (hasGroups) {
+        for (const span of [1, ...groups.map(g => g.items.length)]) {
+          const group = document.createElement('colgroup');
+          group.span = span;
+          table.append(group);
+        }
+      }
+      const head = table.createTHead();
+      const first = head.insertRow();
+      const entry = document.createElement('th');
+      entry.className = 'msr-first';
+      entry.textContent = 'Entry';
+      entry.scope = 'col';
+      first.append(entry);
+      if (hasGroups) {
+        entry.rowSpan = 2;
+        for (const { title, items } of groups) {
+          const cell = document.createElement('th');
+          cell.colSpan = items.length;
+          cell.scope = 'colgroup';
+          const label = document.createElement('span');
+          label.textContent = title;
+          cell.append(label);
+          first.append(cell);
+        }
+      }
+      const labels = hasGroups ? head.insertRow() : first;
+      for (const m of columns) {
+        const cell = document.createElement('th');
+        cell.scope = 'col';
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.dataset.sort = m.key;
+        button.textContent = m.name + unitLabel(m);
+        button.title = m.better ? (m.better === 'lower' ? 'Lower is better' : 'Higher is better') : 'Direction not declared';
+        if (m.partGroup) button.setAttribute('aria-label', measureLabel(m) + unitLabel(m));
+        if (sortKey === m.key) {
+          cell.setAttribute('aria-sort', sortDir < 0 ? 'descending' : 'ascending');
+          button.textContent += sortDir < 0 ? ' ▾' : ' ▴';
+        }
+        cell.append(button);
+        labels.append(cell);
+      }
       const body = sorted
-        .map((r) => `<tr><th class="msr-first${r.listed ? '' : ' un'}"><span class="msr-en"><i style="background:${r.c}"></i>${r.n}${r.s ? `<em>${r.s}</em>` : ''}</span></th>${measures.map((m) => `<td>${m.key in r.v ? fmtCol(r.v[m.key], m, rows) : '<span class="msr-na">–</span>'}</td>`).join('')}</tr>`)
+        .map((r) => `<tr><th class="msr-first${r.listed ? '' : ' un'}"><span class="msr-en"><i style="background:${r.c}"></i>${r.n}${r.s ? `<em>${r.s}</em>` : ''}</span></th>${columns.map((m) => `<td>${m.key in r.v ? fmtCol(r.v[m.key], m, rows) : '<span class="msr-na">–</span>'}</td>`).join('')}</tr>`)
         .join('');
-      q<HTMLTableElement>('[data-msr-table]').innerHTML = head + `<tbody>${body}</tbody>`;
+      table.createTBody().innerHTML = body;
       note.textContent = `${rows.length} entries and ${measures.length} measures. Select a column name to sort by it.`;
     };
     root.addEventListener('click', (e) => {
@@ -342,7 +382,9 @@ const intro =
         sortKey = k;
         sortDir = byKey.get(k)!.better === 'lower' ? 1 : -1;
       }
+      const keepFocus = b === document.activeElement;
       drawTable();
+      if (keepFocus) q<HTMLButtonElement>('th[aria-sort] button').focus({ preventScroll: true });
     });
 
     // plot: any two measures, one point per entry that has both
@@ -387,7 +429,9 @@ const intro =
           ${pts.filter((r) => labelled.has(r.n + r.s)).map((r) => { const x = sx(r.v[mx.key]); const right = x > W * 0.72; return `<text x="${right ? x - 9 : x + 9}" y="${sy(r.v[my.key]) + 4}" class="lb" text-anchor="${right ? 'end' : 'start'}">${r.n}</text>`; }).join('')}
         </svg>`;
       plot.innerHTML = svg;
-      plot.querySelector('svg')?.setAttribute('width', String(W));
+      const chart = plot.querySelector('svg');
+      chart?.setAttribute('width', String(W));
+      chart?.setAttribute('aria-label', measureLabel(my) + ' against ' + measureLabel(mx));
       plot.appendChild(tip);
       plot.querySelectorAll<SVGCircleElement>('.pt').forEach((c) => {
         const r = pts[+c.dataset.i!];
@@ -402,7 +446,8 @@ const intro =
         c.addEventListener('focus', on);
         c.addEventListener('mouseleave', () => (tip.hidden = true));
       });
-      note.textContent = `${pts.length} of ${rows.length} entries have both measures. Hover a point for its values.`;
+      const axes = mx.partGroup || my.partGroup ? `X: ${measureLabel(mx)}. Y: ${measureLabel(my)}. ` : '';
+      note.textContent = axes + `${pts.length} of ${rows.length} entries have both measures.` + (pts.length >= 2 ? ' Hover a point for its values.' : '');
     };
 
     const draw = () => (view === 'rank' ? drawRank() : view === 'table' ? drawTable() : drawPlot());
@@ -449,7 +494,8 @@ const intro =
   /* the component's script tag sits between this section and the next, so the site's section + section gap misses it */
   .msr + script + section { margin-top: 104px; }
   @media (max-width: 720px) { .msr + script + section { margin-top: 72px; } }
-  .msr-note { font-size: 13px; color: var(--ink-3); margin: 6px 0 12px; min-height: 1.4em; max-width: 72ch; }
+  .msr-pick .dd-l li { overflow-wrap: anywhere; }
+  .msr-note { overflow-wrap: anywhere; font-size: 13px; color: var(--ink-3); margin: 6px 0 12px; min-height: 1.4em; max-width: 72ch; }
   .msr-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
   .msr-bars li { display: grid; grid-template-columns: 28px minmax(140px, 260px) minmax(0, 1fr) minmax(84px, max-content); gap: 10px; align-items: center; font-size: 14px; }
   .msr-rk { font-family: var(--mono); font-size: 12px; color: var(--ink-4); text-align: right; }
@@ -466,9 +512,13 @@ const intro =
   .msr-table th, .msr-table td { padding: 6px 10px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
   .msr-table td { font-family: var(--mono); font-size: 12.5px; }
   .msr-table thead th { position: sticky; top: 0; background: var(--bg); font-weight: 500; vertical-align: bottom; }
+  .msr-table th[scope='colgroup'] { background: var(--panel); color: var(--ink-2); font-size: 12px; text-align: left; white-space: normal; overflow-wrap: anywhere; border-left: 1px solid var(--line); }
+  .msr-table th[scope='colgroup'] span { display: block; position: sticky; left: calc(min(260px, 35vw) + 30px); width: max-content; max-width: min(240px, 100%); }
+  .msr-table thead button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
   .msr-table thead button { all: unset; cursor: pointer; color: var(--ink-2); max-width: 150px; white-space: normal; display: inline-block; text-align: right; }
+  .msr-table thead .msr-first { z-index: 1; }
   .msr-table .msr-first { text-align: left; position: sticky; left: 0; background: var(--bg); font-weight: 400; }
-  .msr-en { display: inline-block; max-width: min(260px, 40vw); white-space: normal; overflow-wrap: anywhere; }
+  .msr-en { display: inline-block; max-width: min(260px, 35vw); white-space: normal; overflow-wrap: anywhere; }
   .msr-en i { margin-right: 8px; }
   .msr-pick, .msr-pick .dd { min-width: 0; max-width: 100%; }
   .msr-pick .dd-b { max-width: 100%; }
@@ -489,5 +539,7 @@ const intro =
   @media (max-width: 640px) {
     .msr-bars li { grid-template-columns: 22px minmax(68px, 1fr) minmax(70px, max-content); }
     .msr-bar { display: none; }
+    .msr-table thead button { max-width: min(150px, 65vw - 76px); overflow-wrap: anywhere; }
+    .msr-table th[scope='colgroup'] span { max-width: min(100%, 65vw - 78px); }
   }
 </style>

@@ -6,6 +6,8 @@
 export interface Option {
   value: string;
   label: string;
+  /** Include group context in search and screen reader labels for otherwise identical choices. */
+  accessibleLabel?: string;
   /** Nesting level: 0 for top-level options, 1 and 2 for children. */
   depth?: number;
   count?: number;
@@ -51,7 +53,7 @@ const id = `dd-${filterKey}`;
         options.map((o, i) => o.heading ? (
           <li role="presentation" class="dd-h">{o.label}</li>
         ) : (
-          <li role="option" id={`${id}-${i}`} data-value={o.value} data-depth={o.depth ?? 0} aria-selected={o === first ? 'true' : 'false'}>
+          <li role="option" id={`${id}-${i}`} data-value={o.value} aria-label={o.accessibleLabel} data-depth={o.depth ?? 0} aria-selected={o === first ? 'true' : 'false'}>
             <svg class="ck" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
               <path d="M3 7.5l2.5 2.5L11 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
@@ -112,6 +114,7 @@ const id = `dd-${filterKey}`;
   }
   .dd-p {
     position: absolute;
+    transition-property: none;
     z-index: 40;
     top: calc(100% + 6px);
     left: 0;
