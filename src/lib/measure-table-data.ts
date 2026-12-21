@@ -9,7 +9,7 @@ export function measureTablesFor(id: string): MeasureTable[] {
 }
 
 let participants: ReturnType<typeof indexParticipants> | undefined;
-export function studiesFor(kind: 'harness' | 'product', id: string) {
+export function studiesFor(kind: keyof ReturnType<typeof indexParticipants>, id: string) {
   participants ??= indexParticipants(tables);
   return participants[kind].get(id) ?? [];
 }

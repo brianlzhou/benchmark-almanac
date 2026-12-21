@@ -175860,6 +175860,74 @@
         }
       }
     },
+    "cua-speedrun": {
+      "url": "https://cuaspeedrun.com/results.html",
+      "feed": "https://cuaspeedrun.com/results.html, https://cuaspeedrun.com/dataset-osworld2-k52.html, https://cuaspeedrun.com/dataset-cua-world-long-k26.html, https://cuaspeedrun.com/dataset-mypcbench-energy38.html",
+      "terms": "The authors direct readers to these public aggregate results. Robots.txt allows the pages. The site lists no separate license for scores.",
+      "headline": "The main track ranks configurations by mean verifier score on 50 OSWorld tasks, with partial credit.",
+      "retrieved": "2026-12-21",
+      "rows": 70,
+      "unmatched": [
+        "Skydive"
+      ],
+      "chart": {
+        "title": "Task performance",
+        "x": {
+          "key": "meanTime",
+          "label": "Mean time per task",
+          "unit": "s",
+          "better": "lower"
+        },
+        "y": {
+          "key": "score",
+          "label": "Mean verifier score",
+          "unit": "%",
+          "better": "higher"
+        },
+        "note": "The clock runs from the task instruction until the agent finishes or reaches the time limit."
+      },
+      "harnesses": "system",
+      "stats": {
+        "meanTime": {
+          "name": "Mean time per task",
+          "unit": "seconds",
+          "better": "lower"
+        },
+        "medianTime": {
+          "name": "Median time per task",
+          "unit": "seconds",
+          "better": "lower"
+        },
+        "steps": {
+          "name": "Action batches per task",
+          "unit": "count"
+        },
+        "toolCalls": {
+          "name": "Individual actions per task",
+          "unit": "count",
+          "note": "The board counts waits as actions."
+        },
+        "turns": {
+          "name": "Turns per task",
+          "unit": "count"
+        },
+        "outputLength": {
+          "name": "Average output length",
+          "unit": "tokens"
+        },
+        "minCost": {
+          "name": "Low API cost estimate per task",
+          "unit": "usd",
+          "better": "lower"
+        },
+        "maxCost": {
+          "name": "High API cost estimate per task",
+          "unit": "usd",
+          "better": "lower",
+          "note": "The high estimate assumes no cache hits. Muse Spark 1.1 uses standard API prices as a proxy."
+        }
+      }
+    },
     "cua-world-long": {
       "url": "https://cmu-l3.github.io/gym-anything/",
       "feed": "https://cmu-l3.github.io/gym-anything/ (static HTML table, Pass Rate)",
@@ -544930,9 +544998,8 @@
       "feed": "https://mypcbench.com/data/leaderboard.json (perfect_rate)",
       "terms": "JSON file the mypcbench.com page loads; robots.txt allows all paths and the site states no terms.",
       "retrieved": "2026-12-20",
-      "rows": 9,
+      "rows": 10,
       "unmatched": [
-        "Navigator n2",
         "Qwen-3.7",
         "Qwen-CUA"
       ],

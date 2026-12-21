@@ -6,6 +6,12 @@ interface Props {
   studies: ParticipantStudy[];
 }
 const { studies } = Astro.props;
+// One model can appear in hundreds of tables. Group them by benchmark and
+// keep the rest of the page within reach when the list is long.
+const groups = [...Map.groupBy(studies, s => s.benchmark)]
+  .map(([id, tables]) => ({ id, name: benchById.get(id)?.name ?? id, tables }))
+  .sort((a, b) => a.name.localeCompare(b.name));
+const Wrapper = groups.length > 8 ? 'details' : 'div';
 ---
 
 {studies.length > 0 && (
@@ -14,28 +20,41 @@ const { studies } = Astro.props;
       <h2>Results by task and setting</h2>
       <p>Each link opens the exact row in the benchmark’s results table. These comparisons do not affect leaderboard rankings.</p>
     </div>
-    {studies.map(({ benchmark, table, entries }) => (
-      <details class="participant-study" open={studies.length === 1 && entries.length <= 6}>
-        <summary>
-          <b>{benchById.get(benchmark)?.name ?? benchmark}</b> · {table.title}
-          <span class="muted">{entries.length} {entries.length === 1 ? 'row' : 'rows'}</span>
-        </summary>
-        <p>{table.condition} <a href={table.source}>{table.locator}</a></p>
-        <ul>
-          {entries.map(({ row, anchor }) => (
-            <li>
-              <a href={`/benchmarks/${benchmark}/#${anchor}`}>
-                {row.label}{row.setting && <span> · {row.setting}</span>}
-              </a>
-            </li>
+    <Wrapper>
+      {groups.length > 8 && <summary>Browse results on {groups.length} benchmarks</summary>}
+      {groups.map(({ id, name, tables }) => (
+        <details class="participant-study" open={studies.length === 1 && tables[0].entries.length <= 6}>
+          <summary>
+            <b>{name}</b>{tables.length === 1 && <> · {tables[0].table.title}</>}
+            <span class="muted">
+              {tables.length === 1
+                ? `${tables[0].entries.length} ${tables[0].entries.length === 1 ? 'row' : 'rows'}`
+                : `${tables.length} tables`}
+            </span>
+          </summary>
+          {tables.map(({ table, entries }) => (
+            <div>
+              {tables.length > 1 && <h3>{table.title}</h3>}
+              <p>{table.condition} <a href={table.source}>{table.locator}</a></p>
+              <ul>
+                {entries.map(({ row, anchor }) => (
+                  <li>
+                    <a href={`/benchmarks/${id}/#${anchor}`}>
+                      {row.label}{row.setting && <span> · {row.setting}</span>}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))}
-        </ul>
-      </details>
-    ))}
+        </details>
+      ))}
+    </Wrapper>
   </section>
 )}
 
 <style>
+  #study-results { scroll-margin-top: 6rem; }
   .participant-study {
     border-block-start: 1px solid var(--grid);
     overflow-wrap: anywhere;
