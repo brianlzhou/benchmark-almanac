@@ -185,6 +185,54 @@ const metaItem = (title: string, link: string, date: string, body: string) => `<
 const META = 'https://about.fb.com/news/feed/';
 const REFLECTION = 'https://reflection.ai/sitemap.xml';
 
+test('a program announcement must explicitly name the model it offers', () => {
+  const title = ['Introducing OpenAI Voyager'];
+  const lead = 'The first model we’re making available through Voyager is GPT-Ada .';
+  assert.deepEqual(launchedModels(title, lead), ['GPT-Ada']);
+  assert.deepEqual(launchedModels(title, lead.replace('GPT-Ada', 'GPT‑Iris')), ['GPT-Iris']);
+  for (const alternative of ['Ada', 'GPT-3 Ada', 'text-embedding-ada-002', 'GPT-Ada-2', 'GPT-Ada Mini'])
+    assert.deepEqual(launchedModels(title, lead.replace('GPT-Ada', alternative)), []);
+  assert.deepEqual(launchedModels(title, lead.replace('Voyager', 'Another')), []);
+  assert.deepEqual(launchedModels(title, 'OpenAI Voyager gives early access to new models.'), []);
+});
+
+test('OpenAI feed can corroborate an unnumbered GPT name without reading article pages', async () => {
+  const url = 'https://openai.com/news/rss.xml';
+  const article = 'https://openai.com/index/gpt-ada-physics';
+  const game = 'https://openai.com/index/next-generation-game-development';
+  const day = 'Mon, 21 Dec 2026 06:00:00 GMT';
+  const item = (link: string, title: string, lead: string) =>
+    `<item><title>${title}</title><description><![CDATA[<p>${lead}</p>]]></description><link>${link}</link><pubDate>${day}</pubDate></item>`;
+  const program = item('https://openai.com/index/voyager', 'Introducing OpenAI Voyager', 'OpenAI Voyager is a new program giving companies early access.');
+  const physics = item(article, 'GPT-Ada helps physicists make progress', 'In two preprints, physicists describe how GPT-Ada helped them model an accelerating universe.');
+  const games = item(game, 'The next generation of game development', 'OpenAI used GPT-Ada to build two games in two weeks.');
+  const scan = async (body: string, seen: Record<string, string[]> = {}) => {
+    const reader = siteReader({ [url]: '<rss><channel>' + program + body + '</channel></rss>' }, seen);
+    await labSites(reader.x);
+    assert.deepEqual(reader.fetched.filter(u => u.startsWith('https://openai.com/')), [url]);
+    return reader.found;
+  };
+  const seen = { ['site:' + url]: [article, game], ['rules:' + url]: [SITE_RULES] };
+  assert.deepEqual(await scan(physics + games, seen), ['GPT-Ada']);
+  assert.deepEqual(await scan(physics + games, seen), []);
+  assert.deepEqual(await scan((games + physics).replaceAll('GPT-Ada', 'GPT‑Iris')), ['GPT-Iris']);
+  assert.deepEqual(await scan(physics + physics + games.replace('used', 'uses')), ['GPT-Ada']);
+  assert.deepEqual(await scan(physics + games.replace('two games', 'two upcoming games')), []);
+  assert.deepEqual(await scan(physics + games.replace('GPT-Ada', 'GPT-Ada Mini')), []);
+  for (const first of [physics, games]) {
+    const split = {};
+    assert.deepEqual(await scan(first, split), []);
+    assert.deepEqual(await scan(physics + games, split), ['GPT-Ada']);
+    assert.deepEqual(await scan(physics + games, split), []);
+  }
+  for (const changed of [physics, games, physics + games.replace(game, article), physics + games.replace('21 Dec', '20 Dec'),
+    physics + games.replace(game, article + '/'), physics + games.replace('openai.com', 'other.example'),
+    physics + games.replace('GPT-Ada', 'GPT-Ada-2'), physics.replace('how GPT-Ada', 'how Ada') + games,
+    physics.replace('helps', 'reportedly helps') + games, (physics + games).replaceAll('GPT-Ada', 'Ada')])
+    assert.deepEqual(await scan(changed), []);
+  for (const legacy of ['Ada', 'GPT-3 Ada', 'text-embedding-ada-002']) assert.notEqual(modelKey(legacy), modelKey('GPT-Ada'));
+});
+
 test('after a change of rules the site reader reads the last two weeks once more', async () => {
   const launch = 'https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/';
   const old = 'https://about.fb.com/news/2026/11/an-older-model-post/';
