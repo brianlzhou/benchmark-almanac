@@ -1,37 +1,72 @@
-// BRIDGE: the published Average Performance across the clinical task suite.
-// Zero-shot, few-shot and chain-of-thought are whole-suite prompting settings.
-// Read each clinical task score from the columns following Average Performance.
+// BRIDGE publishes a separate Average Performance and 87 task scores for each prompting mode.
+import { createHash } from 'node:crypto';
 import type { Leaderboard, LeaderboardRow } from './types.ts';
-import { fetchJson } from '../lib/util.ts';
-import { num } from '../lib/html.ts';
+import { fetchText } from '../lib/util.ts';
 
-const FEED = "https://huggingface.co/spaces/YLab-Open/BRIDGE-Medical-Leaderboard/raw/main/leaderboards/Zero-Shot_leaderboard.json";
+const FEED = 'https://huggingface.co/spaces/YLab-Open/BRIDGE-Medical-Leaderboard/raw/main/leaderboards/Zero-Shot_leaderboard.json';
+
+function check(value: unknown, why: string): asserts value {
+  if (!value) throw new Error('BRIDGE: ' + why);
+}
+
+export function bridgeRows(raw: string, mode: string) {
+  // The publisher prints bare NaN in two Sage-Med license cells. Match only
+  // complete lines inside that column. Leave quoted strings and scores alone.
+  const body = raw.replace(/^    "Model: License": \{\r?\n[^{}]*^    \},/m, column =>
+    column.replace(/^(        "\d+": )NaN(?=,?\r?$)/gm, '$1null'));
+  const data = JSON.parse(body) as Record<string, Record<string, unknown>>;
+  const columns = Object.keys(data);
+  const header = ['T', 'Model', 'Model: Domain', 'Model: License', 'Model: Accessibility', 'Size (B)',
+    'Model: Size Range', 'Average Performance'];
+  check(header.every((field, i) => columns[i] === field), 'changed table header');
+  const tasks = columns.slice(header.length);
+  const keys = Object.keys(data.Model);
+  check(tasks.length === 87, 'changed task coverage');
+  check(keys.length >= 125 && new Set(Object.values(data.Model)).size === keys.length, 'missing or duplicate model');
+  check(columns.every(c => Object.keys(data[c]).length === keys.length && keys.every(k => Object.hasOwn(data[c], k))),
+    'incomplete columns');
+  const rows = keys.map((key): LeaderboardRow => {
+    const model = data.Model[key], average = data['Average Performance'][key];
+    const license = data['Model: License'][key], access = data['Model: Accessibility'][key], params = data['Size (B)'][key];
+    check(typeof model === 'string' && model && model.trim() === model, 'missing model name');
+    check(typeof average === 'string' && /^\d+(?:\.\d+)?$/.test(average) && Number(average) <= 100, 'invalid average');
+    check(license === null ? /^Sage-Med-Preview-(?:Non-)?Thinking$/.test(model) :
+      typeof license === 'string' && license.trim() && license.trim() !== 'NaN', 'invalid license');
+    check(access === 'Open Source' || access === 'Proprietary', 'invalid accessibility');
+    check(params === 'Unknown' || typeof params === 'number' && Number.isFinite(params) && params > 0, 'invalid size');
+    const metrics: Record<string, number> = {};
+    for (const task of tasks) {
+      const value = data[task][key];
+      check(typeof value === 'number' && value >= 0 && value <= 100, 'invalid task performance');
+      metrics[task] = value;
+    }
+    const thinking = /Non-Thinking$/i.test(model) ? 'non-thinking' : /Thinking$/i.test(model) ? 'thinking' : '';
+    return { model, score: Number(average), metrics, setting: [mode, thinking].filter(Boolean).join(', '),
+      license: typeof license === 'string' ? license : undefined, open: access === 'Open Source',
+      params: typeof params === 'number' ? params : undefined };
+  });
+  return { rows, tasks };
+}
+
 const board: Leaderboard = {
-  benchmark: "bridge-clinical-text",
-  url: "https://huggingface.co/spaces/YLab-Open/BRIDGE-Medical-Leaderboard/raw/main/leaderboards/Zero-Shot_leaderboard.json",
-  feed: FEED,
-  terms: "Public maker-published results. Robots rules checked on 2026-11-08. Scores remain credited to the source.",
-  
+  benchmark: 'bridge-clinical-text',
+  url: FEED, feed: FEED,
+  terms: 'Public maker-published results. Robots rules checked on 2026-11-08. Scores remain credited to the source.',
   async fetch() {
     const out: LeaderboardRow[] = [];
     const parts: Record<string, string> = {};
-    for(const mode of ['Zero-Shot','Few-Shot','CoT']){
-      if(out.length)await new Promise(r=>setTimeout(r,2100));
-      const data=await fetchJson<Record<string,Record<string,any>>>(FEED.replace('Zero-Shot',mode));
-      const columns = Object.keys(data);
-      const tasks = columns.slice(columns.indexOf('Average Performance') + 1);
-      for(const key of Object.keys(data.Model)){
-        const score=num(String(data['Average Performance'][key]));
-        const metrics: Record<string, number> = {};
-        for (const task of tasks) {
-          const value = data[task][key];
-          if (typeof value === 'number' && Number.isFinite(value)) {
-            metrics[task] = value;
-            parts[task] = task;
-          }
-        }
-        if(typeof score==='number')out.push({metrics,model:data.Model[key],score,license:typeof data['Model: License']?.[key]==='string'?data['Model: License'][key]:undefined,open:data['Model: Accessibility']?.[key]==='Open Source'?true:data['Model: Accessibility']?.[key]==='Proprietary'?false:undefined,params:Number(data['Size (B)']?.[key])>0?Number(data['Size (B)'][key]):undefined,setting:[mode, /Non-Thinking$/i.test(data.Model[key])?'non-thinking':/Thinking$/i.test(data.Model[key])?'thinking':''].filter(Boolean).join(', ')});
-      }
+    let roster: string | undefined;
+    for (const mode of ['Zero-Shot', 'Few-Shot', 'CoT']) {
+      if (out.length) await new Promise(r => setTimeout(r, 2100));
+      const { rows, tasks } = bridgeRows(await fetchText(FEED.replace('Zero-Shot', mode)), mode);
+      // Require the same 87 published labels in all three files.
+      check(createHash('sha256').update(JSON.stringify(tasks)).digest('hex') ===
+        '910ce6452e73e2cab69414987f64dec6ae7e47ad89efa5e20c5203a6d00f8add', 'changed task labels');
+      const models = JSON.stringify(rows.map(r => [r.model, r.license, r.open, r.params]));
+      roster ??= models;
+      check(models === roster, 'model metadata disagrees across modes');
+      for (const task of tasks) parts[task] = task;
+      out.push(...rows);
     }
     board.parts = parts;
     return out;

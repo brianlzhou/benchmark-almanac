@@ -1,7 +1,7 @@
 import type { Leaderboard, BoardPart } from './types.ts';
 import { fetchText } from '../lib/util.ts';
 
-const page = 'https://anpaure.github.io/pretraining-index/v2.html';
+const page = 'https://pretraining-index.github.io/v2.html';
 const domains = ['code', 'news', 'essays', 'reference', 'papers'];
 type Result = {
   name: string; model_id: string; provider: string; access: string; template_bypass: boolean;
@@ -43,7 +43,7 @@ export default {
     clozeError: { name: 'Cloze accuracy 95% margin', unit: '%' },
   },
   async fetch() {
-    const html = await fetchText(page);
+    const html = await fetchText(page, { redirect: 'error' });
     const blocks = [...html.matchAll(/^const DATA = (\{[^\r\n]+\});\s*$/gm)];
     check(blocks.length === 1 && html.includes('100 + 25 * (x - a0) / (a1 - a0)') &&
       html.includes('1.96 * (H.sigma_x || 0.2408) * 25 / (ga1 - ga0)') &&
