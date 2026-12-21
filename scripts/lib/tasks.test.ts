@@ -1,7 +1,7 @@
 // Tests for /contribute/ open task and broken-board detection: run with `npm test`.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { brokenBoards, openTasks, type TaskInput } from '../../src/lib/tasks.ts';
+import { brokenBoards, discoveryQueue, openTasks, type Find, type TaskInput } from '../../src/lib/tasks.ts';
 import type { Benchmark } from '../../src/lib/types.ts';
 
 const bench = (id: string, name = id, leaderboard?: string): Benchmark =>
@@ -151,4 +151,45 @@ test('Artificial Analysis web and Hugging Face Space leaderboards are excluded f
     importer.map((t) => t.id),
     ['importer:normal-lb'],
   );
+});
+
+function find(name: string, extra: Partial<Find> = {}): Find {
+  return { key: name, name, title: name, url: 'https://example.org/', feeds: [], decision: 'catalog', ...extra };
+}
+
+test('saved discoveries preserve namesakes, shared sources and separate editions', () => {
+  const repo = 'https://example.org/project';
+  const b = { ...bench('suite', 'Suite'), aliases: ['Alias'], links: { ...bench('suite').links, repo }, evidence: ['https://arxiv.org/abs/2601.00002'] };
+  const finds = [
+    find('Suite', { sameNameAs: b.id }), find('Alias'), find('Other paper', { arxiv: '2601.00001' }),
+    find('Next edition', { repo }), find('Another task', { url: b.evidence[0], arxiv: '2601.00002' }),
+    find('Reviewed'), find('Legacy'), find('Watching', { decision: 'watch', url: repo }),
+  ];
+  const input = baseInput({ benchmarks: [b], finds, rejected: [{ name: 'Reviewed' }, 'Legacy'] });
+  const { ready, watch } = discoveryQueue(finds, input.benchmarks, input.rejected);
+  assert.deepEqual(ready.map((f) => f.name), ['Suite', 'Next edition', 'Another task']);
+  assert.deepEqual(watch.map((f) => f.name), ['Watching']);
+  const reviews = openTasks(input).find((g) => g.kind === 'review')!.tasks;
+  assert.deepEqual(reviews.map((r) => r.id), ['review:Another task', 'review:Next edition', 'review:Suite']);
+});
+
+test('saved discoveries hide only the reviewed edition and keep conflicting links open', () => {
+  const url = 'https://hub.harborframework.com/datasets/rapidflare/rapidbench';
+  const b = { ...bench('rapidbench', 'Rapidbench'), org: 'Rapidflare', links: { dataset: url } };
+  const saved = find('Rapidbench v0', {
+    title: "Rapidbench v0.0.5: 116 technical product queries about NVIDIA's Physical AI ecosystem (Jetson, IGX and partner hardware)",
+    org: 'rapidflare', repo: url, url, registries: [{ source: 'Harbor Hub', url }],
+  });
+  const next = { ...saved, key: 'next', name: 'Rapidbench v0.0.6', title: saved.title.replace('0.0.5', '0.0.6') };
+  assert.deepEqual(discoveryQueue([saved, next], [b], []).ready, [next]);
+  assert.deepEqual(discoveryQueue([saved], [b], [{ name: 'Different task', url }]).ready, [saved]);
+  assert.deepEqual(discoveryQueue([saved], [b, { ...b, id: 'other' }], []).ready, [saved]);
+});
+
+test('saved discoveries use the rejected Space URL and require the same owner', () => {
+  const url = 'https://huggingface.co/spaces/Owner/long-task-leaderboard';
+  const rejected = [{ name: 'Long task leaderboard', url }];
+  const saved = find('long task', { title: 'Long task (Hugging Face Space, 40 likes)', org: 'Owner', feeds: ['Hugging Face Spaces'], url });
+  const other = { ...saved, org: 'Other' };
+  assert.deepEqual(discoveryQueue([saved, other], [], rejected).ready, [other]);
 });

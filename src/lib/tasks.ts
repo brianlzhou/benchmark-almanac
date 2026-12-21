@@ -7,6 +7,8 @@
 
 import { pausedBoard, pausedURL } from './source-pauses.ts';
 import { REPO } from './criteria.ts';
+import { spaceLookup } from './hf-spaces.ts';
+import { reviewedLinkLookup } from './discovery-links.ts';
 import { TASK_ACCESS, type Benchmark, type Model } from './types.ts';
 
 export type TaskKind = 'leaderboard' | 'release' | 'level' | 'paper' | 'model-release' | 'review' | 'critique' | 'importer' | 'broken';
@@ -57,6 +59,12 @@ export interface Find {
   url: string;
   decision: string;
   feeds: string[];
+  org?: string;
+  site?: string;
+  dataset?: string;
+  introduced?: boolean;
+  curated?: { source: string; url: string }[];
+  registries?: { source: string; url?: string }[];
   arxiv?: string;
   repo?: string;
   sameNameAs?: string;
@@ -116,8 +124,8 @@ export interface TaskInput {
   /** The difficulty levels' names, easiest first. */
   levels: string[];
   finds: Find[];
-  /** Names the review left out (data/reviewed.json). */
-  rejected: string[];
+  /** A rejected URL can disambiguate a reviewed Space or block a shared link. */
+  rejected: (string | { name: string; url?: string | null })[];
   audits: AuditFind[];
 }
 
@@ -130,7 +138,7 @@ const levelFits = (b: Benchmark) =>
 /** Artificial Analysis allows only its index numbers, which its API importer reads, so its other boards never get importers. */
 const NO_IMPORT = /artificialanalysis\.ai|huggingface\.co\/spaces\/ArtificialAnalysis\//i;
 
-/** The name key the data scripts use (scripts/lib/util.ts and the New page), so a cataloged find drops off. */
+/** Keep the display name key shared by the New page, the task list and the health report. */
 export const nameKey = (s: string) =>
   s
     .toLowerCase()
@@ -139,6 +147,25 @@ export const nameKey = (s: string) =>
     .replace(/(\d)\.0\b/g, '$1')
     .replace(/\b(benchmark|the)\b/g, '')
     .replace(/[^a-z0-9]/g, '');
+
+// /new/, the contribution tasks and the health report read the same saved findings.
+// A paper, repository or evidence URL can describe several tasks or editions.
+export function discoveryQueue<T extends Find>(finds: T[], benchmarks: Benchmark[], rejected: TaskInput['rejected']) {
+  const ids = new Map<string, string[]>();
+  for (const b of benchmarks) for (const n of [b.name, ...(b.aliases ?? [])]) ids.set(nameKey(n), [...(ids.get(nameKey(n)) ?? []), b.id]);
+  const papers = new Set(benchmarks.map((b) => b.links?.paper?.match(/(\d{4}\.\d{4,5})/)?.[1]).filter(Boolean));
+  const reviews = rejected.map((r) => typeof r === 'string' ? { name: r } : r);
+  const left = new Set(reviews.map((r) => nameKey(r.name)));
+  const knownSpace = spaceLookup(benchmarks, reviews);
+  const knownLink = reviewedLinkLookup(benchmarks, reviews);
+  const open = finds.filter((f) => {
+    const key = nameKey(f.name);
+    if (left.has(key) || (f.arxiv && papers.has(f.arxiv))) return false;
+    if (ids.get(key)?.some((id) => id !== f.sameNameAs)) return false;
+    return !knownSpace(f) && !knownLink(f);
+  });
+  return { ready: open.filter((f) => f.decision === 'catalog'), watch: open.filter((f) => f.decision === 'watch') };
+}
 
 const LOCAL_STALE_DAYS = 3;
 const isStaticPaper = (b: TaskBoard) => b.static === 'paper' && !b.sources;
@@ -262,12 +289,7 @@ export function openTasks(input: TaskInput): TaskGroup[] {
     });
 
   // 6. finds the discovery job ranks worth cataloging, still waiting for review
-  const ids = new Map<string, string[]>();
-  for (const b of benchmarks) for (const n of [b.name, ...(b.aliases ?? [])]) ids.set(nameKey(n), [...(ids.get(nameKey(n)) ?? []), b.id]);
-  const papers = new Set(benchmarks.map((b) => b.links?.paper?.match(/(\d{4}\.\d{4,5})/)?.[1]).filter(Boolean));
-  const left = new Set(input.rejected.map(nameKey));
-  const review = input.finds
-    .filter((f) => f.decision === 'catalog' && !(f.arxiv && papers.has(f.arxiv)) && !(ids.get(nameKey(f.name)) ?? []).some((id) => id !== f.sameNameAs) && !left.has(nameKey(f.name)))
+  const review = discoveryQueue(input.finds, benchmarks, input.rejected).ready
     .map(
       (f): Task => ({
         id: `review:${f.key}`,
