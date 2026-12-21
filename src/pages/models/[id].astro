@@ -5,6 +5,8 @@ import { ECI_DECK, ECI_AXIS, SRI_DECK, RELEASE_AXIS, POOL_NOTES, CLOCK_NOTE } fr
 import ChartDownload from '../../components/ChartDownload.astro';
 import { creditLine, ECI_CREDIT } from '../../lib/credits.ts';
 import Base from '../../layouts/Base.astro';
+import ParticipantStudies from '../../components/ParticipantStudies.astro';
+import { studiesFor } from '../../lib/measure-table-data.ts';
 import ModelCard from '../../components/ModelCard.astro';
 import LabMark from '../../components/LabMark.astro';
 import TimeScatter, { type Pt } from '../../components/TimeScatter.astro';
@@ -92,32 +94,41 @@ const eciLine = !tn
   : tn.then === 1
     ? `When ${m.name} came out, no model released before it scored higher on Epoch AI's Capabilities Index. ${tn.now === 1 ? 'None has since.' : `Today it ranks ${ord(tn.now)} of ${tn.nowOf}.`}`
     : `When ${m.name} came out, it ranked ${ord(tn.then)} of the ${tn.thenOf} models on Epoch AI's Capabilities Index released by then. Today it ranks ${ord(tn.now)} of ${tn.nowOf}.`;
-// a model with no scores yet: the page says so, in the text and to search engines
-const noScores = ms.results.length === 0;
+// Study tables can describe a task, a model inside a system, or an observation
+// with no performance scale. They never enter the model's leaderboard counts.
+const studies = studiesFor('model', m.id);
+const noOverall = ms.results.length === 0;
+const taskOnly = noOverall && studies.length > 0;
+const taskLine = studies.length === 1
+  ? `${m.name} appears in a separate results table for ${benchById.get(studies[0].benchmark)?.name ?? studies[0].benchmark}`
+  : `${m.name} appears in ${studies.length} separate results tables`;
 const who = `${m.name}${ms.lab ? ` from ${ms.lab.name}` : ''}`;
-const metaDescription = noScores
+const metaDescription = taskOnly
+  ? `${taskLine}. See the original tasks, settings and sources. These rows do not count toward the model’s ranking.`
+  : noOverall
   ? `${who}${m.released ? `, released ${humanDate(m.released)}` : ''}. We have no benchmark scores for it yet. They appear here when a leaderboard lists the model or its maker publishes them.`
   : `${finding === m.name ? `${m.name}${ms.lab ? ` from ${ms.lab.name}` : ''}` : finding}. ${finding === m.name ? `Its scores on ${ms.results.length.toLocaleString('en-US')} ${ms.results.length === 1 ? 'benchmark' : 'benchmarks'}` : 'Its scores'}, its rank on each leaderboard${ms.eciRank ? `, its place on the Epoch Capabilities Index` : ''}, and what its model cards report.`;
 ---
 
-<Base title={m.name} searchTitle={noScores ? `${m.name} benchmark scores` : `${m.name} benchmarks: scores on ${ms.results.length.toLocaleString('en-US')} ${ms.results.length === 1 ? 'test' : 'tests'}`} description={metaDescription} film="index" crumbs={trail} cite={{ title: `${m.name} benchmark scores` }}>
+<Base title={m.name} searchTitle={taskOnly ? `${m.name} results by task and setting` : noOverall ? `${m.name} benchmark scores` : `${m.name} benchmarks: scores on ${ms.results.length.toLocaleString('en-US')} ${ms.results.length === 1 ? 'test' : 'tests'}`} description={metaDescription} film="index" crumbs={trail} cite={{ title: `${m.name} benchmark scores` }}>
   <div class="page">
     <header class="head split">
       <div>
         <Crumbs items={trail} />
         <h1>{m.name}{m.version && <span class="ver"> {m.version}</span>}</h1>
-        <p class="lede">{modelLine(ms)}.</p>
+        <p class="lede">{taskOnly ? taskLine : finding}.</p>
         <div class="facts">
           {ms.lab && <a class="lab" href={`/labs/${ms.lab.id}/`}><LabMark lab={ms.lab.id} size={16} />{ms.lab.name}</a>}
           {m.released && <span>Released <b>{humanDate(m.released)}</b></span>}
           {m.family && <span>Family <b>{m.family}</b></span>}
           {m.card && <a href={m.card}>The lab's model card</a>}
+          {studies.length > 0 && <a href="#study-results"><b>{studies.length}</b> {studies.length === 1 ? 'task table' : 'task tables'}</a>}
           {rival && <a {...qlink(`/compare/?m=${m.id},${rival}`)}>Compare with others</a>}
         </div>
-        {!noScores && <div class="stats mini">
+        {!noOverall && <div class="stats mini">
           <div class="stat">
             <div class="v">{ms.results.length}</div>
-            <div class="l">Benchmarks with a score</div>
+            <div class="l">Benchmarks with an overall score</div>
           </div>
           <div class="stat">
             <div class="v">{firsts}</div>
@@ -133,7 +144,7 @@ const metaDescription = noScores
     </header>
 
     {
-      noScores && (
+      noOverall && !taskOnly && (
         <section>
           <div class="sh">
             <h2>No scores yet</h2>
@@ -196,6 +207,8 @@ const metaDescription = noScores
       )
     }
 
+    <ParticipantStudies studies={studies} />
+
     <CostTable id={m.id} />
 
     {
@@ -249,7 +262,7 @@ const metaDescription = noScores
       )
     }
 
-    <Coverage id={m.id} />
+    <Coverage id={m.id} hasStudies={studies.length > 0} />
 
     {
       myClaims.length > 0 && (

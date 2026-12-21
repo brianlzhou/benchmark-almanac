@@ -52,7 +52,7 @@ const scored = tables.some(isScoredTable);
               const harness = r.harnessId ? harnessById.get(r.harnessId) : undefined;
               const prefix = harnessPrefix(r.setting, harness);
               return (
-                <tr id={r.productId || r.harnessId ? measureRowAnchor(table.key, index) : undefined}>
+                <tr id={r.model || r.productId || r.harnessId ? measureRowAnchor(table.key, index) : undefined}>
                   <th scope="row">
                     {r.model && featuredIds.has(r.model) ? <a href={'/models/' + r.model + '/'}>{r.label}</a> : r.label}
                     {r.setting && <span class="setting">
