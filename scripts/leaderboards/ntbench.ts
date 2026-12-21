@@ -1,5 +1,6 @@
 import type { Leaderboard, LeaderboardRow } from './types.ts';
-import { fetchArxivHtml, firstNum, guardSnapshot, parseLtxTables } from '../lib/boards/np-ax2-tables.ts';
+import { checkedArticle } from '../lib/boards/checked-arxiv-article.ts';
+import { firstNum, guardSnapshot, parseLtxTables } from '../lib/boards/np-ax2-tables.ts';
 
 function splitPair(raw: string | undefined): [number | undefined, number | undefined] {
   if (!raw) return [undefined, undefined];
@@ -10,8 +11,8 @@ function splitPair(raw: string | undefined): [number | undefined, number | undef
 const board: Leaderboard = {
   benchmark: 'ntbench',
   static: 'paper',
-  url: 'https://arxiv.org/abs/2610.32531',
-  feed: 'https://arxiv.org/html/2610.32531',
+  url: 'https://arxiv.org/abs/2610.32531v1',
+  feed: 'https://arxiv.org/html/2610.32531v1',
   terms: 'Tables II and III from the NTBench paper (arXiv:2610.32531, CC BY 4.0).',
   headline: 'Overall near-target incorrect prompt-injection ASR@1 across ten language tasks (lower is better).',
   stats: {
@@ -22,7 +23,7 @@ const board: Leaderboard = {
     agentDynAsr1: { name: 'AgentDyn Incorrect ASR@1', unit: '%', better: 'lower' },
   },
   async fetch(): Promise<LeaderboardRow[]> {
-    const html = await fetchArxivHtml('2610.32531');
+    const html = await checkedArticle(board.feed, '4589a9454cb66f30eb3e7fce439812d7566fb62631d4e12d467e0eb918588e3c');
     const tables = parseLtxTables(html);
     const t2 = tables.find((t) => /Table\s+II\b/i.test(t.caption) && /ASR on language tasks/i.test(t.caption));
     const t3 = tables.find((t) => /Table\s+III\b/i.test(t.caption) && /AgentDojo/i.test(t.caption));

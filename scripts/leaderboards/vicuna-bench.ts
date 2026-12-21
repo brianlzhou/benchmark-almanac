@@ -1,5 +1,6 @@
 import type { Leaderboard, LeaderboardRow } from './types.ts';
-import { chartRows as paperChartRows } from '../lib/boards/transcribed-chart.ts';
+import { createHash } from 'node:crypto';
+import { fetchText } from '../lib/util.ts';
 
 // LMSYS, 30 March 2023, Overview and How To Evaluate a Chatbot? Table 2, Baseline Score column and preceding paragraph.
 const rows: LeaderboardRow[] = [
@@ -36,7 +37,7 @@ const rows: LeaderboardRow[] = [
 const board: Leaderboard = {
   benchmark: 'vicuna-bench',
   url: 'https://lmsys.org/blog/2023-03-30-vicuna/',
-  feed: 'https://lmsys.org/blog/2023-03-30-vicuna/',
+  feed: 'https://www.lmsys.org/blog/2023-03-30-vicuna/',
   terms: 'LMSYS publishes the preliminary evaluation in Table 2 of its Vicuna launch report.',
   static: 'paper',
   headline:
@@ -54,7 +55,14 @@ const board: Leaderboard = {
     },
   },
   async fetch() {
-    return paperChartRows(board.feed, '925325e999882377bc5384650323de00f6648d92237a3d5878a62c09a3bc4acd', rows);
+    // Next.js deployment IDs change outside the report. Pin the complete article,
+    // including both tables and the explanation of the 80 comparisons.
+    const articles = (await fetchText(board.feed)).match(/<article\b[^>]*>[\s\S]*?<\/article>/gi);
+    if (articles?.length !== 1 ||
+        createHash('sha256').update(articles[0]).digest('hex') !== 'e6d9b5302375d9e86a476de159c4fec7e34f85f4f5d1c3c0abb8a519eeb21cb1') {
+      throw Error('Review the Vicuna evaluation protocol and results');
+    }
+    return structuredClone(rows);
   },
 };
 export default board;

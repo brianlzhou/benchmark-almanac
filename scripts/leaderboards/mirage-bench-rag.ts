@@ -1,5 +1,5 @@
 import type { Leaderboard } from './types.ts';
-import { paperChartRows } from '../lib/boards/arxiv-throttled.ts';
+import { checkedArticleRows } from '../lib/boards/checked-arxiv-article.ts';
 import { completePaperScores, type PaperComponents } from '../lib/boards/complete-paper-scores.ts';
 
 // §6.2 and Appendix Tables 7 and 8 (A4.T7 and A4.T8), 18 language columns of model names, means and 95% interval offsets.
@@ -1540,8 +1540,8 @@ const rows: PaperComponents[] = [
 
 const board: Leaderboard = {
   benchmark: 'mirage-bench-rag',
-  url: 'https://arxiv.org/abs/2410.13716',
-  feed: 'https://arxiv.org/html/2410.13716',
+  url: 'https://arxiv.org/abs/2410.13716v2',
+  feed: 'https://arxiv.org/html/2410.13716v2',
   terms: 'Results from arXiv:2410.13716.',
   static: 'paper',
   headline:
@@ -1767,9 +1767,9 @@ const board: Leaderboard = {
     },
   },
   async fetch() {
-    return paperChartRows(
+    return checkedArticleRows(
       board.feed,
-      '858f405775cb3db50b85b2e4985754ec16fcbfee5219a78770520bccf195de78',
+      '806e86924a41b528bfc3df7710d78ed0610d626a468162b5489c38482cd990db',
       completePaperScores(rows, {
         kind: 'mean',
         keys: [
