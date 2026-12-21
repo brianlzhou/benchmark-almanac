@@ -1,0 +1,143 @@
+---
+import type { Benchmark } from '../lib/types.ts';
+import { fullDate } from '../lib/format.ts';
+import { menuEdition } from '../lib/version-label.ts';
+
+interface Props {
+  family: Benchmark[];
+  current: string;
+}
+const { family, current } = Astro.props;
+const items = family.slice().reverse().map((v) => ({ id: v.id, version: v.version, ...menuEdition(v, family) }));
+const selected = items.find((v) => v.id === current)!;
+const repeated = items.some((v) => v.id !== current && v.label === selected.label);
+const caption = selected.version?.match(/^v?(\d+(?:\.\d+)*)$/i)?.[1] || selected.label || fullDate(selected.date);
+---
+<details class="ver-dd" data-ver-dd>
+  <summary>
+    <span class="muted">Version</span>
+    <span>{caption}</span>
+    {selected.label && repeated && <time datetime={selected.date}>{fullDate(selected.date)}</time>}
+    <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+  </summary>
+  <ul aria-label="Benchmark versions">
+    {items.map(({ id, label, date }) => (
+      <li>
+        <a href={`/benchmarks/${id}/`} aria-current={id === current ? 'page' : undefined}>
+          <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="m2.5 7 3 3 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          {label && <span>{label}</span>}
+          {date && <time datetime={date}>{fullDate(date)}</time>}
+        </a>
+      </li>
+    ))}
+  </ul>
+</details>
+
+<script>
+  for (const menu of document.querySelectorAll<HTMLDetailsElement>('[data-ver-dd]')) {
+    const trigger = menu.querySelector('summary')!;
+    const list = menu.querySelector('ul')!;
+    // Leave room for the sticky header and keep scrolling inside long families.
+    function centerSelection() {
+      if (!menu.open) return;
+      const active = list.querySelector<HTMLAnchorElement>('a:focus') ?? list.querySelector<HTMLAnchorElement>('a[aria-current]')!;
+      list.scrollTop = active.offsetTop - (list.clientHeight - active.offsetHeight) / 2;
+    }
+    function fit() {
+      const rect = trigger.getBoundingClientRect();
+      const header = parseFloat(getComputedStyle(menu).getPropertyValue('--bar-h')) || 0;
+      const above = rect.top - header - 16;
+      const below = window.innerHeight - rect.bottom - 16;
+      const up = below < Math.min(240, list.scrollHeight) && above > below;
+      menu.toggleAttribute('data-above', up);
+      list.style.setProperty('--room', Math.max(44, up ? above : below) + 'px');
+    }
+    // On rotation the list can finish resizing after the window resize event.
+    const observer = new ResizeObserver(centerSelection);
+    menu.addEventListener('toggle', () => {
+      if (menu.open) {
+        fit();
+        observer.observe(list);
+        window.addEventListener('resize', fit);
+      } else {
+        observer.disconnect();
+        window.removeEventListener('resize', fit);
+      }
+    });
+    menu.addEventListener('keydown', (e) => {
+      if (menu.open && e.key === 'Escape') {
+        e.preventDefault();
+        menu.open = false;
+        trigger.focus();
+      }
+    });
+    document.addEventListener('click', (e) => {
+      if (menu.open && !menu.contains(e.target as Node)) menu.open = false;
+    });
+    document.addEventListener('focusin', (e) => {
+      if (menu.open && !menu.contains(e.target as Node)) menu.open = false;
+    });
+  }
+</script>
+
+<style>
+  .ver-dd { position: relative; min-width: 0; }
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-height: var(--ctl-h);
+    padding: 6px 11px;
+    border-radius: 9px;
+    background: var(--panel);
+    font: 500 13px/1.35 var(--sans);
+    color: var(--ink);
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary svg { flex: none; color: var(--ink-3); }
+  [open] > summary svg { transform: rotate(180deg); }
+  ul {
+    position: absolute;
+    z-index: 20;
+    top: calc(100% + 6px);
+    left: 0;
+    width: max-content;
+    min-width: min(220px, calc(100vw - 32px));
+    max-width: min(24rem, calc(100vw - 32px));
+    max-height: min(22rem, var(--room, 48vh));
+    overflow-y: auto;
+    overflow-anchor: none;
+    overscroll-behavior: contain;
+    scroll-padding: 5px;
+    margin: 0;
+    padding: 5px;
+    list-style: none;
+    background: var(--bg);
+    border-radius: 12px;
+    box-shadow: 0 12px 32px rgb(0 0 0 / 0.14), 0 0 0 1px var(--line);
+  }
+  [data-above] ul { top: auto; bottom: calc(100% + 6px); }
+  a {
+    display: grid;
+    grid-template-columns: 14px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+    padding: 7px 10px 7px 8px;
+    border-radius: 7px;
+    color: var(--ink);
+    font: 400 14px/1.35 var(--sans);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  a:hover, a[aria-current] { background: var(--panel); }
+  a[aria-current] { font-weight: 600; }
+  a:focus-visible { outline: 2px solid var(--ink-3); outline-offset: -2px; }
+  a:not([aria-current]) svg { visibility: hidden; }
+  time { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  span + time { margin-left: 5px; color: var(--ink-3); font-size: 12.5px; font-weight: 400; }
+  time:nth-child(2) { grid-column: span 2; }
+  @media (pointer: coarse) { a { min-height: 44px; } }
+</style>
