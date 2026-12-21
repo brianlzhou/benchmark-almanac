@@ -282,7 +282,8 @@ test('all ENTITY_MARKS files exist on disk, are safe valid square SVGs, and are 
 // The Proxy Lite project publishes its own mark. The WebGames paper tests the earlier Proxy service.
 // Pulse restricts use of its logo (https://www.runpulse.com/terms-of-service).
 // LandingAI publishes company icons. Use an initial for its specific Parse and Extract product.
-const initialProducts = ['convergence-proxy', 'landingai-ade', 'lemonslice', 'pulse-document-extraction', 'tavus-cvi'];
+// Lusor publishes a shared brand icon. Use an initial to distinguish Lusor Cloud from Lusor Local.
+const initialProducts = ['convergence-proxy', 'landingai-ade', 'lemonslice', 'lusor-cloud', 'pulse-document-extraction', 'tavus-cvi'];
 
 test('every product uses a brand mark or its reviewed initial', () => {
   const ctx = buildEntityMarkContext({ products, harnesses, labs });

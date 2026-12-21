@@ -6,6 +6,8 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { dataPath, fetchText, readJson, today } from './lib/util.ts';
 import { refreshBoardTables } from './lib/board-tables.ts';
 import { makeResolver } from './lib/models.ts';
+import { cmdId, cmdTables } from './lib/boards/cmdbench.ts';
+import { lusorTables } from './lib/boards/lusor.ts';
 import { independentTables } from './lib/boards/eee-independent.ts';
 import { cliFeed, cliTable } from './lib/boards/ale-cli.ts';
 import { oroPage, oroReport, oroTable } from './lib/boards/oro-extra.ts';
@@ -13,10 +15,11 @@ import { lumenfallTables } from './lib/boards/lumenfall-arena.ts';
 import { escapePage, escapeScript, escapeOutcomes, escapeTables } from './lib/boards/roboescape-fudan.ts';
 import { sciencePage, valsTable } from './lib/boards/vals-science.ts';
 
+const supported = [cmdId, 'androidworld', 'agents-last-exam', 'ifbench', 'ifeval', 'ruler', 'smb-bench', 'lumenfall-arena', 'roboescape-fudan', 'terminal-bench-science'];
 const [only, id, write, ...extra] = process.argv.slice(2);
-if (only !== '--only' || !['agents-last-exam', 'ifbench', 'ifeval', 'ruler', 'smb-bench', 'lumenfall-arena', 'roboescape-fudan', 'terminal-bench-science'].includes(id) ||
+if (only !== '--only' || !supported.includes(id) ||
     (write !== undefined && write !== '--write') || extra.length) {
-  throw new Error('Usage: --only agents-last-exam|ifbench|ifeval|ruler|smb-bench|lumenfall-arena|roboescape-fudan|terminal-bench-science [--write]');
+  throw new Error('Usage: --only ' + supported.join('|') + ' [--write]');
 }
 const path = dataPath('measure-tables.json');
 const input = readFileSync(path, 'utf8');
@@ -27,6 +30,8 @@ const resolver = makeResolver({});
 const resolve = (name: string) => resolver(name)?.id;
 const read = (url: string) => fetchText(url, {}, 1);
 async function readTables() {
+  if (id === cmdId) return cmdTables(read, resolve, retrieved, JSON.parse(input)[cmdId]);
+  if (id === 'androidworld') return lusorTables(read, retrieved);
   if (id === 'ifbench' || id === 'ifeval' || id === 'ruler') return independentTables(id, retrieved, url => fetchText(url, {}, 3, 20_000));
   if (id === 'lumenfall-arena') return lumenfallTables(retrieved);
   if (id === 'roboescape-fudan') {
