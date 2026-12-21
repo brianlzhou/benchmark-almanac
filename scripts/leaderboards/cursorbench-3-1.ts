@@ -2,18 +2,19 @@
 // because Cursor replaces the live table when a new test version launches.
 import type { Leaderboard } from './types.ts';
 import { tables, num } from '../lib/html.ts';
-import { fetchText } from '../lib/util.ts';
+import { checkedWayback } from '../lib/boards/checked-wayback.ts';
 const feed = "https://web.archive.org/web/20260629220638id_/https://cursor.com/cursorbench";
 const board: Leaderboard = {
   benchmark: 'cursorbench-3-1',
   stats: { steps: { name: 'Steps per task', unit: 'count', better: 'lower' } },
   url: "https://web.archive.org/web/20260629220638/https://cursor.com/cursorbench",
   feed,
+  headline: 'The Internet Archive captured this edition on June 29, 2026. Later checks verify the same results.',
   terms: "Cursor's robots.txt allows the leaderboard. Cursor's terms restrict automated extraction. The Internet Archive preserves this public Cursor table.",
   reference: ['Cursor'],
   aliases: { 'Kimi 2.5': 'kimi-k2-5' },
   async fetch() {
-    const html = await fetchText(feed);
+    const html = await checkedWayback(feed, '4313ba3bb5393b65bb4e4516ddb528295e438a27e6e88ae15ae4f0ce6b191a87');
     if (!/<h1[^>]*>CursorBench 3\.1<\/h1>/.test(html)) throw new Error('Wrong CursorBench version');
     const table = tables(html).find(t => t[0]?.map(c => c.text).join('|') === '|Model|Score|Cost Cost / task|Tokens Tokens / task|Steps Steps / task');
     if (!table || table.length < 31) throw new Error('Missing CursorBench 3.1 results');
