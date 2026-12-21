@@ -54,6 +54,18 @@ export function entryDedupKey(
   return `${base}|${h}|${(s.info?.models ?? []).join('+')}`;
 }
 
+/** A board can put a participant's effort in the team's name. Joining the
+ * participant names for display would otherwise hide that setting. */
+export function blendEffort(name: string | undefined, members: readonly string[] | undefined) {
+  if (!members || members.length < 2) return;
+  const suffix = name?.match(/\(([\w.-]+): (minimal|low|medium|high|xhigh|max)\)$/i);
+  if (!suffix) return;
+  const who = suffix[1].toLowerCase();
+  const matches = members.map(m => m.toLowerCase().split(/[^a-z0-9.-]+/).includes(who));
+  const index = matches.indexOf(true);
+  if (index !== -1 && index === matches.lastIndexOf(true)) return { index, effort: suffix[2] };
+}
+
 /** Format a leaderboard entry label ("Arca + GPT-6 Astra", "ZCode (Five-model average)", or the model). */
 export function formatEntryLabel(
   s: Pick<Score, 'model' | 'name' | 'system' | 'info'>,
