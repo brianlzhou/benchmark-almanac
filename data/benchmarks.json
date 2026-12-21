@@ -73007,6 +73007,48 @@
     "harnessScope": "agent-harness"
   },
   {
+    "id": "continual-arc",
+    "name": "Continual-ARC",
+    "category": "games-long-horizon",
+    "subcategory": "games-puzzles",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "An agent solves recurring puzzles from three ARC-AGI editions. Demonstrations and wrong answers cost part of its feedback budget. Two tests measure how much it saves on familiar and unseen tasks after learning stops.",
+    "org": "unify",
+    "released": "2026-11-10",
+    "links": {
+      "paper": "https://arxiv.org/abs/2611.14505",
+      "repo": "https://github.com/unifyai/continual-arc",
+      "dataset": "https://huggingface.co/datasets/unifyai/continual-arc",
+      "site": "https://continual-arc.unify.ai/",
+      "leaderboard": "https://continual-arc.unify.ai/leaderboard"
+    },
+    "access": "public+private-holdout",
+    "note": "Each test compares the learner with the same system reset before every instance. Negative values mean the learner spent more. The authors report the two shares separately and verify submissions on private tasks.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Share of feedback budget saved on each test",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2611.14505",
+      "https://arxiv.org/html/2611.14505v3#A6.T8",
+      "https://arxiv.org/html/2611.14505v3#A8.T13",
+      "https://arxiv.org/html/2611.14505v3#A8.SS0.SSS0.Px7",
+      "https://arxiv.org/html/2611.14505v3#A9.T15",
+      "https://arxiv.org/html/2611.14505v3#A11.T18",
+      "https://continual-arc.unify.ai/leaderboard",
+      "https://continual-arc.unify.ai/submit",
+      "https://github.com/unifyai/continual-arc/blob/main/README.md",
+      "https://github.com/unifyai/continual-arc/blob/main/runs/README.md",
+      "https://huggingface.co/datasets/unifyai/continual-arc"
+    ],
+    "added": "2026-12-21",
+    "harnessScope": "agent-harness",
+    "envId": "continual-arc",
+    "gymScope": "eval-split"
+  },
+  {
     "id": "continualskillbench",
     "name": "ContinualSkillBench",
     "category": "long-context",
@@ -91238,6 +91280,42 @@
       "https://aclanthology.org/2026.acl-long.1635.pdf"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "defi-bench-season-2",
+    "name": "DeFi Bench Season 2",
+    "aliases": [
+      "DeFi Bench S2"
+    ],
+    "category": "domain-legal-finance-medical",
+    "subcategory": "domain-finance",
+    "level": "expert",
+    "scoring": "outcome",
+    "format": "agent-task",
+    "version": "Season 2",
+    "description": "Eight models each manage $1,000 in real assets through Hermes Agent and Orbit. Dialectic values the portfolios hourly and ranks models by return in two-week sprints.",
+    "org": "Dialectic",
+    "released": "2026-12-12",
+    "links": {
+      "paper": "https://defi-bench.com/methodology",
+      "dataset": "https://defi-bench.com/api/standings",
+      "site": "https://defi-bench.com/",
+      "leaderboard": "https://defi-bench.com/sprints"
+    },
+    "access": "public",
+    "note": "Sprint returns exclude fees and model costs. Points remain provisional until a sprint ends. Season points compare labs because agents keep their wallets and memory when models change.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Current sprint return",
+    "confidence": "verified",
+    "evidence": [
+      "https://defi-bench.com/methodology",
+      "https://defi-bench.com/sprints/1",
+      "https://defi-bench.com/api/standings",
+      "https://defi-bench.com/",
+      "https://github.com/brianlzhou/benchmark-almanac/issues/712"
+    ],
+    "added": "2026-12-21"
   },
   {
     "id": "degennaro-workplace-sample",
@@ -315782,6 +315860,43 @@
     "added": "2026-11-19"
   },
   {
+    "id": "scriptmem-1-0",
+    "name": "ScriptMem 1.0",
+    "aliases": [
+      "ScriptMem"
+    ],
+    "category": "long-context",
+    "subcategory": "long-learning",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "version": "1.0",
+    "description": "Memory systems track people, events and changing relationships across four scripts. The 457 questions require one answer, an exact set of answers or an ordered sequence.",
+    "org": "MemoraX AI and University of Oxford",
+    "released": "2026-05",
+    "links": {
+      "paper": "https://www.memoraxai.com/blogs/scriptmem-long-term-agent-memory-benchmark/",
+      "repo": "https://github.com/memorax-ai/ScriptMem",
+      "dataset": "https://github.com/memorax-ai/ScriptMem/blob/main/data/public/questions.jsonl",
+      "leaderboard": "https://github.com/memorax-ai/ScriptMem/blob/main/README.md#-leaderboard"
+    },
+    "access": "public+restricted-inputs",
+    "note": "All five systems use GPT-4o mini. The release omits the source conversations. The authors do not specify the averaging method. A single pass over 457 equally weighted questions cannot yield 60.3% or 36.4% after rounding.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Reported overall accuracy",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/memorax-ai/ScriptMem",
+      "https://github.com/memorax-ai/ScriptMem/blob/main/README.md#-leaderboard",
+      "https://www.memoraxai.com/blogs/scriptmem-long-term-agent-memory-benchmark/",
+      "https://github.com/memorax-ai/ScriptMem/blob/main/data/README.md",
+      "https://github.com/memorax-ai/ScriptMem/blob/main/NOTICE.txt"
+    ],
+    "added": "2026-12-21",
+    "harnessScope": "agent-harness"
+  },
+  {
     "id": "scrolls",
     "name": "SCROLLS",
     "aliases": [
@@ -338658,6 +338773,45 @@
       "https://github.com/SakanaAI/Sudoku-Bench"
     ],
     "added": "2026-11-01"
+  },
+  {
+    "id": "sudomancerbench-v1",
+    "name": "SudomancerBench v1",
+    "aliases": [
+      "SudomancerBench"
+    ],
+    "category": "games-long-horizon",
+    "subcategory": "games-video-games",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "version": "v1",
+    "description": "A level-one Warden explores a game world, manages resources and completes quests in 30 minutes. The server records lifetime experience points when time runs out.",
+    "org": "SudoDev",
+    "released": "2026-12-14",
+    "links": {
+      "paper": "https://huggingface.co/datasets/playsudomancer/SudomancerBench-v1#method",
+      "dataset": "https://huggingface.co/datasets/playsudomancer/SudomancerBench-v1",
+      "site": "https://sudomancer.com/benchmark.html",
+      "leaderboard": "https://huggingface.co/datasets/playsudomancer/SudomancerBench-v1#december-leaderboard"
+    },
+    "access": "public",
+    "note": "The December ranking includes only model and client pairs that completed three isolated trials on build ac661453. Latency, client restarts and shared local hardware affect play. SudoDev keeps the runner and exact build private.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Median lifetime XP",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/datasets/playsudomancer/SudomancerBench-v1#december-leaderboard",
+      "https://huggingface.co/datasets/playsudomancer/SudomancerBench-v1#method",
+      "https://huggingface.co/datasets/playsudomancer/SudomancerBench-v1/resolve/main/leaderboard.jsonl",
+      "https://sudomancer.com/benchmark.html",
+      "https://github.com/brianlzhou/benchmark-almanac/issues/310#issuecomment-7823163827"
+    ],
+    "added": "2026-12-21",
+    "harnessScope": "agent-harness",
+    "envId": "sudomancer",
+    "gymScope": "built-on"
   },
   {
     "id": "sugars-kitchen-ai-cooking-battle-17",

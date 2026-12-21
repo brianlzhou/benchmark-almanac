@@ -195120,6 +195120,66 @@
         }
       }
     },
+    "defi-bench-season-2": {
+      "url": "https://defi-bench.com/sprints",
+      "feed": "https://defi-bench.com/api/standings",
+      "terms": "Dialectic publishes aggregate standings and links the endpoint in its submission. Robots.txt allows this path. The board lists no reuse license.",
+      "headline": "Sprint 1 from 2026-12-12 ranks models by gross return. Sprint points are provisional as of 2026-12-21.",
+      "retrieved": "2026-12-21",
+      "rows": 8,
+      "unmatched": [],
+      "reference": [
+        "Hermes Agent"
+      ],
+      "stats": {
+        "sprintRank": {
+          "name": "Sprint rank",
+          "unit": "count",
+          "better": "lower"
+        },
+        "sprintPoints": {
+          "name": "Sprint points",
+          "unit": "score",
+          "better": "higher"
+        },
+        "vsBaseline": {
+          "name": "Return above passive yield",
+          "unit": "%",
+          "better": "higher",
+          "note": "Percentage points relative to lending USDC on Aave."
+        },
+        "drawdown": {
+          "name": "Maximum drawdown",
+          "unit": "%",
+          "better": "lower"
+        },
+        "volatility": {
+          "name": "Annualized volatility",
+          "unit": "%"
+        },
+        "sharpe": {
+          "name": "Sharpe ratio",
+          "unit": "score",
+          "better": "higher"
+        },
+        "nav": {
+          "name": "Portfolio value",
+          "unit": "usd"
+        },
+        "actions": {
+          "name": "Onchain actions",
+          "unit": "count"
+        },
+        "gasUsd": {
+          "name": "Gas fees",
+          "unit": "usd"
+        },
+        "modelCostUsd": {
+          "name": "Model cost",
+          "unit": "usd"
+        }
+      }
+    },
     "degennaro-workplace-sample": {
       "url": "https://hub.harborframework.com/datasets/doe/degennaro-workplace-sample",
       "feed": "https://hub.harborframework.com/datasets/doe/degennaro-workplace-sample?tab=readme",
@@ -718585,6 +718645,16 @@
         }
       }
     },
+    "scriptmem-1-0": {
+      "url": "https://github.com/memorax-ai/ScriptMem/blob/main/README.md#-leaderboard",
+      "feed": "https://raw.githubusercontent.com/memorax-ai/ScriptMem/main/README.md",
+      "terms": "The ScriptMem team publishes aggregate results on GitHub. CC BY-NC 4.0 covers its original materials and excludes third-party scripts.",
+      "headline": "The authors report overall accuracy for five memory systems using GPT-4o mini.",
+      "retrieved": "2026-12-21",
+      "rows": 5,
+      "unmatched": [],
+      "harnesses": "system"
+    },
     "scrolls": {
       "url": "https://arxiv.org/html/2201.03533",
       "feed": "https://arxiv.org/html/2201.03533",
@@ -764195,6 +764265,67 @@
           "name": "All multi-step correct placements",
           "unit": "count",
           "better": "higher"
+        }
+      }
+    },
+    "sudomancerbench-v1": {
+      "url": "https://huggingface.co/datasets/playsudomancer/SudomancerBench-v1#december-leaderboard",
+      "feed": "https://huggingface.co/datasets/playsudomancer/SudomancerBench-v1/resolve/7947b0282fad2018340f74d4997466ba5f6d2c55/leaderboard.jsonl",
+      "terms": "SudoDev publishes this aggregate leaderboard on Hugging Face. The dataset card lists no reuse license. Robots.txt permits this path.",
+      "headline": "SudoDev ranks model and client pairs by median lifetime XP across three 30-minute trials on December 14, 2026.",
+      "retrieved": "2026-12-21",
+      "rows": 6,
+      "unmatched": [],
+      "harnesses": "system",
+      "parts": {
+        "xp_41": {
+          "name": "Seed 41",
+          "group": "Lifetime XP"
+        },
+        "xp_42": {
+          "name": "Seed 42",
+          "group": "Lifetime XP"
+        },
+        "xp_43": {
+          "name": "Seed 43",
+          "group": "Lifetime XP"
+        }
+      },
+      "stats": {
+        "median_level": {
+          "name": "Median final level",
+          "unit": "count",
+          "better": "higher"
+        },
+        "median_quests": {
+          "name": "Median quests completed",
+          "unit": "count",
+          "better": "higher"
+        },
+        "median_kills": {
+          "name": "Median kills",
+          "unit": "count"
+        },
+        "median_deaths": {
+          "name": "Median deaths",
+          "unit": "count",
+          "better": "lower"
+        },
+        "median_calls": {
+          "name": "Median tool calls",
+          "unit": "count"
+        },
+        "total_calls": {
+          "name": "Tool calls across three trials",
+          "unit": "count"
+        },
+        "failed_calls": {
+          "name": "Failed calls across three trials",
+          "unit": "count"
+        },
+        "pending_calls": {
+          "name": "Calls pending at cutoff across three trials",
+          "unit": "count"
         }
       }
     },

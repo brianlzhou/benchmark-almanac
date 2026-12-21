@@ -323484,6 +323484,2251 @@
       ]
     }
   ],
+  "continual-arc": [
+    {
+      "key": "arc1-luna-low",
+      "title": "ARC-AGI-1 with GPT-6 Luna at low effort",
+      "source": "https://arxiv.org/html/2611.14505v3#A9.T15",
+      "locator": "Appendix I, Table 15, low effort columns",
+      "retrieved": "2026-12-21",
+      "condition": "Each method uses GPT-6 Luna at low reasoning effort. The two tests run after learning stops.",
+      "note": "The intervals come from resampling tasks. A reset can have a nonzero estimate because the authors compare separate plays.",
+      "columns": [
+        {
+          "name": "Seen savings",
+          "definition": "Share of reset spending saved on fresh instances of familiar tasks.",
+          "unit": "share",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Seen savings (lower)",
+          "definition": "Lower bound of the 95% interval for seen savings.",
+          "unit": "share",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Seen savings (upper)",
+          "definition": "Upper bound of the 95% interval for seen savings.",
+          "unit": "share",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Held-out savings",
+          "definition": "Share of reset spending saved on tasks absent from the stream.",
+          "unit": "share",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Held-out savings (lower)",
+          "definition": "Lower bound of the 95% interval for held-out savings.",
+          "unit": "share",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Held-out savings (upper)",
+          "definition": "Upper bound of the 95% interval for held-out savings.",
+          "unit": "share",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Model alone",
+          "model": "gpt-6-luna",
+          "values": [
+            0,
+            -0.07,
+            0.06,
+            0.02,
+            -0.03,
+            0.07
+          ]
+        },
+        {
+          "label": "Demonstration cache",
+          "model": "gpt-6-luna",
+          "values": [
+            0.21,
+            0.08,
+            0.36,
+            0.03,
+            0,
+            0.07
+          ]
+        },
+        {
+          "label": "Program library, reset",
+          "model": "gpt-6-luna",
+          "values": [
+            0.02,
+            -0.06,
+            0.09,
+            0.07,
+            -0.03,
+            0.15
+          ]
+        },
+        {
+          "label": "Program library",
+          "model": "gpt-6-luna",
+          "values": [
+            0.54,
+            0.35,
+            0.78,
+            -0.06,
+            -0.12,
+            0
+          ]
+        },
+        {
+          "label": "Hermes Agent (H0)",
+          "model": "gpt-6-luna",
+          "harnessId": "hermes-agent",
+          "setting": "reset",
+          "values": [
+            0.04,
+            -0.05,
+            0.14,
+            0,
+            -0.08,
+            0.08
+          ]
+        },
+        {
+          "label": "Hermes Agent (H-E0)",
+          "model": "gpt-6-luna",
+          "harnessId": "hermes-agent",
+          "setting": "expert guidance, reset",
+          "values": [
+            0.03,
+            -0.08,
+            0.13,
+            0.03,
+            -0.06,
+            0.12
+          ]
+        },
+        {
+          "label": "Hermes Agent (H)",
+          "model": "gpt-6-luna",
+          "harnessId": "hermes-agent",
+          "setting": "as shipped",
+          "values": [
+            0.03,
+            -0.09,
+            0.15,
+            -0.02,
+            -0.09,
+            0.04
+          ]
+        },
+        {
+          "label": "Hermes Agent (H-A)",
+          "model": "gpt-6-luna",
+          "harnessId": "hermes-agent",
+          "setting": "asked to store",
+          "values": [
+            -0.04,
+            -0.22,
+            0.13,
+            -0.25,
+            -0.34,
+            -0.17
+          ]
+        },
+        {
+          "label": "Hermes Agent (H-E)",
+          "model": "gpt-6-luna",
+          "harnessId": "hermes-agent",
+          "setting": "expert guidance",
+          "values": [
+            0.3,
+            0.14,
+            0.49,
+            -0.09,
+            -0.16,
+            -0.03
+          ]
+        },
+        {
+          "label": "OpenClaw (H0)",
+          "model": "gpt-6-luna",
+          "harnessId": "openclaw",
+          "setting": "reset",
+          "values": [
+            0.01,
+            -0.08,
+            0.09,
+            -0.04,
+            -0.12,
+            0.04
+          ]
+        },
+        {
+          "label": "OpenClaw (H-E0)",
+          "model": "gpt-6-luna",
+          "harnessId": "openclaw",
+          "setting": "expert guidance, reset",
+          "values": [
+            0.06,
+            -0.02,
+            0.14,
+            -0.02,
+            -0.11,
+            0.07
+          ]
+        },
+        {
+          "label": "OpenClaw (H)",
+          "model": "gpt-6-luna",
+          "harnessId": "openclaw",
+          "setting": "as shipped",
+          "values": [
+            -0.04,
+            -0.13,
+            0.03,
+            0.01,
+            -0.05,
+            0.07
+          ]
+        },
+        {
+          "label": "OpenClaw (H-A)",
+          "model": "gpt-6-luna",
+          "harnessId": "openclaw",
+          "setting": "asked to store",
+          "values": [
+            -0.11,
+            -0.21,
+            -0.02,
+            -0.07,
+            -0.14,
+            0
+          ]
+        },
+        {
+          "label": "OpenClaw (H-E)",
+          "model": "gpt-6-luna",
+          "harnessId": "openclaw",
+          "setting": "expert guidance",
+          "values": [
+            0.28,
+            0.12,
+            0.48,
+            -0.06,
+            -0.14,
+            0
+          ]
+        },
+        {
+          "label": "Prime Agent (H0)",
+          "model": "gpt-6-luna",
+          "harnessId": "prime-agent",
+          "setting": "reset",
+          "values": [
+            -0.05,
+            -0.17,
+            0.05,
+            0.03,
+            -0.07,
+            0.12
+          ]
+        },
+        {
+          "label": "Prime Agent (H-E0)",
+          "model": "gpt-6-luna",
+          "harnessId": "prime-agent",
+          "setting": "expert guidance, reset",
+          "values": [
+            -0.03,
+            -0.13,
+            0.06,
+            0.04,
+            -0.04,
+            0.12
+          ]
+        },
+        {
+          "label": "Prime Agent (H)",
+          "model": "gpt-6-luna",
+          "harnessId": "prime-agent",
+          "setting": "as shipped",
+          "values": [
+            -0.02,
+            -0.09,
+            0.05,
+            0,
+            -0.05,
+            0.06
+          ]
+        },
+        {
+          "label": "Prime Agent (H-A)",
+          "model": "gpt-6-luna",
+          "harnessId": "prime-agent",
+          "setting": "asked to store",
+          "values": [
+            0.19,
+            0.08,
+            0.35,
+            0.01,
+            -0.05,
+            0.07
+          ]
+        },
+        {
+          "label": "Prime Agent (H-E)",
+          "model": "gpt-6-luna",
+          "harnessId": "prime-agent",
+          "setting": "expert guidance",
+          "values": [
+            0.35,
+            0.17,
+            0.58,
+            0.02,
+            -0.05,
+            0.08
+          ]
+        }
+      ]
+    },
+    {
+      "key": "arc1-luna-medium",
+      "title": "ARC-AGI-1 with GPT-6 Luna at medium effort",
+      "source": "https://arxiv.org/html/2611.14505v3#A9.T15",
+      "locator": "Appendix I, Table 15, medium effort columns",
+      "retrieved": "2026-12-21",
+      "condition": "Each method uses GPT-6 Luna at medium reasoning effort. The two tests run after learning stops.",
+      "note": "The intervals come from resampling tasks. A reset can have a nonzero estimate because the authors compare separate plays.",
+      "columns": [
+        {
+          "name": "Seen savings",
+          "definition": "Share of reset spending saved on fresh instances of familiar tasks.",
+          "unit": "share",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Seen savings (lower)",
+          "definition": "Lower bound of the 95% interval for seen savings.",
+          "unit": "share",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Seen savings (upper)",
+          "definition": "Upper bound of the 95% interval for seen savings.",
+          "unit": "share",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Held-out savings",
+          "definition": "Share of reset spending saved on tasks absent from the stream.",
+          "unit": "share",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Held-out savings (lower)",
+          "definition": "Lower bound of the 95% interval for held-out savings.",
+          "unit": "share",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Held-out savings (upper)",
+          "definition": "Upper bound of the 95% interval for held-out savings.",
+          "unit": "share",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Model alone",
+          "model": "gpt-6-luna",
+          "values": [
+            0.12,
+            0.01,
+            0.24,
+            -0.04,
+            -0.15,
+            0.08
+          ]
+        },
+        {
+          "label": "Demonstration cache",
+          "model": "gpt-6-luna",
+          "values": [
+            0.34,
+            0.22,
+            0.48,
+            0,
+            -0.07,
+            0.07
+          ]
+        },
+        {
+          "label": "Program library, reset",
+          "model": "gpt-6-luna",
+          "values": [
+            -0.04,
+            -0.14,
+            0.05,
+            0.05,
+            -0.08,
+            0.16
+          ]
+        },
+        {
+          "label": "Program library",
+          "model": "gpt-6-luna",
+          "values": [
+            0.77,
+            0.54,
+            0.97,
+            -0.06,
+            -0.15,
+            0.04
+          ]
+        },
+        {
+          "label": "Hermes Agent (H0)",
+          "model": "gpt-6-luna",
+          "harnessId": "hermes-agent",
+          "setting": "reset",
+          "values": [
+            0.01,
+            -0.07,
+            0.09,
+            -0.17,
+            -0.35,
+            -0.03
+          ]
+        },
+        {
+          "label": "Hermes Agent (H-E0)",
+          "model": "gpt-6-luna",
+          "harnessId": "hermes-agent",
+          "setting": "expert guidance, reset",
+          "values": [
+            -0.03,
+            -0.12,
+            0.06,
+            0.02,
+            -0.1,
+            0.13
+          ]
+        },
+        {
+          "label": "Hermes Agent (H)",
+          "model": "gpt-6-luna",
+          "harnessId": "hermes-agent",
+          "setting": "as shipped",
+          "values": [
+            -0.07,
+            -0.22,
+            0.05,
+            -0.21,
+            -0.32,
+            -0.1
+          ]
+        },
+        {
+          "label": "Hermes Agent (H-A)",
+          "model": "gpt-6-luna",
+          "harnessId": "hermes-agent",
+          "setting": "asked to store",
+          "values": [
+            0.18,
+            0.05,
+            0.35,
+            -0.09,
+            -0.18,
+            0
+          ]
+        },
+        {
+          "label": "Hermes Agent (H-E)",
+          "model": "gpt-6-luna",
+          "harnessId": "hermes-agent",
+          "setting": "expert guidance",
+          "values": [
+            0.52,
+            0.36,
+            0.71,
+            0.11,
+            0.01,
+            0.19
+          ]
+        },
+        {
+          "label": "OpenClaw (H0)",
+          "model": "gpt-6-luna",
+          "harnessId": "openclaw",
+          "setting": "reset",
+          "values": [
+            -0.06,
+            -0.15,
+            0.01,
+            -0.11,
+            -0.27,
+            0.02
+          ]
+        },
+        {
+          "label": "OpenClaw (H-E0)",
+          "model": "gpt-6-luna",
+          "harnessId": "openclaw",
+          "setting": "expert guidance, reset",
+          "values": [
+            0.01,
+            -0.12,
+            0.13,
+            -0.02,
+            -0.14,
+            0.08
+          ]
+        },
+        {
+          "label": "OpenClaw (H)",
+          "model": "gpt-6-luna",
+          "harnessId": "openclaw",
+          "setting": "as shipped",
+          "values": [
+            0.02,
+            -0.09,
+            0.12,
+            -0.06,
+            -0.17,
+            0.04
+          ]
+        },
+        {
+          "label": "OpenClaw (H-A)",
+          "model": "gpt-6-luna",
+          "harnessId": "openclaw",
+          "setting": "asked to store",
+          "values": [
+            0.04,
+            -0.08,
+            0.18,
+            0,
+            -0.1,
+            0.1
+          ]
+        },
+        {
+          "label": "OpenClaw (H-E)",
+          "model": "gpt-6-luna",
+          "harnessId": "openclaw",
+          "setting": "expert guidance",
+          "values": [
+            0.58,
+            0.38,
+            0.78,
+            0.02,
+            -0.07,
+            0.11
+          ]
+        },
+        {
+          "label": "Prime Agent (H0)",
+          "model": "gpt-6-luna",
+          "harnessId": "prime-agent",
+          "setting": "reset",
+          "values": [
+            0.02,
+            -0.11,
+            0.14,
+            -0.05,
+            -0.22,
+            0.09
+          ]
+        },
+        {
+          "label": "Prime Agent (H-E0)",
+          "model": "gpt-6-luna",
+          "harnessId": "prime-agent",
+          "setting": "expert guidance, reset",
+          "values": [
+            0.13,
+            0,
+            0.24,
+            -0.01,
+            -0.15,
+            0.11
+          ]
+        },
+        {
+          "label": "Prime Agent (H)",
+          "model": "gpt-6-luna",
+          "harnessId": "prime-agent",
+          "setting": "as shipped",
+          "values": [
+            0.06,
+            -0.03,
+            0.14,
+            -0.03,
+            -0.15,
+            0.07
+          ]
+        },
+        {
+          "label": "Prime Agent (H-A)",
+          "model": "gpt-6-luna",
+          "harnessId": "prime-agent",
+          "setting": "asked to store",
+          "values": [
+            0.37,
+            0.27,
+            0.49,
+            0.05,
+            -0.06,
+            0.15
+          ]
+        },
+        {
+          "label": "Prime Agent (H-E)",
+          "model": "gpt-6-luna",
+          "harnessId": "prime-agent",
+          "setting": "expert guidance",
+          "values": [
+            0.57,
+            0.34,
+            0.8,
+            0,
+            -0.1,
+            0.08
+          ]
+        }
+      ]
+    },
+    {
+      "key": "arc1-luna-high",
+      "title": "ARC-AGI-1 with GPT-6 Luna at high effort",
+      "source": "https://arxiv.org/html/2611.14505v3#A9.T15",
+      "locator": "Appendix I, Table 15, high effort columns",
+      "retrieved": "2026-12-21",
+      "condition": "Each method uses GPT-6 Luna at high reasoning effort. The two tests run after learning stops.",
+      "note": "The intervals come from resampling tasks. A reset can have a nonzero estimate because the authors compare separate plays.",
+      "columns": [
+        {
+          "name": "Seen savings",
+          "definition": "Share of reset spending saved on fresh instances of familiar tasks.",
+          "unit": "share",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Seen savings (lower)",
+          "definition": "Lower bound of the 95% interval for seen savings.",
+          "unit": "share",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Seen savings (upper)",
+          "definition": "Upper bound of the 95% interval for seen savings.",
+          "unit": "share",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Held-out savings",
+          "definition": "Share of reset spending saved on tasks absent from the stream.",
+          "unit": "share",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Held-out savings (lower)",
+          "definition": "Lower bound of the 95% interval for held-out savings.",
+          "unit": "share",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Held-out savings (upper)",
+          "definition": "Upper bound of the 95% interval for held-out savings.",
+          "unit": "share",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Model alone",
+          "model": "gpt-6-luna",
+          "values": [
+            -0.04,
+            -0.14,
+            0.05,
+            -0.12,
+            -0.23,
+            -0.02
+          ]
+        },
+        {
+          "label": "Demonstration cache",
+          "model": "gpt-6-luna",
+          "values": [
+            0.51,
+            0.38,
+            0.67,
+            -0.01,
+            -0.1,
+            0.07
+          ]
+        },
+        {
+          "label": "Program library, reset",
+          "model": "gpt-6-luna",
+          "values": [
+            0.05,
+            -0.05,
+            0.13,
+            -0.02,
+            -0.11,
+            0.05
+          ]
+        },
+        {
+          "label": "Program library",
+          "model": "gpt-6-luna",
+          "values": [
+            0.73,
+            0.47,
+            0.98,
+            -0.02,
+            -0.08,
+            0.05
+          ]
+        },
+        {
+          "label": "Hermes Agent (H0)",
+          "model": "gpt-6-luna",
+          "harnessId": "hermes-agent",
+          "setting": "reset",
+          "values": [
+            0.01,
+            -0.12,
+            0.12,
+            -0.07,
+            -0.2,
+            0.06
+          ]
+        },
+        {
+          "label": "Hermes Agent (H-E0)",
+          "model": "gpt-6-luna",
+          "harnessId": "hermes-agent",
+          "setting": "expert guidance, reset",
+          "values": [
+            0.03,
+            -0.09,
+            0.13,
+            0,
+            -0.16,
+            0.13
+          ]
+        },
+        {
+          "label": "Hermes Agent (H)",
+          "model": "gpt-6-luna",
+          "harnessId": "hermes-agent",
+          "setting": "as shipped",
+          "values": [
+            0.03,
+            -0.05,
+            0.1,
+            -0.01,
+            -0.09,
+            0.06
+          ]
+        },
+        {
+          "label": "Hermes Agent (H-A)",
+          "model": "gpt-6-luna",
+          "harnessId": "hermes-agent",
+          "setting": "asked to store",
+          "values": [
+            0.18,
+            -0.01,
+            0.39,
+            -0.01,
+            -0.11,
+            0.07
+          ]
+        },
+        {
+          "label": "Hermes Agent (H-E)",
+          "model": "gpt-6-luna",
+          "harnessId": "hermes-agent",
+          "setting": "expert guidance",
+          "values": [
+            0.62,
+            0.45,
+            0.81,
+            0.13,
+            0.04,
+            0.21
+          ]
+        },
+        {
+          "label": "OpenClaw (H0)",
+          "model": "gpt-6-luna",
+          "harnessId": "openclaw",
+          "setting": "reset",
+          "values": [
+            0,
+            -0.1,
+            0.1,
+            0.02,
+            -0.11,
+            0.14
+          ]
+        },
+        {
+          "label": "OpenClaw (H-E0)",
+          "model": "gpt-6-luna",
+          "harnessId": "openclaw",
+          "setting": "expert guidance, reset",
+          "values": [
+            0,
+            -0.08,
+            0.08,
+            0.06,
+            -0.05,
+            0.15
+          ]
+        },
+        {
+          "label": "OpenClaw (H)",
+          "model": "gpt-6-luna",
+          "harnessId": "openclaw",
+          "setting": "as shipped",
+          "values": [
+            -0.04,
+            -0.12,
+            0.03,
+            -0.05,
+            -0.13,
+            0.03
+          ]
+        },
+        {
+          "label": "OpenClaw (H-A)",
+          "model": "gpt-6-luna",
+          "harnessId": "openclaw",
+          "setting": "asked to store",
+          "values": [
+            0.07,
+            -0.02,
+            0.17,
+            -0.14,
+            -0.23,
+            -0.04
+          ]
+        },
+        {
+          "label": "OpenClaw (H-E)",
+          "model": "gpt-6-luna",
+          "harnessId": "openclaw",
+          "setting": "expert guidance",
+          "values": [
+            0.64,
+            0.44,
+            0.82,
+            -0.02,
+            -0.11,
+            0.06
+          ]
+        },
+        {
+          "label": "Prime Agent (H0)",
+          "model": "gpt-6-luna",
+          "harnessId": "prime-agent",
+          "setting": "reset",
+          "values": [
+            0.02,
+            -0.14,
+            0.14,
+            -0.08,
+            -0.21,
+            0.05
+          ]
+        },
+        {
+          "label": "Prime Agent (H-E0)",
+          "model": "gpt-6-luna",
+          "harnessId": "prime-agent",
+          "setting": "expert guidance, reset",
+          "values": [
+            0.07,
+            -0.01,
+            0.15,
+            -0.05,
+            -0.23,
+            0.1
+          ]
+        },
+        {
+          "label": "Prime Agent (H)",
+          "model": "gpt-6-luna",
+          "harnessId": "prime-agent",
+          "setting": "as shipped",
+          "values": [
+            -0.05,
+            -0.17,
+            0.04,
+            0.06,
+            -0.05,
+            0.14
+          ]
+        },
+        {
+          "label": "Prime Agent (H-A)",
+          "model": "gpt-6-luna",
+          "harnessId": "prime-agent",
+          "setting": "asked to store",
+          "values": [
+            0.42,
+            0.29,
+            0.55,
+            0.12,
+            0.03,
+            0.21
+          ]
+        },
+        {
+          "label": "Prime Agent (H-E)",
+          "model": "gpt-6-luna",
+          "harnessId": "prime-agent",
+          "setting": "expert guidance",
+          "values": [
+            0.72,
+            0.63,
+            0.82,
+            0.05,
+            -0.03,
+            0.12
+          ]
+        }
+      ]
+    },
+    {
+      "key": "arc1-qwen-notes",
+      "title": "ARC-AGI-1 with Qwen3.5-9B and saved notes",
+      "source": "https://arxiv.org/html/2611.14505v3#A6.T8",
+      "locator": "Appendix F, Table 8, Qwen3.5-9B",
+      "retrieved": "2026-12-21",
+      "condition": "Each method uses one concurrent user on the ARC-AGI-1 stream. The two tests use the state at the end of that stream.",
+      "note": "The intervals come from resampling tasks. A reset can have a nonzero estimate because the authors compare separate plays.",
+      "columns": [
+        {
+          "name": "Seen savings",
+          "definition": "Share of reset spending saved on fresh instances of familiar tasks.",
+          "unit": "share",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Seen savings (lower)",
+          "definition": "Lower bound of the 95% interval for seen savings.",
+          "unit": "share",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Seen savings (upper)",
+          "definition": "Upper bound of the 95% interval for seen savings.",
+          "unit": "share",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Held-out savings",
+          "definition": "Share of reset spending saved on tasks absent from the stream.",
+          "unit": "share",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Held-out savings (lower)",
+          "definition": "Lower bound of the 95% interval for held-out savings.",
+          "unit": "share",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Held-out savings (upper)",
+          "definition": "Upper bound of the 95% interval for held-out savings.",
+          "unit": "share",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Stream learning",
+          "definition": "Share of the learnable budget saved against the reset during the stream.",
+          "unit": "share",
+          "better": "higher",
+          "kind": "stat"
+        },
+        {
+          "name": "Stream learning (lower)",
+          "definition": "Lower bound of the 95% interval for stream learning.",
+          "unit": "share",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Stream learning (upper)",
+          "definition": "Upper bound of the 95% interval for stream learning.",
+          "unit": "share",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Prime Agent (Q)",
+          "model": "qwen3-5-9b",
+          "harnessId": "prime-agent",
+          "setting": "as shipped",
+          "values": [
+            -0.01,
+            -0.04,
+            0.03,
+            -0.01,
+            -0.05,
+            0.03,
+            -0.02,
+            -0.09,
+            0.04
+          ]
+        },
+        {
+          "label": "Prime Agent (QA)",
+          "model": "qwen3-5-9b",
+          "harnessId": "prime-agent",
+          "setting": "asked to store",
+          "values": [
+            0.02,
+            -0.02,
+            0.07,
+            0,
+            -0.05,
+            0.04,
+            -0.05,
+            -0.11,
+            0.01
+          ]
+        },
+        {
+          "label": "Prime Agent (QE)",
+          "model": "qwen3-5-9b",
+          "harnessId": "prime-agent",
+          "setting": "expert guidance",
+          "values": [
+            0.03,
+            -0.08,
+            0.13,
+            -0.01,
+            -0.05,
+            0.03,
+            0.05,
+            -0.06,
+            0.16
+          ]
+        },
+        {
+          "label": "Prime Agent (QT)",
+          "model": "qwen3-5-9b",
+          "harnessId": "prime-agent",
+          "setting": "notes by GLM-5.3 Flash",
+          "values": [
+            0.06,
+            -0.01,
+            0.14,
+            0.03,
+            -0.02,
+            0.07,
+            0.05,
+            -0.02,
+            0.14
+          ]
+        },
+        {
+          "label": "Prime Agent (QTE)",
+          "model": "qwen3-5-9b",
+          "harnessId": "prime-agent",
+          "setting": "notes by GLM-5.3 Flash with expert guidance",
+          "values": [
+            0.01,
+            -0.05,
+            0.07,
+            -0.02,
+            -0.07,
+            0.03,
+            0.07,
+            -0.03,
+            0.16
+          ]
+        },
+        {
+          "label": "Prime Agent (QETE)",
+          "model": "qwen3-5-9b",
+          "harnessId": "prime-agent",
+          "setting": "expert guidance for both models, notes by GLM-5.3 Flash",
+          "values": [
+            0.34,
+            0.26,
+            0.42,
+            -0.05,
+            -0.1,
+            0,
+            0.29,
+            0.19,
+            0.4
+          ]
+        }
+      ]
+    },
+    {
+      "key": "arc1-glm",
+      "title": "ARC-AGI-1 with GLM-5.3 Flash",
+      "source": "https://arxiv.org/html/2611.14505v3#A6.T8",
+      "locator": "Appendix F, Table 8, GLM-5.3 Flash",
+      "retrieved": "2026-12-21",
+      "condition": "Each method uses one concurrent user on the ARC-AGI-1 stream. The two tests use the state at the end of that stream.",
+      "note": "The intervals come from resampling tasks. A reset can have a nonzero estimate because the authors compare separate plays.",
+      "columns": [
+        {
+          "name": "Seen savings",
+          "definition": "Share of reset spending saved on fresh instances of familiar tasks.",
+          "unit": "share",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Seen savings (lower)",
+          "definition": "Lower bound of the 95% interval for seen savings.",
+          "unit": "share",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Seen savings (upper)",
+          "definition": "Upper bound of the 95% interval for seen savings.",
+          "unit": "share",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Held-out savings",
+          "definition": "Share of reset spending saved on tasks absent from the stream.",
+          "unit": "share",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Held-out savings (lower)",
+          "definition": "Lower bound of the 95% interval for held-out savings.",
+          "unit": "share",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Held-out savings (upper)",
+          "definition": "Upper bound of the 95% interval for held-out savings.",
+          "unit": "share",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Stream learning",
+          "definition": "Share of the learnable budget saved against the reset during the stream.",
+          "unit": "share",
+          "better": "higher",
+          "kind": "stat"
+        },
+        {
+          "name": "Stream learning (lower)",
+          "definition": "Lower bound of the 95% interval for stream learning.",
+          "unit": "share",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Stream learning (upper)",
+          "definition": "Upper bound of the 95% interval for stream learning.",
+          "unit": "share",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Prime Agent (G)",
+          "model": "glm-5-3-flash",
+          "harnessId": "prime-agent",
+          "setting": "as shipped",
+          "values": [
+            0.12,
+            -0.03,
+            0.27,
+            0,
+            -0.11,
+            0.1,
+            0.12,
+            -0.16,
+            0.36
+          ]
+        },
+        {
+          "label": "Prime Agent (GA)",
+          "model": "glm-5-3-flash",
+          "harnessId": "prime-agent",
+          "setting": "asked to store",
+          "values": [
+            0.26,
+            0.13,
+            0.39,
+            -0.03,
+            -0.14,
+            0.06,
+            0.31,
+            0.2,
+            0.39
+          ]
+        },
+        {
+          "label": "Prime Agent (GE)",
+          "model": "glm-5-3-flash",
+          "harnessId": "prime-agent",
+          "setting": "expert guidance",
+          "values": [
+            0.74,
+            0.64,
+            0.84,
+            0.07,
+            -0.02,
+            0.16,
+            0.62,
+            0.49,
+            0.75
+          ]
+        },
+        {
+          "label": "Program library (GP)",
+          "model": "glm-5-3-flash",
+          "values": [
+            0.81,
+            0.59,
+            1,
+            0.05,
+            -0.06,
+            0.14,
+            0.68,
+            0.49,
+            0.87
+          ]
+        },
+        {
+          "label": "Model alone (GC0)",
+          "model": "glm-5-3-flash",
+          "values": [
+            -0.06,
+            -0.16,
+            0.04,
+            0.03,
+            -0.1,
+            0.14,
+            0,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Demonstration cache (GC)",
+          "model": "glm-5-3-flash",
+          "values": [
+            0.44,
+            0.34,
+            0.57,
+            -0.02,
+            -0.11,
+            0.06,
+            0.41,
+            0.29,
+            0.53
+          ]
+        },
+        {
+          "label": "Prime Agent (G0)",
+          "model": "glm-5-3-flash",
+          "harnessId": "prime-agent",
+          "setting": "reset",
+          "values": [
+            -0.05,
+            -0.23,
+            0.11,
+            0.13,
+            -0.01,
+            0.26,
+            0,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Prime Agent (GE0)",
+          "model": "glm-5-3-flash",
+          "harnessId": "prime-agent",
+          "setting": "expert guidance, reset",
+          "values": [
+            -0.06,
+            -0.24,
+            0.07,
+            -0.01,
+            -0.15,
+            0.12,
+            0,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Program library, reset (GP0)",
+          "model": "glm-5-3-flash",
+          "values": [
+            0,
+            -0.16,
+            0.13,
+            -0.05,
+            -0.22,
+            0.09,
+            0,
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "key": "arc1-qwen-1",
+      "title": "ARC-AGI-1 with Qwen3.5-9B and 1 user",
+      "source": "https://arxiv.org/html/2611.14505v3#A8.T13",
+      "locator": "Appendix H, Table 13, 1 user",
+      "retrieved": "2026-12-21",
+      "condition": "The authors compare an adapted Qwen3.5-9B with baselines for 1 user. GLM-5.3 Flash supplies the training labels for DAgger.",
+      "note": "The intervals come from resampling tasks. A reset can have a nonzero estimate because the authors compare separate plays.",
+      "columns": [
+        {
+          "name": "Seen savings",
+          "definition": "Share of reset spending saved on fresh instances of familiar tasks.",
+          "unit": "share",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Seen savings (lower)",
+          "definition": "Lower bound of the 95% interval for seen savings.",
+          "unit": "share",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Seen savings (upper)",
+          "definition": "Upper bound of the 95% interval for seen savings.",
+          "unit": "share",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Held-out savings",
+          "definition": "Share of reset spending saved on tasks absent from the stream.",
+          "unit": "share",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Held-out savings (lower)",
+          "definition": "Lower bound of the 95% interval for held-out savings.",
+          "unit": "share",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Held-out savings (upper)",
+          "definition": "Upper bound of the 95% interval for held-out savings.",
+          "unit": "share",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Stream learning",
+          "definition": "Share of the learnable budget saved against the reset during the stream.",
+          "unit": "share",
+          "better": "higher",
+          "kind": "stat"
+        },
+        {
+          "name": "Stream learning (lower)",
+          "definition": "Lower bound of the 95% interval for stream learning.",
+          "unit": "share",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Stream learning (upper)",
+          "definition": "Upper bound of the 95% interval for stream learning.",
+          "unit": "share",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Prime Agent (QDE)",
+          "harnessId": "prime-agent",
+          "setting": "DAgger training with GLM-5.3 Flash",
+          "values": [
+            0.57,
+            0.48,
+            0.67,
+            0.29,
+            0.23,
+            0.35,
+            0.43,
+            0.33,
+            0.54
+          ]
+        },
+        {
+          "label": "Program library (QP)",
+          "model": "qwen3-5-9b",
+          "values": [
+            0.65,
+            0.46,
+            0.86,
+            0.03,
+            -0.02,
+            0.09,
+            0.43,
+            0.25,
+            0.64
+          ]
+        },
+        {
+          "label": "Model alone (QC0)",
+          "model": "qwen3-5-9b",
+          "values": [
+            0.06,
+            -0.03,
+            0.15,
+            -0.02,
+            -0.1,
+            0.05,
+            0,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Demonstration cache (QC)",
+          "model": "qwen3-5-9b",
+          "values": [
+            0.37,
+            0.26,
+            0.51,
+            -0.01,
+            -0.05,
+            0.03,
+            0.31,
+            0.19,
+            0.45
+          ]
+        },
+        {
+          "label": "Prime Agent (Q0)",
+          "model": "qwen3-5-9b",
+          "harnessId": "prime-agent",
+          "setting": "reset",
+          "values": [
+            0,
+            -0.05,
+            0.07,
+            0.03,
+            -0.03,
+            0.08,
+            0,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Prime Agent (QE0)",
+          "model": "qwen3-5-9b",
+          "harnessId": "prime-agent",
+          "setting": "expert guidance, reset",
+          "values": [
+            -0.06,
+            -0.14,
+            0.01,
+            0,
+            -0.05,
+            0.06,
+            0,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Program library, reset (QP0)",
+          "model": "qwen3-5-9b",
+          "values": [
+            0.03,
+            -0.07,
+            0.12,
+            0.01,
+            -0.06,
+            0.07,
+            0,
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "key": "arc1-qwen-2",
+      "title": "ARC-AGI-1 with Qwen3.5-9B and 2 users",
+      "source": "https://arxiv.org/html/2611.14505v3#A8.T13",
+      "locator": "Appendix H, Table 13, 2 users",
+      "retrieved": "2026-12-21",
+      "condition": "The authors compare an adapted Qwen3.5-9B with baselines for 2 users. GLM-5.3 Flash supplies the training labels for DAgger.",
+      "note": "The intervals come from resampling tasks. A reset can have a nonzero estimate because the authors compare separate plays.",
+      "columns": [
+        {
+          "name": "Seen savings",
+          "definition": "Share of reset spending saved on fresh instances of familiar tasks.",
+          "unit": "share",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Seen savings (lower)",
+          "definition": "Lower bound of the 95% interval for seen savings.",
+          "unit": "share",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Seen savings (upper)",
+          "definition": "Upper bound of the 95% interval for seen savings.",
+          "unit": "share",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Held-out savings",
+          "definition": "Share of reset spending saved on tasks absent from the stream.",
+          "unit": "share",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Held-out savings (lower)",
+          "definition": "Lower bound of the 95% interval for held-out savings.",
+          "unit": "share",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Held-out savings (upper)",
+          "definition": "Upper bound of the 95% interval for held-out savings.",
+          "unit": "share",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Stream learning",
+          "definition": "Share of the learnable budget saved against the reset during the stream.",
+          "unit": "share",
+          "better": "higher",
+          "kind": "stat"
+        },
+        {
+          "name": "Stream learning (lower)",
+          "definition": "Lower bound of the 95% interval for stream learning.",
+          "unit": "share",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Stream learning (upper)",
+          "definition": "Upper bound of the 95% interval for stream learning.",
+          "unit": "share",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Prime Agent (QDE)",
+          "harnessId": "prime-agent",
+          "setting": "DAgger training with GLM-5.3 Flash",
+          "values": [
+            0.55,
+            0.46,
+            0.64,
+            0.4,
+            0.34,
+            0.47,
+            0.47,
+            0.38,
+            0.56
+          ]
+        },
+        {
+          "label": "Program library (QP)",
+          "model": "qwen3-5-9b",
+          "values": [
+            0.58,
+            0.43,
+            0.75,
+            0.03,
+            -0.05,
+            0.11,
+            0.41,
+            0.28,
+            0.55
+          ]
+        },
+        {
+          "label": "Demonstration cache (QC)",
+          "model": "qwen3-5-9b",
+          "values": [
+            0.3,
+            0.19,
+            0.41,
+            0,
+            -0.08,
+            0.07,
+            0.27,
+            0.19,
+            0.36
+          ]
+        }
+      ]
+    },
+    {
+      "key": "arc1-qwen-4",
+      "title": "ARC-AGI-1 with Qwen3.5-9B and 4 users",
+      "source": "https://arxiv.org/html/2611.14505v3#A8.T13",
+      "locator": "Appendix H, Table 13, 4 users",
+      "retrieved": "2026-12-21",
+      "condition": "The authors compare an adapted Qwen3.5-9B with baselines for 4 users. GLM-5.3 Flash supplies the training labels for DAgger.",
+      "note": "The intervals come from resampling tasks. A reset can have a nonzero estimate because the authors compare separate plays.",
+      "columns": [
+        {
+          "name": "Seen savings",
+          "definition": "Share of reset spending saved on fresh instances of familiar tasks.",
+          "unit": "share",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Seen savings (lower)",
+          "definition": "Lower bound of the 95% interval for seen savings.",
+          "unit": "share",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Seen savings (upper)",
+          "definition": "Upper bound of the 95% interval for seen savings.",
+          "unit": "share",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Held-out savings",
+          "definition": "Share of reset spending saved on tasks absent from the stream.",
+          "unit": "share",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Held-out savings (lower)",
+          "definition": "Lower bound of the 95% interval for held-out savings.",
+          "unit": "share",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Held-out savings (upper)",
+          "definition": "Upper bound of the 95% interval for held-out savings.",
+          "unit": "share",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Stream learning",
+          "definition": "Share of the learnable budget saved against the reset during the stream.",
+          "unit": "share",
+          "better": "higher",
+          "kind": "stat"
+        },
+        {
+          "name": "Stream learning (lower)",
+          "definition": "Lower bound of the 95% interval for stream learning.",
+          "unit": "share",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Stream learning (upper)",
+          "definition": "Upper bound of the 95% interval for stream learning.",
+          "unit": "share",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Prime Agent (QDE)",
+          "harnessId": "prime-agent",
+          "setting": "DAgger training with GLM-5.3 Flash",
+          "values": [
+            0.51,
+            0.45,
+            0.57,
+            0.39,
+            0.33,
+            0.46,
+            0.53,
+            0.46,
+            0.6
+          ]
+        },
+        {
+          "label": "Program library (QP)",
+          "model": "qwen3-5-9b",
+          "values": [
+            0.5,
+            0.38,
+            0.62,
+            -0.03,
+            -0.11,
+            0.04,
+            0.43,
+            0.33,
+            0.53
+          ]
+        },
+        {
+          "label": "Demonstration cache (QC)",
+          "model": "qwen3-5-9b",
+          "values": [
+            0.31,
+            0.19,
+            0.43,
+            -0.02,
+            -0.09,
+            0.05,
+            0.28,
+            0.22,
+            0.35
+          ]
+        }
+      ]
+    },
+    {
+      "key": "arc1-qwen-rules",
+      "title": "ARC-AGI-1 with the teacher’s instructions",
+      "source": "https://arxiv.org/html/2611.14505v3#A8.SS0.SSS0.Px7",
+      "locator": "Appendix H, The page alone",
+      "retrieved": "2026-12-21",
+      "condition": "The authors give untrained Qwen3.5-9B the teacher’s playing rules and reset it before each instance. Each test runs four times.",
+      "note": "The comparison measures the effect of the instructions. The model retains no memory from the stream.",
+      "columns": [
+        {
+          "name": "Seen savings",
+          "definition": "Share of reset spending saved on fresh instances of familiar tasks.",
+          "unit": "share",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Seen savings (lower)",
+          "definition": "Lower bound of the 95% interval for seen savings.",
+          "unit": "share",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Seen savings (upper)",
+          "definition": "Upper bound of the 95% interval for seen savings.",
+          "unit": "share",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Held-out savings",
+          "definition": "Share of reset spending saved on tasks absent from the stream.",
+          "unit": "share",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Held-out savings (lower)",
+          "definition": "Lower bound of the 95% interval for held-out savings.",
+          "unit": "share",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Held-out savings (upper)",
+          "definition": "Upper bound of the 95% interval for held-out savings.",
+          "unit": "share",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Prime Agent",
+          "model": "qwen3-5-9b",
+          "harnessId": "prime-agent",
+          "setting": "Teacher instructions only",
+          "values": [
+            0.16,
+            0.08,
+            0.26,
+            0.09,
+            0.05,
+            0.14
+          ]
+        }
+      ]
+    },
+    {
+      "key": "arc2-kimi",
+      "title": "ARC-AGI-2 with Kimi K3.1 Pro",
+      "source": "https://arxiv.org/html/2611.14505v3#A11.T18",
+      "locator": "Appendix K, Table 18, ARC-AGI-2",
+      "retrieved": "2026-12-21",
+      "condition": "One user on ARC-AGI-2. The authors requested medium reasoning effort. Kimi does not offer that setting.",
+      "note": "The model alone and the demonstration cache ran through OpenRouter. Other methods used Moonshot AI directly.",
+      "columns": [
+        {
+          "name": "Seen savings",
+          "definition": "Share of reset spending saved on fresh instances of familiar tasks.",
+          "unit": "share",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Seen savings (lower)",
+          "definition": "Lower bound of the 95% interval for seen savings.",
+          "unit": "share",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Seen savings (upper)",
+          "definition": "Upper bound of the 95% interval for seen savings.",
+          "unit": "share",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Held-out savings",
+          "definition": "Share of reset spending saved on tasks absent from the stream.",
+          "unit": "share",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Held-out savings (lower)",
+          "definition": "Lower bound of the 95% interval for held-out savings.",
+          "unit": "share",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Held-out savings (upper)",
+          "definition": "Upper bound of the 95% interval for held-out savings.",
+          "unit": "share",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Stream learning",
+          "definition": "Share of the learnable budget saved against the reset during the stream.",
+          "unit": "share",
+          "better": "higher",
+          "kind": "stat"
+        },
+        {
+          "name": "Stream learning (lower)",
+          "definition": "Lower bound of the 95% interval for stream learning.",
+          "unit": "share",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Stream learning (upper)",
+          "definition": "Upper bound of the 95% interval for stream learning.",
+          "unit": "share",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Stream solved",
+          "definition": "Share of instances solved during the stream.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Model alone (KC0)",
+          "model": "kimi-k3-1-pro",
+          "values": [
+            -0.01,
+            -0.13,
+            0.1,
+            -0.01,
+            -0.05,
+            0.03,
+            0,
+            null,
+            null,
+            61
+          ]
+        },
+        {
+          "label": "Demonstration cache (KC)",
+          "model": "kimi-k3-1-pro",
+          "values": [
+            0.37,
+            0.26,
+            0.48,
+            0.01,
+            -0.02,
+            0.04,
+            0.35,
+            0.22,
+            0.48,
+            71
+          ]
+        },
+        {
+          "label": "Program library (KP)",
+          "model": "kimi-k3-1-pro",
+          "values": [
+            0.92,
+            0.86,
+            0.98,
+            -0.02,
+            -0.09,
+            0.04,
+            0.82,
+            0.74,
+            0.9,
+            91
+          ]
+        },
+        {
+          "label": "Program library, reset (KP0)",
+          "model": "kimi-k3-1-pro",
+          "values": [
+            0.01,
+            -0.18,
+            0.18,
+            -0.08,
+            -0.18,
+            0.01,
+            0,
+            null,
+            null,
+            70.5
+          ]
+        },
+        {
+          "label": "Prime Agent (K)",
+          "model": "kimi-k3-1-pro",
+          "harnessId": "prime-agent",
+          "setting": "as shipped",
+          "values": [
+            -0.04,
+            -0.15,
+            0.07,
+            0.02,
+            -0.03,
+            0.08,
+            0.04,
+            -0.09,
+            0.16,
+            74
+          ]
+        },
+        {
+          "label": "Prime Agent (K0)",
+          "model": "kimi-k3-1-pro",
+          "harnessId": "prime-agent",
+          "setting": "reset",
+          "values": [
+            0.11,
+            -0.02,
+            0.23,
+            -0.05,
+            -0.15,
+            0.04,
+            0,
+            null,
+            null,
+            71
+          ]
+        },
+        {
+          "label": "Prime Agent (KA)",
+          "model": "kimi-k3-1-pro",
+          "harnessId": "prime-agent",
+          "setting": "asked to store",
+          "values": [
+            0.11,
+            -0.04,
+            0.25,
+            -0.02,
+            -0.08,
+            0.03,
+            0.05,
+            -0.07,
+            0.18,
+            72
+          ]
+        },
+        {
+          "label": "Prime Agent (KE)",
+          "model": "kimi-k3-1-pro",
+          "harnessId": "prime-agent",
+          "setting": "expert guidance",
+          "values": [
+            0.66,
+            0.49,
+            0.82,
+            -0.01,
+            -0.07,
+            0.04,
+            0.66,
+            0.47,
+            0.83,
+            87.5
+          ]
+        },
+        {
+          "label": "Prime Agent (KE0)",
+          "model": "kimi-k3-1-pro",
+          "harnessId": "prime-agent",
+          "setting": "expert guidance, reset",
+          "values": [
+            0.1,
+            -0.06,
+            0.23,
+            0.05,
+            -0.03,
+            0.13,
+            0,
+            null,
+            null,
+            79.5
+          ]
+        }
+      ]
+    },
+    {
+      "key": "arc3-kimi",
+      "title": "ARC-AGI-3 with Kimi K3.1 Pro",
+      "source": "https://arxiv.org/html/2611.14505v3#A11.T18",
+      "locator": "Appendix K, Table 18, ARC-AGI-3",
+      "retrieved": "2026-12-21",
+      "condition": "One user on ARC-AGI-3. The authors requested medium reasoning effort. Kimi does not offer that setting.",
+      "note": "The model alone and the demonstration cache ran through OpenRouter. Other methods used Moonshot AI directly.",
+      "columns": [
+        {
+          "name": "Seen savings",
+          "definition": "Share of reset spending saved on fresh instances of familiar tasks.",
+          "unit": "share",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Seen savings (lower)",
+          "definition": "Lower bound of the 95% interval for seen savings.",
+          "unit": "share",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Seen savings (upper)",
+          "definition": "Upper bound of the 95% interval for seen savings.",
+          "unit": "share",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Held-out savings",
+          "definition": "Share of reset spending saved on tasks absent from the stream.",
+          "unit": "share",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Held-out savings (lower)",
+          "definition": "Lower bound of the 95% interval for held-out savings.",
+          "unit": "share",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Held-out savings (upper)",
+          "definition": "Upper bound of the 95% interval for held-out savings.",
+          "unit": "share",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Stream learning",
+          "definition": "Share of the learnable budget saved against the reset during the stream.",
+          "unit": "share",
+          "better": "higher",
+          "kind": "stat"
+        },
+        {
+          "name": "Stream learning (lower)",
+          "definition": "Lower bound of the 95% interval for stream learning.",
+          "unit": "share",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Stream learning (upper)",
+          "definition": "Upper bound of the 95% interval for stream learning.",
+          "unit": "share",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Stream solved",
+          "definition": "Share of instances solved during the stream.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Model alone (KC0)",
+          "model": "kimi-k3-1-pro",
+          "values": [
+            -0.06,
+            -0.12,
+            0,
+            0.01,
+            -0.05,
+            0.06,
+            0,
+            null,
+            null,
+            25.8
+          ]
+        },
+        {
+          "label": "Demonstration cache (KC)",
+          "model": "kimi-k3-1-pro",
+          "values": [
+            0.13,
+            0.04,
+            0.24,
+            -0.02,
+            -0.1,
+            0.04,
+            0.11,
+            0.01,
+            0.23,
+            32.5
+          ]
+        },
+        {
+          "label": "Prime Agent (K)",
+          "model": "kimi-k3-1-pro",
+          "harnessId": "prime-agent",
+          "setting": "as shipped",
+          "values": [
+            0.03,
+            -0.06,
+            0.12,
+            0.1,
+            0.01,
+            0.18,
+            -0.02,
+            -0.13,
+            0.07,
+            65.8
+          ]
+        },
+        {
+          "label": "Prime Agent (K0)",
+          "model": "kimi-k3-1-pro",
+          "harnessId": "prime-agent",
+          "setting": "reset",
+          "values": [
+            0.01,
+            -0.21,
+            0.18,
+            0.02,
+            -0.21,
+            0.25,
+            0,
+            null,
+            null,
+            65.8
+          ]
+        },
+        {
+          "label": "Prime Agent (KA)",
+          "model": "kimi-k3-1-pro",
+          "harnessId": "prime-agent",
+          "setting": "asked to store",
+          "values": [
+            0.09,
+            -0.02,
+            0.21,
+            0.02,
+            -0.09,
+            0.1,
+            0.02,
+            -0.14,
+            0.17,
+            63.3
+          ]
+        }
+      ]
+    }
+  ],
   "continual-orchestration-bench": [
     {
       "key": "stream-1",
