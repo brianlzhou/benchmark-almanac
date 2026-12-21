@@ -84,7 +84,7 @@ function linkKey(url: string): string | undefined {
 }
 const linksIn = (text: string) => (text.match(/https?:\/\/[^\s)>\]]+/g) ?? []).map(linkKey).filter((k): k is string => !!k);
 
-const registry = readJson<{ id: string; name: string; links?: Record<string, string> }[]>(dataPath('benchmarks.json'));
+const registry = readJson<{ id: string; name: string; links?: Record<string, string>; evidence?: string[] }[]>(dataPath('benchmarks.json'));
 const reviewed = readJson<{ rejected?: { name: string; url?: string; reason: string; date: string }[] }>(dataPath('reviewed.json'));
 const byLink = new Map<string, string>();
 for (const b of registry) for (const [kind, url] of Object.entries(b.links ?? {})) {
@@ -100,6 +100,38 @@ for (const r of reviewed.rejected ?? []) {
   if (k) rejectedByKey.set(k, r);
 }
 
+// A shared leaderboard or project is not proof of a duplicate. When the full
+// benchmark name and a specific report both match, show the related record to
+// the reviewer. A new protocol still requires an independent decision.
+function reportPath(raw: string) {
+  if (!URL.canParse(raw)) return;
+  const u = new URL(raw);
+  if (!/^https?:$/.test(u.protocol) || u.username || u.password || u.port) return;
+  const path = u.pathname.replace(/\/$/, '').replace(/\.html?$/i, '');
+  if (path && path !== '/index') return u.hostname + path + u.search;
+}
+
+export function relatedReport(
+  submission: Record<string, string | string[]>,
+  records: typeof registry,
+) {
+  const name = String(submission.name ?? '').toLowerCase().trim();
+  if (!name) return;
+  const urls = [submission.paper, submission.leaderboard]
+    .flatMap(field => String(field ?? '').match(/https?:\/\/[^\s)>\]]+/g) ?? [])
+    .map(url => reportPath(url.replace(/[.,;]+$/, ''))).filter(Boolean);
+  if (!urls.length) return;
+  const matches = records.filter(b => {
+    const stem = b.name.toLowerCase().trim();
+    if (!stem || !name.startsWith(stem) || !/^(?:$|[\s,:(–—])/.test(name.slice(stem.length))) return false;
+    return (b.evidence ?? []).some(url => {
+      const path = reportPath(url);
+      return path && urls.includes(path);
+    });
+  });
+  if (matches.length === 1) return matches[0];
+}
+
 export function check(s: Submission) {
   const name = String(s.name ?? '');
   const named = name ? knownId(s.version ? `${name} ${s.version}` : name) ?? knownId(name) : undefined;
@@ -108,8 +140,9 @@ export function check(s: Submission) {
   const id = named && !named.startsWith('left-out:') ? named : linked;
   const record = id ? registry.find((b) => b.id === id) : undefined;
   const rejected = !record ? (rejectedByKey.get(`name:${key(name)}`) ?? links.map((k) => rejectedByKey.get(k)).find(Boolean)) : undefined;
+  const related = !record && !rejected ? relatedReport(s, registry) : undefined;
   const missing = HELPFUL.filter(([f]) => !s[f]).map(([, what]) => what);
-  return { record, rejected, missing, status: record ? 'already-cataloged' : rejected ? 'left-out-before' : 'needs-review' };
+  return { record, related, rejected, missing, status: record ? 'already-cataloged' : rejected ? 'left-out-before' : 'needs-review' };
 }
 
 function reply(s: Submission, c: ReturnType<typeof check>): string {
@@ -117,6 +150,9 @@ function reply(s: Submission, c: ReturnType<typeof check>): string {
   if (c.record) {
     const where = SITE ? `[${c.record.name}](${SITE}/benchmarks/${c.record.id}/)` : `**${c.record.name}** (\`${c.record.id}\`)`;
     lines.push(`**Already here.** The almanac already has ${where}. If this is a new version, fill in *Replaces* with what changed in the tasks or the scoring. A new version gets its own record.`);
+  } else if (c.related) {
+    const where = SITE ? `[${c.related.name}](${SITE}/benchmarks/${c.related.id}/)` : `**${c.related.name}**`;
+    lines.push(`**Related benchmark.** The report also appears under ${where}. A reviewer will check whether the tasks or scoring changed enough for a separate entry.`);
   } else if (c.rejected) {
     lines.push(`**Left out before.** A review on ${c.rejected.date} left out ${c.rejected.name}: “${c.rejected.reason}” If that has changed, edit this submission with the new evidence, and the check runs again.`);
   } else {
@@ -143,9 +179,9 @@ if (mode === '--event') {
   for (const i of JSON.parse(raw) as { number: number; url: string; createdAt: string; updatedAt: string; state: string; author: { login: string }; body: string }[]) {
     const s = parse(i.body);
     const c = check(s);
-    console.log(JSON.stringify({ issue: i.number, url: i.url, state: i.state, by: i.author.login, opened: i.createdAt.slice(0, 10), updated: i.updatedAt.slice(0, 10), status: c.status, existing: c.record?.id, ...s }));
+    console.log(JSON.stringify({ issue: i.number, url: i.url, state: i.state, by: i.author.login, opened: i.createdAt.slice(0, 10), updated: i.updatedAt.slice(0, 10), status: c.status, existing: c.record?.id, related: c.related?.id, ...s }));
   }
-} else {
+} else if (import.meta.main) {
   console.error('usage: node scripts/submission.ts --event <reply.md> <labels.txt> | --list [--all]');
   process.exit(1);
 }
