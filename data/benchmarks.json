@@ -73190,7 +73190,7 @@
     "level": "school",
     "scoring": "verified",
     "format": "short-answer",
-    "description": "Retrievers rank passages under instructions about multiple requirements.",
+    "description": "Retrievers rank passages under instructions about multiple requirements. The public dataset contains 271 examples in its train split.",
     "org": "Contextual AI",
     "released": "2025-03",
     "links": {
@@ -73205,7 +73205,8 @@
     "confidence": "verified",
     "evidence": [
       "https://contextual.ai/blog/introducing-instruction-following-reranker",
-      "https://huggingface.co/datasets/ContextualAI/complex-instructions"
+      "https://huggingface.co/datasets/ContextualAI/complex-instructions",
+      "https://huggingface.co/datasets/ContextualAI/complex-instructions/raw/a07975ede5481d0c71ff21ab8c928acf66e96a04/README.md"
     ],
     "added": "2026-11-20"
   },
@@ -73293,7 +73294,7 @@
     "level": "everyday",
     "scoring": "verified",
     "format": "short-answer",
-    "description": "Retrievers rank passages under instructions about recency.",
+    "description": "Retrievers rank passages under instructions about recency. The public dataset contains 268 examples in its train split.",
     "org": "Contextual AI",
     "released": "2025-03",
     "links": {
@@ -73308,7 +73309,8 @@
     "confidence": "verified",
     "evidence": [
       "https://contextual.ai/blog/introducing-instruction-following-reranker",
-      "https://huggingface.co/datasets/ContextualAI/recency-based-instructions"
+      "https://huggingface.co/datasets/ContextualAI/recency-based-instructions",
+      "https://huggingface.co/datasets/ContextualAI/recency-based-instructions/raw/6440bc27ac29c7c3ea587205f185ce92e9b359c7/README.md"
     ],
     "added": "2026-11-20"
   },
@@ -74065,17 +74067,18 @@
     "format": "agent-task",
     "description": "Agents resume an existing Cascade session with a half-finished task and answer the next user query. A 0 to 10 score blends judge scores for helpfulness, efficiency and correctness with target-file edit accuracy.",
     "org": "Windsurf (Codeium, now part of Cognition)",
-    "released": "2025-05",
+    "released": "2025-05-15",
     "links": {
       "site": "https://windsurf.com/blog/windsurf-wave-9-swe-1"
     },
     "access": "private",
-    "note": "Windsurf reported it once, as a chart without printed values, in the SWE-1 launch post. It measures human-in-the-loop agentic coding in the Cascade harness.",
+    "note": "Windsurf compared five frontier configurations and four mid-sized configurations in Cascade. The SWE-1 launch chart shows how each configuration handled a follow-up request without giving exact scores.",
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
-      "https://windsurf.com/blog/windsurf-wave-9-swe-1"
+      "https://windsurf.com/blog/windsurf-wave-9-swe-1",
+      "https://devin.ai/blog/windsurf-wave-9-swe-1"
     ],
     "added": "2026-11-01"
   },
@@ -112539,17 +112542,18 @@
     "format": "agent-task",
     "description": "Agents start a fresh Cascade conversation from a user intent and must pass a selected set of unit tests. A 0 to 10 score blends test pass rate and a judge score.",
     "org": "Windsurf (Codeium, now part of Cognition)",
-    "released": "2025-05",
+    "released": "2025-05-15",
     "links": {
       "site": "https://windsurf.com/blog/windsurf-wave-9-swe-1"
     },
     "access": "private",
-    "note": "Windsurf reported it once, as a chart without printed values, in the SWE-1 launch post. Scoring mixes unit tests with a model judge.",
+    "note": "Windsurf compared five frontier configurations and four mid-sized configurations in Cascade. The SWE-1 launch chart shows the results for fresh sessions without giving exact scores.",
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
-      "https://windsurf.com/blog/windsurf-wave-9-swe-1"
+      "https://windsurf.com/blog/windsurf-wave-9-swe-1",
+      "https://devin.ai/blog/windsurf-wave-9-swe-1"
     ],
     "added": "2026-11-01"
   },
@@ -132066,23 +132070,27 @@
     "level": "expert",
     "scoring": "verified",
     "format": "code",
-    "description": "Models write C functions that satisfy fixed ACSL contracts. Frama-C checks the proofs, and the Core-v1 dataset reserves 16 of 64 tasks for testing.",
+    "version": "Core-v1",
+    "description": "Models write C functions that satisfy fixed ACSL contracts. Frama-C checks the proofs. Core-v1 has 33 training tasks, 15 validation tasks and 16 test tasks.",
     "org": "stanley-ngugi",
     "released": "2026-09",
     "links": {
       "paper": "https://stanleyngugi.netlify.app/posts/formally-verified-c",
       "site": "https://stanleyngugi.netlify.app/posts/formally-verified-c",
-      "repo": "https://github.com/stanleyngugi/formally-verified-code-rl"
+      "repo": "https://github.com/stanleyngugi/formally-verified-code-rl",
+      "dataset": "https://huggingface.co/datasets/stan4u/formally-verified-c-core-v1"
     },
     "access": "public",
-    "note": "The September 2026 release reports that 64 reference solutions passed verification. The README and hub page give no scored model results.",
+    "note": "The September 2026 release pairs environment 0.1.7 with dataset 0.1.4. All 64 reference solutions passed verification. The authors report no model score on the test set.",
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://app.primeintellect.ai/dashboard/environments/stanley-ngugi/formally-verified-c",
       "https://api.primeintellect.ai/api/v1/environmentshub/stanley-ngugi/formally-verified-c/@latest",
-      "https://app.primeintellect.ai/dashboard/environments/stanley-ngugi/formally-verified-c/evals"
+      "https://app.primeintellect.ai/dashboard/environments/stanley-ngugi/formally-verified-c/evals",
+      "https://raw.githubusercontent.com/stanleyngugi/formally-verified-code-rl/bd6958abea0e1555392c4442c004a89a1fb36782/docs/RELEASE_NOTES_V0.1.7.md",
+      "https://huggingface.co/datasets/stan4u/formally-verified-c-core-v1"
     ],
     "added": "2026-11-19"
   },
@@ -137848,7 +137856,7 @@
       "dataset": "https://github.com/GamePhanesStudio/GamePhanes/tree/4449f2930b26608789e404089c6d7672d47ad592/release/tasks"
     },
     "access": "public+private-holdout",
-    "note": "The authors released 17 tasks from 81 candidates. Each task requires every runtime check to pass. The three Kimi K3 runs in the repository name Game Terminal-Bench and use different tasks.",
+    "note": "The authors selected 17 of 81 tasks. A solution must pass every runtime check. The project page labels the baselines as estimates. The three Kimi K3 runs in the repository use different tasks from Game Terminal-Bench.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
@@ -156371,12 +156379,15 @@
       "site": "https://hub.harborframework.com/datasets/morris-biotech/historical-systems-bugs"
     },
     "access": "public",
-    "note": "As of November 19, 2026, Qwen3.8-27B with OpenCode passed three of 21 graded Linux attempts and two of 12 Unikraft attempts.",
+    "note": "On November 19, 2026, the authors reported three Linux passes and two Unikraft passes for Qwen3.8-27B with OpenCode. Both README revisions say 12 attempts per task, but both tables show 21 graded Linux attempts.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
-      "https://hub.harborframework.com/datasets/morris-biotech/historical-systems-bugs"
+      "https://hub.harborframework.com/datasets/morris-biotech/historical-systems-bugs",
+      "https://hub.harborframework.com/orgs/morris-biotech/datasets/historical-systems-bugs/2/readme",
+      "https://hub.harborframework.com/orgs/morris-biotech/datasets/historical-systems-bugs/1/readme",
+      "https://hub.harborframework.com/orgs/morris-biotech/datasets/historical-systems-bugs/latest/versions"
     ],
     "added": "2026-11-19"
   },
@@ -185646,7 +185657,7 @@
       "paper": "https://www.harvey.ai/blog/legal-agent-bench-us-case-law"
     },
     "access": "private",
-    "note": "100 environments built from RECAP dockets and CourtListener opinions. Each runs closed-book with cited cases supplied or open-book with a CourtListener MCP. Opus 5.5 rated highest at launch.",
+    "note": "Harvey built 100 environments from RECAP dockets and CourtListener opinions. Both charts label 11 models. Closed-book models receive the cited opinions. Open-book models use the CourtListener MCP with a cutoff of one day before filing. Opus 5.5 rated highest at launch.",
     "unit": "elo",
     "better": "higher",
     "confidence": "verified",
@@ -187091,15 +187102,24 @@
     "level": "university",
     "scoring": "verified",
     "format": "agent-task",
+    "version": "v1",
     "description": "Agents implement the same product brief with and without Lamina skills. The package README specifies ten briefs across five categories and 20 paired Harbor tasks.",
     "org": "Lamina",
-    "released": "2026-07",
+    "released": "2026-07-11",
     "links": {
       "repo": "https://github.com/aryaniyaps/lamina",
       "site": "https://hub.harborframework.com/orgs/aryaniyaps/datasets/lamina-bench/2/readme"
     },
     "access": "public",
     "note": "Harbor revision 1 has 25 briefs and 50 tasks. Revision 2 has 10 briefs and 20 tasks. Harbor labels revision 2 as v1 and stores version 2.0.0. Neither revision lists a leaderboard.",
+    "changes": [
+      {
+        "date": "2026-07-11",
+        "kind": "subset",
+        "text": "Lamina reduced the benchmark from 25 paired briefs in revision 1 to 10 in revision 2. The two revisions cover different task sets.",
+        "url": "https://hub.harborframework.com/orgs/aryaniyaps/datasets/lamina-bench/2/readme"
+      }
+    ],
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
@@ -194006,10 +194026,13 @@
     "access": "public",
     "note": "Some problems appeared as HiddenMath in the Gemini 1.5, 2.0 and 2.5 Pro reports, and the rest are new. Google calls it a living benchmark with versioned releases.",
     "unit": "%",
+    "metric": "Pass@k accuracy",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
-      "https://github.com/google-deepmind/eval_hub/tree/master/eval_hub/live_math"
+      "https://github.com/google-deepmind/eval_hub/tree/master/eval_hub/live_math",
+      "https://raw.githubusercontent.com/google-deepmind/eval_hub/master/eval_hub/live_math/evaluate.py",
+      "https://raw.githubusercontent.com/google-deepmind/eval_hub/master/eval_hub/live_math/README.md"
     ],
     "added": "2026-11-01"
   },
@@ -238028,21 +238051,24 @@
     "level": "everyday",
     "scoring": "model-judged",
     "format": "open-ended",
-    "description": "Models must repeat one earlier answer from a long multi-turn dialogue history of 2K to 1M tokens. Scored by adjusted recall of key parts.",
+    "description": "Models repeat one earlier response in a dialogue of 2K to 1M tokens. Adjusted recall measures how many of three key components they reproduce.",
     "org": "MiniMax",
     "released": "2025-01",
     "links": {
       "paper": "https://arxiv.org/abs/2501.08313",
-      "repo": "https://github.com/MiniMax-AI/MiniMax-01/tree/main/evaluation/MR-NIAH"
+      "repo": "https://github.com/MiniMax-AI/MiniMax-01/tree/main/evaluation/MR-NIAH",
+      "dataset": "https://huggingface.co/datasets/MiniMaxAI/MR-NIAH"
     },
     "access": "public",
-    "note": "MiniMax built it as an open alternative to MRCR, in English and Chinese.",
+    "note": "MiniMax built this open alternative to MRCR with 23 context lengths each for English and Chinese. It places the target at 25%, 50% or 75% of the dialogue.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://arxiv.org/pdf/2501.08313v1",
-      "https://github.com/MiniMax-AI/MiniMax-01/tree/main/evaluation/MR-NIAH"
+      "https://github.com/MiniMax-AI/MiniMax-01/tree/main/evaluation/MR-NIAH",
+      "https://raw.githubusercontent.com/MiniMax-AI/MiniMax-01/57cf223b177e99636c7711a0f179e9fdc9c38e8a/evaluation/MR-NIAH/README.md",
+      "https://huggingface.co/datasets/MiniMaxAI/MR-NIAH/tree/58c3f063fa137278ff35d83424296136def3d2e9"
     ]
   },
   {
@@ -249918,6 +249944,7 @@
     "level": "expert",
     "scoring": "verified",
     "format": "agent-task",
+    "version": "v1.4.0",
     "description": "Agents repair the Nim compiler or standard library from linked issues. The current README lists 285 tasks graded with compile and regression tests.",
     "org": "josancamon19",
     "released": "2026-11",
@@ -249925,12 +249952,25 @@
       "site": "https://hub.harborframework.com/datasets/josancamon19/nim"
     },
     "access": "public",
-    "note": "Harbor revision 7 is version 5.1.0. An earlier selection identified 15 failures for Nim Hard. The selection does not give a full-set score.",
+    "note": "The authors call Harbor revision 7 v1.4.0. Harbor lists the package as 5.1.0. The published model results use the earlier v1.3.0 verifier. Nim Hard contains 15 tasks that models failed in an earlier evaluation.",
+    "changes": [
+      {
+        "date": "2026-11-17",
+        "kind": "grader",
+        "text": "The authors changed the verifier for all 285 tasks in v1.4.0. The recorded model results still use the v1.3.0 verifier.",
+        "url": "https://hub.harborframework.com/orgs/josancamon19/datasets/nim/7/readme"
+      }
+    ],
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
-      "https://hub.harborframework.com/datasets/josancamon19/nim"
+      "https://hub.harborframework.com/datasets/josancamon19/nim",
+      "https://hub.harborframework.com/orgs/josancamon19/datasets/nim/latest/versions",
+      "https://hub.harborframework.com/orgs/josancamon19/datasets/nim/7/readme",
+      "https://hub.harborframework.com/orgs/josancamon19/datasets/nim/6/readme",
+      "https://hub.harborframework.com/orgs/josancamon19/datasets/nim/7/leaderboard",
+      "https://hub.harborframework.com/orgs/josancamon19/datasets/nim/6/leaderboard"
     ],
     "added": "2026-11-19"
   },
@@ -301091,7 +301131,8 @@
     "org": "d42me",
     "released": "2025-10",
     "links": {
-      "dataset": "https://huggingface.co/datasets/agentlans/wikipedia-paragraphs"
+      "dataset": "https://huggingface.co/datasets/agentlans/wikipedia-paragraphs",
+      "site": "https://app.primeintellect.ai/dashboard/environments/d42me/reverse-text"
     },
     "access": "public",
     "note": "The highest public hub mean reward was 0.2632 for claude-3.5-sonnet on 5 examples on 2025-10-31. The hub also lists llama-3.1-70b-instruct.",
@@ -338387,7 +338428,7 @@
     "format": "multiple-choice",
     "description": "Benchmarks large language models on 11,623 statistical analysis and hypothesis-testing applicability problems, comparing representative proprietary and open-source LLMs against human performance.",
     "org": "Yizhang Zhu and colleagues",
-    "released": "2024-06",
+    "released": "2024-05-26",
     "links": {
       "paper": "https://arxiv.org/abs/2406.07815",
       "site": "https://statqa.github.io/",
@@ -338400,7 +338441,8 @@
     "confidence": "verified",
     "evidence": [
       "https://arxiv.org/abs/2406.07815",
-      "https://statqa.github.io/"
+      "https://statqa.github.io/",
+      "https://raw.githubusercontent.com/HKUSTDial/StatQA/HEAD/README.md"
     ],
     "added": "2026-12-10"
   },
@@ -373926,13 +373968,15 @@
       "dataset": "https://huggingface.co/datasets/MathArena/usamo_2024"
     },
     "access": "public",
-    "note": "The MathArena dataset holds only the first three of the six problems.",
+    "note": "MathArena includes the first three of six problems. The authors used three 2024 problems to train graders. They report no grades for that trial.",
     "successor": "usamo-2025",
     "unit": "%",
     "better": "higher",
     "confidence": "likely",
     "evidence": [
-      "https://huggingface.co/datasets/MathArena/usamo_2024"
+      "https://huggingface.co/datasets/MathArena/usamo_2024",
+      "https://raw.githubusercontent.com/eth-sri/matharena/HEAD/configs/competitions/usamo/usamo_2024.yaml",
+      "https://arxiv.org/html/2503.21934v6"
     ],
     "added": "2026-11-01"
   },
