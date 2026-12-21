@@ -964,4 +964,17 @@ const foldOn = FOLDS.some((n) => current(n.href));
       font-size: 16px;
     }
   }
+  /* Keep all four controls at their full touch size on narrow phones. */
+  @media (max-width: 360px) {
+    .bar-in,
+    .bar-end {
+      gap: clamp(2px, 15vw - 46px, 8px);
+    }
+    .bar-end {
+      flex: none;
+    }
+    .bar-in .word {
+      font-size: clamp(16px, 7.5vw - 8px, 19px);
+    }
+  }
 </style>
