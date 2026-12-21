@@ -40,6 +40,7 @@ import LinkIcon from '../../components/LinkIcon.astro';
 import { makerParts, makerId, makers } from '../../lib/makers.ts';
 import { isArena } from '../../lib/counts.ts';
 import { familyOf } from '../../lib/reigns.ts';
+import { mockLeaderboard } from '../../lib/score-eligibility.ts';
 import { benchmarks, harnessById, productById, benchSummary, benchById, cards, AS_OF, modelById, LEADERBOARDS, allSummaries, eciOrder, labPages, leaderboardRunsFor, sourceLabel, fromName, entryLabel, bestPerModel, harnessOf, LAB_AGENT_IS_MODEL, inEntryView, INTERVALS, intervalName, boardUpdates, onlyOnePaper } from '../../lib/data.ts';
 import { poolViews, aheadElsewhere, firstPast, newerClaims } from '../../lib/pools.ts';
 import { frontierAttrs } from '../../lib/frontier.ts';
@@ -191,6 +192,7 @@ const caisExam = taskTables.find(t => t.key === 'cais-hle' || t.key === 'cais-hl
 const scaleExam = caisExam?.key === 'cais-hle' && s.shownSource === 'leaderboard' &&
   LEADERBOARDS[b.id]?.url === 'https://labs.scale.com/leaderboard/humanitys_last_exam';
 const official = LEADERBOARDS[b.id];
+const mockSource = mockLeaderboard(b.id);
 const isKaggle = isKaggleCompetitionBoard(official);
 // other sources whose runs of the same open test the board adds, such as Kaggle Benchmarks (scripts/lib/boards/kaggle.ts)
 const alsoRuns = Object.values(official?.sources ?? {});
@@ -203,7 +205,7 @@ const fixed = fixedSource(b.id, official);
 const named = namedSource(official?.host, fixed);
 // Keep a separately linked live leaderboard, even when the scores come from a report.
 const reportLink = fixed === 'report' && b.links?.leaderboard === official?.url;
-const resultsLinkText = reportLink ? 'See the benchmark’s report' : boardLinkText(b.links?.leaderboard);
+const resultsLinkText = mockSource ? 'See the project site' : reportLink ? 'See the benchmark’s report' : boardLinkText(b.links?.leaderboard);
 const boardIs = `${named ? named.title : fixed ? `the benchmark’s ${fixed}` : 'the benchmark’s own leaderboard'}${alsoText}`;
 const SRC: Record<string, string> = { leaderboard: `${named ? named.location : fixed ? `in its ${fixed}` : 'on its own leaderboard'}${alsoText}`, epoch: 'in Epoch AI’s runs', collected: 'on a board Epoch AI copied', card: 'in lab cards', claim: 'in claims Epoch AI collected' };
 const family = b.family ? benchmarks.filter((x) => x.family === b.family).sort((x, y) => (x.released ?? '').localeCompare(y.released ?? '')) : [];
@@ -929,11 +931,13 @@ const cite = {
       s.shown.length === 0 && !taskTables.length && !separateTasks.length && (
         <section class="none">
           <div class="sh">
-            <h2>{reported ? (reported.measuresOnly ? 'Scores by measure' : 'Lab-reported scores') : 'No scores here yet'}</h2>
+            <h2>{reported ? (reported.measuresOnly ? 'Scores by measure' : 'Lab-reported scores') : mockSource ? 'No verified results' : 'No scores here yet'}</h2>
             {reported?.measuresOnly ? (
               <p>The reports give <a href={reported.href}>separate scores</a>. We have no overall score for {b.name}.</p>
             ) : reported ? (
               <p>See the <a href={reported.href}>reported scores and test settings</a>. We have no model ranking for {b.name}.</p>
+            ) : mockSource ? (
+              <p>The <a href={mockSource}>dashboard file</a> includes scores, costs and run dates. We keep those records for reference only.</p>
             ) : (
               <p>
                 {unreadWhy(b.links?.leaderboard) ?? `We have no scores for ${b.name} yet.`}

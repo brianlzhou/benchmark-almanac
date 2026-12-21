@@ -1,7 +1,7 @@
 // Loads data/ once per build, checks every cross-reference, and derives the summaries pages use.
 // A broken reference (a card naming a model that is not in models.json) fails the build.
 
-import { eligibleRuns } from './score-eligibility.ts';
+import { eligibleRuns, mockLeaderboard } from './score-eligibility.ts';
 import { boardKindOf, daysSinceRead } from './board-updates.ts';
 import { fixedSource, namedSource } from './fixed-sources.ts';
 import { citationsByBenchmark, type CardCitation } from './card-citations.ts';
@@ -145,7 +145,7 @@ if (!Array.isArray(lb.rows)) {
   }
 }
 /** Official leaderboards: the boards each benchmark's makers publish, read by scripts/sync-leaderboards.ts. */
-export const LEADERBOARDS = lb.boards;
+export const LEADERBOARDS = Object.fromEntries(Object.entries(lb.boards).filter(([id]) => !mockLeaderboard(id)));
 export const LEADERBOARDS_RETRIEVED = lb.retrieved;
 export const UNREAD_LEADERBOARDS = lb.unread ?? {};
 
