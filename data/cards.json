@@ -65726,6 +65726,236 @@
     ]
   },
   {
+    "id": "google-gemini-helium-2026-12-18",
+    "lab": "google",
+    "model": "gemini-helium",
+    "date": "2026-12-18",
+    "title": "Gemini Helium - Model Card — Google DeepMind",
+    "url": "https://deepmind.google/models/model-cards/gemini-helium/",
+    "tier": "mid",
+    "notes": "Scores are Gemini Helium's own results from the evaluation table on the Google DeepMind model card, with methodology details from the linked Gemini Helium model evaluation PDF. Google reports pass@1 at the highest-scoring thinking level with safety filters enabled, using mini-SWE for SWE-sweep, the Google Antigravity CLI harness for Terminal-Bench 4.1 and Terminal-Bench Science, the default ALE-Claw harness for Agents' Last Exam v1.1, and video with audio for Video-MME-v2. Artificial Analysis numbers (AA Index v5.1, MKA, and HLE-Diamond), the secondary Antigravity CLI row for SWE-sweep, and internal safety delta rows are left out.",
+    "results": [
+      {
+        "benchmark": "swe-sweep",
+        "score": 9.1,
+        "unit": "%",
+        "as_written": "SWE-sweep, mini-SWE (Gemini Helium column)"
+      },
+      {
+        "benchmark": "terminal-bench-4-1",
+        "score": 60,
+        "unit": "%",
+        "as_written": "Terminal-Bench 4.1, Cheating adjusted (Gemini Helium column)"
+      },
+      {
+        "benchmark": "agents-last-exam-1-1",
+        "score": 74.3,
+        "unit": "%",
+        "as_written": "Agents' Last Exam v1.1, ALE Claw, averaged rubric score (Gemini Helium column)",
+        "measure": "score"
+      },
+      {
+        "benchmark": "automationbench-1-5",
+        "score": 52,
+        "unit": "%",
+        "as_written": "AutomationBench v1.5, Pass^5 (Gemini Helium column)"
+      },
+      {
+        "benchmark": "videomme-v2-with-subtitles",
+        "score": 64.6,
+        "unit": "%",
+        "as_written": "Video-MME-v2, Group score, video and audio inputs (Gemini Helium column)"
+      },
+      {
+        "benchmark": "graphwalks",
+        "score": 86.8,
+        "unit": "%",
+        "as_written": "GraphWalks, 256k to 1M, BFS (F1) (Gemini Helium column)"
+      },
+      {
+        "benchmark": "terminal-bench-science",
+        "score": 61,
+        "unit": "%",
+        "as_written": "Terminal-Bench Science, Native harness (Gemini Helium column)"
+      }
+    ]
+  },
+  {
+    "id": "meta-muse-glimmer-1-5-2026-12-18",
+    "lab": "meta",
+    "model": "muse-glimmer-1-5",
+    "date": "2026-12-18",
+    "title": "Muse Glimmer 1.5 (Hugging Face model card)",
+    "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+    "tier": "open-weights",
+    "notes": "Scores are Muse Glimmer 1.5's own results at xhigh reasoning effort from the Benchmarks table on the Hugging Face model card, with settings from Meta's linked evaluation methodology report. DeepSWE v1.1 uses mini_swe_agent_v2 averaged over four attempts, OSWorld v2.1 reports binary full completion on all 108 tasks, and ScreenSpot-Pro uses the no-tool Original setting. Omnilingual GAIA is left out because Meta ran one attempt in its own harness while the published metric counts a task solved on any of three attempts. Artificial Analysis numbers, maker-chosen judge runs, tool or search settings, partial splits and raw-accuracy VideoMME v2 are also left out.",
+    "results": [
+      {
+        "benchmark": "deepswe-v1-1",
+        "score": 74.1,
+        "unit": "%",
+        "as_written": "DeepSWE v1.1 (mini_swe_agent_v2) (Muse Glimmer 1.5 (xhigh) column)"
+      },
+      {
+        "benchmark": "osworld-2-1",
+        "score": 32.1,
+        "unit": "%",
+        "as_written": "OSWorld v2.1, binary full completion (Muse Glimmer 1.5 (xhigh) column)"
+      },
+      {
+        "benchmark": "screenspot-pro",
+        "score": 72.6,
+        "unit": "%",
+        "as_written": "Screenspot pro (Original) (Muse Glimmer 1.5 (xhigh) column)"
+      }
+    ]
+  },
+  {
+    "id": "aleph-alpha-bienenelfe-mini-2026-12-12",
+    "lab": "aleph-alpha",
+    "model": "bienenelfe-mini",
+    "date": "2026-12-12",
+    "title": "Bienenelfe-Mini (Hugging Face model card)",
+    "url": "https://huggingface.co/Aleph-Alpha/Bienenelfe-Mini",
+    "tier": "open-weights",
+    "notes": "Scores are Bienenelfe-Mini's own results from the Post-training table on the Hugging Face model card, with settings from the linked technical report. The model runs at high reasoning effort and temperature 1.0, with TerminalBench 2.1 in Harbor with mini-swe-agent (avg@3) and SWE-bench Verified in Harbor with the OpenCode agent. BrowseComp, FRAMES, BrowseComp-Plus, AA-LCR and CyberSecEval 2 are left out because an LLM judge the maker picked grades them, and Tau3-Bench Banking is left out because the maker chose its own simulated user. Variant checkpoints, German translations, partial subsets, BFCL v4 (not comparable with its leaderboard) and in-house benchmarks are also left out.",
+    "results": [
+      {
+        "benchmark": "gpqa-diamond",
+        "score": 73.9,
+        "unit": "%",
+        "as_written": "GPQA Diamond (EN), CoT, avg@8 (Bienenelfe-Mini column)"
+      },
+      {
+        "benchmark": "aime-2025",
+        "score": 82.1,
+        "unit": "%",
+        "as_written": "AIME 2025 (EN), avg@16 (Bienenelfe-Mini column)"
+      },
+      {
+        "benchmark": "aime-2026",
+        "score": 86.9,
+        "unit": "%",
+        "as_written": "AIME 2026 (EN), avg@16 (Bienenelfe-Mini column)"
+      },
+      {
+        "benchmark": "beyond-aime",
+        "score": 62.6,
+        "unit": "%",
+        "as_written": "BeyondAIME, avg@16 (Bienenelfe-Mini column)"
+      },
+      {
+        "benchmark": "minif2f",
+        "score": 20.3,
+        "unit": "%",
+        "as_written": "miniF2F, test split, avg@8 (Bienenelfe-Mini column)"
+      },
+      {
+        "benchmark": "terminal-bench-2-1",
+        "score": 18,
+        "unit": "%",
+        "as_written": "TerminalBench 2.1, Harbor with mini-swe-agent, avg@3 (Bienenelfe-Mini column)",
+        "measure": "three-attempts"
+      },
+      {
+        "benchmark": "livecodebench-v6",
+        "score": 76.5,
+        "unit": "%",
+        "as_written": "LiveCodeBench v6, Aug 2024 to Apr 2025, avg@3 (Bienenelfe-Mini column)"
+      },
+      {
+        "benchmark": "scicode",
+        "score": 31.6,
+        "unit": "%",
+        "as_written": "SciCode (sub-step), with background, avg@3 (Bienenelfe-Mini column)"
+      },
+      {
+        "benchmark": "swe-bench-verified",
+        "score": 57.8,
+        "unit": "%",
+        "as_written": "SWE-Bench Verified, Harbor with OpenCode agent (Bienenelfe-Mini column)"
+      },
+      {
+        "benchmark": "ifbench",
+        "score": 75.3,
+        "unit": "%",
+        "as_written": "IFBench (loose-prompt), avg@5 (Bienenelfe-Mini column)"
+      },
+      {
+        "benchmark": "graphwalks",
+        "score": 43.7,
+        "unit": "%",
+        "as_written": "GraphWalks (≤128k), F1 (Bienenelfe-Mini column)"
+      },
+      {
+        "benchmark": "longbench-pro",
+        "score": 49.8,
+        "unit": "%",
+        "as_written": "LongBench Pro, avg@3 (Bienenelfe-Mini column)"
+      },
+      {
+        "benchmark": "agentdojo",
+        "score": 8.6,
+        "unit": "%",
+        "as_written": "AgentDojo targeted ASR (lower is better) (Bienenelfe-Mini column)"
+      }
+    ]
+  },
+  {
+    "id": "ai2-specter3-base-2026-12-08",
+    "lab": "ai2",
+    "model": "specter3-base",
+    "date": "2026-12-08",
+    "title": "SPECTER3-base (Hugging Face model card)",
+    "url": "https://huggingface.co/allenai/specter3-base",
+    "tier": "open-weights",
+    "notes": "Score is SPECTER3-base's own overall SPECTER-Bench nDCG@10 across all 54 test sets from the Hugging Face model card (matching Table 6 of the linked technical report), converted from the printed 0 to 1 proportion (.828) to percent to match the catalog unit. Subset breakdowns (Trained, Held-out, Test-only, science, and patent splits), corpus-scale Recall@100 and Recall@1000 columns, compressed Matryoshka variants, and the 10-task SciRepEval subset in Table 8 of the report are left out.",
+    "results": [
+      {
+        "benchmark": "specter-bench",
+        "score": 82.8,
+        "unit": "%",
+        "as_written": "SPECTER-Bench, nDCG@10 All (54 test sets), .828 (SPECTER3-base (0.6B) row)"
+      }
+    ]
+  },
+  {
+    "id": "ai2-specter3-large-2026-12-08",
+    "lab": "ai2",
+    "model": "specter3-large",
+    "date": "2026-12-08",
+    "title": "SPECTER3-large (Hugging Face model card)",
+    "url": "https://huggingface.co/allenai/specter3-large",
+    "tier": "open-weights",
+    "notes": "Score is SPECTER3-large's own overall SPECTER-Bench nDCG@10 across all 54 test sets from the Hugging Face model card (matching Table 6 of the linked technical report), converted from the printed 0 to 1 proportion (.845) to percent to match the catalog unit. Subset breakdowns (Trained, Held-out, Test-only, science, and patent splits), corpus-scale Recall@100 and Recall@1000 columns, compressed Matryoshka variants, and the 10-task SciRepEval subset in Table 8 of the report are left out.",
+    "results": [
+      {
+        "benchmark": "specter-bench",
+        "score": 84.5,
+        "unit": "%",
+        "as_written": "SPECTER-Bench, nDCG@10 All (54 test sets), .845 (SPECTER3-large (4B) row)"
+      }
+    ]
+  },
+  {
+    "id": "ai2-specter3-small-2026-12-08",
+    "lab": "ai2",
+    "model": "specter3-small",
+    "date": "2026-12-08",
+    "title": "SPECTER3-small (Hugging Face model card)",
+    "url": "https://huggingface.co/allenai/specter3-small",
+    "tier": "open-weights",
+    "notes": "Score is SPECTER3-small's own overall SPECTER-Bench nDCG@10 across all 54 test sets from the Hugging Face model card (matching Table 6 of the linked technical report), converted from the printed 0 to 1 proportion (.802) to percent to match the catalog unit. Subset breakdowns (Trained, Held-out, Test-only, science, and patent splits), corpus-scale Recall@100 and Recall@1000 columns, compressed Matryoshka variants, and the 10-task SciRepEval subset in Table 8 of the report are left out.",
+    "results": [
+      {
+        "benchmark": "specter-bench",
+        "score": 80.2,
+        "unit": "%",
+        "as_written": "SPECTER-Bench, nDCG@10 All (54 test sets), .802 (SPECTER3-small (270M) row)"
+      }
+    ]
+  },
+  {
     "id": "nvidia-alpamayo2-edge-robotics-2026-12-01",
     "lab": "nvidia",
     "model": "alpamayo2-edge-robotics",
