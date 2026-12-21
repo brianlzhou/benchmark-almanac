@@ -65,8 +65,12 @@ const board: Leaderboard = {
       (ranges[band] ??= []).push(r);
     });
     const rows: LeaderboardRow[] = [];
-    for (const [model, a] of byModel) {
+    for (const [player, a] of byModel) {
+      // The plain-text leaderboard marks deprecated players with ˟. Strip the
+      // footnote after grouping so two source players never share attempts.
+      const model = player.replace(/ ˟$/, '');
       if (a.length < 100) continue;
+      if (model !== player && byModel.has(model)) throw new Error('Ambiguous deprecated puzzle player');
       const sum = (fn: (x: Attempt) => number) => a.reduce((s,x) => s+fn(x), 0);
       const first = sum(x => +(x.outcome === 1)), second = sum(x => +(x.outcome === 2));
       const metrics: Record<string, number> = { puzzles: a.length, firstTry: pct(first,a.length),
@@ -85,10 +89,12 @@ const board: Leaderboard = {
       for (const [setting, limit] of [['Classical', Infinity], ['Rapid', 16000], ['Blitz', 4000], ['Bullet', 1000]] as const) {
         const solved = sum(x => +(x.outcome === 1 && (x.tokens == null || x.tokens / Math.max(x.calls,1) <= limit)));
         if (limit !== Infinity && solved < 5) continue;
-        rows.push({ model, setting, ...performance(ratings,solved), metrics, cost });
+        // The time control and the player's effort are separate settings.
+        const mode = model === 'gemini-helium-low' ? setting + ', low' : setting;
+        rows.push({ model, setting: mode, ...performance(ratings,solved), metrics, cost });
       }
     }
-    if (rows.filter(r=>r.setting === 'Classical').length < 69) throw new Error('Missing rated chess models');
+    if (rows.filter(r => r.setting === 'Classical' || r.setting === 'Classical, low').length < 69) throw new Error('Missing rated chess models');
     return rows;
   },
 };

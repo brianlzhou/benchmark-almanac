@@ -1,6 +1,7 @@
 // MIZAN ranks Persian IFEval by strict instruction accuracy. Its JSON Lines file also reports prompt accuracy and strict and loose results by category.
 import type { Leaderboard } from './types.ts';
 import { fetchText } from '../lib/util.ts';
+import { mizanSetting } from './mizan-persian-llm-leaderboard.ts';
 
 const feed = "https://huggingface.co/spaces/MCINext/mizan-llm-leaderboard/raw/main/leaderboard/boards_data/ifeval.jsonl";
 const board: Leaderboard = {
@@ -25,7 +26,7 @@ const board: Leaderboard = {
         if (k.endsWith('_category')) board.parts![k] = k.replace(/_category$/, '').replace(/_/g, ' ');
       }
       const params = Number(r.parameters_count);
-      return { model, score: primary * 100, setting: r.thinking_method === '✔️' ? 'Thinking' : 'Non-thinking',
+      return { model, score: primary * 100, setting: mizanSetting(model, r.thinking_method, 'ifeval'),
         open: r.source_type === 'Open-Source', params: Number.isFinite(params) ? params / 1e9 : undefined,
         link: /^https?:\/\//.test(r.model_url) ? r.model_url : undefined, metrics };
     });
