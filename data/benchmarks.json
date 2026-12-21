@@ -2414,7 +2414,9 @@
     "confidence": "verified",
     "evidence": [
       "https://arxiv.org/abs/2611.38800",
-      "https://github.com/InfRec-Cardinal/AAAWorld"
+      "https://github.com/InfRec-Cardinal/AAAWorld",
+      "https://arxiv.org/html/2611.38800v1#A2.T2",
+      "https://github.com/InfRec-Cardinal/AAAWorld/blob/main/scoring/reference/gamegen-gra-v1/README.md"
     ],
     "added": "2026-12-02"
   },
@@ -224423,9 +224425,11 @@
   },
   {
     "id": "miragebench",
-    "name": "MirageBench",
+    "name": "PMOI Bench",
     "aliases": [
-      "Mirage Bench"
+      "MirageBench",
+      "Mirage Bench",
+      "Personalization Memory Over-Inference Benchmark"
     ],
     "category": "factuality-hallucination",
     "subcategory": "factuality-grounding",
@@ -224436,18 +224440,26 @@
     "org": "Tencent LIGHTSPEED and Hong Kong University of Science and Technology",
     "released": "2026-08",
     "links": {
-      "paper": "https://arxiv.org/abs/2608.04570"
+      "paper": "https://arxiv.org/abs/2608.04570",
+      "site": "https://ysunbp.github.io/pmoi/index.html",
+      "repo": "https://github.com/Tencent/PMOI-Bench",
+      "dataset": "https://huggingface.co/datasets/tencent/PMOI-Bench"
     },
-    "access": "unknown",
-    "note": "The paper supplies prompts and persona examples, but a full dataset release was not verified. One judge labels claims. Human validation covers 400 claims.",
+    "access": "public+restricted-inputs",
+    "note": "The authors first called this test MirageBench. The paper uses 150 profiles. The public release contains 80 and omits 70 adapted from PersonaMem-v2. One model judges claims. People checked 400 of them.",
     "unit": "%",
     "better": "lower",
     "confidence": "verified",
     "evidence": [
       "https://arxiv.org/html/2608.04570",
-      "https://huggingface.co/api/papers/2608.04570"
+      "https://huggingface.co/api/papers/2608.04570",
+      "https://arxiv.org/html/2608.04570v3#Sx5.T1",
+      "https://ysunbp.github.io/pmoi/index.html",
+      "https://github.com/Tencent/PMOI-Bench",
+      "https://huggingface.co/datasets/tencent/PMOI-Bench#dataset-contents"
     ],
-    "added": "2026-11-15"
+    "added": "2026-11-15",
+    "metric": "Over-inference rate"
   },
   {
     "id": "miragebench-causal",

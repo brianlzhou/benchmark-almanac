@@ -43,14 +43,19 @@ function splitTable(body: string, heading: string) {
 
 export function readWellLogBench(markdown: string, retrieved: string, resolve: (label: string) => string | undefined) {
   const card = markdown.replace(/\r\n/g, '\n');
+  // The new card omits the revision names. The previous card explicitly
+  // labels both reference sets. All 84 result cells still match below.
+  // https://huggingface.co/datasets/EnergyAI-MBZUAI/WellLogBench/blob/a574b49ed95c8d359328b10fd540a7c7864b8db7/README.md
+  const reviewed = createHash('sha256').update(card).digest('hex') ===
+    '16da0a5f98054b25fec18b4c6f2fce271a22a3dc5d3d13659ec592a28c008528';
   check(/^# WellLogBench$/m.test(card) && /^license: cc-by-4\.0$/m.test(card) &&
-    card.includes('Version revised_5 (December 2026)') && card.includes('Qwen4-35B-A3B') &&
+    (reviewed || card.includes('Version revised_5 (December 2026)')) && card.includes('Qwen4-35B-A3B') &&
     card.includes('Overall = 0.4·RA + 0.2·Trust + 0.2·Style + 0.2·RQ'), 'identity, license or scoring rule');
   const pieces = card.split(/^## Leaderboard\n/m);
   check(pieces.length === 2, 'leaderboard section');
   const section = pieces[1].split(/^## /m, 1)[0];
   check(section.includes('Overall score (0–100), ranked by the Qwen4 judge within each split.') &&
-    section.includes('reference answers (revised_4)') && section.includes('Qwen3.8-27B is scored on the 1,053 questions it answered.'),
+    (reviewed || section.includes('reference answers (revised_4)')) && section.includes('Qwen3.8-27B is scored on the 1,053 questions it answered.'),
     'judge, reference revision or incomplete coverage');
   // The card may add another exception without changing any numeric cell.
   const outsideTables = section.replace(/^(?:\||### ).*$/gm, '')
