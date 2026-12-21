@@ -557,7 +557,7 @@ export function boardUpdates(id: string): BoardUpdates | undefined {
   const board = LEADERBOARDS[id];
   if (!board?.retrieved || !(lbByBench.get(id)?.length || sysByBench.get(id)?.length || unlistedByBench.get(id)?.length)) return undefined;
   const days = daysSinceRead(board, lb.retrieved);
-  const kind = boardKindOf(board, lb.retrieved);
+  const kind = boardKindOf(board, lb.retrieved, id);
   if (kind === 'paused') return { kind: 'stopped', last: board.retrieved, days };
   if (kind === 'stopped') return { kind, last: board.retrieved, days, failing: !!board.failed };
   return { kind: kind === 'paper' ? 'paper' : 'daily', last: board.retrieved, days };

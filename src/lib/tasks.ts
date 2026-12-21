@@ -183,8 +183,8 @@ export function brokenBoards(
   boardsRetrieved?: string | null,
 ): Map<string, BrokenBoard> {
   const count = new Map<string, number>();
-  for (const b of Object.values(boards)) {
-    if (b.retrieved && !b.local && !isStaticPaper(b) && !pausedBoard(b)) {
+  for (const [id, b] of Object.entries(boards)) {
+    if (b.retrieved && !b.local && !isStaticPaper(b) && !pausedBoard(b, id)) {
       count.set(b.retrieved, (count.get(b.retrieved) ?? 0) + 1);
     }
   }
@@ -193,7 +193,7 @@ export function brokenBoards(
   const asOf = boardsRetrieved && (!full || boardsRetrieved > full) ? boardsRetrieved : full;
   const out = new Map<string, BrokenBoard>();
   for (const [id, b] of Object.entries(boards)) {
-    if (pausedBoard(b)) continue;
+    if (pausedBoard(b, id)) continue;
     if (b.failed) {
       out.set(id, { date: b.failed.date, error: b.failed.error, ...(b.local ? { local: true as const } : {}) });
     } else if (b.local) {

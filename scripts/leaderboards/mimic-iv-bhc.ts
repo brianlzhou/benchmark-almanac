@@ -1,3 +1,4 @@
+import { pausedBoard } from '../../src/lib/source-pauses.ts';
 import type { Leaderboard } from './types.ts';
 import { chartRows as paperChartRows } from '../lib/boards/transcribed-chart.ts';
 import { completePaperScores, type PaperComponents } from '../lib/boards/complete-paper-scores.ts';
@@ -54,6 +55,7 @@ const board: Leaderboard = {
     longSpread: { name: '2,048–4,096 tokens, reported ± term', unit: 'score' },
   },
   async fetch() {
+    if (pausedBoard(board)) throw new Error('Automated reads paused pending permission');
     await Promise.all([
       paperChartRows(
         'https://cdn.ncbi.nlm.nih.gov/pmc/blobs/8508/11833472/fdf3daa2c416/ocae312f4.jpg',

@@ -364,7 +364,7 @@ function buildAllHarnessDetails(): Map<string, HarnessDetail> {
     const b = benchById.get(bid)!;
     const better: 'higher' | 'lower' = b.better === 'lower' ? 'lower' : 'higher';
     const board = LEADERBOARDS[bid];
-    const boardKind = boardKindOf(board, LEADERBOARDS_RETRIEVED);
+    const boardKind = boardKindOf(board, LEADERBOARDS_RETRIEVED, bid);
     const area = areaOf(b.category);
     const unit = b.unit ?? '%';
 

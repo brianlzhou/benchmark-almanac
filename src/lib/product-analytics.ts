@@ -481,7 +481,7 @@ export function computeAllProductEvals(input: ProductEvalInput): ProductEvalReco
     const hasProducts = (a?.products.size ?? 0) > 0;
     if (!hasProducts && !b.productScope) continue;
     const board = input.boards[b.id];
-    const boardKind = boardKindOf(board, input.asOf);
+    const boardKind = boardKindOf(board, input.asOf, b.id);
     const modelCount = a?.models.size ?? 0;
     const scope: ProductEvalScope = b.productScope ?? (modelCount === 0 ? 'product-only' : 'mixed');
     const scopeSource: ProductEvalScopeSource = b.productScope ? 'explicit' : 'inferred';

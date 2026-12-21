@@ -176,7 +176,7 @@ for (const [id, x] of Object.entries<Json>(lb.boards)) {
     host: x.host,
     headline: x.headline,
     paper: x.static === 'paper' ? 1 : 0,
-    update_status: boardKindOf(x, lb.retrieved),
+    update_status: boardKindOf(x, lb.retrieved, id),
     terms: x.terms,
     license: info.license,
     noncommercial: info.nc ? 1 : 0,
