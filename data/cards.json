@@ -54252,7 +54252,8 @@
         "benchmark": "tau-voice",
         "score": 79.6,
         "unit": "%",
-        "as_written": "Tau Voice V2 Accuracy, AA reported, High"
+        "as_written": "Tau Voice V2 Accuracy, AA reported, High",
+        "measure": "aa-v2"
       },
       {
         "benchmark": "proactive-videoqa",
@@ -57245,7 +57246,7 @@
     "title": "Introducing Phonic-1.1 (Phonic)",
     "url": "https://phonic.ai/blog/phonic-1-1",
     "tier": "mid",
-    "notes": "Scores are Phonic-1.1’s own results as the maker printed them, one per benchmark at the setting it leads with. Other settings, language or subset splits, and tests the catalog does not list are not recorded.",
+    "notes": "Phonic reports its own results at the lead setting. Artificial Analysis evaluated τ-Voice 1.0 and 2.0 separately. The scores cover different versions of the test.",
     "results": [
       {
         "benchmark": "speech-to-speech-index",
@@ -57269,7 +57270,15 @@
         "benchmark": "tau-voice",
         "score": 82.8,
         "unit": "%",
-        "as_written": "Sierra's τ-Voice 1.0 (High), credited to Artificial Analysis"
+        "as_written": "Sierra's τ-Voice 1.0 (High), credited to Artificial Analysis",
+        "measure": "aa-v1"
+      },
+      {
+        "benchmark": "tau-voice",
+        "score": 87.1,
+        "unit": "%",
+        "as_written": "Sierra's τ-Voice 2.0 (High), credited to Artificial Analysis",
+        "measure": "aa-v2"
       },
       {
         "benchmark": "big-bench-audio",
@@ -65695,7 +65704,8 @@
         "benchmark": "tau-voice",
         "score": 82,
         "unit": "%",
-        "as_written": "Sierra Tau Voice 3.0 (Overall Pass@1 at Medium thinking effort)"
+        "as_written": "Sierra Tau Voice 3.0 (Overall Pass@1 at Medium thinking effort)",
+        "measure": "sierra-v3"
       },
       {
         "benchmark": "liveav-bench",
@@ -65773,9 +65783,10 @@
       },
       {
         "benchmark": "tau-voice",
-        "score": 88.0,
+        "score": 88,
         "unit": "%",
-        "as_written": "Sierra Tau Voice 3.0, Overall Pass@1 (High)"
+        "as_written": "Sierra Tau Voice 3.0, Overall Pass@1 (High)",
+        "measure": "sierra-v3"
       },
       {
         "benchmark": "rw-voice-eq",
@@ -65783,6 +65794,65 @@
         "unit": "score",
         "as_written": "Hume Real-World VoiceEQ, mean across five categories (High)",
         "measure": "speech-to-speech-five-category-mean"
+      }
+    ]
+  },
+  {
+    "id": "meta-muse-realtime-voice-1-0-2026-12-17",
+    "lab": "meta",
+    "model": "muse-realtime-voice-1-0",
+    "date": "2026-12-17",
+    "title": "Introducing Muse Realtime Voice (Meta)",
+    "url": "https://research.meta.ai/blog/muse-realtime-voice",
+    "notes": "Meta paired Muse Realtime Voice with Muse Ember 1.0 (Max). Artificial Analysis ran the index and τ-Voice 2.0 evaluations privately. The index run cost $1.41 per hour, including $0.21 for Ember tokens. Meta used ServiceNow-validated EVA-Bench 3.0 code. The 95% confidence intervals were 75.0% to 82.5% for accuracy and 88.5% to 93.4% for experience.",
+    "results": [
+      {
+        "benchmark": "speech-to-speech-index",
+        "score": 87,
+        "unit": "index",
+        "as_written": "AA Speech-to-Speech Index, Muse Realtime Voice with Muse Ember 1.0 (Max)"
+      },
+      {
+        "benchmark": "tau-voice",
+        "score": 83.8,
+        "unit": "%",
+        "as_written": "τ-Voice 2.0 Overall, Muse Realtime Voice with Muse Ember 1.0 (Max)",
+        "measure": "aa-v2"
+      },
+      {
+        "benchmark": "eva-bench-servicenow",
+        "score": 78.8,
+        "unit": "%",
+        "as_written": "EVA-A pass@1 (95% CI), EVA-Bench 3.0, Muse Realtime Voice with Muse Ember 1.0 (Max)",
+        "measure": "v3-eva-a-pass-1"
+      },
+      {
+        "benchmark": "eva-bench-servicenow",
+        "score": 91.1,
+        "unit": "%",
+        "as_written": "EVA-X pass@1 (95% CI), EVA-Bench 3.0, Muse Realtime Voice with Muse Ember 1.0 (Max)",
+        "measure": "v3-eva-x-pass-1"
+      },
+      {
+        "benchmark": "tau-voice",
+        "measure": "aa-v2-airline",
+        "score": 86.7,
+        "unit": "%",
+        "as_written": "τ-Voice 2.0 airline, Muse Realtime Voice with Muse Ember 1.0 (Max)"
+      },
+      {
+        "benchmark": "tau-voice",
+        "measure": "aa-v2-retail",
+        "score": 73.3,
+        "unit": "%",
+        "as_written": "τ-Voice 2.0 retail, Muse Realtime Voice with Muse Ember 1.0 (Max)"
+      },
+      {
+        "benchmark": "tau-voice",
+        "measure": "aa-v2-telecom",
+        "score": 91.3,
+        "unit": "%",
+        "as_written": "τ-Voice 2.0 telecom, Muse Realtime Voice with Muse Ember 1.0 (Max)"
       }
     ]
   },

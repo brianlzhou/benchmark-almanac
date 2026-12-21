@@ -7,6 +7,7 @@ type Category = { id: string; hidden?: boolean };
 type Model = {
   id: string;
   name: string;
+  version?: string;
   openWeights?: boolean;
   provider: string;
   details?: { label: string; value: string }[];
@@ -52,6 +53,8 @@ const known: Record<string, [string, string, boolean]> = {
   'phonic-1.1': ['Phonic 1.1', 'Phonic', false],
   'gpt-realtime': ['GPT-Live-1', 'OpenAI', false],
   'gpt-live-1-1': ['GPT-Live-1.1', 'OpenAI', false],
+  'gpt-live-1-2': ['GPT-Live-1.2', 'OpenAI', false],
+  'muse-realtime-voice-1.0': ['Muse Realtime Voice 1.0', 'Meta', false],
   'gemini-live': ['Gemini 3.8 Live', 'Google', false],
   'grok-voice': ['Grok Voice 3.0', 'xAI', false],
   seeduplex: ['Seeduplex', 'ByteDance', false],
@@ -62,12 +65,12 @@ const known: Record<string, [string, string, boolean]> = {
   nemotron: ['Nemotron VoiceChat 11B', 'NVIDIA', true],
   'elevenlabs-harper-2.0': ['ElevenLabs Agents', 'ElevenLabs', false],
 };
-// The six companion and sales boards include both new Gemini models. The
-// customer-service and Mafia boards still show just the two earlier models.
+// Six companion and sales boards show both GPT-Live-1.1 and GPT-Live-1.2.
+// The app still suppresses GPT-Live-1 only in the presence of GPT-Live-1.1.
 const full = [
   'grok-voice', 'nemotron', 'phonic-1.1', 'raon-speechchat-9b', 'personaplex', 'gemini-4-live', 'stepaudio',
   'qwen-audio-3.1-realtime-plus', 'gemini-live-1', 'gemini-live-duplex-1', 'gpt-live-1-1',
-  'elevenlabs-harper-2.0', 'haru', 'haru-122b-a10b-preview',
+  'elevenlabs-harper-2.0', 'haru', 'haru-122b-a10b-preview', 'gpt-live-1-2', 'muse-realtime-voice-1.0',
 ];
 const pair = ['gpt-realtime', 'gemini-live'];
 const configs: Record<string, Meta> = {
@@ -389,7 +392,7 @@ function array<T>(s: string, marker: string): T[] {
         // Only a model's logo may refer to a local image. Do not resolve
         // that reference or accept it as a measurement or a visibility flag.
         const logo = marker === ',Pd=' && depth === 1 && k === 'logo'
-          ? s.slice(i, i + 60).match(/^De\.[a-z][a-z0-9_]*(?=[,}])/)?.[0]
+          ? s.slice(i, i + 60).match(/^Pe\.[a-z][a-z0-9_]*(?=[,}])/)?.[0]
           : undefined;
         if (logo) {
           i += logo.length;
@@ -453,7 +456,14 @@ function detail(z: Result, row: Item, metrics: Record<string, number>) {
   }
   if (z.id === 'humor-us-18-25-friends') {
     const count = /valid replies on (\d+) of 400 moments/.exec(note);
-    if (count) metrics.validReplies = Number(count[1]);
+    if (!count && ['gemini-live-1', 'gemini-live-duplex-1', 'elevenlabs-harper-2.0', 'haru-122b-a10b-preview',
+      'gpt-live-1-2', 'muse-realtime-voice-1.0'].includes(row.modelId))
+      throw new Error('Missing EQ Arena valid reply count');
+    if (count) {
+      const n = Number(count[1]);
+      if (n < 1 || n > 400) throw new Error('Invalid EQ Arena valid reply count');
+      metrics.validReplies = n;
+    }
   }
 }
 // EQ Arena's expanded model rows give the settings for both new Gemini
@@ -476,34 +486,62 @@ function geminiSetting(model: Model): string | undefined {
   return duplex ? 'low thinking, Fola voice' : 'minimal thinking';
 }
 
+// EQ Arena publishes the exact voice and backend in the expanded model rows.
+function modelSetting(model: Model): string | undefined {
+  if (model.id !== 'gpt-live-1-2' && model.id !== 'muse-realtime-voice-1.0') return geminiSetting(model);
+  const gpt = model.id === 'gpt-live-1-2';
+  const details = new Map(model.details?.map(({ label, value }) => [label, value]));
+  if (
+    details.size !== model.details?.length ||
+    details.size !== (gpt ? 4 : 3) ||
+    model.version !== (gpt ? '1.2' : '1.0') ||
+    details.get('Model ID') !== (gpt ? 'gpt-live-1.2' : model.id) ||
+    details.get('Voice') !== (gpt ? 'marin' : 'jade') ||
+    (gpt ? details.get('Backend LLM') !== 'gpt-5.6-terra' || details.get('Reasoning effort') !== 'low'
+      : details.get('Access') !== 'Meta Realtime Voice API (WebSocket)')
+  )
+    throw new Error('Review EQ Arena voice settings');
+  return gpt ? 'gpt-5.6-terra backend, low reasoning, marin voice' : 'jade voice';
+}
+
 // The visible categories are all published in one application bundle.
 let shellSnapshot: Promise<string> | undefined;
 let codeSnapshot: Promise<string> | undefined;
 export async function readEqArena(feed: string, id: string): Promise<LeaderboardRow[]> {
   if (feed !== 'https://eqarena.ai') throw new Error('Invalid EQ Arena host');
-  const shell = await (shellSnapshot ??= fetchText(feed));
+  const shell = await (shellSnapshot ??= fetchText(feed, { redirect: 'error' }));
   const files = [...shell.matchAll(/<script\b[^>]*src="(\/assets\/index-[\w-]+\.js)"/g)];
   if (files.length !== 1 || feed !== 'https://eqarena.ai') throw new Error('Unexpected EQ Arena entry point');
-  const code = await (codeSnapshot ??= fetchText('https://eqarena.ai' + files[0][1]));
+  const code = await (codeSnapshot ??= fetchText('https://eqarena.ai' + files[0][1], { redirect: 'error' }));
+  // The publisher renamed the masking function from Nf to Rf. Check both
+  // that function and the category selector, including its score aggregation.
   const a = code.indexOf('const jf={"gpt-realtime"'),
-    b = code.indexOf('const Rf=[{');
+    b = code.indexOf('const Nf=[{'),
+    c = code.indexOf('N=Hs(i.id);'),
+    d = code.indexOf('T.reduce((P,z)=>P+z.sampleSize,0)');
   if (
     a < 0 ||
     b < a ||
     code.lastIndexOf('const jf=') !== a ||
-    code.lastIndexOf('const Rf=') !== b ||
+    code.lastIndexOf('const Nf=') !== b ||
     createHash('sha256').update(code.slice(a, b)).digest('hex') !==
-      'b01dcc2c0dcddc2a3bfe0d408a4a52df668e04fd50df0f2e6f67413fb7e65197' ||
-    !code.includes('Rd=Rf.map(Nf);') ||
-    !code.includes('function Hs(i){return Rd.filter(u=>u.categoryId===i)}') ||
+      'e26f2b8d25ad587712e00941f2f3c5a006cb4a03392ffc0f70e3b9aa24ec5fe2' ||
+    !code.includes('Nd=Nf.map(Rf);') ||
+    !code.includes('function Hs(i){return Nd.filter(u=>u.categoryId===i)}') ||
     !code.includes('Id.filter(u=>u.useCaseId===i&&!u.hidden)') ||
     !code.includes('function Ed(i){return Id.find(u=>u.id===i&&!u.hidden)}') ||
     !code.includes('function qf(){const{id:i}=Ts(),u=Ed(i??"");return!u||!Hs(u.id).some(l=>l.sampleSize>0)?') ||
     !code.includes('path:"/category/:id",element:o.jsx(qf,{})') ||
+    c < b ||
+    d < c ||
+    code.lastIndexOf('N=Hs(i.id);') !== c ||
+    code.lastIndexOf('T.reduce((P,z)=>P+z.sampleSize,0)') !== d ||
+    createHash('sha256').update(code.slice(c, d)).digest('hex') !==
+      '4f8c2a79ec56e14e674059a29567fa1408b0a6d59895bc68c8d791aa5b1e9380' ||
     !code.includes('valid replies classified as humorous across the 200 humor segments')
   )
     throw new Error('Review visibility rules or scoring');
-  return eqArenaRows(id, array<Category>(code, 'const Id='), array<Model>(code, ',Pd='), array<Result>(code, 'const Rf='));
+  return eqArenaRows(id, array<Category>(code, 'const Id='), array<Model>(code, ',Pd='), array<Result>(code, 'const Nf='));
 }
 
 // A second result in a category changes the public page to an aggregate.
@@ -583,7 +621,7 @@ export function eqArenaRows(id: string, categoriesIn: Category[], modelsIn: Mode
       });
     }
     detail(z, row, metrics);
-    const setting = geminiSetting(m);
+    const setting = modelSetting(m);
     out.push({
       model: m.name,
       ...(setting ? { setting } : {}),
