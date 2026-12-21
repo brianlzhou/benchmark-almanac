@@ -1,5 +1,5 @@
 import type { Leaderboard } from './types.ts';
-import { paperChartRows } from '../lib/boards/arxiv-throttled.ts';
+import { checkedArticleRows } from '../lib/boards/checked-arxiv-article.ts';
 import { completePaperScores, type PaperComponents } from '../lib/boards/complete-paper-scores.ts';
 
 // Tables A1 and A2, model, subject, comparison, accuracy and standard error columns. Table A3, userAIAnswer counts.
@@ -188,8 +188,8 @@ const rows: PaperComponents[] = [
 
 const board: Leaderboard = {
   benchmark: 'chatbench',
-  url: 'https://arxiv.org/abs/2504.07114',
-  feed: 'https://arxiv.org/html/2504.07114',
+  url: 'https://arxiv.org/abs/2504.07114v2',
+  feed: 'https://arxiv.org/html/2504.07114v2',
   terms: 'Results from arXiv:2504.07114.',
   static: 'paper',
   headline:
@@ -214,9 +214,9 @@ const board: Leaderboard = {
     moralCount: { name: 'Moral Scenarios · paired responses in Table A3', unit: 'count' },
   },
   async fetch() {
-    return paperChartRows(
+    return checkedArticleRows(
       board.feed,
-      'e9814b5f4b07eec22d504a275ad69c8e648399d5455dfe909587e62190042f4e',
+      '6dd620680b55e44c5638613863b8d0b17f553192b94061e6f8596093add3ff3a',
       completePaperScores(rows, {
         kind: 'mean',
         keys: ['elementary', 'highSchool', 'college', 'physics', 'moral'],

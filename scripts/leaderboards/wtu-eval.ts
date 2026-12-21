@@ -1,5 +1,5 @@
 import type { Leaderboard } from './types.ts';
-import { paperChartRows } from '../lib/boards/arxiv-throttled.ts';
+import { checkedArticleRows } from '../lib/boards/checked-arxiv-article.ts';
 import { completePaperScores, type PaperComponents } from '../lib/boards/complete-paper-scores.ts';
 
 // Tables 1, 5 and 6, with-tool columns for six tool datasets (R2) and five general datasets (R4). Table 1 shades few-shot rows yellow.
@@ -452,8 +452,8 @@ const rows: PaperComponents[] = [
 
 const board: Leaderboard = {
   benchmark: 'wtu-eval',
-  url: 'https://arxiv.org/abs/2407.12823',
-  feed: 'https://arxiv.org/html/2407.12823',
+  url: 'https://arxiv.org/abs/2407.12823v1',
+  feed: 'https://arxiv.org/html/2407.12823v1',
   terms: 'Results from arXiv:2407.12823.',
   static: 'paper',
   headline:
@@ -625,9 +625,9 @@ const board: Leaderboard = {
     },
   },
   async fetch() {
-    return paperChartRows(
+    return checkedArticleRows(
       board.feed,
-      '18a7d259dd97b85806d9a3184fa0b095ca368e009f0ddc95557f5609a4acd5da',
+      '02369a8be3fad35534855654dc4ebd1808cf55751c45176c9bdb2255c6fab5c3',
       completePaperScores(rows, {
         kind: 'mean',
         keys: [
