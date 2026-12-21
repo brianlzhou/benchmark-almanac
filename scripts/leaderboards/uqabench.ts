@@ -5,7 +5,7 @@ import { publishedArxiv, publishedRows } from '../lib/boards/published-arxiv.ts'
 
 const source: Parameters<typeof publishedArxiv>[0] = {
   benchmark: 'uqabench',
-  paper: '2502.19178',
+  paper: '2502.19178v2',
   terms:
     'Results from Table 2, Table 7, Table 3, Table 4, Table 5, Table 6 of arXiv:2502.19178. The paper lists the arXiv.org perpetual non-exclusive license.',
   headline:
@@ -243,7 +243,7 @@ const board: Leaderboard = {
   ...paper,
   async fetch() {
     const html = await paperHtml(paper.feed);
-    if (createHash('sha256').update(html).digest('hex') !== '6395072e9fc0207d39850cb855d44cb6840950a4dd84c9ec0d526f235011ea0d') {
+    if (createHash('sha256').update(html).digest('hex') !== '61d99b50a9c8cbcbe5820e02cb2a5956ff52a1793e771c35daa02a54315b5616') {
       throw Error('Review the paper and its supplemental results');
     }
     const rows = publishedRows(html, source.blocks);

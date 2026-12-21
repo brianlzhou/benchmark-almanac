@@ -26,6 +26,8 @@ const board: Leaderboard = {
     if (!['flash', 'nano'].every(size => rows.some(r =>
       r.harness === 'mistral_5_' + size + '_extract_oneshot_structured_output_file' && r.setting === 'high')))
       throw new Error('ExtractBench: missing Mistral 5 Pro results');
+    if (!rows.some(r => r.model === 'CodeBuddy Code (Tencent Hy4)' && r.harness === 'codebuddy_extract_hy4_evidence' &&
+        r.setting === 'default')) throw new Error('ExtractBench: missing CodeBuddy Hy4 Pro results');
     board.stats = proStats;
     return rows;
   },

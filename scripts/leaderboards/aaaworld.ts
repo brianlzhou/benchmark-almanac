@@ -1,10 +1,14 @@
-// AAAWorld. The project publishes the same single-round OpenCode tier tables
-// as arXiv:2611.38800v1 Tables B2 and B3. It also embeds the three GRA reference
-// ratings and human Elo values for the observed schedule (Table B4).
+// AAAWorld's public project page moved. Tables B2–B4 and the GameGen
+// reference CSVs report the same fixed OpenCode schedule at full precision.
+import { createHash } from 'node:crypto';
 import type { BoardStat, Leaderboard, LeaderboardRow } from './types.ts';
-import { fetchText } from '../lib/util.ts';
+import { paperHtml } from '../lib/boards/arxiv-throttled.ts';
+import { paperTables } from '../lib/boards/arxiv-span-tables.ts';
+import { text } from '../lib/html.ts';
+import { fetchText, parseCsv } from '../lib/util.ts';
 
-const url = 'https://bench.cardinal-agi.com/aaaworld/';
+const url = 'https://arxiv.org/html/2611.38800v1';
+const reference = 'https://raw.githubusercontent.com/InfRec-Cardinal/AAAWorld/main/scoring/reference/gamegen-gra-v1/';
 const fields = ['passRate', 'autoScore', 'ra', 'low', 'high', 'ec', 'stability', 'playability', 'visual', 'interactivity'];
 const labels = ['automated pass rate', 'automated quality score', 'relative accuracy', 'lower 95% RA bound',
   'upper 95% RA bound', 'experience composite', 'stability', 'playability', 'visual quality', 'interactivity'];
@@ -36,37 +40,85 @@ for (const [i, key] of judges.entries()) {
   stats[key + 'Mean'] = { name: name + ' mean', unit: 'score', better: 'higher' };
 }
 
-// Read only data literals. The page contains other harnesses after Challenge.
-function tiers(html: string) {
-  const tags = [...html.matchAll(/\{key:\x60(easy|medium|hard)\x60,name:\x60\w+\x60,tasks:(\d+),[^{}]*rows:\[/g)];
-  if (tags.map(m => m[1] + m[2]).join('|') !== 'easy30|medium40|hard50') throw new Error('AAAWorld: tier protocol changed');
-  const start = tags[2].index!;
-  const challenge = html.indexOf(']}],', start);
-  const end = html.indexOf('[\x60OpenCode\x60,\x60Codex\x60,', challenge);
-  if (challenge <= start || end <= challenge) throw new Error('AAAWorld: Challenge section missing');
-  const blocks = [html.slice(tags[0].index, tags[1].index), html.slice(tags[1].index, start),
-    html.slice(start, challenge), html.slice(challenge, end)];
-  return blocks.map((block, i) => {
-    const rows = new Map<string, number[]>();
-    const pattern = /\{model:\x60([^\x60]+)\x60,pass:([\d.]+),auto:([\d.]+),ra:([\d.]+),ci:\[([\d.]+),([\d.]+)\],ec:([\d.]+),dims:\[([\d.]+),([\d.]+),([\d.]+),([\d.]+)\]}/g;
-    for (const [, name, ...raw] of block.matchAll(pattern)) {
-      const values = raw.map(Number);
-      if (rows.has(name) || values.some((x, j) => !Number.isFinite(x) || x < 0 || x > (j > 5 ? 25 : 100)) ||
+const digest = (value: unknown) => createHash('sha256').update(JSON.stringify(value)).digest('hex');
+function interval(cell: string) {
+  const match = cell.match(/^\[([\d.]+), ([\d.]+)\]$/);
+  if (!match) throw new Error('AAAWorld: interval missing');
+  return [Number(match[1]), Number(match[2])];
+}
+
+export function readAAAWorld(html: string, files: string[]): LeaderboardRow[] {
+  const figures = [...html.matchAll(/<figure id="A2\.T[234]" class="ltx_table">[\s\S]*?<\/figure>/g)].map(m => m[0]);
+  const grids = figures.map(f => paperTables(f)[0]?.map(row => row.map(c => c.text)));
+  // Pin captions, coordinates and labels as well as all scores. B3 interleaves
+  // the first two OpenCode runs with other harnesses for those two models.
+  if (digest([figures.map(text), grids]) !== '9047bd8d450c9a718a04db6a54e2f3696f57de4c970d7d7b2b0ffefa6d6dd4e1') {
+    throw new Error('AAAWorld: review OpenCode tier tables and Elo schedule');
+  }
+  if (digest(files.map(f => f.replaceAll('\r\n', '\n'))) !== '63c060bf6648e4ed12ea1520fe53895580c3f3259a12f4279f4ce43295da47b2') {
+    throw new Error('AAAWorld: review the GameGen reference release');
+  }
+  const [b2, b3, b4] = grids;
+  function tier(rows: string[][]) {
+    const scores = new Map<string, number[]>();
+    for (const [model, pass, auto, ra, ci, ...rest] of rows) {
+      const values = [Number(pass), Number(auto), Number(ra), ...interval(ci), ...rest.map(Number)];
+      if (scores.has(model) || values.length !== fields.length || values.some((x, i) =>
+          !Number.isFinite(x) || x < 0 || x > (i > 5 ? 25 : 100)) ||
           values[2] < values[3] || values[2] > values[4]) throw new Error('AAAWorld: invalid tier result');
-      rows.set(name, values);
+      scores.set(model, values);
     }
-    if (rows.size !== [8, 4, 2, 5][i]) throw new Error('AAAWorld: unexpected tier size');
-    return rows;
+    return scores;
+  }
+  const easy = tier(b2.slice(3, 11)), medium = tier(b2.slice(12, 16)), hard = tier(b2.slice(17, 19));
+  const challenge = tier([[b3[2][0], ...b3[3].slice(1)], [b3[8][0], ...b3[9].slice(1)], ...b3.slice(15)]);
+  const schedule = b4.slice(2);
+  const [averages, ...references] = files.map(parseCsv);
+  const primary = references.map(rows => rows.filter(r => r.scope === 'primary'));
+  if (averages.length !== 11 || schedule.length !== 11 || primary.some(r => r.length !== 11)) {
+    throw new Error('AAAWorld: rating schedule changed');
+  }
+  return [...easy].map(([model, v]) => {
+    const metrics: Record<string, number> = {};
+    for (const [key, table] of [['easy', easy], ['medium', medium], ['hard', hard], ['challenge', challenge]] as const) {
+      table.get(model)?.forEach((x, i) => {
+        if (key !== 'easy' || ![2, 3, 4].includes(i)) metrics[tierKey(key, fields[i])] = x;
+      });
+    }
+    const avg = averages.find(r => r.generator === model), human = schedule.find(r => r[1] === model);
+    const tasks = 30 + (medium.has(model) ? 40 : 0) + (hard.has(model) ? 50 : 0) + (challenge.has(model) ? 15 : 0);
+    if (!avg || !human || Number(human[2]) !== tasks || Math.abs(Number(avg.human_elo) - Number(human[4])) > 0.05001) {
+      throw new Error('AAAWorld: schedule mismatch');
+    }
+    const [humanLow, humanHigh] = interval(human[5]);
+    // The authors exclude two Medium builds with unresolved identity from the GRA fits.
+    const graTasks = model === 'Fable 5.1' ? 68 : tasks;
+    Object.assign(metrics, { humanElo: Number(avg.human_elo), humanLow, humanHigh, humanTasks: tasks,
+      graTasks, averageElo: Number(avg.average_elo) });
+    let sum = metrics.humanElo;
+    for (const [i, judge] of judges.entries()) {
+      const matches = primary[i].filter(r => r.generator === model);
+      const r = matches[0];
+      if (matches.length !== 1 || r.protocol_id !== 'gamegen-gra-v1' || r.round !== '1' || r.harness !== 'OpenCode' ||
+          r.strategy !== 'R1' || r.status !== 'final' || r.judge !== judge || Number(r.common_tasks) !== graTasks ||
+          r.opponents !== human[3] || r.elo !== avg[judge + '_elo'] || !Number.isFinite(Number(r.mean_overall))) {
+        throw new Error('AAAWorld: primary reviewer results disagree');
+      }
+      metrics[judge + 'Elo'] = Number(r.elo);
+      metrics[judge + 'Mean'] = Number(r.mean_overall);
+      sum += Number(r.elo);
+    }
+    if (!Number.isFinite(sum + metrics.averageElo) || Math.abs(metrics.averageElo - sum / 4) > 1e-6 ||
+        humanLow > metrics.humanElo || humanHigh < metrics.humanElo) throw new Error('AAAWorld: invalid Elo average or bounds');
+    metrics.opponents = Number(human[3]);
+    if (challenge.has(model)) metrics.challengeElo = Number(human[7]);
+    return { model, setting: 'Single-round', harness: 'OpenCode', score: v[2], low: v[3], high: v[4], metrics };
   });
 }
 
-type Review = { model: string; elo: number; mean: number; tasks: number; primary?: boolean };
-type Average = { model: string; mean: number; human: number; humanTasks: number; graTasks: number } &
-  Record<typeof judges[number], number>;
-
 const board: Leaderboard = {
   benchmark: 'aaaworld', static: 'paper', url, feed: url,
-  terms: 'The authors publish the fixed OpenCode comparisons and reviewer data on their project page and in the AAAWorld repository.',
+  terms: 'AAAWorld publishes the OpenCode comparisons in arXiv:2611.38800v1 Tables B2–B4 and the reference CSVs in InfRec-Cardinal/AAAWorld under scoring/reference/gamegen-gra-v1.',
   harnesses: 'system',
   headline: 'Human relative accuracy on the 30 Easy tasks shared by eight OpenCode generators. Elo ratings use each generator’s own schedule. Three more generators entered Challenge alone.',
   parts: {
@@ -76,52 +128,9 @@ const board: Leaderboard = {
   },
   stats,
   async fetch(): Promise<LeaderboardRow[]> {
-    const html = await fetchText(url);
-    const [easy, medium, hard, challenge] = tiers(html);
-    const human = new Map<string, number[]>();
-    for (const [, model, elo, low, high, n] of html.matchAll(/\{model:\x60([^\x60]+)\x60,elo:([\d.]+),lo:(\d+),hi:(\d+),rank:\[\d+,\d+\],tasks:(\d+),tiers:\x60[EMHC]+\x60}/g)) {
-      human.set(model, [Number(elo), Number(low), Number(high), Number(n)]);
-    }
-    const averages = JSON.parse(html.match(/const gamegenAverageRows = (\[.*\]);/)?.[1] || '[]') as Average[];
-    const reviews = JSON.parse(html.match(/const gamegenReferenceRows = (\{.*});/)?.[1] || '{}') as Record<string, Review[]>;
-    if (averages.length !== 11 || human.size !== 11 || judges.some(j => reviews[j]?.filter(x => x.primary).length !== 11)) {
-      throw new Error('AAAWorld: rating schedule changed');
-    }
-    return [...easy].map(([model, v]) => {
-      const metrics: Record<string, number> = {};
-      for (const [tier, table] of [['easy', easy], ['medium', medium], ['hard', hard], ['challenge', challenge]] as const) {
-        table.get(model)?.forEach((x, i) => {
-          if (tier !== 'easy' || ![2, 3, 4].includes(i)) metrics[tierKey(tier, fields[i])] = x;
-        });
-      }
-      const average = averages.find(r => r.model === model), h = human.get(model);
-      const taskCount = 30 + (medium.has(model) ? 40 : 0) + (hard.has(model) ? 50 : 0) + (challenge.has(model) ? 15 : 0);
-      if (!average || !h || h[3] !== taskCount || taskCount !== average.humanTasks || average.graTasks !== (model === 'Fable 5.1' ? 68 : taskCount) ||
-          Math.abs(h[0] - average.human) > 0.05001 || h[1] > h[0] || h[2] < h[0]) throw new Error('AAAWorld: schedule mismatch');
-      Object.assign(metrics, { humanElo: average.human, humanLow: h[1], humanHigh: h[2], humanTasks: taskCount,
-        graTasks: average.graTasks, averageElo: average.mean });
-      let sum = average.human;
-      for (const judge of judges) {
-        const matches = reviews[judge].filter(r => r.primary && r.model === model);
-        const r = matches[0];
-        if (matches.length !== 1 || r.tasks !== average.graTasks || r.elo !== average[judge] || !Number.isFinite(r.mean)) {
-          throw new Error('AAAWorld: primary reviewer results disagree');
-        }
-        metrics[judge + 'Elo'] = r.elo;
-        metrics[judge + 'Mean'] = r.mean;
-        sum += r.elo;
-      }
-      if (!Number.isFinite(sum + average.mean) || Math.abs(average.mean - sum / 4) > 1e-6) throw new Error('AAAWorld: invalid Elo average');
-      // Table B4 reports seven opponents for the Easy entrants and ten for
-      // the two who entered Challenge as well. It fits Challenge Elo separately.
-      metrics.opponents = challenge.has(model) ? 10 : 7;
-      if (challenge.has(model)) {
-        if (model === 'GPT-6 Astra' && metrics.challengeRa === 41.85) metrics.challengeElo = 1428.4;
-        else if (model === 'Opus 5.5' && metrics.challengeRa === 46.71) metrics.challengeElo = 1570.7;
-        else throw new Error('AAAWorld: changed Challenge roster');
-      }
-      return { model, setting: 'Single-round', harness: 'OpenCode', score: v[2], low: v[3], high: v[4], metrics };
-    });
+    const html = await paperHtml(url);
+    const files = await Promise.all(['average', ...judges].map(name => fetchText(reference + 'leaderboard_' + name + '.csv')));
+    return readAAAWorld(html, files);
   },
 };
 export default board;
