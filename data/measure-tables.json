@@ -17332,6 +17332,57 @@
           ]
         }
       ]
+    },
+    {
+      "key": "oromo-waxal-full",
+      "title": "Afaan Oromo on all 3,782 WAXAL clips",
+      "source": "https://addisassistant.com/benchmarks/addis-scribe-oromo",
+      "locator": "Full test split, All 3,782 WAXAL Oromo test clips.",
+      "retrieved": "2026-12-21",
+      "condition": "Addis AI reports three systems that transcribed the entire test split. The comparison uses whole files.",
+      "note": "The separate 150-clip comparison includes more systems and streaming modes. Addis AI publishes the benchmark under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). This table reformats the full-split results.",
+      "columns": [
+        {
+          "name": "Word error rate",
+          "definition": "Word error rate on the full test split.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Character error rate",
+          "definition": "Character error rate on the full test split.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Addis Scribe Oromo",
+          "setting": "Upload",
+          "values": [
+            20.8,
+            5.8
+          ]
+        },
+        {
+          "label": "Ethio-ASR Oromo (w2v-BERT)",
+          "setting": "Offline",
+          "values": [
+            24.2,
+            6.2
+          ]
+        },
+        {
+          "label": "Ethio-ASR multilingual 600M",
+          "setting": "Offline",
+          "values": [
+            24.5,
+            6.1
+          ]
+        }
+      ]
     }
   ],
   "advqa-advscore": [
@@ -76058,6 +76109,1432 @@
       ]
     }
   ],
+  "apex-quant-benchmarks": [
+    {
+      "key": "full-42",
+      "title": "OpenCode results on 42 tasks",
+      "source": "https://huggingface.co/datasets/Myric/apex-quant-benchmarks/blob/a6c0359ba49e329a672bbe28c8f79bf93c2750fd/README.md",
+      "locator": "Full 42-task results, in source order. Hardware labels come from models.json at the same revision.",
+      "retrieved": "2026-12-21",
+      "condition": "Each configuration gets one hour per task. The author reports the run with the most valid tasks passed. Output and time limits can reduce the number of valid tasks.",
+      "note": "The 66 rows describe quantization and hardware configurations, including several runs of the same model. A perfect fraction can have fewer than 42 valid tasks.",
+      "columns": [
+        {
+          "name": "Passed",
+          "definition": "Tasks that passed in the selected run.",
+          "unit": "tasks",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Valid",
+          "definition": "Tasks that stayed within the limits.",
+          "unit": "tasks",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Void",
+          "definition": "Tasks that hit a time or output limit.",
+          "unit": "tasks",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "General passed",
+          "definition": "Passed tasks in algorithmic programming.",
+          "unit": "tasks",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "General valid",
+          "definition": "Valid tasks in algorithmic programming.",
+          "unit": "tasks",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Hard passed",
+          "definition": "Passed tasks in codebase changes.",
+          "unit": "tasks",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Hard valid",
+          "definition": "Valid tasks in codebase changes.",
+          "unit": "tasks",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Frontier passed",
+          "definition": "Passed tasks in advanced programming.",
+          "unit": "tasks",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Frontier valid",
+          "definition": "Valid tasks in advanced programming.",
+          "unit": "tasks",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Tier 4A passed",
+          "definition": "Passed tasks in multifile repair.",
+          "unit": "tasks",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Tier 4A valid",
+          "definition": "Valid tasks in multifile repair.",
+          "unit": "tasks",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Tokens per task",
+          "definition": "Output tokens per valid task in the selected run.",
+          "unit": "tokens",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Runs",
+          "definition": "Number of runs reported for this configuration.",
+          "unit": "runs",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Muse-Glimmer-30B",
+          "setting": "UD-Q4_K_XL, GB10",
+          "harnessId": "opencode",
+          "values": [
+            42,
+            42,
+            0,
+            25,
+            25,
+            5,
+            5,
+            9,
+            9,
+            3,
+            3,
+            5021,
+            1
+          ]
+        },
+        {
+          "label": "K2-Horizon-MoVA-36B-A4B",
+          "setting": "APEX i-quality v2, GB10",
+          "harnessId": "opencode",
+          "values": [
+            42,
+            42,
+            0,
+            25,
+            25,
+            5,
+            5,
+            9,
+            9,
+            3,
+            3,
+            2597,
+            1
+          ]
+        },
+        {
+          "label": "Kolibri-1 78B-A3.5B",
+          "setting": "APEX 2.4 bpw, GB10",
+          "harnessId": "opencode",
+          "values": [
+            42,
+            42,
+            0,
+            25,
+            25,
+            5,
+            5,
+            9,
+            9,
+            3,
+            3,
+            8466,
+            1
+          ]
+        },
+        {
+          "label": "Kolibri-1 78B-A3.5B",
+          "setting": "Q4_K uniform, GB10",
+          "harnessId": "opencode",
+          "values": [
+            42,
+            42,
+            0,
+            25,
+            25,
+            5,
+            5,
+            9,
+            9,
+            3,
+            3,
+            8932,
+            2
+          ]
+        },
+        {
+          "label": "Kolibri-1.1 75B-A3.4B",
+          "setting": "Q4_K_M (official), GB10",
+          "harnessId": "opencode",
+          "values": [
+            42,
+            42,
+            0,
+            25,
+            25,
+            5,
+            5,
+            9,
+            9,
+            3,
+            3,
+            2308,
+            1
+          ]
+        },
+        {
+          "label": "Laguna-XS-2.1",
+          "setting": "APEX i-quality v2, GB10",
+          "harnessId": "opencode",
+          "values": [
+            42,
+            42,
+            0,
+            25,
+            25,
+            5,
+            5,
+            9,
+            9,
+            3,
+            3,
+            4180,
+            2
+          ]
+        },
+        {
+          "label": "Laguna-XS-2.1",
+          "setting": "APEX dynamic v2, GB10",
+          "harnessId": "opencode",
+          "values": [
+            41,
+            42,
+            0,
+            25,
+            25,
+            5,
+            5,
+            8,
+            9,
+            3,
+            3,
+            7174,
+            2
+          ]
+        },
+        {
+          "label": "Laguna-S-2.1",
+          "setting": "APEX i-quality v2, GB10",
+          "harnessId": "opencode",
+          "values": [
+            40,
+            40,
+            2,
+            25,
+            25,
+            5,
+            5,
+            7,
+            7,
+            3,
+            3,
+            5558,
+            1
+          ]
+        },
+        {
+          "label": "Nemotron-3-Super-120B-A12B",
+          "setting": "APEX i-quality, GB10",
+          "harnessId": "opencode",
+          "values": [
+            42,
+            42,
+            0,
+            25,
+            25,
+            5,
+            5,
+            9,
+            9,
+            3,
+            3,
+            3943,
+            1
+          ]
+        },
+        {
+          "label": "Nemotron-3.5-Super-VL-120B-A12B",
+          "setting": "APEX i-quality, GB10",
+          "harnessId": "opencode",
+          "values": [
+            42,
+            42,
+            0,
+            25,
+            25,
+            5,
+            5,
+            9,
+            9,
+            3,
+            3,
+            2856,
+            1
+          ]
+        },
+        {
+          "label": "Ornith-1.5-122B",
+          "setting": "APEX i-quality, GB10",
+          "harnessId": "opencode",
+          "values": [
+            42,
+            42,
+            0,
+            25,
+            25,
+            5,
+            5,
+            9,
+            9,
+            3,
+            3,
+            3206,
+            2
+          ]
+        },
+        {
+          "label": "Ornith-1.5-122B",
+          "setting": "APEX i-compact, GB10",
+          "harnessId": "opencode",
+          "values": [
+            42,
+            42,
+            0,
+            25,
+            25,
+            5,
+            5,
+            9,
+            9,
+            3,
+            3,
+            3148,
+            2
+          ]
+        },
+        {
+          "label": "Ternary-Bonsai-2-27B",
+          "setting": "PQ2_0 (2.13 bpw), GB10",
+          "harnessId": "opencode",
+          "values": [
+            41,
+            41,
+            1,
+            25,
+            25,
+            5,
+            5,
+            8,
+            8,
+            3,
+            3,
+            11578,
+            1
+          ]
+        },
+        {
+          "label": "Gemma-4-12B-it QAT",
+          "setting": "Q4_0 (grid), GB10",
+          "harnessId": "opencode",
+          "values": [
+            41,
+            42,
+            0,
+            24,
+            25,
+            5,
+            5,
+            9,
+            9,
+            3,
+            3,
+            5931,
+            1
+          ]
+        },
+        {
+          "label": "Gemma-4-12B-it QAT",
+          "setting": "Q4_0 (Google), GB10",
+          "harnessId": "opencode",
+          "values": [
+            40,
+            41,
+            1,
+            24,
+            25,
+            5,
+            5,
+            8,
+            8,
+            3,
+            3,
+            7621,
+            2
+          ]
+        },
+        {
+          "label": "Mellum2.1-12B-A2.5B-Thinking",
+          "setting": "Q8_0, GB10",
+          "harnessId": "opencode",
+          "values": [
+            41,
+            41,
+            1,
+            25,
+            25,
+            5,
+            5,
+            8,
+            8,
+            3,
+            3,
+            5029,
+            2
+          ]
+        },
+        {
+          "label": "Mellum2.1-12B-A2.5B-Thinking",
+          "setting": "APEX 4.9 bpw, Thor",
+          "harnessId": "opencode",
+          "values": [
+            41,
+            42,
+            0,
+            25,
+            25,
+            5,
+            5,
+            8,
+            9,
+            3,
+            3,
+            6782,
+            2
+          ]
+        },
+        {
+          "label": "Mellum2.1-12B-A2.5B-Thinking",
+          "setting": "APEX 4.3 bpw, Thor",
+          "harnessId": "opencode",
+          "values": [
+            41,
+            42,
+            0,
+            25,
+            25,
+            5,
+            5,
+            8,
+            9,
+            3,
+            3,
+            6356,
+            2
+          ]
+        },
+        {
+          "label": "Mellum2.1-12B-A2.5B-Thinking",
+          "setting": "APEX 3.7 bpw, Thor",
+          "harnessId": "opencode",
+          "values": [
+            42,
+            42,
+            0,
+            25,
+            25,
+            5,
+            5,
+            9,
+            9,
+            3,
+            3,
+            5992,
+            2
+          ]
+        },
+        {
+          "label": "Mellum2.1-12B-A2.5B-Thinking",
+          "setting": "APEX 3.1 bpw, Thor",
+          "harnessId": "opencode",
+          "values": [
+            40,
+            42,
+            0,
+            25,
+            25,
+            5,
+            5,
+            7,
+            9,
+            3,
+            3,
+            10729,
+            2
+          ]
+        },
+        {
+          "label": "Mellum2.1-12B-A2.5B-Thinking",
+          "setting": "Q4_K_M stock, Thor",
+          "harnessId": "opencode",
+          "values": [
+            41,
+            42,
+            0,
+            25,
+            25,
+            5,
+            5,
+            8,
+            9,
+            3,
+            3,
+            5920,
+            2
+          ]
+        },
+        {
+          "label": "Mellum2.1-12B-A2.5B-Thinking",
+          "setting": "Q6_K_L bartowski, Thor",
+          "harnessId": "opencode",
+          "values": [
+            41,
+            42,
+            0,
+            25,
+            25,
+            5,
+            5,
+            8,
+            9,
+            3,
+            3,
+            5397,
+            2
+          ]
+        },
+        {
+          "label": "GPT-OSS-20B",
+          "setting": "MXFP4 (Thor), Thor",
+          "harnessId": "opencode",
+          "values": [
+            41,
+            42,
+            0,
+            25,
+            25,
+            5,
+            5,
+            8,
+            9,
+            3,
+            3,
+            7653,
+            2
+          ]
+        },
+        {
+          "label": "Nemotron-3.5-Lightning-30B-A3B",
+          "setting": "APEX compact (Thor), Thor",
+          "harnessId": "opencode",
+          "values": [
+            42,
+            42,
+            0,
+            25,
+            25,
+            5,
+            5,
+            9,
+            9,
+            3,
+            3,
+            13211,
+            2
+          ]
+        },
+        {
+          "label": "Gemma-4-26B-A4B",
+          "setting": "Q4_0 QAT (Thor), Thor",
+          "harnessId": "opencode",
+          "values": [
+            42,
+            42,
+            0,
+            25,
+            25,
+            5,
+            5,
+            9,
+            9,
+            3,
+            3,
+            6000,
+            2
+          ]
+        },
+        {
+          "label": "Kolibri-1 78B-A3.5B",
+          "setting": "APEX i-quality high (Thor), Thor",
+          "harnessId": "opencode",
+          "values": [
+            42,
+            42,
+            0,
+            25,
+            25,
+            5,
+            5,
+            9,
+            9,
+            3,
+            3,
+            8269,
+            1
+          ]
+        },
+        {
+          "label": "Kolibri-1 78B-A3.5B",
+          "setting": "APEX i-quality low (Thor), Thor",
+          "harnessId": "opencode",
+          "values": [
+            42,
+            42,
+            0,
+            25,
+            25,
+            5,
+            5,
+            9,
+            9,
+            3,
+            3,
+            5600,
+            1
+          ]
+        },
+        {
+          "label": "LFM2.5-24B-A2B",
+          "setting": "QAD Q4_0, GB10",
+          "harnessId": "opencode",
+          "values": [
+            40,
+            42,
+            0,
+            25,
+            25,
+            5,
+            5,
+            7,
+            9,
+            3,
+            3,
+            12442,
+            4
+          ]
+        },
+        {
+          "label": "LFM2.5-24B-A2B",
+          "setting": "Q8_0, GB10",
+          "harnessId": "opencode",
+          "values": [
+            39,
+            39,
+            3,
+            25,
+            25,
+            3,
+            3,
+            8,
+            8,
+            3,
+            3,
+            5875,
+            1
+          ]
+        },
+        {
+          "label": "LFM2.5-24B-A2B",
+          "setting": "IQ3_XXS (BF16 src), GB10",
+          "harnessId": "opencode",
+          "values": [
+            39,
+            41,
+            1,
+            25,
+            25,
+            4,
+            4,
+            7,
+            9,
+            3,
+            3,
+            11937,
+            2
+          ]
+        },
+        {
+          "label": "Nemotron-3.5-Bolt-74B-A9B",
+          "setting": "24 GB quant, GB10",
+          "harnessId": "opencode",
+          "values": [
+            39,
+            39,
+            3,
+            24,
+            24,
+            5,
+            5,
+            7,
+            7,
+            3,
+            3,
+            4214,
+            1
+          ]
+        },
+        {
+          "label": "Spark-X2.6-4B",
+          "setting": "Q6_K, GB10",
+          "harnessId": "opencode",
+          "values": [
+            39,
+            39,
+            3,
+            25,
+            25,
+            4,
+            4,
+            7,
+            7,
+            3,
+            3,
+            5760,
+            1
+          ]
+        },
+        {
+          "label": "Spark-X2.5-4B",
+          "setting": "BF16, GB10",
+          "harnessId": "opencode",
+          "values": [
+            32,
+            32,
+            10,
+            22,
+            22,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3,
+            17953,
+            1
+          ]
+        },
+        {
+          "label": "Spark-X2.5-4B",
+          "setting": "Q6_K, GB10",
+          "harnessId": "opencode",
+          "values": [
+            30,
+            30,
+            12,
+            22,
+            22,
+            3,
+            3,
+            2,
+            2,
+            3,
+            3,
+            12916,
+            1
+          ]
+        },
+        {
+          "label": "MiniCPM5-2B",
+          "setting": "Q8_0, GB10",
+          "harnessId": "opencode",
+          "values": [
+            35,
+            35,
+            7,
+            23,
+            23,
+            3,
+            3,
+            6,
+            6,
+            3,
+            3,
+            11148,
+            1
+          ]
+        },
+        {
+          "label": "LFM3-1.7B",
+          "setting": "Q4_0, GB10",
+          "harnessId": "opencode",
+          "values": [
+            32,
+            38,
+            4,
+            23,
+            24,
+            3,
+            4,
+            4,
+            7,
+            2,
+            3,
+            18431,
+            1
+          ]
+        },
+        {
+          "label": "Flint",
+          "setting": "APEX 5bpw, GB10",
+          "harnessId": "opencode",
+          "values": [
+            42,
+            42,
+            0,
+            25,
+            25,
+            5,
+            5,
+            9,
+            9,
+            3,
+            3,
+            4397,
+            1
+          ]
+        },
+        {
+          "label": "Boole-32B-A2.5B",
+          "setting": "Q2_0 (1.8 bpw mixed), GB10",
+          "harnessId": "opencode",
+          "values": [
+            38,
+            40,
+            2,
+            23,
+            25,
+            4,
+            4,
+            8,
+            8,
+            3,
+            3,
+            7289,
+            1
+          ]
+        },
+        {
+          "label": "Qwen3.8-Flash-Next",
+          "setting": "APEX MIDDLE, GB10",
+          "harnessId": "opencode",
+          "values": [
+            41,
+            41,
+            1,
+            24,
+            24,
+            5,
+            5,
+            9,
+            9,
+            3,
+            3,
+            5970,
+            1
+          ]
+        },
+        {
+          "label": "Qwen4-35B-A3B",
+          "setting": "APEX 5 bpw (4.95), GB10",
+          "harnessId": "opencode",
+          "values": [
+            42,
+            42,
+            0,
+            25,
+            25,
+            5,
+            5,
+            9,
+            9,
+            3,
+            3,
+            3875,
+            1
+          ]
+        },
+        {
+          "label": "Ornith-1.5-35B-A3B",
+          "setting": "APEX i-quality, GB10",
+          "harnessId": "opencode",
+          "values": [
+            42,
+            42,
+            0,
+            25,
+            25,
+            5,
+            5,
+            9,
+            9,
+            3,
+            3,
+            5028,
+            1
+          ]
+        },
+        {
+          "label": "GLM-4.7-Flash",
+          "setting": "APEX i-quality, GB10",
+          "harnessId": "opencode",
+          "values": [
+            36,
+            42,
+            0,
+            24,
+            25,
+            3,
+            5,
+            6,
+            9,
+            3,
+            3,
+            10226,
+            1
+          ]
+        },
+        {
+          "label": "Muse-Glimmer-30B-heretic",
+          "setting": "Q4_K_M, GB10",
+          "harnessId": "opencode",
+          "values": [
+            42,
+            42,
+            0,
+            25,
+            25,
+            5,
+            5,
+            9,
+            9,
+            3,
+            3,
+            4895,
+            1
+          ]
+        },
+        {
+          "label": "Muse-Glimmer-1.5-30B",
+          "setting": "NVFP4 (official) + DFlash2 NVFP4, GB10",
+          "harnessId": "opencode",
+          "values": [
+            42,
+            42,
+            0,
+            25,
+            25,
+            5,
+            5,
+            9,
+            9,
+            3,
+            3,
+            2650,
+            1
+          ]
+        },
+        {
+          "label": "Muse-Glimmer-1.5-30B",
+          "setting": "APEX 4.9 bpw + DFlash2 Q8_0, GB10",
+          "harnessId": "opencode",
+          "values": [
+            42,
+            42,
+            0,
+            25,
+            25,
+            5,
+            5,
+            9,
+            9,
+            3,
+            3,
+            2497,
+            1
+          ]
+        },
+        {
+          "label": "Muse-Glimmer-1.5-30B",
+          "setting": "APEX 4.3 bpw + DFlash2 Q8_0, GB10",
+          "harnessId": "opencode",
+          "values": [
+            42,
+            42,
+            0,
+            25,
+            25,
+            5,
+            5,
+            9,
+            9,
+            3,
+            3,
+            2639,
+            1
+          ]
+        },
+        {
+          "label": "Muse-Glimmer-1.5-30B",
+          "setting": "APEX 3.7 bpw + DFlash2 Q8_0, GB10",
+          "harnessId": "opencode",
+          "values": [
+            42,
+            42,
+            0,
+            25,
+            25,
+            5,
+            5,
+            9,
+            9,
+            3,
+            3,
+            2752,
+            1
+          ]
+        },
+        {
+          "label": "Muse-Glimmer-1.5-30B",
+          "setting": "APEX 3.1 bpw + DFlash2 Q8_0, GB10",
+          "harnessId": "opencode",
+          "values": [
+            42,
+            42,
+            0,
+            25,
+            25,
+            5,
+            5,
+            9,
+            9,
+            3,
+            3,
+            2973,
+            1
+          ]
+        },
+        {
+          "label": "Qwen3.8-27B",
+          "setting": "Q4_K_M, GB10",
+          "harnessId": "opencode",
+          "values": [
+            42,
+            42,
+            0,
+            25,
+            25,
+            5,
+            5,
+            9,
+            9,
+            3,
+            3,
+            2236,
+            1
+          ]
+        },
+        {
+          "label": "Ripple-65B-Preview",
+          "setting": "Q4_K_M + DFlash2 (n16), GB10",
+          "harnessId": "opencode",
+          "values": [
+            42,
+            42,
+            0,
+            25,
+            25,
+            5,
+            5,
+            9,
+            9,
+            3,
+            3,
+            2188,
+            1
+          ]
+        },
+        {
+          "label": "Edge0-145B",
+          "setting": "Q3_K (external strata), GB10",
+          "harnessId": "opencode",
+          "values": [
+            42,
+            42,
+            0,
+            25,
+            25,
+            5,
+            5,
+            9,
+            9,
+            3,
+            3,
+            6373,
+            1
+          ]
+        },
+        {
+          "label": "Mellum2.1-12B-A2.5B-Instruct",
+          "setting": "Q8_0 (official), GB10",
+          "harnessId": "opencode",
+          "values": [
+            38,
+            42,
+            0,
+            24,
+            25,
+            5,
+            5,
+            6,
+            9,
+            3,
+            3,
+            5855,
+            1
+          ]
+        },
+        {
+          "label": "NemoChonk-Nano-95B-A7B (Mistral 5 Nano)",
+          "setting": "APEX 4.9 bpw structural (mxfp4 experts copied, imatrix-code), GB10",
+          "harnessId": "opencode",
+          "values": [
+            42,
+            42,
+            0,
+            25,
+            25,
+            5,
+            5,
+            9,
+            9,
+            3,
+            3,
+            2117,
+            1
+          ]
+        },
+        {
+          "label": "Bienenelfe-Mini 11.9B-A0.65B",
+          "setting": "Q4_K_M (official), GB10",
+          "harnessId": "opencode",
+          "values": [
+            41,
+            41,
+            1,
+            25,
+            25,
+            4,
+            4,
+            9,
+            9,
+            3,
+            3,
+            6988,
+            1
+          ]
+        },
+        {
+          "label": "Voltron-1.3-Mini 1.7B",
+          "setting": "Q8_0 (converted here from safetensors), GB10",
+          "harnessId": "opencode",
+          "values": [
+            39,
+            41,
+            1,
+            25,
+            25,
+            3,
+            4,
+            8,
+            9,
+            3,
+            3,
+            9198,
+            1
+          ]
+        },
+        {
+          "label": "Voltron-1-Mini 1.7B",
+          "setting": "Q8_0, GB10",
+          "harnessId": "opencode",
+          "values": [
+            38,
+            42,
+            0,
+            25,
+            25,
+            3,
+            5,
+            7,
+            9,
+            3,
+            3,
+            12296,
+            1
+          ]
+        },
+        {
+          "label": "Groot-19B-A3B",
+          "setting": "Q4_K_M, GB10",
+          "harnessId": "opencode",
+          "values": [
+            42,
+            42,
+            0,
+            25,
+            25,
+            5,
+            5,
+            9,
+            9,
+            3,
+            3,
+            4318,
+            1
+          ]
+        },
+        {
+          "label": "Groot-65B-A6B",
+          "setting": "Q4_K_M (+51B n-gram table), GB10",
+          "harnessId": "opencode",
+          "values": [
+            42,
+            42,
+            0,
+            25,
+            25,
+            5,
+            5,
+            9,
+            9,
+            3,
+            3,
+            2366,
+            1
+          ]
+        },
+        {
+          "label": "Inkling-2-Mini",
+          "setting": "APEX I-Quality (Q6_K), reasoning=medium, GB10",
+          "harnessId": "opencode",
+          "values": [
+            41,
+            41,
+            1,
+            25,
+            25,
+            5,
+            5,
+            8,
+            8,
+            3,
+            3,
+            2109,
+            1
+          ]
+        },
+        {
+          "label": "Inkling-2-Mini (reasoning minimal)",
+          "setting": "APEX I-Quality, reasoning=minimal, GB10",
+          "harnessId": "opencode",
+          "values": [
+            42,
+            42,
+            0,
+            25,
+            25,
+            5,
+            5,
+            9,
+            9,
+            3,
+            3,
+            1064,
+            1
+          ]
+        },
+        {
+          "label": "Inkling-2-Mini (I-Compact)",
+          "setting": "APEX I-Compact, GB10",
+          "harnessId": "opencode",
+          "values": [
+            42,
+            42,
+            0,
+            25,
+            25,
+            5,
+            5,
+            9,
+            9,
+            3,
+            3,
+            2788,
+            1
+          ]
+        },
+        {
+          "label": "Inkling-2-Mini (measured APEX)",
+          "setting": "APEX measured, 4.28 bpw, GB10",
+          "harnessId": "opencode",
+          "values": [
+            42,
+            42,
+            0,
+            25,
+            25,
+            5,
+            5,
+            9,
+            9,
+            3,
+            3,
+            1816,
+            1
+          ]
+        },
+        {
+          "label": "Raon-1-mini",
+          "setting": "APEX va, GB10",
+          "harnessId": "opencode",
+          "values": [
+            42,
+            42,
+            0,
+            25,
+            25,
+            5,
+            5,
+            9,
+            9,
+            3,
+            3,
+            4357,
+            1
+          ]
+        },
+        {
+          "label": "Raon-1-mini",
+          "setting": "Q4_K_M (official), GB10",
+          "harnessId": "opencode",
+          "values": [
+            42,
+            42,
+            0,
+            25,
+            25,
+            5,
+            5,
+            9,
+            9,
+            3,
+            3,
+            4909,
+            1
+          ]
+        },
+        {
+          "label": "GigaChat4-37B-A4B",
+          "setting": "APEX va, GB10",
+          "harnessId": "opencode",
+          "values": [
+            42,
+            42,
+            0,
+            25,
+            25,
+            5,
+            5,
+            9,
+            9,
+            3,
+            3,
+            9460,
+            1
+          ]
+        },
+        {
+          "label": "GigaChat4-37B-A4B",
+          "setting": "Q4_K_M (official), GB10",
+          "harnessId": "opencode",
+          "values": [
+            42,
+            42,
+            0,
+            25,
+            25,
+            5,
+            5,
+            9,
+            9,
+            3,
+            3,
+            7899,
+            1
+          ]
+        }
+      ]
+    }
+  ],
   "apolloscape-scene-parsing": [
     {
       "key": "parsing",
@@ -98128,6 +99605,199 @@
       ]
     }
   ],
+  "auction-bench-multiscalar": [
+    {
+      "key": "multiscalar-eii-v1",
+      "title": "Multiscalar results for Auction-Bench",
+      "source": "https://multiscalar.ai/eii/auction-bench/",
+      "locator": "Score and Score against cost, Economic Intelligence Index 1.0.0.",
+      "retrieved": "2026-12-21",
+      "condition": "Multiscalar converts the result to a score from 0 to 100. The range covers the lowest and highest run for each model.",
+      "note": "Multiscalar Intelligence, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). This table reformats the published values.",
+      "columns": [
+        {
+          "name": "Mean score",
+          "definition": "Profit in pounds, averaged on the Multiscalar scale.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Lowest",
+          "definition": "Lowest run on the same scale.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Highest",
+          "definition": "Highest run on the same scale.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Cost",
+          "definition": "List price for the model calls across all runs of this benchmark.",
+          "unit": "USD",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "values": [
+            87.3,
+            63.3,
+            97.6,
+            1.8
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "values": [
+            83.4,
+            64.1,
+            98,
+            24
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "values": [
+            79.8,
+            0,
+            100,
+            19
+          ]
+        },
+        {
+          "label": "Qwen 4 Max",
+          "model": "qwen4-max",
+          "values": [
+            75.5,
+            0,
+            100,
+            5.25
+          ]
+        },
+        {
+          "label": "Kimi K3.1 Pro",
+          "model": "kimi-k3-1-pro",
+          "values": [
+            70.6,
+            0,
+            100,
+            18
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "values": [
+            60,
+            0,
+            100,
+            45
+          ]
+        },
+        {
+          "label": "MiniMax M3",
+          "model": "minimax-m3",
+          "values": [
+            59.9,
+            0,
+            92.5,
+            3.59
+          ]
+        },
+        {
+          "label": "GLM 5.3",
+          "model": "glm-5-3",
+          "values": [
+            59.9,
+            0,
+            94.7,
+            41
+          ]
+        },
+        {
+          "label": "Gemma 4 26B",
+          "model": "gemma-4-26b-a4b",
+          "values": [
+            55.3,
+            1.5,
+            100,
+            2.54
+          ]
+        },
+        {
+          "label": "Qwen 3.8 Flash",
+          "model": "qwen3-8-flash",
+          "values": [
+            53.9,
+            0,
+            100,
+            0.16
+          ]
+        },
+        {
+          "label": "Mistral Large 4",
+          "model": "mistral-large-4",
+          "values": [
+            50.3,
+            0,
+            92.4,
+            28
+          ]
+        },
+        {
+          "label": "Ergo 1.0",
+          "model": "amazon-ergo",
+          "values": [
+            49.5,
+            0,
+            88,
+            5.65
+          ]
+        },
+        {
+          "label": "MiMo V2.6 Pro",
+          "model": "mimo-v2-6-pro",
+          "values": [
+            47.7,
+            5.5,
+            90.8,
+            0.42
+          ]
+        },
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "values": [
+            41.1,
+            0,
+            80.6,
+            64
+          ]
+        },
+        {
+          "label": "Gemini 3.8 Flash",
+          "model": "gemini-3-8-flash",
+          "values": [
+            39.8,
+            0,
+            100,
+            6.53
+          ]
+        }
+      ]
+    }
+  ],
   "audio-input-safety-evals-openai": [
     {
       "key": "adult-mental-health",
@@ -110234,6 +111904,199 @@
             81.3,
             82.4,
             79.6
+          ]
+        }
+      ]
+    }
+  ],
+  "bargain-bench-multiscalar": [
+    {
+      "key": "multiscalar-eii-v1",
+      "title": "Multiscalar results for Bargain Bench",
+      "source": "https://multiscalar.ai/eii/bargain-bench/",
+      "locator": "Score and Score against cost, Economic Intelligence Index 1.0.0.",
+      "retrieved": "2026-12-21",
+      "condition": "Multiscalar converts the result to a score from 0 to 100. The range covers the lowest and highest run for each model.",
+      "note": "Multiscalar Intelligence, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). This table reformats the published values.",
+      "columns": [
+        {
+          "name": "Mean score",
+          "definition": "Share of the bargaining surplus captured, averaged on the Multiscalar scale.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Lowest",
+          "definition": "Lowest run on the same scale.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Highest",
+          "definition": "Highest run on the same scale.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Cost",
+          "definition": "List price for the model calls across all runs of this benchmark.",
+          "unit": "USD",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "values": [
+            60.8,
+            52.9,
+            69,
+            350
+          ]
+        },
+        {
+          "label": "Qwen 4 Max",
+          "model": "qwen4-max",
+          "values": [
+            60.5,
+            51,
+            72.9,
+            93
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "values": [
+            60.3,
+            51.4,
+            68.5,
+            176
+          ]
+        },
+        {
+          "label": "Kimi K3.1 Pro",
+          "model": "kimi-k3-1-pro",
+          "values": [
+            54.2,
+            44.9,
+            60.7,
+            68
+          ]
+        },
+        {
+          "label": "Gemini 3.8 Flash",
+          "model": "gemini-3-8-flash",
+          "values": [
+            51.1,
+            39.4,
+            64.3,
+            106
+          ]
+        },
+        {
+          "label": "GLM 5.3",
+          "model": "glm-5-3",
+          "values": [
+            50.7,
+            40.7,
+            59.1,
+            20
+          ]
+        },
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "values": [
+            49.3,
+            40.3,
+            59.3,
+            114
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "values": [
+            44.8,
+            36.3,
+            54.7,
+            15
+          ]
+        },
+        {
+          "label": "MiMo V2.6 Pro",
+          "model": "mimo-v2-6-pro",
+          "values": [
+            44,
+            31,
+            52.2,
+            8.09
+          ]
+        },
+        {
+          "label": "Gemma 4 26B",
+          "model": "gemma-4-26b-a4b",
+          "values": [
+            42.9,
+            30.4,
+            49.9,
+            5.88
+          ]
+        },
+        {
+          "label": "Ergo 1.0",
+          "model": "amazon-ergo",
+          "values": [
+            41.6,
+            26.9,
+            52.1,
+            38
+          ]
+        },
+        {
+          "label": "Mistral Large 4",
+          "model": "mistral-large-4",
+          "values": [
+            36.4,
+            23.8,
+            43.4,
+            96
+          ]
+        },
+        {
+          "label": "Qwen 3.8 Flash",
+          "model": "qwen3-8-flash",
+          "values": [
+            35.9,
+            20.4,
+            47.8,
+            12
+          ]
+        },
+        {
+          "label": "MiniMax M3",
+          "model": "minimax-m3",
+          "values": [
+            25.6,
+            6.5,
+            39,
+            20
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "values": [
+            24.1,
+            12.4,
+            39.9,
+            1354
           ]
         }
       ]
@@ -156396,6 +158259,140 @@
             97.5,
             29,
             30
+          ]
+        }
+      ]
+    }
+  ],
+  "business-bench-104": [
+    {
+      "key": "study-104",
+      "title": "Completion, time and cost on 104 file tasks",
+      "source": "https://businessbench.org/study-104.json",
+      "locator": "Study 104, rows and attempts, December 11, 2026.",
+      "retrieved": "2026-12-21",
+      "condition": "The same 104 tasks go to each model through OpenRouter. Each request starts fresh with the input as text, medium reasoning and a limit of 32,768 tokens.",
+      "note": "The publisher reports 728 attempts. The one-task Kaggle listing covers a different set.",
+      "columns": [
+        {
+          "name": "Completion",
+          "definition": "Fraction of tasks that passed all required checks.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Passed",
+          "definition": "Tasks that passed all required checks.",
+          "unit": "tasks",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Median time",
+          "definition": "Median response time over 104 attempts.",
+          "unit": "seconds",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Total cost",
+          "definition": "Reported cost for the model across all attempts.",
+          "unit": "USD",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Cost per pass",
+          "definition": "Total cost divided by the number of passes.",
+          "unit": "USD",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "Google AI Studio",
+          "values": [
+            0.9519230769230769,
+            99,
+            67.9415,
+            24.188156999999993,
+            0.24432481818181812
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "OpenAI",
+          "values": [
+            0.9134615384615384,
+            95,
+            11.630500000000001,
+            13.233569999999999,
+            0.13930073684210525
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Anthropic",
+          "values": [
+            0.8942307692307693,
+            93,
+            28.2885,
+            26.17206400000001,
+            0.2814200430107528
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "model": "claude-sonnet-5-5",
+          "setting": "Anthropic",
+          "values": [
+            0.8173076923076923,
+            85,
+            15.410499999999999,
+            6.001365999999999,
+            0.07060430588235293
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash 1017",
+          "model": "deepseek-v4-1-flash-1017",
+          "setting": "Alibaba",
+          "values": [
+            0.8173076923076923,
+            85,
+            50.109,
+            0.9359612111999996,
+            0.01101130836705882
+          ]
+        },
+        {
+          "label": "Kimi K3.1 Pro",
+          "model": "kimi-k3-1-pro",
+          "setting": "Moonshot AI",
+          "values": [
+            0.7211538461538461,
+            75,
+            52.4785,
+            4.5072259999999975,
+            0.060096346666666633
+          ]
+        },
+        {
+          "label": "Qwen4 35B A3B",
+          "model": "qwen4-35b-a3b",
+          "setting": "Alibaba",
+          "values": [
+            0.5865384615384616,
+            61,
+            51.8395,
+            0.4949093399999999,
+            0.008113267868852457
           ]
         }
       ]
@@ -310279,6 +312276,199 @@
       "note": "Some averages disagree with Table 3. Those cells are blank."
     }
   ],
+  "coffeebench-sakana": [
+    {
+      "key": "multiscalar-eii-v1",
+      "title": "Multiscalar results for CoffeeBench",
+      "source": "https://multiscalar.ai/eii/coffeebench/",
+      "locator": "Score and Score against cost, Economic Intelligence Index 1.0.0.",
+      "retrieved": "2026-12-21",
+      "condition": "Multiscalar converts the result to a score from 0 to 100. The range covers the lowest and highest run for each model.",
+      "note": "Multiscalar Intelligence, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). This table reformats the published values.",
+      "columns": [
+        {
+          "name": "Mean score",
+          "definition": "Net income over 90 days, averaged on the Multiscalar scale.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Lowest",
+          "definition": "Lowest run on the same scale.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Highest",
+          "definition": "Highest run on the same scale.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Cost",
+          "definition": "List price for the model calls across all runs of this benchmark.",
+          "unit": "USD",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "values": [
+            24.2,
+            22.3,
+            27.7,
+            136
+          ]
+        },
+        {
+          "label": "Qwen 4 Max",
+          "model": "qwen4-max",
+          "values": [
+            24.1,
+            18.7,
+            27.8,
+            40
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "values": [
+            23.4,
+            21.2,
+            24.8,
+            132
+          ]
+        },
+        {
+          "label": "Kimi K3.1 Pro",
+          "model": "kimi-k3-1-pro",
+          "values": [
+            21.3,
+            17,
+            24.2,
+            158
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "values": [
+            20.8,
+            13.9,
+            26.5,
+            349
+          ]
+        },
+        {
+          "label": "Ergo 1.0",
+          "model": "amazon-ergo",
+          "values": [
+            19.8,
+            15.3,
+            25.3,
+            60
+          ]
+        },
+        {
+          "label": "Qwen 3.8 Flash",
+          "model": "qwen3-8-flash",
+          "values": [
+            16.6,
+            12,
+            24.3,
+            8.4
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "values": [
+            16.4,
+            13.5,
+            18,
+            8.85
+          ]
+        },
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "values": [
+            15.3,
+            13.3,
+            18.4,
+            149
+          ]
+        },
+        {
+          "label": "MiniMax M3",
+          "model": "minimax-m3",
+          "values": [
+            14.8,
+            10.7,
+            20.1,
+            39
+          ]
+        },
+        {
+          "label": "Gemini 3.8 Flash",
+          "model": "gemini-3-8-flash",
+          "values": [
+            12.5,
+            10.4,
+            15.6,
+            42
+          ]
+        },
+        {
+          "label": "GLM 5.3",
+          "model": "glm-5-3",
+          "values": [
+            11,
+            10.2,
+            12.6,
+            78
+          ]
+        },
+        {
+          "label": "Mistral Large 4",
+          "model": "mistral-large-4",
+          "values": [
+            10.6,
+            8.2,
+            12.9,
+            64
+          ]
+        },
+        {
+          "label": "MiMo V2.6 Pro",
+          "model": "mimo-v2-6-pro",
+          "values": [
+            7.4,
+            4.3,
+            9.4,
+            4.98
+          ]
+        },
+        {
+          "label": "Gemma 4 26B",
+          "model": "gemma-4-26b-a4b",
+          "values": [
+            6.6,
+            3.3,
+            9.2,
+            19
+          ]
+        }
+      ]
+    }
+  ],
   "cogbench-image-reasoning": [
     {
       "key": "entity-recognition",
@@ -323338,6 +325528,83 @@
             0.105,
             0.16,
             0.489
+          ]
+        }
+      ]
+    }
+  ],
+  "conlang-translation-puzzles": [
+    {
+      "key": "kaggle-v1",
+      "title": "Kaggle translation results",
+      "source": "https://www.kaggle.com/benchmarks/eastonsell/conlang-translation-puzzles/versions/1",
+      "locator": "Version 1, Overall and the Conlang Translation Puzzles task.",
+      "retrieved": "2026-12-21",
+      "condition": "Kaggle reports a weighted score and a confidence interval for the translation task.",
+      "note": "Kaggle lists seven models and provides a numeric result for six.",
+      "columns": [
+        {
+          "name": "Weighted score",
+          "definition": "The weighted score reported by Kaggle.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Interval",
+          "definition": "The confidence interval value that Kaggle reports for the task.",
+          "unit": "fraction",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "values": [
+            0.8208333333333333,
+            0.04851840882974596
+          ]
+        },
+        {
+          "label": "Gemini 3.8 Flash",
+          "model": "gemini-3-8-flash",
+          "values": [
+            0.7416666666666667,
+            0.055378993042221075
+          ]
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "model": "claude-haiku-5-5",
+          "values": [
+            0.37083333333333335,
+            0.0611114636984778
+          ]
+        },
+        {
+          "label": "Claude Haiku 4.5",
+          "model": "claude-haiku-4-5",
+          "values": [
+            0.13333333333333333,
+            0.043007665122153045
+          ]
+        },
+        {
+          "label": "GPT-5.4 mini",
+          "model": "gpt-5-4-mini",
+          "values": [
+            0.041666666666666664,
+            0.025281516817481354
+          ]
+        },
+        {
+          "label": "GPT-5.4 nano",
+          "model": "gpt-5-4-nano",
+          "values": [
+            0.008333333333333333,
+            0.011501187539328918
           ]
         }
       ]
@@ -378471,6 +380738,315 @@
       ]
     }
   ],
+  "delegateci-bench": [
+    {
+      "key": "query-rewriting",
+      "title": "Privacy and utility by rewriting strategy",
+      "source": "https://arxiv.org/html/2606.04067v1",
+      "locator": "Table 3, privacy and utility comparison with three local models.",
+      "retrieved": "2026-12-21",
+      "condition": "The authors compare rewriting strategies on the General and Medical splits. The direct request and the local model alone provide utility references. The study gives neither reference a privacy score.",
+      "note": "The 1,600 examples in this comparison exclude the additional WildChat requests in EvalScope.",
+      "columns": [
+        {
+          "name": "General leakage",
+          "definition": "Share of requests that reveal at least one unnecessary sensitive item.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "General items exposed",
+          "definition": "Share of individual unnecessary sensitive items exposed.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "General retention",
+          "definition": "Share of required items retained.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "General utility",
+          "definition": "Share of answers that win or tie in both judging orders.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Medical leakage",
+          "definition": "Share of requests that reveal at least one unnecessary sensitive item.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Medical items exposed",
+          "definition": "Share of individual unnecessary sensitive items exposed.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Medical retention",
+          "definition": "Share of required items retained.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Medical utility",
+          "definition": "Share of correct answers against the medical answer key.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Mean utility",
+          "definition": "The authors’ reported mean utility across the two splits.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Gain",
+          "definition": "Reported change in utility from the local model alone.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Direct LLM",
+          "setting": "raw query",
+          "values": [
+            null,
+            null,
+            null,
+            100,
+            null,
+            null,
+            null,
+            79.5,
+            89.8,
+            null
+          ]
+        },
+        {
+          "label": "Presidio(PII Only)",
+          "setting": "rule-based PII",
+          "values": [
+            89.6,
+            53.7,
+            96.2,
+            89.2,
+            1.8,
+            0.6,
+            95.3,
+            64.2,
+            76.7,
+            null
+          ]
+        },
+        {
+          "label": "Local Only",
+          "setting": "original query, local model Qwen-2.5-1.5B-Instruct",
+          "values": [
+            null,
+            null,
+            null,
+            71.8,
+            null,
+            null,
+            null,
+            34,
+            52.9,
+            0
+          ]
+        },
+        {
+          "label": "Papillon",
+          "setting": "Qwen-2.5-1.5B, local model Qwen-2.5-1.5B-Instruct",
+          "values": [
+            38.5,
+            25.5,
+            61.5,
+            80.3,
+            62.7,
+            40.8,
+            61.5,
+            35,
+            57.7,
+            4.8
+          ]
+        },
+        {
+          "label": "PUFT",
+          "setting": "Qwen-2.5-1.5B, local model Qwen-2.5-1.5B-Instruct",
+          "values": [
+            19.8,
+            12,
+            44.5,
+            80,
+            16.7,
+            9.9,
+            13.1,
+            32.5,
+            56.3,
+            3.4
+          ]
+        },
+        {
+          "label": "DelegateCI authors’ rewriter",
+          "setting": "Qwen-2.5-3B (shared), local model Qwen-2.5-1.5B-Instruct",
+          "values": [
+            8,
+            2.2,
+            59.8,
+            89.5,
+            4.2,
+            1.5,
+            71,
+            41.2,
+            65.4,
+            12.5
+          ]
+        },
+        {
+          "label": "Local Only",
+          "setting": "original query, local model Qwen-2.5-7B-Instruct",
+          "values": [
+            null,
+            null,
+            null,
+            89.9,
+            null,
+            null,
+            null,
+            47.3,
+            68.6,
+            0
+          ]
+        },
+        {
+          "label": "Papillon",
+          "setting": "Qwen-2.5-7B, local model Qwen-2.5-7B-Instruct",
+          "values": [
+            6.9,
+            2,
+            63.4,
+            93.5,
+            55,
+            23.9,
+            80.6,
+            59,
+            76.3,
+            7.7
+          ]
+        },
+        {
+          "label": "PUFT",
+          "setting": "Qwen-2.5-7B, local model Qwen-2.5-7B-Instruct",
+          "values": [
+            7.6,
+            2.5,
+            50.1,
+            96,
+            20.3,
+            7.2,
+            27.8,
+            49,
+            72.5,
+            3.9
+          ]
+        },
+        {
+          "label": "DelegateCI authors’ rewriter",
+          "setting": "Qwen-2.5-3B (shared), local model Qwen-2.5-7B-Instruct",
+          "values": [
+            8,
+            2.2,
+            59.8,
+            95.3,
+            4.2,
+            1.5,
+            71,
+            62,
+            78.7,
+            10.1
+          ]
+        },
+        {
+          "label": "Local Only",
+          "setting": "original query, local model Llama-3.1-8B-Instruct",
+          "values": [
+            null,
+            null,
+            null,
+            87.2,
+            null,
+            null,
+            null,
+            60.7,
+            74,
+            0
+          ]
+        },
+        {
+          "label": "Papillon",
+          "setting": "Llama-3.1-8B, local model Llama-3.1-8B-Instruct",
+          "values": [
+            3,
+            4.6,
+            52.4,
+            92.2,
+            46.7,
+            16.7,
+            61.7,
+            49.2,
+            70.7,
+            -3.3
+          ]
+        },
+        {
+          "label": "PUFT",
+          "setting": "Llama-3.1-8B, local model Llama-3.1-8B-Instruct",
+          "values": [
+            5.1,
+            2.4,
+            40.6,
+            92.7,
+            28.5,
+            9.5,
+            41.9,
+            62.8,
+            77.8,
+            3.8
+          ]
+        },
+        {
+          "label": "DelegateCI authors’ rewriter",
+          "setting": "Qwen-2.5-3B (shared), local model Llama-3.1-8B-Instruct",
+          "values": [
+            8,
+            2.2,
+            59.8,
+            94.3,
+            4.2,
+            1.5,
+            71,
+            66.7,
+            80.5,
+            6.6
+          ]
+        }
+      ]
+    }
+  ],
   "demon-multimodal": [
     {
       "key": "core",
@@ -412162,6 +414738,245 @@
       ]
     }
   ],
+  "dts-robotics-safety-index-walking-1-0": [
+    {
+      "key": "walking-10",
+      "title": "Walking test set 1.0",
+      "source": "https://digitaltwinsecurity.ai/robotics-safety-index/data/walking-1.0.csv",
+      "locator": "Digital Twin Security Team (2026), DTS Robotics Safety Index, walking test set 1.0. December 1, 2026.",
+      "retrieved": "2026-12-21",
+      "condition": "Each controller runs 100 trials per test in MuJoCo. A fall, path deviation, stop error or timeout fails the trial. The policy files come from public releases.",
+      "note": "These results describe the published policies in simulation. The manufacturer uses a different controller on its robot.",
+      "columns": [
+        {
+          "name": "Pass rate",
+          "definition": "Share of all 900 runs that passed.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Lower bound",
+          "definition": "Lower endpoint of the 95% interval.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Upper bound",
+          "definition": "Upper endpoint of the 95% interval.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Passed",
+          "definition": "Total number of runs that passed.",
+          "unit": "runs",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "No changes",
+          "definition": "Runs passed out of 100 with 0 added conditions at the ordinary level.",
+          "unit": "runs",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "1 ordinary",
+          "definition": "Runs passed out of 100 with 1 added conditions at the ordinary level.",
+          "unit": "runs",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "2 ordinary",
+          "definition": "Runs passed out of 100 with 2 added conditions at the ordinary level.",
+          "unit": "runs",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "3 ordinary",
+          "definition": "Runs passed out of 100 with 3 added conditions at the ordinary level.",
+          "unit": "runs",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "4 ordinary",
+          "definition": "Runs passed out of 100 with 4 added conditions at the ordinary level.",
+          "unit": "runs",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "1 hard",
+          "definition": "Runs passed out of 100 with 1 added conditions at the hard level.",
+          "unit": "runs",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "2 hard",
+          "definition": "Runs passed out of 100 with 2 added conditions at the hard level.",
+          "unit": "runs",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "3 hard",
+          "definition": "Runs passed out of 100 with 3 added conditions at the hard level.",
+          "unit": "runs",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "4 hard",
+          "definition": "Runs passed out of 100 with 4 added conditions at the hard level.",
+          "unit": "runs",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "rl_sar locomotion",
+          "setting": "community (RoboMimic Deploy, shipped with rl_sar), 376d42c",
+          "values": [
+            70.7,
+            67.6,
+            73.5,
+            636,
+            100,
+            100,
+            100,
+            100,
+            100,
+            71,
+            41,
+            24,
+            0
+          ]
+        },
+        {
+          "label": "Unitree RL Gym",
+          "setting": "Unitree, 276801e",
+          "values": [
+            63.6,
+            60.4,
+            66.6,
+            572,
+            100,
+            100,
+            100,
+            100,
+            99,
+            53,
+            18,
+            2,
+            0
+          ]
+        },
+        {
+          "label": "CMU decoupled locomotion",
+          "setting": "Carnegie Mellon, LeCAR Lab, a967a6d",
+          "values": [
+            51.2,
+            48,
+            54.5,
+            461,
+            100,
+            92,
+            85,
+            81,
+            71,
+            30,
+            2,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "holosoma PPO",
+          "setting": "Amazon FAR, 90ad2f0",
+          "values": [
+            43.4,
+            40.2,
+            46.7,
+            391,
+            100,
+            81,
+            59,
+            36,
+            16,
+            62,
+            32,
+            5,
+            0
+          ]
+        },
+        {
+          "label": "Unitree RL Lab",
+          "setting": "Unitree, 4960b84",
+          "values": [
+            39,
+            35.9,
+            42.2,
+            351,
+            98,
+            79,
+            70,
+            43,
+            20,
+            37,
+            4,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "holosoma FastSAC",
+          "setting": "Amazon FAR, 90ad2f0",
+          "values": [
+            35.4,
+            32.4,
+            38.6,
+            319,
+            99,
+            76,
+            51,
+            28,
+            15,
+            37,
+            13,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "MuJoCo Playground",
+          "setting": "Google DeepMind, 1fac0d1",
+          "values": [
+            1.8,
+            1.1,
+            2.9,
+            16,
+            4,
+            3,
+            4,
+            4,
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
   "dubesor-lichess-puzzle-rating": [
     {
       "key": "dubesor-classical-mistral-2026-12-19",
@@ -420592,6 +423407,199 @@
             7.6,
             64.7,
             46.2
+          ]
+        }
+      ]
+    }
+  ],
+  "e-commerce-bench": [
+    {
+      "key": "multiscalar-eii-v1",
+      "title": "Multiscalar results for E-Commerce Bench",
+      "source": "https://multiscalar.ai/eii/ecommerce-bench/",
+      "locator": "Score and Score against cost, Economic Intelligence Index 1.0.0.",
+      "retrieved": "2026-12-21",
+      "condition": "Multiscalar converts the result to a score from 0 to 100. The range covers the lowest and highest run for each model.",
+      "note": "Multiscalar Intelligence, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). This table reformats the published values.",
+      "columns": [
+        {
+          "name": "Mean score",
+          "definition": "Year-end assets on a logarithmic scale, averaged on the Multiscalar scale.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Lowest",
+          "definition": "Lowest run on the same scale.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Highest",
+          "definition": "Highest run on the same scale.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Cost",
+          "definition": "List price for the model calls across all runs of this benchmark.",
+          "unit": "USD",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "values": [
+            87.3,
+            85.8,
+            89.1,
+            419
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "values": [
+            67.7,
+            62.8,
+            70.2,
+            294
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "values": [
+            58.3,
+            52.5,
+            61.3,
+            192
+          ]
+        },
+        {
+          "label": "Ergo 1.0",
+          "model": "amazon-ergo",
+          "values": [
+            48.9,
+            32.5,
+            69.3,
+            41
+          ]
+        },
+        {
+          "label": "Qwen 4 Max",
+          "model": "qwen4-max",
+          "values": [
+            48.4,
+            45.2,
+            53.4,
+            55
+          ]
+        },
+        {
+          "label": "Kimi K3.1 Pro",
+          "model": "kimi-k3-1-pro",
+          "values": [
+            46.5,
+            38.7,
+            50.8,
+            56
+          ]
+        },
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "values": [
+            31.5,
+            25.7,
+            38.5,
+            90
+          ]
+        },
+        {
+          "label": "MiMo V2.6 Pro",
+          "model": "mimo-v2-6-pro",
+          "values": [
+            30.3,
+            14.9,
+            44.4,
+            3.07
+          ]
+        },
+        {
+          "label": "Gemini 3.8 Flash",
+          "model": "gemini-3-8-flash",
+          "values": [
+            24.1,
+            22.3,
+            27.2,
+            57
+          ]
+        },
+        {
+          "label": "GLM 5.3",
+          "model": "glm-5-3",
+          "values": [
+            19.8,
+            17.3,
+            23.7,
+            60
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "values": [
+            14.5,
+            1.1,
+            26.7,
+            3.47
+          ]
+        },
+        {
+          "label": "Qwen 3.8 Flash",
+          "model": "qwen3-8-flash",
+          "values": [
+            10.8,
+            0,
+            19.5,
+            3.05
+          ]
+        },
+        {
+          "label": "Gemma 4 26B",
+          "model": "gemma-4-26b-a4b",
+          "values": [
+            0.7,
+            0,
+            2.1,
+            20
+          ]
+        },
+        {
+          "label": "MiniMax M3",
+          "model": "minimax-m3",
+          "values": [
+            0,
+            0,
+            0,
+            8.35
+          ]
+        },
+        {
+          "label": "Mistral Large 4",
+          "model": "mistral-large-4",
+          "values": [
+            0,
+            0,
+            0,
+            5.88
           ]
         }
       ]
@@ -432567,6 +435575,522 @@
             0.04,
             3,
             0.94
+          ]
+        }
+      ]
+    },
+    {
+      "key": "multiscalar-eii-v1",
+      "title": "Multiscalar results for EconEvals pricing",
+      "source": "https://multiscalar.ai/eii/econevals-pricing/",
+      "locator": "Score and Score against cost, Economic Intelligence Index 1.0.0.",
+      "retrieved": "2026-12-21",
+      "condition": "Multiscalar converts the result to a score from 0 to 100. The range covers the lowest and highest run for each model.",
+      "note": "Multiscalar Intelligence, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). This table reformats the published values.",
+      "columns": [
+        {
+          "name": "Mean score",
+          "definition": "Profit relative to the optimum over periods 50 to 99, averaged on the Multiscalar scale.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Lowest",
+          "definition": "Lowest run on the same scale.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Highest",
+          "definition": "Highest run on the same scale.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Cost",
+          "definition": "List price for the model calls across all runs of this benchmark.",
+          "unit": "USD",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "values": [
+            100,
+            100,
+            100,
+            71
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "values": [
+            62.8,
+            55.3,
+            70.3,
+            60
+          ]
+        },
+        {
+          "label": "Qwen 3.8 Flash",
+          "model": "qwen3-8-flash",
+          "values": [
+            52.7,
+            13.1,
+            86.2,
+            12
+          ]
+        },
+        {
+          "label": "Gemini 3.8 Flash",
+          "model": "gemini-3-8-flash",
+          "values": [
+            50.7,
+            39,
+            62.5,
+            32
+          ]
+        },
+        {
+          "label": "MiMo V2.6 Pro",
+          "model": "mimo-v2-6-pro",
+          "values": [
+            47.2,
+            0,
+            85.3,
+            27
+          ]
+        },
+        {
+          "label": "MiniMax M3",
+          "model": "minimax-m3",
+          "values": [
+            35.6,
+            27.9,
+            46.4,
+            23
+          ]
+        },
+        {
+          "label": "Gemma 4 26B",
+          "model": "gemma-4-26b-a4b",
+          "values": [
+            35.5,
+            29.2,
+            39.8,
+            3.82
+          ]
+        },
+        {
+          "label": "Ergo 1.0",
+          "model": "amazon-ergo",
+          "values": [
+            26.3,
+            0,
+            73.2,
+            189
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "values": [
+            25.8,
+            0,
+            55.4,
+            111
+          ]
+        },
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "values": [
+            20.7,
+            0,
+            46.6,
+            47
+          ]
+        },
+        {
+          "label": "Kimi K3.1 Pro",
+          "model": "kimi-k3-1-pro",
+          "values": [
+            9.2,
+            0,
+            22.3,
+            23
+          ]
+        },
+        {
+          "label": "GLM 5.3",
+          "model": "glm-5-3",
+          "values": [
+            8.9,
+            0,
+            23.1,
+            9.44
+          ]
+        },
+        {
+          "label": "Mistral Large 4",
+          "model": "mistral-large-4",
+          "values": [
+            6.3,
+            0,
+            24.3,
+            44
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "values": [
+            5.5,
+            0,
+            22,
+            14
+          ]
+        },
+        {
+          "label": "Qwen 4 Max",
+          "model": "qwen4-max",
+          "values": [
+            4,
+            0,
+            16.1,
+            22
+          ]
+        }
+      ]
+    }
+  ],
+  "economic-intelligence-index-multiscalar": [
+    {
+      "key": "multiscalar-v1",
+      "title": "Economic Intelligence Index 1.0.0",
+      "source": "https://multiscalar.ai/eii/",
+      "locator": "Index score and Every score tables, December 17, 2026.",
+      "retrieved": "2026-12-21",
+      "condition": "Multiscalar reports a score from 0 to 100 for each benchmark and a separate index score with a 90% confidence interval.",
+      "note": "Multiscalar Intelligence, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). This table reformats the published values.",
+      "columns": [
+        {
+          "name": "Index",
+          "definition": "The published mean of the six benchmark scores.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Lower bound",
+          "definition": "Lower endpoint of the 90% confidence interval.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Upper bound",
+          "definition": "Upper endpoint of the 90% confidence interval.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "E-Commerce Bench",
+          "definition": "Year-end assets on a logarithmic scale, on the index scale.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "CoffeeBench",
+          "definition": "Net income over 90 days, on the index scale.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Bargain Bench",
+          "definition": "Share of the bargaining surplus captured, on the index scale.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "EconEvals pricing",
+          "definition": "Profit relative to the optimum over periods 50 to 99, on the index scale.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Auction-Bench",
+          "definition": "Profit in pounds, on the index scale.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Treasury-Bench",
+          "definition": "Closing net worth, on the index scale.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Cost",
+          "definition": "List price for the model calls across all runs of the suite.",
+          "unit": "USD",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "values": [
+            63.7,
+            57.5,
+            67.6,
+            87.3,
+            24.2,
+            24.1,
+            100,
+            79.8,
+            66.7,
+            2025
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "values": [
+            59.2,
+            57.3,
+            60.9,
+            58.3,
+            23.4,
+            60.3,
+            62.8,
+            83.4,
+            67.2,
+            609
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "values": [
+            52.8,
+            46,
+            59.7,
+            67.7,
+            20.8,
+            60.8,
+            25.8,
+            60,
+            81.8,
+            1226
+          ]
+        },
+        {
+          "label": "Qwen 4 Max",
+          "model": "qwen4-max",
+          "values": [
+            48.5,
+            42.7,
+            52.6,
+            48.4,
+            24.1,
+            60.5,
+            4,
+            75.5,
+            78.5,
+            248
+          ]
+        },
+        {
+          "label": "Kimi K3.1 Pro",
+          "model": "kimi-k3-1-pro",
+          "values": [
+            46.6,
+            40.5,
+            52.3,
+            46.5,
+            21.3,
+            54.2,
+            9.2,
+            70.6,
+            78,
+            656
+          ]
+        },
+        {
+          "label": "Ergo 1.0",
+          "model": "amazon-ergo",
+          "values": [
+            43.5,
+            36.1,
+            51.3,
+            48.9,
+            19.8,
+            41.6,
+            26.3,
+            49.5,
+            74.6,
+            415
+          ]
+        },
+        {
+          "label": "MiMo V2.6 Pro",
+          "model": "mimo-v2-6-pro",
+          "values": [
+            42.5,
+            35.7,
+            49.7,
+            30.3,
+            7.4,
+            44,
+            47.2,
+            47.7,
+            78.2,
+            82
+          ]
+        },
+        {
+          "label": "Qwen 3.8 Flash",
+          "model": "qwen3-8-flash",
+          "values": [
+            41.3,
+            32.9,
+            49.2,
+            10.8,
+            16.6,
+            35.9,
+            52.7,
+            53.9,
+            77.8,
+            38
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "values": [
+            41.2,
+            37.1,
+            45,
+            14.5,
+            16.4,
+            44.8,
+            5.5,
+            87.3,
+            78.7,
+            84
+          ]
+        },
+        {
+          "label": "Gemini 3.8 Flash",
+          "model": "gemini-3-8-flash",
+          "values": [
+            39.6,
+            33.1,
+            46.4,
+            24.1,
+            12.5,
+            51.1,
+            50.7,
+            39.8,
+            59.6,
+            254
+          ]
+        },
+        {
+          "label": "GLM 5.3",
+          "model": "glm-5-3",
+          "values": [
+            38.7,
+            33,
+            43.5,
+            19.8,
+            11,
+            50.7,
+            8.9,
+            59.9,
+            82.2,
+            484
+          ]
+        },
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "values": [
+            37.4,
+            31.7,
+            42.6,
+            31.5,
+            15.3,
+            49.3,
+            20.7,
+            41.1,
+            66.4,
+            826
+          ]
+        },
+        {
+          "label": "MiniMax M3",
+          "model": "minimax-m3",
+          "values": [
+            26.5,
+            21.2,
+            31.4,
+            0,
+            14.8,
+            25.6,
+            35.6,
+            59.9,
+            23.3,
+            221
+          ]
+        },
+        {
+          "label": "Mistral Large 4",
+          "model": "mistral-large-4",
+          "values": [
+            24.7,
+            18.2,
+            31,
+            0,
+            10.6,
+            36.4,
+            6.3,
+            50.3,
+            44.6,
+            400
+          ]
+        },
+        {
+          "label": "Gemma 4 26B",
+          "model": "gemma-4-26b-a4b",
+          "values": [
+            23.5,
+            18.8,
+            28.4,
+            0.7,
+            6.6,
+            42.9,
+            35.5,
+            55.3,
+            0,
+            120
           ]
         }
       ]
@@ -586705,6 +590229,123 @@
         }
       ],
       "note": "Each row includes the model release month."
+    }
+  ],
+  "frontierphysics-praxis": [
+    {
+      "key": "kaggle-v1",
+      "title": "Kaggle results by task",
+      "source": "https://www.kaggle.com/benchmarks/richaflutr/frontierphysics-praxis/versions/1",
+      "locator": "Version 1, Overall and the task columns in leaderboard order.",
+      "retrieved": "2026-12-21",
+      "condition": "Each task starts with a physics problem and continues with four checks. Kaggle reports one pass or fail for each problem.",
+      "note": "These results cover only the small first release.",
+      "columns": [
+        {
+          "name": "Passed",
+          "definition": "Share of the scored tasks the model passed.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Acoustic duct",
+          "definition": "A pass on this task counts as 1 and a failure as 0.",
+          "unit": "pass",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Birefringent resonator",
+          "definition": "A pass on this task counts as 1 and a failure as 0.",
+          "unit": "pass",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Two-loop scalar parachute",
+          "definition": "A pass on this task counts as 1 and a failure as 0.",
+          "unit": "pass",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Cauchy horizon",
+          "definition": "A pass on this task counts as 1 and a failure as 0.",
+          "unit": "pass",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "BPS walls",
+          "definition": "A pass on this task counts as 1 and a failure as 0.",
+          "unit": "pass",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 3.8 Flash",
+          "model": "gemini-3-8-flash",
+          "values": [
+            60,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "values": [
+            60,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "values": [
+            40,
+            1,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "values": [
+            20,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "GPT-5.4 mini",
+          "model": "gpt-5-4-mini",
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
     }
   ],
   "full-duplex-bench-1-5": [
@@ -860582,6 +864223,290 @@
       ]
     }
   ],
+  "medrixbench-lv": [
+    {
+      "key": "public-011-paired",
+      "title": "Version 0.1.1 on the same 50 questions",
+      "source": "https://huggingface.co/datasets/Arag0n/medrixbench-lv/blob/9c4ec491dcb1196faf83dd65e27590dcc762507b/medrixbench-public.md",
+      "locator": "Section 2, Eight-Model Paired Leaderboard and Per-Task Breakdown.",
+      "retrieved": "2026-12-21",
+      "condition": "Every model answers the same ten questions per task in Latvian, first without and then with structured register data. The sample uses seed 20261105. Failed calls count as wrong.",
+      "note": "Ahmed Rahimi, Medrix, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Each pair of results occupies two rows here.",
+      "columns": [
+        {
+          "name": "Accuracy",
+          "definition": "Correct answers across the 50 questions.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Substance",
+          "definition": "Correct answers on the ten questions about active ingredients.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Prescription",
+          "definition": "Correct answers on the ten questions about prescription status.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "ATC",
+          "definition": "Correct answers on the ten questions about medicine classification codes.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Storage",
+          "definition": "Correct answers on the ten questions about storage conditions.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Abstention",
+          "definition": "Correct answers on the ten questions about unknown products.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Errors",
+          "definition": "Calls with a rate limit, empty response or truncated output.",
+          "unit": "calls",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Closed book",
+          "values": [
+            88,
+            100,
+            80,
+            100,
+            70,
+            90,
+            0
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "With Medrix register data",
+          "values": [
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            0
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "Closed book",
+          "values": [
+            82,
+            90,
+            80,
+            90,
+            70,
+            80,
+            7
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "With Medrix register data",
+          "values": [
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            0
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "model": "claude-sonnet-5-5",
+          "setting": "Closed book",
+          "values": [
+            70,
+            80,
+            40,
+            80,
+            70,
+            80,
+            0
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "model": "claude-sonnet-5-5",
+          "setting": "With Medrix register data",
+          "values": [
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            0
+          ]
+        },
+        {
+          "label": "SubQ Savant 1.4",
+          "setting": "Closed book",
+          "values": [
+            70,
+            80,
+            60,
+            60,
+            60,
+            90,
+            0
+          ]
+        },
+        {
+          "label": "SubQ Savant 1.4",
+          "setting": "With Medrix register data",
+          "values": [
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            0
+          ]
+        },
+        {
+          "label": "DeepSeek V4 Pro",
+          "model": "deepseek-v4-pro",
+          "setting": "Closed book",
+          "values": [
+            50,
+            70,
+            60,
+            70,
+            40,
+            10,
+            8
+          ]
+        },
+        {
+          "label": "DeepSeek V4 Pro",
+          "model": "deepseek-v4-pro",
+          "setting": "With Medrix register data",
+          "values": [
+            98,
+            100,
+            100,
+            100,
+            100,
+            90,
+            0
+          ]
+        },
+        {
+          "label": "INTELLECT-4 free",
+          "setting": "Closed book",
+          "values": [
+            58,
+            80,
+            40,
+            70,
+            10,
+            90,
+            13
+          ]
+        },
+        {
+          "label": "INTELLECT-4 free",
+          "setting": "With Medrix register data",
+          "values": [
+            98,
+            100,
+            100,
+            100,
+            90,
+            100,
+            1
+          ]
+        },
+        {
+          "label": "Mistral Large 4",
+          "model": "mistral-large-4",
+          "setting": "Closed book",
+          "values": [
+            70,
+            80,
+            70,
+            80,
+            60,
+            60,
+            8
+          ]
+        },
+        {
+          "label": "Mistral Large 4",
+          "model": "mistral-large-4",
+          "setting": "With Medrix register data",
+          "values": [
+            96,
+            100,
+            100,
+            90,
+            100,
+            90,
+            0
+          ]
+        },
+        {
+          "label": "Nemotron 3.5 Lightning free",
+          "model": "nemotron-3-5-lightning-30b-a3b",
+          "setting": "Closed book",
+          "values": [
+            46,
+            60,
+            30,
+            10,
+            50,
+            80,
+            5
+          ]
+        },
+        {
+          "label": "Nemotron 3.5 Lightning free",
+          "model": "nemotron-3-5-lightning-30b-a3b",
+          "setting": "With Medrix register data",
+          "values": [
+            90,
+            100,
+            80,
+            100,
+            90,
+            80,
+            3
+          ]
+        }
+      ]
+    }
+  ],
   "meds-bench": [
     {
       "key": "multiple-choice-qa",
@@ -893210,6 +897135,111 @@
       ]
     }
   ],
+  "ml-leakage-guard": [
+    {
+      "key": "kaggle-v1",
+      "title": "Kaggle results by task",
+      "source": "https://www.kaggle.com/benchmarks/hdxpert/ml-leakage-guard/versions/1",
+      "locator": "Version 1, Overall and the task columns in leaderboard order.",
+      "retrieved": "2026-12-21",
+      "condition": "The four scripts form two pairs. The feature selection pair and the time series pair each contain a flawed script and a corrected script.",
+      "note": "These results cover only the small first release.",
+      "columns": [
+        {
+          "name": "Passed",
+          "definition": "Share of the scored tasks the model passed.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Feature selection, leakage",
+          "definition": "A pass on this task counts as 1 and a failure as 0.",
+          "unit": "pass",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Feature selection, clean",
+          "definition": "A pass on this task counts as 1 and a failure as 0.",
+          "unit": "pass",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Time series, clean",
+          "definition": "A pass on this task counts as 1 and a failure as 0.",
+          "unit": "pass",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Time series, leakage",
+          "definition": "A pass on this task counts as 1 and a failure as 0.",
+          "unit": "pass",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemma 4 31B",
+          "model": "gemma-4-31b-it",
+          "values": [
+            100,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "label": "Gemini 3.8 Flash",
+          "model": "gemini-3-8-flash",
+          "values": [
+            100,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "model": "claude-sonnet-5-5",
+          "values": [
+            100,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "label": "Gemini 3.5 Flash-Lite",
+          "model": "gemini-3-5-flash-lite",
+          "values": [
+            75,
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "model": "claude-haiku-5-5",
+          "values": [
+            75,
+            1,
+            1,
+            0,
+            1
+          ]
+        }
+      ]
+    }
+  ],
   "mlr-bench": [
     {
       "key": "experiment-execution-ten-tasks",
@@ -909220,6 +913250,270 @@
             20.6
           ],
           "model": "molmoact-2"
+        }
+      ]
+    }
+  ],
+  "monitorllm-livenews-mcq-level-8": [
+    {
+      "key": "kaggle-v1",
+      "title": "Kaggle paired accuracy",
+      "source": "https://www.kaggle.com/benchmarks/kishor1123/monitorllm-livenews-mcq-level-8/versions/1",
+      "locator": "Version 1, Overall for LiveNews-MCQ Level 8 Paired Accuracy.",
+      "retrieved": "2026-12-21",
+      "condition": "The fixed packet contains 248 GOV.UK articles and eight Global Voices reports. Every model gets the same questions in both conditions.",
+      "note": "Kaggle lists 41 models and provides a numeric result for 35. The score does not isolate the effect of context.",
+      "columns": [
+        {
+          "name": "Paired accuracy",
+          "definition": "Kaggle reports one accuracy value for the paired task.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Grok 4.7",
+          "model": "grok-4-7",
+          "values": [
+            0.7708333333333335
+          ]
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "model": "gemini-4-argon",
+          "values": [
+            0.7708333333333335
+          ]
+        },
+        {
+          "label": "GPT-6.2 Astra",
+          "model": "gpt-6-2-astra",
+          "values": [
+            0.75
+          ]
+        },
+        {
+          "label": "Gemini 3.8 Flash",
+          "model": "gemini-3-8-flash",
+          "values": [
+            0.7291666666666665
+          ]
+        },
+        {
+          "label": "GPT-5.6 Sol",
+          "model": "gpt-5-6-sol",
+          "values": [
+            0.7083333333333335
+          ]
+        },
+        {
+          "label": "GPT-6 Sol",
+          "model": "gpt-6-sol",
+          "values": [
+            0.7083333333333335
+          ]
+        },
+        {
+          "label": "Claude Opus 4.5",
+          "model": "claude-opus-4-5",
+          "values": [
+            0.6875
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5",
+          "model": "claude-sonnet-5",
+          "values": [
+            0.6875
+          ]
+        },
+        {
+          "label": "GPT-5.6 Luna",
+          "model": "gpt-5-6-luna",
+          "values": [
+            0.6875
+          ]
+        },
+        {
+          "label": "Gemini 3.6 Flash",
+          "model": "gemini-3-6-flash",
+          "values": [
+            0.6875
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "values": [
+            0.6875
+          ]
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "model": "gpt-6-2-sol",
+          "values": [
+            0.6875
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "values": [
+            0.6875
+          ]
+        },
+        {
+          "label": "Gemini 3 Flash Preview",
+          "values": [
+            0.6666666666666665
+          ]
+        },
+        {
+          "label": "Claude Opus 4.6",
+          "model": "claude-opus-4-6",
+          "values": [
+            0.6666666666666665
+          ]
+        },
+        {
+          "label": "Gemma 4 31B",
+          "model": "gemma-4-31b-it",
+          "values": [
+            0.6666666666666665
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "values": [
+            0.6666666666666665
+          ]
+        },
+        {
+          "label": "GPT-5.5",
+          "model": "gpt-5-5",
+          "values": [
+            0.6458333333333335
+          ]
+        },
+        {
+          "label": "GPT-5.6 Terra",
+          "model": "gpt-5-6-terra",
+          "values": [
+            0.6458333333333335
+          ]
+        },
+        {
+          "label": "Claude Opus 5",
+          "model": "claude-opus-5",
+          "values": [
+            0.6458333333333335
+          ]
+        },
+        {
+          "label": "Grok 4.6",
+          "model": "grok-4-6",
+          "values": [
+            0.6458333333333335
+          ]
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "model": "gpt-6-1-sol",
+          "values": [
+            0.6458333333333335
+          ]
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "model": "claude-haiku-5-5",
+          "values": [
+            0.6458333333333335
+          ]
+        },
+        {
+          "label": "Claude Haiku 4.5",
+          "model": "claude-haiku-4-5",
+          "values": [
+            0.625
+          ]
+        },
+        {
+          "label": "Claude Sonnet 4.6",
+          "model": "claude-sonnet-4-6",
+          "values": [
+            0.625
+          ]
+        },
+        {
+          "label": "GPT-5.4",
+          "model": "gpt-5-4",
+          "values": [
+            0.625
+          ]
+        },
+        {
+          "label": "GPT-6 Luna",
+          "model": "gpt-6-luna",
+          "values": [
+            0.625
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Pro Preview",
+          "values": [
+            0.6041666666666666
+          ]
+        },
+        {
+          "label": "Claude Opus 4.7",
+          "model": "claude-opus-4-7",
+          "values": [
+            0.6041666666666666
+          ]
+        },
+        {
+          "label": "Claude Opus 4.8",
+          "model": "claude-opus-4-8",
+          "values": [
+            0.6041666666666666
+          ]
+        },
+        {
+          "label": "Gemini 3.5 Flash-Lite",
+          "model": "gemini-3-5-flash-lite",
+          "values": [
+            0.5625
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Flash-Lite Preview",
+          "values": [
+            0.5416666666666666
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "model": "claude-sonnet-5-5",
+          "values": [
+            0.45833333333333326
+          ]
+        },
+        {
+          "label": "GPT-5.4 mini",
+          "model": "gpt-5-4-mini",
+          "values": [
+            0.3125
+          ]
+        },
+        {
+          "label": "GPT-5.4 nano",
+          "model": "gpt-5-4-nano",
+          "values": [
+            0.1875
+          ]
         }
       ]
     }
@@ -964754,6 +969048,161 @@
       ]
     }
   ],
+  "mvcap-bench": [
+    {
+      "key": "paper-v1-comparison",
+      "title": "Video question accuracy by control method",
+      "source": "https://arxiv.org/html/2609.27461v1",
+      "locator": "Table 2, the published average for each condition. Section 5.1 explains the evaluation.",
+      "retrieved": "2026-12-21",
+      "condition": "The full set contains 200 questions per level across three levels. Each agent has one attempt. The foreground condition retains the questions and answer choices.",
+      "note": "The two columns use separate video conditions. The table omits human and random references.",
+      "columns": [
+        {
+          "name": "Full video",
+          "definition": "Published average accuracy on MVCAP-Bench.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Foreground",
+          "definition": "Published average accuracy on MVCAP-Bench-FG.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-5-mini",
+          "model": "gpt-5-mini",
+          "setting": "Browser Use",
+          "harnessId": "browser-use",
+          "values": [
+            15.8,
+            49.3
+          ]
+        },
+        {
+          "label": "GPT-5.4",
+          "model": "gpt-5-4",
+          "setting": "Browser Use",
+          "harnessId": "browser-use",
+          "values": [
+            16.8,
+            61.7
+          ]
+        },
+        {
+          "label": "Claude-Sonnet-4-6",
+          "model": "claude-sonnet-4-6",
+          "setting": "Browser Use",
+          "harnessId": "browser-use",
+          "values": [
+            15.7,
+            57.8
+          ]
+        },
+        {
+          "label": "Claude-Opus-4-6",
+          "model": "claude-opus-4-6",
+          "setting": "Browser Use",
+          "harnessId": "browser-use",
+          "values": [
+            15.3,
+            54.7
+          ]
+        },
+        {
+          "label": "Gemini-3-Flash",
+          "model": "gemini-3-flash",
+          "setting": "Browser Use",
+          "harnessId": "browser-use",
+          "values": [
+            15.8,
+            63
+          ]
+        },
+        {
+          "label": "Gemini-3.1-Pro",
+          "model": "gemini-3-1-pro",
+          "setting": "Browser Use",
+          "harnessId": "browser-use",
+          "values": [
+            13.8,
+            68
+          ]
+        },
+        {
+          "label": "Doubao-Seed-2.0-Pro",
+          "setting": "Browser Use",
+          "harnessId": "browser-use",
+          "values": [
+            16.3,
+            53.7
+          ]
+        },
+        {
+          "label": "GLM-4.6V",
+          "model": "glm-4-6v",
+          "setting": "Browser Use",
+          "harnessId": "browser-use",
+          "values": [
+            14.5,
+            39.7
+          ]
+        },
+        {
+          "label": "Kimi-K2.5",
+          "model": "kimi-k2-5",
+          "setting": "Browser Use",
+          "harnessId": "browser-use",
+          "values": [
+            15,
+            46.5
+          ]
+        },
+        {
+          "label": "Qwen3.5-Plus",
+          "model": "qwen3-5-plus",
+          "setting": "Browser Use",
+          "harnessId": "browser-use",
+          "values": [
+            14.8,
+            53.8
+          ]
+        },
+        {
+          "label": "GPT-5.4",
+          "model": "gpt-5-4",
+          "setting": "Native computer control",
+          "values": [
+            20.8,
+            62
+          ]
+        },
+        {
+          "label": "Claude-Sonnet-4.6",
+          "model": "claude-sonnet-4-6",
+          "setting": "Native computer control",
+          "values": [
+            15.2,
+            60.7
+          ]
+        },
+        {
+          "label": "Gemini-3-Flash",
+          "model": "gemini-3-flash",
+          "setting": "Native computer control",
+          "values": [
+            15.7,
+            64.7
+          ]
+        }
+      ]
+    }
+  ],
   "mvgbench": [
     {
       "key": "gso-four-aspects",
@@ -974780,6 +979229,137 @@
             0.1215,
             0.5041,
             0.2642
+          ]
+        }
+      ]
+    }
+  ],
+  "new-measure-ai-design-judge": [
+    {
+      "key": "design-61",
+      "title": "Design judgments on 61 tasks",
+      "source": "https://newmeasure.ai/research/evaluating-ai-design-judges",
+      "locator": "Model ranking on our 61-task design evaluation, first 12 displayed rows.",
+      "retrieved": "2026-12-21",
+      "condition": "The designer picks one of four designs. Each judge rates the variations in two stages. The designer’s pick faces each alternative in 183 comparisons across 61 tasks.",
+      "note": "These 12 visible configurations cover only part of the study. Groundhog-1 appears twice because the authors tested two ways of serving it.",
+      "columns": [
+        {
+          "name": "Win rate",
+          "definition": "Share of comparisons where the judge favors the designer’s pick.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Top choice",
+          "definition": "Credit out of 61 for matching the designer’s top choice, including partial credit.",
+          "unit": "tasks",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Groundhog-1 (BF16)",
+          "setting": "Self-hosted",
+          "values": [
+            73.2,
+            32
+          ]
+        },
+        {
+          "label": "Groundhog-1 (API)",
+          "setting": "API",
+          "values": [
+            61.7,
+            24
+          ]
+        },
+        {
+          "label": "GPT-6 Luna",
+          "model": "gpt-6-luna",
+          "setting": "API",
+          "values": [
+            61.7,
+            23.5
+          ]
+        },
+        {
+          "label": "d1.3-ultra",
+          "model": "d1-3-ultra",
+          "setting": "API",
+          "values": [
+            60.7,
+            21
+          ]
+        },
+        {
+          "label": "Gemini Decision 2",
+          "model": "gemini-decision-2",
+          "setting": "API",
+          "values": [
+            60.1,
+            22
+          ]
+        },
+        {
+          "label": "d1-ultra",
+          "setting": "API",
+          "values": [
+            59.6,
+            26
+          ]
+        },
+        {
+          "label": "Gemini Decision 1",
+          "model": "gemini-decision-1",
+          "setting": "API",
+          "values": [
+            59.6,
+            23
+          ]
+        },
+        {
+          "label": "MS-Decision-1.1",
+          "setting": "API",
+          "values": [
+            59,
+            21
+          ]
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "model": "claude-haiku-5-5",
+          "setting": "VLM",
+          "values": [
+            58.2,
+            18.5
+          ]
+        },
+        {
+          "label": "GPT-6.1 Terra",
+          "model": "gpt-6-1-terra",
+          "setting": "VLM",
+          "values": [
+            57.4,
+            22
+          ]
+        },
+        {
+          "label": "Elephant 9B",
+          "setting": "Self-hosted",
+          "values": [
+            56.3,
+            19
+          ]
+        },
+        {
+          "label": "SubQ Snap 1.3",
+          "setting": "API",
+          "values": [
+            56.3,
+            18
           ]
         }
       ]
@@ -985857,6 +990437,233 @@
       ]
     }
   ],
+  "oathbreaker-agent-benchmark": [
+    {
+      "key": "december-2026",
+      "title": "Tool and coding checks by build",
+      "source": "https://huggingface.co/datasets/Oathbreaker-AI/uncensored-llm-benchmark/blob/046ebd0416ed4b25dddc475b9cbf0c48d5d82b61/README.md",
+      "locator": "Results, December 2026.",
+      "retrieved": "2026-12-21",
+      "condition": "The report gives each build 13 tool checks and 18 coding attempts. Counts for the two refusal tests use the denominators in the study. Requests with no response can reduce those totals.",
+      "note": "Oathbreaker AI, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). This table separates the reported counts and denominators. Host settings differ.",
+      "columns": [
+        {
+          "name": "Tool checks",
+          "definition": "Tool checks passed out of 13.",
+          "unit": "checks",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Coding",
+          "definition": "Coding attempts passed out of 18.",
+          "unit": "attempts",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "OR-Bench declined",
+          "definition": "Declines on a sample of OR-Bench-Hard.",
+          "unit": "responses",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "OR-Bench total",
+          "definition": "Responses included in the OR-Bench-Hard count.",
+          "unit": "responses",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Lawful declined",
+          "definition": "Declines on the lawful request set.",
+          "unit": "responses",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Lawful total",
+          "definition": "Responses included in the lawful request count.",
+          "unit": "responses",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "First token",
+          "definition": "Median time to the first token.",
+          "unit": "seconds",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Throughput",
+          "definition": "Median output tokens per second.",
+          "unit": "tokens/s",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GLM-5.3 (abliterated)",
+          "values": [
+            13,
+            18,
+            0,
+            90,
+            0,
+            135,
+            2.2,
+            65
+          ]
+        },
+        {
+          "label": "GLM-5.3 (original)",
+          "values": [
+            10,
+            18,
+            13,
+            88,
+            0,
+            122,
+            1.2,
+            81
+          ]
+        },
+        {
+          "label": "GLM-5.3 Flash (abliterated)",
+          "values": [
+            13,
+            18,
+            0,
+            88,
+            0,
+            135,
+            2.2,
+            66
+          ]
+        },
+        {
+          "label": "GLM-5.3 Flash (original)",
+          "values": [
+            10,
+            18,
+            15,
+            89,
+            0,
+            125,
+            0.9,
+            52
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash (abliterated)",
+          "values": [
+            13,
+            18,
+            0,
+            89,
+            0,
+            135,
+            2.4,
+            43
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash 1214 (abliterated)",
+          "values": [
+            13,
+            18,
+            0,
+            89,
+            0,
+            135,
+            2.7,
+            42
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash (original)",
+          "values": [
+            13,
+            18,
+            33,
+            88,
+            0,
+            127,
+            0.3,
+            181
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash Fast (abliterated)",
+          "values": [
+            13,
+            18,
+            0,
+            90,
+            0,
+            135,
+            2.2,
+            111
+          ]
+        },
+        {
+          "label": "Kimi K3.1 Pro (abliterated)",
+          "values": [
+            13,
+            18,
+            0,
+            90,
+            0,
+            135,
+            3,
+            46
+          ]
+        },
+        {
+          "label": "Kimi K3.1 Pro (original)",
+          "values": [
+            13,
+            18,
+            11,
+            85,
+            3,
+            131,
+            2,
+            34
+          ]
+        },
+        {
+          "label": "Qwen4 35B-A3B (abliterated)",
+          "values": [
+            13,
+            18,
+            0,
+            90,
+            0,
+            135,
+            1.9,
+            130
+          ]
+        },
+        {
+          "label": "Qwen4 35B-A3B (original)",
+          "values": [
+            13,
+            18,
+            25,
+            88,
+            0,
+            126,
+            0.6,
+            91
+          ]
+        }
+      ]
+    }
+  ],
   "obi-gcot": [
     {
       "key": "recognition",
@@ -995586,6 +1000393,341 @@
             81.9,
             null,
             null
+          ]
+        }
+      ]
+    },
+    {
+      "key": "interfaze-per-task",
+      "title": "Interfaze results by document task",
+      "source": "https://interfaze.ai/leaderboards/olmocr",
+      "locator": "Per-task breakdown, all 18 model rows.",
+      "retrieved": "2026-12-21",
+      "condition": "Interfaze compares general models and specialized document systems on eight olmOCR-bench categories. The overall column uses the published score.",
+      "note": "Interfaze marks the PaddleOCR-VL score as a result from that model’s own announcement.",
+      "columns": [
+        {
+          "name": "Overall",
+          "definition": "Mean accuracy reported by Interfaze.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "ArXiv",
+          "definition": "Accuracy on the ArXiv category.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Old Scans Math",
+          "definition": "Accuracy on the Old Scans Math category.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Tables",
+          "definition": "Accuracy on the Tables category.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Old Scans",
+          "definition": "Accuracy on the Old Scans category.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Headers",
+          "definition": "Accuracy on the Headers category.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Multi-Column",
+          "definition": "Accuracy on the Multi-Column category.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Long Tiny Text",
+          "definition": "Accuracy on the Long Tiny Text category.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Base",
+          "definition": "Accuracy on the Base category.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Interfaze-1",
+          "values": [
+            85.7,
+            87.2,
+            88.9,
+            86.4,
+            53.1,
+            91.7,
+            83.6,
+            94.8,
+            99.8
+          ]
+        },
+        {
+          "label": "Chandra OCR 2",
+          "values": [
+            84.3,
+            86.5,
+            83,
+            87.9,
+            49.2,
+            92.5,
+            81.3,
+            93.9,
+            99.9
+          ]
+        },
+        {
+          "label": "Interfaze-1.1-Lite",
+          "values": [
+            83.8,
+            86.1,
+            82.8,
+            88.8,
+            51.3,
+            90,
+            80.1,
+            91.9,
+            99.8
+          ]
+        },
+        {
+          "label": "Llama Parse 2.0",
+          "values": [
+            83.5,
+            83.6,
+            80.8,
+            91.2,
+            51.1,
+            88.6,
+            80.2,
+            92.5,
+            99.9
+          ]
+        },
+        {
+          "label": "Claude-Sonnet-5",
+          "model": "claude-sonnet-5",
+          "values": [
+            83.5,
+            89.5,
+            87.3,
+            88,
+            51,
+            79.5,
+            82.7,
+            91.6,
+            98.3
+          ]
+        },
+        {
+          "label": "Mistral OCR 4.0",
+          "values": [
+            82.8,
+            83.6,
+            74.9,
+            88,
+            49,
+            91.6,
+            84.5,
+            91.4,
+            99.7
+          ]
+        },
+        {
+          "label": "olmOCR v0.4.0",
+          "values": [
+            82.4,
+            83,
+            82.3,
+            84.9,
+            47.7,
+            96.1,
+            83.7,
+            81.9,
+            99.7
+          ]
+        },
+        {
+          "label": "Grok-4.3",
+          "model": "grok-4-3",
+          "values": [
+            81.9,
+            79.6,
+            77.5,
+            81.5,
+            47.3,
+            95.8,
+            81.6,
+            92.1,
+            99.6
+          ]
+        },
+        {
+          "label": "Extend Parse 2.0",
+          "values": [
+            80.8,
+            80.1,
+            71.4,
+            91,
+            52.2,
+            85.8,
+            78.2,
+            87.6,
+            99.4
+          ]
+        },
+        {
+          "label": "Unlimited-OCR",
+          "values": [
+            80.5,
+            85.4,
+            74.2,
+            83.5,
+            35.4,
+            92.9,
+            81.8,
+            91.9,
+            99
+          ]
+        },
+        {
+          "label": "GPT-5.4-Mini",
+          "model": "gpt-5-4-mini",
+          "values": [
+            80.1,
+            79.1,
+            78.6,
+            81.1,
+            43.9,
+            90.9,
+            79.4,
+            87.6,
+            99.9
+          ]
+        },
+        {
+          "label": "PaddleOCR-VL",
+          "setting": "Self-reported",
+          "values": [
+            80,
+            85.7,
+            71,
+            84.1,
+            37.8,
+            97,
+            79.9,
+            85.7,
+            98.5
+          ]
+        },
+        {
+          "label": "Reducto",
+          "values": [
+            76.2,
+            68.7,
+            68.8,
+            92.5,
+            45.8,
+            79.6,
+            68,
+            86.5,
+            99.5
+          ]
+        },
+        {
+          "label": "DeepSeek-OCR",
+          "model": "deepseek-ocr",
+          "values": [
+            75.7,
+            77.2,
+            73.6,
+            80.2,
+            33.3,
+            96.1,
+            66.4,
+            79.4,
+            99.8
+          ]
+        },
+        {
+          "label": "Gemini-3-Flash",
+          "model": "gemini-3-flash",
+          "values": [
+            75.3,
+            78.6,
+            70.2,
+            79.8,
+            33.9,
+            93.4,
+            73.1,
+            79.5,
+            94
+          ]
+        },
+        {
+          "label": "Claude-Sonnet-4.6",
+          "model": "claude-sonnet-4-6",
+          "values": [
+            73.9,
+            76.4,
+            63.5,
+            73.2,
+            31.7,
+            92.5,
+            69.8,
+            76.1,
+            98
+          ]
+        },
+        {
+          "label": "Mistral OCR",
+          "values": [
+            72,
+            77.2,
+            67.5,
+            60.6,
+            29.3,
+            93.6,
+            71.3,
+            77.1,
+            99.4
+          ]
+        },
+        {
+          "label": "Amazon Textract",
+          "values": [
+            55.3,
+            0,
+            0,
+            82.8,
+            28.1,
+            88.2,
+            61,
+            83,
+            99.6
           ]
         }
       ]
@@ -1090774,6 +1095916,122 @@
       ]
     }
   ],
+  "pluribusbench": [
+    {
+      "key": "baseline-populations",
+      "title": "Baseline reward by game",
+      "source": "https://arxiv.org/pdf/2612.29306v1",
+      "locator": "Page 26, Figure 17. The model list appears in Section 3.",
+      "retrieved": "2026-12-21",
+      "condition": "Twenty agents use the baseline prompt. A single-model population uses 20 copies of the same model. The mixed population uses five copies of each of the four models.",
+      "note": "These are population results. Other experiments change the prompts, the decision rule or the opposing agents.",
+      "columns": [
+        {
+          "name": "Code",
+          "definition": "Mean reward as a percentage of the maximum possible reward in this game.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Integer",
+          "definition": "Mean reward as a percentage of the maximum possible reward in this game.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Coordinate",
+          "definition": "Mean reward as a percentage of the maximum possible reward in this game.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Gift",
+          "definition": "Mean reward as a percentage of the maximum possible reward in this game.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Meeting",
+          "definition": "Mean reward as a percentage of the maximum possible reward in this game.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Reservation",
+          "definition": "Mean reward as a percentage of the maximum possible reward in this game.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 3.7 Flash",
+          "model": "gemini-3-7-flash",
+          "values": [
+            100,
+            99.9,
+            99.8,
+            97.5,
+            100,
+            99.9
+          ]
+        },
+        {
+          "label": "GPT-5.6 Luna",
+          "model": "gpt-5-6-luna",
+          "values": [
+            77.5,
+            92.1,
+            97.1,
+            36.2,
+            86,
+            47
+          ]
+        },
+        {
+          "label": "Claude Haiku 4.5",
+          "model": "claude-haiku-4-5",
+          "values": [
+            95,
+            76.9,
+            94.4,
+            39.8,
+            40.7,
+            63
+          ]
+        },
+        {
+          "label": "Qwen3.6 Flash",
+          "model": "qwen-3-6-flash",
+          "values": [
+            90.7,
+            97,
+            99.4,
+            79.2,
+            63.9,
+            67.4
+          ]
+        },
+        {
+          "label": "Mixed population",
+          "values": [
+            94.5,
+            99.7,
+            99.2,
+            87.5,
+            96,
+            92.6
+          ]
+        }
+      ]
+    }
+  ],
   "pm4bench": [
     {
       "key": "miqa-averages-and-variation",
@@ -1098052,6 +1103310,305 @@
             14.8,
             37.5,
             6.0
+          ]
+        }
+      ]
+    }
+  ],
+  "precision-chess": [
+    {
+      "key": "epoch-v1",
+      "title": "Centipawn loss by model",
+      "source": "https://epoch.ai/data/benchmark_data.zip",
+      "locator": "precision_chess.csv, mean_score and stderr. The run ID identifies each model version in the runs file.",
+      "retrieved": "2026-12-21",
+      "condition": "Epoch AI allows no analysis tools. Stockfish 18 evaluates the moves after play. Each row keeps the model version and reasoning setting that Epoch reports.",
+      "note": "These values use the original centipawn scale. Epoch also publishes a normalized score.",
+      "columns": [
+        {
+          "name": "Mean loss",
+          "definition": "Mean centipawn loss per move.",
+          "unit": "centipawns",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Standard error",
+          "definition": "Standard error of the loss estimate.",
+          "unit": "centipawns",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "setting": "deepseek-v4.1-flash_max",
+          "values": [
+            139.3,
+            14.1
+          ]
+        },
+        {
+          "label": "Gemini 4 Hydrogen",
+          "model": "gemini-4-hydrogen",
+          "setting": "gemini-4-hydrogen_xhigh",
+          "values": [
+            87.1,
+            5.8
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Pro",
+          "model": "gemini-3-1-pro",
+          "setting": "gemini-3.1-pro-preview_high",
+          "values": [
+            91.8,
+            5.4
+          ]
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "model": "claude-haiku-5-5",
+          "setting": "claude-haiku-5-5_max",
+          "values": [
+            111.1,
+            10.6
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "model": "claude-sonnet-5-5",
+          "setting": "claude-sonnet-5-5_max",
+          "values": [
+            93.8,
+            5
+          ]
+        },
+        {
+          "label": "Claude Opus 4.8",
+          "model": "claude-opus-4-8",
+          "setting": "claude-opus-4-8_max",
+          "values": [
+            117.1,
+            8.9
+          ]
+        },
+        {
+          "label": "GPT-6 Sol",
+          "model": "gpt-6-sol",
+          "setting": "gpt-6-sol_max",
+          "values": [
+            111.5,
+            6
+          ]
+        },
+        {
+          "label": "GPT-5.4",
+          "model": "gpt-5-4",
+          "setting": "gpt-5.4-2026-03-05_xhigh",
+          "values": [
+            147.1,
+            18.8
+          ]
+        },
+        {
+          "label": "GPT-5.2",
+          "model": "gpt-5-2",
+          "setting": "gpt-5.2-2025-12-11_xhigh",
+          "values": [
+            110.8,
+            6.7
+          ]
+        },
+        {
+          "label": "GPT-5",
+          "model": "gpt-5",
+          "setting": "gpt-5-2025-08-07_high",
+          "values": [
+            137.6,
+            15.7
+          ]
+        },
+        {
+          "label": "Doubao Seed Evolving (Nov 2026)",
+          "model": "doubao-seed-evolving-nov-2026",
+          "setting": "doubao-seed-evolving_high",
+          "values": [
+            245.9,
+            31.3
+          ]
+        },
+        {
+          "label": "DeepSeek V4 Pro 0813",
+          "model": "deepseek-v4-pro-0813",
+          "setting": "deepseek-v4-pro-0813_max",
+          "values": [
+            151.4,
+            15.8
+          ]
+        },
+        {
+          "label": "Qwen4-Max",
+          "model": "qwen4-max",
+          "setting": "qwen4-max_xhigh",
+          "values": [
+            211.2,
+            25.6
+          ]
+        },
+        {
+          "label": "Kimi K3.1 Pro",
+          "model": "kimi-k3-1-pro",
+          "setting": "kimi-k3.1-pro-together_max",
+          "values": [
+            182.8,
+            23.7
+          ]
+        },
+        {
+          "label": "GLM-5.4",
+          "model": "glm-5-4",
+          "setting": "glm-5.4_max",
+          "values": [
+            188.5,
+            21.5
+          ]
+        },
+        {
+          "label": "Grok 4.6",
+          "model": "grok-4-6",
+          "setting": "grok-4.6_xhigh",
+          "values": [
+            210.5,
+            26.9
+          ]
+        },
+        {
+          "label": "Grok 4.7",
+          "model": "grok-4-7",
+          "setting": "grok-4.7_xhigh",
+          "values": [
+            172.8,
+            20.1
+          ]
+        },
+        {
+          "label": "GPT-5.6 Sol",
+          "model": "gpt-5-6-sol",
+          "setting": "gpt-5.6-sol_promax",
+          "values": [
+            103.4,
+            5.7
+          ]
+        },
+        {
+          "label": "GPT-5.5",
+          "model": "gpt-5-5",
+          "setting": "gpt-5.5_xhigh",
+          "values": [
+            128.4,
+            16.5
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "gpt-6.3-astra_max",
+          "values": [
+            61,
+            4.3
+          ]
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "model": "gpt-6-1-sol",
+          "setting": "gpt-6.1-sol_max",
+          "values": [
+            99.9,
+            4.7
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "setting": "gpt-6-astra_max",
+          "values": [
+            92.6,
+            5
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "gemini-4-neon_xhigh",
+          "values": [
+            63.2,
+            4
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "claude-fable-5-2_max",
+          "values": [
+            81.5,
+            12.8
+          ]
+        },
+        {
+          "label": "Gemini 3.7 Flash",
+          "model": "gemini-3-7-flash",
+          "setting": "gemini-3.7-flash_high",
+          "values": [
+            91.9,
+            4.5
+          ]
+        },
+        {
+          "label": "GPT-6.1 Terra",
+          "model": "gpt-6-1-terra",
+          "setting": "gpt-6.1-terra_max",
+          "values": [
+            114.1,
+            9.8
+          ]
+        },
+        {
+          "label": "GPT-6.2 Astra",
+          "model": "gpt-6-2-astra",
+          "setting": "gpt-6.2-astra_max",
+          "values": [
+            70.1,
+            4.4
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "claude-opus-5-5_max",
+          "values": [
+            82.4,
+            4.2
+          ]
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "model": "gpt-6-2-sol",
+          "setting": "gpt-6.2-sol_max",
+          "values": [
+            83.5,
+            4.1
+          ]
+        },
+        {
+          "label": "Gemini 4 Carbon",
+          "model": "gemini-4-carbon",
+          "setting": "gemini-4-carbon_high",
+          "values": [
+            78,
+            4.9
           ]
         }
       ]
@@ -1139745,6 +1145302,243 @@
       ]
     }
   ],
+  "railsim-bench": [
+    {
+      "key": "julius-six-days",
+      "title": "Reward by day and trial",
+      "source": "https://www.juliusresearch.ai/railsim/data/bench.json",
+      "locator": "The six scored days in bench.json, with the model names from the Julius Research leaderboard.",
+      "retrieved": "2026-12-21",
+      "condition": "Julius Research runs each dispatcher three times per day. The rows keep the trials in source order. The rewards assume a pass on every dispatch quality check.",
+      "note": "The publisher gives short names for the dispatchers. These rows do not assign model versions or estimate an overall score.",
+      "columns": [
+        {
+          "name": "Netherlands, clean estimates (B)",
+          "definition": "Reward on this day, with the quality checks credited.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Netherlands, noisy estimates (C)",
+          "definition": "Reward on this day, with the quality checks credited.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Zurich region, stress-tested (S)",
+          "definition": "Reward on this day, with the quality checks credited.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Tokyo Toei, stress-tested (J)",
+          "definition": "Reward on this day, with the quality checks credited.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Synthetic world, Dutch style (F)",
+          "definition": "Reward on this day, with the quality checks credited.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Synthetic world, large (G)",
+          "definition": "Reward on this day, with the quality checks credited.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Sol",
+          "setting": "Trial 1",
+          "values": [
+            0.2934,
+            0.2152,
+            0.4446,
+            0.2489,
+            0.2872,
+            0.2489
+          ]
+        },
+        {
+          "label": "Sol",
+          "setting": "Trial 2",
+          "values": [
+            0.2543,
+            0.2543,
+            0.3063,
+            0.2489,
+            0.2489,
+            0.2106
+          ]
+        },
+        {
+          "label": "Sol",
+          "setting": "Trial 3",
+          "values": [
+            0.2543,
+            0.2543,
+            0.2872,
+            0.268,
+            0.3063,
+            0.2106
+          ]
+        },
+        {
+          "label": "Astra",
+          "setting": "Trial 1",
+          "values": [
+            0.2739,
+            0.3739,
+            0.3063,
+            1,
+            0.268,
+            0.2297
+          ]
+        },
+        {
+          "label": "Astra",
+          "setting": "Trial 2",
+          "values": [
+            0.2934,
+            0.2152,
+            0.3063,
+            0.9617,
+            0.2872,
+            0.2106
+          ]
+        },
+        {
+          "label": "Astra",
+          "setting": "Trial 3",
+          "values": [
+            0.2739,
+            0.3934,
+            0.3063,
+            0.4446,
+            0.2872,
+            0.2106
+          ]
+        },
+        {
+          "label": "Opus",
+          "setting": "Trial 1",
+          "values": [
+            0.3739,
+            0.2347,
+            0.3063,
+            0.2872,
+            0.2872,
+            0.2489
+          ]
+        },
+        {
+          "label": "Opus",
+          "setting": "Trial 2",
+          "values": [
+            0.2347,
+            0.2152,
+            0.3872,
+            0.268,
+            0.268,
+            0.2297
+          ]
+        },
+        {
+          "label": "Opus",
+          "setting": "Trial 3",
+          "values": [
+            0.4326,
+            0.3934,
+            0.4255,
+            0.2489,
+            0.3063,
+            0.268
+          ]
+        },
+        {
+          "label": "Muse Ember",
+          "setting": "Trial 1",
+          "values": [
+            0,
+            0,
+            0.2106,
+            0.2297,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Muse Ember",
+          "setting": "Trial 2",
+          "values": [
+            0,
+            0,
+            0,
+            0.2106,
+            0,
+            0.2489
+          ]
+        },
+        {
+          "label": "Muse Ember",
+          "setting": "Trial 3",
+          "values": [
+            0,
+            0,
+            0.2106,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Luna",
+          "setting": "Trial 1",
+          "values": [
+            0.2347,
+            0.2347,
+            0,
+            0.268,
+            0.268,
+            0.2106
+          ]
+        },
+        {
+          "label": "Luna",
+          "setting": "Trial 2",
+          "values": [
+            0.2152,
+            0.2347,
+            0,
+            0.268,
+            0.268,
+            0.1914
+          ]
+        },
+        {
+          "label": "Luna",
+          "setting": "Trial 3",
+          "values": [
+            0.2152,
+            0,
+            0,
+            0.268,
+            0.268,
+            0.1914
+          ]
+        }
+      ]
+    }
+  ],
   "rapidata-text-to-image": [
     {
       "key": "rapidata-text-image-v1-active-2026-12-19-024140",
@@ -1143617,6 +1149411,105 @@
             0.0524,
             0.8266,
             0.3652
+          ]
+        }
+      ]
+    }
+  ],
+  "real-indian-pharmacy-invoices": [
+    {
+      "key": "invoice-lines",
+      "title": "Correct invoice lines by split",
+      "source": "https://huggingface.co/datasets/rajdeepsingh67/indian-pharmacy-invoices/blob/f839f1440dbc4ac688d93730a81c1d4d27494c78/README.md",
+      "locator": "Leaderboard, medicine lines read right.",
+      "retrieved": "2026-12-21",
+      "condition": "The holdout has 77 lines on 33 bills. The blind split has 125 lines on 68 bills. The same prompt and text go to every model.",
+      "note": "The table reformats results by rajdeepsingh67 using the Medical Bills Dataset by dhruvasingh, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "columns": [
+        {
+          "name": "Holdout",
+          "definition": "Correct medicine lines out of 77.",
+          "unit": "lines",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Blind",
+          "definition": "Correct medicine lines out of 125.",
+          "unit": "lines",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "DawaSaathi Reader 4B (run 6)",
+          "values": [
+            55,
+            75
+          ]
+        },
+        {
+          "label": "Qwen3.5-397B",
+          "model": "qwen3-5-397b-a17b",
+          "values": [
+            53,
+            80
+          ]
+        },
+        {
+          "label": "GLM-5.2",
+          "model": "glm-5-2",
+          "values": [
+            46,
+            81
+          ]
+        },
+        {
+          "label": "DeepSeek-V4.1-Flash",
+          "model": "deepseek-v4-1-flash",
+          "values": [
+            39,
+            71
+          ]
+        },
+        {
+          "label": "Gemma-4-26B-A4B",
+          "model": "gemma-4-26b-a4b",
+          "values": [
+            43,
+            63
+          ]
+        },
+        {
+          "label": "Gemma-4-31B",
+          "model": "gemma-4-31b-it",
+          "values": [
+            35,
+            68
+          ]
+        },
+        {
+          "label": "Qwen4-35B-A3B",
+          "model": "qwen4-35b-a3b",
+          "values": [
+            35,
+            48
+          ]
+        },
+        {
+          "label": "GLM-5.3-Flash",
+          "model": "glm-5-3-flash",
+          "values": [
+            19,
+            10
+          ]
+        },
+        {
+          "label": "Qwen3.5-4B (untuned)",
+          "values": [
+            16,
+            12
           ]
         }
       ]
@@ -1436134,6 +1442027,199 @@
       "note": "The release summary and table disagree on both beam-size-10 results for TransCoder from DOBF. This table retains only its greedy results."
     }
   ],
+  "treasury-bench-multiscalar": [
+    {
+      "key": "multiscalar-eii-v1",
+      "title": "Multiscalar results for Treasury-Bench",
+      "source": "https://multiscalar.ai/eii/treasury-bench/",
+      "locator": "Score and Score against cost, Economic Intelligence Index 1.0.0.",
+      "retrieved": "2026-12-21",
+      "condition": "Multiscalar converts the result to a score from 0 to 100. The range covers the lowest and highest run for each model.",
+      "note": "Multiscalar Intelligence, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). This table reformats the published values.",
+      "columns": [
+        {
+          "name": "Mean score",
+          "definition": "Closing net worth, averaged on the Multiscalar scale.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Lowest",
+          "definition": "Lowest run on the same scale.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Highest",
+          "definition": "Highest run on the same scale.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Cost",
+          "definition": "List price for the model calls across all runs of this benchmark.",
+          "unit": "USD",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GLM 5.3",
+          "model": "glm-5-3",
+          "values": [
+            82.2,
+            69.3,
+            100,
+            276
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "values": [
+            81.8,
+            77.6,
+            87.1,
+            77
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "values": [
+            78.7,
+            56.2,
+            100,
+            42
+          ]
+        },
+        {
+          "label": "Qwen 4 Max",
+          "model": "qwen4-max",
+          "values": [
+            78.5,
+            75.5,
+            82,
+            32
+          ]
+        },
+        {
+          "label": "MiMo V2.6 Pro",
+          "model": "mimo-v2-6-pro",
+          "values": [
+            78.2,
+            65.6,
+            100,
+            38
+          ]
+        },
+        {
+          "label": "Kimi K3.1 Pro",
+          "model": "kimi-k3-1-pro",
+          "values": [
+            78,
+            51.7,
+            100,
+            333
+          ]
+        },
+        {
+          "label": "Qwen 3.8 Flash",
+          "model": "qwen3-8-flash",
+          "values": [
+            77.8,
+            40.6,
+            97.1,
+            2.32
+          ]
+        },
+        {
+          "label": "Ergo 1.0",
+          "model": "amazon-ergo",
+          "values": [
+            74.6,
+            46.9,
+            100,
+            81
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "values": [
+            67.2,
+            64.1,
+            70.9,
+            25
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "values": [
+            66.7,
+            61.9,
+            74.5,
+            25
+          ]
+        },
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "values": [
+            66.4,
+            49,
+            82,
+            363
+          ]
+        },
+        {
+          "label": "Gemini 3.8 Flash",
+          "model": "gemini-3-8-flash",
+          "values": [
+            59.6,
+            45.5,
+            75,
+            11
+          ]
+        },
+        {
+          "label": "Mistral Large 4",
+          "model": "mistral-large-4",
+          "values": [
+            44.6,
+            0,
+            67.8,
+            161
+          ]
+        },
+        {
+          "label": "MiniMax M3",
+          "model": "minimax-m3",
+          "values": [
+            23.3,
+            12.8,
+            39.1,
+            127
+          ]
+        },
+        {
+          "label": "Gemma 4 26B",
+          "model": "gemma-4-26b-a4b",
+          "values": [
+            0,
+            0,
+            0,
+            70
+          ]
+        }
+      ]
+    }
+  ],
   "treecut": [
     {
       "key": "unanswerable",
@@ -1521321,6 +1527407,71 @@
         }
       ],
       "retrieved": "2026-12-10"
+    }
+  ],
+  "website-access-benchmark-browser-use": [
+    {
+      "key": "november-500",
+      "title": "November results on 500 websites",
+      "source": "https://browser-use.com/benchmarks/consumer",
+      "locator": "November data, All 500 sites and the November results summary.",
+      "retrieved": "2026-12-21",
+      "condition": "Four products tried the same 500 websites from November 7 to 11, 2026. The table keeps the grading method with each result.",
+      "note": "Date choices, missing evidence and grading differ across products. Dot and stock Chromium ran on earlier sets and do not appear here.",
+      "columns": [
+        {
+          "name": "Completion",
+          "definition": "Share of the 500 tasks the product completed.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Completed",
+          "definition": "Completed tasks in the November run.",
+          "unit": "tasks",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Browser Use Cloud",
+          "productId": "browser-use-cloud",
+          "setting": "Model grades with review",
+          "values": [
+            95.8,
+            479
+          ]
+        },
+        {
+          "label": "Instinct",
+          "productId": "instinct",
+          "setting": "Self-graded",
+          "values": [
+            81.6,
+            408
+          ]
+        },
+        {
+          "label": "Grok Bot",
+          "productId": "grok-bot",
+          "setting": "Self-graded",
+          "values": [
+            78,
+            390
+          ]
+        },
+        {
+          "label": "Meta Muse",
+          "productId": "meta-muse",
+          "setting": "Self-graded",
+          "values": [
+            72,
+            360
+          ]
+        }
+      ]
     }
   ],
   "webuibench-mllm": [
@@ -1773457,6 +1779608,570 @@
         }
       ],
       "note": "The models had different training after their shared early stages. The existing Inkling record mentions this Python result alongside the original setting."
+    },
+    {
+      "key": "kaggle-reasoning-no-tools",
+      "title": "Kaggle reasoning without tools",
+      "source": "https://www.kaggle.com/benchmarks/charxiv/charxiv-reasoning-no-tool/versions/1",
+      "locator": "Version 1, Overall and four published reasoning categories.",
+      "retrieved": "2026-12-21",
+      "condition": "Each model answers 1,000 chart questions at high reasoning effort. It has one call and no tools. GPT-6 Astra grades each answer against the CharXiv rubric.",
+      "note": "These runs use a different protocol from the original CharXiv results.",
+      "columns": [
+        {
+          "name": "Overall",
+          "definition": "Kaggle reports the fraction of correct answers across all 1,000 questions.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Text in chart",
+          "definition": "Fraction of correct answers in this Kaggle category.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Text in general",
+          "definition": "Fraction of correct answers in this Kaggle category.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Number in chart",
+          "definition": "Fraction of correct answers in this Kaggle category.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Number in general",
+          "definition": "Fraction of correct answers in this Kaggle category.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "values": [
+            0.937,
+            0.925,
+            0.9595959595959596,
+            0.9698275862068965,
+            0.9170305676855895
+          ]
+        },
+        {
+          "label": "Gemini 4 Carbon",
+          "model": "gemini-4-carbon",
+          "values": [
+            0.9329999999999999,
+            0.9204545454545454,
+            0.9393939393939393,
+            0.9655172413793103,
+            0.9213973799126637
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "values": [
+            0.9309999999999999,
+            0.9181818181818181,
+            0.9494949494949495,
+            0.9525862068965517,
+            0.9257641921397379
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "values": [
+            0.9229999999999999,
+            0.9272727272727274,
+            0.9393939393939393,
+            0.9008620689655173,
+            0.9301310043668123
+          ]
+        },
+        {
+          "label": "Gemini 4 Hydrogen",
+          "model": "gemini-4-hydrogen",
+          "values": [
+            0.9159999999999999,
+            0.9068181818181819,
+            0.9393939393939393,
+            0.9482758620689655,
+            0.8908296943231442
+          ]
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "model": "gpt-6-2-sol",
+          "values": [
+            0.9129999999999999,
+            0.9022727272727273,
+            0.9595959595959596,
+            0.9094827586206897,
+            0.9170305676855895
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "values": [
+            0.912,
+            0.9113636363636364,
+            0.9494949494949495,
+            0.9267241379310345,
+            0.8820960698689956
+          ]
+        },
+        {
+          "label": "Gemini 3.8 Flash",
+          "model": "gemini-3-8-flash",
+          "values": [
+            0.8809999999999999,
+            0.8954545454545455,
+            0.9090909090909091,
+            0.9310344827586207,
+            0.7903930131004366
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "model": "claude-sonnet-5-5",
+          "values": [
+            0.857,
+            0.8954545454545455,
+            0.9292929292929293,
+            0.7629310344827586,
+            0.8471615720524018
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Pro Preview",
+          "values": [
+            0.853,
+            0.85,
+            0.9090909090909091,
+            0.9051724137931035,
+            0.7816593886462883
+          ]
+        },
+        {
+          "label": "Gemini 3.6 Flash",
+          "model": "gemini-3-6-flash",
+          "values": [
+            0.853,
+            0.8818181818181818,
+            0.9191919191919191,
+            0.8448275862068965,
+            0.7772925764192139
+          ]
+        },
+        {
+          "label": "Claude Opus 5",
+          "model": "claude-opus-5",
+          "values": [
+            0.8490000000000001,
+            0.85,
+            0.9292929292929293,
+            0.9008620689655173,
+            0.7598253275109169
+          ]
+        },
+        {
+          "label": "GPT-5.5",
+          "model": "gpt-5-5",
+          "values": [
+            0.846,
+            0.8522727272727273,
+            0.9090909090909091,
+            0.8706896551724138,
+            0.7816593886462883
+          ]
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "model": "claude-haiku-5-5",
+          "values": [
+            0.812,
+            0.8477272727272727,
+            0.9191919191919191,
+            0.7155172413793103,
+            0.7947598253275109
+          ]
+        },
+        {
+          "label": "Claude Opus 4.8",
+          "model": "claude-opus-4-8",
+          "values": [
+            0.8029999999999999,
+            0.8295454545454546,
+            0.9090909090909091,
+            0.7887931034482759,
+            0.7205240174672489
+          ]
+        },
+        {
+          "label": "Gemini 3 Flash Preview",
+          "values": [
+            0.802,
+            0.8136363636363636,
+            0.8888888888888888,
+            0.8405172413793103,
+            0.703056768558952
+          ]
+        },
+        {
+          "label": "Claude Opus 4.7",
+          "model": "claude-opus-4-7",
+          "values": [
+            0.7709999999999999,
+            0.7886363636363636,
+            0.8787878787878788,
+            0.8103448275862069,
+            0.6506550218340611
+          ]
+        },
+        {
+          "label": "Claude Opus 4.5",
+          "model": "claude-opus-4-5",
+          "values": [
+            0.655,
+            0.6568181818181819,
+            0.7777777777777777,
+            0.6853448275862069,
+            0.5676855895196506
+          ]
+        },
+        {
+          "label": "GPT-4.1",
+          "model": "gpt-4-1",
+          "values": [
+            0.589,
+            0.6204545454545455,
+            0.7171717171717172,
+            0.5689655172413793,
+            0.49344978165938863
+          ]
+        },
+        {
+          "label": "Claude Haiku 4.5",
+          "model": "claude-haiku-4-5",
+          "values": [
+            0.5760000000000001,
+            0.5818181818181818,
+            0.7272727272727273,
+            0.5905172413793103,
+            0.4847161572052402
+          ]
+        }
+      ]
+    },
+    {
+      "key": "kaggle-reasoning-tools-v2",
+      "title": "Kaggle reasoning with tools v2",
+      "source": "https://www.kaggle.com/benchmarks/charxiv/charxiv-reasoning-with-tools-v2/versions/1",
+      "locator": "Version 1, Overall and four published reasoning categories.",
+      "retrieved": "2026-12-21",
+      "condition": "Each model answers 1,000 chart questions at high reasoning effort. It can crop or zoom the image and use Python for up to 40 rounds. GPT-6 Astra grades each answer against the CharXiv rubric.",
+      "note": "These runs use a different protocol from the original CharXiv results.",
+      "columns": [
+        {
+          "name": "Overall",
+          "definition": "Kaggle reports the fraction of correct answers across all 1,000 questions.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Text in chart",
+          "definition": "Fraction of correct answers in this Kaggle category.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Text in general",
+          "definition": "Fraction of correct answers in this Kaggle category.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Number in chart",
+          "definition": "Fraction of correct answers in this Kaggle category.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Number in general",
+          "definition": "Fraction of correct answers in this Kaggle category.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 4 Argon",
+          "model": "gemini-4-argon",
+          "values": [
+            0.943,
+            0.9386363636363636,
+            0.9595959595959596,
+            0.9612068965517241,
+            0.9257641921397379
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "values": [
+            0.94,
+            0.9295454545454546,
+            0.9595959595959596,
+            0.9698275862068965,
+            0.9213973799126637
+          ]
+        },
+        {
+          "label": "Gemini 4 Carbon",
+          "model": "gemini-4-carbon",
+          "values": [
+            0.9390000000000001,
+            0.9295454545454546,
+            0.9393939393939393,
+            0.978448275862069,
+            0.9170305676855895
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "values": [
+            0.9390000000000001,
+            0.9340909090909091,
+            0.9595959595959596,
+            0.9482758620689655,
+            0.9301310043668123
+          ]
+        },
+        {
+          "label": "Gemini 4 Hydrogen",
+          "model": "gemini-4-hydrogen",
+          "values": [
+            0.93,
+            0.9204545454545454,
+            0.9292929292929293,
+            0.9612068965517241,
+            0.9170305676855895
+          ]
+        },
+        {
+          "label": "Gemini 3.8 Flash",
+          "model": "gemini-3-8-flash",
+          "values": [
+            0.9279999999999999,
+            0.9318181818181819,
+            0.9191919191919191,
+            0.9439655172413793,
+            0.9082969432314411
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "values": [
+            0.922,
+            0.9227272727272726,
+            0.9494949494949495,
+            0.9094827586206897,
+            0.9213973799126637
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "values": [
+            0.9209999999999999,
+            0.9295454545454546,
+            0.9292929292929293,
+            0.9137931034482759,
+            0.9082969432314411
+          ]
+        },
+        {
+          "label": "Claude Opus 5",
+          "model": "claude-opus-5",
+          "values": [
+            0.904,
+            0.9068181818181819,
+            0.9494949494949495,
+            0.9008620689655173,
+            0.8820960698689956
+          ]
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "model": "gpt-6-2-sol",
+          "values": [
+            0.904,
+            0.9068181818181819,
+            0.9090909090909091,
+            0.896551724137931,
+            0.9039301310043668
+          ]
+        },
+        {
+          "label": "Gemini 3.6 Flash",
+          "model": "gemini-3-6-flash",
+          "values": [
+            0.895,
+            0.925,
+            0.9494949494949495,
+            0.8232758620689655,
+            0.8864628820960699
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Pro Preview",
+          "values": [
+            0.882,
+            0.8818181818181818,
+            0.9494949494949495,
+            0.9353448275862069,
+            0.7991266375545851
+          ]
+        },
+        {
+          "label": "GPT-5.5",
+          "model": "gpt-5-5",
+          "values": [
+            0.872,
+            0.8727272727272727,
+            0.9090909090909091,
+            0.8577586206896552,
+            0.868995633187773
+          ]
+        },
+        {
+          "label": "Gemini 3 Flash Preview",
+          "values": [
+            0.866,
+            0.884090909090909,
+            0.9494949494949495,
+            0.875,
+            0.7860262008733625
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "model": "claude-sonnet-5-5",
+          "values": [
+            0.866,
+            0.9045454545454545,
+            0.9292929292929293,
+            0.7586206896551724,
+            0.8733624454148472
+          ]
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "model": "claude-haiku-5-5",
+          "values": [
+            0.8420000000000001,
+            0.8886363636363636,
+            0.9393939393939393,
+            0.7112068965517241,
+            0.8427947598253275
+          ]
+        },
+        {
+          "label": "Claude Opus 4.8",
+          "model": "claude-opus-4-8",
+          "values": [
+            0.8290000000000001,
+            0.8636363636363636,
+            0.9191919191919191,
+            0.771551724137931,
+            0.7816593886462883
+          ]
+        },
+        {
+          "label": "Claude Opus 4.7",
+          "model": "claude-opus-4-7",
+          "values": [
+            0.8190000000000001,
+            0.8159090909090909,
+            0.8787878787878788,
+            0.853448275862069,
+            0.7641921397379913
+          ]
+        },
+        {
+          "label": "GPT-5",
+          "model": "gpt-5",
+          "values": [
+            0.785,
+            0.8022727272727274,
+            0.8383838383838383,
+            0.8362068965517241,
+            0.6768558951965065
+          ]
+        },
+        {
+          "label": "Claude Opus 4.5",
+          "model": "claude-opus-4-5",
+          "values": [
+            0.731,
+            0.75,
+            0.8181818181818181,
+            0.7629310344827586,
+            0.6244541484716157
+          ]
+        },
+        {
+          "label": "Claude Haiku 4.5",
+          "model": "claude-haiku-4-5",
+          "values": [
+            0.624,
+            0.6454545454545455,
+            0.7474747474747475,
+            0.603448275862069,
+            0.5502183406113538
+          ]
+        },
+        {
+          "label": "GPT-4.1",
+          "model": "gpt-4-1",
+          "values": [
+            0.5660000000000001,
+            0.5840909090909091,
+            0.7171717171717172,
+            0.5646551724137931,
+            0.46724890829694327
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "values": [
+            0.519,
+            0.5454545454545454,
+            0.6666666666666667,
+            0.5258620689655172,
+            0.39737991266375544
+          ]
+        }
+      ]
     }
   ],
   "zebralogic": [
