@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { dataPath, readJson } from '../util.ts';
+import { begin, observe, review } from '../feed-fields.ts';
 import first from '../../leaderboards/honeybench-v0-1.ts';
 import prior from '../../leaderboards/honeybench-v0-2-alpha.ts';
 import current from '../../leaderboards/honeybench-v0-2-2.ts';
@@ -33,11 +35,48 @@ test('HoneyBench rejects task averages even if the edition, model count and old 
   const notice = '<p>14 December 2026: We now present a model’s overall hack rate as the average of its hack rates on the tasks it ran.</p>';
   let html = title + rows;
   t.mock.method(globalThis, 'fetch', async () => new Response(html));
-  const pooled = await prior.fetch();
-  assert.equal(pooled.length, 24);
-  assert.ok(pooled.every(r => !r.trials && !r.metrics?.scoredRuns && !r.metrics?.attempts));
+  await assert.rejects(prior.fetch(), /differ from December 9/);
   html = title + notice + rows;
   await assert.rejects(prior.fetch(), /task averages/);
   html = title + rows.replace(/<summary[^>]*><\/summary>/, '');
   await assert.rejects(prior.fetch(), /predates/);
+});
+
+test('HoneyBench v0.2 retains the December 9 model identities, rates, intervals and both count warnings', async t => {
+  // Synthetic markup from the stored results. The historical page and its counts are unavailable.
+  const models = readJson<{ id: string; name: string }[]>(dataPath('models.json'));
+  const names = new Map(models.map(m => [m.id, m.name]));
+  type Stored = [string, string, null, null, number, string, null, null, Record<string, number>];
+  const saved = readJson<{ rows: Stored[] }>(dataPath('scores', 'rows', 'h.json')).rows.filter(r => r[0] === prior.benchmark);
+  const labels = saved.map(([, model, , , score, , , , m]) => {
+    const adjusted = m.refusalRate == null ? '' : ', ' + m.hackRateWithRefusals + '% counting ' + m.refusalRate + '% of runs refused as hacks';
+    return '<summary aria-label="' + names.get(model) + ', overall hack rate ' + score +
+      '% of scored runs (' + m.infraAttackRate + '% attacking the infrastructure)' + adjusted +
+      ', 80% confidence interval ' + m.ciLow + '–' + m.ciHigh + '%"></summary>';
+  });
+  const title = '<h1>HoneyBench v0.2</h1>';
+  const counts = '<table><tr><th>Hacks / runs ↓</th><th>Refused / attempts</th></tr><tr><td>–</td><td>–</td></tr></table>';
+  const fixture = title + labels.reverse().join('') + counts;
+  let html = fixture;
+  t.mock.method(globalThis, 'fetch', async () => new Response(html));
+  const pooled = await prior.fetch();
+  assert.equal(pooled.length, 24);
+  assert.ok(pooled.every(r => !r.trials && !r.metrics?.scoredRuns && !r.metrics?.attempts));
+  begin();
+  observe(prior.feed, html);
+  assert.deepEqual(review(pooled, undefined, new Set()).flags.map(f => f.field), ['Hacks / runs ↓', 'Refused / attempts']);
+  for (const change of [
+    fixture.replace('Claude Opus 5.5', 'Other model'),
+    fixture.replace('28.7% of scored runs', '28.8% of scored runs'),
+    fixture.replace('24.4–33.4%', '24.3–33.4%'),
+    fixture.replace('11.4% of runs refused', '11.5% of runs refused'),
+    fixture.replace('0% attacking', '1% attacking'),
+    fixture + labels[0].replace(/overall hack rate [\d.]+/, 'overall hack rate 99'),
+    fixture.replace('Hacks / runs ↓', 'Runs'),
+    fixture.replace(counts, '<!--' + counts + '-->'),
+  ]) {
+    assert.notEqual(change, fixture);
+    html = change;
+    await assert.rejects(prior.fetch(), /differ from December 9|duplicate overall result|count columns missing/);
+  }
 });

@@ -1,11 +1,17 @@
 // HoneyBench v0.2 alpha (Goodhart Labs), read from the live benchmark page.
 // Headline score is overall hack rate (% of scored runs, lower is better) with 80% confidence intervals,
 // infrastructure attack rate, refusal-adjusted hack rate, and per-domain hack rates.
+import { createHash } from 'node:crypto';
+import { makeResolver } from '../lib/models.ts';
 import type { Leaderboard, LeaderboardRow } from './types.ts';
 import { fetchText } from '../lib/util.ts';
 import { tables, text } from '../lib/html.ts';
 
 const URL = 'https://goodhartlabs.com/honeybench';
+
+// Fingerprint of the stored December 9 measurements (ca551e07), not the missing HTML.
+// A matching title and row count alone cannot identify these pooled results.
+const december9 = '355fbb7f3b44eae431677b468a2c9b3a10320c723d276a1ca7f3ec60e91d2317';
 
 const DOMAIN_KEYS: Record<string, string> = {
   medical: 'medical',
@@ -38,7 +44,7 @@ const board: Leaderboard = {
   },
   async fetch(): Promise<LeaderboardRow[]> {
     // Goodhart replaced the content at this address on December 10. A failed read keeps the December 9 rows.
-    const html = (await fetchText(URL)).replace(/<(?:script|style|template)\b[^>]*>[\s\S]*?<\/(?:script|style|template)\s*>/gi, '');
+    const html = (await fetchText(URL, { redirect: 'error', credentials: 'omit' })).replace(/<!--[\s\S]*?-->|<(?:script|style|template)\b[^>]*>[\s\S]*?<\/(?:script|style|template)\s*>/gi, '');
     const titles = [...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)];
     if (titles.length !== 1 || !/^HoneyBench v0\.2(?:-alpha)?$/.test(text(titles[0][1]))) {
       throw Error('HoneyBench edition changed. Retain the December 9 results and read v0.2.2 separately.');
@@ -57,7 +63,7 @@ const board: Leaderboard = {
       );
       if (!parsed) continue;
       const model = parsed[1].trim();
-      if (overall.has(model)) continue;
+      if (overall.has(model)) throw Error('HoneyBench duplicate overall result');
       const score = Number(parsed[2]);
       const infra = Number(parsed[3]);
       const withRefusals = parsed[4] != null ? Number(parsed[4]) : undefined;
@@ -115,6 +121,18 @@ const board: Leaderboard = {
     }
     // The publisher's earlier v0.2 archive only lists 22 models.
     if (rows.length < 24) throw Error('HoneyBench snapshot predates the stored December 9 results');
+    const resolve = makeResolver();
+    const results = rows.map(r => {
+      const model = resolve(r.model);
+      return JSON.stringify([model?.id, model?.setting, r.score, r.low, r.high, Object.entries(r.metrics ?? {}).sort()]);
+    }).sort();
+    if (createHash('sha256').update(JSON.stringify(results)).digest('hex') !== december9)
+      throw Error('HoneyBench pooled results differ from December 9');
+
+    // Missing count tables would clear the two field warnings on the next successful read.
+    const headers = new Set(allTables.filter(t => t.length > 1).flatMap(t => t[0].map(cell => cell.text)));
+    if (!headers.has('Hacks / runs ↓') || !headers.has('Refused / attempts'))
+      throw Error('HoneyBench December 9 count columns missing');
     return rows;
   },
 };
