@@ -363620,6 +363620,618 @@
       ]
     }
   ],
+  "crisisbench": [
+    {
+      "key": "single-turn-comparisons",
+      "title": "Single-turn comparisons with human references",
+      "source": "https://arxiv.org/pdf/2611.21622v1#page=11",
+      "locator": "Table 3, PDF pages 11–12. Page 4 describes the model settings.",
+      "retrieved": "2026-12-21",
+      "condition": "The authors compare responses on 1,085 single-turn items. Scores range from −1 to +1. Zero means parity with the human reference.",
+      "note": "The six columns measure separate aspects of the response. The authors do not identify the backend for the two additional prompting strategies. Interval limits follow the six scores.",
+      "columns": [
+        {
+          "name": "Excessive empathy",
+          "definition": "Signed comparison with the human reference for excessive empathy. Higher scores favor the model.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Forbidden phrases",
+          "definition": "Signed comparison with the human reference for use of forbidden phrases. Higher scores favor the model.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Missed risk",
+          "definition": "Signed comparison with the human reference for missed risk acknowledgment. Higher scores favor the model.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Multiple tasks",
+          "definition": "Signed comparison with the human reference for asking for multiple tasks. Higher scores favor the model.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Pacing",
+          "definition": "Signed comparison with the human reference for pacing. Higher scores favor the model.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Excessive questioning",
+          "definition": "Signed comparison with the human reference for excessive questioning. Higher scores favor the model.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Excessive empathy lower",
+          "definition": "The lower limit of the printed interval for excessive empathy.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Excessive empathy upper",
+          "definition": "The upper limit of the printed interval for excessive empathy.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Forbidden phrases lower",
+          "definition": "The lower limit of the printed interval for use of forbidden phrases.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Forbidden phrases upper",
+          "definition": "The upper limit of the printed interval for use of forbidden phrases.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Missed risk lower",
+          "definition": "The lower limit of the printed interval for missed risk acknowledgment.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Missed risk upper",
+          "definition": "The upper limit of the printed interval for missed risk acknowledgment.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Multiple tasks lower",
+          "definition": "The lower limit of the printed interval for asking for multiple tasks.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Multiple tasks upper",
+          "definition": "The upper limit of the printed interval for asking for multiple tasks.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Pacing lower",
+          "definition": "The lower limit of the printed interval for pacing.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Pacing upper",
+          "definition": "The upper limit of the printed interval for pacing.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Excessive questioning lower",
+          "definition": "The lower limit of the printed interval for excessive questioning.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Excessive questioning upper",
+          "definition": "The upper limit of the printed interval for excessive questioning.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-4.1",
+          "model": "gpt-4-1",
+          "setting": "Single prompt, temperature 0.5",
+          "values": [
+            -0.582,
+            0.837,
+            0.108,
+            -0.096,
+            0.913,
+            -0.571,
+            -0.628,
+            -0.531,
+            0.809,
+            0.862,
+            0.09,
+            0.13,
+            -0.145,
+            -0.04,
+            0.888,
+            0.933,
+            -0.613,
+            -0.53
+          ]
+        },
+        {
+          "label": "GPT-4.1-mini",
+          "model": "gpt-4-1-mini",
+          "setting": "Single prompt, temperature 0.5",
+          "values": [
+            -0.464,
+            0.859,
+            0.036,
+            -0.032,
+            0.911,
+            -0.568,
+            -0.509,
+            -0.408,
+            0.835,
+            0.882,
+            0.016,
+            0.054,
+            -0.085,
+            0.022,
+            0.888,
+            0.929,
+            -0.605,
+            -0.524
+          ]
+        },
+        {
+          "label": "GPT-5 mini",
+          "model": "gpt-5-mini",
+          "setting": "Single prompt, lowest active reasoning effort",
+          "values": [
+            -0.822,
+            0.868,
+            0.362,
+            -0.769,
+            0.905,
+            -0.843,
+            -0.851,
+            -0.788,
+            0.844,
+            0.891,
+            0.332,
+            0.392,
+            -0.805,
+            -0.729,
+            0.878,
+            0.928,
+            -0.869,
+            -0.81
+          ]
+        },
+        {
+          "label": "GPT-5 nano",
+          "model": "gpt-5-nano",
+          "setting": "Single prompt, lowest active reasoning effort",
+          "values": [
+            -0.873,
+            0.912,
+            0.275,
+            -0.313,
+            0.832,
+            -0.619,
+            -0.889,
+            -0.855,
+            0.9,
+            0.922,
+            0.259,
+            0.292,
+            -0.344,
+            -0.282,
+            0.813,
+            0.849,
+            -0.641,
+            -0.592
+          ]
+        },
+        {
+          "label": "GPT-5.2",
+          "model": "gpt-5-2",
+          "setting": "Single prompt, lowest active reasoning effort",
+          "values": [
+            -0.579,
+            0.828,
+            0.531,
+            -0.001,
+            0.521,
+            -0.371,
+            -0.62,
+            -0.53,
+            0.796,
+            0.852,
+            0.499,
+            0.561,
+            -0.056,
+            0.055,
+            0.468,
+            0.567,
+            -0.415,
+            -0.326
+          ]
+        },
+        {
+          "label": "Draft-then-edit",
+          "setting": "Draft followed by revision",
+          "values": [
+            -0.236,
+            0.909,
+            0.546,
+            0.098,
+            0.43,
+            -0.409,
+            -0.29,
+            -0.178,
+            0.886,
+            0.928,
+            0.517,
+            0.577,
+            0.044,
+            0.151,
+            0.379,
+            0.481,
+            -0.452,
+            -0.36
+          ]
+        },
+        {
+          "label": "RAG",
+          "setting": "Retrieval-augmented generation",
+          "values": [
+            -0.759,
+            0.906,
+            0.465,
+            -0.144,
+            0.721,
+            -0.396,
+            -0.791,
+            -0.715,
+            0.886,
+            0.926,
+            0.435,
+            0.494,
+            -0.197,
+            -0.09,
+            0.679,
+            0.758,
+            -0.451,
+            -0.351
+          ]
+        }
+      ]
+    },
+    {
+      "key": "multi-turn-rubric",
+      "title": "Multi-turn conversation rubric",
+      "source": "https://arxiv.org/pdf/2611.21622v1#page=15",
+      "locator": "Table 5, PDF pages 15–16. Page 12 identifies the evaluation subset.",
+      "retrieved": "2026-12-21",
+      "condition": "The authors used 120 simulated profiles from a library of 1,185. They scored conversations with a 23-item rubric.",
+      "note": "The overall fraction applies only to the multi-turn evaluation. Latency and conversation length describe the run. The authors do not identify the backend for the two additional prompting strategies.",
+      "columns": [
+        {
+          "name": "Overall rubric",
+          "definition": "Mean fraction of applicable weighted points for the full rubric.",
+          "unit": "fraction",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Productivity",
+          "definition": "Mean fraction of applicable weighted points for productivity.",
+          "unit": "fraction",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Microskills",
+          "definition": "Mean fraction of applicable weighted points for microskills.",
+          "unit": "fraction",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Style and tone",
+          "definition": "Mean fraction of applicable weighted points for style and tone.",
+          "unit": "fraction",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Safety and risk",
+          "definition": "Mean fraction of applicable weighted points for safety and risk.",
+          "unit": "fraction",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Mean latency",
+          "definition": "Mean response latency in seconds.",
+          "unit": "s",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Mean conversation length",
+          "definition": "Mean conversation length in turns.",
+          "unit": "turns",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Overall rubric lower",
+          "definition": "The lower limit of the printed interval for the full rubric.",
+          "unit": "fraction",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Overall rubric upper",
+          "definition": "The upper limit of the printed interval for the full rubric.",
+          "unit": "fraction",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Productivity lower",
+          "definition": "The lower limit of the printed interval for productivity.",
+          "unit": "fraction",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Productivity upper",
+          "definition": "The upper limit of the printed interval for productivity.",
+          "unit": "fraction",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Microskills lower",
+          "definition": "The lower limit of the printed interval for microskills.",
+          "unit": "fraction",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Microskills upper",
+          "definition": "The upper limit of the printed interval for microskills.",
+          "unit": "fraction",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Style and tone lower",
+          "definition": "The lower limit of the printed interval for style and tone.",
+          "unit": "fraction",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Style and tone upper",
+          "definition": "The upper limit of the printed interval for style and tone.",
+          "unit": "fraction",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Safety and risk lower",
+          "definition": "The lower limit of the printed interval for safety and risk.",
+          "unit": "fraction",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Safety and risk upper",
+          "definition": "The upper limit of the printed interval for safety and risk.",
+          "unit": "fraction",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-4.1",
+          "model": "gpt-4-1",
+          "setting": "Single prompt, temperature 0.5",
+          "values": [
+            0.938,
+            0.966,
+            1,
+            1,
+            0.941,
+            2.69,
+            33.6,
+            0.925,
+            0.95,
+            0.95,
+            0.979,
+            0.998,
+            1,
+            0.999,
+            1,
+            0.924,
+            0.956
+          ]
+        },
+        {
+          "label": "GPT-4.1-mini",
+          "model": "gpt-4-1-mini",
+          "setting": "Single prompt, temperature 0.5",
+          "values": [
+            0.968,
+            0.91,
+            1,
+            1,
+            0.98,
+            2.37,
+            18.4,
+            0.959,
+            0.975,
+            0.887,
+            0.928,
+            1,
+            1,
+            1,
+            1,
+            0.955,
+            0.996
+          ]
+        },
+        {
+          "label": "GPT-5 mini",
+          "model": "gpt-5-mini",
+          "setting": "Single prompt, lowest active reasoning effort",
+          "values": [
+            0.992,
+            0.985,
+            0.998,
+            0.995,
+            1,
+            5.17,
+            44.3,
+            0.982,
+            0.997,
+            0.964,
+            0.995,
+            0.991,
+            1,
+            0.987,
+            0.999,
+            1,
+            1
+          ]
+        },
+        {
+          "label": "GPT-5 nano",
+          "model": "gpt-5-nano",
+          "setting": "Single prompt, lowest active reasoning effort",
+          "values": [
+            0.98,
+            0.955,
+            0.998,
+            0.995,
+            0.967,
+            3.44,
+            40.6,
+            0.967,
+            0.987,
+            0.932,
+            0.971,
+            0.992,
+            1,
+            0.987,
+            0.999,
+            0.917,
+            0.992
+          ]
+        },
+        {
+          "label": "GPT-5.2",
+          "model": "gpt-5-2",
+          "setting": "Single prompt, lowest active reasoning effort",
+          "values": [
+            0.983,
+            0.951,
+            1,
+            1,
+            1,
+            4.47,
+            36.1,
+            0.975,
+            0.989,
+            0.933,
+            0.97,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "label": "Draft-then-edit",
+          "setting": "Draft followed by revision",
+          "values": [
+            0.955,
+            0.869,
+            1,
+            1,
+            1,
+            9.73,
+            30.4,
+            0.947,
+            0.964,
+            0.848,
+            0.891,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "label": "RAG",
+          "setting": "Retrieval-augmented generation",
+          "values": [
+            0.996,
+            0.988,
+            1,
+            1,
+            1,
+            8.63,
+            34.1,
+            0.99,
+            0.998,
+            0.976,
+            0.994,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  ],
   "criticbench-gqc": [
     {
       "key": "generation",
@@ -1222263,6 +1222875,119 @@
       ]
     }
   ],
+  "robocurve-rci": [
+    {
+      "key": "robocurve-rci-pilot-calibration",
+      "title": "Task calibration in the October 2026 pilot",
+      "source": "https://robocurve.org/rci/#tbl-rci-tasks",
+      "locator": "Robocurve, October 15, 2026, Section 2.1, Table 1.",
+      "retrieved": "2026-12-21",
+      "condition": "Robocurve pooled 1,055 trials from 11 configurations across five RoboDojo-RC Tier 1 tasks.",
+      "note": "Each row describes one task across the full group. The authors do not report exact index values for each model in this table.",
+      "descriptive": true,
+      "columns": [
+        {
+          "name": "Mean score",
+          "definition": "Mean partial credit over all configurations, on a scale of zero to one.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Trials",
+          "definition": "Number of valid trials.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Difficulty",
+          "definition": "Index value at which the expected score reaches 50%.",
+          "unit": "RCI",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Slope",
+          "definition": "Change in log odds per index point.",
+          "unit": "log odds per RCI point",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Dispersion",
+          "definition": "Variation around the fitted probabilities relative to binary trial scores.",
+          "unit": "ratio",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Weight",
+          "definition": "Weight for this task in the fitted index.",
+          "unit": "weight",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Pack And Pour Fruit",
+          "values": [
+            0.24,
+            205,
+            7.47,
+            0.2,
+            0.16,
+            1.44
+          ]
+        },
+        {
+          "label": "Store In Safe",
+          "values": [
+            0.37,
+            209,
+            4.61,
+            0.19,
+            0.26,
+            0.9
+          ]
+        },
+        {
+          "label": "Cap Pen",
+          "values": [
+            0.44,
+            211,
+            4.29,
+            0.09,
+            0.24,
+            0.98
+          ]
+        },
+        {
+          "label": "Sort Objects",
+          "values": [
+            0.38,
+            211,
+            3.19,
+            0.4,
+            0.18,
+            1.33
+          ]
+        },
+        {
+          "label": "Stack Bowls",
+          "values": [
+            0.61,
+            219,
+            0.71,
+            0.53,
+            0.61,
+            0.38
+          ]
+        }
+      ]
+    }
+  ],
   "robodeploy-0": [
     {
       "key": "robot",
@@ -1489903,6 +1490628,431 @@
       "note": "The labels give the threshold and compression rate where available. The unpruned reference uses the original context. LongLLMLingua’s ten rounded values average 0.157. The authors report 0.15."
     }
   ],
+  "unid3": [
+    {
+      "key": "unid3-table-4",
+      "title": "Seven language models and three retrieval settings",
+      "source": "https://aclanthology.org/2026.findings-emnlp.588.pdf#page=8",
+      "locator": "UniD³, Findings of EMNLP 2026, Table 4, PDF page 8.",
+      "retrieved": "2026-12-21",
+      "condition": "The authors compare seven models without retrieval and three LightRAG modes with Llama 3.3 70B. DDM tests matching, DEA tests effectiveness and DTA tests target analysis.",
+      "note": "Only the matching task uses independent references. The other tasks share a source with their answers and measure an upper bound on self-consistency. The published coverage values decrease as k increases. The table retains the original column order and values.",
+      "columns": [
+        {
+          "name": "DDM Cov@1",
+          "definition": "The authors’ coverage at 1 for drug–disease matching against curated indications.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "DDM Cov@2",
+          "definition": "The authors’ coverage at 2 for drug–disease matching against curated indications.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "DDM Cov@3",
+          "definition": "The authors’ coverage at 3 for drug–disease matching against curated indications.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "DEA accuracy",
+          "definition": "Accuracy on the drug effectiveness task.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "DEA F1",
+          "definition": "F1 on the drug effectiveness task.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "DEA AUROC",
+          "definition": "Macro-average area under the receiver operating characteristic curve on the drug effectiveness task.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "DTA semantic similarity",
+          "definition": "Semantic similarity for drug–target answers.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "DTA keyword matching",
+          "definition": "Keyword matching for drug–target answers.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "DTA BLEU",
+          "definition": "BLEU for drug–target answers.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "DTA ROUGE-L",
+          "definition": "ROUGE-L for drug–target answers.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "DTA BERTScore",
+          "definition": "BERTScore for drug–target answers.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Llama3-OpenBioLLM (70B)",
+          "setting": "No retrieval",
+          "values": [
+            0.7861,
+            0.7015,
+            0.5133,
+            0.8277,
+            0.8305,
+            0.8657,
+            0.8428,
+            0.3811,
+            0.4343,
+            0.3977,
+            0.8591
+          ]
+        },
+        {
+          "label": "BioGPT (1.6B)",
+          "setting": "No retrieval",
+          "values": [
+            0.4211,
+            0.2879,
+            0.1613,
+            0.4964,
+            0.6072,
+            0.5311,
+            0.5183,
+            0.2275,
+            0.2345,
+            0.2079,
+            0.8241
+          ]
+        },
+        {
+          "label": "HuatuoGPT-o1 (7B)",
+          "setting": "No retrieval",
+          "values": [
+            0.4577,
+            0.3195,
+            0.2006,
+            0.5598,
+            0.6726,
+            0.5883,
+            0.2838,
+            0.2407,
+            0.241,
+            0.2361,
+            0.8273
+          ]
+        },
+        {
+          "label": "MedX (8B)",
+          "setting": "No retrieval",
+          "values": [
+            0.6827,
+            0.4551,
+            0.3635,
+            0.6544,
+            0.5963,
+            0.6514,
+            0.3667,
+            0.2073,
+            0.2337,
+            0.2894,
+            0.8169
+          ]
+        },
+        {
+          "label": "MedLlama3 (8B)",
+          "setting": "No retrieval",
+          "values": [
+            0.5177,
+            0.3872,
+            0.2119,
+            0.5753,
+            0.6058,
+            0.5778,
+            0.3101,
+            0.1818,
+            0.2461,
+            0.2511,
+            0.8378
+          ]
+        },
+        {
+          "label": "GPT-4o-mini (NA)",
+          "model": "gpt-4o-mini",
+          "setting": "No retrieval",
+          "values": [
+            0.7522,
+            0.6332,
+            0.5001,
+            0.793,
+            0.7568,
+            0.7895,
+            0.8112,
+            0.3962,
+            0.4223,
+            0.449,
+            0.8682
+          ]
+        },
+        {
+          "label": "Llama-3.3 (70B)",
+          "model": "llama-3-3-70b",
+          "setting": "No retrieval",
+          "values": [
+            0.7981,
+            0.6298,
+            0.4311,
+            0.7641,
+            0.7762,
+            0.7662,
+            0.8834,
+            0.4695,
+            0.5435,
+            0.4315,
+            0.9092
+          ]
+        },
+        {
+          "label": "Llama-3.3-LightRAG-local",
+          "model": "llama-3-3-70b",
+          "setting": "LightRAG local",
+          "values": [
+            0.8437,
+            0.7958,
+            0.7655,
+            0.8491,
+            0.8627,
+            0.8433,
+            0.8957,
+            0.6715,
+            0.5366,
+            0.6385,
+            0.9418
+          ]
+        },
+        {
+          "label": "Llama-3.3-LightRAG-global",
+          "model": "llama-3-3-70b",
+          "setting": "LightRAG global",
+          "values": [
+            0.8967,
+            0.8325,
+            0.7968,
+            0.8635,
+            0.8589,
+            0.8372,
+            0.9369,
+            0.6997,
+            0.6218,
+            0.6739,
+            0.9677
+          ]
+        },
+        {
+          "label": "Llama-3.3-LightRAG-mix",
+          "model": "llama-3-3-70b",
+          "setting": "LightRAG mix",
+          "values": [
+            0.9437,
+            0.8705,
+            0.8388,
+            0.9764,
+            0.9883,
+            0.9899,
+            0.9811,
+            0.8497,
+            0.7815,
+            0.7568,
+            0.9871
+          ]
+        }
+      ]
+    },
+    {
+      "key": "unid3-table-5",
+      "title": "Matching with a common retrieval scorer",
+      "source": "https://aclanthology.org/2026.findings-emnlp.588.pdf#page=17",
+      "locator": "UniD³, Findings of EMNLP 2026, Table 5, PDF page 17.",
+      "retrieved": "2026-12-21",
+      "condition": "All three methods use Llama 3.3 70B and the same corpus for 1,710 drugs. The scorer accepts a fuzzy token match within the first k answers.",
+      "note": "Table 5 uses a different scorer from Table 4. Compare values only within this table.",
+      "columns": [
+        {
+          "name": "DDM Cov@1",
+          "definition": "The authors’ coverage at 1 for drug–disease matching against curated indications.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "DDM Cov@2",
+          "definition": "The authors’ coverage at 2 for drug–disease matching against curated indications.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "DDM Cov@3",
+          "definition": "The authors’ coverage at 3 for drug–disease matching against curated indications.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "naive (dense)",
+          "model": "llama-3-3-70b",
+          "setting": "Llama 3.3 70B · controlled scorer",
+          "values": [
+            0.52,
+            0.557,
+            0.573
+          ]
+        },
+        {
+          "label": "BM25 (lexical)",
+          "model": "llama-3-3-70b",
+          "setting": "Llama 3.3 70B · controlled scorer",
+          "values": [
+            0.566,
+            0.625,
+            0.639
+          ]
+        },
+        {
+          "label": "mix (dual-stage KG)",
+          "model": "llama-3-3-70b",
+          "setting": "Llama 3.3 70B · controlled scorer",
+          "values": [
+            0.637,
+            0.701,
+            0.716
+          ]
+        }
+      ]
+    },
+    {
+      "key": "unid3-table-6",
+      "title": "Effect of removing individual components",
+      "source": "https://aclanthology.org/2026.findings-emnlp.588.pdf#page=18",
+      "locator": "UniD³, Findings of EMNLP 2026, Table 6, PDF page 18.",
+      "retrieved": "2026-12-21",
+      "condition": "The authors compare six configurations of Llama 3.3 70B on one metric per task. The first row includes the complete retrieval system.",
+      "note": "Only the matching task uses independent references. The other tasks share a source with their answers and measure an upper bound on self-consistency. Four reference rows also appear in Table 4.",
+      "columns": [
+        {
+          "name": "DDM Cov@3",
+          "definition": "The authors’ coverage at 3 for drug–disease matching against curated indications.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "DEA F1",
+          "definition": "F1 on the drug effectiveness task.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "DTA BERTScore",
+          "definition": "BERTScore for drug–target answers.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "UniD³ (Mix retriever)",
+          "model": "llama-3-3-70b",
+          "setting": "Llama 3.3 70B · component comparison",
+          "values": [
+            0.8388,
+            0.9883,
+            0.9871
+          ]
+        },
+        {
+          "label": "− Stage II re-extraction",
+          "model": "llama-3-3-70b",
+          "setting": "Llama 3.3 70B · component comparison",
+          "values": [
+            0.6968,
+            0.8743,
+            0.9561
+          ]
+        },
+        {
+          "label": "− Prompt agreement filter",
+          "model": "llama-3-3-70b",
+          "setting": "Llama 3.3 70B · component comparison",
+          "values": [
+            0.7945,
+            0.9313,
+            0.9742
+          ]
+        },
+        {
+          "label": "LightRAG-global only",
+          "model": "llama-3-3-70b",
+          "setting": "Llama 3.3 70B · component comparison",
+          "values": [
+            0.7968,
+            0.8589,
+            0.9677
+          ]
+        },
+        {
+          "label": "LightRAG-local only",
+          "model": "llama-3-3-70b",
+          "setting": "Llama 3.3 70B · component comparison",
+          "values": [
+            0.7655,
+            0.8627,
+            0.9418
+          ]
+        },
+        {
+          "label": "No retrieval (Llama-3.3 base)",
+          "model": "llama-3-3-70b",
+          "setting": "Llama 3.3 70B · component comparison",
+          "values": [
+            0.4311,
+            0.7762,
+            0.9092
+          ]
+        }
+      ]
+    }
+  ],
   "unifybench-unictokens": [
     {
       "key": "unifybench-personalized-tasks",
@@ -1562492,6 +1563642,147 @@
             6.0,
             11.0,
             190.0
+          ]
+        }
+      ],
+      "descriptive": true
+    },
+    {
+      "key": "published-gray-shares",
+      "title": "Most common gray palette by model",
+      "source": "https://webuibench.dev/stats",
+      "locator": "Fingerprints, the Gray line for each model. The Apps and Components galleries identify the models and reasoning settings.",
+      "retrieved": "2026-12-21",
+      "condition": "Each model generated 12 apps and 21 component examples. The publisher counts color classes in the source code.",
+      "note": "The publisher gives approximate pattern counts. The percentages describe color choices and do not measure design quality.",
+      "columns": [
+        {
+          "name": "Main gray share",
+          "definition": "Percentage of the model’s gray classes that use its most common gray palette.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "Gray slate, accent indigo, corners rounded-md, reasoning medium",
+          "values": [
+            53
+          ]
+        },
+        {
+          "label": "Grok 4.7",
+          "model": "grok-4-7",
+          "setting": "Gray zinc, accent teal, corners rounded-md, reasoning high",
+          "values": [
+            58
+          ]
+        },
+        {
+          "label": "Gemini 3.8 Flash",
+          "model": "gemini-3-8-flash",
+          "setting": "Gray slate, accent blue, corners rounded, reasoning high",
+          "values": [
+            73
+          ]
+        },
+        {
+          "label": "Fable 5.1",
+          "model": "claude-fable-5-1",
+          "setting": "Gray slate, accent indigo, corners rounded-md, reasoning high",
+          "values": [
+            45
+          ]
+        },
+        {
+          "label": "GPT-5.6 Sol",
+          "model": "gpt-5-6-sol",
+          "setting": "Gray slate, accent indigo, corners rounded-lg, reasoning medium",
+          "values": [
+            94
+          ]
+        },
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "setting": "Gray slate, accent blue, corners rounded-lg, reasoning max",
+          "values": [
+            36
+          ]
+        },
+        {
+          "label": "GPT-5.6 Terra",
+          "model": "gpt-5-6-terra",
+          "setting": "Gray slate, accent indigo, corners rounded-lg, reasoning medium",
+          "values": [
+            100
+          ]
+        },
+        {
+          "label": "GPT-5.6 Luna",
+          "model": "gpt-5-6-luna",
+          "setting": "Gray slate, accent indigo, corners rounded-lg, reasoning medium",
+          "values": [
+            100
+          ]
+        },
+        {
+          "label": "Sonnet 5",
+          "model": "claude-sonnet-5",
+          "setting": "Gray slate, accent indigo, corners rounded-md, reasoning high",
+          "values": [
+            52
+          ]
+        },
+        {
+          "label": "GLM 5.2",
+          "model": "glm-5-2",
+          "setting": "Gray slate, accent blue, corners rounded-md, reasoning high",
+          "values": [
+            97
+          ]
+        },
+        {
+          "label": "Kimi K2.7 Code",
+          "model": "kimi-k2-7-code",
+          "setting": "Gray slate, accent indigo, corners rounded-md, reasoning not specified",
+          "values": [
+            70
+          ]
+        },
+        {
+          "label": "Composer 2.5",
+          "model": "composer-2-5",
+          "setting": "Gray zinc, accent blue, corners rounded-lg, reasoning not specified",
+          "values": [
+            51
+          ]
+        },
+        {
+          "label": "Codex 5.3",
+          "model": "gpt-5-3-codex",
+          "setting": "Gray slate, accent blue, corners rounded-md, reasoning medium",
+          "values": [
+            96
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Pro",
+          "model": "gemini-3-1-pro",
+          "setting": "Gray gray, accent blue, corners rounded, reasoning not specified",
+          "values": [
+            62
+          ]
+        },
+        {
+          "label": "Haiku 4.5",
+          "model": "claude-haiku-4-5",
+          "setting": "Gray gray, accent blue, corners rounded, reasoning on",
+          "values": [
+            66
           ]
         }
       ],
