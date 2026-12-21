@@ -20,6 +20,7 @@ export function harnessPrefix(setting: string | undefined, harness: { name: stri
 
 /** Only publisher-confirmed links qualify. A label can describe a model, a product, or a configuration. */
 export function indexParticipants(tables: MeasureTables) {
+  const model: Index = new Map();
   const product: Index = new Map();
   const harness: Index = new Map();
   for (const [benchmark, studies] of Object.entries(tables)) {
@@ -34,10 +35,11 @@ export function indexParticipants(tables: MeasureTables) {
         index.set(id, list);
       }
       table.rows.forEach((row, i) => {
+        if (row.model) link(model, row.model, row, i);
         if (row.productId) link(product, row.productId, row, i);
         if (row.harnessId) link(harness, row.harnessId, row, i);
       });
     }
   }
-  return { product, harness };
+  return { model, product, harness };
 }
