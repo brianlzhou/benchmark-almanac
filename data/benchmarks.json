@@ -12404,6 +12404,38 @@
     "added": "2026-12-10"
   },
   {
+    "id": "ai-image-detector-false-positives",
+    "name": "AI Image Detector False-Positives & Attribution Benchmark",
+    "category": "safety-alignment",
+    "subcategory": "safety-misuse",
+    "level": "university",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Detectors flag AI-generated images and identify the generator when possible. The test includes 200 non-AI images, 125 native AI exports and 253 transcoded AI images.",
+    "org": "Victor Kuznetsov",
+    "released": "2026-12-16",
+    "links": {
+      "leaderboard": "https://huggingface.co/spaces/wiltodelta/ai-image-detector-leaderboard",
+      "dataset": "https://huggingface.co/datasets/wiltodelta/ai-image-detector-false-positives-bench"
+    },
+    "access": "public",
+    "note": "The leaderboard ranks detectors by false positives on 200 non-AI images. Higher recall on 378 AI images breaks ties. Victor Kuznetsov also develops the RAIW detector. The manifest points to third-party datasets with separate terms.",
+    "unit": "%",
+    "better": "lower",
+    "metric": "False positive rate on non-AI images",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/spaces/wiltodelta/ai-image-detector-leaderboard",
+      "https://huggingface.co/spaces/wiltodelta/ai-image-detector-leaderboard/blob/57d692ac45ae051c1856e795920ed4d72fef6a6a/data/leaderboard.json",
+      "https://huggingface.co/spaces/wiltodelta/ai-image-detector-leaderboard/blob/57d692ac45ae051c1856e795920ed4d72fef6a6a/app.js#L77",
+      "https://huggingface.co/datasets/wiltodelta/ai-image-detector-false-positives-bench/blob/a8b0ceff0ff431fbaa2a6da15656eb5d6204594c/data/slices.jsonl",
+      "https://huggingface.co/datasets/wiltodelta/ai-image-detector-false-positives-bench/blob/a8b0ceff0ff431fbaa2a6da15656eb5d6204594c/README.md",
+      "https://huggingface.co/spaces/wiltodelta/ai-image-detector-leaderboard/blob/57d692ac45ae051c1856e795920ed4d72fef6a6a/README.md",
+      "https://github.com/brianlzhou/benchmark-almanac/issues/766"
+    ],
+    "added": "2026-12-21"
+  },
+  {
     "id": "ai-law-legal-agent-eval",
     "name": "AI Law Legal Agent Eval",
     "category": "domain-legal-finance-medical",
@@ -258549,6 +258581,37 @@
     "links": {
       "paper": "https://cdn.openai.com/o1-system-card.pdf"
     }
+  },
+  {
+    "id": "open-factual-ai-text-humanizer",
+    "name": "Open Factual AI Text Humanizer Benchmark",
+    "category": "factuality-hallucination",
+    "subcategory": "factuality-grounding",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "open-ended",
+    "version": "v11",
+    "description": "Models rewrite texts while preserving numbers and meaning. The benchmark covers 28 texts in nine languages. A separate test checks numbers and lists in 18 technical documents.",
+    "org": "Victor Kuznetsov (wiltodelta)",
+    "released": "2026-12-17",
+    "links": {
+      "dataset": "https://huggingface.co/datasets/wiltodelta/ai-text-humanizer-bench",
+      "leaderboard": "https://huggingface.co/spaces/wiltodelta/ai-text-humanizer-leaderboard"
+    },
+    "access": "private",
+    "note": "Victor Kuznetsov maintains the leaderboard and three of the five models. The test texts are held out. The six results include two checkpoints of one 9B model. The eight non-English languages share one meaning score.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "English posts with all numbers preserved (out of 12)",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/datasets/wiltodelta/ai-text-humanizer-bench",
+      "https://huggingface.co/spaces/wiltodelta/ai-text-humanizer-leaderboard",
+      "https://huggingface.co/datasets/wiltodelta/ai-text-humanizer-bench/resolve/230c113a212484214efda7f4a0ec1338bb2d3d88/data/results.jsonl",
+      "https://huggingface.co/spaces/wiltodelta/ai-text-humanizer-leaderboard/resolve/a2a500a01b9663c444248e8207b6ebf75facca88/data/leaderboard.json",
+      "https://github.com/brianlzhou/benchmark-almanac/issues/767"
+    ],
+    "added": "2026-12-21"
   },
   {
     "id": "open-flageval-vlm-leaderboard",

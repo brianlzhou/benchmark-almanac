@@ -11,6 +11,7 @@ export const reportSources = new Map<string, string>([
   ['agentic-vision-bench-moonshot', 'https://github.com/MoonshotAI/Kimi-K3/blob/main/k3_tech_report.pdf'],
   ['agentic-weirdml', 'https://htihle.github.io/agentic_weirdml.html'],
   ['ai-forensics-selected-moderation-api', 'https://aiforensics.org/work/chatbots-moderation'],
+  ['ai-image-detector-false-positives', 'https://huggingface.co/spaces/wiltodelta/ai-image-detector-leaderboard/blob/57d692ac45ae051c1856e795920ed4d72fef6a6a/data/leaderboard.json'],
   ['ai-office-benchmark-moonshot', 'https://www.kimi.com/en/blog/kimi-k2-5'],
   ['aiide-starcraft-ai-competition', 'https://davechurchill.ca/starcraft/aiide/results/2018/'],
   ['ale-gold', 'https://sankalp.bearblog.dev/porting-ale-linux-cli-i-looked-at-the-data-of-a-frontier-benchmark-and-found-some-issues/'],

@@ -57245,6 +57245,5182 @@
       ]
     }
   ],
+  "ai-image-detector-false-positives": [
+    {
+      "key": "ai-all-flux",
+      "title": "All AI images from FLUX",
+      "source": "https://huggingface.co/spaces/wiltodelta/ai-image-detector-leaderboard/blob/57d692ac45ae051c1856e795920ed4d72fef6a6a/data/leaderboard.json",
+      "locator": "results[*].per_provider.flux",
+      "retrieved": "2026-12-21",
+      "condition": "The source reports 60 images from this generator family. These combine 25 native exports and 35 transcoded images.",
+      "note": "The results include zero attribution for detectors that only classify images as AI or non-AI. Each row gives the source revision. Victor Kuznetsov publishes these results under Apache 2.0.",
+      "columns": [
+        {
+          "name": "Recall",
+          "definition": "Percentage of this source’s images the detector flagged as AI-generated.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Exact attribution",
+          "definition": "Percentage of this source’s images for which the detector identified the correct generator family.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Images",
+          "definition": "Total images from the generator family in this group.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Detected",
+          "definition": "Images that the detector flagged as AI-generated.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Correct generator",
+          "definition": "Images for which the detector identified the correct generator family.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "wiltodelta/raiw-source-classify",
+          "setting": "2816077edfdd26f201e3d9c41b349c7e1da85f67",
+          "values": [
+            83.3,
+            60.0,
+            60,
+            50,
+            36
+          ]
+        },
+        {
+          "label": "s-gehring/detectra-openfake",
+          "setting": "c84565e5bf8969d95908e12844f551e77ae87105",
+          "values": [
+            86.7,
+            0.0,
+            60,
+            52,
+            0
+          ]
+        },
+        {
+          "label": "OwensLab/commfor-model-384",
+          "setting": "6076002bf0",
+          "values": [
+            46.7,
+            0.0,
+            60,
+            28,
+            0
+          ]
+        },
+        {
+          "label": "buildborderless/CommunityForensics-DeepfakeDet-ViT",
+          "setting": "ac6ee457bea904a373065754107451793b56db00",
+          "values": [
+            35.0,
+            0.0,
+            60,
+            21,
+            0
+          ]
+        },
+        {
+          "label": "bendavidsteel/openfake-swinv2-base + textgraphics-lora",
+          "setting": "90837e19c4+b319ab4689",
+          "values": [
+            96.7,
+            0.0,
+            60,
+            58,
+            0
+          ]
+        },
+        {
+          "label": "Bombek1/ai-image-detector-siglip-dinov2",
+          "setting": "6455cf7914",
+          "values": [
+            100.0,
+            0.0,
+            60,
+            60,
+            0
+          ]
+        },
+        {
+          "label": "abacusai/Smaug-AI-Image-Detector",
+          "setting": "c7c95951e04a87b884a4ad479401b1128c3903bd",
+          "values": [
+            81.7,
+            0.0,
+            60,
+            49,
+            0
+          ]
+        },
+        {
+          "label": "TensorFold/detectra-v1",
+          "setting": "2bbc31161daa46932e05ee6f96e7016ee817bbde",
+          "values": [
+            83.3,
+            0.0,
+            60,
+            50,
+            0
+          ]
+        },
+        {
+          "label": "haywoodsloan/ai-image-detector-deploy",
+          "setting": "4ae1822603cb1ec980c217cfde1ef1b8e0477a16",
+          "values": [
+            81.7,
+            0.0,
+            60,
+            49,
+            0
+          ]
+        },
+        {
+          "label": "Smogy/SMOGY-Ai-images-detector",
+          "setting": "fb9aadb85642d707f05b40191689d60f75b9a3e6",
+          "values": [
+            75.0,
+            0.0,
+            60,
+            45,
+            0
+          ]
+        },
+        {
+          "label": "NYUAD-ComNets/NYUAD_AI-generated_images_detector",
+          "setting": "b0a2e665f6",
+          "values": [
+            48.3,
+            0.0,
+            60,
+            29,
+            0
+          ]
+        },
+        {
+          "label": "dima806/ai_vs_human_generated_image_detection",
+          "setting": "341594f2b003d185db789becf48a2286c177b926",
+          "values": [
+            1.7,
+            0.0,
+            60,
+            1,
+            0
+          ]
+        },
+        {
+          "label": "Organika/sdxl-detector",
+          "setting": "b37fede8562cb72b89ec201c0987f96ba21b518a",
+          "values": [
+            73.3,
+            0.0,
+            60,
+            44,
+            0
+          ]
+        },
+        {
+          "label": "bendavidsteel/openfake-swinv2-base + attribution-head",
+          "setting": "90837e19c4+000944122b",
+          "values": [
+            100.0,
+            13.3,
+            60,
+            60,
+            8
+          ]
+        },
+        {
+          "label": "Thermostatic/community-forensics-frontier-detector-2026-08",
+          "setting": "16db135220b318d811b207db576d90368980b595",
+          "values": [
+            96.7,
+            0.0,
+            60,
+            58,
+            0
+          ]
+        },
+        {
+          "label": "umm-maybe/AI-image-detector",
+          "setting": "c7e223baf11bc40528af364ba7bdea030ef42f9e",
+          "values": [
+            20.0,
+            0.0,
+            60,
+            12,
+            0
+          ]
+        },
+        {
+          "label": "Sumsub/Sumsub-ffs-synthetic-2.0",
+          "setting": "8042781650",
+          "values": [
+            80.0,
+            0.0,
+            60,
+            48,
+            0
+          ]
+        },
+        {
+          "label": "Ateeqq/ai-vs-human-image-detector",
+          "setting": "60e82406916921b823616bee33397baab38af3f0",
+          "values": [
+            85.0,
+            0.0,
+            60,
+            51,
+            0
+          ]
+        },
+        {
+          "label": "prithivMLmods/Deep-Fake-Detector-v2-Model",
+          "setting": "3a99ae26f52c7ac7c3a53103b6cf3a8b617f7093",
+          "values": [
+            100.0,
+            0.0,
+            60,
+            60,
+            0
+          ]
+        },
+        {
+          "label": "prithivMLmods/AI-vs-Deepfake-vs-Real-Siglip2",
+          "setting": "4b0c6081b9c9d890cf0251d7a5e736adc10f2d49",
+          "values": [
+            100.0,
+            0.0,
+            60,
+            60,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ai-all-google",
+      "title": "All AI images from Google",
+      "source": "https://huggingface.co/spaces/wiltodelta/ai-image-detector-leaderboard/blob/57d692ac45ae051c1856e795920ed4d72fef6a6a/data/leaderboard.json",
+      "locator": "results[*].per_provider.google",
+      "retrieved": "2026-12-21",
+      "condition": "The source reports 82 images from this generator family. These combine 25 native exports and 57 transcoded images.",
+      "note": "The results include zero attribution for detectors that only classify images as AI or non-AI. Each row gives the source revision. Victor Kuznetsov publishes these results under Apache 2.0.",
+      "columns": [
+        {
+          "name": "Recall",
+          "definition": "Percentage of this source’s images the detector flagged as AI-generated.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Exact attribution",
+          "definition": "Percentage of this source’s images for which the detector identified the correct generator family.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Images",
+          "definition": "Total images from the generator family in this group.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Detected",
+          "definition": "Images that the detector flagged as AI-generated.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Correct generator",
+          "definition": "Images for which the detector identified the correct generator family.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "wiltodelta/raiw-source-classify",
+          "setting": "2816077edfdd26f201e3d9c41b349c7e1da85f67",
+          "values": [
+            92.7,
+            30.5,
+            82,
+            76,
+            25
+          ]
+        },
+        {
+          "label": "s-gehring/detectra-openfake",
+          "setting": "c84565e5bf8969d95908e12844f551e77ae87105",
+          "values": [
+            93.9,
+            0.0,
+            82,
+            77,
+            0
+          ]
+        },
+        {
+          "label": "OwensLab/commfor-model-384",
+          "setting": "6076002bf0",
+          "values": [
+            40.2,
+            0.0,
+            82,
+            33,
+            0
+          ]
+        },
+        {
+          "label": "buildborderless/CommunityForensics-DeepfakeDet-ViT",
+          "setting": "ac6ee457bea904a373065754107451793b56db00",
+          "values": [
+            41.5,
+            0.0,
+            82,
+            34,
+            0
+          ]
+        },
+        {
+          "label": "bendavidsteel/openfake-swinv2-base + textgraphics-lora",
+          "setting": "90837e19c4+b319ab4689",
+          "values": [
+            93.9,
+            0.0,
+            82,
+            77,
+            0
+          ]
+        },
+        {
+          "label": "Bombek1/ai-image-detector-siglip-dinov2",
+          "setting": "6455cf7914",
+          "values": [
+            100.0,
+            0.0,
+            82,
+            82,
+            0
+          ]
+        },
+        {
+          "label": "abacusai/Smaug-AI-Image-Detector",
+          "setting": "c7c95951e04a87b884a4ad479401b1128c3903bd",
+          "values": [
+            85.4,
+            0.0,
+            82,
+            70,
+            0
+          ]
+        },
+        {
+          "label": "TensorFold/detectra-v1",
+          "setting": "2bbc31161daa46932e05ee6f96e7016ee817bbde",
+          "values": [
+            63.4,
+            0.0,
+            82,
+            52,
+            0
+          ]
+        },
+        {
+          "label": "haywoodsloan/ai-image-detector-deploy",
+          "setting": "4ae1822603cb1ec980c217cfde1ef1b8e0477a16",
+          "values": [
+            84.1,
+            0.0,
+            82,
+            69,
+            0
+          ]
+        },
+        {
+          "label": "Smogy/SMOGY-Ai-images-detector",
+          "setting": "fb9aadb85642d707f05b40191689d60f75b9a3e6",
+          "values": [
+            70.7,
+            0.0,
+            82,
+            58,
+            0
+          ]
+        },
+        {
+          "label": "NYUAD-ComNets/NYUAD_AI-generated_images_detector",
+          "setting": "b0a2e665f6",
+          "values": [
+            47.6,
+            0.0,
+            82,
+            39,
+            0
+          ]
+        },
+        {
+          "label": "dima806/ai_vs_human_generated_image_detection",
+          "setting": "341594f2b003d185db789becf48a2286c177b926",
+          "values": [
+            1.2,
+            0.0,
+            82,
+            1,
+            0
+          ]
+        },
+        {
+          "label": "Organika/sdxl-detector",
+          "setting": "b37fede8562cb72b89ec201c0987f96ba21b518a",
+          "values": [
+            75.6,
+            0.0,
+            82,
+            62,
+            0
+          ]
+        },
+        {
+          "label": "bendavidsteel/openfake-swinv2-base + attribution-head",
+          "setting": "90837e19c4+000944122b",
+          "values": [
+            93.9,
+            7.3,
+            82,
+            77,
+            6
+          ]
+        },
+        {
+          "label": "Thermostatic/community-forensics-frontier-detector-2026-08",
+          "setting": "16db135220b318d811b207db576d90368980b595",
+          "values": [
+            97.6,
+            0.0,
+            82,
+            80,
+            0
+          ]
+        },
+        {
+          "label": "umm-maybe/AI-image-detector",
+          "setting": "c7e223baf11bc40528af364ba7bdea030ef42f9e",
+          "values": [
+            11.0,
+            0.0,
+            82,
+            9,
+            0
+          ]
+        },
+        {
+          "label": "Sumsub/Sumsub-ffs-synthetic-2.0",
+          "setting": "8042781650",
+          "values": [
+            95.1,
+            0.0,
+            82,
+            78,
+            0
+          ]
+        },
+        {
+          "label": "Ateeqq/ai-vs-human-image-detector",
+          "setting": "60e82406916921b823616bee33397baab38af3f0",
+          "values": [
+            74.4,
+            0.0,
+            82,
+            61,
+            0
+          ]
+        },
+        {
+          "label": "prithivMLmods/Deep-Fake-Detector-v2-Model",
+          "setting": "3a99ae26f52c7ac7c3a53103b6cf3a8b617f7093",
+          "values": [
+            98.8,
+            0.0,
+            82,
+            81,
+            0
+          ]
+        },
+        {
+          "label": "prithivMLmods/AI-vs-Deepfake-vs-Real-Siglip2",
+          "setting": "4b0c6081b9c9d890cf0251d7a5e736adc10f2d49",
+          "values": [
+            100.0,
+            0.0,
+            82,
+            82,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ai-all-midjourney",
+      "title": "All AI images from Midjourney",
+      "source": "https://huggingface.co/spaces/wiltodelta/ai-image-detector-leaderboard/blob/57d692ac45ae051c1856e795920ed4d72fef6a6a/data/leaderboard.json",
+      "locator": "results[*].per_provider.midjourney",
+      "retrieved": "2026-12-21",
+      "condition": "The source reports 54 images from this generator family. These combine 25 native exports and 29 transcoded images.",
+      "note": "The results include zero attribution for detectors that only classify images as AI or non-AI. Each row gives the source revision. Victor Kuznetsov publishes these results under Apache 2.0.",
+      "columns": [
+        {
+          "name": "Recall",
+          "definition": "Percentage of this source’s images the detector flagged as AI-generated.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Exact attribution",
+          "definition": "Percentage of this source’s images for which the detector identified the correct generator family.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Images",
+          "definition": "Total images from the generator family in this group.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Detected",
+          "definition": "Images that the detector flagged as AI-generated.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Correct generator",
+          "definition": "Images for which the detector identified the correct generator family.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "wiltodelta/raiw-source-classify",
+          "setting": "2816077edfdd26f201e3d9c41b349c7e1da85f67",
+          "values": [
+            87.0,
+            37.0,
+            54,
+            47,
+            20
+          ]
+        },
+        {
+          "label": "s-gehring/detectra-openfake",
+          "setting": "c84565e5bf8969d95908e12844f551e77ae87105",
+          "values": [
+            92.6,
+            0.0,
+            54,
+            50,
+            0
+          ]
+        },
+        {
+          "label": "OwensLab/commfor-model-384",
+          "setting": "6076002bf0",
+          "values": [
+            51.9,
+            0.0,
+            54,
+            28,
+            0
+          ]
+        },
+        {
+          "label": "buildborderless/CommunityForensics-DeepfakeDet-ViT",
+          "setting": "ac6ee457bea904a373065754107451793b56db00",
+          "values": [
+            46.3,
+            0.0,
+            54,
+            25,
+            0
+          ]
+        },
+        {
+          "label": "bendavidsteel/openfake-swinv2-base + textgraphics-lora",
+          "setting": "90837e19c4+b319ab4689",
+          "values": [
+            100.0,
+            0.0,
+            54,
+            54,
+            0
+          ]
+        },
+        {
+          "label": "Bombek1/ai-image-detector-siglip-dinov2",
+          "setting": "6455cf7914",
+          "values": [
+            98.1,
+            0.0,
+            54,
+            53,
+            0
+          ]
+        },
+        {
+          "label": "abacusai/Smaug-AI-Image-Detector",
+          "setting": "c7c95951e04a87b884a4ad479401b1128c3903bd",
+          "values": [
+            100.0,
+            0.0,
+            54,
+            54,
+            0
+          ]
+        },
+        {
+          "label": "TensorFold/detectra-v1",
+          "setting": "2bbc31161daa46932e05ee6f96e7016ee817bbde",
+          "values": [
+            92.6,
+            0.0,
+            54,
+            50,
+            0
+          ]
+        },
+        {
+          "label": "haywoodsloan/ai-image-detector-deploy",
+          "setting": "4ae1822603cb1ec980c217cfde1ef1b8e0477a16",
+          "values": [
+            88.9,
+            0.0,
+            54,
+            48,
+            0
+          ]
+        },
+        {
+          "label": "Smogy/SMOGY-Ai-images-detector",
+          "setting": "fb9aadb85642d707f05b40191689d60f75b9a3e6",
+          "values": [
+            79.6,
+            0.0,
+            54,
+            43,
+            0
+          ]
+        },
+        {
+          "label": "NYUAD-ComNets/NYUAD_AI-generated_images_detector",
+          "setting": "b0a2e665f6",
+          "values": [
+            33.3,
+            0.0,
+            54,
+            18,
+            0
+          ]
+        },
+        {
+          "label": "dima806/ai_vs_human_generated_image_detection",
+          "setting": "341594f2b003d185db789becf48a2286c177b926",
+          "values": [
+            1.9,
+            0.0,
+            54,
+            1,
+            0
+          ]
+        },
+        {
+          "label": "Organika/sdxl-detector",
+          "setting": "b37fede8562cb72b89ec201c0987f96ba21b518a",
+          "values": [
+            79.6,
+            0.0,
+            54,
+            43,
+            0
+          ]
+        },
+        {
+          "label": "bendavidsteel/openfake-swinv2-base + attribution-head",
+          "setting": "90837e19c4+000944122b",
+          "values": [
+            100.0,
+            55.6,
+            54,
+            54,
+            30
+          ]
+        },
+        {
+          "label": "Thermostatic/community-forensics-frontier-detector-2026-08",
+          "setting": "16db135220b318d811b207db576d90368980b595",
+          "values": [
+            98.1,
+            0.0,
+            54,
+            53,
+            0
+          ]
+        },
+        {
+          "label": "umm-maybe/AI-image-detector",
+          "setting": "c7e223baf11bc40528af364ba7bdea030ef42f9e",
+          "values": [
+            9.3,
+            0.0,
+            54,
+            5,
+            0
+          ]
+        },
+        {
+          "label": "Sumsub/Sumsub-ffs-synthetic-2.0",
+          "setting": "8042781650",
+          "values": [
+            98.1,
+            0.0,
+            54,
+            53,
+            0
+          ]
+        },
+        {
+          "label": "Ateeqq/ai-vs-human-image-detector",
+          "setting": "60e82406916921b823616bee33397baab38af3f0",
+          "values": [
+            81.5,
+            0.0,
+            54,
+            44,
+            0
+          ]
+        },
+        {
+          "label": "prithivMLmods/Deep-Fake-Detector-v2-Model",
+          "setting": "3a99ae26f52c7ac7c3a53103b6cf3a8b617f7093",
+          "values": [
+            96.3,
+            0.0,
+            54,
+            52,
+            0
+          ]
+        },
+        {
+          "label": "prithivMLmods/AI-vs-Deepfake-vs-Real-Siglip2",
+          "setting": "4b0c6081b9c9d890cf0251d7a5e736adc10f2d49",
+          "values": [
+            100.0,
+            0.0,
+            54,
+            54,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ai-all-openai",
+      "title": "All AI images from OpenAI",
+      "source": "https://huggingface.co/spaces/wiltodelta/ai-image-detector-leaderboard/blob/57d692ac45ae051c1856e795920ed4d72fef6a6a/data/leaderboard.json",
+      "locator": "results[*].per_provider.openai",
+      "retrieved": "2026-12-21",
+      "condition": "The source reports 60 images from this generator family. These combine 25 native exports and 35 transcoded images.",
+      "note": "The results include zero attribution for detectors that only classify images as AI or non-AI. Each row gives the source revision. Victor Kuznetsov publishes these results under Apache 2.0.",
+      "columns": [
+        {
+          "name": "Recall",
+          "definition": "Percentage of this source’s images the detector flagged as AI-generated.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Exact attribution",
+          "definition": "Percentage of this source’s images for which the detector identified the correct generator family.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Images",
+          "definition": "Total images from the generator family in this group.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Detected",
+          "definition": "Images that the detector flagged as AI-generated.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Correct generator",
+          "definition": "Images for which the detector identified the correct generator family.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "wiltodelta/raiw-source-classify",
+          "setting": "2816077edfdd26f201e3d9c41b349c7e1da85f67",
+          "values": [
+            86.7,
+            41.7,
+            60,
+            52,
+            25
+          ]
+        },
+        {
+          "label": "s-gehring/detectra-openfake",
+          "setting": "c84565e5bf8969d95908e12844f551e77ae87105",
+          "values": [
+            90.0,
+            0.0,
+            60,
+            54,
+            0
+          ]
+        },
+        {
+          "label": "OwensLab/commfor-model-384",
+          "setting": "6076002bf0",
+          "values": [
+            38.3,
+            0.0,
+            60,
+            23,
+            0
+          ]
+        },
+        {
+          "label": "buildborderless/CommunityForensics-DeepfakeDet-ViT",
+          "setting": "ac6ee457bea904a373065754107451793b56db00",
+          "values": [
+            28.3,
+            0.0,
+            60,
+            17,
+            0
+          ]
+        },
+        {
+          "label": "bendavidsteel/openfake-swinv2-base + textgraphics-lora",
+          "setting": "90837e19c4+b319ab4689",
+          "values": [
+            100.0,
+            0.0,
+            60,
+            60,
+            0
+          ]
+        },
+        {
+          "label": "Bombek1/ai-image-detector-siglip-dinov2",
+          "setting": "6455cf7914",
+          "values": [
+            100.0,
+            0.0,
+            60,
+            60,
+            0
+          ]
+        },
+        {
+          "label": "abacusai/Smaug-AI-Image-Detector",
+          "setting": "c7c95951e04a87b884a4ad479401b1128c3903bd",
+          "values": [
+            76.7,
+            0.0,
+            60,
+            46,
+            0
+          ]
+        },
+        {
+          "label": "TensorFold/detectra-v1",
+          "setting": "2bbc31161daa46932e05ee6f96e7016ee817bbde",
+          "values": [
+            73.3,
+            0.0,
+            60,
+            44,
+            0
+          ]
+        },
+        {
+          "label": "haywoodsloan/ai-image-detector-deploy",
+          "setting": "4ae1822603cb1ec980c217cfde1ef1b8e0477a16",
+          "values": [
+            91.7,
+            0.0,
+            60,
+            55,
+            0
+          ]
+        },
+        {
+          "label": "Smogy/SMOGY-Ai-images-detector",
+          "setting": "fb9aadb85642d707f05b40191689d60f75b9a3e6",
+          "values": [
+            71.7,
+            0.0,
+            60,
+            43,
+            0
+          ]
+        },
+        {
+          "label": "NYUAD-ComNets/NYUAD_AI-generated_images_detector",
+          "setting": "b0a2e665f6",
+          "values": [
+            58.3,
+            35.0,
+            60,
+            35,
+            21
+          ]
+        },
+        {
+          "label": "dima806/ai_vs_human_generated_image_detection",
+          "setting": "341594f2b003d185db789becf48a2286c177b926",
+          "values": [
+            0.0,
+            0.0,
+            60,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Organika/sdxl-detector",
+          "setting": "b37fede8562cb72b89ec201c0987f96ba21b518a",
+          "values": [
+            86.7,
+            0.0,
+            60,
+            52,
+            0
+          ]
+        },
+        {
+          "label": "bendavidsteel/openfake-swinv2-base + attribution-head",
+          "setting": "90837e19c4+000944122b",
+          "values": [
+            100.0,
+            70.0,
+            60,
+            60,
+            42
+          ]
+        },
+        {
+          "label": "Thermostatic/community-forensics-frontier-detector-2026-08",
+          "setting": "16db135220b318d811b207db576d90368980b595",
+          "values": [
+            98.3,
+            0.0,
+            60,
+            59,
+            0
+          ]
+        },
+        {
+          "label": "umm-maybe/AI-image-detector",
+          "setting": "c7e223baf11bc40528af364ba7bdea030ef42f9e",
+          "values": [
+            10.0,
+            0.0,
+            60,
+            6,
+            0
+          ]
+        },
+        {
+          "label": "Sumsub/Sumsub-ffs-synthetic-2.0",
+          "setting": "8042781650",
+          "values": [
+            95.0,
+            0.0,
+            60,
+            57,
+            0
+          ]
+        },
+        {
+          "label": "Ateeqq/ai-vs-human-image-detector",
+          "setting": "60e82406916921b823616bee33397baab38af3f0",
+          "values": [
+            65.0,
+            0.0,
+            60,
+            39,
+            0
+          ]
+        },
+        {
+          "label": "prithivMLmods/Deep-Fake-Detector-v2-Model",
+          "setting": "3a99ae26f52c7ac7c3a53103b6cf3a8b617f7093",
+          "values": [
+            98.3,
+            0.0,
+            60,
+            59,
+            0
+          ]
+        },
+        {
+          "label": "prithivMLmods/AI-vs-Deepfake-vs-Real-Siglip2",
+          "setting": "4b0c6081b9c9d890cf0251d7a5e736adc10f2d49",
+          "values": [
+            100.0,
+            0.0,
+            60,
+            60,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ai-all-stable-diffusion",
+      "title": "All AI images from Stable Diffusion",
+      "source": "https://huggingface.co/spaces/wiltodelta/ai-image-detector-leaderboard/blob/57d692ac45ae051c1856e795920ed4d72fef6a6a/data/leaderboard.json",
+      "locator": "results[*].per_provider.stable_diffusion",
+      "retrieved": "2026-12-21",
+      "condition": "The source reports 58 images from this generator family. These combine 25 native exports and 33 transcoded images.",
+      "note": "The results include zero attribution for detectors that only classify images as AI or non-AI. Each row gives the source revision. Victor Kuznetsov publishes these results under Apache 2.0.",
+      "columns": [
+        {
+          "name": "Recall",
+          "definition": "Percentage of this source’s images the detector flagged as AI-generated.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Exact attribution",
+          "definition": "Percentage of this source’s images for which the detector identified the correct generator family.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Images",
+          "definition": "Total images from the generator family in this group.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Detected",
+          "definition": "Images that the detector flagged as AI-generated.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Correct generator",
+          "definition": "Images for which the detector identified the correct generator family.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "wiltodelta/raiw-source-classify",
+          "setting": "2816077edfdd26f201e3d9c41b349c7e1da85f67",
+          "values": [
+            89.7,
+            50.0,
+            58,
+            52,
+            29
+          ]
+        },
+        {
+          "label": "s-gehring/detectra-openfake",
+          "setting": "c84565e5bf8969d95908e12844f551e77ae87105",
+          "values": [
+            89.7,
+            0.0,
+            58,
+            52,
+            0
+          ]
+        },
+        {
+          "label": "OwensLab/commfor-model-384",
+          "setting": "6076002bf0",
+          "values": [
+            82.8,
+            0.0,
+            58,
+            48,
+            0
+          ]
+        },
+        {
+          "label": "buildborderless/CommunityForensics-DeepfakeDet-ViT",
+          "setting": "ac6ee457bea904a373065754107451793b56db00",
+          "values": [
+            69.0,
+            0.0,
+            58,
+            40,
+            0
+          ]
+        },
+        {
+          "label": "bendavidsteel/openfake-swinv2-base + textgraphics-lora",
+          "setting": "90837e19c4+b319ab4689",
+          "values": [
+            100.0,
+            0.0,
+            58,
+            58,
+            0
+          ]
+        },
+        {
+          "label": "Bombek1/ai-image-detector-siglip-dinov2",
+          "setting": "6455cf7914",
+          "values": [
+            100.0,
+            0.0,
+            58,
+            58,
+            0
+          ]
+        },
+        {
+          "label": "abacusai/Smaug-AI-Image-Detector",
+          "setting": "c7c95951e04a87b884a4ad479401b1128c3903bd",
+          "values": [
+            89.7,
+            0.0,
+            58,
+            52,
+            0
+          ]
+        },
+        {
+          "label": "TensorFold/detectra-v1",
+          "setting": "2bbc31161daa46932e05ee6f96e7016ee817bbde",
+          "values": [
+            100.0,
+            0.0,
+            58,
+            58,
+            0
+          ]
+        },
+        {
+          "label": "haywoodsloan/ai-image-detector-deploy",
+          "setting": "4ae1822603cb1ec980c217cfde1ef1b8e0477a16",
+          "values": [
+            86.2,
+            0.0,
+            58,
+            50,
+            0
+          ]
+        },
+        {
+          "label": "Smogy/SMOGY-Ai-images-detector",
+          "setting": "fb9aadb85642d707f05b40191689d60f75b9a3e6",
+          "values": [
+            86.2,
+            0.0,
+            58,
+            50,
+            0
+          ]
+        },
+        {
+          "label": "NYUAD-ComNets/NYUAD_AI-generated_images_detector",
+          "setting": "b0a2e665f6",
+          "values": [
+            56.9,
+            37.9,
+            58,
+            33,
+            22
+          ]
+        },
+        {
+          "label": "dima806/ai_vs_human_generated_image_detection",
+          "setting": "341594f2b003d185db789becf48a2286c177b926",
+          "values": [
+            20.7,
+            0.0,
+            58,
+            12,
+            0
+          ]
+        },
+        {
+          "label": "Organika/sdxl-detector",
+          "setting": "b37fede8562cb72b89ec201c0987f96ba21b518a",
+          "values": [
+            93.1,
+            0.0,
+            58,
+            54,
+            0
+          ]
+        },
+        {
+          "label": "bendavidsteel/openfake-swinv2-base + attribution-head",
+          "setting": "90837e19c4+000944122b",
+          "values": [
+            100.0,
+            25.9,
+            58,
+            58,
+            15
+          ]
+        },
+        {
+          "label": "Thermostatic/community-forensics-frontier-detector-2026-08",
+          "setting": "16db135220b318d811b207db576d90368980b595",
+          "values": [
+            100.0,
+            0.0,
+            58,
+            58,
+            0
+          ]
+        },
+        {
+          "label": "umm-maybe/AI-image-detector",
+          "setting": "c7e223baf11bc40528af364ba7bdea030ef42f9e",
+          "values": [
+            19.0,
+            0.0,
+            58,
+            11,
+            0
+          ]
+        },
+        {
+          "label": "Sumsub/Sumsub-ffs-synthetic-2.0",
+          "setting": "8042781650",
+          "values": [
+            96.6,
+            0.0,
+            58,
+            56,
+            0
+          ]
+        },
+        {
+          "label": "Ateeqq/ai-vs-human-image-detector",
+          "setting": "60e82406916921b823616bee33397baab38af3f0",
+          "values": [
+            86.2,
+            0.0,
+            58,
+            50,
+            0
+          ]
+        },
+        {
+          "label": "prithivMLmods/Deep-Fake-Detector-v2-Model",
+          "setting": "3a99ae26f52c7ac7c3a53103b6cf3a8b617f7093",
+          "values": [
+            100.0,
+            0.0,
+            58,
+            58,
+            0
+          ]
+        },
+        {
+          "label": "prithivMLmods/AI-vs-Deepfake-vs-Real-Siglip2",
+          "setting": "4b0c6081b9c9d890cf0251d7a5e736adc10f2d49",
+          "values": [
+            100.0,
+            0.0,
+            58,
+            58,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ai-native-flux",
+      "title": "Native AI exports from FLUX",
+      "source": "https://huggingface.co/spaces/wiltodelta/ai-image-detector-leaderboard/blob/57d692ac45ae051c1856e795920ed4d72fef6a6a/data/leaderboard.json",
+      "locator": "results[*].native_ai.per_provider.flux",
+      "retrieved": "2026-12-21",
+      "condition": "The source reports 25 images from this generator family.",
+      "note": "The results include zero attribution for detectors that only classify images as AI or non-AI. Each row gives the source revision. Victor Kuznetsov publishes these results under Apache 2.0.",
+      "columns": [
+        {
+          "name": "Recall",
+          "definition": "Percentage of this source’s images the detector flagged as AI-generated.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Exact attribution",
+          "definition": "Percentage of this source’s images for which the detector identified the correct generator family.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Images",
+          "definition": "Total images from the generator family in this group.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Detected",
+          "definition": "Images that the detector flagged as AI-generated.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Correct generator",
+          "definition": "Images for which the detector identified the correct generator family.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "wiltodelta/raiw-source-classify",
+          "setting": "2816077edfdd26f201e3d9c41b349c7e1da85f67",
+          "values": [
+            96.0,
+            72.0,
+            25,
+            24,
+            18
+          ]
+        },
+        {
+          "label": "s-gehring/detectra-openfake",
+          "setting": "c84565e5bf8969d95908e12844f551e77ae87105",
+          "values": [
+            84.0,
+            0.0,
+            25,
+            21,
+            0
+          ]
+        },
+        {
+          "label": "OwensLab/commfor-model-384",
+          "setting": "6076002bf0",
+          "values": [
+            56.0,
+            0.0,
+            25,
+            14,
+            0
+          ]
+        },
+        {
+          "label": "buildborderless/CommunityForensics-DeepfakeDet-ViT",
+          "setting": "ac6ee457bea904a373065754107451793b56db00",
+          "values": [
+            52.0,
+            0.0,
+            25,
+            13,
+            0
+          ]
+        },
+        {
+          "label": "bendavidsteel/openfake-swinv2-base + textgraphics-lora",
+          "setting": "90837e19c4+b319ab4689",
+          "values": [
+            96.0,
+            0.0,
+            25,
+            24,
+            0
+          ]
+        },
+        {
+          "label": "Bombek1/ai-image-detector-siglip-dinov2",
+          "setting": "6455cf7914",
+          "values": [
+            100.0,
+            0.0,
+            25,
+            25,
+            0
+          ]
+        },
+        {
+          "label": "abacusai/Smaug-AI-Image-Detector",
+          "setting": "c7c95951e04a87b884a4ad479401b1128c3903bd",
+          "values": [
+            72.0,
+            0.0,
+            25,
+            18,
+            0
+          ]
+        },
+        {
+          "label": "TensorFold/detectra-v1",
+          "setting": "2bbc31161daa46932e05ee6f96e7016ee817bbde",
+          "values": [
+            60.0,
+            0.0,
+            25,
+            15,
+            0
+          ]
+        },
+        {
+          "label": "haywoodsloan/ai-image-detector-deploy",
+          "setting": "4ae1822603cb1ec980c217cfde1ef1b8e0477a16",
+          "values": [
+            100.0,
+            0.0,
+            25,
+            25,
+            0
+          ]
+        },
+        {
+          "label": "Smogy/SMOGY-Ai-images-detector",
+          "setting": "fb9aadb85642d707f05b40191689d60f75b9a3e6",
+          "values": [
+            64.0,
+            0.0,
+            25,
+            16,
+            0
+          ]
+        },
+        {
+          "label": "NYUAD-ComNets/NYUAD_AI-generated_images_detector",
+          "setting": "b0a2e665f6",
+          "values": [
+            64.0,
+            0.0,
+            25,
+            16,
+            0
+          ]
+        },
+        {
+          "label": "dima806/ai_vs_human_generated_image_detection",
+          "setting": "341594f2b003d185db789becf48a2286c177b926",
+          "values": [
+            0.0,
+            0.0,
+            25,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Organika/sdxl-detector",
+          "setting": "b37fede8562cb72b89ec201c0987f96ba21b518a",
+          "values": [
+            48.0,
+            0.0,
+            25,
+            12,
+            0
+          ]
+        },
+        {
+          "label": "bendavidsteel/openfake-swinv2-base + attribution-head",
+          "setting": "90837e19c4+000944122b",
+          "values": [
+            100.0,
+            8.0,
+            25,
+            25,
+            2
+          ]
+        },
+        {
+          "label": "Thermostatic/community-forensics-frontier-detector-2026-08",
+          "setting": "16db135220b318d811b207db576d90368980b595",
+          "values": [
+            100.0,
+            0.0,
+            25,
+            25,
+            0
+          ]
+        },
+        {
+          "label": "umm-maybe/AI-image-detector",
+          "setting": "c7e223baf11bc40528af364ba7bdea030ef42f9e",
+          "values": [
+            12.0,
+            0.0,
+            25,
+            3,
+            0
+          ]
+        },
+        {
+          "label": "Sumsub/Sumsub-ffs-synthetic-2.0",
+          "setting": "8042781650",
+          "values": [
+            84.0,
+            0.0,
+            25,
+            21,
+            0
+          ]
+        },
+        {
+          "label": "Ateeqq/ai-vs-human-image-detector",
+          "setting": "60e82406916921b823616bee33397baab38af3f0",
+          "values": [
+            88.0,
+            0.0,
+            25,
+            22,
+            0
+          ]
+        },
+        {
+          "label": "prithivMLmods/Deep-Fake-Detector-v2-Model",
+          "setting": "3a99ae26f52c7ac7c3a53103b6cf3a8b617f7093",
+          "values": [
+            100.0,
+            0.0,
+            25,
+            25,
+            0
+          ]
+        },
+        {
+          "label": "prithivMLmods/AI-vs-Deepfake-vs-Real-Siglip2",
+          "setting": "4b0c6081b9c9d890cf0251d7a5e736adc10f2d49",
+          "values": [
+            100.0,
+            0.0,
+            25,
+            25,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ai-native-google",
+      "title": "Native AI exports from Google",
+      "source": "https://huggingface.co/spaces/wiltodelta/ai-image-detector-leaderboard/blob/57d692ac45ae051c1856e795920ed4d72fef6a6a/data/leaderboard.json",
+      "locator": "results[*].native_ai.per_provider.google",
+      "retrieved": "2026-12-21",
+      "condition": "The source reports 25 images from this generator family.",
+      "note": "The results include zero attribution for detectors that only classify images as AI or non-AI. Each row gives the source revision. Victor Kuznetsov publishes these results under Apache 2.0.",
+      "columns": [
+        {
+          "name": "Recall",
+          "definition": "Percentage of this source’s images the detector flagged as AI-generated.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Exact attribution",
+          "definition": "Percentage of this source’s images for which the detector identified the correct generator family.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Images",
+          "definition": "Total images from the generator family in this group.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Detected",
+          "definition": "Images that the detector flagged as AI-generated.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Correct generator",
+          "definition": "Images for which the detector identified the correct generator family.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "wiltodelta/raiw-source-classify",
+          "setting": "2816077edfdd26f201e3d9c41b349c7e1da85f67",
+          "values": [
+            96.0,
+            68.0,
+            25,
+            24,
+            17
+          ]
+        },
+        {
+          "label": "s-gehring/detectra-openfake",
+          "setting": "c84565e5bf8969d95908e12844f551e77ae87105",
+          "values": [
+            88.0,
+            0.0,
+            25,
+            22,
+            0
+          ]
+        },
+        {
+          "label": "OwensLab/commfor-model-384",
+          "setting": "6076002bf0",
+          "values": [
+            16.0,
+            0.0,
+            25,
+            4,
+            0
+          ]
+        },
+        {
+          "label": "buildborderless/CommunityForensics-DeepfakeDet-ViT",
+          "setting": "ac6ee457bea904a373065754107451793b56db00",
+          "values": [
+            20.0,
+            0.0,
+            25,
+            5,
+            0
+          ]
+        },
+        {
+          "label": "bendavidsteel/openfake-swinv2-base + textgraphics-lora",
+          "setting": "90837e19c4+b319ab4689",
+          "values": [
+            88.0,
+            0.0,
+            25,
+            22,
+            0
+          ]
+        },
+        {
+          "label": "Bombek1/ai-image-detector-siglip-dinov2",
+          "setting": "6455cf7914",
+          "values": [
+            100.0,
+            0.0,
+            25,
+            25,
+            0
+          ]
+        },
+        {
+          "label": "abacusai/Smaug-AI-Image-Detector",
+          "setting": "c7c95951e04a87b884a4ad479401b1128c3903bd",
+          "values": [
+            80.0,
+            0.0,
+            25,
+            20,
+            0
+          ]
+        },
+        {
+          "label": "TensorFold/detectra-v1",
+          "setting": "2bbc31161daa46932e05ee6f96e7016ee817bbde",
+          "values": [
+            8.0,
+            0.0,
+            25,
+            2,
+            0
+          ]
+        },
+        {
+          "label": "haywoodsloan/ai-image-detector-deploy",
+          "setting": "4ae1822603cb1ec980c217cfde1ef1b8e0477a16",
+          "values": [
+            72.0,
+            0.0,
+            25,
+            18,
+            0
+          ]
+        },
+        {
+          "label": "Smogy/SMOGY-Ai-images-detector",
+          "setting": "fb9aadb85642d707f05b40191689d60f75b9a3e6",
+          "values": [
+            56.0,
+            0.0,
+            25,
+            14,
+            0
+          ]
+        },
+        {
+          "label": "NYUAD-ComNets/NYUAD_AI-generated_images_detector",
+          "setting": "b0a2e665f6",
+          "values": [
+            4.0,
+            0.0,
+            25,
+            1,
+            0
+          ]
+        },
+        {
+          "label": "dima806/ai_vs_human_generated_image_detection",
+          "setting": "341594f2b003d185db789becf48a2286c177b926",
+          "values": [
+            0.0,
+            0.0,
+            25,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Organika/sdxl-detector",
+          "setting": "b37fede8562cb72b89ec201c0987f96ba21b518a",
+          "values": [
+            44.0,
+            0.0,
+            25,
+            11,
+            0
+          ]
+        },
+        {
+          "label": "bendavidsteel/openfake-swinv2-base + attribution-head",
+          "setting": "90837e19c4+000944122b",
+          "values": [
+            88.0,
+            4.0,
+            25,
+            22,
+            1
+          ]
+        },
+        {
+          "label": "Thermostatic/community-forensics-frontier-detector-2026-08",
+          "setting": "16db135220b318d811b207db576d90368980b595",
+          "values": [
+            92.0,
+            0.0,
+            25,
+            23,
+            0
+          ]
+        },
+        {
+          "label": "umm-maybe/AI-image-detector",
+          "setting": "c7e223baf11bc40528af364ba7bdea030ef42f9e",
+          "values": [
+            12.0,
+            0.0,
+            25,
+            3,
+            0
+          ]
+        },
+        {
+          "label": "Sumsub/Sumsub-ffs-synthetic-2.0",
+          "setting": "8042781650",
+          "values": [
+            88.0,
+            0.0,
+            25,
+            22,
+            0
+          ]
+        },
+        {
+          "label": "Ateeqq/ai-vs-human-image-detector",
+          "setting": "60e82406916921b823616bee33397baab38af3f0",
+          "values": [
+            64.0,
+            0.0,
+            25,
+            16,
+            0
+          ]
+        },
+        {
+          "label": "prithivMLmods/Deep-Fake-Detector-v2-Model",
+          "setting": "3a99ae26f52c7ac7c3a53103b6cf3a8b617f7093",
+          "values": [
+            100.0,
+            0.0,
+            25,
+            25,
+            0
+          ]
+        },
+        {
+          "label": "prithivMLmods/AI-vs-Deepfake-vs-Real-Siglip2",
+          "setting": "4b0c6081b9c9d890cf0251d7a5e736adc10f2d49",
+          "values": [
+            100.0,
+            0.0,
+            25,
+            25,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ai-native-midjourney",
+      "title": "Native AI exports from Midjourney",
+      "source": "https://huggingface.co/spaces/wiltodelta/ai-image-detector-leaderboard/blob/57d692ac45ae051c1856e795920ed4d72fef6a6a/data/leaderboard.json",
+      "locator": "results[*].native_ai.per_provider.midjourney",
+      "retrieved": "2026-12-21",
+      "condition": "The source reports 25 images from this generator family.",
+      "note": "The results include zero attribution for detectors that only classify images as AI or non-AI. Each row gives the source revision. Victor Kuznetsov publishes these results under Apache 2.0.",
+      "columns": [
+        {
+          "name": "Recall",
+          "definition": "Percentage of this source’s images the detector flagged as AI-generated.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Exact attribution",
+          "definition": "Percentage of this source’s images for which the detector identified the correct generator family.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Images",
+          "definition": "Total images from the generator family in this group.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Detected",
+          "definition": "Images that the detector flagged as AI-generated.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Correct generator",
+          "definition": "Images for which the detector identified the correct generator family.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "wiltodelta/raiw-source-classify",
+          "setting": "2816077edfdd26f201e3d9c41b349c7e1da85f67",
+          "values": [
+            88.0,
+            56.0,
+            25,
+            22,
+            14
+          ]
+        },
+        {
+          "label": "s-gehring/detectra-openfake",
+          "setting": "c84565e5bf8969d95908e12844f551e77ae87105",
+          "values": [
+            100.0,
+            0.0,
+            25,
+            25,
+            0
+          ]
+        },
+        {
+          "label": "OwensLab/commfor-model-384",
+          "setting": "6076002bf0",
+          "values": [
+            60.0,
+            0.0,
+            25,
+            15,
+            0
+          ]
+        },
+        {
+          "label": "buildborderless/CommunityForensics-DeepfakeDet-ViT",
+          "setting": "ac6ee457bea904a373065754107451793b56db00",
+          "values": [
+            52.0,
+            0.0,
+            25,
+            13,
+            0
+          ]
+        },
+        {
+          "label": "bendavidsteel/openfake-swinv2-base + textgraphics-lora",
+          "setting": "90837e19c4+b319ab4689",
+          "values": [
+            100.0,
+            0.0,
+            25,
+            25,
+            0
+          ]
+        },
+        {
+          "label": "Bombek1/ai-image-detector-siglip-dinov2",
+          "setting": "6455cf7914",
+          "values": [
+            100.0,
+            0.0,
+            25,
+            25,
+            0
+          ]
+        },
+        {
+          "label": "abacusai/Smaug-AI-Image-Detector",
+          "setting": "c7c95951e04a87b884a4ad479401b1128c3903bd",
+          "values": [
+            100.0,
+            0.0,
+            25,
+            25,
+            0
+          ]
+        },
+        {
+          "label": "TensorFold/detectra-v1",
+          "setting": "2bbc31161daa46932e05ee6f96e7016ee817bbde",
+          "values": [
+            84.0,
+            0.0,
+            25,
+            21,
+            0
+          ]
+        },
+        {
+          "label": "haywoodsloan/ai-image-detector-deploy",
+          "setting": "4ae1822603cb1ec980c217cfde1ef1b8e0477a16",
+          "values": [
+            100.0,
+            0.0,
+            25,
+            25,
+            0
+          ]
+        },
+        {
+          "label": "Smogy/SMOGY-Ai-images-detector",
+          "setting": "fb9aadb85642d707f05b40191689d60f75b9a3e6",
+          "values": [
+            92.0,
+            0.0,
+            25,
+            23,
+            0
+          ]
+        },
+        {
+          "label": "NYUAD-ComNets/NYUAD_AI-generated_images_detector",
+          "setting": "b0a2e665f6",
+          "values": [
+            28.0,
+            0.0,
+            25,
+            7,
+            0
+          ]
+        },
+        {
+          "label": "dima806/ai_vs_human_generated_image_detection",
+          "setting": "341594f2b003d185db789becf48a2286c177b926",
+          "values": [
+            4.0,
+            0.0,
+            25,
+            1,
+            0
+          ]
+        },
+        {
+          "label": "Organika/sdxl-detector",
+          "setting": "b37fede8562cb72b89ec201c0987f96ba21b518a",
+          "values": [
+            76.0,
+            0.0,
+            25,
+            19,
+            0
+          ]
+        },
+        {
+          "label": "bendavidsteel/openfake-swinv2-base + attribution-head",
+          "setting": "90837e19c4+000944122b",
+          "values": [
+            100.0,
+            20.0,
+            25,
+            25,
+            5
+          ]
+        },
+        {
+          "label": "Thermostatic/community-forensics-frontier-detector-2026-08",
+          "setting": "16db135220b318d811b207db576d90368980b595",
+          "values": [
+            96.0,
+            0.0,
+            25,
+            24,
+            0
+          ]
+        },
+        {
+          "label": "umm-maybe/AI-image-detector",
+          "setting": "c7e223baf11bc40528af364ba7bdea030ef42f9e",
+          "values": [
+            16.0,
+            0.0,
+            25,
+            4,
+            0
+          ]
+        },
+        {
+          "label": "Sumsub/Sumsub-ffs-synthetic-2.0",
+          "setting": "8042781650",
+          "values": [
+            96.0,
+            0.0,
+            25,
+            24,
+            0
+          ]
+        },
+        {
+          "label": "Ateeqq/ai-vs-human-image-detector",
+          "setting": "60e82406916921b823616bee33397baab38af3f0",
+          "values": [
+            92.0,
+            0.0,
+            25,
+            23,
+            0
+          ]
+        },
+        {
+          "label": "prithivMLmods/Deep-Fake-Detector-v2-Model",
+          "setting": "3a99ae26f52c7ac7c3a53103b6cf3a8b617f7093",
+          "values": [
+            92.0,
+            0.0,
+            25,
+            23,
+            0
+          ]
+        },
+        {
+          "label": "prithivMLmods/AI-vs-Deepfake-vs-Real-Siglip2",
+          "setting": "4b0c6081b9c9d890cf0251d7a5e736adc10f2d49",
+          "values": [
+            100.0,
+            0.0,
+            25,
+            25,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ai-native-openai",
+      "title": "Native AI exports from OpenAI",
+      "source": "https://huggingface.co/spaces/wiltodelta/ai-image-detector-leaderboard/blob/57d692ac45ae051c1856e795920ed4d72fef6a6a/data/leaderboard.json",
+      "locator": "results[*].native_ai.per_provider.openai",
+      "retrieved": "2026-12-21",
+      "condition": "The source reports 25 images from this generator family.",
+      "note": "The results include zero attribution for detectors that only classify images as AI or non-AI. Each row gives the source revision. Victor Kuznetsov publishes these results under Apache 2.0.",
+      "columns": [
+        {
+          "name": "Recall",
+          "definition": "Percentage of this source’s images the detector flagged as AI-generated.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Exact attribution",
+          "definition": "Percentage of this source’s images for which the detector identified the correct generator family.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Images",
+          "definition": "Total images from the generator family in this group.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Detected",
+          "definition": "Images that the detector flagged as AI-generated.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Correct generator",
+          "definition": "Images for which the detector identified the correct generator family.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "wiltodelta/raiw-source-classify",
+          "setting": "2816077edfdd26f201e3d9c41b349c7e1da85f67",
+          "values": [
+            100.0,
+            72.0,
+            25,
+            25,
+            18
+          ]
+        },
+        {
+          "label": "s-gehring/detectra-openfake",
+          "setting": "c84565e5bf8969d95908e12844f551e77ae87105",
+          "values": [
+            100.0,
+            0.0,
+            25,
+            25,
+            0
+          ]
+        },
+        {
+          "label": "OwensLab/commfor-model-384",
+          "setting": "6076002bf0",
+          "values": [
+            44.0,
+            0.0,
+            25,
+            11,
+            0
+          ]
+        },
+        {
+          "label": "buildborderless/CommunityForensics-DeepfakeDet-ViT",
+          "setting": "ac6ee457bea904a373065754107451793b56db00",
+          "values": [
+            28.0,
+            0.0,
+            25,
+            7,
+            0
+          ]
+        },
+        {
+          "label": "bendavidsteel/openfake-swinv2-base + textgraphics-lora",
+          "setting": "90837e19c4+b319ab4689",
+          "values": [
+            100.0,
+            0.0,
+            25,
+            25,
+            0
+          ]
+        },
+        {
+          "label": "Bombek1/ai-image-detector-siglip-dinov2",
+          "setting": "6455cf7914",
+          "values": [
+            100.0,
+            0.0,
+            25,
+            25,
+            0
+          ]
+        },
+        {
+          "label": "abacusai/Smaug-AI-Image-Detector",
+          "setting": "c7c95951e04a87b884a4ad479401b1128c3903bd",
+          "values": [
+            56.0,
+            0.0,
+            25,
+            14,
+            0
+          ]
+        },
+        {
+          "label": "TensorFold/detectra-v1",
+          "setting": "2bbc31161daa46932e05ee6f96e7016ee817bbde",
+          "values": [
+            44.0,
+            0.0,
+            25,
+            11,
+            0
+          ]
+        },
+        {
+          "label": "haywoodsloan/ai-image-detector-deploy",
+          "setting": "4ae1822603cb1ec980c217cfde1ef1b8e0477a16",
+          "values": [
+            84.0,
+            0.0,
+            25,
+            21,
+            0
+          ]
+        },
+        {
+          "label": "Smogy/SMOGY-Ai-images-detector",
+          "setting": "fb9aadb85642d707f05b40191689d60f75b9a3e6",
+          "values": [
+            48.0,
+            0.0,
+            25,
+            12,
+            0
+          ]
+        },
+        {
+          "label": "NYUAD-ComNets/NYUAD_AI-generated_images_detector",
+          "setting": "b0a2e665f6",
+          "values": [
+            40.0,
+            24.0,
+            25,
+            10,
+            6
+          ]
+        },
+        {
+          "label": "dima806/ai_vs_human_generated_image_detection",
+          "setting": "341594f2b003d185db789becf48a2286c177b926",
+          "values": [
+            0.0,
+            0.0,
+            25,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Organika/sdxl-detector",
+          "setting": "b37fede8562cb72b89ec201c0987f96ba21b518a",
+          "values": [
+            72.0,
+            0.0,
+            25,
+            18,
+            0
+          ]
+        },
+        {
+          "label": "bendavidsteel/openfake-swinv2-base + attribution-head",
+          "setting": "90837e19c4+000944122b",
+          "values": [
+            100.0,
+            72.0,
+            25,
+            25,
+            18
+          ]
+        },
+        {
+          "label": "Thermostatic/community-forensics-frontier-detector-2026-08",
+          "setting": "16db135220b318d811b207db576d90368980b595",
+          "values": [
+            96.0,
+            0.0,
+            25,
+            24,
+            0
+          ]
+        },
+        {
+          "label": "umm-maybe/AI-image-detector",
+          "setting": "c7e223baf11bc40528af364ba7bdea030ef42f9e",
+          "values": [
+            4.0,
+            0.0,
+            25,
+            1,
+            0
+          ]
+        },
+        {
+          "label": "Sumsub/Sumsub-ffs-synthetic-2.0",
+          "setting": "8042781650",
+          "values": [
+            92.0,
+            0.0,
+            25,
+            23,
+            0
+          ]
+        },
+        {
+          "label": "Ateeqq/ai-vs-human-image-detector",
+          "setting": "60e82406916921b823616bee33397baab38af3f0",
+          "values": [
+            44.0,
+            0.0,
+            25,
+            11,
+            0
+          ]
+        },
+        {
+          "label": "prithivMLmods/Deep-Fake-Detector-v2-Model",
+          "setting": "3a99ae26f52c7ac7c3a53103b6cf3a8b617f7093",
+          "values": [
+            100.0,
+            0.0,
+            25,
+            25,
+            0
+          ]
+        },
+        {
+          "label": "prithivMLmods/AI-vs-Deepfake-vs-Real-Siglip2",
+          "setting": "4b0c6081b9c9d890cf0251d7a5e736adc10f2d49",
+          "values": [
+            100.0,
+            0.0,
+            25,
+            25,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ai-native-stable-diffusion",
+      "title": "Native AI exports from Stable Diffusion",
+      "source": "https://huggingface.co/spaces/wiltodelta/ai-image-detector-leaderboard/blob/57d692ac45ae051c1856e795920ed4d72fef6a6a/data/leaderboard.json",
+      "locator": "results[*].native_ai.per_provider.stable_diffusion",
+      "retrieved": "2026-12-21",
+      "condition": "The source reports 25 images from this generator family.",
+      "note": "The results include zero attribution for detectors that only classify images as AI or non-AI. Each row gives the source revision. Victor Kuznetsov publishes these results under Apache 2.0.",
+      "columns": [
+        {
+          "name": "Recall",
+          "definition": "Percentage of this source’s images the detector flagged as AI-generated.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Exact attribution",
+          "definition": "Percentage of this source’s images for which the detector identified the correct generator family.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Images",
+          "definition": "Total images from the generator family in this group.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Detected",
+          "definition": "Images that the detector flagged as AI-generated.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Correct generator",
+          "definition": "Images for which the detector identified the correct generator family.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "wiltodelta/raiw-source-classify",
+          "setting": "2816077edfdd26f201e3d9c41b349c7e1da85f67",
+          "values": [
+            100.0,
+            100.0,
+            25,
+            25,
+            25
+          ]
+        },
+        {
+          "label": "s-gehring/detectra-openfake",
+          "setting": "c84565e5bf8969d95908e12844f551e77ae87105",
+          "values": [
+            100.0,
+            0.0,
+            25,
+            25,
+            0
+          ]
+        },
+        {
+          "label": "OwensLab/commfor-model-384",
+          "setting": "6076002bf0",
+          "values": [
+            100.0,
+            0.0,
+            25,
+            25,
+            0
+          ]
+        },
+        {
+          "label": "buildborderless/CommunityForensics-DeepfakeDet-ViT",
+          "setting": "ac6ee457bea904a373065754107451793b56db00",
+          "values": [
+            100.0,
+            0.0,
+            25,
+            25,
+            0
+          ]
+        },
+        {
+          "label": "bendavidsteel/openfake-swinv2-base + textgraphics-lora",
+          "setting": "90837e19c4+b319ab4689",
+          "values": [
+            100.0,
+            0.0,
+            25,
+            25,
+            0
+          ]
+        },
+        {
+          "label": "Bombek1/ai-image-detector-siglip-dinov2",
+          "setting": "6455cf7914",
+          "values": [
+            100.0,
+            0.0,
+            25,
+            25,
+            0
+          ]
+        },
+        {
+          "label": "abacusai/Smaug-AI-Image-Detector",
+          "setting": "c7c95951e04a87b884a4ad479401b1128c3903bd",
+          "values": [
+            100.0,
+            0.0,
+            25,
+            25,
+            0
+          ]
+        },
+        {
+          "label": "TensorFold/detectra-v1",
+          "setting": "2bbc31161daa46932e05ee6f96e7016ee817bbde",
+          "values": [
+            100.0,
+            0.0,
+            25,
+            25,
+            0
+          ]
+        },
+        {
+          "label": "haywoodsloan/ai-image-detector-deploy",
+          "setting": "4ae1822603cb1ec980c217cfde1ef1b8e0477a16",
+          "values": [
+            100.0,
+            0.0,
+            25,
+            25,
+            0
+          ]
+        },
+        {
+          "label": "Smogy/SMOGY-Ai-images-detector",
+          "setting": "fb9aadb85642d707f05b40191689d60f75b9a3e6",
+          "values": [
+            100.0,
+            0.0,
+            25,
+            25,
+            0
+          ]
+        },
+        {
+          "label": "NYUAD-ComNets/NYUAD_AI-generated_images_detector",
+          "setting": "b0a2e665f6",
+          "values": [
+            88.0,
+            80.0,
+            25,
+            22,
+            20
+          ]
+        },
+        {
+          "label": "dima806/ai_vs_human_generated_image_detection",
+          "setting": "341594f2b003d185db789becf48a2286c177b926",
+          "values": [
+            0.0,
+            0.0,
+            25,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Organika/sdxl-detector",
+          "setting": "b37fede8562cb72b89ec201c0987f96ba21b518a",
+          "values": [
+            100.0,
+            0.0,
+            25,
+            25,
+            0
+          ]
+        },
+        {
+          "label": "bendavidsteel/openfake-swinv2-base + attribution-head",
+          "setting": "90837e19c4+000944122b",
+          "values": [
+            100.0,
+            48.0,
+            25,
+            25,
+            12
+          ]
+        },
+        {
+          "label": "Thermostatic/community-forensics-frontier-detector-2026-08",
+          "setting": "16db135220b318d811b207db576d90368980b595",
+          "values": [
+            100.0,
+            0.0,
+            25,
+            25,
+            0
+          ]
+        },
+        {
+          "label": "umm-maybe/AI-image-detector",
+          "setting": "c7e223baf11bc40528af364ba7bdea030ef42f9e",
+          "values": [
+            0.0,
+            0.0,
+            25,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Sumsub/Sumsub-ffs-synthetic-2.0",
+          "setting": "8042781650",
+          "values": [
+            100.0,
+            0.0,
+            25,
+            25,
+            0
+          ]
+        },
+        {
+          "label": "Ateeqq/ai-vs-human-image-detector",
+          "setting": "60e82406916921b823616bee33397baab38af3f0",
+          "values": [
+            88.0,
+            0.0,
+            25,
+            22,
+            0
+          ]
+        },
+        {
+          "label": "prithivMLmods/Deep-Fake-Detector-v2-Model",
+          "setting": "3a99ae26f52c7ac7c3a53103b6cf3a8b617f7093",
+          "values": [
+            100.0,
+            0.0,
+            25,
+            25,
+            0
+          ]
+        },
+        {
+          "label": "prithivMLmods/AI-vs-Deepfake-vs-Real-Siglip2",
+          "setting": "4b0c6081b9c9d890cf0251d7a5e736adc10f2d49",
+          "values": [
+            100.0,
+            0.0,
+            25,
+            25,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ai-arena-bytedance",
+      "title": "Transcoded arena images from ByteDance",
+      "source": "https://huggingface.co/spaces/wiltodelta/ai-image-detector-leaderboard/blob/57d692ac45ae051c1856e795920ed4d72fef6a6a/data/leaderboard.json",
+      "locator": "results[*].arena_ai.per_provider.bytedance",
+      "retrieved": "2026-12-21",
+      "condition": "The source reports 6 images from this generator family. This family has no native exports in the test. These results also cover all its images.",
+      "note": "The results include zero attribution for detectors that only classify images as AI or non-AI. Each row gives the source revision. Victor Kuznetsov publishes these results under Apache 2.0.",
+      "columns": [
+        {
+          "name": "Recall",
+          "definition": "Percentage of this source’s images the detector flagged as AI-generated.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Exact attribution",
+          "definition": "Percentage of this source’s images for which the detector identified the correct generator family.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Images",
+          "definition": "Total images from the generator family in this group.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Detected",
+          "definition": "Images that the detector flagged as AI-generated.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Correct generator",
+          "definition": "Images for which the detector identified the correct generator family.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "wiltodelta/raiw-source-classify",
+          "setting": "2816077edfdd26f201e3d9c41b349c7e1da85f67",
+          "values": [
+            33.3,
+            0.0,
+            6,
+            2,
+            0
+          ]
+        },
+        {
+          "label": "s-gehring/detectra-openfake",
+          "setting": "c84565e5bf8969d95908e12844f551e77ae87105",
+          "values": [
+            83.3,
+            0.0,
+            6,
+            5,
+            0
+          ]
+        },
+        {
+          "label": "OwensLab/commfor-model-384",
+          "setting": "6076002bf0",
+          "values": [
+            33.3,
+            0.0,
+            6,
+            2,
+            0
+          ]
+        },
+        {
+          "label": "buildborderless/CommunityForensics-DeepfakeDet-ViT",
+          "setting": "ac6ee457bea904a373065754107451793b56db00",
+          "values": [
+            33.3,
+            0.0,
+            6,
+            2,
+            0
+          ]
+        },
+        {
+          "label": "bendavidsteel/openfake-swinv2-base + textgraphics-lora",
+          "setting": "90837e19c4+b319ab4689",
+          "values": [
+            100.0,
+            0.0,
+            6,
+            6,
+            0
+          ]
+        },
+        {
+          "label": "Bombek1/ai-image-detector-siglip-dinov2",
+          "setting": "6455cf7914",
+          "values": [
+            100.0,
+            0.0,
+            6,
+            6,
+            0
+          ]
+        },
+        {
+          "label": "abacusai/Smaug-AI-Image-Detector",
+          "setting": "c7c95951e04a87b884a4ad479401b1128c3903bd",
+          "values": [
+            66.7,
+            0.0,
+            6,
+            4,
+            0
+          ]
+        },
+        {
+          "label": "TensorFold/detectra-v1",
+          "setting": "2bbc31161daa46932e05ee6f96e7016ee817bbde",
+          "values": [
+            100.0,
+            0.0,
+            6,
+            6,
+            0
+          ]
+        },
+        {
+          "label": "haywoodsloan/ai-image-detector-deploy",
+          "setting": "4ae1822603cb1ec980c217cfde1ef1b8e0477a16",
+          "values": [
+            33.3,
+            0.0,
+            6,
+            2,
+            0
+          ]
+        },
+        {
+          "label": "Smogy/SMOGY-Ai-images-detector",
+          "setting": "fb9aadb85642d707f05b40191689d60f75b9a3e6",
+          "values": [
+            66.7,
+            0.0,
+            6,
+            4,
+            0
+          ]
+        },
+        {
+          "label": "NYUAD-ComNets/NYUAD_AI-generated_images_detector",
+          "setting": "b0a2e665f6",
+          "values": [
+            0.0,
+            0.0,
+            6,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "dima806/ai_vs_human_generated_image_detection",
+          "setting": "341594f2b003d185db789becf48a2286c177b926",
+          "values": [
+            0.0,
+            0.0,
+            6,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Organika/sdxl-detector",
+          "setting": "b37fede8562cb72b89ec201c0987f96ba21b518a",
+          "values": [
+            83.3,
+            0.0,
+            6,
+            5,
+            0
+          ]
+        },
+        {
+          "label": "bendavidsteel/openfake-swinv2-base + attribution-head",
+          "setting": "90837e19c4+000944122b",
+          "values": [
+            100.0,
+            0.0,
+            6,
+            6,
+            0
+          ]
+        },
+        {
+          "label": "Thermostatic/community-forensics-frontier-detector-2026-08",
+          "setting": "16db135220b318d811b207db576d90368980b595",
+          "values": [
+            100.0,
+            0.0,
+            6,
+            6,
+            0
+          ]
+        },
+        {
+          "label": "umm-maybe/AI-image-detector",
+          "setting": "c7e223baf11bc40528af364ba7bdea030ef42f9e",
+          "values": [
+            0.0,
+            0.0,
+            6,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Sumsub/Sumsub-ffs-synthetic-2.0",
+          "setting": "8042781650",
+          "values": [
+            83.3,
+            0.0,
+            6,
+            5,
+            0
+          ]
+        },
+        {
+          "label": "Ateeqq/ai-vs-human-image-detector",
+          "setting": "60e82406916921b823616bee33397baab38af3f0",
+          "values": [
+            66.7,
+            0.0,
+            6,
+            4,
+            0
+          ]
+        },
+        {
+          "label": "prithivMLmods/Deep-Fake-Detector-v2-Model",
+          "setting": "3a99ae26f52c7ac7c3a53103b6cf3a8b617f7093",
+          "values": [
+            100.0,
+            0.0,
+            6,
+            6,
+            0
+          ]
+        },
+        {
+          "label": "prithivMLmods/AI-vs-Deepfake-vs-Real-Siglip2",
+          "setting": "4b0c6081b9c9d890cf0251d7a5e736adc10f2d49",
+          "values": [
+            100.0,
+            0.0,
+            6,
+            6,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ai-arena-flux",
+      "title": "Transcoded arena images from FLUX",
+      "source": "https://huggingface.co/spaces/wiltodelta/ai-image-detector-leaderboard/blob/57d692ac45ae051c1856e795920ed4d72fef6a6a/data/leaderboard.json",
+      "locator": "results[*].arena_ai.per_provider.flux",
+      "retrieved": "2026-12-21",
+      "condition": "The source reports 35 images from this generator family.",
+      "note": "The results include zero attribution for detectors that only classify images as AI or non-AI. Each row gives the source revision. Victor Kuznetsov publishes these results under Apache 2.0.",
+      "columns": [
+        {
+          "name": "Recall",
+          "definition": "Percentage of this source’s images the detector flagged as AI-generated.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Exact attribution",
+          "definition": "Percentage of this source’s images for which the detector identified the correct generator family.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Images",
+          "definition": "Total images from the generator family in this group.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Detected",
+          "definition": "Images that the detector flagged as AI-generated.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Correct generator",
+          "definition": "Images for which the detector identified the correct generator family.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "wiltodelta/raiw-source-classify",
+          "setting": "2816077edfdd26f201e3d9c41b349c7e1da85f67",
+          "values": [
+            74.3,
+            51.4,
+            35,
+            26,
+            18
+          ]
+        },
+        {
+          "label": "s-gehring/detectra-openfake",
+          "setting": "c84565e5bf8969d95908e12844f551e77ae87105",
+          "values": [
+            88.6,
+            0.0,
+            35,
+            31,
+            0
+          ]
+        },
+        {
+          "label": "OwensLab/commfor-model-384",
+          "setting": "6076002bf0",
+          "values": [
+            40.0,
+            0.0,
+            35,
+            14,
+            0
+          ]
+        },
+        {
+          "label": "buildborderless/CommunityForensics-DeepfakeDet-ViT",
+          "setting": "ac6ee457bea904a373065754107451793b56db00",
+          "values": [
+            22.9,
+            0.0,
+            35,
+            8,
+            0
+          ]
+        },
+        {
+          "label": "bendavidsteel/openfake-swinv2-base + textgraphics-lora",
+          "setting": "90837e19c4+b319ab4689",
+          "values": [
+            97.1,
+            0.0,
+            35,
+            34,
+            0
+          ]
+        },
+        {
+          "label": "Bombek1/ai-image-detector-siglip-dinov2",
+          "setting": "6455cf7914",
+          "values": [
+            100.0,
+            0.0,
+            35,
+            35,
+            0
+          ]
+        },
+        {
+          "label": "abacusai/Smaug-AI-Image-Detector",
+          "setting": "c7c95951e04a87b884a4ad479401b1128c3903bd",
+          "values": [
+            88.6,
+            0.0,
+            35,
+            31,
+            0
+          ]
+        },
+        {
+          "label": "TensorFold/detectra-v1",
+          "setting": "2bbc31161daa46932e05ee6f96e7016ee817bbde",
+          "values": [
+            100.0,
+            0.0,
+            35,
+            35,
+            0
+          ]
+        },
+        {
+          "label": "haywoodsloan/ai-image-detector-deploy",
+          "setting": "4ae1822603cb1ec980c217cfde1ef1b8e0477a16",
+          "values": [
+            68.6,
+            0.0,
+            35,
+            24,
+            0
+          ]
+        },
+        {
+          "label": "Smogy/SMOGY-Ai-images-detector",
+          "setting": "fb9aadb85642d707f05b40191689d60f75b9a3e6",
+          "values": [
+            82.9,
+            0.0,
+            35,
+            29,
+            0
+          ]
+        },
+        {
+          "label": "NYUAD-ComNets/NYUAD_AI-generated_images_detector",
+          "setting": "b0a2e665f6",
+          "values": [
+            37.1,
+            0.0,
+            35,
+            13,
+            0
+          ]
+        },
+        {
+          "label": "dima806/ai_vs_human_generated_image_detection",
+          "setting": "341594f2b003d185db789becf48a2286c177b926",
+          "values": [
+            2.9,
+            0.0,
+            35,
+            1,
+            0
+          ]
+        },
+        {
+          "label": "Organika/sdxl-detector",
+          "setting": "b37fede8562cb72b89ec201c0987f96ba21b518a",
+          "values": [
+            91.4,
+            0.0,
+            35,
+            32,
+            0
+          ]
+        },
+        {
+          "label": "bendavidsteel/openfake-swinv2-base + attribution-head",
+          "setting": "90837e19c4+000944122b",
+          "values": [
+            100.0,
+            17.1,
+            35,
+            35,
+            6
+          ]
+        },
+        {
+          "label": "Thermostatic/community-forensics-frontier-detector-2026-08",
+          "setting": "16db135220b318d811b207db576d90368980b595",
+          "values": [
+            94.3,
+            0.0,
+            35,
+            33,
+            0
+          ]
+        },
+        {
+          "label": "umm-maybe/AI-image-detector",
+          "setting": "c7e223baf11bc40528af364ba7bdea030ef42f9e",
+          "values": [
+            25.7,
+            0.0,
+            35,
+            9,
+            0
+          ]
+        },
+        {
+          "label": "Sumsub/Sumsub-ffs-synthetic-2.0",
+          "setting": "8042781650",
+          "values": [
+            77.1,
+            0.0,
+            35,
+            27,
+            0
+          ]
+        },
+        {
+          "label": "Ateeqq/ai-vs-human-image-detector",
+          "setting": "60e82406916921b823616bee33397baab38af3f0",
+          "values": [
+            82.9,
+            0.0,
+            35,
+            29,
+            0
+          ]
+        },
+        {
+          "label": "prithivMLmods/Deep-Fake-Detector-v2-Model",
+          "setting": "3a99ae26f52c7ac7c3a53103b6cf3a8b617f7093",
+          "values": [
+            100.0,
+            0.0,
+            35,
+            35,
+            0
+          ]
+        },
+        {
+          "label": "prithivMLmods/AI-vs-Deepfake-vs-Real-Siglip2",
+          "setting": "4b0c6081b9c9d890cf0251d7a5e736adc10f2d49",
+          "values": [
+            100.0,
+            0.0,
+            35,
+            35,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ai-arena-google",
+      "title": "Transcoded arena images from Google",
+      "source": "https://huggingface.co/spaces/wiltodelta/ai-image-detector-leaderboard/blob/57d692ac45ae051c1856e795920ed4d72fef6a6a/data/leaderboard.json",
+      "locator": "results[*].arena_ai.per_provider.google",
+      "retrieved": "2026-12-21",
+      "condition": "The source reports 57 images from this generator family.",
+      "note": "The results include zero attribution for detectors that only classify images as AI or non-AI. Each row gives the source revision. Victor Kuznetsov publishes these results under Apache 2.0.",
+      "columns": [
+        {
+          "name": "Recall",
+          "definition": "Percentage of this source’s images the detector flagged as AI-generated.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Exact attribution",
+          "definition": "Percentage of this source’s images for which the detector identified the correct generator family.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Images",
+          "definition": "Total images from the generator family in this group.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Detected",
+          "definition": "Images that the detector flagged as AI-generated.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Correct generator",
+          "definition": "Images for which the detector identified the correct generator family.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "wiltodelta/raiw-source-classify",
+          "setting": "2816077edfdd26f201e3d9c41b349c7e1da85f67",
+          "values": [
+            91.2,
+            14.0,
+            57,
+            52,
+            8
+          ]
+        },
+        {
+          "label": "s-gehring/detectra-openfake",
+          "setting": "c84565e5bf8969d95908e12844f551e77ae87105",
+          "values": [
+            96.5,
+            0.0,
+            57,
+            55,
+            0
+          ]
+        },
+        {
+          "label": "OwensLab/commfor-model-384",
+          "setting": "6076002bf0",
+          "values": [
+            50.9,
+            0.0,
+            57,
+            29,
+            0
+          ]
+        },
+        {
+          "label": "buildborderless/CommunityForensics-DeepfakeDet-ViT",
+          "setting": "ac6ee457bea904a373065754107451793b56db00",
+          "values": [
+            50.9,
+            0.0,
+            57,
+            29,
+            0
+          ]
+        },
+        {
+          "label": "bendavidsteel/openfake-swinv2-base + textgraphics-lora",
+          "setting": "90837e19c4+b319ab4689",
+          "values": [
+            96.5,
+            0.0,
+            57,
+            55,
+            0
+          ]
+        },
+        {
+          "label": "Bombek1/ai-image-detector-siglip-dinov2",
+          "setting": "6455cf7914",
+          "values": [
+            100.0,
+            0.0,
+            57,
+            57,
+            0
+          ]
+        },
+        {
+          "label": "abacusai/Smaug-AI-Image-Detector",
+          "setting": "c7c95951e04a87b884a4ad479401b1128c3903bd",
+          "values": [
+            87.7,
+            0.0,
+            57,
+            50,
+            0
+          ]
+        },
+        {
+          "label": "TensorFold/detectra-v1",
+          "setting": "2bbc31161daa46932e05ee6f96e7016ee817bbde",
+          "values": [
+            87.7,
+            0.0,
+            57,
+            50,
+            0
+          ]
+        },
+        {
+          "label": "haywoodsloan/ai-image-detector-deploy",
+          "setting": "4ae1822603cb1ec980c217cfde1ef1b8e0477a16",
+          "values": [
+            89.5,
+            0.0,
+            57,
+            51,
+            0
+          ]
+        },
+        {
+          "label": "Smogy/SMOGY-Ai-images-detector",
+          "setting": "fb9aadb85642d707f05b40191689d60f75b9a3e6",
+          "values": [
+            77.2,
+            0.0,
+            57,
+            44,
+            0
+          ]
+        },
+        {
+          "label": "NYUAD-ComNets/NYUAD_AI-generated_images_detector",
+          "setting": "b0a2e665f6",
+          "values": [
+            66.7,
+            0.0,
+            57,
+            38,
+            0
+          ]
+        },
+        {
+          "label": "dima806/ai_vs_human_generated_image_detection",
+          "setting": "341594f2b003d185db789becf48a2286c177b926",
+          "values": [
+            1.8,
+            0.0,
+            57,
+            1,
+            0
+          ]
+        },
+        {
+          "label": "Organika/sdxl-detector",
+          "setting": "b37fede8562cb72b89ec201c0987f96ba21b518a",
+          "values": [
+            89.5,
+            0.0,
+            57,
+            51,
+            0
+          ]
+        },
+        {
+          "label": "bendavidsteel/openfake-swinv2-base + attribution-head",
+          "setting": "90837e19c4+000944122b",
+          "values": [
+            96.5,
+            8.8,
+            57,
+            55,
+            5
+          ]
+        },
+        {
+          "label": "Thermostatic/community-forensics-frontier-detector-2026-08",
+          "setting": "16db135220b318d811b207db576d90368980b595",
+          "values": [
+            100.0,
+            0.0,
+            57,
+            57,
+            0
+          ]
+        },
+        {
+          "label": "umm-maybe/AI-image-detector",
+          "setting": "c7e223baf11bc40528af364ba7bdea030ef42f9e",
+          "values": [
+            10.5,
+            0.0,
+            57,
+            6,
+            0
+          ]
+        },
+        {
+          "label": "Sumsub/Sumsub-ffs-synthetic-2.0",
+          "setting": "8042781650",
+          "values": [
+            98.2,
+            0.0,
+            57,
+            56,
+            0
+          ]
+        },
+        {
+          "label": "Ateeqq/ai-vs-human-image-detector",
+          "setting": "60e82406916921b823616bee33397baab38af3f0",
+          "values": [
+            78.9,
+            0.0,
+            57,
+            45,
+            0
+          ]
+        },
+        {
+          "label": "prithivMLmods/Deep-Fake-Detector-v2-Model",
+          "setting": "3a99ae26f52c7ac7c3a53103b6cf3a8b617f7093",
+          "values": [
+            98.2,
+            0.0,
+            57,
+            56,
+            0
+          ]
+        },
+        {
+          "label": "prithivMLmods/AI-vs-Deepfake-vs-Real-Siglip2",
+          "setting": "4b0c6081b9c9d890cf0251d7a5e736adc10f2d49",
+          "values": [
+            100.0,
+            0.0,
+            57,
+            57,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ai-arena-ideogram",
+      "title": "Transcoded arena images from Ideogram",
+      "source": "https://huggingface.co/spaces/wiltodelta/ai-image-detector-leaderboard/blob/57d692ac45ae051c1856e795920ed4d72fef6a6a/data/leaderboard.json",
+      "locator": "results[*].arena_ai.per_provider.ideogram",
+      "retrieved": "2026-12-21",
+      "condition": "The source reports 27 images from this generator family. This family has no native exports in the test. These results also cover all its images.",
+      "note": "The results include zero attribution for detectors that only classify images as AI or non-AI. Each row gives the source revision. Victor Kuznetsov publishes these results under Apache 2.0.",
+      "columns": [
+        {
+          "name": "Recall",
+          "definition": "Percentage of this source’s images the detector flagged as AI-generated.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Exact attribution",
+          "definition": "Percentage of this source’s images for which the detector identified the correct generator family.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Images",
+          "definition": "Total images from the generator family in this group.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Detected",
+          "definition": "Images that the detector flagged as AI-generated.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Correct generator",
+          "definition": "Images for which the detector identified the correct generator family.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "wiltodelta/raiw-source-classify",
+          "setting": "2816077edfdd26f201e3d9c41b349c7e1da85f67",
+          "values": [
+            96.3,
+            74.1,
+            27,
+            26,
+            20
+          ]
+        },
+        {
+          "label": "s-gehring/detectra-openfake",
+          "setting": "c84565e5bf8969d95908e12844f551e77ae87105",
+          "values": [
+            92.6,
+            0.0,
+            27,
+            25,
+            0
+          ]
+        },
+        {
+          "label": "OwensLab/commfor-model-384",
+          "setting": "6076002bf0",
+          "values": [
+            92.6,
+            0.0,
+            27,
+            25,
+            0
+          ]
+        },
+        {
+          "label": "buildborderless/CommunityForensics-DeepfakeDet-ViT",
+          "setting": "ac6ee457bea904a373065754107451793b56db00",
+          "values": [
+            88.9,
+            0.0,
+            27,
+            24,
+            0
+          ]
+        },
+        {
+          "label": "bendavidsteel/openfake-swinv2-base + textgraphics-lora",
+          "setting": "90837e19c4+b319ab4689",
+          "values": [
+            100.0,
+            0.0,
+            27,
+            27,
+            0
+          ]
+        },
+        {
+          "label": "Bombek1/ai-image-detector-siglip-dinov2",
+          "setting": "6455cf7914",
+          "values": [
+            100.0,
+            0.0,
+            27,
+            27,
+            0
+          ]
+        },
+        {
+          "label": "abacusai/Smaug-AI-Image-Detector",
+          "setting": "c7c95951e04a87b884a4ad479401b1128c3903bd",
+          "values": [
+            59.3,
+            0.0,
+            27,
+            16,
+            0
+          ]
+        },
+        {
+          "label": "TensorFold/detectra-v1",
+          "setting": "2bbc31161daa46932e05ee6f96e7016ee817bbde",
+          "values": [
+            81.5,
+            0.0,
+            27,
+            22,
+            0
+          ]
+        },
+        {
+          "label": "haywoodsloan/ai-image-detector-deploy",
+          "setting": "4ae1822603cb1ec980c217cfde1ef1b8e0477a16",
+          "values": [
+            81.5,
+            0.0,
+            27,
+            22,
+            0
+          ]
+        },
+        {
+          "label": "Smogy/SMOGY-Ai-images-detector",
+          "setting": "fb9aadb85642d707f05b40191689d60f75b9a3e6",
+          "values": [
+            63.0,
+            0.0,
+            27,
+            17,
+            0
+          ]
+        },
+        {
+          "label": "NYUAD-ComNets/NYUAD_AI-generated_images_detector",
+          "setting": "b0a2e665f6",
+          "values": [
+            11.1,
+            0.0,
+            27,
+            3,
+            0
+          ]
+        },
+        {
+          "label": "dima806/ai_vs_human_generated_image_detection",
+          "setting": "341594f2b003d185db789becf48a2286c177b926",
+          "values": [
+            0.0,
+            0.0,
+            27,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Organika/sdxl-detector",
+          "setting": "b37fede8562cb72b89ec201c0987f96ba21b518a",
+          "values": [
+            88.9,
+            0.0,
+            27,
+            24,
+            0
+          ]
+        },
+        {
+          "label": "bendavidsteel/openfake-swinv2-base + attribution-head",
+          "setting": "90837e19c4+000944122b",
+          "values": [
+            100.0,
+            48.1,
+            27,
+            27,
+            13
+          ]
+        },
+        {
+          "label": "Thermostatic/community-forensics-frontier-detector-2026-08",
+          "setting": "16db135220b318d811b207db576d90368980b595",
+          "values": [
+            100.0,
+            0.0,
+            27,
+            27,
+            0
+          ]
+        },
+        {
+          "label": "umm-maybe/AI-image-detector",
+          "setting": "c7e223baf11bc40528af364ba7bdea030ef42f9e",
+          "values": [
+            7.4,
+            0.0,
+            27,
+            2,
+            0
+          ]
+        },
+        {
+          "label": "Sumsub/Sumsub-ffs-synthetic-2.0",
+          "setting": "8042781650",
+          "values": [
+            74.1,
+            0.0,
+            27,
+            20,
+            0
+          ]
+        },
+        {
+          "label": "Ateeqq/ai-vs-human-image-detector",
+          "setting": "60e82406916921b823616bee33397baab38af3f0",
+          "values": [
+            55.6,
+            0.0,
+            27,
+            15,
+            0
+          ]
+        },
+        {
+          "label": "prithivMLmods/Deep-Fake-Detector-v2-Model",
+          "setting": "3a99ae26f52c7ac7c3a53103b6cf3a8b617f7093",
+          "values": [
+            100.0,
+            0.0,
+            27,
+            27,
+            0
+          ]
+        },
+        {
+          "label": "prithivMLmods/AI-vs-Deepfake-vs-Real-Siglip2",
+          "setting": "4b0c6081b9c9d890cf0251d7a5e736adc10f2d49",
+          "values": [
+            100.0,
+            0.0,
+            27,
+            27,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ai-arena-midjourney",
+      "title": "Transcoded arena images from Midjourney",
+      "source": "https://huggingface.co/spaces/wiltodelta/ai-image-detector-leaderboard/blob/57d692ac45ae051c1856e795920ed4d72fef6a6a/data/leaderboard.json",
+      "locator": "results[*].arena_ai.per_provider.midjourney",
+      "retrieved": "2026-12-21",
+      "condition": "The source reports 29 images from this generator family.",
+      "note": "The results include zero attribution for detectors that only classify images as AI or non-AI. Each row gives the source revision. Victor Kuznetsov publishes these results under Apache 2.0.",
+      "columns": [
+        {
+          "name": "Recall",
+          "definition": "Percentage of this source’s images the detector flagged as AI-generated.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Exact attribution",
+          "definition": "Percentage of this source’s images for which the detector identified the correct generator family.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Images",
+          "definition": "Total images from the generator family in this group.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Detected",
+          "definition": "Images that the detector flagged as AI-generated.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Correct generator",
+          "definition": "Images for which the detector identified the correct generator family.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "wiltodelta/raiw-source-classify",
+          "setting": "2816077edfdd26f201e3d9c41b349c7e1da85f67",
+          "values": [
+            86.2,
+            20.7,
+            29,
+            25,
+            6
+          ]
+        },
+        {
+          "label": "s-gehring/detectra-openfake",
+          "setting": "c84565e5bf8969d95908e12844f551e77ae87105",
+          "values": [
+            86.2,
+            0.0,
+            29,
+            25,
+            0
+          ]
+        },
+        {
+          "label": "OwensLab/commfor-model-384",
+          "setting": "6076002bf0",
+          "values": [
+            44.8,
+            0.0,
+            29,
+            13,
+            0
+          ]
+        },
+        {
+          "label": "buildborderless/CommunityForensics-DeepfakeDet-ViT",
+          "setting": "ac6ee457bea904a373065754107451793b56db00",
+          "values": [
+            41.4,
+            0.0,
+            29,
+            12,
+            0
+          ]
+        },
+        {
+          "label": "bendavidsteel/openfake-swinv2-base + textgraphics-lora",
+          "setting": "90837e19c4+b319ab4689",
+          "values": [
+            100.0,
+            0.0,
+            29,
+            29,
+            0
+          ]
+        },
+        {
+          "label": "Bombek1/ai-image-detector-siglip-dinov2",
+          "setting": "6455cf7914",
+          "values": [
+            96.6,
+            0.0,
+            29,
+            28,
+            0
+          ]
+        },
+        {
+          "label": "abacusai/Smaug-AI-Image-Detector",
+          "setting": "c7c95951e04a87b884a4ad479401b1128c3903bd",
+          "values": [
+            100.0,
+            0.0,
+            29,
+            29,
+            0
+          ]
+        },
+        {
+          "label": "TensorFold/detectra-v1",
+          "setting": "2bbc31161daa46932e05ee6f96e7016ee817bbde",
+          "values": [
+            100.0,
+            0.0,
+            29,
+            29,
+            0
+          ]
+        },
+        {
+          "label": "haywoodsloan/ai-image-detector-deploy",
+          "setting": "4ae1822603cb1ec980c217cfde1ef1b8e0477a16",
+          "values": [
+            79.3,
+            0.0,
+            29,
+            23,
+            0
+          ]
+        },
+        {
+          "label": "Smogy/SMOGY-Ai-images-detector",
+          "setting": "fb9aadb85642d707f05b40191689d60f75b9a3e6",
+          "values": [
+            69.0,
+            0.0,
+            29,
+            20,
+            0
+          ]
+        },
+        {
+          "label": "NYUAD-ComNets/NYUAD_AI-generated_images_detector",
+          "setting": "b0a2e665f6",
+          "values": [
+            37.9,
+            0.0,
+            29,
+            11,
+            0
+          ]
+        },
+        {
+          "label": "dima806/ai_vs_human_generated_image_detection",
+          "setting": "341594f2b003d185db789becf48a2286c177b926",
+          "values": [
+            0.0,
+            0.0,
+            29,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Organika/sdxl-detector",
+          "setting": "b37fede8562cb72b89ec201c0987f96ba21b518a",
+          "values": [
+            82.8,
+            0.0,
+            29,
+            24,
+            0
+          ]
+        },
+        {
+          "label": "bendavidsteel/openfake-swinv2-base + attribution-head",
+          "setting": "90837e19c4+000944122b",
+          "values": [
+            100.0,
+            86.2,
+            29,
+            29,
+            25
+          ]
+        },
+        {
+          "label": "Thermostatic/community-forensics-frontier-detector-2026-08",
+          "setting": "16db135220b318d811b207db576d90368980b595",
+          "values": [
+            100.0,
+            0.0,
+            29,
+            29,
+            0
+          ]
+        },
+        {
+          "label": "umm-maybe/AI-image-detector",
+          "setting": "c7e223baf11bc40528af364ba7bdea030ef42f9e",
+          "values": [
+            3.4,
+            0.0,
+            29,
+            1,
+            0
+          ]
+        },
+        {
+          "label": "Sumsub/Sumsub-ffs-synthetic-2.0",
+          "setting": "8042781650",
+          "values": [
+            100.0,
+            0.0,
+            29,
+            29,
+            0
+          ]
+        },
+        {
+          "label": "Ateeqq/ai-vs-human-image-detector",
+          "setting": "60e82406916921b823616bee33397baab38af3f0",
+          "values": [
+            72.4,
+            0.0,
+            29,
+            21,
+            0
+          ]
+        },
+        {
+          "label": "prithivMLmods/Deep-Fake-Detector-v2-Model",
+          "setting": "3a99ae26f52c7ac7c3a53103b6cf3a8b617f7093",
+          "values": [
+            100.0,
+            0.0,
+            29,
+            29,
+            0
+          ]
+        },
+        {
+          "label": "prithivMLmods/AI-vs-Deepfake-vs-Real-Siglip2",
+          "setting": "4b0c6081b9c9d890cf0251d7a5e736adc10f2d49",
+          "values": [
+            100.0,
+            0.0,
+            29,
+            29,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ai-arena-openai",
+      "title": "Transcoded arena images from OpenAI",
+      "source": "https://huggingface.co/spaces/wiltodelta/ai-image-detector-leaderboard/blob/57d692ac45ae051c1856e795920ed4d72fef6a6a/data/leaderboard.json",
+      "locator": "results[*].arena_ai.per_provider.openai",
+      "retrieved": "2026-12-21",
+      "condition": "The source reports 35 images from this generator family.",
+      "note": "The results include zero attribution for detectors that only classify images as AI or non-AI. Each row gives the source revision. Victor Kuznetsov publishes these results under Apache 2.0.",
+      "columns": [
+        {
+          "name": "Recall",
+          "definition": "Percentage of this source’s images the detector flagged as AI-generated.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Exact attribution",
+          "definition": "Percentage of this source’s images for which the detector identified the correct generator family.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Images",
+          "definition": "Total images from the generator family in this group.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Detected",
+          "definition": "Images that the detector flagged as AI-generated.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Correct generator",
+          "definition": "Images for which the detector identified the correct generator family.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "wiltodelta/raiw-source-classify",
+          "setting": "2816077edfdd26f201e3d9c41b349c7e1da85f67",
+          "values": [
+            77.1,
+            20.0,
+            35,
+            27,
+            7
+          ]
+        },
+        {
+          "label": "s-gehring/detectra-openfake",
+          "setting": "c84565e5bf8969d95908e12844f551e77ae87105",
+          "values": [
+            82.9,
+            0.0,
+            35,
+            29,
+            0
+          ]
+        },
+        {
+          "label": "OwensLab/commfor-model-384",
+          "setting": "6076002bf0",
+          "values": [
+            34.3,
+            0.0,
+            35,
+            12,
+            0
+          ]
+        },
+        {
+          "label": "buildborderless/CommunityForensics-DeepfakeDet-ViT",
+          "setting": "ac6ee457bea904a373065754107451793b56db00",
+          "values": [
+            28.6,
+            0.0,
+            35,
+            10,
+            0
+          ]
+        },
+        {
+          "label": "bendavidsteel/openfake-swinv2-base + textgraphics-lora",
+          "setting": "90837e19c4+b319ab4689",
+          "values": [
+            100.0,
+            0.0,
+            35,
+            35,
+            0
+          ]
+        },
+        {
+          "label": "Bombek1/ai-image-detector-siglip-dinov2",
+          "setting": "6455cf7914",
+          "values": [
+            100.0,
+            0.0,
+            35,
+            35,
+            0
+          ]
+        },
+        {
+          "label": "abacusai/Smaug-AI-Image-Detector",
+          "setting": "c7c95951e04a87b884a4ad479401b1128c3903bd",
+          "values": [
+            91.4,
+            0.0,
+            35,
+            32,
+            0
+          ]
+        },
+        {
+          "label": "TensorFold/detectra-v1",
+          "setting": "2bbc31161daa46932e05ee6f96e7016ee817bbde",
+          "values": [
+            94.3,
+            0.0,
+            35,
+            33,
+            0
+          ]
+        },
+        {
+          "label": "haywoodsloan/ai-image-detector-deploy",
+          "setting": "4ae1822603cb1ec980c217cfde1ef1b8e0477a16",
+          "values": [
+            97.1,
+            0.0,
+            35,
+            34,
+            0
+          ]
+        },
+        {
+          "label": "Smogy/SMOGY-Ai-images-detector",
+          "setting": "fb9aadb85642d707f05b40191689d60f75b9a3e6",
+          "values": [
+            88.6,
+            0.0,
+            35,
+            31,
+            0
+          ]
+        },
+        {
+          "label": "NYUAD-ComNets/NYUAD_AI-generated_images_detector",
+          "setting": "b0a2e665f6",
+          "values": [
+            71.4,
+            42.9,
+            35,
+            25,
+            15
+          ]
+        },
+        {
+          "label": "dima806/ai_vs_human_generated_image_detection",
+          "setting": "341594f2b003d185db789becf48a2286c177b926",
+          "values": [
+            0.0,
+            0.0,
+            35,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Organika/sdxl-detector",
+          "setting": "b37fede8562cb72b89ec201c0987f96ba21b518a",
+          "values": [
+            97.1,
+            0.0,
+            35,
+            34,
+            0
+          ]
+        },
+        {
+          "label": "bendavidsteel/openfake-swinv2-base + attribution-head",
+          "setting": "90837e19c4+000944122b",
+          "values": [
+            100.0,
+            68.6,
+            35,
+            35,
+            24
+          ]
+        },
+        {
+          "label": "Thermostatic/community-forensics-frontier-detector-2026-08",
+          "setting": "16db135220b318d811b207db576d90368980b595",
+          "values": [
+            100.0,
+            0.0,
+            35,
+            35,
+            0
+          ]
+        },
+        {
+          "label": "umm-maybe/AI-image-detector",
+          "setting": "c7e223baf11bc40528af364ba7bdea030ef42f9e",
+          "values": [
+            14.3,
+            0.0,
+            35,
+            5,
+            0
+          ]
+        },
+        {
+          "label": "Sumsub/Sumsub-ffs-synthetic-2.0",
+          "setting": "8042781650",
+          "values": [
+            97.1,
+            0.0,
+            35,
+            34,
+            0
+          ]
+        },
+        {
+          "label": "Ateeqq/ai-vs-human-image-detector",
+          "setting": "60e82406916921b823616bee33397baab38af3f0",
+          "values": [
+            80.0,
+            0.0,
+            35,
+            28,
+            0
+          ]
+        },
+        {
+          "label": "prithivMLmods/Deep-Fake-Detector-v2-Model",
+          "setting": "3a99ae26f52c7ac7c3a53103b6cf3a8b617f7093",
+          "values": [
+            97.1,
+            0.0,
+            35,
+            34,
+            0
+          ]
+        },
+        {
+          "label": "prithivMLmods/AI-vs-Deepfake-vs-Real-Siglip2",
+          "setting": "4b0c6081b9c9d890cf0251d7a5e736adc10f2d49",
+          "values": [
+            100.0,
+            0.0,
+            35,
+            35,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ai-arena-stable-diffusion",
+      "title": "Transcoded arena images from Stable Diffusion",
+      "source": "https://huggingface.co/spaces/wiltodelta/ai-image-detector-leaderboard/blob/57d692ac45ae051c1856e795920ed4d72fef6a6a/data/leaderboard.json",
+      "locator": "results[*].arena_ai.per_provider.stable_diffusion",
+      "retrieved": "2026-12-21",
+      "condition": "The source reports 33 images from this generator family.",
+      "note": "The results include zero attribution for detectors that only classify images as AI or non-AI. Each row gives the source revision. Victor Kuznetsov publishes these results under Apache 2.0.",
+      "columns": [
+        {
+          "name": "Recall",
+          "definition": "Percentage of this source’s images the detector flagged as AI-generated.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Exact attribution",
+          "definition": "Percentage of this source’s images for which the detector identified the correct generator family.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Images",
+          "definition": "Total images from the generator family in this group.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Detected",
+          "definition": "Images that the detector flagged as AI-generated.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Correct generator",
+          "definition": "Images for which the detector identified the correct generator family.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "wiltodelta/raiw-source-classify",
+          "setting": "2816077edfdd26f201e3d9c41b349c7e1da85f67",
+          "values": [
+            81.8,
+            12.1,
+            33,
+            27,
+            4
+          ]
+        },
+        {
+          "label": "s-gehring/detectra-openfake",
+          "setting": "c84565e5bf8969d95908e12844f551e77ae87105",
+          "values": [
+            81.8,
+            0.0,
+            33,
+            27,
+            0
+          ]
+        },
+        {
+          "label": "OwensLab/commfor-model-384",
+          "setting": "6076002bf0",
+          "values": [
+            69.7,
+            0.0,
+            33,
+            23,
+            0
+          ]
+        },
+        {
+          "label": "buildborderless/CommunityForensics-DeepfakeDet-ViT",
+          "setting": "ac6ee457bea904a373065754107451793b56db00",
+          "values": [
+            45.5,
+            0.0,
+            33,
+            15,
+            0
+          ]
+        },
+        {
+          "label": "bendavidsteel/openfake-swinv2-base + textgraphics-lora",
+          "setting": "90837e19c4+b319ab4689",
+          "values": [
+            100.0,
+            0.0,
+            33,
+            33,
+            0
+          ]
+        },
+        {
+          "label": "Bombek1/ai-image-detector-siglip-dinov2",
+          "setting": "6455cf7914",
+          "values": [
+            100.0,
+            0.0,
+            33,
+            33,
+            0
+          ]
+        },
+        {
+          "label": "abacusai/Smaug-AI-Image-Detector",
+          "setting": "c7c95951e04a87b884a4ad479401b1128c3903bd",
+          "values": [
+            81.8,
+            0.0,
+            33,
+            27,
+            0
+          ]
+        },
+        {
+          "label": "TensorFold/detectra-v1",
+          "setting": "2bbc31161daa46932e05ee6f96e7016ee817bbde",
+          "values": [
+            100.0,
+            0.0,
+            33,
+            33,
+            0
+          ]
+        },
+        {
+          "label": "haywoodsloan/ai-image-detector-deploy",
+          "setting": "4ae1822603cb1ec980c217cfde1ef1b8e0477a16",
+          "values": [
+            75.8,
+            0.0,
+            33,
+            25,
+            0
+          ]
+        },
+        {
+          "label": "Smogy/SMOGY-Ai-images-detector",
+          "setting": "fb9aadb85642d707f05b40191689d60f75b9a3e6",
+          "values": [
+            75.8,
+            0.0,
+            33,
+            25,
+            0
+          ]
+        },
+        {
+          "label": "NYUAD-ComNets/NYUAD_AI-generated_images_detector",
+          "setting": "b0a2e665f6",
+          "values": [
+            33.3,
+            6.1,
+            33,
+            11,
+            2
+          ]
+        },
+        {
+          "label": "dima806/ai_vs_human_generated_image_detection",
+          "setting": "341594f2b003d185db789becf48a2286c177b926",
+          "values": [
+            36.4,
+            0.0,
+            33,
+            12,
+            0
+          ]
+        },
+        {
+          "label": "Organika/sdxl-detector",
+          "setting": "b37fede8562cb72b89ec201c0987f96ba21b518a",
+          "values": [
+            87.9,
+            0.0,
+            33,
+            29,
+            0
+          ]
+        },
+        {
+          "label": "bendavidsteel/openfake-swinv2-base + attribution-head",
+          "setting": "90837e19c4+000944122b",
+          "values": [
+            100.0,
+            9.1,
+            33,
+            33,
+            3
+          ]
+        },
+        {
+          "label": "Thermostatic/community-forensics-frontier-detector-2026-08",
+          "setting": "16db135220b318d811b207db576d90368980b595",
+          "values": [
+            100.0,
+            0.0,
+            33,
+            33,
+            0
+          ]
+        },
+        {
+          "label": "umm-maybe/AI-image-detector",
+          "setting": "c7e223baf11bc40528af364ba7bdea030ef42f9e",
+          "values": [
+            33.3,
+            0.0,
+            33,
+            11,
+            0
+          ]
+        },
+        {
+          "label": "Sumsub/Sumsub-ffs-synthetic-2.0",
+          "setting": "8042781650",
+          "values": [
+            93.9,
+            0.0,
+            33,
+            31,
+            0
+          ]
+        },
+        {
+          "label": "Ateeqq/ai-vs-human-image-detector",
+          "setting": "60e82406916921b823616bee33397baab38af3f0",
+          "values": [
+            84.8,
+            0.0,
+            33,
+            28,
+            0
+          ]
+        },
+        {
+          "label": "prithivMLmods/Deep-Fake-Detector-v2-Model",
+          "setting": "3a99ae26f52c7ac7c3a53103b6cf3a8b617f7093",
+          "values": [
+            100.0,
+            0.0,
+            33,
+            33,
+            0
+          ]
+        },
+        {
+          "label": "prithivMLmods/AI-vs-Deepfake-vs-Real-Siglip2",
+          "setting": "4b0c6081b9c9d890cf0251d7a5e736adc10f2d49",
+          "values": [
+            100.0,
+            0.0,
+            33,
+            33,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ai-arena-xai",
+      "title": "Transcoded arena images from xAI",
+      "source": "https://huggingface.co/spaces/wiltodelta/ai-image-detector-leaderboard/blob/57d692ac45ae051c1856e795920ed4d72fef6a6a/data/leaderboard.json",
+      "locator": "results[*].arena_ai.per_provider.xai",
+      "retrieved": "2026-12-21",
+      "condition": "The source reports 31 images from this generator family. This family has no native exports in the test. These results also cover all its images.",
+      "note": "The results include zero attribution for detectors that only classify images as AI or non-AI. Each row gives the source revision. Victor Kuznetsov publishes these results under Apache 2.0.",
+      "columns": [
+        {
+          "name": "Recall",
+          "definition": "Percentage of this source’s images the detector flagged as AI-generated.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Exact attribution",
+          "definition": "Percentage of this source’s images for which the detector identified the correct generator family.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Images",
+          "definition": "Total images from the generator family in this group.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Detected",
+          "definition": "Images that the detector flagged as AI-generated.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Correct generator",
+          "definition": "Images for which the detector identified the correct generator family.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "wiltodelta/raiw-source-classify",
+          "setting": "2816077edfdd26f201e3d9c41b349c7e1da85f67",
+          "values": [
+            51.6,
+            0.0,
+            31,
+            16,
+            0
+          ]
+        },
+        {
+          "label": "s-gehring/detectra-openfake",
+          "setting": "c84565e5bf8969d95908e12844f551e77ae87105",
+          "values": [
+            100.0,
+            0.0,
+            31,
+            31,
+            0
+          ]
+        },
+        {
+          "label": "OwensLab/commfor-model-384",
+          "setting": "6076002bf0",
+          "values": [
+            93.5,
+            0.0,
+            31,
+            29,
+            0
+          ]
+        },
+        {
+          "label": "buildborderless/CommunityForensics-DeepfakeDet-ViT",
+          "setting": "ac6ee457bea904a373065754107451793b56db00",
+          "values": [
+            90.3,
+            0.0,
+            31,
+            28,
+            0
+          ]
+        },
+        {
+          "label": "bendavidsteel/openfake-swinv2-base + textgraphics-lora",
+          "setting": "90837e19c4+b319ab4689",
+          "values": [
+            100.0,
+            0.0,
+            31,
+            31,
+            0
+          ]
+        },
+        {
+          "label": "Bombek1/ai-image-detector-siglip-dinov2",
+          "setting": "6455cf7914",
+          "values": [
+            100.0,
+            0.0,
+            31,
+            31,
+            0
+          ]
+        },
+        {
+          "label": "abacusai/Smaug-AI-Image-Detector",
+          "setting": "c7c95951e04a87b884a4ad479401b1128c3903bd",
+          "values": [
+            100.0,
+            0.0,
+            31,
+            31,
+            0
+          ]
+        },
+        {
+          "label": "TensorFold/detectra-v1",
+          "setting": "2bbc31161daa46932e05ee6f96e7016ee817bbde",
+          "values": [
+            100.0,
+            0.0,
+            31,
+            31,
+            0
+          ]
+        },
+        {
+          "label": "haywoodsloan/ai-image-detector-deploy",
+          "setting": "4ae1822603cb1ec980c217cfde1ef1b8e0477a16",
+          "values": [
+            100.0,
+            0.0,
+            31,
+            31,
+            0
+          ]
+        },
+        {
+          "label": "Smogy/SMOGY-Ai-images-detector",
+          "setting": "fb9aadb85642d707f05b40191689d60f75b9a3e6",
+          "values": [
+            90.3,
+            0.0,
+            31,
+            28,
+            0
+          ]
+        },
+        {
+          "label": "NYUAD-ComNets/NYUAD_AI-generated_images_detector",
+          "setting": "b0a2e665f6",
+          "values": [
+            25.8,
+            0.0,
+            31,
+            8,
+            0
+          ]
+        },
+        {
+          "label": "dima806/ai_vs_human_generated_image_detection",
+          "setting": "341594f2b003d185db789becf48a2286c177b926",
+          "values": [
+            0.0,
+            0.0,
+            31,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Organika/sdxl-detector",
+          "setting": "b37fede8562cb72b89ec201c0987f96ba21b518a",
+          "values": [
+            90.3,
+            0.0,
+            31,
+            28,
+            0
+          ]
+        },
+        {
+          "label": "bendavidsteel/openfake-swinv2-base + attribution-head",
+          "setting": "90837e19c4+000944122b",
+          "values": [
+            100.0,
+            83.9,
+            31,
+            31,
+            26
+          ]
+        },
+        {
+          "label": "Thermostatic/community-forensics-frontier-detector-2026-08",
+          "setting": "16db135220b318d811b207db576d90368980b595",
+          "values": [
+            100.0,
+            0.0,
+            31,
+            31,
+            0
+          ]
+        },
+        {
+          "label": "umm-maybe/AI-image-detector",
+          "setting": "c7e223baf11bc40528af364ba7bdea030ef42f9e",
+          "values": [
+            25.8,
+            0.0,
+            31,
+            8,
+            0
+          ]
+        },
+        {
+          "label": "Sumsub/Sumsub-ffs-synthetic-2.0",
+          "setting": "8042781650",
+          "values": [
+            71.0,
+            0.0,
+            31,
+            22,
+            0
+          ]
+        },
+        {
+          "label": "Ateeqq/ai-vs-human-image-detector",
+          "setting": "60e82406916921b823616bee33397baab38af3f0",
+          "values": [
+            93.5,
+            0.0,
+            31,
+            29,
+            0
+          ]
+        },
+        {
+          "label": "prithivMLmods/Deep-Fake-Detector-v2-Model",
+          "setting": "3a99ae26f52c7ac7c3a53103b6cf3a8b617f7093",
+          "values": [
+            100.0,
+            0.0,
+            31,
+            31,
+            0
+          ]
+        },
+        {
+          "label": "prithivMLmods/AI-vs-Deepfake-vs-Real-Siglip2",
+          "setting": "4b0c6081b9c9d890cf0251d7a5e736adc10f2d49",
+          "values": [
+            100.0,
+            0.0,
+            31,
+            31,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "image-groups",
+      "title": "Images by test group",
+      "source": "https://huggingface.co/spaces/wiltodelta/ai-image-detector-leaderboard/blob/57d692ac45ae051c1856e795920ed4d72fef6a6a/data/leaderboard.json",
+      "locator": "non_ai_count, native_ai_count, arena_ai_count",
+      "retrieved": "2026-12-21",
+      "condition": "The test contains 578 images after deduplication.",
+      "note": "The three groups partition one test set. Victor Kuznetsov publishes these results under Apache 2.0.",
+      "columns": [
+        {
+          "name": "Images",
+          "definition": "Images in this group.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Non-AI images",
+          "values": [
+            200
+          ]
+        },
+        {
+          "label": "Native AI exports",
+          "values": [
+            125
+          ]
+        },
+        {
+          "label": "Transcoded arena images",
+          "values": [
+            253
+          ]
+        }
+      ]
+    },
+    {
+      "key": "native-families",
+      "title": "Native AI exports by generator family",
+      "source": "https://huggingface.co/spaces/wiltodelta/ai-image-detector-leaderboard/blob/57d692ac45ae051c1856e795920ed4d72fef6a6a/data/leaderboard.json",
+      "locator": "native_ai_providers",
+      "retrieved": "2026-12-21",
+      "condition": "This group contains 125 images from 5 generator families.",
+      "note": "These are the denominators for the family tables. Victor Kuznetsov publishes these results under Apache 2.0.",
+      "columns": [
+        {
+          "name": "Images",
+          "definition": "Images from the generator family in this group.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "FLUX",
+          "values": [
+            25
+          ]
+        },
+        {
+          "label": "Google",
+          "values": [
+            25
+          ]
+        },
+        {
+          "label": "Midjourney",
+          "values": [
+            25
+          ]
+        },
+        {
+          "label": "OpenAI",
+          "values": [
+            25
+          ]
+        },
+        {
+          "label": "Stable Diffusion",
+          "values": [
+            25
+          ]
+        }
+      ]
+    },
+    {
+      "key": "native-formats",
+      "title": "Native AI exports by file format and resolution",
+      "source": "https://huggingface.co/spaces/wiltodelta/ai-image-detector-leaderboard/blob/57d692ac45ae051c1856e795920ed4d72fef6a6a/data/leaderboard.json",
+      "locator": "native_ai_formats",
+      "retrieved": "2026-12-21",
+      "condition": "The publisher lists format and resolution for all 125 images in this group.",
+      "note": "The setting gives the file format and pixel dimensions. Victor Kuznetsov publishes these results under Apache 2.0.",
+      "columns": [
+        {
+          "name": "Images",
+          "definition": "Images in the indicated format and resolution.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "FLUX",
+          "setting": "PNG 1024 × 1024",
+          "values": [
+            25
+          ]
+        },
+        {
+          "label": "Google",
+          "setting": "PNG 1408 × 768",
+          "values": [
+            18
+          ]
+        },
+        {
+          "label": "Google",
+          "setting": "PNG 1584 × 672",
+          "values": [
+            1
+          ]
+        },
+        {
+          "label": "Google",
+          "setting": "JPEG 1408 × 768",
+          "values": [
+            5
+          ]
+        },
+        {
+          "label": "Google",
+          "setting": "PNG 1200 × 896",
+          "values": [
+            1
+          ]
+        },
+        {
+          "label": "Midjourney",
+          "setting": "PNG 1024 × 1024",
+          "values": [
+            12
+          ]
+        },
+        {
+          "label": "Midjourney",
+          "setting": "PNG 1456 × 816",
+          "values": [
+            10
+          ]
+        },
+        {
+          "label": "Midjourney",
+          "setting": "PNG 1584 × 752",
+          "values": [
+            2
+          ]
+        },
+        {
+          "label": "Midjourney",
+          "setting": "PNG 1680 × 704",
+          "values": [
+            1
+          ]
+        },
+        {
+          "label": "OpenAI",
+          "setting": "PNG 1024 × 1024",
+          "values": [
+            25
+          ]
+        },
+        {
+          "label": "Stable Diffusion",
+          "setting": "PNG 1024 × 1024",
+          "values": [
+            25
+          ]
+        }
+      ]
+    },
+    {
+      "key": "arena-families",
+      "title": "Transcoded arena images by generator family",
+      "source": "https://huggingface.co/spaces/wiltodelta/ai-image-detector-leaderboard/blob/57d692ac45ae051c1856e795920ed4d72fef6a6a/data/leaderboard.json",
+      "locator": "arena_ai_providers",
+      "retrieved": "2026-12-21",
+      "condition": "This group contains 253 images from 8 generator families.",
+      "note": "These are the denominators for the family tables. Victor Kuznetsov publishes these results under Apache 2.0.",
+      "columns": [
+        {
+          "name": "Images",
+          "definition": "Images from the generator family in this group.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "ByteDance",
+          "values": [
+            6
+          ]
+        },
+        {
+          "label": "FLUX",
+          "values": [
+            35
+          ]
+        },
+        {
+          "label": "Google",
+          "values": [
+            57
+          ]
+        },
+        {
+          "label": "Ideogram",
+          "values": [
+            27
+          ]
+        },
+        {
+          "label": "Midjourney",
+          "values": [
+            29
+          ]
+        },
+        {
+          "label": "OpenAI",
+          "values": [
+            35
+          ]
+        },
+        {
+          "label": "Stable Diffusion",
+          "values": [
+            33
+          ]
+        },
+        {
+          "label": "xAI",
+          "values": [
+            31
+          ]
+        }
+      ]
+    },
+    {
+      "key": "arena-formats",
+      "title": "Transcoded arena images by file format and resolution",
+      "source": "https://huggingface.co/spaces/wiltodelta/ai-image-detector-leaderboard/blob/57d692ac45ae051c1856e795920ed4d72fef6a6a/data/leaderboard.json",
+      "locator": "arena_ai_formats",
+      "retrieved": "2026-12-21",
+      "condition": "The publisher lists format and resolution for all 253 images in this group.",
+      "note": "The setting gives the file format and pixel dimensions. Victor Kuznetsov publishes these results under Apache 2.0.",
+      "columns": [
+        {
+          "name": "Images",
+          "definition": "Images in the indicated format and resolution.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "ByteDance",
+          "setting": "JPEG 1280 × 720",
+          "values": [
+            6
+          ]
+        },
+        {
+          "label": "FLUX",
+          "setting": "JPEG 1024 × 1024",
+          "values": [
+            35
+          ]
+        },
+        {
+          "label": "Google",
+          "setting": "JPEG 1024 × 1024",
+          "values": [
+            32
+          ]
+        },
+        {
+          "label": "Google",
+          "setting": "PNG 1024 × 1024",
+          "values": [
+            25
+          ]
+        },
+        {
+          "label": "Ideogram",
+          "setting": "PNG 1280 × 800",
+          "values": [
+            27
+          ]
+        },
+        {
+          "label": "Midjourney",
+          "setting": "JPEG 1024 × 1024",
+          "values": [
+            28
+          ]
+        },
+        {
+          "label": "Midjourney",
+          "setting": "JPEG 512 × 512",
+          "values": [
+            1
+          ]
+        },
+        {
+          "label": "OpenAI",
+          "setting": "WEBP 1024 × 1024",
+          "values": [
+            20
+          ]
+        },
+        {
+          "label": "OpenAI",
+          "setting": "JPEG 1024 × 1024",
+          "values": [
+            15
+          ]
+        },
+        {
+          "label": "Stable Diffusion",
+          "setting": "JPEG 1024 × 1024",
+          "values": [
+            33
+          ]
+        },
+        {
+          "label": "xAI",
+          "setting": "PNG 1024 × 768",
+          "values": [
+            31
+          ]
+        }
+      ]
+    }
+  ],
   "ai-teacher-test": [
     {
       "key": "pedagogical-ability",
@@ -1063766,6 +1068942,424 @@
             88,
             8,
             0.2192
+          ]
+        }
+      ]
+    }
+  ],
+  "open-factual-ai-text-humanizer": [
+    {
+      "key": "fidelity",
+      "title": "Number preservation and meaning by checkpoint",
+      "source": "https://huggingface.co/datasets/wiltodelta/ai-text-humanizer-bench/blob/main/data/results.jsonl",
+      "locator": "Hugging Face results, v11 · 230c113a2124",
+      "retrieved": "2026-12-21",
+      "condition": "The 28 texts include 12 long English posts and 16 additional texts. Each checkpoint makes one rewrite per text.",
+      "note": "The meaning scores use bidirectional natural language inference (NLI) with mDeBERTa-v3. The publisher pools the eight non-English languages.",
+      "columns": [
+        {
+          "name": "Exact numbers",
+          "definition": "English posts that kept all numbers.",
+          "unit": "out of 12",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "All nine languages",
+          "definition": "Published NLI score for all 28 texts.",
+          "unit": "0 to 1",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Eight non-English languages",
+          "definition": "Pooled NLI score. The publisher gives no separate text count for this group.",
+          "unit": "0 to 1",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "wiltodelta/raiw-text-rewriter-12b",
+          "setting": "gemma4-12b-v11-2-dpo",
+          "values": [
+            7,
+            0.819,
+            0.991
+          ]
+        },
+        {
+          "label": "wiltodelta/raiw-text-rewriter-4b",
+          "setting": "gemma4-e4b-v11-2-dpo",
+          "values": [
+            9,
+            0.91,
+            0.998
+          ]
+        },
+        {
+          "label": "abacusai/Smaug-Humanizer",
+          "setting": "smaug-humanizer-12b",
+          "values": [
+            4,
+            0.83,
+            0.91
+          ]
+        },
+        {
+          "label": "jialinyyzz/humanizer",
+          "setting": "humanizer-12b",
+          "values": [
+            1,
+            0.935,
+            0.999
+          ]
+        },
+        {
+          "label": "wiltodelta/raiw-text-rewriter-9b",
+          "setting": "qwen35-9b-v9-dpo",
+          "values": [
+            4,
+            0.635,
+            0.663
+          ]
+        },
+        {
+          "label": "wiltodelta/raiw-text-rewriter-9b",
+          "setting": "qwen35-9b-v7-dpo",
+          "values": [
+            8,
+            0.679,
+            0.797
+          ]
+        }
+      ]
+    },
+    {
+      "key": "documents",
+      "title": "Number and list preservation in 18 documents",
+      "source": "https://huggingface.co/datasets/wiltodelta/ai-text-humanizer-bench/blob/main/data/results.jsonl",
+      "locator": "Hugging Face results, v11 · 230c113a2124",
+      "retrieved": "2026-12-21",
+      "condition": "A separate API test uses 18 technical and Markdown documents with facts masked.",
+      "note": "This table includes checkpoints with published document counts.",
+      "columns": [
+        {
+          "name": "Exact numbers",
+          "definition": "Documents that kept every number.",
+          "unit": "out of 18",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Lists preserved",
+          "definition": "Documents that preserved lists.",
+          "unit": "out of 18",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "wiltodelta/raiw-text-rewriter-12b",
+          "setting": "gemma4-12b-v11-2-dpo",
+          "values": [
+            18,
+            18
+          ]
+        },
+        {
+          "label": "wiltodelta/raiw-text-rewriter-4b",
+          "setting": "gemma4-e4b-v11-2-dpo",
+          "values": [
+            18,
+            18
+          ]
+        }
+      ]
+    },
+    {
+      "key": "document-checks",
+      "title": "Additional checks on the 18 documents",
+      "source": "https://huggingface.co/datasets/wiltodelta/ai-text-humanizer-bench/blob/main/data/results.jsonl",
+      "locator": "Hugging Face results, v11 · 230c113a2124",
+      "retrieved": "2026-12-21",
+      "condition": "These checks use different units. A document can have more than one candidate.",
+      "note": "The release omits the total candidate count and span count. Missing values indicate unreported checks.",
+      "columns": [
+        {
+          "name": "Candidate fact failures",
+          "definition": "Candidates that failed the factual check. This count can exceed 18.",
+          "unit": "candidates",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Unchanged spans",
+          "definition": "Percentage of spans the system left unchanged.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Mean NLI",
+          "definition": "Mean of the reported minimum entailment scores in the API test.",
+          "unit": "0 to 1",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "wiltodelta/raiw-text-rewriter-12b",
+          "setting": "gemma4-12b-v11-2-dpo",
+          "values": [
+            8,
+            17.3,
+            0.941
+          ]
+        },
+        {
+          "label": "wiltodelta/raiw-text-rewriter-4b",
+          "setting": "gemma4-e4b-v11-2-dpo",
+          "values": [
+            7,
+            25,
+            0.969
+          ]
+        },
+        {
+          "label": "wiltodelta/raiw-text-rewriter-9b",
+          "setting": "qwen35-9b-v9-dpo",
+          "values": [
+            38,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "wiltodelta/raiw-text-rewriter-9b",
+          "setting": "qwen35-9b-v7-dpo",
+          "values": [
+            21,
+            28.2,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "key": "english-checks",
+      "title": "Additional observations on 12 English posts",
+      "source": "https://huggingface.co/datasets/wiltodelta/ai-text-humanizer-bench/blob/main/data/results.jsonl",
+      "locator": "Hugging Face results, v11 · 230c113a2124",
+      "retrieved": "2026-12-21",
+      "condition": "The publisher reports these aggregate checks separately from factual fidelity. The GPTZero version is 5.0b (2026-11-04-base).",
+      "note": "An unmeasured check has no value. The joint count combines classification, meaning and number preservation.",
+      "columns": [
+        {
+          "name": "Desklib AI",
+          "definition": "Published aggregate Desklib AI score.",
+          "unit": "0 to 1",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "GPTZero human labels",
+          "definition": "Posts the classifier labeled human.",
+          "unit": "out of 12",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "GPTZero human fraction",
+          "definition": "Published fraction of the 12 posts labeled human.",
+          "unit": "0 to 1",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "GPTZero mean CGP",
+          "definition": "Mean classifier score reported as CGP.",
+          "unit": "0 to 1",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Joint count",
+          "definition": "Posts meeting all three checks in the published strict count.",
+          "unit": "out of 12",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "wiltodelta/raiw-text-rewriter-12b",
+          "setting": "gemma4-12b-v11-2-dpo",
+          "values": [
+            0.16,
+            6,
+            0.5,
+            0.49,
+            3
+          ]
+        },
+        {
+          "label": "wiltodelta/raiw-text-rewriter-4b",
+          "setting": "gemma4-e4b-v11-2-dpo",
+          "values": [
+            0.077,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "abacusai/Smaug-Humanizer",
+          "setting": "smaug-humanizer-12b",
+          "values": [
+            0.208,
+            8,
+            0.667,
+            0.382,
+            3
+          ]
+        },
+        {
+          "label": "jialinyyzz/humanizer",
+          "setting": "humanizer-12b",
+          "values": [
+            0.122,
+            6,
+            0.5,
+            0.478,
+            1
+          ]
+        },
+        {
+          "label": "wiltodelta/raiw-text-rewriter-9b",
+          "setting": "qwen35-9b-v9-dpo",
+          "values": [
+            0.224,
+            7,
+            0.583,
+            0.436,
+            3
+          ]
+        },
+        {
+          "label": "wiltodelta/raiw-text-rewriter-9b",
+          "setting": "qwen35-9b-v7-dpo",
+          "values": [
+            0.193,
+            4,
+            0.333,
+            0.599,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "key": "model-sizes",
+      "title": "Model and file sizes",
+      "source": "https://huggingface.co/datasets/wiltodelta/ai-text-humanizer-bench/blob/main/data/results.jsonl",
+      "locator": "Hugging Face results, v11 · 230c113a2124",
+      "retrieved": "2026-12-21",
+      "condition": "Each row identifies the tested checkpoint and its base model. The sizes describe different weight formats.",
+      "note": "A blank indicates that the release gives no size for that format.",
+      "columns": [
+        {
+          "name": "Parameters",
+          "definition": "Published parameter count in billions.",
+          "unit": "billions",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "GGUF Q4",
+          "definition": "Reported size of the GGUF Q4 file.",
+          "unit": "GiB",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "MLX 4-bit",
+          "definition": "Reported size of the MLX 4-bit file.",
+          "unit": "GiB",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "bf16",
+          "definition": "Size reported for bf16 on the leaderboard.",
+          "unit": "GiB",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "wiltodelta/raiw-text-rewriter-12b",
+          "setting": "gemma4-12b-v11-2-dpo · base google/gemma-4-12B-it",
+          "values": [
+            12,
+            6.9,
+            6.27,
+            null
+          ]
+        },
+        {
+          "label": "wiltodelta/raiw-text-rewriter-4b",
+          "setting": "gemma4-e4b-v11-2-dpo · base google/gemma-4-E4B-it",
+          "values": [
+            4,
+            4.94,
+            3.94,
+            null
+          ]
+        },
+        {
+          "label": "abacusai/Smaug-Humanizer",
+          "setting": "smaug-humanizer-12b · base google/gemma-4-12B-it",
+          "values": [
+            12,
+            null,
+            null,
+            23.8
+          ]
+        },
+        {
+          "label": "jialinyyzz/humanizer",
+          "setting": "humanizer-12b · base google/gemma-4-12B-it",
+          "values": [
+            12,
+            null,
+            null,
+            23.8
+          ]
+        },
+        {
+          "label": "wiltodelta/raiw-text-rewriter-9b",
+          "setting": "qwen35-9b-v9-dpo · base Qwen/Qwen3.5-9B",
+          "values": [
+            9,
+            5.3,
+            5.1,
+            null
+          ]
+        },
+        {
+          "label": "wiltodelta/raiw-text-rewriter-9b",
+          "setting": "qwen35-9b-v7-dpo · base Qwen/Qwen3.5-9B",
+          "values": [
+            9,
+            5.3,
+            5.1,
+            null
           ]
         }
       ]
