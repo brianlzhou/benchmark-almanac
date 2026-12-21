@@ -3,6 +3,7 @@ import test from 'node:test';
 import type { Score } from '../../src/lib/types.ts';
 import { boardCost } from '../../src/lib/format.ts';
 import {
+  blendEffort,
   boardCostLabel,
   settingRuns,
   dedicatedHarnessSystem,
@@ -138,4 +139,16 @@ test('costs preserve cents and fractions of a cent and state what they buy', () 
   assert.deepEqual([0.0343, 0.0293, 0.4, 1.4, 5.01, 0, 0.000013, 143.28].map(boardCost),
     ['$0.0343', '$0.0293', '$0.40', '$1.40', '$5.01', '$0.00', '$0.000013', '$143.28']);
   assert.deepEqual([null, undefined, NaN, -1, Infinity].map(boardCost), Array(5).fill(undefined));
+});
+
+test('blend effort retains the named participant setting when replacing a team label', () => {
+  const pair = ['Muse Realtime Voice 1.0', 'Muse Ember 1.1'];
+  assert.deepEqual(blendEffort('Muse Realtime Voice (Ember: max)', pair), { index: 1, effort: 'max' });
+  assert.deepEqual(blendEffort('GPT-Live-1.2 (Astra: medium)', ['GPT-Live-1.2', 'GPT-6.3 Astra']), { index: 1, effort: 'medium' });
+  assert.equal(blendEffort('Other (Astra: medium)', pair), undefined);
+  assert.equal(blendEffort('Other (Member: max)', pair), undefined);
+  assert.equal(blendEffort('Muse (Ember: score)', pair), undefined);
+  assert.equal(blendEffort('Muse (Ember: max)', pair.slice(1)), undefined);
+  assert.equal(blendEffort('Muse (Ember: max)', ['Ember 1.0', 'Ember 1.1']), undefined);
+  assert.equal(blendEffort(undefined, pair), undefined);
 });

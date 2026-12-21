@@ -6,7 +6,7 @@
 // with paired [agent] + [model] marks and independent links for both sides. A blend lists its models.
 import EntryMarks from './EntryMarks.astro';
 import { modelById } from '../lib/data.ts';
-import { isNamedAggregate } from '../lib/board-entries.ts';
+import { blendEffort, isNamedAggregate } from '../lib/board-entries.ts';
 import { blendLabsOf, productMatchesLab, resolveSiteEntityHref } from '../lib/entity-marks-runtime.ts';
 import { featuredIds } from '../lib/routes.ts';
 
@@ -60,6 +60,7 @@ const entryHref = link && !composite && (!m || product)
   ? resolveSiteEntityHref({ model: m?.id, product, name, harness, kaggleCompetition, benchmark })
   : undefined;
 const wholeHref = composite ? undefined : (entryHref ?? modelHref);
+const effort = blendItems && (!setting || setting === 'unknown') ? blendEffort(name, blendNames) : undefined;
 const extra = [m?.version, setting && setting !== 'unknown' ? setting : null].filter(Boolean).join(', ');
 const Tag = wholeHref ? 'a' : 'span';
 const router = !!m?.router;
@@ -119,7 +120,17 @@ const markSecondaryHref = composite ? (sys ? (hasMultiModel ? blendMarkHrefs[0] 
     {sys && <span class="mn-p">{blend || namedAggregate ? ' ' : ' + '}</span>}
     {
       blendItems ? (
-        <>{sys && <span class="mn-p">(</span>}{blendItems.map((it, idx) => (<>{idx > 0 && <span class="mn-p"> + </span>}{it.href ? <a class="mn-n mn-a" href={it.href}>{it.label}</a> : <span class="mn-n">{it.label}</span>}</>))}{sys && <span class="mn-p">)</span>}</>
+        <>
+          {sys && <span class="mn-p">(</span>}
+          {blendItems.map((it, idx) => (
+            <>
+              {idx > 0 && <span class="mn-p"> + </span>}
+              {it.href ? <a class="mn-n mn-a" href={it.href}>{it.label}</a> : <span class="mn-n">{it.label}</span>}
+              {effort?.index === idx && <span class="mn-x"> ({effort.effort})</span>}
+            </>
+          ))}
+          {sys && <span class="mn-p">)</span>}
+        </>
       ) : namedAggregate ? (
         <><span class="mn-p">(</span><span class="mn-n">{name!.trim()}</span><span class="mn-p">)</span></>
       ) : composite && modelHref ? (

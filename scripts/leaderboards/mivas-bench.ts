@@ -2,11 +2,23 @@
 // results, industry and difficulty breakdowns, pass@1, latency and hourly cost.
 import type { Leaderboard } from './types.ts';
 import { fetchText } from '../lib/util.ts';
-import { jsonAfter, nextFlight } from '../lib/html.ts';
+import { jsonAfter, nextFlight, text } from '../lib/html.ts';
 
 const feed = "https://research.getbluejay.ai/benchmarks/mivas/leaderboard";
 type Metrics = Record<string, number | null>;
-type Entry = { name: string; slug: string; model: string; by_industry: Record<string, { metrics: Metrics }>; cross_industry: { metrics: Metrics; by_difficulty: Record<string, Metrics> } };
+type Entry = { name: string; slug: string; runtime: string; model: string; by_industry: Record<string, { metrics: Metrics }>; cross_industry: { metrics: Metrics; by_difficulty: Record<string, Metrics> } };
+
+const harnessURL = (slug: string) => new URL('/benchmarks/mivas/model-harnesses/' + slug, feed).href;
+
+// A missing or renamed team must not fall back to a solo voice model.
+function team(entries: Entry[], expected: Pick<Entry, 'slug' | 'name' | 'runtime' | 'model'>) {
+  const matches = entries.filter(r => r.slug === expected.slug || r.name === expected.name || r.runtime === expected.runtime);
+  const [row] = matches;
+  if (matches.length !== 1 || row.slug !== expected.slug || row.name !== expected.name ||
+      row.runtime !== expected.runtime || row.model !== expected.model)
+    throw new Error('Changed MIVAS team: ' + expected.name);
+  return row;
+}
 
 const board: Leaderboard = {
   benchmark: "mivas-bench",
@@ -25,6 +37,21 @@ const board: Leaderboard = {
   async fetch() {
     const entries = jsonAfter<Entry[]>(nextFlight(await fetchText(feed)), '"environments":');
     if (entries.length < 14) throw new Error('Missing MIVAS model configurations');
+    team(entries, {
+      slug: 'openai-gpt-live-1.2-astra-medium', name: 'GPT-Live-1.2 (Astra: medium)',
+      runtime: 'gpt-live-1@v1-2-astra63-medium', model: 'gpt-live-1.2 + gpt-6.3-astra',
+    });
+    const muse = team(entries, {
+      slug: 'meta-muse-realtime-voice-ember-max', name: 'Muse Realtime Voice (Ember: max)',
+      runtime: 'muse-realtime-voice@ember-max', model: 'muse-realtime-voice-1.0',
+    });
+    // The leaderboard omits Ember's version. Verify the backend on Bluejay's public harness page.
+    const description = text(await fetchText(harnessURL(muse.slug), { redirect: 'error' }));
+    const backend = 'muse-ember-1.1';
+    if (!description.includes(`${muse.name} Speech-to-speech · ${muse.model} What the model is Meta ${muse.model} `) ||
+        description.match(/\bmuse-ember-[\w.-]+/g)?.length !== 1 ||
+        !description.includes(`backend, here ${backend} through the Responses API at reasoning effort max,`))
+      throw new Error('Changed MIVAS Muse harness');
     return entries.map(r => {
       const m = r.cross_industry.metrics;
       if (!r.name || !Number.isFinite(m.pass_power_5)) throw new Error('Missing MIVAS pass^5');
@@ -40,9 +67,9 @@ const board: Leaderboard = {
       for (const [k, v] of Object.entries(r.cross_industry.by_difficulty)) if (typeof v.pass_power_5 === 'number') {
         metrics[k] = v.pass_power_5;
       }
-      const models = r.model.split(' + ');
+      const models = r === muse ? [r.model, backend] : r.model.split(' + ');
       return { model: r.name, models: models.length > 1 ? models : undefined, score: m.pass_power_5!, trials: 5,
-        link: new URL('/benchmarks/mivas/model-harnesses/' + r.slug, feed).href, metrics };
+        link: harnessURL(r.slug), metrics };
     });
   },
 };
