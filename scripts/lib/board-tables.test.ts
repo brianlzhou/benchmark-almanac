@@ -86,6 +86,19 @@ test('refresh a reviewed table once without altering precision in a separate tab
   assert.equal(sync(updated, latest), updated);
   assert.equal(sync(raw, source), raw);
 });
+test('refreshing a mixed row must keep its harness on the reviewed measures', () => {
+  const tables = structuredClone(source);
+  const row = tables.original[0].rows[0];
+  row.harnessId = 'one';
+  row.harnessMeasures = ['Accuracy'];
+  const stored = JSON.stringify(tables, null, 2);
+  assert.equal(sync(stored, tables), stored);
+  for (const changed of [undefined, ['Error'], ['Accuracy', 'Error']]) {
+    row.harnessMeasures = changed;
+    assert.throws(() => sync(stored, tables), /changed scope/);
+    assert.throws(() => sync(JSON.stringify(tables, null, 2), JSON.parse(stored)), /changed scope/);
+  }
+});
 test('a refresh cannot silently add, replace or drop an explicit table link', () => {
   for (const field of ['harnessId', 'productId'] as const) {
     const linked = structuredClone(source);

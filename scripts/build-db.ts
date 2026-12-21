@@ -16,7 +16,7 @@ import { ROOT, dataPath, readJson } from './lib/util.ts';
 import { voidHeadline } from '../src/lib/score-eligibility.ts';
 import { readScores } from './lib/scores.ts';
 import { boardKindOf } from '../src/lib/board-updates.ts';
-import { checkMeasureTables, parseMeasureTables } from '../src/lib/measure-tables.ts';
+import { checkMeasureTables, harnessForMeasure, parseMeasureTables } from '../src/lib/measure-tables.ts';
 import { isHeadlineScore, normUnit } from '../src/lib/score-units.ts';
 import { TABLES, VIEWS, EXAMPLES, CREDIT_LINE, HOW_TO_CREDIT, LICENSE_NOTE, DATES_NOTE, SITE_URL, citation } from '../src/lib/db-schema.ts';
 import { buildProductIndex, productForRow } from '../src/lib/product-analytics.ts';
@@ -275,11 +275,12 @@ for (const [benchmark, tables] of Object.entries(measureTables)) {
       for (const [i, value] of r.values.entries()) {
         if (value === null) continue;
         const c = t.columns[i];
-        if (r.harnessId) harnessMeasureValues++;
+        const harnessId = harnessForMeasure(r, c.name);
+        if (harnessId) harnessMeasureValues++;
         if (r.productId) productMeasureValues++;
         putMeasure({
           benchmark, table_id: t.key, title: t.title, conditions: t.condition, note: t.note,
-          label: r.label, model: r.model, setting: r.setting, harness_id: r.harnessId, product_id: r.productId,
+          label: r.label, model: r.model, setting: r.setting, harness_id: harnessId, product_id: r.productId,
           measure: c.name, definition: c.definition, kind: c.kind, unit: c.unit, better: c.better, target: c.target, value,
           source: t.source, locator: t.locator, retrieved: t.retrieved,
         });

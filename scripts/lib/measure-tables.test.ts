@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { checkHarnessComparison, checkMeasureTables, measureRowAnchor, parseMeasureTables, isScoredTable, matchesCatalogPaper, taskScoreSource, type MeasureTables } from '../../src/lib/measure-tables.ts';
+import { checkHarnessComparison, checkMeasureTables, harnessForMeasure, measureRowAnchor, parseMeasureTables, isScoredTable, matchesCatalogPaper, taskScoreSource, type MeasureTables } from '../../src/lib/measure-tables.ts';
 
 test('a second benchmark key cannot hide an earlier set of tables', () => {
   const source = String.raw`{"demo":[{"key":"a"}], "d\u0065mo": [{"key":"b"}]}`;
@@ -35,6 +35,23 @@ test('separate measures keep zero, null, repeat settings and unlisted labels dis
   const d = structuredClone(ok);
   check(d);
   assert.deepEqual(d, ok);
+});
+test('a harness can apply to one measure without claiming the rest of a row', () => {
+  const data = structuredClone(ok);
+  const row = data.demo[0].rows[0];
+  row.harnessId = 'cli';
+  assert.equal(harnessForMeasure(row, 'Cost'), 'cli');
+  row.harnessMeasures = ['Accuracy'];
+  check(data);
+  assert.equal(harnessForMeasure(row, 'Accuracy'), 'cli');
+  assert.equal(harnessForMeasure(row, 'Cost'), undefined);
+  for (const invalid of [null, 'Accuracy', [], ['Accuracy', 'Accuracy'], ['Cost'], ['Unknown'], [1]]) {
+    Object.assign(row, { harnessMeasures: invalid });
+    assert.throws(() => check(data), /harnessMeasures/);
+  }
+  row.harnessMeasures = ['Accuracy'];
+  delete row.harnessId;
+  assert.throws(() => check(data), /harnessMeasures/);
 });
 test('table links use explicit registry IDs and keep the model, source values and duplicate key intact', () => {
   const tables = structuredClone(ok);
