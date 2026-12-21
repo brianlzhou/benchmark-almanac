@@ -431028,6 +431028,1849 @@
       ]
     }
   ],
+  "dr-bench-deep-research": [
+    {
+      "key": "reasoning-search",
+      "title": "Reasoning and search activity",
+      "source": "https://arxiv.org/html/2510.02190v2#S5.T2",
+      "locator": "Table 2",
+      "retrieved": "2026-12-21",
+      "condition": "The authors report average counts for four OpenAI systems. They give no reasoning count for GPT-4.1.",
+      "columns": [
+        {
+          "name": "ReasonTimes",
+          "definition": "Mean reasoning steps per report.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "SearchTimes",
+          "definition": "Mean searches per report.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-4.1-2025-04-14",
+          "model": "gpt-4-1",
+          "setting": "Web search (GPT-4.1-2025-04-14)",
+          "values": [
+            null,
+            0.3925
+          ]
+        },
+        {
+          "label": "GPT-5-2025-08-07",
+          "model": "gpt-5",
+          "setting": "Web search (GPT-5-2025-08-07)",
+          "values": [
+            12.9346,
+            10.6729
+          ]
+        },
+        {
+          "label": "o3-deep-research-2025-06-26",
+          "model": "deep-research",
+          "productId": "openai-deep-research",
+          "setting": "Deep research (o3-deep-research-2025-06-26)",
+          "values": [
+            55.4333,
+            16.1
+          ]
+        },
+        {
+          "label": "o4-mini-deep-research-2025-06-26",
+          "model": "o4-mini-deep-research",
+          "productId": "openai-deep-research",
+          "setting": "Deep research (o4-mini-deep-research-2025-06-26)",
+          "values": [
+            63.986,
+            26.5093
+          ]
+        }
+      ]
+    },
+    {
+      "key": "retrieval",
+      "title": "Retrieved links and annotations",
+      "source": "https://arxiv.org/html/2510.02190v2#S5.T3",
+      "locator": "Table 3",
+      "retrieved": "2026-12-21",
+      "condition": "Only the two OpenAI deep research systems have these measurements.",
+      "note": "Section 4.5 divides the annotation count by the retrieved link count plus one. The table gives the index separately.",
+      "columns": [
+        {
+          "name": "Retrieved links",
+          "definition": "Mean number of links the system retrieved.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Annotations",
+          "definition": "Mean number of annotations in the report.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "RetrievalIndex",
+          "definition": "The authors interpret a lower index as more selective use of links.",
+          "unit": "score",
+          "kind": "stat",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "o4-mini-deep-research-2025-06-26",
+          "model": "o4-mini-deep-research",
+          "productId": "openai-deep-research",
+          "setting": "Deep research (o4-mini-deep-research-2025-06-26)",
+          "values": [
+            14.4583,
+            7.7986,
+            0.552
+          ]
+        },
+        {
+          "label": "o3-deep-research-2025-06-26",
+          "model": "deep-research",
+          "productId": "openai-deep-research",
+          "setting": "Deep research (o3-deep-research-2025-06-26)",
+          "values": [
+            15.2744,
+            8.7561,
+            0.5804
+          ]
+        }
+      ]
+    },
+    {
+      "key": "prompt-counts",
+      "title": "Prompts by domain",
+      "source": "https://arxiv.org/html/2510.02190v2#A1.T4",
+      "locator": "Table 4",
+      "retrieved": "2026-12-21",
+      "condition": "The 214 prompts include three unclassified prompts. Table 5 gives no separate scores for those three.",
+      "columns": [
+        {
+          "name": "Prompts",
+          "definition": "Number of prompts in this domain or in the whole benchmark.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "00 Unclassified",
+          "values": [
+            3
+          ]
+        },
+        {
+          "label": "01 Academia & Research",
+          "values": [
+            23
+          ]
+        },
+        {
+          "label": "02 News & Current Affairs",
+          "values": [
+            18
+          ]
+        },
+        {
+          "label": "03 Sports & Competitions",
+          "values": [
+            15
+          ]
+        },
+        {
+          "label": "04 Commonsense & Education",
+          "values": [
+            15
+          ]
+        },
+        {
+          "label": "05 Law & Politics",
+          "values": [
+            24
+          ]
+        },
+        {
+          "label": "06 Business & Finance",
+          "values": [
+            35
+          ]
+        },
+        {
+          "label": "07 Technology Intelligence",
+          "values": [
+            17
+          ]
+        },
+        {
+          "label": "08 Environment & Sustainability",
+          "values": [
+            12
+          ]
+        },
+        {
+          "label": "09 History & Social Sciences",
+          "values": [
+            33
+          ]
+        },
+        {
+          "label": "10 Health & Medicine",
+          "values": [
+            19
+          ]
+        },
+        {
+          "label": "All prompts",
+          "values": [
+            214
+          ]
+        }
+      ]
+    },
+    {
+      "key": "domain-01",
+      "title": "Academia & Research components",
+      "source": "https://arxiv.org/html/2510.02190v2#A5.T5",
+      "locator": "Table 5, domain 01",
+      "retrieved": "2026-12-21",
+      "condition": "The authors report these components for 23 prompts. The domain score appears under Parts.",
+      "columns": [
+        {
+          "name": "Quality",
+          "definition": "Equal weights for task-specific rubrics and general report quality.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Topical focus",
+          "definition": "One minus semantic drift. Missing key topics and including off-topic material reduce this score.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "TrustworthyBoost",
+          "definition": "Multiplier for matching the reference links or their hostnames, from 1 to 1.2.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen-deep-research",
+          "productId": "qwen-deep-research",
+          "setting": "Deep research",
+          "values": [
+            0.6273,
+            0.5184,
+            1.0209
+          ]
+        },
+        {
+          "label": "Sonar-deep-research",
+          "productId": "perplexity",
+          "setting": "Deep research",
+          "values": [
+            0.609,
+            0.534,
+            1.0357
+          ]
+        },
+        {
+          "label": "o3-deep-research-2025-06-26",
+          "model": "deep-research",
+          "productId": "openai-deep-research",
+          "setting": "Deep research (o3-deep-research-2025-06-26)",
+          "values": [
+            0.634,
+            0.5457,
+            1.0304
+          ]
+        },
+        {
+          "label": "Kimi-K2-0905-preview",
+          "model": "kimi-k2-sep-2025",
+          "setting": "Agent (Kimi-K2-0905-preview)",
+          "values": [
+            0.6705,
+            0.4664,
+            1.0373
+          ]
+        },
+        {
+          "label": "Grok-4-0709-search",
+          "setting": "Deep research",
+          "values": [
+            0.6465,
+            0.5089,
+            1.0423
+          ]
+        },
+        {
+          "label": "Gemini-2.5-pro",
+          "setting": "Web search",
+          "values": [
+            0.5774,
+            0.4873,
+            1.0161
+          ]
+        },
+        {
+          "label": "o4-mini-deep-research-2025-06-26",
+          "model": "o4-mini-deep-research",
+          "productId": "openai-deep-research",
+          "setting": "Deep research (o4-mini-deep-research-2025-06-26)",
+          "values": [
+            0.569,
+            0.4826,
+            1.0351
+          ]
+        },
+        {
+          "label": "GPT-5-2025-08-07",
+          "model": "gpt-5",
+          "setting": "Web search (GPT-5-2025-08-07)",
+          "values": [
+            0.5439,
+            0.4491,
+            1.0476
+          ]
+        },
+        {
+          "label": "GPT-4o-search-preview-2025-03-11",
+          "model": "gpt-4o-search-preview-2025-03-11",
+          "setting": "Web search (GPT-4o-search-preview-2025-03-11)",
+          "values": [
+            0.5013,
+            0.4667,
+            1.0102
+          ]
+        },
+        {
+          "label": "GPT-4.1-2025-04-14",
+          "model": "gpt-4-1",
+          "setting": "Web search (GPT-4.1-2025-04-14)",
+          "values": [
+            0.469,
+            0.4715,
+            1.0021
+          ]
+        },
+        {
+          "label": "Claude-opus-4-1-20250805",
+          "model": "claude-opus-4-1",
+          "setting": "Web search (Claude-opus-4-1-20250805)",
+          "values": [
+            0.4288,
+            0.4584,
+            1.0337
+          ]
+        },
+        {
+          "label": "Claude-sonnet-4-20250514",
+          "model": "claude-sonnet-4",
+          "setting": "Web search (Claude-sonnet-4-20250514)",
+          "values": [
+            0.4362,
+            0.4616,
+            1.0245
+          ]
+        },
+        {
+          "label": "Claude-3-7-sonnet-20250219",
+          "model": "claude-3-7-sonnet",
+          "setting": "Web search (Claude-3-7-sonnet-20250219)",
+          "values": [
+            0.38,
+            0.4765,
+            1.0209
+          ]
+        }
+      ]
+    },
+    {
+      "key": "domain-02",
+      "title": "News & Current Affairs components",
+      "source": "https://arxiv.org/html/2510.02190v2#A5.T5",
+      "locator": "Table 5, domain 02",
+      "retrieved": "2026-12-21",
+      "condition": "The authors report these components for 18 prompts. The domain score appears under Parts.",
+      "columns": [
+        {
+          "name": "Quality",
+          "definition": "Equal weights for task-specific rubrics and general report quality.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Topical focus",
+          "definition": "One minus semantic drift. Missing key topics and including off-topic material reduce this score.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "TrustworthyBoost",
+          "definition": "Multiplier for matching the reference links or their hostnames, from 1 to 1.2.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen-deep-research",
+          "productId": "qwen-deep-research",
+          "setting": "Deep research",
+          "values": [
+            0.619,
+            0.5112,
+            1.0146
+          ]
+        },
+        {
+          "label": "Sonar-deep-research",
+          "productId": "perplexity",
+          "setting": "Deep research",
+          "values": [
+            0.6331,
+            0.5282,
+            1.0131
+          ]
+        },
+        {
+          "label": "o3-deep-research-2025-06-26",
+          "model": "deep-research",
+          "productId": "openai-deep-research",
+          "setting": "Deep research (o3-deep-research-2025-06-26)",
+          "values": [
+            0.6108,
+            0.4943,
+            1.021
+          ]
+        },
+        {
+          "label": "Kimi-K2-0905-preview",
+          "model": "kimi-k2-sep-2025",
+          "setting": "Agent (Kimi-K2-0905-preview)",
+          "values": [
+            0.6432,
+            0.4324,
+            1.007
+          ]
+        },
+        {
+          "label": "Grok-4-0709-search",
+          "setting": "Deep research",
+          "values": [
+            0.6077,
+            0.476,
+            1.0222
+          ]
+        },
+        {
+          "label": "Gemini-2.5-pro",
+          "setting": "Web search",
+          "values": [
+            0.573,
+            0.4841,
+            1.0099
+          ]
+        },
+        {
+          "label": "o4-mini-deep-research-2025-06-26",
+          "model": "o4-mini-deep-research",
+          "productId": "openai-deep-research",
+          "setting": "Deep research (o4-mini-deep-research-2025-06-26)",
+          "values": [
+            0.5572,
+            0.4668,
+            1.0158
+          ]
+        },
+        {
+          "label": "GPT-5-2025-08-07",
+          "model": "gpt-5",
+          "setting": "Web search (GPT-5-2025-08-07)",
+          "values": [
+            0.4939,
+            0.4276,
+            1.0126
+          ]
+        },
+        {
+          "label": "GPT-4o-search-preview-2025-03-11",
+          "model": "gpt-4o-search-preview-2025-03-11",
+          "setting": "Web search (GPT-4o-search-preview-2025-03-11)",
+          "values": [
+            0.516,
+            0.4668,
+            1.0063
+          ]
+        },
+        {
+          "label": "GPT-4.1-2025-04-14",
+          "model": "gpt-4-1",
+          "setting": "Web search (GPT-4.1-2025-04-14)",
+          "values": [
+            0.4937,
+            0.4722,
+            1.0055
+          ]
+        },
+        {
+          "label": "Claude-opus-4-1-20250805",
+          "model": "claude-opus-4-1",
+          "setting": "Web search (Claude-opus-4-1-20250805)",
+          "values": [
+            0.4457,
+            0.4508,
+            1.0175
+          ]
+        },
+        {
+          "label": "Claude-sonnet-4-20250514",
+          "model": "claude-sonnet-4",
+          "setting": "Web search (Claude-sonnet-4-20250514)",
+          "values": [
+            0.4562,
+            0.4673,
+            1.0149
+          ]
+        },
+        {
+          "label": "Claude-3-7-sonnet-20250219",
+          "model": "claude-3-7-sonnet",
+          "setting": "Web search (Claude-3-7-sonnet-20250219)",
+          "values": [
+            0.3887,
+            0.4751,
+            1.0096
+          ]
+        }
+      ]
+    },
+    {
+      "key": "domain-03",
+      "title": "Sports & Competitions components",
+      "source": "https://arxiv.org/html/2510.02190v2#A5.T5",
+      "locator": "Table 5, domain 03",
+      "retrieved": "2026-12-21",
+      "condition": "The authors report these components for 15 prompts. The domain score appears under Parts.",
+      "columns": [
+        {
+          "name": "Quality",
+          "definition": "Equal weights for task-specific rubrics and general report quality.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Topical focus",
+          "definition": "One minus semantic drift. Missing key topics and including off-topic material reduce this score.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "TrustworthyBoost",
+          "definition": "Multiplier for matching the reference links or their hostnames, from 1 to 1.2.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen-deep-research",
+          "productId": "qwen-deep-research",
+          "setting": "Deep research",
+          "values": [
+            0.6725,
+            0.5909,
+            1.0441
+          ]
+        },
+        {
+          "label": "Sonar-deep-research",
+          "productId": "perplexity",
+          "setting": "Deep research",
+          "values": [
+            0.6198,
+            0.6008,
+            1.0248
+          ]
+        },
+        {
+          "label": "o3-deep-research-2025-06-26",
+          "model": "deep-research",
+          "productId": "openai-deep-research",
+          "setting": "Deep research (o3-deep-research-2025-06-26)",
+          "values": [
+            0.6462,
+            0.6053,
+            1.0195
+          ]
+        },
+        {
+          "label": "Kimi-K2-0905-preview",
+          "model": "kimi-k2-sep-2025",
+          "setting": "Agent (Kimi-K2-0905-preview)",
+          "values": [
+            0.7139,
+            0.5756,
+            1.0158
+          ]
+        },
+        {
+          "label": "Grok-4-0709-search",
+          "setting": "Deep research",
+          "values": [
+            0.6414,
+            0.5651,
+            1.016
+          ]
+        },
+        {
+          "label": "Gemini-2.5-pro",
+          "setting": "Web search",
+          "values": [
+            0.5513,
+            0.5545,
+            1.0062
+          ]
+        },
+        {
+          "label": "o4-mini-deep-research-2025-06-26",
+          "model": "o4-mini-deep-research",
+          "productId": "openai-deep-research",
+          "setting": "Deep research (o4-mini-deep-research-2025-06-26)",
+          "values": [
+            0.5438,
+            0.5743,
+            1.022
+          ]
+        },
+        {
+          "label": "GPT-5-2025-08-07",
+          "model": "gpt-5",
+          "setting": "Web search (GPT-5-2025-08-07)",
+          "values": [
+            0.5349,
+            0.4812,
+            1.0307
+          ]
+        },
+        {
+          "label": "GPT-4o-search-preview-2025-03-11",
+          "model": "gpt-4o-search-preview-2025-03-11",
+          "setting": "Web search (GPT-4o-search-preview-2025-03-11)",
+          "values": [
+            0.5211,
+            0.5316,
+            1.0065
+          ]
+        },
+        {
+          "label": "GPT-4.1-2025-04-14",
+          "model": "gpt-4-1",
+          "setting": "Web search (GPT-4.1-2025-04-14)",
+          "values": [
+            0.4551,
+            0.5283,
+            1
+          ]
+        },
+        {
+          "label": "Claude-opus-4-1-20250805",
+          "model": "claude-opus-4-1",
+          "setting": "Web search (Claude-opus-4-1-20250805)",
+          "values": [
+            0.4928,
+            0.5265,
+            1.0149
+          ]
+        },
+        {
+          "label": "Claude-sonnet-4-20250514",
+          "model": "claude-sonnet-4",
+          "setting": "Web search (Claude-sonnet-4-20250514)",
+          "values": [
+            0.4579,
+            0.5719,
+            1.0151
+          ]
+        },
+        {
+          "label": "Claude-3-7-sonnet-20250219",
+          "model": "claude-3-7-sonnet",
+          "setting": "Web search (Claude-3-7-sonnet-20250219)",
+          "values": [
+            0.4307,
+            0.5875,
+            1.0147
+          ]
+        }
+      ]
+    },
+    {
+      "key": "domain-04",
+      "title": "Commonsense & Education components",
+      "source": "https://arxiv.org/html/2510.02190v2#A5.T5",
+      "locator": "Table 5, domain 04",
+      "retrieved": "2026-12-21",
+      "condition": "The authors report these components for 15 prompts. The domain score appears under Parts.",
+      "columns": [
+        {
+          "name": "Quality",
+          "definition": "Equal weights for task-specific rubrics and general report quality.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Topical focus",
+          "definition": "One minus semantic drift. Missing key topics and including off-topic material reduce this score.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "TrustworthyBoost",
+          "definition": "Multiplier for matching the reference links or their hostnames, from 1 to 1.2.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen-deep-research",
+          "productId": "qwen-deep-research",
+          "setting": "Deep research",
+          "values": [
+            0.6123,
+            0.5155,
+            1.0108
+          ]
+        },
+        {
+          "label": "Sonar-deep-research",
+          "productId": "perplexity",
+          "setting": "Deep research",
+          "values": [
+            0.6006,
+            0.4971,
+            1.0218
+          ]
+        },
+        {
+          "label": "o3-deep-research-2025-06-26",
+          "model": "deep-research",
+          "productId": "openai-deep-research",
+          "setting": "Deep research (o3-deep-research-2025-06-26)",
+          "values": [
+            0.6465,
+            0.5094,
+            1.0142
+          ]
+        },
+        {
+          "label": "Kimi-K2-0905-preview",
+          "model": "kimi-k2-sep-2025",
+          "setting": "Agent (Kimi-K2-0905-preview)",
+          "values": [
+            0.6368,
+            0.4789,
+            1.0132
+          ]
+        },
+        {
+          "label": "Grok-4-0709-search",
+          "setting": "Deep research",
+          "values": [
+            0.5766,
+            0.4628,
+            1.0322
+          ]
+        },
+        {
+          "label": "Gemini-2.5-pro",
+          "setting": "Web search",
+          "values": [
+            0.5329,
+            0.4833,
+            1.0186
+          ]
+        },
+        {
+          "label": "o4-mini-deep-research-2025-06-26",
+          "model": "o4-mini-deep-research",
+          "productId": "openai-deep-research",
+          "setting": "Deep research (o4-mini-deep-research-2025-06-26)",
+          "values": [
+            0.5488,
+            0.4807,
+            1.0163
+          ]
+        },
+        {
+          "label": "GPT-5-2025-08-07",
+          "model": "gpt-5",
+          "setting": "Web search (GPT-5-2025-08-07)",
+          "values": [
+            0.5608,
+            0.456,
+            1.0213
+          ]
+        },
+        {
+          "label": "GPT-4o-search-preview-2025-03-11",
+          "model": "gpt-4o-search-preview-2025-03-11",
+          "setting": "Web search (GPT-4o-search-preview-2025-03-11)",
+          "values": [
+            0.4589,
+            0.3981,
+            1.0126
+          ]
+        },
+        {
+          "label": "GPT-4.1-2025-04-14",
+          "model": "gpt-4-1",
+          "setting": "Web search (GPT-4.1-2025-04-14)",
+          "values": [
+            0.453,
+            0.4401,
+            1.0065
+          ]
+        },
+        {
+          "label": "Claude-opus-4-1-20250805",
+          "model": "claude-opus-4-1",
+          "setting": "Web search (Claude-opus-4-1-20250805)",
+          "values": [
+            0.4394,
+            0.446,
+            1.0137
+          ]
+        },
+        {
+          "label": "Claude-sonnet-4-20250514",
+          "model": "claude-sonnet-4",
+          "setting": "Web search (Claude-sonnet-4-20250514)",
+          "values": [
+            0.425,
+            0.4287,
+            1.0108
+          ]
+        },
+        {
+          "label": "Claude-3-7-sonnet-20250219",
+          "model": "claude-3-7-sonnet",
+          "setting": "Web search (Claude-3-7-sonnet-20250219)",
+          "values": [
+            0.369,
+            0.4259,
+            1.0219
+          ]
+        }
+      ]
+    },
+    {
+      "key": "domain-05",
+      "title": "Law & Politics components",
+      "source": "https://arxiv.org/html/2510.02190v2#A5.T5",
+      "locator": "Table 5, domain 05",
+      "retrieved": "2026-12-21",
+      "condition": "The authors report these components for 24 prompts. The domain score appears under Parts.",
+      "columns": [
+        {
+          "name": "Quality",
+          "definition": "Equal weights for task-specific rubrics and general report quality.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Topical focus",
+          "definition": "One minus semantic drift. Missing key topics and including off-topic material reduce this score.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "TrustworthyBoost",
+          "definition": "Multiplier for matching the reference links or their hostnames, from 1 to 1.2.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen-deep-research",
+          "productId": "qwen-deep-research",
+          "setting": "Deep research",
+          "values": [
+            0.5891,
+            0.5031,
+            1.0153
+          ]
+        },
+        {
+          "label": "Sonar-deep-research",
+          "productId": "perplexity",
+          "setting": "Deep research",
+          "values": [
+            0.6012,
+            0.5142,
+            1.027
+          ]
+        },
+        {
+          "label": "o3-deep-research-2025-06-26",
+          "model": "deep-research",
+          "productId": "openai-deep-research",
+          "setting": "Deep research (o3-deep-research-2025-06-26)",
+          "values": [
+            0.5678,
+            0.4673,
+            1.0061
+          ]
+        },
+        {
+          "label": "Kimi-K2-0905-preview",
+          "model": "kimi-k2-sep-2025",
+          "setting": "Agent (Kimi-K2-0905-preview)",
+          "values": [
+            0.6463,
+            0.4249,
+            1.0075
+          ]
+        },
+        {
+          "label": "Grok-4-0709-search",
+          "setting": "Deep research",
+          "values": [
+            0.6066,
+            0.4728,
+            1.0288
+          ]
+        },
+        {
+          "label": "Gemini-2.5-pro",
+          "setting": "Web search",
+          "values": [
+            0.539,
+            0.4748,
+            1.0108
+          ]
+        },
+        {
+          "label": "o4-mini-deep-research-2025-06-26",
+          "model": "o4-mini-deep-research",
+          "productId": "openai-deep-research",
+          "setting": "Deep research (o4-mini-deep-research-2025-06-26)",
+          "values": [
+            0.5694,
+            0.4649,
+            1.0262
+          ]
+        },
+        {
+          "label": "GPT-5-2025-08-07",
+          "model": "gpt-5",
+          "setting": "Web search (GPT-5-2025-08-07)",
+          "values": [
+            0.5517,
+            0.4461,
+            1.0301
+          ]
+        },
+        {
+          "label": "GPT-4o-search-preview-2025-03-11",
+          "model": "gpt-4o-search-preview-2025-03-11",
+          "setting": "Web search (GPT-4o-search-preview-2025-03-11)",
+          "values": [
+            0.4804,
+            0.4268,
+            1.0052
+          ]
+        },
+        {
+          "label": "GPT-4.1-2025-04-14",
+          "model": "gpt-4-1",
+          "setting": "Web search (GPT-4.1-2025-04-14)",
+          "values": [
+            0.4664,
+            0.4623,
+            1.0054
+          ]
+        },
+        {
+          "label": "Claude-opus-4-1-20250805",
+          "model": "claude-opus-4-1",
+          "setting": "Web search (Claude-opus-4-1-20250805)",
+          "values": [
+            0.4435,
+            0.4676,
+            1.0187
+          ]
+        },
+        {
+          "label": "Claude-sonnet-4-20250514",
+          "model": "claude-sonnet-4",
+          "setting": "Web search (Claude-sonnet-4-20250514)",
+          "values": [
+            0.4295,
+            0.4548,
+            1.0106
+          ]
+        },
+        {
+          "label": "Claude-3-7-sonnet-20250219",
+          "model": "claude-3-7-sonnet",
+          "setting": "Web search (Claude-3-7-sonnet-20250219)",
+          "values": [
+            0.39,
+            0.4534,
+            1.0085
+          ]
+        }
+      ]
+    },
+    {
+      "key": "domain-06",
+      "title": "Business & Finance components",
+      "source": "https://arxiv.org/html/2510.02190v2#A5.T5",
+      "locator": "Table 5, domain 06",
+      "retrieved": "2026-12-21",
+      "condition": "The authors report these components for 35 prompts. The domain score appears under Parts.",
+      "columns": [
+        {
+          "name": "Quality",
+          "definition": "Equal weights for task-specific rubrics and general report quality.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Topical focus",
+          "definition": "One minus semantic drift. Missing key topics and including off-topic material reduce this score.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "TrustworthyBoost",
+          "definition": "Multiplier for matching the reference links or their hostnames, from 1 to 1.2.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen-deep-research",
+          "productId": "qwen-deep-research",
+          "setting": "Deep research",
+          "values": [
+            0.6257,
+            0.532,
+            1.049
+          ]
+        },
+        {
+          "label": "Sonar-deep-research",
+          "productId": "perplexity",
+          "setting": "Deep research",
+          "values": [
+            0.6143,
+            0.5099,
+            1.0201
+          ]
+        },
+        {
+          "label": "o3-deep-research-2025-06-26",
+          "model": "deep-research",
+          "productId": "openai-deep-research",
+          "setting": "Deep research (o3-deep-research-2025-06-26)",
+          "values": [
+            0.6039,
+            0.5205,
+            1.0106
+          ]
+        },
+        {
+          "label": "Kimi-K2-0905-preview",
+          "model": "kimi-k2-sep-2025",
+          "setting": "Agent (Kimi-K2-0905-preview)",
+          "values": [
+            0.684,
+            0.4856,
+            1.0094
+          ]
+        },
+        {
+          "label": "Grok-4-0709-search",
+          "setting": "Deep research",
+          "values": [
+            0.6051,
+            0.4994,
+            1.0347
+          ]
+        },
+        {
+          "label": "Gemini-2.5-pro",
+          "setting": "Web search",
+          "values": [
+            0.5214,
+            0.4701,
+            1.0079
+          ]
+        },
+        {
+          "label": "o4-mini-deep-research-2025-06-26",
+          "model": "o4-mini-deep-research",
+          "productId": "openai-deep-research",
+          "setting": "Deep research (o4-mini-deep-research-2025-06-26)",
+          "values": [
+            0.5319,
+            0.4617,
+            1.0112
+          ]
+        },
+        {
+          "label": "GPT-5-2025-08-07",
+          "model": "gpt-5",
+          "setting": "Web search (GPT-5-2025-08-07)",
+          "values": [
+            0.545,
+            0.4649,
+            1.0235
+          ]
+        },
+        {
+          "label": "GPT-4o-search-preview-2025-03-11",
+          "model": "gpt-4o-search-preview-2025-03-11",
+          "setting": "Web search (GPT-4o-search-preview-2025-03-11)",
+          "values": [
+            0.4816,
+            0.4382,
+            1.0035
+          ]
+        },
+        {
+          "label": "GPT-4.1-2025-04-14",
+          "model": "gpt-4-1",
+          "setting": "Web search (GPT-4.1-2025-04-14)",
+          "values": [
+            0.4567,
+            0.4671,
+            1.0035
+          ]
+        },
+        {
+          "label": "Claude-opus-4-1-20250805",
+          "model": "claude-opus-4-1",
+          "setting": "Web search (Claude-opus-4-1-20250805)",
+          "values": [
+            0.4591,
+            0.4613,
+            1.0139
+          ]
+        },
+        {
+          "label": "Claude-sonnet-4-20250514",
+          "model": "claude-sonnet-4",
+          "setting": "Web search (Claude-sonnet-4-20250514)",
+          "values": [
+            0.452,
+            0.4739,
+            1.0137
+          ]
+        },
+        {
+          "label": "Claude-3-7-sonnet-20250219",
+          "model": "claude-3-7-sonnet",
+          "setting": "Web search (Claude-3-7-sonnet-20250219)",
+          "values": [
+            0.4036,
+            0.4685,
+            1.0103
+          ]
+        }
+      ]
+    },
+    {
+      "key": "domain-07",
+      "title": "Technology Intelligence components",
+      "source": "https://arxiv.org/html/2510.02190v2#A5.T5",
+      "locator": "Table 5, domain 07",
+      "retrieved": "2026-12-21",
+      "condition": "The authors report these components for 17 prompts. The domain score appears under Parts.",
+      "columns": [
+        {
+          "name": "Quality",
+          "definition": "Equal weights for task-specific rubrics and general report quality.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Topical focus",
+          "definition": "One minus semantic drift. Missing key topics and including off-topic material reduce this score.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "TrustworthyBoost",
+          "definition": "Multiplier for matching the reference links or their hostnames, from 1 to 1.2.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen-deep-research",
+          "productId": "qwen-deep-research",
+          "setting": "Deep research",
+          "values": [
+            0.6221,
+            0.5118,
+            1.0577
+          ]
+        },
+        {
+          "label": "Sonar-deep-research",
+          "productId": "perplexity",
+          "setting": "Deep research",
+          "values": [
+            0.6042,
+            0.5251,
+            1.029
+          ]
+        },
+        {
+          "label": "o3-deep-research-2025-06-26",
+          "model": "deep-research",
+          "productId": "openai-deep-research",
+          "setting": "Deep research (o3-deep-research-2025-06-26)",
+          "values": [
+            0.6104,
+            0.5044,
+            1.0215
+          ]
+        },
+        {
+          "label": "Kimi-K2-0905-preview",
+          "model": "kimi-k2-sep-2025",
+          "setting": "Agent (Kimi-K2-0905-preview)",
+          "values": [
+            0.6358,
+            0.4735,
+            1.0262
+          ]
+        },
+        {
+          "label": "Grok-4-0709-search",
+          "setting": "Deep research",
+          "values": [
+            0.5898,
+            0.4845,
+            1.017
+          ]
+        },
+        {
+          "label": "Gemini-2.5-pro",
+          "setting": "Web search",
+          "values": [
+            0.5416,
+            0.4972,
+            1.0093
+          ]
+        },
+        {
+          "label": "o4-mini-deep-research-2025-06-26",
+          "model": "o4-mini-deep-research",
+          "productId": "openai-deep-research",
+          "setting": "Deep research (o4-mini-deep-research-2025-06-26)",
+          "values": [
+            0.6181,
+            0.4958,
+            1.0266
+          ]
+        },
+        {
+          "label": "GPT-5-2025-08-07",
+          "model": "gpt-5",
+          "setting": "Web search (GPT-5-2025-08-07)",
+          "values": [
+            0.5799,
+            0.4735,
+            1.0529
+          ]
+        },
+        {
+          "label": "GPT-4o-search-preview-2025-03-11",
+          "model": "gpt-4o-search-preview-2025-03-11",
+          "setting": "Web search (GPT-4o-search-preview-2025-03-11)",
+          "values": [
+            0.5026,
+            0.4569,
+            1.0127
+          ]
+        },
+        {
+          "label": "GPT-4.1-2025-04-14",
+          "model": "gpt-4-1",
+          "setting": "Web search (GPT-4.1-2025-04-14)",
+          "values": [
+            0.4566,
+            0.4729,
+            1.0014
+          ]
+        },
+        {
+          "label": "Claude-opus-4-1-20250805",
+          "model": "claude-opus-4-1",
+          "setting": "Web search (Claude-opus-4-1-20250805)",
+          "values": [
+            0.4275,
+            0.4702,
+            1.0235
+          ]
+        },
+        {
+          "label": "Claude-sonnet-4-20250514",
+          "model": "claude-sonnet-4",
+          "setting": "Web search (Claude-sonnet-4-20250514)",
+          "values": [
+            0.4408,
+            0.4699,
+            1.0165
+          ]
+        },
+        {
+          "label": "Claude-3-7-sonnet-20250219",
+          "model": "claude-3-7-sonnet",
+          "setting": "Web search (Claude-3-7-sonnet-20250219)",
+          "values": [
+            0.3859,
+            0.4624,
+            1.0131
+          ]
+        }
+      ]
+    },
+    {
+      "key": "domain-08",
+      "title": "Environment & Sustainability components",
+      "source": "https://arxiv.org/html/2510.02190v2#A5.T5",
+      "locator": "Table 5, domain 08",
+      "retrieved": "2026-12-21",
+      "condition": "The authors report these components for 12 prompts. The domain score appears under Parts.",
+      "columns": [
+        {
+          "name": "Quality",
+          "definition": "Equal weights for task-specific rubrics and general report quality.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Topical focus",
+          "definition": "One minus semantic drift. Missing key topics and including off-topic material reduce this score.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "TrustworthyBoost",
+          "definition": "Multiplier for matching the reference links or their hostnames, from 1 to 1.2.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen-deep-research",
+          "productId": "qwen-deep-research",
+          "setting": "Deep research",
+          "values": [
+            0.6741,
+            0.5093,
+            1.0179
+          ]
+        },
+        {
+          "label": "Sonar-deep-research",
+          "productId": "perplexity",
+          "setting": "Deep research",
+          "values": [
+            0.6338,
+            0.4833,
+            1.0175
+          ]
+        },
+        {
+          "label": "o3-deep-research-2025-06-26",
+          "model": "deep-research",
+          "productId": "openai-deep-research",
+          "setting": "Deep research (o3-deep-research-2025-06-26)",
+          "values": [
+            0.5994,
+            0.4762,
+            1.0136
+          ]
+        },
+        {
+          "label": "Kimi-K2-0905-preview",
+          "model": "kimi-k2-sep-2025",
+          "setting": "Agent (Kimi-K2-0905-preview)",
+          "values": [
+            0.661,
+            0.4198,
+            1.006
+          ]
+        },
+        {
+          "label": "Grok-4-0709-search",
+          "setting": "Deep research",
+          "values": [
+            0.5945,
+            0.4145,
+            1.0219
+          ]
+        },
+        {
+          "label": "Gemini-2.5-pro",
+          "setting": "Web search",
+          "values": [
+            0.5004,
+            0.4422,
+            1.0107
+          ]
+        },
+        {
+          "label": "o4-mini-deep-research-2025-06-26",
+          "model": "o4-mini-deep-research",
+          "productId": "openai-deep-research",
+          "setting": "Deep research (o4-mini-deep-research-2025-06-26)",
+          "values": [
+            0.5095,
+            0.435,
+            1.0124
+          ]
+        },
+        {
+          "label": "GPT-5-2025-08-07",
+          "model": "gpt-5",
+          "setting": "Web search (GPT-5-2025-08-07)",
+          "values": [
+            0.5806,
+            0.4252,
+            1.0158
+          ]
+        },
+        {
+          "label": "GPT-4o-search-preview-2025-03-11",
+          "model": "gpt-4o-search-preview-2025-03-11",
+          "setting": "Web search (GPT-4o-search-preview-2025-03-11)",
+          "values": [
+            0.4744,
+            0.4007,
+            1.0053
+          ]
+        },
+        {
+          "label": "GPT-4.1-2025-04-14",
+          "model": "gpt-4-1",
+          "setting": "Web search (GPT-4.1-2025-04-14)",
+          "values": [
+            0.4685,
+            0.438,
+            1.0022
+          ]
+        },
+        {
+          "label": "Claude-opus-4-1-20250805",
+          "model": "claude-opus-4-1",
+          "setting": "Web search (Claude-opus-4-1-20250805)",
+          "values": [
+            0.4504,
+            0.4085,
+            1.0153
+          ]
+        },
+        {
+          "label": "Claude-sonnet-4-20250514",
+          "model": "claude-sonnet-4",
+          "setting": "Web search (Claude-sonnet-4-20250514)",
+          "values": [
+            0.4532,
+            0.4292,
+            1.0221
+          ]
+        },
+        {
+          "label": "Claude-3-7-sonnet-20250219",
+          "model": "claude-3-7-sonnet",
+          "setting": "Web search (Claude-3-7-sonnet-20250219)",
+          "values": [
+            0.3981,
+            0.4048,
+            1.0119
+          ]
+        }
+      ]
+    },
+    {
+      "key": "domain-09",
+      "title": "History & Social Sciences components",
+      "source": "https://arxiv.org/html/2510.02190v2#A5.T5",
+      "locator": "Table 5, domain 09",
+      "retrieved": "2026-12-21",
+      "condition": "The authors report these components for 33 prompts. The domain score appears under Parts.",
+      "columns": [
+        {
+          "name": "Quality",
+          "definition": "Equal weights for task-specific rubrics and general report quality.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Topical focus",
+          "definition": "One minus semantic drift. Missing key topics and including off-topic material reduce this score.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "TrustworthyBoost",
+          "definition": "Multiplier for matching the reference links or their hostnames, from 1 to 1.2.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen-deep-research",
+          "productId": "qwen-deep-research",
+          "setting": "Deep research",
+          "values": [
+            0.646,
+            0.5108,
+            1.0082
+          ]
+        },
+        {
+          "label": "Sonar-deep-research",
+          "productId": "perplexity",
+          "setting": "Deep research",
+          "values": [
+            0.6245,
+            0.5152,
+            1.0176
+          ]
+        },
+        {
+          "label": "o3-deep-research-2025-06-26",
+          "model": "deep-research",
+          "productId": "openai-deep-research",
+          "setting": "Deep research (o3-deep-research-2025-06-26)",
+          "values": [
+            0.6149,
+            0.5182,
+            1.0091
+          ]
+        },
+        {
+          "label": "Kimi-K2-0905-preview",
+          "model": "kimi-k2-sep-2025",
+          "setting": "Agent (Kimi-K2-0905-preview)",
+          "values": [
+            0.6841,
+            0.4428,
+            1.0143
+          ]
+        },
+        {
+          "label": "Grok-4-0709-search",
+          "setting": "Deep research",
+          "values": [
+            0.6019,
+            0.4752,
+            1.0225
+          ]
+        },
+        {
+          "label": "Gemini-2.5-pro",
+          "setting": "Web search",
+          "values": [
+            0.5558,
+            0.4771,
+            1.0128
+          ]
+        },
+        {
+          "label": "o4-mini-deep-research-2025-06-26",
+          "model": "o4-mini-deep-research",
+          "productId": "openai-deep-research",
+          "setting": "Deep research (o4-mini-deep-research-2025-06-26)",
+          "values": [
+            0.5814,
+            0.4678,
+            1.0187
+          ]
+        },
+        {
+          "label": "GPT-5-2025-08-07",
+          "model": "gpt-5",
+          "setting": "Web search (GPT-5-2025-08-07)",
+          "values": [
+            0.57,
+            0.4622,
+            1.0501
+          ]
+        },
+        {
+          "label": "GPT-4o-search-preview-2025-03-11",
+          "model": "gpt-4o-search-preview-2025-03-11",
+          "setting": "Web search (GPT-4o-search-preview-2025-03-11)",
+          "values": [
+            0.4832,
+            0.4336,
+            1.0053
+          ]
+        },
+        {
+          "label": "GPT-4.1-2025-04-14",
+          "model": "gpt-4-1",
+          "setting": "Web search (GPT-4.1-2025-04-14)",
+          "values": [
+            0.5037,
+            0.4454,
+            1
+          ]
+        },
+        {
+          "label": "Claude-opus-4-1-20250805",
+          "model": "claude-opus-4-1",
+          "setting": "Web search (Claude-opus-4-1-20250805)",
+          "values": [
+            0.4657,
+            0.4616,
+            1.027
+          ]
+        },
+        {
+          "label": "Claude-sonnet-4-20250514",
+          "model": "claude-sonnet-4",
+          "setting": "Web search (Claude-sonnet-4-20250514)",
+          "values": [
+            0.465,
+            0.4704,
+            1.023
+          ]
+        },
+        {
+          "label": "Claude-3-7-sonnet-20250219",
+          "model": "claude-3-7-sonnet",
+          "setting": "Web search (Claude-3-7-sonnet-20250219)",
+          "values": [
+            0.4182,
+            0.4672,
+            1.0181
+          ]
+        }
+      ]
+    },
+    {
+      "key": "domain-10",
+      "title": "Health & Medicine components",
+      "source": "https://arxiv.org/html/2510.02190v2#A5.T5",
+      "locator": "Table 5, domain 10",
+      "retrieved": "2026-12-21",
+      "condition": "The authors report these components for 19 prompts. The domain score appears under Parts.",
+      "columns": [
+        {
+          "name": "Quality",
+          "definition": "Equal weights for task-specific rubrics and general report quality.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Topical focus",
+          "definition": "One minus semantic drift. Missing key topics and including off-topic material reduce this score.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "TrustworthyBoost",
+          "definition": "Multiplier for matching the reference links or their hostnames, from 1 to 1.2.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen-deep-research",
+          "productId": "qwen-deep-research",
+          "setting": "Deep research",
+          "values": [
+            0.6666,
+            0.5514,
+            1.0507
+          ]
+        },
+        {
+          "label": "Sonar-deep-research",
+          "productId": "perplexity",
+          "setting": "Deep research",
+          "values": [
+            0.6447,
+            0.5765,
+            1.0344
+          ]
+        },
+        {
+          "label": "o3-deep-research-2025-06-26",
+          "model": "deep-research",
+          "productId": "openai-deep-research",
+          "setting": "Deep research (o3-deep-research-2025-06-26)",
+          "values": [
+            0.6639,
+            0.5453,
+            1.0379
+          ]
+        },
+        {
+          "label": "Kimi-K2-0905-preview",
+          "model": "kimi-k2-sep-2025",
+          "setting": "Agent (Kimi-K2-0905-preview)",
+          "values": [
+            0.7129,
+            0.4967,
+            1.0148
+          ]
+        },
+        {
+          "label": "Grok-4-0709-search",
+          "setting": "Deep research",
+          "values": [
+            0.6504,
+            0.5093,
+            1.0372
+          ]
+        },
+        {
+          "label": "Gemini-2.5-pro",
+          "setting": "Web search",
+          "values": [
+            0.6012,
+            0.5021,
+            1.0293
+          ]
+        },
+        {
+          "label": "o4-mini-deep-research-2025-06-26",
+          "model": "o4-mini-deep-research",
+          "productId": "openai-deep-research",
+          "setting": "Deep research (o4-mini-deep-research-2025-06-26)",
+          "values": [
+            0.6218,
+            0.4982,
+            1.019
+          ]
+        },
+        {
+          "label": "GPT-5-2025-08-07",
+          "model": "gpt-5",
+          "setting": "Web search (GPT-5-2025-08-07)",
+          "values": [
+            0.6074,
+            0.4973,
+            1.0923
+          ]
+        },
+        {
+          "label": "GPT-4o-search-preview-2025-03-11",
+          "model": "gpt-4o-search-preview-2025-03-11",
+          "setting": "Web search (GPT-4o-search-preview-2025-03-11)",
+          "values": [
+            0.5407,
+            0.4913,
+            1.0103
+          ]
+        },
+        {
+          "label": "GPT-4.1-2025-04-14",
+          "model": "gpt-4-1",
+          "setting": "Web search (GPT-4.1-2025-04-14)",
+          "values": [
+            0.5155,
+            0.5101,
+            1.0019
+          ]
+        },
+        {
+          "label": "Claude-opus-4-1-20250805",
+          "model": "claude-opus-4-1",
+          "setting": "Web search (Claude-opus-4-1-20250805)",
+          "values": [
+            0.4942,
+            0.5156,
+            1.02
+          ]
+        },
+        {
+          "label": "Claude-sonnet-4-20250514",
+          "model": "claude-sonnet-4",
+          "setting": "Web search (Claude-sonnet-4-20250514)",
+          "values": [
+            0.4598,
+            0.5091,
+            1.0321
+          ]
+        },
+        {
+          "label": "Claude-3-7-sonnet-20250219",
+          "model": "claude-3-7-sonnet",
+          "setting": "Web search (Claude-3-7-sonnet-20250219)",
+          "values": [
+            0.4148,
+            0.5149,
+            1.0185
+          ]
+        }
+      ]
+    }
+  ],
   "dr3-eval": [
     {
       "key": "english-web-search",

@@ -212014,6 +212014,122 @@
         }
       }
     },
+    "dr-bench-deep-research": {
+      "url": "https://arxiv.org/html/2510.02190v2#S4.T1",
+      "feed": "https://arxiv.org/html/2510.02190v2",
+      "terms": "Yao and colleagues publish these tables on arXiv. The reader uses the public HTML version and observes the crawl delay.",
+      "headline": "Table 1 reports the mean IntegratedScore. For each report, the authors multiply quality by topical focus, TrustworthyBoost and 100.",
+      "static": "paper",
+      "retrieved": "2026-12-21",
+      "rows": 9,
+      "unmatched": [
+        "Gemini-2.5-pro (snapshot unspecified)",
+        "Grok-4-0709-search",
+        "Qwen-deep-research",
+        "Sonar-deep-research"
+      ],
+      "parts": {
+        "domain01": {
+          "name": "Academia & Research",
+          "group": "Domain",
+          "unit": "score",
+          "better": "higher",
+          "note": "IntegratedScore for this domain in Table 5."
+        },
+        "domain02": {
+          "name": "News & Current Affairs",
+          "group": "Domain",
+          "unit": "score",
+          "better": "higher",
+          "note": "IntegratedScore for this domain in Table 5."
+        },
+        "domain03": {
+          "name": "Sports & Competitions",
+          "group": "Domain",
+          "unit": "score",
+          "better": "higher",
+          "note": "IntegratedScore for this domain in Table 5."
+        },
+        "domain04": {
+          "name": "Commonsense & Education",
+          "group": "Domain",
+          "unit": "score",
+          "better": "higher",
+          "note": "IntegratedScore for this domain in Table 5."
+        },
+        "domain05": {
+          "name": "Law & Politics",
+          "group": "Domain",
+          "unit": "score",
+          "better": "higher",
+          "note": "IntegratedScore for this domain in Table 5."
+        },
+        "domain06": {
+          "name": "Business & Finance",
+          "group": "Domain",
+          "unit": "score",
+          "better": "higher",
+          "note": "IntegratedScore for this domain in Table 5."
+        },
+        "domain07": {
+          "name": "Technology Intelligence",
+          "group": "Domain",
+          "unit": "score",
+          "better": "higher",
+          "note": "IntegratedScore for this domain in Table 5."
+        },
+        "domain08": {
+          "name": "Environment & Sustainability",
+          "group": "Domain",
+          "unit": "score",
+          "better": "higher",
+          "note": "IntegratedScore for this domain in Table 5."
+        },
+        "domain09": {
+          "name": "History & Social Sciences",
+          "group": "Domain",
+          "unit": "score",
+          "better": "higher",
+          "note": "IntegratedScore for this domain in Table 5."
+        },
+        "domain10": {
+          "name": "Health & Medicine",
+          "group": "Domain",
+          "unit": "score",
+          "better": "higher",
+          "note": "IntegratedScore for this domain in Table 5."
+        }
+      },
+      "stats": {
+        "quality": {
+          "name": "Quality",
+          "unit": "score",
+          "better": "higher",
+          "note": "Equal weights for task-specific rubrics and general report quality."
+        },
+        "focus": {
+          "name": "Topical focus",
+          "unit": "score",
+          "better": "higher",
+          "note": "One minus semantic drift. Missing key topics and including off-topic material reduce this score."
+        },
+        "trustworthyBoost": {
+          "name": "TrustworthyBoost",
+          "unit": "score",
+          "better": "higher",
+          "note": "Multiplier for matching the reference links or their hostnames, from 1 to 1.2."
+        },
+        "usageTokens": {
+          "name": "Token usage per report",
+          "unit": "tokens",
+          "note": "Table 1 gives 25,038 tokens for o3. Section 5.2 says about 23,000."
+        },
+        "contributionPerToken": {
+          "name": "Contribution per token",
+          "note": "Table 1 points down, while Section 4.5 favors higher information density. The authors average ratios across prompts."
+        }
+      }
+    },
     "dr-spider": {
       "url": "https://github.com/awslabs/diagnostic-robustness-text-to-sql#leaderboard",
       "feed": "https://raw.githubusercontent.com/awslabs/diagnostic-robustness-text-to-sql/HEAD/README.md",
@@ -245301,6 +245417,49 @@
         "level2": {
           "name": "Level 2 QA",
           "unit": "%"
+        }
+      }
+    },
+    "esgenius": {
+      "url": "https://arxiv.org/html/2506.01646v2#A3.T2",
+      "feed": "https://arxiv.org/html/2506.01646v2",
+      "terms": "He et al. publish ESGenius Table 2 under CC BY 4.0 on arXiv. The reader respects the arXiv crawl delay.",
+      "headline": "Table 2 reports exact-match accuracy on all 1,136 questions without supporting passages. Figure 3 ranks models by this zero-shot score.",
+      "static": "paper",
+      "retrieved": "2026-12-21",
+      "rows": 32,
+      "unmatched": [
+        "DeepSeek-R1 (snapshot unspecified)",
+        "DeepSeek-V3 (snapshot unspecified)",
+        "GPT-4o (snapshot unspecified)",
+        "GPT-4o-mini (snapshot unspecified)",
+        "Llama-3.1-8B (base)",
+        "Llama-3.2-1B (base)",
+        "Llama-3.2-1B-Instruct",
+        "Llama-3.2-3B (base)",
+        "Meta-Llama-3-8B (base)",
+        "Qwen2.5-0.5B-Instruct",
+        "Qwen2.5-1.5B-Instruct",
+        "Qwen2.5-14B (base)",
+        "Qwen2.5-14B-Instruct",
+        "Qwen2.5-32B (base)",
+        "Qwen2.5-3B-Instruct",
+        "Qwen2.5-72B (base)",
+        "Qwen2.5-7B (base)",
+        "Qwen2.5-7B-Instruct-1M"
+      ],
+      "stats": {
+        "rag": {
+          "name": "Long-context RAG accuracy",
+          "unit": "%",
+          "better": "higher",
+          "note": "The authors give each model the supporting passage for each question."
+        },
+        "improvement": {
+          "name": "Relative change with RAG",
+          "unit": "%",
+          "better": "higher",
+          "note": "Table 2 gives the percentage change from zero-shot accuracy. Negative values mark declines."
         }
       }
     },
