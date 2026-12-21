@@ -28,6 +28,11 @@ reviewed.set('https://labs.scale.com/leaderboard/psi-bench', {
   id: 'psi-bench-scale', name: 'PSI Bench', org: 'Scale Labs', feed: 'X (via Grok)',
 });
 
+const slides = 'https://workbuddybench.com/en-US/deskeval-slides.html';
+reviewed.set(slides, { id: 'deskeval-slides', name: 'Slides', org: 'Tencent', feed: 'Tencent site' });
+const rapidbench = 'https://hub.harborframework.com/datasets/rapidflare/rapidbench';
+reviewed.set(rapidbench, { id: 'rapidbench', name: 'Rapidbench v0.0.5', org: 'rapidflare', feed: 'Harbor Hub' });
+
 interface Find {
   name: string;
   title?: string;
@@ -36,6 +41,7 @@ interface Find {
   arxiv?: string;
   repo?: string;
   site?: string;
+  dataset?: string;
   sameNameAs?: string;
   feeds?: string[];
   curated?: unknown[];
@@ -54,14 +60,31 @@ export function reviewedLinkLookup(benchmarks: (Benchmark & { evidence?: string[
   for (const { url } of rejected) if (url && reviewed.has(url)) records.set(url, null);
 
   return (c: Find, source?: { feed?: string; curated?: unknown; registry?: unknown }): string | undefined => {
-    if (!c.url || c.arxiv || c.site || c.curated?.length || c.registries?.length) return;
+    if (!c.url || c.arxiv || c.site || c.curated?.length) return;
     const r = reviewed.get(c.url);
     const b = records.get(c.url);
     if (!r || !b || b.id !== r.id || b.version || b.successor || c.sameNameAs === b.id) return;
-    if (c.name !== r.name || c.org !== r.org || (c.repo && c.repo !== b.links?.repo)) return;
+    // Before the reader kept dotted versions, this exact Harbor listing was saved as v0.
+    // Scope the correction to the 116-query edition. The package URL can outlive the test.
+    if (c.url === rapidbench) {
+      if (c.org !== r.org || c.repo !== c.url || c.dataset || c.feeds?.length ||
+          b.links?.dataset !== c.url || b.org !== 'Rapidflare' || b.name !== 'Rapidbench') return;
+      const match = (v: unknown) => !!v && typeof v === 'object' &&
+        'source' in v && v.source === r.feed && 'url' in v && v.url === c.url;
+      if (source && (source.feed || source.curated || !match(source.registry))) return;
+      if (c.registries && (c.registries.length !== 1 || !match(c.registries[0]))) return;
+      if (!source && !c.registries?.length) return;
+      if (c.name !== r.name && (source || c.name !== 'Rapidbench v0')) return;
+      return c.title?.startsWith(r.name + ": 116 technical product queries about NVIDIA's Physical AI ecosystem (Jetson, IGX and partner hardware)") ? b.id : undefined;
+    }
+    if (c.registries?.length || c.name !== r.name || c.org !== r.org || (c.repo && c.repo !== b.links?.repo)) return;
     // A reader supplies its feed separately. A saved finding must have only the reviewed feed.
     if (source && (source.feed !== r.feed || source.curated || source.registry)) return;
     if (c.feeds && (c.feeds.length !== 1 || c.feeds[0] !== r.feed)) return;
+    if (c.url === slides) {
+      if (c.repo || c.dataset || c.title !== r.name || (!source && !c.feeds?.length)) return;
+      return b.links?.site === c.url && b.org === r.org && b.name === 'DeskEval-Slides' ? b.id : undefined;
+    }
     if (r.title) return c.url === b.links?.paper && c.title === r.title ? b.id : undefined;
     // Scale's launch and the clinical PSI-Bench share a name. Only Scale's own board resolves it.
     if (c.url !== b.links?.leaderboard || b.org !== 'Scale AI' || b.name !== 'PSI Bench (Scale AI)') return;

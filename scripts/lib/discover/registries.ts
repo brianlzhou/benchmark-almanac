@@ -131,9 +131,10 @@ export async function hfOfficial(r: Reader) {
 }
 
 /** The name a hub entry gives itself: "ExtractBench Pro: 100 synthetic..." for the slug extractbench-pro. */
-function hubName(slug: string, description: string): string {
+export function hubName(slug: string, description: string): string {
   const k = key(slug.replace(/[-_]v?\d+(?:\.\d+)*$/i, ''));
-  const head = description.split(/[:.(—–]/)[0].trim();
+  // A period inside a version number does not end the name.
+  const head = description.split(/[:(—–]|\.(?!\d)/, 1)[0].trim();
   if (head.length <= 40 && key(head).startsWith(k.slice(0, Math.max(4, k.length - 2)))) return head;
   return names(description).find((n) => key(n) === k || key(n).startsWith(k) || k.startsWith(key(n))) ?? slug;
 }

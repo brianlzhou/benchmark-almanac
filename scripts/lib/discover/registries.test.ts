@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import type { Find, Reader } from './core.ts';
-import { resultsModels, parseHfSpaces, parseEuroEvalConfig, parseHfCollections, awesomeAiBenchmarks, parseAwesomeBenchmarkLinks } from './registries.ts';
+import { hubName, resultsModels, parseHfSpaces, parseEuroEvalConfig, parseHfCollections, awesomeAiBenchmarks, parseAwesomeBenchmarkLinks } from './registries.ts';
 
 test('a dataset card whose results table names current models from two labs', () => {
   // ShadowBench's card, 2026-11-05
@@ -189,4 +189,12 @@ test('an existing paper gains a website once without dropping the old URL histor
   await awesomeAiBenchmarks(reader);
   assert.equal(added.length, 1);
   assert.deepEqual([added[0].key, added[0].url, added[0].repo, added[0].site], ['2501.12400', paper, repo, site]);
+});
+
+test('hub task names retain dotted editions before the end of a sentence', () => {
+  assert.equal(hubName('rapidbench', 'Rapidbench v0.0.5: 116 technical product queries.'), 'Rapidbench v0.0.5');
+  assert.equal(hubName('rapidbench', 'Rapidbench v0.0.6. New questions.'), 'Rapidbench v0.0.6');
+  assert.equal(hubName('rapidbench', 'Rapidbench. First public release.'), 'Rapidbench');
+  assert.equal(hubName('agent-bench', 'Agent Bench 1.5 (with fixes)'), 'Agent Bench 1.5');
+  assert.equal(hubName('extractbench-pro', 'ExtractBench Pro: 100 synthetic files'), 'ExtractBench Pro');
 });

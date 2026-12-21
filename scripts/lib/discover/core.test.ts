@@ -183,3 +183,36 @@ test('a curated listing adds evidence without replacing a confirmed Space owner'
   reader.add({ ...lead, url: curated.url, org: 'Mirror' }, { curated });
   assert.equal(byKey.get(key)?.org, 'Mirror');
 });
+
+test('the short Slides label resolves only for the reviewed Tencent page', () => {
+  const url = 'https://workbuddybench.com/en-US/deskeval-slides.html';
+  const feed = 'Tencent site';
+  const lead = { url, name: 'Slides', title: 'Slides', org: 'Tencent' };
+  assert.equal(knownFind(lead, { feed }), 'deskeval-slides');
+  assert.equal(knownFind({ ...lead, feeds: [feed] }), 'deskeval-slides');
+  for (const extra of [
+    { title: 'Slides v2' }, { name: 'Slides v2' }, { url: url + '?version=2' }, { org: 'Other' },
+    { repo: 'https://github.com/other/slides' }, { dataset: 'other' }, { sameNameAs: 'deskeval-slides' },
+    { feeds: [feed, 'Other'] }, { feeds: [] }, { registries: [{ source: 'Other', url }] },
+  ]) assert.equal(knownFind({ ...lead, feeds: [feed], ...extra }), undefined);
+  assert.equal(knownFind(lead, { feed: 'Other' }), undefined);
+  assert.equal(knownFind(lead), undefined);
+});
+
+test('only the reviewed Harbor edition resolves the saved Rapidbench v0 abbreviation', () => {
+  const url = 'https://hub.harborframework.com/datasets/rapidflare/rapidbench';
+  const registry = { url, source: 'Harbor Hub' };
+  const title = "Rapidbench v0.0.5: 116 technical product queries about NVIDIA's Physical AI ecosystem (Jetson, IGX and partner hardware) for evaluating AI agents. Each task has";
+  const lead = { url, name: 'Rapidbench v0.0.5', title, repo: url, org: 'rapidflare' };
+  const saved = { ...lead, name: 'Rapidbench v0', registries: [registry] };
+  assert.equal(knownFind(lead, { registry }), 'rapidbench');
+  assert.equal(knownFind(saved), 'rapidbench');
+  assert.equal(knownFind({ ...lead, name: saved.name }, { registry }), undefined);
+  assert.equal(knownFind(lead, { registry: { ...registry, source: 'Other' } }), undefined);
+  for (const extra of [
+    { name: 'Rapidbench v0.0.6', title: title.replace('0.0.5', '0.0.6') }, { title: title.replace('116', '117') },
+    { title: 'Rapidbench v0' }, { org: 'other' }, { repo: 'other' }, { sameNameAs: 'rapidbench' },
+    { registries: [registry, registry] }, { registries: [{ ...registry, url: 'other' }] },
+    { feeds: ['Other'] }, { curated: [registry] }, { site: 'other' }, { arxiv: '2701.99999' },
+  ]) assert.equal(knownFind({ ...saved, ...extra }), undefined);
+});
