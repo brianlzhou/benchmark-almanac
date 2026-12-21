@@ -8,6 +8,7 @@ import { isKaggleCompetitionBoard } from '../lib/product-analytics.ts';
 import { labColor, agentTint } from '../lib/palette.ts';
 import { boardScore as fmt, monthYear } from '../lib/format.ts';
 import { niceMax, ratingFloor } from '../lib/scale.ts';
+import { boardRanks } from '../lib/board-ranking.ts';
 import { frontierAttrs } from '../lib/frontier.ts';
 
 interface Props {
@@ -20,6 +21,7 @@ interface Props {
   all?: boolean;
 }
 const { scores, unit = '%', limit = 15, highlight, better = 'higher', all = false } = Astro.props;
+const ranks = boardRanks(scores);
 const rows = all ? scores : scores.slice(0, limit);
 const more = all && scores.length > limit + 2;
 // keep the highlighted model visible even when it ranks below the cut
@@ -53,7 +55,7 @@ const mark = (s: Score) => (s.info?.verified && LEADERBOARDS[s.benchmark]?.verif
   {
     rows.map((s, i) => (
       <li {...frontierAttrs(s.model)} class:list={{ hi: !!s.model && s.model === highlight, later: more && i >= limit }}>
-        <span class="rk num">{i + 1}</span>
+        <span class="rk num">{ranks[i]}</span>
         <span class="who">
           <ModelName
             id={s.model}
@@ -83,7 +85,7 @@ const mark = (s: Score) => (s.info?.verified && LEADERBOARDS[s.benchmark]?.verif
           <span />
         </li>
         <li class="hi">
-          <span class="rk num">{hi + 1}</span>
+          <span class="rk num">{ranks[hi]}</span>
           <span class="who">
             <ModelName id={extra.model} setting={extra.setting} name={extra.name} system={extra.system} product={extra.product} harness={extra.harness} models={extra.info?.models} benchmark={extra.benchmark} />
           </span>
