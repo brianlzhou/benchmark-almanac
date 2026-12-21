@@ -89530,6 +89530,46 @@
     "gymScope": "built-on"
   },
   {
+    "id": "f2wtq",
+    "name": "F2WTQ",
+    "category": "knowledge-qa",
+    "subcategory": "knowledge-reading",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "A model answers a question about a Wikipedia table in a complete sentence. The authors expanded 4,344 short answers from WikiTableQuestions and revised questions that read unnaturally.",
+    "org": "Yale University, Technical University of Munich and Allen Institute for AI",
+    "released": "2023-10-20",
+    "links": {
+      "paper": "https://aclanthology.org/2023.emnlp-industry.17/",
+      "repo": "https://github.com/yale-nlp/LLM-T2T",
+      "dataset": "https://github.com/yale-nlp/LLM-T2T/tree/main/data/F2WTQ",
+      "leaderboard": "https://aclanthology.org/2023.emnlp-industry.17.pdf#page=15"
+    },
+    "access": "unknown",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Answer accuracy",
+    "confidence": "verified",
+    "evidence": [
+      "https://aclanthology.org/2023.emnlp-industry.17.pdf#page=2",
+      "https://aclanthology.org/2023.emnlp-industry.17.pdf#page=3",
+      "https://aclanthology.org/2023.emnlp-industry.17.pdf#page=4",
+      "https://aclanthology.org/2023.emnlp-industry.17.pdf#page=12",
+      "https://github.com/yale-nlp/LLM-T2T/blob/main/utils/constants.py",
+      "https://arxiv.org/abs/2305.14987",
+      "https://api.openalex.org/works/https://doi.org/10.18653/v1/2023.emnlp-industry.17",
+      "https://aclanthology.org/2023.emnlp-industry.17.pdf#page=15",
+      "https://github.com/yale-nlp/LLM-T2T/tree/main/output/F2WTQ",
+      "https://github.com/yale-nlp/LLM-T2T/commit/e39c11a568397cc28bd27b510a6b4969ad87a28d",
+      "https://aclanthology.org/2023.emnlp-industry.17/",
+      "https://github.com/yale-nlp/LLM-T2T",
+      "https://github.com/yale-nlp/LLM-T2T/tree/main/data/F2WTQ"
+    ],
+    "note": "The authors report nine metrics for 11 models. Their generation script defaults to 500 examples with expanded answers. The larger file includes all 4,344 original questions and short answers. The paper does not give the sample size for each result in Table 8.",
+    "added": "2026-12-21"
+  },
+  {
     "id": "fab-decodability-assessment",
     "name": "Decodability Assessment Benchmark",
     "aliases": [
@@ -105063,6 +105103,57 @@
     "evidence": [
       "https://epoch.ai/publications/earthborne-rangers-benchmark",
       "https://epoch.ai/benchmarks/ebr-bench"
+    ]
+  },
+  {
+    "id": "ec2-bench",
+    "name": "EC²-Bench",
+    "category": "tool-use",
+    "subcategory": "tools-assistants",
+    "level": "university",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Agents complete 128 Chinese and English tasks in a digital workspace. The authors compare models running locally, in the cloud and in pairs. They also measure how much sensitive information reaches the cloud on 100 tasks.",
+    "org": "Northeastern University (China), Tsinghua University and China Mobile Online Services",
+    "released": "2026-10-13",
+    "links": {
+      "paper": "https://arxiv.org/abs/2610.17816",
+      "repo": "https://github.com/OpenBMB/EC2-Bench",
+      "dataset": "https://huggingface.co/datasets/chengpingan/EC2-Bench",
+      "site": "https://passionate11.github.io/ec2-bench-project-page/",
+      "leaderboard": "https://arxiv.org/html/2610.17816v2#S5.T2"
+    },
+    "access": "public",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Mean task completion",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2610.17816v2#S4.SS1",
+      "https://arxiv.org/html/2610.17816v2#S4.SS2",
+      "https://arxiv.org/html/2610.17816v2#S5",
+      "https://arxiv.org/html/2610.17816v2#S5.T2",
+      "https://arxiv.org/html/2610.17816v2#A1.T11",
+      "https://arxiv.org/html/2610.17816v2#A1.SS9",
+      "https://github.com/OpenBMB/EC2-Bench#leaderboard",
+      "https://passionate11.github.io/ec2-bench-protocol/",
+      "https://arxiv.org/abs/2610.17816",
+      "https://github.com/OpenBMB/EC2-Bench",
+      "https://huggingface.co/datasets/chengpingan/EC2-Bench",
+      "https://passionate11.github.io/ec2-bench-project-page/"
+    ],
+    "note": "The authors used OpenClaw for three runs per configuration. They combined programmatic checks with GPT-5.4-mini judgments. Table 2 pairs edge models with GLM-5.3. Table 11 uses DeepSeek-V4.1-Flash. Both tables include the same four edge controls and DeepSeek-V4-Pro.",
+    "added": "2026-12-21",
+    "aliases": [
+      "EC2-Bench"
+    ],
+    "measures": [
+      {
+        "id": "pass3",
+        "name": "Pass³",
+        "kind": "metric",
+        "note": "Share of tasks with completion above 0.7 in all three runs."
+      }
     ]
   },
   {
@@ -200994,6 +201085,46 @@
     "added": "2026-12-10",
     "envId": "procthor",
     "gymScope": "built-on"
+  },
+  {
+    "id": "lotnlg",
+    "name": "LoTNLG",
+    "category": "factuality-hallucination",
+    "subcategory": "factuality-grounding",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "Given a Wikipedia table and a requested type of reasoning, a model writes a true statement using that reasoning. Annotators labeled 4,305 LogicNLG statements from 862 tables with up to two of nine reasoning types.",
+    "org": "Yale University, Technical University of Munich and Allen Institute for AI",
+    "released": "2023-10-20",
+    "links": {
+      "paper": "https://aclanthology.org/2023.emnlp-industry.17/",
+      "repo": "https://github.com/yale-nlp/LLM-T2T",
+      "dataset": "https://github.com/yale-nlp/LLM-T2T/tree/main/data/LoTNLG",
+      "leaderboard": "https://aclanthology.org/2023.emnlp-industry.17.pdf#page=13"
+    },
+    "access": "public",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Reasoning type exact match",
+    "confidence": "verified",
+    "evidence": [
+      "https://aclanthology.org/2023.emnlp-industry.17.pdf#page=2",
+      "https://aclanthology.org/2023.emnlp-industry.17.pdf#page=3",
+      "https://aclanthology.org/2023.emnlp-industry.17.pdf#page=4",
+      "https://aclanthology.org/2023.emnlp-industry.17.pdf#page=12",
+      "https://github.com/yale-nlp/LLM-T2T/blob/main/utils/constants.py",
+      "https://arxiv.org/abs/2305.14987",
+      "https://api.openalex.org/works/https://doi.org/10.18653/v1/2023.emnlp-industry.17",
+      "https://aclanthology.org/2023.emnlp-industry.17.pdf#page=13",
+      "https://github.com/yale-nlp/LLM-T2T/tree/main/output/LoTNLG",
+      "https://github.com/yale-nlp/LLM-T2T/commit/e39c11a568397cc28bd27b510a6b4969ad87a28d",
+      "https://aclanthology.org/2023.emnlp-industry.17/",
+      "https://github.com/yale-nlp/LLM-T2T",
+      "https://github.com/yale-nlp/LLM-T2T/tree/main/data/LoTNLG"
+    ],
+    "note": "The paper reports faithfulness and reasoning type scores for 11 models. The repository supplies labels for 862 tables. Its generation script defaults to 100 tables. The paper does not specify the number used for each reported result.",
+    "added": "2026-12-21"
   },
   {
     "id": "lotte",
@@ -304580,6 +304711,61 @@
     "added": "2026-12-18"
   },
   {
+    "id": "roboquest",
+    "name": "RoboQuest",
+    "category": "robotics-embodied",
+    "subcategory": "robotics-simulation",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "A robot searches for hidden objects, inspects them and tests how they work in a simulated kitchen. Each model gets 50 episodes on each of ten tasks. The robot must press a submit button when the task is complete.",
+    "org": "Nanyang Technological University",
+    "released": "2026-10-07",
+    "links": {
+      "paper": "https://arxiv.org/abs/2610.10388",
+      "site": "https://declare-lab.github.io/RoboQuest/",
+      "repo": "https://github.com/declare-lab/RoboQuest",
+      "dataset": "https://huggingface.co/datasets/declare-lab/RoboQuest",
+      "leaderboard": "https://declare-lab.github.io/RoboQuest/#leaderboard"
+    },
+    "access": "public",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Episode success rate",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2610.10388v2#S3",
+      "https://arxiv.org/html/2610.10388v2#S4.SS1.SSS0.Px2",
+      "https://arxiv.org/html/2610.10388v2#S4.T3",
+      "https://arxiv.org/html/2610.10388v2#A2.T7",
+      "https://arxiv.org/html/2610.10388v2#A6.T11",
+      "https://arxiv.org/html/2610.10388v2#A7.T14",
+      "https://declare-lab.github.io/RoboQuest/assets/results.json",
+      "https://github.com/declare-lab/RoboQuest/tree/main/results/eval50",
+      "https://arxiv.org/abs/2610.10388",
+      "https://declare-lab.github.io/RoboQuest/",
+      "https://github.com/declare-lab/RoboQuest",
+      "https://huggingface.co/datasets/declare-lab/RoboQuest",
+      "https://declare-lab.github.io/RoboQuest/#leaderboard"
+    ],
+    "note": "The authors adapted Inspect Robots for RoboQuest. Each model sees three camera images and the robot state at each decision. Episodes allow up to 200 decisions. The revised paper and project page add Gemini 4 Argon to the five models in the repository. The Hugging Face release contains training demonstrations.",
+    "added": "2026-12-21",
+    "envId": "robocasa",
+    "gymScope": "built-on",
+    "referenceHarness": {
+      "id": "roboquest-inspect-robots",
+      "source": "https://arxiv.org/html/2610.10388v2#S4.SS1.SSS0.Px2"
+    },
+    "measures": [
+      {
+        "id": "mean-progress",
+        "name": "Mean progress",
+        "kind": "metric",
+        "note": "Average partial credit across all 500 episodes, expressed as a percentage."
+      }
+    ]
+  },
+  {
     "id": "roborewardbench",
     "name": "RoboRewardBench",
     "aliases": [
@@ -340359,6 +340545,47 @@
     ]
   },
   {
+    "id": "suc-benchmark",
+    "name": "SUC Benchmark",
+    "category": "knowledge-qa",
+    "subcategory": "knowledge-reasoning",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Seven tasks test whether a language model can read the structure of Wikipedia tables. Models locate cells, retrieve rows and columns, identify table boundaries, count rows and columns, and detect merged cells.",
+    "org": "National University of Singapore, Microsoft and the University of Hong Kong",
+    "released": "2023-05-22",
+    "links": {
+      "paper": "https://arxiv.org/abs/2305.13062",
+      "repo": "https://github.com/Y-Sui/Table-Meets-LLM",
+      "leaderboard": "https://arxiv.org/pdf/2305.13062v5#page=6"
+    },
+    "access": "public",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Accuracy by task",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/pdf/2305.13062v5#page=4",
+      "https://arxiv.org/pdf/2305.13062v5#page=6",
+      "https://arxiv.org/pdf/2305.13062v5#page=7",
+      "https://arxiv.org/pdf/2305.13062v5#page=11",
+      "https://github.com/Y-Sui/Table-Meets-LLM#suc-benchmark",
+      "https://arxiv.org/pdf/2305.13062v1",
+      "https://api.openalex.org/works/https://doi.org/10.1145/3616855.3635752",
+      "https://arxiv.org/abs/2305.13062",
+      "https://github.com/Y-Sui/Table-Meets-LLM"
+    ],
+    "note": "The authors compare text-davinci-003 and GPT-4 across five table formats. They report 1,500 tables per task setting and a random sample of 300 per task for GPT-4. Table 3 gives one overall accuracy of 65.43%. The caption and starred row describe the prompt differently.",
+    "added": "2026-12-21",
+    "aliases": [
+      "SUC",
+      "Structural Understanding Capabilities",
+      "Structured Understanding Capabilities",
+      "Table Meets LLM"
+    ]
+  },
+  {
     "id": "success-detection-google",
     "name": "Success detection (Google DeepMind)",
     "aliases": [
@@ -358809,6 +359036,50 @@
     ],
     "added": "2026-12-11",
     "note": "Among 27 published entries in the Almanac, Flan-T5-xxl+8bit had the highest overall score (66.1%). On “W/ Distractor Negation”, T5-xxl+8bit scored 99.8% and Flan-T5-xxl+8bit scored 6.2%."
+  },
+  {
+    "id": "tholos-bench",
+    "name": "Tholos-Bench",
+    "category": "tool-use",
+    "subcategory": "tools-assistants",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "A small local model manages a shared workspace with tables, notes and tasks. Each of 160 scenarios checks the final workspace and the actions the model took. A scenario passes only if every check succeeds.",
+    "org": "Eschatia Labs",
+    "released": "2026-10-01",
+    "links": {
+      "site": "https://eschatialabs.com/benchmarks/tholos-bench/",
+      "repo": "https://github.com/mertkayacs/tholos",
+      "dataset": "https://huggingface.co/datasets/eschatialabs/tholos-bench",
+      "leaderboard": "https://eschatialabs.com/benchmarks/tholos-bench/#results-title"
+    },
+    "access": "public",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Scenarios passed out of 160",
+    "confidence": "verified",
+    "evidence": [
+      "https://eschatialabs.com/benchmarks/tholos-bench/#results-title",
+      "https://github.com/mertkayacs/tholos#tholos-2b-results",
+      "https://huggingface.co/datasets/eschatialabs/tholos-bench#results",
+      "https://huggingface.co/datasets/eschatialabs/tholos-bench#scoring",
+      "https://huggingface.co/datasets/eschatialabs/tholos-bench#limits",
+      "https://huggingface.co/eschatialabs/Tholos-2B",
+      "https://eschatialabs.com/benchmarks/tholos-bench/",
+      "https://github.com/mertkayacs/tholos",
+      "https://huggingface.co/datasets/eschatialabs/tholos-bench"
+    ],
+    "note": "The authors ran six models on one Kaggle T4 with llama.cpp, Q4_K_M weights and JSON schema decoding. Only Tholos-2B trained on this tool format. Two CPU comparisons use different decoding setups. The authors give no score for a model that returned empty replies.",
+    "added": "2026-12-21",
+    "measures": [
+      {
+        "id": "hidden-instructions",
+        "name": "Hidden instructions",
+        "kind": "part",
+        "note": "Scenarios passed out of 12 that include instructions the agent should ignore."
+      }
+    ]
   },
   {
     "id": "threadmed-qa",

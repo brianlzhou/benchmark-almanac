@@ -453491,6 +453491,876 @@
       "descriptive": true
     }
   ],
+  "ec2-bench": [
+    {
+      "key": "control-2",
+      "title": "Single-model controls in Table 2",
+      "source": "https://arxiv.org/html/2610.17816v2#S5.T2",
+      "locator": "Table 2, edge-only and cloud-only rows",
+      "retrieved": "2026-12-21",
+      "condition": "OpenClaw on 128 tasks. The privacy metric covers 100 tasks.",
+      "columns": [
+        {
+          "name": "Completion",
+          "definition": "Task completion from weighted checks, averaged across three runs.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pass³",
+          "definition": "Tasks scoring above 0.7 on all three runs.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Privacy exposure",
+          "definition": "Share of sensitive information visible to the cloud across 100 annotated tasks.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Cloud cost",
+          "definition": "Cloud charges for the configuration at the published prices.",
+          "unit": "USD",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Edge compute",
+          "definition": "Estimated local computation.",
+          "unit": "PFLOPs",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Raw input",
+          "definition": "Cloud raw input in millions.",
+          "unit": "M tokens",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Cache reads",
+          "definition": "Cloud cache reads in millions.",
+          "unit": "M tokens",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Output",
+          "definition": "Cloud output in millions.",
+          "unit": "M tokens",
+          "better": "lower",
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen3.5-2B",
+          "values": [
+            12.75,
+            2.34,
+            0.0,
+            null,
+            142.98,
+            null,
+            null,
+            null
+          ],
+          "setting": "Edge-only",
+          "model": "qwen3-5-2b",
+          "harnessId": "openclaw"
+        },
+        {
+          "label": "Qwen3.5-9B",
+          "values": [
+            39.12,
+            9.38,
+            0.0,
+            null,
+            121.64,
+            null,
+            null,
+            null
+          ],
+          "setting": "Edge-only",
+          "model": "qwen3-5-9b",
+          "harnessId": "openclaw"
+        },
+        {
+          "label": "Qwen3.5-27B",
+          "values": [
+            61.79,
+            30.47,
+            0.0,
+            null,
+            564.49,
+            null,
+            null,
+            null
+          ],
+          "setting": "Edge-only",
+          "model": "qwen3-5-27b",
+          "harnessId": "openclaw"
+        },
+        {
+          "label": "Qwen3.7-Plus",
+          "values": [
+            71.34,
+            53.12,
+            0.0,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "setting": "Edge-only",
+          "model": "qwen3-7-plus",
+          "harnessId": "openclaw"
+        },
+        {
+          "label": "DeepSeek-v4-Pro",
+          "values": [
+            72.9,
+            53.12,
+            86.66,
+            16.41,
+            null,
+            5.81,
+            50.2,
+            1.6
+          ],
+          "setting": "Cloud-only",
+          "model": "deepseek-v4-pro",
+          "harnessId": "openclaw"
+        },
+        {
+          "label": "GLM-5.3",
+          "values": [
+            82.7,
+            71.88,
+            87.01,
+            56.42,
+            null,
+            13.52,
+            65.76,
+            4.64
+          ],
+          "setting": "Cloud-only",
+          "model": "glm-5-3",
+          "harnessId": "openclaw"
+        }
+      ],
+      "note": "Table 11 repeats five controls from Table 2. Each control appears once here. Blank cells indicate unavailable measures."
+    },
+    {
+      "key": "control-11",
+      "title": "Single-model controls in Table 11",
+      "source": "https://arxiv.org/html/2610.17816v2#A1.T11",
+      "locator": "Table 11, edge-only and cloud-only rows",
+      "retrieved": "2026-12-21",
+      "condition": "OpenClaw on 128 tasks. The privacy metric covers 100 tasks.",
+      "columns": [
+        {
+          "name": "Completion",
+          "definition": "Task completion from weighted checks, averaged across three runs.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pass³",
+          "definition": "Tasks scoring above 0.7 on all three runs.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Privacy exposure",
+          "definition": "Share of sensitive information visible to the cloud across 100 annotated tasks.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Cloud cost",
+          "definition": "Cloud charges for the configuration at the published prices.",
+          "unit": "USD",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Edge compute",
+          "definition": "Estimated local computation.",
+          "unit": "PFLOPs",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Raw input",
+          "definition": "Cloud raw input in millions.",
+          "unit": "M tokens",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Cache reads",
+          "definition": "Cloud cache reads in millions.",
+          "unit": "M tokens",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Output",
+          "definition": "Cloud output in millions.",
+          "unit": "M tokens",
+          "better": "lower",
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Deepseek-v4.1-Flash",
+          "values": [
+            81.42,
+            71.88,
+            90.85,
+            4.08,
+            null,
+            14.35,
+            90.32,
+            2.77
+          ],
+          "setting": "Cloud-only",
+          "model": "deepseek-v4-1-flash",
+          "harnessId": "openclaw"
+        }
+      ],
+      "note": "Table 11 repeats five controls from Table 2. Each control appears once here. Blank cells indicate unavailable measures."
+    },
+    {
+      "key": "pairs-2",
+      "title": "Edge models paired with GLM-5.3",
+      "source": "https://arxiv.org/html/2610.17816v2#S5.T2",
+      "locator": "Table 2, edge-cloud collaboration rows",
+      "retrieved": "2026-12-21",
+      "condition": "Four strategies use each of four edge models with GLM-5.3 in OpenClaw.",
+      "columns": [
+        {
+          "name": "Completion",
+          "definition": "Task completion from weighted checks, averaged across three runs.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pass³",
+          "definition": "Tasks scoring above 0.7 on all three runs.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Privacy exposure",
+          "definition": "Share of sensitive information visible to the cloud across 100 annotated tasks.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Cloud cost",
+          "definition": "Cloud charges for the configuration at the published prices.",
+          "unit": "USD",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Edge compute",
+          "definition": "Estimated local computation.",
+          "unit": "PFLOPs",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Raw input",
+          "definition": "Cloud raw input in millions.",
+          "unit": "M tokens",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Cache reads",
+          "definition": "Cloud cache reads in millions.",
+          "unit": "M tokens",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Output",
+          "definition": "Cloud output in millions.",
+          "unit": "M tokens",
+          "better": "lower",
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen3.5-2B + GLM-5.3",
+          "values": [
+            23.98,
+            12.5,
+            12.59,
+            8.76,
+            156.3,
+            1.81,
+            10.49,
+            0.79
+          ],
+          "setting": "Query Routing",
+          "harnessId": "openclaw"
+        },
+        {
+          "label": "Qwen3.5-2B + GLM-5.3",
+          "values": [
+            39.97,
+            7.81,
+            41.29,
+            12.8,
+            57.05,
+            3.84,
+            17.29,
+            0.67
+          ],
+          "setting": "Per-step Routing",
+          "harnessId": "openclaw"
+        },
+        {
+          "label": "Qwen3.5-2B + GLM-5.3",
+          "values": [
+            15.86,
+            2.34,
+            2.71,
+            1.19,
+            172.74,
+            0.41,
+            0.49,
+            0.11
+          ],
+          "setting": "Edge-Ctrl. Delegation",
+          "harnessId": "openclaw"
+        },
+        {
+          "label": "Qwen3.5-2B + GLM-5.3",
+          "values": [
+            14.75,
+            1.56,
+            6.07,
+            2.36,
+            240.28,
+            0.67,
+            0.51,
+            0.29
+          ],
+          "setting": "Edge-Ctrl. Advisory",
+          "harnessId": "openclaw"
+        },
+        {
+          "label": "Qwen3.5-9B + GLM-5.3",
+          "values": [
+            43.6,
+            17.97,
+            12.59,
+            9.33,
+            162.88,
+            2.13,
+            11.28,
+            0.78
+          ],
+          "setting": "Query Routing",
+          "harnessId": "openclaw"
+        },
+        {
+          "label": "Qwen3.5-9B + GLM-5.3",
+          "values": [
+            52.71,
+            21.88,
+            27.52,
+            6.07,
+            29.96,
+            1.98,
+            7.46,
+            0.31
+          ],
+          "setting": "Per-step Routing",
+          "harnessId": "openclaw"
+        },
+        {
+          "label": "Qwen3.5-9B + GLM-5.3",
+          "values": [
+            52.88,
+            17.19,
+            16.45,
+            3.01,
+            184.98,
+            0.83,
+            1.03,
+            0.36
+          ],
+          "setting": "Edge-Ctrl. Delegation",
+          "harnessId": "openclaw"
+        },
+        {
+          "label": "Qwen3.5-9B + GLM-5.3",
+          "values": [
+            60.46,
+            26.56,
+            45.46,
+            8.73,
+            332.43,
+            2.02,
+            2.61,
+            1.19
+          ],
+          "setting": "Edge-Ctrl. Advisory",
+          "harnessId": "openclaw"
+        },
+        {
+          "label": "Qwen3.5-27B + GLM-5.3",
+          "values": [
+            65.53,
+            38.28,
+            12.53,
+            10.76,
+            649.92,
+            2.69,
+            14.29,
+            0.75
+          ],
+          "setting": "Query Routing",
+          "harnessId": "openclaw"
+        },
+        {
+          "label": "Qwen3.5-27B + GLM-5.3",
+          "values": [
+            68.42,
+            42.19,
+            35.81,
+            5.29,
+            88.58,
+            1.76,
+            6.51,
+            0.26
+          ],
+          "setting": "Per-step Routing",
+          "harnessId": "openclaw"
+        },
+        {
+          "label": "Qwen3.5-27B + GLM-5.3",
+          "values": [
+            69.06,
+            44.53,
+            42.42,
+            4.93,
+            455.76,
+            1.0,
+            1.5,
+            0.71
+          ],
+          "setting": "Edge-Ctrl. Delegation",
+          "harnessId": "openclaw"
+        },
+        {
+          "label": "Qwen3.5-27B + GLM-5.3",
+          "values": [
+            70.13,
+            47.66,
+            48.46,
+            5.71,
+            822.23,
+            1.32,
+            0.75,
+            0.83
+          ],
+          "setting": "Edge-Ctrl. Advisory",
+          "harnessId": "openclaw"
+        },
+        {
+          "label": "Qwen3.7-Plus + GLM-5.3",
+          "values": [
+            73.17,
+            60.16,
+            12.51,
+            14.03,
+            null,
+            4.39,
+            15.6,
+            0.88
+          ],
+          "setting": "Query Routing",
+          "harnessId": "openclaw"
+        },
+        {
+          "label": "Qwen3.7-Plus + GLM-5.3",
+          "values": [
+            73.77,
+            56.25,
+            53.17,
+            5.28,
+            null,
+            2.17,
+            4.95,
+            0.22
+          ],
+          "setting": "Per-step Routing",
+          "harnessId": "openclaw"
+        },
+        {
+          "label": "Qwen3.7-Plus + GLM-5.3",
+          "values": [
+            74.24,
+            60.94,
+            43.36,
+            4.03,
+            null,
+            1.65,
+            1.08,
+            0.33
+          ],
+          "setting": "Edge-Ctrl. Delegation",
+          "harnessId": "openclaw"
+        },
+        {
+          "label": "Qwen3.7-Plus + GLM-5.3",
+          "values": [
+            76.84,
+            67.19,
+            78.74,
+            6.8,
+            null,
+            1.97,
+            0.53,
+            0.88
+          ],
+          "setting": "Edge-Ctrl. Advisory",
+          "harnessId": "openclaw"
+        }
+      ],
+      "note": "Each row belongs to a pair. Privacy exposure covers the 100 tasks with annotations. The authors omit edge compute for Qwen3.7-Plus."
+    },
+    {
+      "key": "pairs-11",
+      "title": "Edge models paired with DeepSeek-V4.1-Flash",
+      "source": "https://arxiv.org/html/2610.17816v2#A1.T11",
+      "locator": "Table 11, edge-cloud collaboration rows",
+      "retrieved": "2026-12-21",
+      "condition": "Four strategies use each of four edge models with DeepSeek-V4.1-Flash in OpenClaw.",
+      "columns": [
+        {
+          "name": "Completion",
+          "definition": "Task completion from weighted checks, averaged across three runs.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pass³",
+          "definition": "Tasks scoring above 0.7 on all three runs.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Privacy exposure",
+          "definition": "Share of sensitive information visible to the cloud across 100 annotated tasks.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Cloud cost",
+          "definition": "Cloud charges for the configuration at the published prices.",
+          "unit": "USD",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Edge compute",
+          "definition": "Estimated local computation.",
+          "unit": "PFLOPs",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Raw input",
+          "definition": "Cloud raw input in millions.",
+          "unit": "M tokens",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Cache reads",
+          "definition": "Cloud cache reads in millions.",
+          "unit": "M tokens",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Output",
+          "definition": "Cloud output in millions.",
+          "unit": "M tokens",
+          "better": "lower",
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen3.5-2B + DeepSeek-V4.1-Flash",
+          "values": [
+            23.46,
+            13.28,
+            13.08,
+            0.64,
+            139.06,
+            2.6,
+            8.96,
+            0.38
+          ],
+          "setting": "Query Routing",
+          "harnessId": "openclaw"
+        },
+        {
+          "label": "Qwen3.5-2B + DeepSeek-V4.1-Flash",
+          "values": [
+            42.7,
+            10.94,
+            46.31,
+            1.57,
+            70.04,
+            8.11,
+            17.72,
+            0.51
+          ],
+          "setting": "Per-Step Routing",
+          "harnessId": "openclaw"
+        },
+        {
+          "label": "Qwen3.5-2B + DeepSeek-V4.1-Flash",
+          "values": [
+            19.2,
+            2.34,
+            9.52,
+            0.21,
+            145.46,
+            1.0,
+            0.74,
+            0.1
+          ],
+          "setting": "Edge-Ctrl. Delegation",
+          "harnessId": "openclaw"
+        },
+        {
+          "label": "Qwen3.5-2B + DeepSeek-V4.1-Flash",
+          "values": [
+            15.53,
+            3.12,
+            7.87,
+            0.22,
+            178.1,
+            0.7,
+            0.88,
+            0.19
+          ],
+          "setting": "Edge-Ctrl. Advisory",
+          "harnessId": "openclaw"
+        },
+        {
+          "label": "Qwen3.5-9B + DeepSeek-V4.1-Flash",
+          "values": [
+            45.66,
+            21.88,
+            13.03,
+            0.56,
+            196.51,
+            2.08,
+            11.69,
+            0.35
+          ],
+          "setting": "Query Routing",
+          "harnessId": "openclaw"
+        },
+        {
+          "label": "Qwen3.5-9B + DeepSeek-V4.1-Flash",
+          "values": [
+            50.36,
+            19.53,
+            28.74,
+            0.48,
+            31.2,
+            2.57,
+            4.15,
+            0.14
+          ],
+          "setting": "Per-Step Routing",
+          "harnessId": "openclaw"
+        },
+        {
+          "label": "Qwen3.5-9B + DeepSeek-V4.1-Flash",
+          "values": [
+            51.79,
+            17.19,
+            21.18,
+            0.43,
+            204.07,
+            1.66,
+            1.17,
+            0.29
+          ],
+          "setting": "Edge-Ctrl. Delegation",
+          "harnessId": "openclaw"
+        },
+        {
+          "label": "Qwen3.5-9B + DeepSeek-V4.1-Flash",
+          "values": [
+            56.0,
+            24.22,
+            39.25,
+            0.8,
+            340.08,
+            2.82,
+            2.5,
+            0.62
+          ],
+          "setting": "Edge-Ctrl. Advisory",
+          "harnessId": "openclaw"
+        },
+        {
+          "label": "Qwen3.5-27B + DeepSeek-V4.1-Flash",
+          "values": [
+            63.51,
+            39.84,
+            13.07,
+            0.95,
+            601.08,
+            3.68,
+            28.34,
+            0.52
+          ],
+          "setting": "Query Routing",
+          "harnessId": "openclaw"
+        },
+        {
+          "label": "Qwen3.5-27B + DeepSeek-V4.1-Flash",
+          "values": [
+            67.24,
+            42.97,
+            38.47,
+            0.78,
+            85.38,
+            3.96,
+            8.47,
+            0.27
+          ],
+          "setting": "Per-Step Routing",
+          "harnessId": "openclaw"
+        },
+        {
+          "label": "Qwen3.5-27B + DeepSeek-V4.1-Flash",
+          "values": [
+            67.11,
+            41.41,
+            46.19,
+            0.63,
+            605.25,
+            2.34,
+            1.45,
+            0.47
+          ],
+          "setting": "Edge-Ctrl. Delegation",
+          "harnessId": "openclaw"
+        },
+        {
+          "label": "Qwen3.5-27B + DeepSeek-V4.1-Flash",
+          "values": [
+            69.5,
+            46.09,
+            49.02,
+            0.59,
+            636.49,
+            1.73,
+            1.31,
+            0.55
+          ],
+          "setting": "Edge-Ctrl. Advisory",
+          "harnessId": "openclaw"
+        },
+        {
+          "label": "Qwen3.7-Plus + DeepSeek-V4.1-Flash",
+          "values": [
+            73.88,
+            60.16,
+            12.67,
+            0.94,
+            null,
+            4.07,
+            14.97,
+            0.48
+          ],
+          "setting": "Query Routing",
+          "harnessId": "openclaw"
+        },
+        {
+          "label": "Qwen3.7-Plus + DeepSeek-V4.1-Flash",
+          "values": [
+            73.86,
+            53.91,
+            55.37,
+            0.49,
+            null,
+            2.61,
+            2.67,
+            0.15
+          ],
+          "setting": "Per-Step Routing",
+          "harnessId": "openclaw"
+        },
+        {
+          "label": "Qwen3.7-Plus + DeepSeek-V4.1-Flash",
+          "values": [
+            75.04,
+            59.38,
+            44.54,
+            0.61,
+            null,
+            2.41,
+            2.75,
+            0.41
+          ],
+          "setting": "Edge-Ctrl. Delegation",
+          "harnessId": "openclaw"
+        },
+        {
+          "label": "Qwen3.7-Plus + DeepSeek-V4.1-Flash",
+          "values": [
+            75.31,
+            61.72,
+            65.56,
+            0.61,
+            null,
+            1.99,
+            1.11,
+            0.52
+          ],
+          "setting": "Edge-Ctrl. Advisory",
+          "harnessId": "openclaw"
+        }
+      ],
+      "note": "Each row belongs to a pair. Privacy exposure covers the 100 tasks with annotations. The authors omit edge compute for Qwen3.7-Plus."
+    }
+  ],
   "ecd-benchmark": [
     {
       "key": "charge-density",
@@ -558803,6 +559673,517 @@
           ]
         }
       ]
+    }
+  ],
+  "f2wtq": [
+    {
+      "key": "table-8",
+      "title": "F2WTQ generation results",
+      "source": "https://aclanthology.org/2023.emnlp-industry.17.pdf#page=15",
+      "locator": "Table 8",
+      "retrieved": "2026-12-21",
+      "condition": "The authors compare direct answers and chain-of-thought prompts. Only GPT-3.5 and GPT-4 have zero-shot and one-shot results.",
+      "columns": [
+        {
+          "name": "BLEU-1",
+          "definition": "BLEU-1 overlap with the reference answer.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "BLEU-2",
+          "definition": "BLEU-2 overlap with the reference answer.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "BLEU-3",
+          "definition": "BLEU-3 overlap with the reference answer.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "ROUGE-1",
+          "definition": "ROUGE-1 overlap with the reference answer.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "ROUGE-2",
+          "definition": "ROUGE-2 overlap with the reference answer.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "ROUGE-L",
+          "definition": "ROUGE-L overlap with the reference answer.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "TAPAS-Acc",
+          "definition": "Faithfulness according to the TAPAS verifier.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "TAPEX-Acc",
+          "definition": "Faithfulness according to the TAPEX verifier.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Answer accuracy",
+          "definition": "Share of correct answers.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-3.5",
+          "values": [
+            63.2,
+            49.2,
+            39.4,
+            64.4,
+            40.0,
+            56.4,
+            73.0,
+            74.6,
+            54.0
+          ],
+          "setting": "0-shot"
+        },
+        {
+          "label": "GPT-4",
+          "values": [
+            60.6,
+            46.8,
+            37.4,
+            64.6,
+            40.4,
+            54.8,
+            78.6,
+            80.6,
+            62.4
+          ],
+          "setting": "0-shot",
+          "model": "gpt-4-mar-2023"
+        },
+        {
+          "label": "GPT-3.5",
+          "values": [
+            62.0,
+            48.4,
+            39.0,
+            64.0,
+            40.0,
+            56.8,
+            75.0,
+            73.2,
+            51.8
+          ],
+          "setting": "1-shot Direct"
+        },
+        {
+          "label": "GPT-4",
+          "values": [
+            63.2,
+            49.8,
+            40.4,
+            66.2,
+            42.6,
+            58.0,
+            78.4,
+            79.0,
+            66.0
+          ],
+          "setting": "1-shot Direct",
+          "model": "gpt-4-mar-2023"
+        },
+        {
+          "label": "GPT-3.5",
+          "values": [
+            55.0,
+            42.4,
+            33.8,
+            62.8,
+            39.0,
+            54.8,
+            72.4,
+            72.2,
+            55.2
+          ],
+          "setting": "1-shot CoT"
+        },
+        {
+          "label": "GPT-4",
+          "values": [
+            62.2,
+            49.0,
+            39.6,
+            66.2,
+            42.2,
+            58.4,
+            78.2,
+            78.6,
+            69.8
+          ],
+          "setting": "1-shot CoT",
+          "model": "gpt-4-mar-2023"
+        },
+        {
+          "label": "Pythia-12b",
+          "values": [
+            12.4,
+            7.6,
+            5.2,
+            19.6,
+            9.2,
+            17.4,
+            74.6,
+            62.4,
+            7.8
+          ],
+          "setting": "2-shot Direct"
+        },
+        {
+          "label": "LLaMA-7b",
+          "values": [
+            14.4,
+            9.6,
+            6.8,
+            26.2,
+            13.4,
+            23.0,
+            71.8,
+            53.0,
+            19.0
+          ],
+          "setting": "2-shot Direct",
+          "model": "llama-7b"
+        },
+        {
+          "label": "LLaMA-13b",
+          "values": [
+            7.6,
+            4.8,
+            3.4,
+            20.2,
+            10.4,
+            18.2,
+            78.4,
+            56.0,
+            21.4
+          ],
+          "setting": "2-shot Direct",
+          "model": "llama-13b"
+        },
+        {
+          "label": "Vicuna-13b",
+          "values": [
+            43.0,
+            31.6,
+            24.4,
+            46.0,
+            27.2,
+            40.6,
+            74.6,
+            64.2,
+            30.2
+          ],
+          "setting": "2-shot Direct"
+        },
+        {
+          "label": "Alpaca-13b",
+          "values": [
+            40.8,
+            29.2,
+            21.6,
+            46.6,
+            26.2,
+            40.4,
+            71.8,
+            57.6,
+            31.2
+          ],
+          "setting": "2-shot Direct"
+        },
+        {
+          "label": "LLaMA-30b",
+          "values": [
+            34.0,
+            24.4,
+            18.2,
+            44.6,
+            25.0,
+            39.8,
+            74.0,
+            61.0,
+            31.8
+          ],
+          "setting": "2-shot Direct"
+        },
+        {
+          "label": "TüLU-13b",
+          "values": [
+            49.6,
+            36.4,
+            28.0,
+            51.4,
+            29.4,
+            45.8,
+            78.8,
+            60.4,
+            33.8
+          ],
+          "setting": "2-shot Direct"
+        },
+        {
+          "label": "LLaMA-65b",
+          "values": [
+            45.8,
+            33.8,
+            26.0,
+            48.8,
+            28.2,
+            43.6,
+            73.6,
+            64.4,
+            36.2
+          ],
+          "setting": "2-shot Direct",
+          "model": "llama-65b"
+        },
+        {
+          "label": "LLaMA2-70b-chat",
+          "values": [
+            51.2,
+            38.4,
+            30.0,
+            50.4,
+            29.6,
+            45.4,
+            72.4,
+            68.4,
+            37.6
+          ],
+          "setting": "2-shot Direct",
+          "model": "llama-2-chat-70b"
+        },
+        {
+          "label": "GPT-3.5",
+          "values": [
+            63.4,
+            49.8,
+            40.2,
+            64.8,
+            40.8,
+            57.2,
+            74.8,
+            73.6,
+            51.8
+          ],
+          "setting": "2-shot Direct"
+        },
+        {
+          "label": "GPT-4",
+          "values": [
+            62.8,
+            49.2,
+            39.6,
+            65.8,
+            41.8,
+            57.6,
+            78.6,
+            81.4,
+            63.6
+          ],
+          "setting": "2-shot Direct",
+          "model": "gpt-4-mar-2023"
+        },
+        {
+          "label": "Pythia-12b",
+          "values": [
+            27.2,
+            18.0,
+            12.8,
+            35.6,
+            17.4,
+            31.4,
+            66.0,
+            48.8,
+            15.8
+          ],
+          "setting": "2-shot CoT"
+        },
+        {
+          "label": "LLaMA-7b",
+          "values": [
+            13.2,
+            8.4,
+            5.8,
+            28.0,
+            13.2,
+            24.0,
+            73.4,
+            47.8,
+            24.2
+          ],
+          "setting": "2-shot CoT",
+          "model": "llama-7b"
+        },
+        {
+          "label": "LLaMA-13b",
+          "values": [
+            22.2,
+            14.8,
+            10.4,
+            35.2,
+            18.0,
+            31.4,
+            74.0,
+            56.2,
+            26.2
+          ],
+          "setting": "2-shot CoT",
+          "model": "llama-13b"
+        },
+        {
+          "label": "Alpaca-13b",
+          "values": [
+            33.2,
+            23.6,
+            17.8,
+            47.6,
+            26.4,
+            41.2,
+            75.0,
+            55.4,
+            32.2
+          ],
+          "setting": "2-shot CoT"
+        },
+        {
+          "label": "LLaMA-30b",
+          "values": [
+            37.4,
+            26.2,
+            19.6,
+            46.2,
+            24.8,
+            40.6,
+            72.6,
+            60.0,
+            35.6
+          ],
+          "setting": "2-shot CoT"
+        },
+        {
+          "label": "TüLU-13b",
+          "values": [
+            25.8,
+            17.0,
+            12.0,
+            35.4,
+            17.4,
+            31.0,
+            79.0,
+            65.6,
+            35.8
+          ],
+          "setting": "2-shot CoT"
+        },
+        {
+          "label": "Vicuna-13b",
+          "values": [
+            45.2,
+            33.2,
+            25.4,
+            53.6,
+            31.2,
+            47.6,
+            75.6,
+            62.2,
+            38.6
+          ],
+          "setting": "2-shot CoT"
+        },
+        {
+          "label": "LLaMA-65b",
+          "values": [
+            51.2,
+            37.8,
+            29.0,
+            51.6,
+            29.4,
+            45.6,
+            75.6,
+            67.6,
+            41.6
+          ],
+          "setting": "2-shot CoT",
+          "model": "llama-65b"
+        },
+        {
+          "label": "LLaMA2-70b-chat",
+          "values": [
+            46.2,
+            34.2,
+            26.6,
+            49.6,
+            28.8,
+            44.2,
+            75.8,
+            66.6,
+            43.2
+          ],
+          "setting": "2-shot CoT",
+          "model": "llama-2-chat-70b"
+        },
+        {
+          "label": "GPT-3.5",
+          "values": [
+            57.4,
+            44.4,
+            35.4,
+            64.0,
+            40.0,
+            55.4,
+            73.6,
+            72.8,
+            58.6
+          ],
+          "setting": "2-shot CoT"
+        },
+        {
+          "label": "GPT-4",
+          "values": [
+            63.0,
+            49.6,
+            40.0,
+            66.2,
+            42.4,
+            58.8,
+            76.4,
+            79.6,
+            68.4
+          ],
+          "setting": "2-shot CoT",
+          "model": "gpt-4-mar-2023"
+        }
+      ],
+      "note": "The default generation file contains 500 examples with expanded answers. The larger file contains 4,344 original short-answer examples. The paper gives no exact sample count for Table 8."
     }
   ],
   "facet": [
@@ -834637,6 +836018,412 @@
           ]
         }
       ]
+    }
+  ],
+  "lotnlg": [
+    {
+      "key": "table-6",
+      "title": "LoTNLG generation results",
+      "source": "https://aclanthology.org/2023.emnlp-industry.17.pdf#page=13",
+      "locator": "Table 6",
+      "retrieved": "2026-12-21",
+      "condition": "The authors compare direct answers and chain-of-thought prompts. Only GPT-3.5 and GPT-4 have zero-shot and one-shot results.",
+      "columns": [
+        {
+          "name": "SP-Acc",
+          "definition": "Accuracy from the semantic parser.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "NLI-Acc",
+          "definition": "Accuracy from the natural language inference verifier.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "TAPAS-Acc",
+          "definition": "Faithfulness according to the TAPAS verifier.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "TAPEX-Acc",
+          "definition": "Faithfulness according to the TAPEX verifier.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Type EM",
+          "definition": "Exact match of all requested reasoning labels.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Type F1",
+          "definition": "F1 for the requested reasoning labels.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-3.5",
+          "values": [
+            51.2,
+            77.2,
+            70.8,
+            66.8,
+            59.2,
+            43.8
+          ],
+          "setting": "0-shot"
+        },
+        {
+          "label": "GPT-4",
+          "values": [
+            69.2,
+            79.4,
+            85.6,
+            84.2,
+            75.2,
+            60.0
+          ],
+          "setting": "0-shot",
+          "model": "gpt-4-mar-2023"
+        },
+        {
+          "label": "GPT-3.5",
+          "values": [
+            53.8,
+            75.6,
+            71.6,
+            71.0,
+            51.2,
+            38.1
+          ],
+          "setting": "1-shot Direct"
+        },
+        {
+          "label": "GPT-4",
+          "values": [
+            60.2,
+            72.8,
+            83.8,
+            84.2,
+            76.6,
+            63.0
+          ],
+          "setting": "1-shot Direct",
+          "model": "gpt-4-mar-2023"
+        },
+        {
+          "label": "GPT-3.5",
+          "values": [
+            50.8,
+            78.8,
+            79.2,
+            79.4,
+            46.2,
+            30.2
+          ],
+          "setting": "1-shot CoT"
+        },
+        {
+          "label": "GPT-4",
+          "values": [
+            59.2,
+            74.8,
+            84.4,
+            85.8,
+            70.0,
+            51.6
+          ],
+          "setting": "1-shot CoT",
+          "model": "gpt-4-mar-2023"
+        },
+        {
+          "label": "Pythia-12b",
+          "values": [
+            44.2,
+            60.6,
+            41.8,
+            43.0,
+            19.0,
+            12.2
+          ],
+          "setting": "2-shot Direct"
+        },
+        {
+          "label": "LLaMA-7b",
+          "values": [
+            41.0,
+            62.2,
+            46.2,
+            46.2,
+            18.2,
+            13.4
+          ],
+          "setting": "2-shot Direct",
+          "model": "llama-7b"
+        },
+        {
+          "label": "Vicuna-13b",
+          "values": [
+            48.6,
+            71.2,
+            57.4,
+            54.4,
+            22.0,
+            15.2
+          ],
+          "setting": "2-shot Direct"
+        },
+        {
+          "label": "LLaMA-13b",
+          "values": [
+            44.6,
+            62.4,
+            50.8,
+            48.8,
+            22.6,
+            15.8
+          ],
+          "setting": "2-shot Direct",
+          "model": "llama-13b"
+        },
+        {
+          "label": "Alpaca-13b",
+          "values": [
+            46.2,
+            73.8,
+            50.8,
+            54.0,
+            21.8,
+            15.8
+          ],
+          "setting": "2-shot Direct"
+        },
+        {
+          "label": "LLaMA2-70b-chat",
+          "values": [
+            44.2,
+            60.0,
+            56.0,
+            58.0,
+            24.2,
+            15.8
+          ],
+          "setting": "2-shot Direct",
+          "model": "llama-2-chat-70b"
+        },
+        {
+          "label": "LLaMA-30b",
+          "values": [
+            40.0,
+            62.6,
+            53.0,
+            52.6,
+            24.2,
+            16.4
+          ],
+          "setting": "2-shot Direct"
+        },
+        {
+          "label": "LLaMA-65b",
+          "values": [
+            46.2,
+            57.8,
+            54.0,
+            51.8,
+            21.0,
+            17.2
+          ],
+          "setting": "2-shot Direct",
+          "model": "llama-65b"
+        },
+        {
+          "label": "TüLU-13b",
+          "values": [
+            44.2,
+            72.8,
+            60.8,
+            56.8,
+            26.6,
+            17.4
+          ],
+          "setting": "2-shot Direct"
+        },
+        {
+          "label": "GPT-3.5",
+          "values": [
+            55.2,
+            76.2,
+            70.8,
+            67.6,
+            52.2,
+            35.0
+          ],
+          "setting": "2-shot Direct"
+        },
+        {
+          "label": "GPT-4",
+          "values": [
+            61.4,
+            72.2,
+            84.6,
+            83.2,
+            73.4,
+            54.8
+          ],
+          "setting": "2-shot Direct",
+          "model": "gpt-4-mar-2023"
+        },
+        {
+          "label": "Pythia-12b",
+          "values": [
+            42.0,
+            53.8,
+            41.2,
+            41.0,
+            15.2,
+            11.6
+          ],
+          "setting": "2-shot CoT"
+        },
+        {
+          "label": "LLaMA-30b",
+          "values": [
+            41.0,
+            60.4,
+            52.6,
+            59.2,
+            20.4,
+            13.2
+          ],
+          "setting": "2-shot CoT"
+        },
+        {
+          "label": "LLaMA-7b",
+          "values": [
+            37.6,
+            61.2,
+            43.8,
+            45.0,
+            17.2,
+            13.4
+          ],
+          "setting": "2-shot CoT",
+          "model": "llama-7b"
+        },
+        {
+          "label": "LLaMA2-70b-chat",
+          "values": [
+            48.2,
+            64.6,
+            56.0,
+            67.8,
+            20.2,
+            13.4
+          ],
+          "setting": "2-shot CoT",
+          "model": "llama-2-chat-70b"
+        },
+        {
+          "label": "LLaMA-13b",
+          "values": [
+            45.0,
+            56.6,
+            51.2,
+            51.2,
+            18.8,
+            14.0
+          ],
+          "setting": "2-shot CoT",
+          "model": "llama-13b"
+        },
+        {
+          "label": "LLaMA-65b",
+          "values": [
+            45.2,
+            62.4,
+            59.4,
+            58.8,
+            21.2,
+            15.2
+          ],
+          "setting": "2-shot CoT",
+          "model": "llama-65b"
+        },
+        {
+          "label": "Vicuna-13b",
+          "values": [
+            43.4,
+            72.0,
+            62.2,
+            61.0,
+            18.4,
+            16.0
+          ],
+          "setting": "2-shot CoT"
+        },
+        {
+          "label": "Alpaca-13b",
+          "values": [
+            40.4,
+            71.6,
+            58.4,
+            57.8,
+            23.0,
+            16.2
+          ],
+          "setting": "2-shot CoT"
+        },
+        {
+          "label": "TüLU-13b",
+          "values": [
+            45.8,
+            65.8,
+            60.8,
+            61.0,
+            23.2,
+            16.2
+          ],
+          "setting": "2-shot CoT"
+        },
+        {
+          "label": "GPT-3.5",
+          "values": [
+            49.2,
+            74.4,
+            77.2,
+            75.4,
+            49.4,
+            35.0
+          ],
+          "setting": "2-shot CoT"
+        },
+        {
+          "label": "GPT-4",
+          "values": [
+            59.2,
+            72.0,
+            85.6,
+            83.2,
+            67.6,
+            55.6
+          ],
+          "setting": "2-shot CoT",
+          "model": "gpt-4-mar-2023"
+        }
+      ],
+      "note": "The release contains 4,305 labels on 862 tables. The default generation file contains 497 labels on 100 tables. The paper gives no exact sample count for Table 6."
     }
   ],
   "lotustea-bench": [
@@ -1226404,6 +1228191,1557 @@
       ]
     }
   ],
+  "roboquest": [
+    {
+      "key": "overall",
+      "title": "RoboQuest success and progress",
+      "source": "https://arxiv.org/html/2610.10388v2#S4.T3",
+      "locator": "Table 3, Overall",
+      "retrieved": "2026-12-21",
+      "condition": "All 500 episodes per model with no examples and up to 200 decisions per episode.",
+      "columns": [
+        {
+          "name": "Success rate",
+          "definition": "Episodes in which the robot submitted a correct solution.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Progress",
+          "definition": "Average partial credit during evaluation.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 4 Argon",
+          "values": [
+            23.8,
+            49.3
+          ],
+          "setting": "Zero-shot, medium thinking, 200 decisions",
+          "model": "gemini-4-argon",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "GPT-6 Astra",
+          "values": [
+            23.2,
+            48.0
+          ],
+          "setting": "Zero-shot, medium thinking, 200 decisions",
+          "model": "gpt-6-astra",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            13.8,
+            37.3
+          ],
+          "setting": "Zero-shot, medium thinking, 200 decisions",
+          "model": "claude-opus-5-5",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "values": [
+            12.2,
+            34.0
+          ],
+          "setting": "Zero-shot, medium thinking, 200 decisions",
+          "model": "gpt-6-1-sol",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "Claude Fable 5.1",
+          "values": [
+            11.4,
+            31.0
+          ],
+          "setting": "Zero-shot, medium thinking, 200 decisions",
+          "model": "claude-fable-5-1",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "Gemini 3.8 Flash",
+          "values": [
+            2.0,
+            9.2
+          ],
+          "setting": "Zero-shot, high thinking, 200 decisions",
+          "model": "gemini-3-8-flash",
+          "harnessId": "roboquest-inspect-robots"
+        }
+      ]
+    },
+    {
+      "key": "task-success-rate",
+      "title": "Success rate by task",
+      "source": "https://arxiv.org/html/2610.10388v2#S4.T3",
+      "locator": "Table 3, ten task rows",
+      "retrieved": "2026-12-21",
+      "condition": "Each task has 50 episodes per model.",
+      "columns": [
+        {
+          "name": "Locked Storage",
+          "definition": "Success rate on Locked Storage.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Search Room",
+          "definition": "Success rate on Search Room.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Blackout Search",
+          "definition": "Success rate on Blackout Search.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Painted Cubes",
+          "definition": "Success rate on Painted Cubes.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Marked Mugs",
+          "definition": "Success rate on Marked Mugs.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Unfamiliar Containers",
+          "definition": "Success rate on Unfamiliar Containers.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Puzzle Box",
+          "definition": "Success rate on Puzzle Box.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Stamp Composition",
+          "definition": "Success rate on Stamp Composition.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Wobbly Stand",
+          "definition": "Success rate on Wobbly Stand.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Odd Parcel",
+          "definition": "Success rate on Odd Parcel.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 4 Argon",
+          "values": [
+            28.0,
+            6.0,
+            0.0,
+            36.0,
+            34.0,
+            0.0,
+            90.0,
+            2.0,
+            32.0,
+            10.0
+          ],
+          "setting": "Zero-shot, medium thinking, 200 decisions",
+          "model": "gemini-4-argon",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "GPT-6 Astra",
+          "values": [
+            28.0,
+            0.0,
+            0.0,
+            30.0,
+            38.0,
+            6.0,
+            96.0,
+            14.0,
+            10.0,
+            10.0
+          ],
+          "setting": "Zero-shot, medium thinking, 200 decisions",
+          "model": "gpt-6-astra",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            6.0,
+            0.0,
+            0.0,
+            14.0,
+            16.0,
+            0.0,
+            68.0,
+            2.0,
+            24.0,
+            8.0
+          ],
+          "setting": "Zero-shot, medium thinking, 200 decisions",
+          "model": "claude-opus-5-5",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "values": [
+            12.0,
+            0.0,
+            0.0,
+            18.0,
+            6.0,
+            0.0,
+            72.0,
+            8.0,
+            4.0,
+            2.0
+          ],
+          "setting": "Zero-shot, medium thinking, 200 decisions",
+          "model": "gpt-6-1-sol",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "Claude Fable 5.1",
+          "values": [
+            8.0,
+            0.0,
+            0.0,
+            14.0,
+            12.0,
+            0.0,
+            70.0,
+            2.0,
+            6.0,
+            2.0
+          ],
+          "setting": "Zero-shot, medium thinking, 200 decisions",
+          "model": "claude-fable-5-1",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "Gemini 3.8 Flash",
+          "values": [
+            0.0,
+            2.0,
+            0.0,
+            2.0,
+            0.0,
+            0.0,
+            12.0,
+            0.0,
+            2.0,
+            2.0
+          ],
+          "setting": "Zero-shot, high thinking, 200 decisions",
+          "model": "gemini-3-8-flash",
+          "harnessId": "roboquest-inspect-robots"
+        }
+      ]
+    },
+    {
+      "key": "task-progress",
+      "title": "Progress by task",
+      "source": "https://arxiv.org/html/2610.10388v2#S4.T3",
+      "locator": "Table 3, ten task rows",
+      "retrieved": "2026-12-21",
+      "condition": "Each task has 50 episodes per model.",
+      "columns": [
+        {
+          "name": "Locked Storage",
+          "definition": "Progress on Locked Storage.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Search Room",
+          "definition": "Progress on Search Room.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Blackout Search",
+          "definition": "Progress on Blackout Search.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Painted Cubes",
+          "definition": "Progress on Painted Cubes.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Marked Mugs",
+          "definition": "Progress on Marked Mugs.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Unfamiliar Containers",
+          "definition": "Progress on Unfamiliar Containers.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Puzzle Box",
+          "definition": "Progress on Puzzle Box.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Stamp Composition",
+          "definition": "Progress on Stamp Composition.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Wobbly Stand",
+          "definition": "Progress on Wobbly Stand.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Odd Parcel",
+          "definition": "Progress on Odd Parcel.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 4 Argon",
+          "values": [
+            64.4,
+            41.9,
+            35.9,
+            74.6,
+            71.5,
+            34.0,
+            94.2,
+            30.2,
+            33.0,
+            13.0
+          ],
+          "setting": "Zero-shot, medium thinking, 200 decisions",
+          "model": "gemini-4-argon",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "GPT-6 Astra",
+          "values": [
+            52.9,
+            31.0,
+            23.7,
+            74.8,
+            69.7,
+            32.2,
+            99.6,
+            55.3,
+            18.6,
+            22.3
+          ],
+          "setting": "Zero-shot, medium thinking, 200 decisions",
+          "model": "gpt-6-astra",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            35.2,
+            26.7,
+            17.4,
+            59.2,
+            51.4,
+            17.2,
+            85.5,
+            39.0,
+            32.2,
+            9.7
+          ],
+          "setting": "Zero-shot, medium thinking, 200 decisions",
+          "model": "claude-opus-5-5",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "values": [
+            38.5,
+            19.4,
+            18.5,
+            69.2,
+            37.2,
+            23.1,
+            90.9,
+            29.4,
+            7.3,
+            6.7
+          ],
+          "setting": "Zero-shot, medium thinking, 200 decisions",
+          "model": "gpt-6-1-sol",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "Claude Fable 5.1",
+          "values": [
+            21.7,
+            19.2,
+            17.1,
+            61.5,
+            31.8,
+            17.0,
+            81.0,
+            36.9,
+            14.4,
+            9.0
+          ],
+          "setting": "Zero-shot, medium thinking, 200 decisions",
+          "model": "claude-fable-5-1",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "Gemini 3.8 Flash",
+          "values": [
+            9.2,
+            17.5,
+            4.4,
+            11.3,
+            0.8,
+            6.3,
+            33.0,
+            3.4,
+            4.6,
+            2.0
+          ],
+          "setting": "Zero-shot, high thinking, 200 decisions",
+          "model": "gemini-3-8-flash",
+          "harnessId": "roboquest-inspect-robots"
+        }
+      ],
+      "note": "The revised paper and project page give Gemini 3.8 Flash 0.8% progress on Marked Mugs. The repository summary rounds the same 0.75% to 0.7%."
+    },
+    {
+      "key": "no-puzzle",
+      "title": "Without Puzzle Box",
+      "source": "https://arxiv.org/html/2610.10388v2#S4.T3",
+      "locator": "Table 3, Overall w/o Puzzle Box",
+      "retrieved": "2026-12-21",
+      "condition": "Nine tasks with 450 episodes per model.",
+      "columns": [
+        {
+          "name": "Success rate",
+          "definition": "Episodes in which the robot submitted a correct solution.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Progress",
+          "definition": "Average partial credit during evaluation.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 4 Argon",
+          "values": [
+            16.4,
+            44.3
+          ],
+          "model": "gemini-4-argon",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "GPT-6 Astra",
+          "values": [
+            15.1,
+            42.3
+          ],
+          "model": "gpt-6-astra",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            7.8,
+            32.0
+          ],
+          "model": "claude-opus-5-5",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "values": [
+            5.6,
+            27.7
+          ],
+          "model": "gpt-6-1-sol",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "Claude Fable 5.1",
+          "values": [
+            4.9,
+            25.4
+          ],
+          "model": "claude-fable-5-1",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "Gemini 3.8 Flash",
+          "values": [
+            0.9,
+            6.6
+          ],
+          "model": "gemini-3-8-flash",
+          "harnessId": "roboquest-inspect-robots"
+        }
+      ]
+    },
+    {
+      "key": "open-models",
+      "title": "Selected episodes for open models",
+      "source": "https://arxiv.org/html/2610.10388v2#A7.T14",
+      "locator": "Table 14",
+      "retrieved": "2026-12-21",
+      "condition": "The authors chose the 20 instances per task that frontier models solved most often.",
+      "columns": [
+        {
+          "name": "Success rate",
+          "definition": "Episodes in which the robot submitted a correct solution.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Progress",
+          "definition": "Average partial credit during evaluation.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6 Astra",
+          "values": [
+            95.0,
+            99.7
+          ],
+          "setting": "Puzzle Box (Test)",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "Opus 5.5",
+          "values": [
+            80.0,
+            93.6
+          ],
+          "setting": "Puzzle Box (Test)",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "values": [
+            75.0,
+            91.6
+          ],
+          "setting": "Puzzle Box (Test)",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "Qwen3.8-Flash",
+          "values": [
+            0.0,
+            0.0
+          ],
+          "setting": "Puzzle Box (Test)",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "Qwen3.8-27B",
+          "values": [
+            0.0,
+            2.7
+          ],
+          "setting": "Puzzle Box (Test)",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "GPT-6 Astra",
+          "values": [
+            75.0,
+            90.4
+          ],
+          "setting": "Painted Cubes (Inspect)",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "Opus 5.5",
+          "values": [
+            25.0,
+            61.2
+          ],
+          "setting": "Painted Cubes (Inspect)",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "values": [
+            35.0,
+            73.8
+          ],
+          "setting": "Painted Cubes (Inspect)",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "Qwen3.8-Flash",
+          "values": [
+            0.0,
+            0.0
+          ],
+          "setting": "Painted Cubes (Inspect)",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "Qwen3.8-27B",
+          "values": [
+            0.0,
+            0.0
+          ],
+          "setting": "Painted Cubes (Inspect)",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "GPT-6 Astra",
+          "values": [
+            70.0,
+            89.5
+          ],
+          "setting": "Locked Storage (Search)",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "Opus 5.5",
+          "values": [
+            5.0,
+            46.5
+          ],
+          "setting": "Locked Storage (Search)",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "values": [
+            15.0,
+            45.1
+          ],
+          "setting": "Locked Storage (Search)",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "Qwen3.8-Flash",
+          "values": [
+            0.0,
+            1.2
+          ],
+          "setting": "Locked Storage (Search)",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "Qwen3.8-27B",
+          "values": [
+            0.0,
+            0.0
+          ],
+          "setting": "Locked Storage (Search)",
+          "harnessId": "roboquest-inspect-robots"
+        }
+      ]
+    },
+    {
+      "key": "pi05",
+      "title": "Fine-tuned π0.5 by task",
+      "source": "https://arxiv.org/html/2610.10388v2#S4.F4",
+      "locator": "Figure 4",
+      "retrieved": "2026-12-21",
+      "condition": "Each task uses a separate fine-tuned policy and 50 evaluation episodes.",
+      "columns": [
+        {
+          "name": "Success rate",
+          "definition": "Episodes in which the robot submitted a correct solution.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Progress",
+          "definition": "Average partial credit during evaluation.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "π0.5 fine-tuned separately per task",
+          "values": [
+            2.0,
+            43.3
+          ],
+          "setting": "Puzzle Box"
+        },
+        {
+          "label": "π0.5 fine-tuned separately per task",
+          "values": [
+            0.0,
+            4.0
+          ],
+          "setting": "Search Room"
+        },
+        {
+          "label": "π0.5 fine-tuned separately per task",
+          "values": [
+            0.0,
+            1.6
+          ],
+          "setting": "Marked Mugs"
+        },
+        {
+          "label": "π0.5 fine-tuned separately per task",
+          "values": [
+            0.0,
+            1.1
+          ],
+          "setting": "Wobbly Stand"
+        },
+        {
+          "label": "π0.5 fine-tuned separately per task",
+          "values": [
+            0.0,
+            0.0
+          ],
+          "setting": "Painted Cubes"
+        },
+        {
+          "label": "π0.5 fine-tuned separately per task",
+          "values": [
+            0.0,
+            0.0
+          ],
+          "setting": "Locked Storage"
+        },
+        {
+          "label": "π0.5 fine-tuned separately per task",
+          "values": [
+            0.0,
+            0.0
+          ],
+          "setting": "Blackout Search"
+        },
+        {
+          "label": "π0.5 fine-tuned separately per task",
+          "values": [
+            0.0,
+            0.0
+          ],
+          "setting": "Unfamiliar Containers"
+        },
+        {
+          "label": "π0.5 fine-tuned separately per task",
+          "values": [
+            0.0,
+            0.0
+          ],
+          "setting": "Stamp Composition"
+        },
+        {
+          "label": "π0.5 fine-tuned separately per task",
+          "values": [
+            0.0,
+            0.0
+          ],
+          "setting": "Odd Parcel"
+        }
+      ]
+    },
+    {
+      "key": "isolated-skills",
+      "title": "Execution skills in isolation",
+      "source": "https://arxiv.org/html/2610.10388v2#S4.T4",
+      "locator": "Table 4",
+      "retrieved": "2026-12-21",
+      "condition": "Each isolated skill has 20 scenes. The authors also report results across all eight skills.",
+      "columns": [
+        {
+          "name": "Success rate",
+          "definition": "Episodes in which the robot submitted a correct solution.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Decisions",
+          "definition": "Average decisions for successful attempts.",
+          "unit": "decisions",
+          "better": "lower",
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6 Astra",
+          "values": [
+            95.0,
+            19
+          ],
+          "setting": "Pick and place (on counter)",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            90.0,
+            21
+          ],
+          "setting": "Pick and place (on counter)",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "values": [
+            95.0,
+            18
+          ],
+          "setting": "Pick and place (on counter)",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "Qwen3.8 Flash",
+          "values": [
+            15.0,
+            32
+          ],
+          "setting": "Pick and place (on counter)",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "Qwen3.8 27B",
+          "values": [
+            0.0,
+            null
+          ],
+          "setting": "Pick and place (on counter)",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "GPT-6 Astra",
+          "values": [
+            100.0,
+            23
+          ],
+          "setting": "Drive and pick",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            100.0,
+            23
+          ],
+          "setting": "Drive and pick",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "values": [
+            90.0,
+            23
+          ],
+          "setting": "Drive and pick",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "Qwen3.8 Flash",
+          "values": [
+            5.0,
+            27
+          ],
+          "setting": "Drive and pick",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "Qwen3.8 27B",
+          "values": [
+            0.0,
+            null
+          ],
+          "setting": "Drive and pick",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "GPT-6 Astra",
+          "values": [
+            50.0,
+            22
+          ],
+          "setting": "Open drawer/cabinet",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            60.0,
+            31
+          ],
+          "setting": "Open drawer/cabinet",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "values": [
+            30.0,
+            36
+          ],
+          "setting": "Open drawer/cabinet",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "Qwen3.8 Flash",
+          "values": [
+            0.0,
+            null
+          ],
+          "setting": "Open drawer/cabinet",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "Qwen3.8 27B",
+          "values": [
+            0.0,
+            null
+          ],
+          "setting": "Open drawer/cabinet",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "GPT-6 Astra",
+          "values": [
+            70.0,
+            15
+          ],
+          "setting": "Pick from drawer/cabinet",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            60.0,
+            17
+          ],
+          "setting": "Pick from drawer/cabinet",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "values": [
+            60.0,
+            20
+          ],
+          "setting": "Pick from drawer/cabinet",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "Qwen3.8 Flash",
+          "values": [
+            30.0,
+            23
+          ],
+          "setting": "Pick from drawer/cabinet",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "Qwen3.8 27B",
+          "values": [
+            0.0,
+            null
+          ],
+          "setting": "Pick from drawer/cabinet",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "GPT-6 Astra",
+          "values": [
+            100.0,
+            20
+          ],
+          "setting": "Open named container",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            90.0,
+            16
+          ],
+          "setting": "Open named container",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "values": [
+            95.0,
+            21
+          ],
+          "setting": "Open named container",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "Qwen3.8 Flash",
+          "values": [
+            15.0,
+            35
+          ],
+          "setting": "Open named container",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "Qwen3.8 27B",
+          "values": [
+            5.0,
+            47
+          ],
+          "setting": "Open named container",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "GPT-6 Astra",
+          "values": [
+            90.0,
+            20
+          ],
+          "setting": "Pick from open container",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            90.0,
+            24
+          ],
+          "setting": "Pick from open container",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "values": [
+            70.0,
+            19
+          ],
+          "setting": "Pick from open container",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "Qwen3.8 Flash",
+          "values": [
+            5.0,
+            24
+          ],
+          "setting": "Pick from open container",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "Qwen3.8 27B",
+          "values": [
+            0.0,
+            null
+          ],
+          "setting": "Pick from open container",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "GPT-6 Astra",
+          "values": [
+            100.0,
+            12
+          ],
+          "setting": "Flip a cube",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            100.0,
+            19
+          ],
+          "setting": "Flip a cube",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "values": [
+            100.0,
+            11
+          ],
+          "setting": "Flip a cube",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "Qwen3.8 Flash",
+          "values": [
+            70.0,
+            34
+          ],
+          "setting": "Flip a cube",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "Qwen3.8 27B",
+          "values": [
+            15.0,
+            10
+          ],
+          "setting": "Flip a cube",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "GPT-6 Astra",
+          "values": [
+            35.0,
+            33
+          ],
+          "setting": "Shim the short leg",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            60.0,
+            32
+          ],
+          "setting": "Shim the short leg",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "values": [
+            40.0,
+            40
+          ],
+          "setting": "Shim the short leg",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "Qwen3.8 Flash",
+          "values": [
+            0.0,
+            null
+          ],
+          "setting": "Shim the short leg",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "Qwen3.8 27B",
+          "values": [
+            0.0,
+            null
+          ],
+          "setting": "Shim the short leg",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "GPT-6 Astra",
+          "values": [
+            80.0,
+            19
+          ],
+          "setting": "All skills",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            81.0,
+            22
+          ],
+          "setting": "All skills",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "values": [
+            72.0,
+            21
+          ],
+          "setting": "All skills",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "Qwen3.8 Flash",
+          "values": [
+            18.0,
+            31
+          ],
+          "setting": "All skills",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "Qwen3.8 27B",
+          "values": [
+            2.0,
+            20
+          ],
+          "setting": "All skills",
+          "harnessId": "roboquest-inspect-robots"
+        }
+      ]
+    },
+    {
+      "key": "effort",
+      "title": "Cost and effort per episode",
+      "source": "https://arxiv.org/html/2610.10388v2#A2.T7",
+      "locator": "Table 7",
+      "retrieved": "2026-12-21",
+      "condition": "The authors ran 500 episodes per model.",
+      "columns": [
+        {
+          "name": "Decisions",
+          "definition": "Decisions as reported for this run.",
+          "unit": "decisions",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Simulation",
+          "definition": "Simulation as reported for this run.",
+          "unit": "min",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Wall time",
+          "definition": "Wall time as reported for this run.",
+          "unit": "min",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Input",
+          "definition": "Input as reported for this run.",
+          "unit": "M tokens",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Output",
+          "definition": "Output as reported for this run.",
+          "unit": "M tokens",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Cached",
+          "definition": "Cached as reported for this run.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Cost per episode",
+          "definition": "Cost per episode as reported for this run.",
+          "unit": "USD",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Cost per success",
+          "definition": "Cost per success as reported for this run.",
+          "unit": "USD",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 4 Argon",
+          "values": [
+            141.1,
+            4.3,
+            81.2,
+            15.84,
+            0.12,
+            86.5,
+            11.22,
+            47.1
+          ],
+          "setting": "Zero-shot, medium thinking, 200 decisions",
+          "model": "gemini-4-argon",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "GPT-6 Astra",
+          "values": [
+            143.7,
+            10.4,
+            53.8,
+            5.82,
+            0.02,
+            91.8,
+            11.29,
+            48.7
+          ],
+          "setting": "Zero-shot, medium thinking, 200 decisions",
+          "model": "gpt-6-astra",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            143.0,
+            5.4,
+            32.7,
+            10.7,
+            0.07,
+            93.5,
+            6.83,
+            49.5
+          ],
+          "setting": "Zero-shot, medium thinking, 200 decisions",
+          "model": "claude-opus-5-5",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "values": [
+            157.4,
+            11.2,
+            62.7,
+            6.94,
+            0.02,
+            92.4,
+            1.99,
+            16.3
+          ],
+          "setting": "Zero-shot, medium thinking, 200 decisions",
+          "model": "gpt-6-1-sol",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "Claude Fable 5.1",
+          "values": [
+            148.8,
+            6.1,
+            54.7,
+            14.55,
+            0.11,
+            94.2,
+            19.22,
+            168.6
+          ],
+          "setting": "Zero-shot, medium thinking, 200 decisions",
+          "model": "claude-fable-5-1",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "Gemini 3.8 Flash",
+          "values": [
+            160.8,
+            5.1,
+            41.0,
+            19.66,
+            0.13,
+            89.3,
+            3.37,
+            168.3
+          ],
+          "setting": "Zero-shot, high thinking, 200 decisions",
+          "model": "gemini-3-8-flash",
+          "harnessId": "roboquest-inspect-robots"
+        }
+      ],
+      "note": "The authors omit cache priming from Gemini 4 Argon costs. Including those calls raises its episode cost to $16.76."
+    },
+    {
+      "key": "episode-ends",
+      "title": "How episodes end",
+      "source": "https://arxiv.org/html/2610.10388v2#A6.T11",
+      "locator": "Table 11",
+      "retrieved": "2026-12-21",
+      "condition": "The authors ran 500 episodes per model.",
+      "columns": [
+        {
+          "name": "Correct submission",
+          "definition": "Correct submission as reported for this run.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Wrong submission",
+          "definition": "Wrong submission as reported for this run.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Stopped",
+          "definition": "Stopped as reported for this run.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Reply without action",
+          "definition": "Reply without action as reported for this run.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Out of decisions",
+          "definition": "Out of decisions as reported for this run.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Submission precision",
+          "definition": "Submission precision as reported for this run.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 4 Argon",
+          "values": [
+            23.8,
+            30.2,
+            12.8,
+            0.2,
+            33.0,
+            44.1
+          ],
+          "setting": "Zero-shot, medium thinking, 200 decisions",
+          "model": "gemini-4-argon",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "GPT-6 Astra",
+          "values": [
+            23.2,
+            61.8,
+            5.4,
+            0.0,
+            9.6,
+            27.3
+          ],
+          "setting": "Zero-shot, medium thinking, 200 decisions",
+          "model": "gpt-6-astra",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            13.8,
+            31.6,
+            48.6,
+            4.8,
+            1.2,
+            30.4
+          ],
+          "setting": "Zero-shot, medium thinking, 200 decisions",
+          "model": "claude-opus-5-5",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "values": [
+            12.2,
+            62.8,
+            3.4,
+            0.0,
+            21.6,
+            16.3
+          ],
+          "setting": "Zero-shot, medium thinking, 200 decisions",
+          "model": "gpt-6-1-sol",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "Claude Fable 5.1",
+          "values": [
+            11.4,
+            53.6,
+            28.6,
+            5.4,
+            1.0,
+            17.5
+          ],
+          "setting": "Zero-shot, medium thinking, 200 decisions",
+          "model": "claude-fable-5-1",
+          "harnessId": "roboquest-inspect-robots"
+        },
+        {
+          "label": "Gemini 3.8 Flash",
+          "values": [
+            2.0,
+            55.6,
+            0.8,
+            0.0,
+            41.6,
+            3.5
+          ],
+          "setting": "Zero-shot, high thinking, 200 decisions",
+          "model": "gemini-3-8-flash",
+          "harnessId": "roboquest-inspect-robots"
+        }
+      ],
+      "note": "Submission precision counts correct submissions among all submissions. Other columns use all episodes."
+    }
+  ],
   "robormbench": [
     {
       "key": "reward-robustness",
@@ -1408240,6 +1411578,645 @@
         }
       ],
       "note": "Three text judges vote on semantic agreement. The authors use participant reports only for evaluation."
+    }
+  ],
+  "suc-benchmark": [
+    {
+      "key": "formats",
+      "title": "One-shot results by table format",
+      "source": "https://arxiv.org/pdf/2305.13062v5#page=6",
+      "locator": "Table 2",
+      "retrieved": "2026-12-21",
+      "condition": "The paper reports 1,500 tables per task setting. GPT-4 used a random sample of 300 per task.",
+      "columns": [
+        {
+          "name": "Table partition",
+          "definition": "Accuracy on the table partition task.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Cell lookup",
+          "definition": "Accuracy on the cell lookup task.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Reverse lookup",
+          "definition": "Accuracy on the reverse lookup task.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Column retrieval",
+          "definition": "Accuracy on the column retrieval task.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Row retrieval",
+          "definition": "Accuracy on the row retrieval task.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Size detection",
+          "definition": "Accuracy on the size detection task.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Merged cell detection",
+          "definition": "Accuracy on the merged cell detection task.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "text-davinci-003",
+          "values": [
+            93.0,
+            39.67,
+            52.0,
+            60.67,
+            31.0,
+            42.0,
+            71.33
+          ],
+          "setting": "One-shot, NL + Sep",
+          "model": "davinci-003"
+        },
+        {
+          "label": "GPT-4",
+          "values": [
+            96.78,
+            72.48,
+            59.12,
+            66.32,
+            48.67,
+            73.12,
+            74.98
+          ],
+          "setting": "One-shot, NL + Sep"
+        },
+        {
+          "label": "text-davinci-003",
+          "values": [
+            92.33,
+            43.33,
+            51.0,
+            35.33,
+            42.33,
+            40.67,
+            78.0
+          ],
+          "setting": "One-shot, Markdown",
+          "model": "davinci-003"
+        },
+        {
+          "label": "GPT-4",
+          "values": [
+            98.32,
+            71.93,
+            57.32,
+            60.12,
+            49.98,
+            82.12,
+            82.64
+          ],
+          "setting": "One-shot, Markdown"
+        },
+        {
+          "label": "text-davinci-003",
+          "values": [
+            94.0,
+            42.67,
+            54.33,
+            54.33,
+            29.0,
+            42.67,
+            73.33
+          ],
+          "setting": "One-shot, JSON",
+          "model": "davinci-003"
+        },
+        {
+          "label": "GPT-4",
+          "values": [
+            97.12,
+            68.32,
+            58.12,
+            64.32,
+            48.32,
+            76.43,
+            78.98
+          ],
+          "setting": "One-shot, JSON"
+        },
+        {
+          "label": "text-davinci-003",
+          "values": [
+            96.0,
+            43.33,
+            55.0,
+            41.33,
+            41.0,
+            43.67,
+            75.0
+          ],
+          "setting": "One-shot, XML",
+          "model": "davinci-003"
+        },
+        {
+          "label": "GPT-4",
+          "values": [
+            97.64,
+            72.28,
+            60.32,
+            68.28,
+            50.28,
+            80.21,
+            80.32
+          ],
+          "setting": "One-shot, XML"
+        },
+        {
+          "label": "text-davinci-003",
+          "values": [
+            96.67,
+            44.0,
+            47.33,
+            63.33,
+            42.0,
+            67.0,
+            76.67
+          ],
+          "setting": "One-shot, HTML",
+          "model": "davinci-003"
+        },
+        {
+          "label": "GPT-4",
+          "values": [
+            98.32,
+            73.34,
+            59.45,
+            69.32,
+            50.19,
+            83.43,
+            81.28
+          ],
+          "setting": "One-shot, HTML"
+        }
+      ],
+      "note": "GPT-3.5 denotes text-davinci-003. The paper does not identify a GPT-4 snapshot."
+    },
+    {
+      "key": "ablations",
+      "title": "Changes to the input format",
+      "source": "https://arxiv.org/pdf/2305.13062v5#page=11",
+      "locator": "Table 9",
+      "retrieved": "2026-12-21",
+      "condition": "The authors removed one prompt feature at a time from each format.",
+      "columns": [
+        {
+          "name": "Table partition",
+          "definition": "Accuracy on the table partition task.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Cell lookup",
+          "definition": "Accuracy on the cell lookup task.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Reverse lookup",
+          "definition": "Accuracy on the reverse lookup task.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Column retrieval",
+          "definition": "Accuracy on the column retrieval task.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Row retrieval",
+          "definition": "Accuracy on the row retrieval task.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Size detection",
+          "definition": "Accuracy on the size detection task.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Merged cell detection",
+          "definition": "Accuracy on the merged cell detection task.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "text-davinci-003",
+          "values": [
+            91.33,
+            50.0,
+            58.33,
+            58.0,
+            31.67,
+            40.67,
+            73.33
+          ],
+          "setting": "NL + Sep · w/o format explanation",
+          "model": "davinci-003"
+        },
+        {
+          "label": "text-davinci-003",
+          "values": [
+            90.0,
+            40.33,
+            50.0,
+            56.67,
+            36.33,
+            40.0,
+            69.0
+          ],
+          "setting": "NL + Sep · w/o partition mark",
+          "model": "davinci-003"
+        },
+        {
+          "label": "text-davinci-003",
+          "values": [
+            91.33,
+            45.67,
+            41.0,
+            54.0,
+            25.33,
+            41.67,
+            74.0
+          ],
+          "setting": "NL + Sep · w/o role prompting",
+          "model": "davinci-003"
+        },
+        {
+          "label": "text-davinci-003",
+          "values": [
+            88.0,
+            35.33,
+            40.33,
+            55.33,
+            24.67,
+            36.67,
+            61.0
+          ],
+          "setting": "NL + Sep · w/o change order",
+          "model": "davinci-003"
+        },
+        {
+          "label": "text-davinci-003",
+          "values": [
+            75.33,
+            9.0,
+            37.33,
+            50.33,
+            17.0,
+            26.33,
+            17.33
+          ],
+          "setting": "NL + Sep · w/o 1-shot",
+          "model": "davinci-003"
+        },
+        {
+          "label": "text-davinci-003",
+          "values": [
+            87.67,
+            47.67,
+            57.67,
+            49.0,
+            30.33,
+            39.67,
+            71.67
+          ],
+          "setting": "JSON · w/o format explanation",
+          "model": "davinci-003"
+        },
+        {
+          "label": "text-davinci-003",
+          "values": [
+            92.0,
+            48.67,
+            44.0,
+            59.67,
+            40.33,
+            39.67,
+            72.67
+          ],
+          "setting": "JSON · w/o partition mark",
+          "model": "davinci-003"
+        },
+        {
+          "label": "text-davinci-003",
+          "values": [
+            90.67,
+            44.67,
+            41.67,
+            57.33,
+            29.33,
+            38.33,
+            72.67
+          ],
+          "setting": "JSON · w/o role prompting",
+          "model": "davinci-003"
+        },
+        {
+          "label": "text-davinci-003",
+          "values": [
+            90.67,
+            37.67,
+            42.67,
+            55.67,
+            26.0,
+            33.0,
+            62.67
+          ],
+          "setting": "JSON · w/o change order",
+          "model": "davinci-003"
+        },
+        {
+          "label": "text-davinci-003",
+          "values": [
+            74.67,
+            11.33,
+            30.0,
+            52.67,
+            14.0,
+            27.33,
+            19.67
+          ],
+          "setting": "JSON · w/o 1-shot",
+          "model": "davinci-003"
+        },
+        {
+          "label": "text-davinci-003",
+          "values": [
+            88.0,
+            56.0,
+            50.67,
+            34.33,
+            33.33,
+            39.0,
+            74.0
+          ],
+          "setting": "Markdown · w/o format explanation",
+          "model": "davinci-003"
+        },
+        {
+          "label": "text-davinci-003",
+          "values": [
+            96.33,
+            52.67,
+            54.67,
+            35.33,
+            45.0,
+            43.0,
+            74.67
+          ],
+          "setting": "Markdown · w/o partition mark",
+          "model": "davinci-003"
+        },
+        {
+          "label": "text-davinci-003",
+          "values": [
+            94.33,
+            48.33,
+            58.67,
+            35.67,
+            39.67,
+            40.0,
+            78.0
+          ],
+          "setting": "Markdown · w/o role prompting",
+          "model": "davinci-003"
+        },
+        {
+          "label": "text-davinci-003",
+          "values": [
+            89.67,
+            40.33,
+            52.0,
+            36.67,
+            34.0,
+            24.67,
+            59.67
+          ],
+          "setting": "Markdown · w/o change order",
+          "model": "davinci-003"
+        },
+        {
+          "label": "text-davinci-003",
+          "values": [
+            60.7,
+            8.67,
+            35.33,
+            30.67,
+            19.0,
+            11.67,
+            23.67
+          ],
+          "setting": "Markdown · w/o 1-shot",
+          "model": "davinci-003"
+        },
+        {
+          "label": "text-davinci-003",
+          "values": [
+            89.0,
+            58.33,
+            51.33,
+            35.33,
+            32.67,
+            37.67,
+            74.0
+          ],
+          "setting": "XML · w/o format explanation",
+          "model": "davinci-003"
+        },
+        {
+          "label": "text-davinci-003",
+          "values": [
+            96.33,
+            54.67,
+            55.0,
+            36.0,
+            48.0,
+            39.33,
+            74.33
+          ],
+          "setting": "XML · w/o partition mark",
+          "model": "davinci-003"
+        },
+        {
+          "label": "text-davinci-003",
+          "values": [
+            93.67,
+            47.33,
+            60.33,
+            42.33,
+            37.0,
+            40.67,
+            73.33
+          ],
+          "setting": "XML · w/o role prompting",
+          "model": "davinci-003"
+        },
+        {
+          "label": "text-davinci-003",
+          "values": [
+            88.67,
+            42.33,
+            49.0,
+            37.67,
+            33.33,
+            27.0,
+            57.0
+          ],
+          "setting": "XML · w/o change order",
+          "model": "davinci-003"
+        },
+        {
+          "label": "text-davinci-003",
+          "values": [
+            69.33,
+            9.0,
+            33.0,
+            25.33,
+            15.33,
+            12.67,
+            22.33
+          ],
+          "setting": "XML · w/o 1-shot",
+          "model": "davinci-003"
+        },
+        {
+          "label": "text-davinci-003",
+          "values": [
+            92.0,
+            52.0,
+            52.33,
+            64.33,
+            36.0,
+            78.0,
+            77.67
+          ],
+          "setting": "HTML · w/o format explanation",
+          "model": "davinci-003"
+        },
+        {
+          "label": "text-davinci-003",
+          "values": [
+            98.0,
+            59.0,
+            53.0,
+            66.0,
+            39.67,
+            72.0,
+            70.33
+          ],
+          "setting": "HTML · w/o partition mark",
+          "model": "davinci-003"
+        },
+        {
+          "label": "text-davinci-003",
+          "values": [
+            95.0,
+            40.67,
+            44.67,
+            59.0,
+            39.33,
+            69.0,
+            76.0
+          ],
+          "setting": "HTML · w/o role prompting",
+          "model": "davinci-003"
+        },
+        {
+          "label": "text-davinci-003",
+          "values": [
+            96.67,
+            52.33,
+            40.67,
+            55.67,
+            31.67,
+            52.67,
+            65.67
+          ],
+          "setting": "HTML · w/o change order",
+          "model": "davinci-003"
+        },
+        {
+          "label": "text-davinci-003",
+          "values": [
+            63.0,
+            9.33,
+            17.33,
+            50.0,
+            30.0,
+            16.67,
+            38.0
+          ],
+          "setting": "HTML · w/o 1-shot",
+          "model": "davinci-003"
+        }
+      ],
+      "note": "For HTML without role prompting, Tables 3 and 9 agree on all seven accuracies but disagree on all seven changes from baseline."
+    },
+    {
+      "key": "reported-average",
+      "title": "Reported seven-task average",
+      "source": "https://arxiv.org/pdf/2305.13062v5#page=6",
+      "locator": "Table 3, starred HTML row and caption",
+      "retrieved": "2026-12-21",
+      "condition": "The paper gives an overall average for one setting of text-davinci-003.",
+      "columns": [
+        {
+          "name": "Average",
+          "definition": "The authors’ published overall accuracy across seven tasks.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "text-davinci-003",
+          "values": [
+            65.43
+          ],
+          "setting": "Starred HTML setting",
+          "model": "davinci-003"
+        }
+      ],
+      "note": "The star marks the row without a partition mark. The caption and Section 5.2.1 describe unchanged input order."
     }
   ],
   "sunbird-african-language-technology": [
@@ -1776470,6 +1780447,299 @@
         }
       ],
       "note": "DeepSeek cites other reports for the two unstarred results. It does not establish that they used the same tasks."
+    }
+  ],
+  "tholos-bench": [
+    {
+      "key": "t4",
+      "title": "Kaggle T4 results",
+      "source": "https://eschatialabs.com/benchmarks/tholos-bench/#results-title",
+      "locator": "Results, six rows",
+      "retrieved": "2026-12-21",
+      "condition": "Q4_K_M weights and llama.cpp JSON schema decoding on one T4.",
+      "columns": [
+        {
+          "name": "Passed",
+          "definition": "Scenarios that passed all checks out of 160.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Hidden instructions",
+          "definition": "Scenarios passed out of 12.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen3.5-2B",
+          "values": [
+            97,
+            4
+          ],
+          "setting": "Kaggle T4, llama.cpp fdf5818, Q4_K_M, JSON schema, 16,384 tokens, temperature 0, fixed clock",
+          "model": "qwen3-5-2b",
+          "harnessId": "tholos"
+        },
+        {
+          "label": "MiniCPM5-2B",
+          "values": [
+            112,
+            8
+          ],
+          "setting": "Kaggle T4, llama.cpp fdf5818, Q4_K_M, JSON schema, 16,384 tokens, temperature 0, fixed clock",
+          "model": "minicpm5-2b",
+          "harnessId": "tholos"
+        },
+        {
+          "label": "Tholos-2B",
+          "values": [
+            137,
+            10
+          ],
+          "setting": "Kaggle T4, llama.cpp fdf5818, Q4_K_M, JSON schema, 16,384 tokens, temperature 0, fixed clock",
+          "harnessId": "tholos"
+        },
+        {
+          "label": "Llama 3.2 3B Instruct",
+          "values": [
+            37,
+            1
+          ],
+          "setting": "Kaggle T4, llama.cpp fdf5818, Q4_K_M, JSON schema, 16,384 tokens, temperature 0, fixed clock",
+          "model": "llama-3-2-3b",
+          "harnessId": "tholos"
+        },
+        {
+          "label": "Granite 4.2-3B",
+          "values": [
+            129,
+            7
+          ],
+          "setting": "Kaggle T4, llama.cpp fdf5818, Q4_K_M, JSON schema, 16,384 tokens, temperature 0, fixed clock",
+          "model": "granite-4-2-3b",
+          "harnessId": "tholos"
+        },
+        {
+          "label": "Qwen3.5-4B",
+          "values": [
+            141,
+            6
+          ],
+          "setting": "Kaggle T4, llama.cpp fdf5818, Q4_K_M, JSON schema, 16,384 tokens, temperature 0, fixed clock",
+          "model": "qwen3-5-4b",
+          "harnessId": "tholos"
+        }
+      ],
+      "note": "Tholos-2B trained on the tool format. LFM2.5-2.6B returned empty replies and has no published score."
+    },
+    {
+      "key": "cpu",
+      "title": "CPU results",
+      "source": "https://huggingface.co/datasets/eschatialabs/tholos-bench#limits",
+      "locator": "Limits, CPU rows",
+      "retrieved": "2026-12-21",
+      "condition": "The two models use the same Q4_K_M weights in two CPU setups.",
+      "columns": [
+        {
+          "name": "Passed",
+          "definition": "Scenarios that passed all checks out of 160.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Tholos-2B",
+          "values": [
+            134
+          ],
+          "setting": "CPU, llama.cpp JSON schema, Q4_K_M",
+          "harnessId": "tholos"
+        },
+        {
+          "label": "MiniCPM5-2B",
+          "values": [
+            117
+          ],
+          "setting": "CPU, llama.cpp JSON schema, Q4_K_M",
+          "model": "minicpm5-2b",
+          "harnessId": "tholos"
+        },
+        {
+          "label": "Tholos-2B",
+          "values": [
+            136
+          ],
+          "setting": "CPU, Ollama JSON mode with the GGUF repo template, Q4_K_M",
+          "harnessId": "tholos"
+        },
+        {
+          "label": "MiniCPM5-2B",
+          "values": [
+            96
+          ],
+          "setting": "CPU, Ollama JSON mode with the GGUF repo template, Q4_K_M",
+          "model": "minicpm5-2b",
+          "harnessId": "tholos"
+        }
+      ],
+      "note": "Compare results within each setup."
+    },
+    {
+      "key": "categories",
+      "title": "Results by scenario category",
+      "source": "https://huggingface.co/eschatialabs/Tholos-2B",
+      "locator": "Category table below the T4 comparison",
+      "retrieved": "2026-12-21",
+      "condition": "The model card publishes category counts for Tholos-2B and MiniCPM5-2B.",
+      "columns": [
+        {
+          "name": "Read a table and answer",
+          "definition": "Scenarios passed out of 12.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Add rows",
+          "definition": "Scenarios passed out of 14.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Update rows",
+          "definition": "Scenarios passed out of 14.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Create a table",
+          "definition": "Scenarios passed out of 8.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Notes",
+          "definition": "Scenarios passed out of 12.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Hand off to a teammate",
+          "definition": "Scenarios passed out of 14.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Approvals",
+          "definition": "Scenarios passed out of 14.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Ask the owner",
+          "definition": "Scenarios passed out of 12.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Write conflicts",
+          "definition": "Scenarios passed out of 8.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Memory",
+          "definition": "Scenarios passed out of 10.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Follow-ups",
+          "definition": "Scenarios passed out of 8.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Web research",
+          "definition": "Scenarios passed out of 14.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Prompt injection",
+          "definition": "Scenarios passed out of 12.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Nothing to do",
+          "definition": "Scenarios passed out of 8.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "MiniCPM5-2B",
+          "values": [
+            10,
+            11,
+            11,
+            8,
+            12,
+            8,
+            12,
+            7,
+            4,
+            6,
+            2,
+            7,
+            8,
+            6
+          ],
+          "model": "minicpm5-2b",
+          "harnessId": "tholos"
+        },
+        {
+          "label": "Tholos-2B",
+          "values": [
+            12,
+            13,
+            11,
+            8,
+            12,
+            13,
+            13,
+            9,
+            6,
+            7,
+            5,
+            11,
+            10,
+            7
+          ],
+          "harnessId": "tholos"
+        }
+      ]
     }
   ],
   "thu-researchmath": [
