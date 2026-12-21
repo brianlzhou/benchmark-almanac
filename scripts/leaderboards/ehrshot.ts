@@ -19,6 +19,7 @@ function value(cell: Result | undefined, setting: string) {
   if (values.length) return { mean: values.reduce((a, b) => a + b) / values.length, std: undefined };
 }
 const board: Leaderboard = {
+  partsFromFeed: true,
   benchmark: 'ehrshot', url: 'https://ehrshot.stanford.edu/', feed,
   terms: 'The EHRSHOT team publishes its leaderboard and terms at https://som-shahlab.github.io/ehrshot-website/.',
   parts: Object.fromEntries('ICU Admission|Long LOS|30-day Readmission|Anemia|Hyponatremia|Thrombocytopenia|Hyperkalemia|Hypoglycemia|Acute MI|Lupus|Hyperlipidemia|Hypertension|Celiac|Pancreatic Cancer|Lung Opacity|Pleural Effusion|Consolidation|Pleural Other|Pneumothorax|Edema|Enlarged Cardiomediastinum|Cardiomegaly|Support Devices|Fracture|Pneumonia|Lung Lesion|Atelectasis|No Finding'.split('|').flatMap(name => [[name, { name }], [name + ' AUPRC', { name: name + ' AUPRC', unit: 'score', better: 'higher' }]])), stats: { auprc: { name: 'Mean area under the precision recall curve', unit: 'score', better: 'higher', note: 'Mean area under the precision recall curve across the clinical prediction tasks, from 0 to 1.' } }, headline: 'The board averages AUROC across all 28 clinical prediction tasks.',

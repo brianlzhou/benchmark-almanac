@@ -338,7 +338,7 @@ for (const f of files) {
     // so are the parts it declares up front. Parts an importer sets inside fetch() wait for its next read.
     // A refresh only adds or renames: parts an importer sets inside fetch() aren't declared here, so the stored ones
     // stay until its next read rewrites them all.
-    if (board.parts) {
+    if (board.parts && !board.partsFromFeed) {
       const parts = { ...(kept.parts ?? {}), ...(partsOf(board, storedRows(board.benchmark)) ?? {}) };
       if (Object.keys(parts).length) kept.parts = parts;
       else delete kept.parts;

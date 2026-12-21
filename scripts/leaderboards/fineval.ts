@@ -20,6 +20,7 @@ const finevalParts = Object.fromEntries([
   ['Finance','Finance'], ['Economy','Economy'], ['Accounting','Accounting'], ['Certificate','Certificate'], ['FTC','Financial Text Classification'], ['FSA','Financial Sentiment Analysis'], ['RE','Relation Extraction'], ['FEE','Financial Event Extraction'], ['NEE','Negative Entity Extraction'], ['CEE','Causal Event Extraction'], ['FTS','Financial Text Summarization'], ['FCP','Financial Customer Portrait'], ['MSR','Marketing Scripts Recommendation'], ['IA','Investment Advice'], ['App','Application Security'], ['Cryp','Cryptography'], ['MA','Malware Analysis'], ['MS','Memory Security'], ['NS','Network Security'], ['Pent','Penetration Testing'], ['Reve','Reverse Engineering'], ['Soft','Software Security'], ['Syst','System Security'], ['Vul','Vulnerability'], ['WS','Web Security'], ['COT','Chain of Thought'], ['RAG','Retrieval Augmented Generation'], ['FT','Financial tasks'], ['MC','Multi-turn conversation'], ['MD','Multi-document question and answer'], ['API-I','API invocation'], ['API-R','API retrieval'],
 ].map(([key, name]) => [key.toLowerCase().replace(/-(.)/g, (_, c) => c.toUpperCase()), { name, group: 'Task' }]));
 const board: Leaderboard = {
+  partsFromFeed: true,
   benchmark: "fineval", parts: {
   'Financial Academic': { name: 'Financial academic', group: 'Category' },
   'Financial Industry': { name: 'Financial industry', group: 'Category' },
@@ -49,7 +50,7 @@ const board: Leaderboard = {
           const value = num(cells[i]);
           if (value === undefined) continue;
           scores[key] = value;
-          board.parts![key] = { name, group };
+          board.parts![key] = { name: finevalParts[key]?.name ?? name, group };
         }
         details.set(model, scores);
       }

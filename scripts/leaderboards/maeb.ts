@@ -5,6 +5,7 @@ import { fetchJson } from '../lib/util.ts';
 
 const FEED = "https://mteb-leaderboard-backend.hf.space/v1/benchmarks/MAEB%28v1%29/scores";
 const board: Leaderboard = {
+  partsFromFeed: true,
   benchmark: "maeb",
   parts: {
     AudioReranking: { name: 'Audio reranking', group: 'Task type' },

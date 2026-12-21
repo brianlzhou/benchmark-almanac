@@ -11,6 +11,7 @@ const anomalyTypes = ['Assault','Explosion','Fighting','Fire','ObjectFalling','P
 const scenarios = ['Frontdoor','Highway','Mall','Office','Park','Parkinglot','PedestrianSt','Restaurant','Road','Shop','Sidewalk','StreetHighview','Train','Warehouse'];
 const breakdownStats = Object.fromEntries([...anomalyTypes, ...scenarios].map(name => [name + 'AP', {name: name + ' average precision', unit: '%', better: 'higher'}]));
 const board: Leaderboard = {
+  partsFromFeed: true,
   benchmark: 'msad', url: feed, feed, parts: Object.fromEntries([...anomalyTypes.map(name => [name, {name, group:'Anomaly type'}]), ...scenarios.map(name => [name, {name, group:'Scenario'}])]),
   terms: 'The makers publish the aggregate comparison tables at https://msad-dataset.github.io/.',
   stats: { averagePrecision: { name: 'Average precision', unit: '%', better: 'higher' }, ...breakdownStats },

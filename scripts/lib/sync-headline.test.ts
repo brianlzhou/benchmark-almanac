@@ -361,3 +361,34 @@ test('fixed boards can retain the labels on reported intervals without ranking t
   make('fixed', true, false);
   assert.deepEqual(Object.keys(selected().fixed.stats), ['count']);
 });
+
+test('parts from a feed change only with their results', t => {
+  const { root, put, read } = fixture(t);
+  function importer(dynamic: boolean) {
+    put('scripts/leaderboards/dynamic.ts', 'export default { benchmark: "dynamic", partsFromFeed: ' + dynamic +
+      ', parts: { task: { name: "Placeholder", group: "Task" } }, async fetch() { ' +
+      'if (process.env.GROUP === "broken") throw new Error("Unavailable"); ' +
+      'this.parts.task = { name: "From feed", group: process.env.GROUP, unit: "%" }; ' +
+      'return [{ model: "Example", score: 3, metrics: { task: 3 } }]; } };');
+  }
+  function run(group: string, ...args: string[]) {
+    const result = spawnSync(process.execPath, ['scripts/sync-leaderboards.ts', ...args], {
+      cwd: root, env: { ...process.env, GROUP: group }, encoding: 'utf8',
+    });
+    assert.equal(result.status, group === 'broken' ? 1 : 0, result.stdout + result.stderr);
+    return read('leaderboards').boards.dynamic.parts.task;
+  }
+  importer(true);
+  const original = { name: 'From feed', group: 'Original', unit: '%' };
+  assert.deepEqual(run('Original'), original);
+  const shard = read('rows/d');
+  for (const mode of ['--parts-only', '--rematch']) {
+    assert.deepEqual(run('Unused', mode), original);
+    assert.deepEqual(read('rows/d'), shard);
+  }
+  assert.deepEqual(run('broken'), original);
+  assert.deepEqual(read('rows/d'), shard);
+  assert.deepEqual(run('Updated', '--only', 'dynamic'), { ...original, group: 'Updated' });
+  importer(false);
+  assert.deepEqual(run('Unused', '--parts-only'), { name: 'Placeholder', group: 'Task' });
+});

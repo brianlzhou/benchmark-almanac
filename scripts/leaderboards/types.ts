@@ -178,6 +178,8 @@ export interface Leaderboard {
    * models on each part in a switch. An importer whose parts come from the feed can set this inside `fetch()`.
    */
   parts?: Record<string, string | BoardPart>;
+  /** Keep the last successful part definitions until fetch() reads their names and groups again. */
+  partsFromFeed?: true;
   /**
    * The board's other numbers for each run, kept in each row's `metrics`: a behavior rate, a preference, a count,
    * latency. Unlike parts, they measure the same run in another way rather than one slice of the test. Each gets a

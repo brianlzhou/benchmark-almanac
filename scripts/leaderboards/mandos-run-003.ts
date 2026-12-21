@@ -6,6 +6,7 @@ import { fetchText } from '../lib/util.ts';
 
 const FEED = "https://www.relayforge.tools/mandos/";
 const board: Leaderboard = {
+  partsFromFeed: true,
   benchmark: "mandos-run-003",
   url: "https://www.relayforge.tools/mandos/",
   feed: FEED,
