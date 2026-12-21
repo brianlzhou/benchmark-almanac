@@ -22,6 +22,9 @@ export function pausedHost(host: string): boolean {
   // Extend restricts extraction from its website. Its separately hosted datasets remain available.
   // https://www.extend.ai/website-terms-of-use §2.2(d) (September 14, 2026)
   if (h === 'extend.ai' || h === 'www.extend.ai') return true;
+  // The Endex website excludes scraping. The policy does not cover the product.
+  // https://endex.ai/agent-policy (Not Permitted, December 5, 2026)
+  if (h === 'endex.ai' || h === 'www.endex.ai') return true;
   // OCR Arena restricts automated collection (https://www.ocrarena.ai/terms §13).
   // Its robots.txt also excludes /api/, including the leaderboard feed.
   if (h === 'ocrarena.ai' || h.endsWith('.ocrarena.ai')) return true;

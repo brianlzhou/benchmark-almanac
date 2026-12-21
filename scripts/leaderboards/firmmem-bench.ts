@@ -27,7 +27,7 @@ const pct = (s: string) => {
 
 const board: Leaderboard = {
   benchmark: 'firmmem-bench', url: feed, feed,
-  terms: 'Endex publishes the model scores, weight availability and cost per user on its public research page.',
+  terms: 'The Endex website prohibits scraping. Imports are paused pending permission. https://endex.ai/agent-policy',
   headline: 'Endex averages the per-run F1 of factual precision and recall across the full test set. Cost is per user, excluding grading. Endex dates the comparison November 29, 2026. It gives no separate run dates for the December releases.',
   stats: {
     precision: { name: 'Precision', unit: '%', better: 'higher' },
