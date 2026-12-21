@@ -85,6 +85,7 @@ test('Pro rejects malformed, mixed and incomplete groups and changed units or to
     a => { a[1]['Perfect_Documents@30m'] = '40'; }, a => { a[1]['Perfect_Documents@3h'] = '0'; },
     a => { a[0]['Perfect_Documents@30m'] = '10'; }, a => { a[1]['Word_Grounding@3h'] = '46%'; },
     a => { a[0]['Confidence_Coverage@3h'] = ''; }, a => { a[2]['Confidence_AUGRC@3h'] = '7'; },
+    a => { a[0].Grounding_Added_Cost_Per_Page = ''; }, a => { a[1].Grounding_Added_Cost_Per_Page = ''; },
     a => { a[0].Cost_Per_Page = '-1'; }, a => { a[0].Latency_S_Per_Doc = 'NaN'; },
     a => { a[0]['Value_Recall@3h'] = '101'; }, a => { a.splice(0, 7); },
   ];

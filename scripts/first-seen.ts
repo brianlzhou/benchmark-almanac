@@ -114,6 +114,7 @@ function sameSource(a?: Source, b?: Source) {
 // ANPI adds the current number of completed documents to the setting. The
 // provider, effort and template flags are still part of the actual setting.
 const anpi = 'https://anpaure.github.io/pretraining-index/v3.html';
+const anpiCurrent = 'https://pretraining-index.github.io/v3.html';
 const robo = 'https://robomme.github.io/leaderboard.html';
 
 function progress(r: BoardRow) {
@@ -667,8 +668,13 @@ function annotationMoves(prev: Snapshot, cur: Snapshot, moved: Map<string, strin
     const before = prev.entries.get(old), after = cur.entries.get(key);
     if (!before || !after || before.source || after.source) continue;
     const a = prev.annotated.get(old)!, b = cur.annotated.get(key)!;
-    const board = a[0], page = board === 'robomme' ? robo : anpi;
-    if (![prev, cur].every(s => s.boards[board]?.url === page && s.boards[board]?.feed === page)) continue;
+    const board = a[0];
+    const onPage = (s: Snapshot, page: string) => s.boards[board]?.url === page && s.boards[board]?.feed === page;
+    // The old ANPI v3 page names its new canonical address. Keep coverage
+    // updates across that move, but reject mixed feeds or a reverse move.
+    const page = board === 'robomme' ? robo : anpi;
+    const movedAnpi = board === 'anpi-v3' && onPage(cur, anpiCurrent) && (onPage(prev, anpi) || onPage(prev, anpiCurrent));
+    if (!movedAnpi && !(onPage(prev, page) && onPage(cur, page))) continue;
     const source = old.split('\t')[1], target = key.split('\t')[1];
     if (board === 'robomme') {
       const credit = credits.get(b[1]);

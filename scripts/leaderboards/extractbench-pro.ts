@@ -23,6 +23,9 @@ const board: Leaderboard = {
     // Reject a stale feed even when it passes all pre-withdrawal history checks.
     if (rows.some(r => r.harness === 'pi_extract_hy4_vision_evidence' || r.model === 'Pi (Tencent Hy4)'))
       throw new Error('ExtractBench: publisher withdrew Pi from the live ranking');
+    if (!['flash', 'nano'].every(size => rows.some(r =>
+      r.harness === 'mistral_5_' + size + '_extract_oneshot_structured_output_file' && r.setting === 'high')))
+      throw new Error('ExtractBench: missing Mistral 5 Pro results');
     board.stats = proStats;
     return rows;
   },

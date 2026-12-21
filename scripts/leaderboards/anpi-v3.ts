@@ -1,7 +1,7 @@
 import type { Leaderboard, LeaderboardRow, BoardStat, BoardPart } from './types.ts';
 import { fetchText } from '../lib/util.ts';
 
-const page='https://anpaure.github.io/pretraining-index/v3.html';
+const page='https://pretraining-index.github.io/v3.html';
 const domains=['code','essays','news','papers','reference'];
 type Scale={est:number;pub:number|null;interval:[number,number];extrap:boolean;interval_kind:string};
 type Result={
@@ -53,14 +53,14 @@ export default {
   aliases:{'Nemotron 3 Nano Base':'nemotron-3-nano-30b-a3b-base','Nemotron 3 Super Base':'nemotron-3-super-120b-a12b-base'},
   parts,stats,
   async fetch():Promise<LeaderboardRow[]> {
-    const html=await fetchText(page);
+    const html=await fetchText(page, { redirect: 'error' });
     const blocks=[...html.matchAll(/^const DATA = (\{[^\r\n]+\});\s*$/gm)];
     check(blocks.length===1 && html.includes('100 + 25 * (x - a0) / (a1 - a0)') &&
       html.includes('1.96 * H.sigma_x * 25 / (ga1 - ga0)') &&
       html.includes('m.name === "GPT-4o").x_dual') && html.includes('m.name === "Claude Opus 4.5").x_dual'));
     const {meta,models}=JSON.parse(blocks[0][1]) as Published;
     check(meta.version==='ANPI v3' && meta.honest.live_mix==='Dual-T1' && meta.n_docs===582 && meta.total_blanks_per_model===5514);
-    check(models.length===meta.n_models && models.length>=103 && new Set(models.map(m=>m.name)).size===models.length);
+    check(models.length===meta.n_models && models.length>=108 && new Set(models.map(m=>m.name)).size===models.length);
     check(new Set(models.map(m=>m.model_id)).size===models.length && new Set(models.map(m=>m.lab)).size===meta.n_labs);
     check(models.filter(m=>m.n_ok===582).length===meta.n_complete && models.filter(m=>m.n_hard_ok===82).length===meta.n_hard_complete);
     check(models.reduce((a,m)=>a+m.n_hard_ok,0)===meta.n_hard_accepted);

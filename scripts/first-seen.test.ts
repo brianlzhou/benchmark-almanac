@@ -221,6 +221,23 @@ test('ANPI progress can change the score and count without merging provider, eff
     sample(582, 'demo-1017'), sample(578)]) assert.deepEqual(posts(start, view([b])), [key(b)]);
 });
 
+test('ANPI v3 progress survives only the publisher’s move to the same edition', () => {
+  const a = sample(581), b = sample(582);
+  const url = 'https://pretraining-index.github.io/v3.html';
+  const current = { url, feed: url };
+  for (const from of [{}, current]) {
+    const state = ledger([anpi, a[1], a[2], a[3], first]);
+    const start = view([a], [], from), end = view([b], [], current);
+    assert.deepEqual(updateLedger(state, start, end, day).rows, []);
+    assert.deepEqual(state.rows.at(-1), [anpi, b[1], b[2], b[3], first]);
+    assert.deepEqual(posts(start, view([b], [], { url })), [key(b)]);
+    assert.deepEqual(posts(start, view([b], [], { feed: url })), [key(b)]);
+    const v2 = 'https://pretraining-index.github.io/v2.html';
+    assert.deepEqual(posts(start, view([b], [], { url: v2, feed: v2 })), [key(b)]);
+  }
+  assert.deepEqual(posts(view([a], [], current), view([b])), [key(b)]);
+});
+
 test('ANPI requires the exact feed, a unique predecessor, consistent counts and no changed identifiers', () => {
   const a = sample(580), b = sample(582);
   const start = view([a]), end = view([b]);
