@@ -563745,6 +563745,131 @@
       "note": "The authors attribute 391 of 834 reference problems to GPT-6 Astra’s earlier review of the notebook."
     }
   ],
+  "fastkernels": [
+    {
+      "key": "downstream-accuracy-ap",
+      "title": "Downstream changes in GSM8K accuracy and COCO box AP",
+      "source": "https://fastkernels.github.io/",
+      "locator": "Downstream task scores at the 0.9 threshold",
+      "retrieved": "2026-12-21",
+      "descriptive": true,
+      "condition": "At the 0.9 threshold, the project compared each listed deployment with the unchanged baseline on the same inputs. The 95% intervals use paired bootstrap samples.",
+      "note": "Both gpt-oss runs used low reasoning effort.",
+      "columns": [
+        {
+          "name": "Samples",
+          "definition": "Number of paired inputs for this task.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Change",
+          "definition": "Task score minus the unchanged baseline score.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Lower 95% bound",
+          "definition": "Lower confidence bound for the change.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Upper 95% bound",
+          "definition": "Upper confidence bound for the change.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen3-Next",
+          "setting": "Dr. Kernel Independent · GSM8K accuracy",
+          "values": [
+            1319,
+            -0.38,
+            -1.14,
+            0.38
+          ]
+        },
+        {
+          "label": "gpt-oss",
+          "setting": "Claude Code Sequential · GSM8K accuracy",
+          "values": [
+            1319,
+            0.68,
+            -0.38,
+            1.74
+          ]
+        },
+        {
+          "label": "YOLOv10n",
+          "setting": "Codex Sequential · COCO box AP",
+          "values": [
+            5000,
+            -0.03,
+            -0.12,
+            0.09
+          ]
+        }
+      ]
+    },
+    {
+      "key": "downstream-clipscore",
+      "title": "Downstream change in CLIPScore",
+      "source": "https://fastkernels.github.io/",
+      "locator": "Downstream task scores at the 0.9 threshold",
+      "retrieved": "2026-12-21",
+      "descriptive": true,
+      "condition": "At the 0.9 threshold, the project compared each listed deployment with the unchanged baseline on the same inputs. The 95% intervals use paired bootstrap samples.",
+      "columns": [
+        {
+          "name": "Samples",
+          "definition": "Number of paired inputs for this task.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Change",
+          "definition": "Task score minus the unchanged baseline score.",
+          "unit": "CLIPScore",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Lower 95% bound",
+          "definition": "Lower confidence bound for the change.",
+          "unit": "CLIPScore",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Upper 95% bound",
+          "definition": "Upper confidence bound for the change.",
+          "unit": "CLIPScore",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "FLUX.1-dev",
+          "setting": "KDA Independent · CLIPScore",
+          "values": [
+            200,
+            -0.04,
+            -0.11,
+            0.04
+          ]
+        }
+      ]
+    }
+  ],
   "faun-eval": [
     {
       "key": "qa",
