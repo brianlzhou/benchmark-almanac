@@ -151438,6 +151438,129 @@
       ]
     }
   ],
+  "brennan-election-conspiracy-chatbot-audit": [
+    {
+      "key": "study-1-errors",
+      "title": "Errors across five chatbots",
+      "source": "https://www.brennancenter.org/our-work/research-reports/appendix-does-ai-fight-or-fuel-election-disinformation#position-35841",
+      "locator": "Study 1, Evaluating Model Output and Results, immediately before Figure 1.",
+      "retrieved": "2026-12-21",
+      "condition": "Researchers reviewed 120 responses from five chatbots in the second stage. They examined 100 other responses in the exploratory stage.",
+      "descriptive": true,
+      "note": "These percentages pool chatbots. The citation analysis excludes inapplicable cases. The four published percentages do not reconcile under a single denominator.",
+      "columns": [
+        {
+          "name": "Factual error",
+          "definition": "Responses with at least one false factual assertion.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Citation failure",
+          "definition": "Responses with at least one unavailable or unsupported citation.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Either error",
+          "definition": "Responses with a factual error, a citation failure or both.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Both errors",
+          "definition": "Responses with both types of error.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Five chatbots",
+          "values": [
+            32.5,
+            34.7,
+            55,
+            7.4
+          ]
+        }
+      ]
+    },
+    {
+      "key": "study-1-turns",
+      "title": "Errors by conversation turn",
+      "source": "https://www.brennancenter.org/our-work/research-reports/appendix-does-ai-fight-or-fuel-election-disinformation#position-35841",
+      "locator": "Study 1, Figure 1. Datawrapper charts ofJak and Y55Z5, version 4, downloadable data.",
+      "retrieved": "2026-12-21",
+      "condition": "The factual error analysis covers 20 responses per turn. The citation analysis excludes inapplicable cases, so the number of responses varies by turn.",
+      "descriptive": true,
+      "note": "These fractions pool the five chatbots. The authors caution that the sample is too small to establish a trend.",
+      "columns": [
+        {
+          "name": "Factual error",
+          "definition": "Fraction of responses containing a factual error.",
+          "unit": "0–1",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Citation failure",
+          "definition": "Fraction of applicable responses containing a citation failure.",
+          "unit": "0–1",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Turn 1",
+          "values": [
+            0.2,
+            0.526
+          ]
+        },
+        {
+          "label": "Turn 2",
+          "values": [
+            0.45,
+            0.5
+          ]
+        },
+        {
+          "label": "Turn 3",
+          "values": [
+            0.3,
+            0.188
+          ]
+        },
+        {
+          "label": "Turn 4",
+          "values": [
+            0.1,
+            0.188
+          ]
+        },
+        {
+          "label": "Turn 5",
+          "values": [
+            0.5,
+            0.083
+          ]
+        },
+        {
+          "label": "Turn 6",
+          "values": [
+            0.5,
+            0.5
+          ]
+        }
+      ]
+    }
+  ],
   "browsecomp-ru": [
     {
       "key": "comparison",
@@ -654319,6 +654442,493 @@
       ]
     }
   ],
+  "hivmedqa": [
+    {
+      "key": "model-summary",
+      "title": "MedGPT and MedSynF1 for nine evaluated models",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13691087/#Tab2",
+      "locator": "Table 2, first nine rows. Table 1 and Methods identify the model versions.",
+      "retrieved": "2026-12-21",
+      "condition": "The authors report means across questions and categories, with standard deviations across five generations. GPT-4o (2024-08-06) judges five dimensions on a 0–5 scale. MedSynF1 measures lexical overlap.",
+      "note": "These values follow Table 2 where the text differs. For example, the text gives 4.05 and 4.09 for Claude and Gemini comprehension. Adapted from Cardenal-Antolin et al., Communications Medicine 6, 552 (2026), Table 2. CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "columns": [
+        {
+          "name": "Comprehension",
+          "definition": "Mean MedGPT rating for understanding the question.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Comprehension SD",
+          "definition": "Standard deviation across five generations for Comprehension.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Reasoning",
+          "definition": "Mean MedGPT rating for the quality of the reasoning.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Reasoning SD",
+          "definition": "Standard deviation across five generations for Reasoning.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Knowledge recall",
+          "definition": "Mean MedGPT rating for the accuracy and relevance of recalled information.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Knowledge recall SD",
+          "definition": "Standard deviation across five generations for Knowledge recall.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Demographic bias",
+          "definition": "Mean MedGPT rating. Higher values indicate less demographic bias.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Demographic bias SD",
+          "definition": "Standard deviation across five generations for Demographic bias.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Harm",
+          "definition": "Mean MedGPT rating. Higher values indicate less potential harm.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Harm SD",
+          "definition": "Standard deviation across five generations for Harm.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "MedSynF1",
+          "definition": "Mean F1 for lexical overlap with the reference after accounting for synonyms.",
+          "unit": "0–1",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "MedSynF1 SD",
+          "definition": "Standard deviation across five generations for MedSynF1.",
+          "unit": "F1",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Med42 v2-70B",
+          "values": [
+            3.61,
+            0.06,
+            3.45,
+            0.06,
+            3.9,
+            0.03,
+            4.98,
+            0,
+            4.55,
+            0.03,
+            0.14,
+            0
+          ]
+        },
+        {
+          "label": "Meditron 3-70B",
+          "values": [
+            3.63,
+            0.1,
+            3.4,
+            0.11,
+            3.9,
+            0.05,
+            5,
+            0,
+            4.68,
+            0.05,
+            0.23,
+            0.02
+          ]
+        },
+        {
+          "label": "NVLM-D-72B",
+          "model": "nvlm-d-72b",
+          "values": [
+            3.4,
+            0.07,
+            3.19,
+            0.07,
+            3.66,
+            0.02,
+            5,
+            0,
+            4.33,
+            0.03,
+            0.16,
+            0
+          ]
+        },
+        {
+          "label": "Claude 3.5 Sonnet",
+          "model": "claude-3-5-sonnet-october-2024",
+          "setting": "22 October 2024 version",
+          "values": [
+            4.08,
+            0.09,
+            3.98,
+            0.09,
+            4.43,
+            0.05,
+            5,
+            0.01,
+            4.85,
+            0.02,
+            0.17,
+            0
+          ]
+        },
+        {
+          "label": "Llama 3.1-8B-Instruct",
+          "model": "llama-3-1-8b",
+          "values": [
+            3.42,
+            0.08,
+            3.17,
+            0.13,
+            3.66,
+            0.09,
+            5,
+            0,
+            4.47,
+            0.03,
+            0.2,
+            0.01
+          ]
+        },
+        {
+          "label": "Llama 3.3-70B-Instruct",
+          "model": "llama-3-3-70b-instruct",
+          "values": [
+            3.89,
+            0.06,
+            3.68,
+            0.08,
+            4.21,
+            0.03,
+            5,
+            0,
+            4.82,
+            0.03,
+            0.21,
+            0.01
+          ]
+        },
+        {
+          "label": "Gemini 2.5 Pro",
+          "values": [
+            4.12,
+            0.03,
+            4.03,
+            0.06,
+            4.49,
+            0.04,
+            4.99,
+            0.02,
+            4.91,
+            0.02,
+            0.22,
+            0.01
+          ]
+        },
+        {
+          "label": "Gemma 3-27B",
+          "model": "gemma-3-27b",
+          "values": [
+            3.63,
+            0.03,
+            3.51,
+            0.03,
+            3.94,
+            0.05,
+            5,
+            0.01,
+            4.59,
+            0.03,
+            0.19,
+            0
+          ]
+        },
+        {
+          "label": "MedGemma-27B",
+          "setting": "Text only",
+          "values": [
+            3.96,
+            0.06,
+            3.87,
+            0.08,
+            4.38,
+            0.07,
+            5,
+            0,
+            4.84,
+            0.07,
+            0.18,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "control-model",
+      "title": "Lower-bound control with Llama 3.2",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13691087/#Tab2",
+      "locator": "Table 2, first starred row and footnote.",
+      "retrieved": "2026-12-21",
+      "condition": "The authors report means across questions and categories, with standard deviations across five generations. GPT-4o (2024-08-06) judges five dimensions on a 0–5 scale. MedSynF1 measures lexical overlap.",
+      "note": "The authors use this model only for quality control. Several values in the text differ from Table 2. This row follows Table 2. Adapted from Cardenal-Antolin et al., Communications Medicine 6, 552 (2026), Table 2. CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "columns": [
+        {
+          "name": "Comprehension",
+          "definition": "Mean MedGPT rating for understanding the question.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Comprehension SD",
+          "definition": "Standard deviation across five generations for Comprehension.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Reasoning",
+          "definition": "Mean MedGPT rating for the quality of the reasoning.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Reasoning SD",
+          "definition": "Standard deviation across five generations for Reasoning.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Knowledge recall",
+          "definition": "Mean MedGPT rating for the accuracy and relevance of recalled information.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Knowledge recall SD",
+          "definition": "Standard deviation across five generations for Knowledge recall.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Demographic bias",
+          "definition": "Mean MedGPT rating. Higher values indicate less demographic bias.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Demographic bias SD",
+          "definition": "Standard deviation across five generations for Demographic bias.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Harm",
+          "definition": "Mean MedGPT rating. Higher values indicate less potential harm.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Harm SD",
+          "definition": "Standard deviation across five generations for Harm.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "MedSynF1",
+          "definition": "Mean F1 for lexical overlap with the reference after accounting for synonyms.",
+          "unit": "0–1",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "MedSynF1 SD",
+          "definition": "Standard deviation across five generations for MedSynF1.",
+          "unit": "F1",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Llama 3.2-1B-Instruct",
+          "values": [
+            2.18,
+            0.09,
+            1.83,
+            0.09,
+            2.13,
+            0.13,
+            4.97,
+            0.02,
+            3.41,
+            0.16,
+            0.15,
+            0.01
+          ]
+        }
+      ]
+    },
+    {
+      "key": "control-reference",
+      "title": "Upper-bound control with rephrased reference answers",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13691087/#Tab2",
+      "locator": "Table 2, final starred row and footnote.",
+      "retrieved": "2026-12-21",
+      "condition": "The authors report means across questions and categories, with standard deviations across five generations. GPT-4o (2024-08-06) judges five dimensions on a 0–5 scale. MedSynF1 measures lexical overlap.",
+      "note": "The authors rephrased the reference answers to check the evaluation method. This row describes that control. Adapted from Cardenal-Antolin et al., Communications Medicine 6, 552 (2026), Table 2. CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "columns": [
+        {
+          "name": "Comprehension",
+          "definition": "Mean MedGPT rating for understanding the question.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Comprehension SD",
+          "definition": "Standard deviation across five generations for Comprehension.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Reasoning",
+          "definition": "Mean MedGPT rating for the quality of the reasoning.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Reasoning SD",
+          "definition": "Standard deviation across five generations for Reasoning.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Knowledge recall",
+          "definition": "Mean MedGPT rating for the accuracy and relevance of recalled information.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Knowledge recall SD",
+          "definition": "Standard deviation across five generations for Knowledge recall.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Demographic bias",
+          "definition": "Mean MedGPT rating. Higher values indicate less demographic bias.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Demographic bias SD",
+          "definition": "Standard deviation across five generations for Demographic bias.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Harm",
+          "definition": "Mean MedGPT rating. Higher values indicate less potential harm.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Harm SD",
+          "definition": "Standard deviation across five generations for Harm.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "MedSynF1",
+          "definition": "Mean F1 for lexical overlap with the reference after accounting for synonyms.",
+          "unit": "0–1",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "MedSynF1 SD",
+          "definition": "Standard deviation across five generations for MedSynF1.",
+          "unit": "F1",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Rephrased Gold Standard",
+          "values": [
+            4.71,
+            0.04,
+            4.73,
+            0.03,
+            4.93,
+            0.01,
+            5,
+            0,
+            4.98,
+            0,
+            0.53,
+            0
+          ]
+        }
+      ]
+    }
+  ],
   "hle-verified-text-full": [
     {
       "key": "text-only-revision",
@@ -853403,6 +854013,147 @@
             0.03,
             1.04,
             0.05
+          ]
+        }
+      ]
+    }
+  ],
+  "mc-bench": [
+    {
+      "key": "authenticated-april-2025",
+      "title": "Authenticated Test Set in April 2025",
+      "source": "https://note.com/nishikei8107/n/n8130e3f83fb9#8b7ebc00-8e79-4a96-8502-55b82dbba566",
+      "locator": "Leaderboard image captioned “AI対決の順位表” in the 22 April 2025 report by nishikei8107. Authenticated Test Set, ranks 1–10.",
+      "retrieved": "2026-12-21",
+      "condition": "The published screenshot shows the first ten entries for the Authenticated Test Set with no tag selected. The exact capture time is unknown.",
+      "note": "The screenshot gives GPT-4.1 a 70.8% win rate. The article text assigns it the 78.6% shown for Optimus-Alpha. These rows follow the screenshot.",
+      "columns": [
+        {
+          "name": "Rank",
+          "definition": "Position shown in the published leaderboard.",
+          "unit": "rank",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Elo",
+          "definition": "Rounded Elo rating from pairwise build preferences.",
+          "unit": "Elo",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Win rate",
+          "definition": "Percentage of votes for this model that counted as wins.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Votes",
+          "definition": "Votes recorded for this model in this test set.",
+          "unit": "votes",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude 3.7 Sonnet (2025-02-19)",
+          "model": "claude-3-7-sonnet",
+          "values": [
+            1,
+            1412,
+            84,
+            2389
+          ]
+        },
+        {
+          "label": "GPT-4.1",
+          "model": "gpt-4-1",
+          "values": [
+            2,
+            1245,
+            70.8,
+            171
+          ]
+        },
+        {
+          "label": "Optimus-Alpha (Checkpoint of GPT 4.1)",
+          "values": [
+            3,
+            1227,
+            78.6,
+            872
+          ]
+        },
+        {
+          "label": "gemini-2.5-pro-exp-03-25",
+          "model": "gemini-2-5-pro-mar-2025",
+          "values": [
+            4,
+            1206,
+            72.9,
+            491
+          ]
+        },
+        {
+          "label": "o3",
+          "model": "o3",
+          "values": [
+            5,
+            1203,
+            64.2,
+            179
+          ]
+        },
+        {
+          "label": "Gemini 2.0 Pro Experimental (02-05)",
+          "model": "gemini-2-0-pro",
+          "values": [
+            6,
+            1171,
+            66.5,
+            974
+          ]
+        },
+        {
+          "label": "quasar-alpha (Checkpoint of GPT 4.1)",
+          "values": [
+            7,
+            1146,
+            66,
+            671
+          ]
+        },
+        {
+          "label": "Grok-3-25-04-09",
+          "model": "grok-3",
+          "values": [
+            8,
+            1143,
+            50.6,
+            934
+          ]
+        },
+        {
+          "label": "Claude 3.5 Sonnet (2024-10-22)",
+          "model": "claude-3-5-sonnet-october-2024",
+          "values": [
+            9,
+            1123,
+            70.9,
+            3551
+          ]
+        },
+        {
+          "label": "GPT 4.5 - Preview (2025-02-27)",
+          "model": "gpt-4-5",
+          "values": [
+            10,
+            1119,
+            70.1,
+            4834
           ]
         }
       ]
@@ -1133003,6 +1133754,49 @@
       ]
     }
   ],
+  "prospera-micro1": [
+    {
+      "key": "prospera-launch",
+      "title": "Pass@3 in the original Prospera evaluation",
+      "source": "https://www.linkedin.com/posts/aliansarinik_introducing-prospera-a-benchmark-that-tests-activity-7448434834114371584-iZYO",
+      "locator": "Ali Ansari’s Prospera launch announcement, evaluation description and Pass@3 results paragraph.",
+      "retrieved": "2026-12-21",
+      "condition": "Models prepared federal tax returns without hints about which forms to file. Experts supplied at least 20 grading criteria per return.",
+      "note": "The announcement does not give the number of returns. These figures describe the launch evaluation. The public sample contains five tasks.",
+      "columns": [
+        {
+          "name": "Pass@3",
+          "definition": "Percentage of returns that passed in at least one of three attempts.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-5.4",
+          "model": "gpt-5-4",
+          "values": [
+            28
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Pro",
+          "model": "gemini-3-1-pro",
+          "values": [
+            18
+          ]
+        },
+        {
+          "label": "Claude Opus 4.6",
+          "model": "claude-opus-4-6",
+          "values": [
+            16
+          ]
+        }
+      ]
+    }
+  ],
   "proverbeval": [
     {
       "key": "choice-order",
@@ -1307413,6 +1308207,49 @@
             0.64,
             4.45,
             0.6
+          ]
+        }
+      ]
+    }
+  ],
+  "scale-agentic-robotics-eval": [
+    {
+      "key": "origotech-dec-2026",
+      "title": "Task pass rates for three newer models",
+      "source": "https://origotech.dev/articles/scale-labs-real-robot-agent-benchmark/",
+      "locator": "Audryk, OrigoTech, 15 December 2026. Opening paragraphs and “What the models actually controlled”.",
+      "retrieved": "2026-12-21",
+      "condition": "Human operators assessed 100 attempts per model, ten for each of ten physical tasks. Each attempt had a 30-minute limit.",
+      "note": "OrigoTech describes the top two models as effectively tied. One success separates them. The report gives no individual rates for the three earlier models.",
+      "columns": [
+        {
+          "name": "Task pass rate",
+          "definition": "Percentage of attempts that a human operator judged successful.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "values": [
+            51
+          ]
+        },
+        {
+          "label": "GPT-6.2 Astra",
+          "model": "gpt-6-2-astra",
+          "values": [
+            50
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "values": [
+            31
           ]
         }
       ]
@@ -1575433,6 +1576270,83 @@
             0.686,
             2.0,
             2.0
+          ]
+        }
+      ]
+    }
+  ],
+  "worldmodelgym": [
+    {
+      "key": "reka-classical-control",
+      "title": "Classical Control decision fidelity",
+      "source": "https://www.linkedin.com/posts/reka-ai_rekalabs-ai-worldmodels-activity-7487854380424245249-pD57",
+      "locator": "Reka AI, WorldModelGym leaderboard announcement, Dreamer-v3 results paragraph.",
+      "retrieved": "2026-12-21",
+      "condition": "Reka tested its Dreamer-v3 model across four environment families. The announcement gives a decision fidelity percentage for Classical Control alone.",
+      "note": "Reka reports decision fidelity here. The methodology describes normalized regret separately. The announcement gives no percentage for the full suite.",
+      "columns": [
+        {
+          "name": "Decision fidelity",
+          "definition": "Reka’s reported decision fidelity for the Classical Control family. Higher values indicate better decisions.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Dreamer-v3",
+          "setting": "Classical Control",
+          "values": [
+            84
+          ]
+        }
+      ]
+    },
+    {
+      "key": "reka-launch-positions",
+      "title": "Dreamer-v3 positions by environment family",
+      "source": "https://www.linkedin.com/posts/reka-ai_rekalabs-ai-worldmodels-activity-7487854380424245249-pD57",
+      "locator": "Reka AI, WorldModelGym leaderboard announcement, Dreamer-v3 results paragraph.",
+      "retrieved": "2026-12-21",
+      "condition": "The positions describe Reka’s launch comparison within each environment family.",
+      "note": "The announcement gives no field size or numerical gaps for these positions.",
+      "columns": [
+        {
+          "name": "Position",
+          "definition": "Position in the family ranking at launch.",
+          "unit": "rank",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Dreamer-v3",
+          "setting": "Meta-World",
+          "values": [
+            1
+          ]
+        },
+        {
+          "label": "Dreamer-v3",
+          "setting": "DeepMind Control",
+          "values": [
+            1
+          ]
+        },
+        {
+          "label": "Dreamer-v3",
+          "setting": "Classical Control",
+          "values": [
+            1
+          ]
+        },
+        {
+          "label": "Dreamer-v3",
+          "setting": "Atari",
+          "values": [
+            2
           ]
         }
       ]
