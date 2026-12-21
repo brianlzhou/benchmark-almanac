@@ -68,6 +68,7 @@ function keysOf(s: Scores) {
   const researchRows: BoardRow[] = [];
   const webDevRows: BoardRow[] = [];
   const arenaRows: BoardRow[] = [];
+  const speechRows: BoardRow[] = [];
   const perBoard = new Map<string, number>();
   // A historical table has its own publication date. Keep it out of the live
   // post count, including when --backfill replays the import from git.
@@ -81,6 +82,7 @@ function keysOf(s: Scores) {
     if (k === researchKey) researchRows.push(r);
     if (r[0] === 'webdev-arena') webDevRows.push(r);
     if (arenaBoards.has(r[0]) && entry === r[1]) arenaRows.push(r);
+    if (r[0] === 'hf-speech-bench') speechRows.push(r);
     if (info.models) blends.set(k, r);
     entries.set(k, entries.has(k) ? null : facts);
   }
@@ -90,7 +92,7 @@ function keysOf(s: Scores) {
     const b = k.slice(0, k.indexOf('\t'));
     perBoard.set(b, (perBoard.get(b) ?? 0) + 1);
   }
-  return { entries, blends, annotated, researchRows, webDevRows, arenaRows, perBoard, boards: s.boards };
+  return { entries, blends, annotated, researchRows, webDevRows, arenaRows, speechRows, perBoard, boards: s.boards };
 }
 
 export function snapshot(scores: Scores, models: CatalogModel[], aliases: BoardAliases = {}) {
@@ -612,7 +614,33 @@ function arenaMoves(prev: Snapshot, cur: Snapshot, moved: Map<string, string>, c
   }
 }
 
+// The old Speech Bench reader matched third-party Whisper repositories to
+// OpenAI's filenames. The original link identifies each repository separately.
+// Suppress a false new post only for an exact change back to that repository.
+function speechMoves(prev: Snapshot, cur: Snapshot, moved: Map<string, string>) {
+  const board = 'hf-speech-bench', page = cur.boards[board];
+  if (!prev.speechRows.length || !sameSource(prev.boards[board], page) ||
+      page?.url !== 'https://huggingface.co/spaces/huggingface/hf-speech-bench' ||
+      page.feed !== 'https://huggingface.co/api/models?filter=hf-asr-leaderboard&cardData=true&limit=1000') return;
+  for (const row of cur.speechRows) {
+    const repo = row[1], match = repo.match(/^([\w.-]+)\/(?:openai-)?whisper[-_](tiny|base|small|medium|large)$/);
+    if (!match || match[1] === 'openai' || row[2] !== null || row[3] !== null) continue;
+    const id = 'whisper-' + match[2], old = rowKey(board, id, null, null), key = rowKey(board, '~' + repo, null, null);
+    const link = 'https://huggingface.co/' + repo;
+    if (prev.entries.get(old) !== null || cur.entries.get(old)?.link !== 'https://huggingface.co/openai/' + id ||
+        prev.entries.has(key) || !prev.released.get(id) ||
+        cur.entries.get(key)?.link !== link || !Number.isFinite(row[4]) ||
+        typeof row[5] !== 'string' || !/^\d{4}-\d\d-\d\d$/.test(row[5])) continue;
+    const linked = (a: BoardRow) => (a[9] as Info | undefined)?.link === link;
+    const before = prev.speechRows.filter(linked);
+    if (before.length !== 1 || cur.speechRows.filter(linked).length !== 1) continue;
+    const expected = row.with(1, id).with(5, prev.released.get(id)).with(9, { ...row[9] as Info, run: row[5] });
+    if (isDeepStrictEqual(before[0], expected)) moved.set(key, old);
+  }
+}
+
 function annotationMoves(prev: Snapshot, cur: Snapshot, moved: Map<string, string>, candidates: Set<string>) {
+  speechMoves(prev, cur, moved);
   webDevMoves(prev, cur, moved, candidates);
   arenaMoves(prev, cur, moved, candidates);
   correctionMoves(prev, cur, moved, candidates);
