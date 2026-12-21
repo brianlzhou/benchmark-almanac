@@ -46776,7 +46776,7 @@
     "level": "everyday",
     "scoring": "verified",
     "format": "agent-task",
-    "description": "Computer-use agents receive desktop screenshots and send keyboard and mouse actions to complete representative task subsets in standardized virtual machines. The benchmark records mean verifier score alongside wall-clock time and model API cost per task.",
+    "description": "Computer-use agents receive screenshots and send keyboard and mouse actions in standardized virtual machines. The benchmark measures partial credit, task time and model API cost on four fixed task sets.",
     "org": "Carnegie Mellon University",
     "released": "2026-09-30",
     "links": {
@@ -46785,11 +46785,11 @@
       "repo": "https://github.com/cua-speedrun/cua-speedrun",
       "leaderboard": "https://cuaspeedrun.com/results.html"
     },
-    "access": "public",
-    "note": "It selects fixed subsets of 50 OSWorld, 52 OSWorld 2.0, 26 CUA-World, and 38 MyPCBench tasks on pinned Modal sandboxes. The leaderboard defaults to mean verifier score with partial credit on the 50-task OSWorld subset, alongside mean task time and API cost. Setup and final verification happen off the clock.",
+    "access": "public+restricted-inputs",
+    "note": "The default ranking covers 50 OSWorld tasks. Separate tables show single-action tests and three other task sets. OSWorld 2.0 requires access approval. CUA-World and MyPCBench use Gemini for grading. The clock excludes setup and grading. Costs exclude Modal compute.",
     "unit": "%",
     "better": "higher",
-    "metric": "Mean verifier score",
+    "metric": "OSWorld mean verifier score",
     "confidence": "verified",
     "evidence": [
       "https://cuaspeedrun.com/results.html",
@@ -46797,9 +46797,19 @@
       "https://arxiv.org/html/2609.40284v1#A5.T7",
       "https://arxiv.org/html/2609.40284v1#A5.T9",
       "https://arxiv.org/html/2609.40284v1#A7.T13",
-      "https://github.com/cua-speedrun/cua-speedrun"
+      "https://github.com/cua-speedrun/cua-speedrun",
+      "https://cuaspeedrun.com/docs.html",
+      "https://cuaspeedrun.com/dataset-osworld2-k52.html",
+      "https://cuaspeedrun.com/dataset-cua-world-long-k26.html",
+      "https://cuaspeedrun.com/dataset-mypcbench-energy38.html",
+      "https://arxiv.org/html/2609.40284v1#A2.SS1",
+      "https://arxiv.org/html/2609.40284v1#A5.T8",
+      "https://openai.com/index/meet-skydive/"
     ],
-    "added": "2026-12-21"
+    "added": "2026-12-21",
+    "productScope": "mixed",
+    "envId": "gym-anything",
+    "gymScope": "built-on"
   },
   {
     "id": "c2rbench",
