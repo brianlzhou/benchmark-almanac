@@ -9,7 +9,7 @@
 // OpenRouter has no reader: its terms (section 7.5) forbid automated copying of any information on its site
 // or service.
 import { key } from '../util.ts';
-import { names, type Reader } from './core.ts';
+import { names, TODAY, type Reader } from './core.ts';
 import { stripTags, parseFeed } from './text.ts';
 import { BLOGS } from './labs.ts';
 
@@ -139,9 +139,14 @@ const LABEL = /^(?:A?\d+(?:\.\d+)?[BKMT]|I?Q\d\w*)$|\d-bit\b|^(?:Apache|CC[- ]BY
 // Exact phrases leave other video models, editions and license-like names alone.
 const NON_MODEL_PHRASES = new Set(['Open-source Apache 2.0', 'OpenMDW 1.1', 'AA-Video-T2V v2.1', 'AA-Video-I2V v2.1']);
 
-/** Retire old news-only mentions too. Independent evidence still warrants review. */
-export const newsLabelOnly = ({ name, sources }: Pick<ModelFind, 'name' | 'sources'>) =>
-  NON_MODEL_PHRASES.has(name) && sources.length > 0 && sources.every((s) => s.kind === 'ainews');
+// AINews headlines capitalize launch verbs. Without a break, "Releases Muse Glimmer 1.5" becomes a name.
+const HEADLINE_VERB = /(?<!\S)(?:Releases|Launches|Introduces|Announces|Unveils|Debuts|Ships|Open-sources)(?= [A-Z])/g;
+
+/** Retire an old headline only when its corrected name is cataloged. Keep independent evidence. */
+export function newsLabelOnly({ name, sources }: Pick<ModelFind, 'name' | 'sources'>, known?: ModelReader['known']) {
+  if (!sources.length || !sources.every((s) => s.kind === 'ainews')) return false;
+  return NON_MODEL_PHRASES.has(name) || (name.search(HEADLINE_VERB) === 0 && !!known?.(name.slice(name.indexOf(' ') + 1)));
+}
 
 const LEAD_VERB = /^(?:Introducing|Releasing|Announcing|Launching|Meet|New|Open-sourcing)\s+/;
 
@@ -280,7 +285,7 @@ export async function ainewsModels(x: ModelReader) {
     const cut = full.search(/AI Reddit Recap/i);
     const html = cut > 0 ? full.slice(0, cut) : full;
     for (const li of html.matchAll(/<li[^>]*>([\s\S]*?)(?=<li[\s>]|<\/li>)/g)) {
-      const text = stripTags(li[1]);
+      const text = stripTags(li[1]).replace(HEADLINE_VERB, (verb) => verb.toLowerCase());
       if (/\(Activity: \d+\)/.test(text)) continue;
       for (const { name, org } of modelMentions(text)) {
         // the maker: "Reflection's Beam 1.0", or a family the lab names its models after ("Qwen4-Max")
@@ -530,10 +535,10 @@ export async function labSites(x: ModelReader) {
 
 // ---- leaderboards ------------------------------------------------------------------------------------
 /**
- * Board names with no model record (leaderboards.json `others`). A name new since the last run that two or more
- * boards list becomes a find. A name that matches a find from another source adds a board as evidence.
+ * Board names with no model record (leaderboards.json `others`). A new name can reach two distinct boards
+ * across runs in the discovery window. One board still adds evidence to a find from another source.
  */
-export function boardNames(x: ModelReader, others: [string, string, ...unknown[]][]) {
+export function boardNames(x: ModelReader, others: [string, string, ...unknown[]][], today = TODAY) {
   const groups = new Map<string, { name: string; boards: Set<string> }>();
   for (const [board, raw] of others) {
     const name = raw.replace(/\s*\([^)]*\)\s*$/, '').trim();
@@ -545,13 +550,24 @@ export function boardNames(x: ModelReader, others: [string, string, ...unknown[]
   }
   x.r.read(groups.size);
   const before = x.seen.boards ? new Set(x.seen.boards) : null;
+  // Speko listed Muse Realtime Voice one day before Arcada. Keep the first day, without renewing it on
+  // each run. The baseline includes old names on just one board, which are never new on their own.
+  const pending = new Map<string, string>();
+  for (const entry of x.seen['boards:pending'] ?? []) {
+    const [day, k] = entry.split(':');
+    if (day >= x.from && before?.has(k) && groups.has(k)) pending.set(k, day);
+  }
   for (const [k, g] of groups) {
-    const fresh = before && !before.has(k) && g.boards.size >= 2;
-    if (!fresh && !x.finds.has(k)) continue;
+    const fresh = before && !before.has(k);
+    if (fresh && g.boards.size === 1) pending.set(k, today);
+    if (!x.finds.has(k) && (g.boards.size < 2 || (!fresh && !pending.has(k)))) continue;
+    pending.delete(k);
     const list = [...g.boards].sort();
     x.add({ name: g.name, url: `/benchmarks/${list[0]}/` }, { source: `Leaderboards (${list.length}: ${list.slice(0, 3).join(', ')}${list.length > 3 ? ', ...' : ''})`, kind: 'boards', url: `/benchmarks/${list[0]}/` });
   }
   x.seen.boards = [...groups.keys()];
+  if (pending.size) x.seen['boards:pending'] = [...pending].map(([k, day]) => `${day}:${k}`);
+  else delete x.seen['boards:pending'];
   if (!before) x.r.note('first run: recorded a baseline of board names');
 }
 
