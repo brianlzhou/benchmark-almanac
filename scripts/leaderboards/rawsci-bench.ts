@@ -1,14 +1,28 @@
 // Use the published 54-benchmark median. A text-only model, the best-of-seven
 // composite and record-removal controls must never become full-suite rows.
 import type { BoardPart, BoardStat, Leaderboard } from './types.ts';
+import { createHash } from 'node:crypto';
+import { scoreValues } from '../lib/score-precision.ts';
 import { fetchText, parseCsv } from '../lib/util.ts';
 import { jsonAfter } from '../lib/html.ts';
 import { markdownTables } from '../lib/boards/github-markdown.ts';
 import { checkedRows, guardFrontierSnapshot } from '../lib/boards/lb-w4-webb-snapshot.ts';
 
-const project = 'https://kejunying-lab.github.io/RawSci-Bench/';
-const root = 'https://raw.githubusercontent.com/kejunying-lab/RawSci-Bench/HEAD/';
-const feed = root + 'README.md';
+// The December release expands the suite to 61. Keep all three sources on
+// the authors' 54-benchmark release, including its 45 shared text tasks.
+const revision = 'ae4aef06a7a78b8e9f7e22ecc431a0c9576fb1a7';
+const root = 'https://raw.githubusercontent.com/kejunying-lab/RawSci-Bench/' + revision + '/';
+const files = {
+  'README.md': '1b8f0b0dfd29cf1ab0bd645d7d641f5476eb5a22f10a89a32cf81b0b30c5446b',
+  'docs/index.html': '5bab829b626428c5f39f66e810dfaee63cb27badc3ce116f1739fbc1dffcd9af',
+  'data/scores.csv': '9c4f3f427243d4c69419a6f942a2d8ba715d9231302a9358bfdb45e776fc881a',
+};
+async function releaseFile(path: keyof typeof files) {
+  const body = await fetchText(root + path, { redirect: 'error', credentials: 'omit' });
+  if (createHash('sha256').update(body).digest('hex') !== files[path])
+    throw new Error('RawSci-Bench 54-benchmark release changed at ' + path);
+  return body;
+}
 type Model = { id: string; label: string; tier: string; done: number; eligible: number; status: string; scored: boolean };
 type Published = {
   score: number; skill: number; lo: number | null; hi: number | null; slo: number | null; shi: number | null;
@@ -47,18 +61,19 @@ function value(s: string) {
   return Number(s);
 }
 const board: Leaderboard = {
-  benchmark: 'rawsci-bench', url: 'https://github.com/kejunying-lab/RawSci-Bench#frontier-leaderboard', feed,
+  benchmark: 'rawsci-bench', static: 'paper', feed: root + 'README.md',
+  url: 'https://github.com/kejunying-lab/RawSci-Bench/blob/' + revision + '/README.md#frontier-leaderboard',
   terms: 'The authors publish aggregate scores in the RawSci-Bench repository and project site.',
   headline: 'Median skill across all 54 benchmarks. Zero is the trivial baseline and one is the best possible value. The three text-only models lack nine image results.',
   stats,
   async fetch() {
-    const md = await fetchText(feed);
+    const md = await releaseFile('README.md');
     const header = 'Model|Median skill|Interval above baseline|Every specialist|At least half|At least one|Benchmarks with a list';
     const [table, extra] = markdownTables(md).filter(t => t[0].join('|') === header);
     if (!table || extra || !md.includes('completed all 54 benchmarks') ||
         !md.includes('45 text benchmarks') || !md.includes('single-turn pure LLM call') ||
         !md.includes('0 tools · 0 code · 0 fine-tuning')) throw new Error('Check RawSci-Bench protocol');
-    const site = await fetchText(project);
+    const site = await releaseFile('docs/index.html');
     const modelStart = site.indexOf('"models":[{"id":');
     if (modelStart < 0 || modelStart !== site.lastIndexOf('"models":[{"id":')) throw new Error('Check RawSci-Bench roster');
     const models = jsonAfter<Model[]>(site.slice(modelStart), '"models":').filter(m => m.tier === 'frontier');
@@ -70,7 +85,7 @@ const board: Leaderboard = {
         tests.filter(t => t.channel === 'text').length !== 45 || tests.filter(t => t.channel === 'image').length !== 9 ||
         tests.filter(t => t.paired_specialist.length).length !== 16)
       throw new Error('Check RawSci-Bench channels and paired comparisons');
-    const csv = parseCsv(await fetchText(root + 'data/scores.csv')).filter(t => t.condition === 'record');
+    const csv = parseCsv(await releaseFile('data/scores.csv')).filter(t => t.condition === 'record');
     if (tests.length !== 54 || new Set(tests.map(t => t.id)).size !== 54 || domains.length !== 6 ||
         domains.some(d => tests.filter(t => t.domain === d.domain).length !== d.count) ||
         models.length !== table.length - 2 || table.at(-1)?.[0] !== 'Best of seven' ||
@@ -180,7 +195,10 @@ const board: Leaderboard = {
         }
       }
       if (!Object.values(metrics).every(Number.isFinite)) throw new Error('Invalid RawSci-Bench value');
-      return { model: guardFrontierSnapshot(label), setting: 'Single turn, no tools or fine-tuning', score, metrics };
+      // This edition was first imported as a live board. Preserve its stored
+      // precision after the source checks above, even on a fixed-report sync.
+      const row = { model: guardFrontierSnapshot(label), setting: 'Single turn, no tools or fine-tuning', score, metrics };
+      return { ...row, metrics: scoreValues(row, false).metrics };
     });
     board.parts = parts;
     board.stats = measures;

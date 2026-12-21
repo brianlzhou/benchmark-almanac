@@ -126,7 +126,7 @@ for (const [id, spec] of Object.entries(READERS)) {
 }
 
 const items = [...finds.values()]
-  .filter((f) => !dismissed.has(f.key) && !newsLabelOnly(f) && !known(f.name) && f.last >= daysAgo(21))
+  .filter((f) => !dismissed.has(f.key) && !newsLabelOnly(f, known) && !known(f.name) && f.last >= daysAgo(21))
   .map((f) => ((f.score = modelScore(f)), f))
   .filter((f) => f.score >= 3)
   .sort((a, b) => b.score - a.score || b.last.localeCompare(a.last) || a.name.localeCompare(b.name));

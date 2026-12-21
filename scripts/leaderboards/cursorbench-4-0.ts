@@ -7,7 +7,7 @@
 // data, never execute the downloaded bundle. Score is task success in percent, avgCost is dollars per task,
 // outputTokens is output tokens per task, and avgSteps is agent steps per task.
 import type { Leaderboard, LeaderboardRow } from './types.ts';
-import { fetchText } from '../lib/util.ts';
+import { checkedWayback } from '../lib/boards/checked-wayback.ts';
 const SNAPSHOT = '20261117220402';
 const PAGE = `https://web.archive.org/web/${SNAPSHOT}/https://cursor.com/cursorbench`;
 const RAW_PAGE = `https://web.archive.org/web/${SNAPSHOT}id_/https://cursor.com/cursorbench`;
@@ -18,6 +18,7 @@ const MODEL = /key:"([^"]+)",version:"[^"]+",label:"([^"]+)"[^\[{}]*,runs:\[([^\
 const board: Leaderboard = {
   benchmark: 'cursorbench-4-0', url: PAGE, feed: `${CHUNK} (the chart data of the archived 2026-11-17 page)`,
   stats: { steps: { name: 'Steps per task', unit: 'count', better: 'lower' } },
+  headline: 'The Internet Archive captured this edition on November 17, 2026. Later checks verify the same results.',
   terms: "Cursor's robots.txt allows the leaderboard. Cursor's terms restrict automated extraction. The Internet Archive preserves this public Cursor chart, and Benchmark Almanac credits and links Cursor as the source.",
   chart: {
     title: 'CursorBench score by average cost per task',
@@ -25,11 +26,11 @@ const board: Leaderboard = {
     y: { key: 'score', label: 'CursorBench score', unit: '%', better: 'higher' },
   },
   async fetch() {
-    const page = await fetchText(RAW_PAGE);
+    const page = await checkedWayback(RAW_PAGE, '427dbb79d76d06e269aa04809321ead07a4afc782a106dd48705b504142bd9ed');
     if (!page.includes('Compare CursorBench 4.0 results') || page.includes('CursorBench 4.1')) throw new Error('Archived CursorBench page is not the 4.0 chart');
     if (!page.includes(new URL(CHUNK.replace(/^.*id_\//, '')).pathname)) throw new Error('Archived CursorBench page no longer loads the 4.0 chart chunk');
     await new Promise(resolve => setTimeout(resolve, 1050));
-    const js = await fetchText(CHUNK);
+    const js = await checkedWayback(CHUNK, '2442bae80b5446658c12f64f35aebcb83b4788701f104f5887cbe915ff12a9a1');
     const rows: LeaderboardRow[] = [];
     for (const [, , model, runs] of js.matchAll(MODEL)) {
       for (const r of runs.matchAll(/\{([^{}]+)\}/g)) {

@@ -185,6 +185,8 @@ export interface Leaderboard {
    * plot it ("Everything the board measures").
    */
   stats?: Record<string, BoardStat>;
+  /** Keep a fixed table's published names and units for uncertainty fields. The UI still excludes them from rankings. */
+  preserveSpreadLabels?: true;
   /** Preserve the published digits for these metrics when a live board also reports exact counts or fixed results. */
   exactMetrics?: readonly string[];
   /**

@@ -2,7 +2,7 @@
 // A leaderboard as columns, after Artificial Analysis and Design Arena: columns in each lab's color grow
 // from one baseline, the value sits on the cap, and the lab's mark and the model's name sit under the
 // baseline. Every model on the board is drawn. A board wider than the page scrolls sideways, with
-// arrows and a count of the ranks in view. Desktop only; phones get BarBoard.
+// arrows and a count of the entries in view. Desktop only; phones get BarBoard.
 import type { Score } from '../lib/types.ts';
 import EntryMarks from './EntryMarks.astro';
 import { LEADERBOARDS, modelById, sourceLabel, isClaim, isRerun, entryLabel, intervalName } from '../lib/data.ts';
@@ -12,6 +12,7 @@ import { labColor, agentTint } from '../lib/palette.ts';
 import { scoreBare, score as fmt, monthYear } from '../lib/format.ts';
 import { niceMax, ratingFloor } from '../lib/scale.ts';
 import { featuredIds } from '../lib/routes.ts';
+import { boardRanks } from '../lib/board-ranking.ts';
 import { frontierAttrs } from '../lib/frontier.ts';
 
 interface Props {
@@ -20,6 +21,7 @@ interface Props {
   height?: number;
 }
 const { scores, unit = '%', height = 260 } = Astro.props;
+const ranks = boardRanks(scores);
 const rows = scores;
 const top = Math.max(...rows.map((s) => s.value), 1e-9);
 const rated = unit === 'elo' || unit === 'rating';
@@ -53,10 +55,10 @@ const what = rows.some((s) => !s.model) ? 'entries' : 'models';
         </p>
         {many && (
           <div class="cols-arrows" data-dl-skip>
-            <button type="button" class="arw" data-cols-go="-1" aria-label="Earlier ranks" disabled>
+            <button type="button" class="arw" data-cols-go="-1" aria-label="Earlier entries" disabled>
               <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M8.5 3 4.5 7l4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
             </button>
-            <button type="button" class="arw" data-cols-go="1" aria-label="Later ranks">
+            <button type="button" class="arw" data-cols-go="1" aria-label="Later entries">
               <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="m5.5 3 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
             </button>
           </div>
@@ -88,7 +90,7 @@ const what = rows.some((s) => !s.model) ? 'entries' : 'models';
           const wk = whisker(s);
           const tipAttrs = {
             'data-tv': fmt(s.value, unit),
-            'data-tn': `${i + 1}. ${label}${s.setting && s.setting !== 'unknown' ? ` (${s.setting})` : ''}`,
+            'data-tn': `${ranks[i]}. ${label}${s.setting && s.setting !== 'unknown' ? ` (${s.setting})` : ''}`,
             'data-ts': `${src(s)}${s.date ? `, ${monthYear(s.date)}` : ''}${wk ? `\n\n${wk.text}` : ''}`,
           };
           return (
@@ -159,7 +161,7 @@ const what = rows.some((s) => !s.model) ? 'entries' : 'models';
 </div>
 
 <script>
-  // the count of ranks in view, the arrows, and the fades at each scrolled edge
+  // the count of entries in view, the arrows, and the fades at each scrolled edge
   for (const box of document.querySelectorAll<HTMLElement>('[data-cols]')) {
     const sc = box.querySelector<HTMLElement>('[data-cols-scroll]')!;
     const all = [...sc.querySelectorAll<HTMLElement>('.col')];
@@ -198,7 +200,7 @@ const what = rows.some((s) => !s.model) ? 'entries' : 'models';
       box.classList.toggle('at-end', atEnd);
       prev.disabled = atStart;
       next.disabled = atEnd;
-      n.textContent = over ? `Ranks ${first + 1} to ${last + 1} of ${cols.length}.` : '';
+      n.textContent = over ? `Entries ${first + 1} to ${last + 1} of ${cols.length}.` : '';
     };
     const queue = () => {
       if (!frame) frame = requestAnimationFrame(update);

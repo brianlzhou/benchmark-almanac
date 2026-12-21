@@ -66265,5 +66265,156 @@
         "as_written": "MacAgentBench"
       }
     ]
+  },
+  {
+    "id": "openai-gpt-live-1-2-2026-12-18",
+    "lab": "openai",
+    "model": "gpt-live-1-2",
+    "date": "2026-12-18",
+    "title": "Introducing GPT-Live-1.2 with full-duplex video",
+    "url": "https://openai.com/index/introducing-gpt-live-1-2/",
+    "tier": "mid",
+    "notes": "Scores are GPT-Live-1.2's own results from the launch post's Video table, run with Astra 6.3 as the backend, and from Table 6 of the linked system card, where GPQA Diamond was run without tools or delegation. ProactiveVideoQA and RepCount-A follow the Thinking Machines Lab streaming protocols, and OmniInteract global IA-QTF1 is converted from the printed 61.5 to the benchmark's 0 to 1 scale. Charades is left out because it is a streaming adaptation of Charades-STA, and τ-Voice 2.0 is left out because the page gives only multilingual and English rows and credits voice scores partly to Artificial Analysis without marking which. The adapted AV-SpeakerBench and MentalHealthBench runs, the pass^3 τ-Entity score, the Full-Duplex-Bench 1.5 category averages, the ProactiveVideoQA WEB+EGO subset and the safety evaluations are also left out.",
+    "results": [
+      {
+        "benchmark": "proactive-videoqa",
+        "score": 52.3,
+        "unit": "score",
+        "as_written": "ProactiveVideoQA, PAUC@0.5 (GPT-Live-1.2 (Astra 6.3))"
+      },
+      {
+        "benchmark": "repcount-a",
+        "score": 44.7,
+        "unit": "score",
+        "as_written": "RepCount-A, accuracy within ±1 (GPT-Live-1.2 (Astra 6.3))"
+      },
+      {
+        "benchmark": "omniinteract",
+        "score": 0.615,
+        "unit": "score",
+        "as_written": "OmniInteract, global IA-QTF1 (GPT-Live-1.2 (Astra 6.3), printed as 61.5%)"
+      },
+      {
+        "benchmark": "gpqa-diamond",
+        "score": 82.8,
+        "unit": "%",
+        "as_written": "GPQA Diamond (GPT-Live-1.2, without tools or delegation, Table 6)"
+      }
+    ]
+  },
+  {
+    "id": "nvidia-nemotron-labs-cascade-3-30b-a3b-2026-12-18",
+    "lab": "nvidia",
+    "model": "nemotron-labs-cascade-3-30b-a3b",
+    "date": "2026-12-18",
+    "title": "Nemotron-Labs-Cascade-3-30B-A3B (Hugging Face model card)",
+    "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+    "tier": "open-weights",
+    "notes": "Scores are Nemotron-Labs-Cascade-3-30B-A3B's own results from the Benchmark Results table on the Hugging Face model card. The model card lists mini-swe-agent 2.1.0 for SWE evaluations and mini-swe-agent 2.4.6 and Claude Code 2.1.332 for terminal evaluations, all with temperature 1.0 and top_p 0.95. Humanity's Last Exam is recorded under the no-tools, split-unspecified measure because the table labels the row HLE (no tool) without naming a question subset. All seventeen rows in the table match catalog records, so no table scores are left out.",
+    "results": [
+      {
+        "benchmark": "swe-bench-verified",
+        "score": 75.7,
+        "unit": "%",
+        "as_written": "SWE Verified (Nemotron-Labs-Cascade-3-30B-A3B)"
+      },
+      {
+        "benchmark": "swe-bench-multilingual",
+        "score": 73.1,
+        "unit": "%",
+        "as_written": "SWE Multilingual (Nemotron-Labs-Cascade-3-30B-A3B)"
+      },
+      {
+        "benchmark": "swe-bench-pro",
+        "score": 59.4,
+        "unit": "%",
+        "as_written": "SWE Pro V1 (Nemotron-Labs-Cascade-3-30B-A3B)"
+      },
+      {
+        "benchmark": "swe-bench-pro-v2",
+        "score": 95.3,
+        "unit": "%",
+        "as_written": "SWE Pro V2 (Nemotron-Labs-Cascade-3-30B-A3B)"
+      },
+      {
+        "benchmark": "swe-bench-pro-v2-hard",
+        "score": 79.2,
+        "unit": "%",
+        "as_written": "SWE Pro V2 (Hard) (Nemotron-Labs-Cascade-3-30B-A3B)"
+      },
+      {
+        "benchmark": "deepswe-v1-1",
+        "score": 55.4,
+        "unit": "%",
+        "as_written": "DeepSWE v1.1 (Nemotron-Labs-Cascade-3-30B-A3B)"
+      },
+      {
+        "benchmark": "terminal-bench-2-1",
+        "score": 85.3,
+        "unit": "%",
+        "as_written": "Terminal Bench 2.1 (Nemotron-Labs-Cascade-3-30B-A3B)"
+      },
+      {
+        "benchmark": "terminal-bench-4-0",
+        "score": 19.1,
+        "unit": "%",
+        "as_written": "Terminal Bench 4.0 (Nemotron-Labs-Cascade-3-30B-A3B)"
+      },
+      {
+        "benchmark": "terminal-bench-4-1",
+        "score": 18.5,
+        "unit": "%",
+        "as_written": "Terminal Bench 4.1 (Nemotron-Labs-Cascade-3-30B-A3B)"
+      },
+      {
+        "benchmark": "nl2repo-bench",
+        "score": 55.6,
+        "unit": "%",
+        "as_written": "NL2Repo (Nemotron-Labs-Cascade-3-30B-A3B)"
+      },
+      {
+        "benchmark": "cybergym",
+        "score": 74.5,
+        "unit": "%",
+        "as_written": "CyberGym (Nemotron-Labs-Cascade-3-30B-A3B)"
+      },
+      {
+        "benchmark": "browsecomp",
+        "score": 70.5,
+        "unit": "%",
+        "as_written": "BrowseComp (Nemotron-Labs-Cascade-3-30B-A3B)"
+      },
+      {
+        "benchmark": "tau3-bench",
+        "score": 72.9,
+        "unit": "%",
+        "as_written": "Tau3 (Nemotron-Labs-Cascade-3-30B-A3B)"
+      },
+      {
+        "benchmark": "aime-2026",
+        "score": 93.8,
+        "unit": "%",
+        "as_written": "AIME26 (Nemotron-Labs-Cascade-3-30B-A3B)"
+      },
+      {
+        "benchmark": "livecodebench-v6",
+        "score": 84.2,
+        "unit": "%",
+        "as_written": "LiveCodeBench v6 (Nemotron-Labs-Cascade-3-30B-A3B)"
+      },
+      {
+        "benchmark": "gpqa-diamond",
+        "score": 84.8,
+        "unit": "%",
+        "as_written": "GPQA-Diamond (Nemotron-Labs-Cascade-3-30B-A3B)"
+      },
+      {
+        "benchmark": "humanitys-last-exam",
+        "score": 15.4,
+        "unit": "%",
+        "as_written": "HLE (no tool) (Nemotron-Labs-Cascade-3-30B-A3B)",
+        "measure": "no-tools-unspecified"
+      }
+    ]
   }
 ]

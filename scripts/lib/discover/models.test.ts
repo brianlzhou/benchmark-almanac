@@ -1,7 +1,7 @@
 // Tests for the model discovery helpers: run with `npm test`.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { modelMentions, modelNames, newsLabelOnly, isRepack, derivedFrom, otherFamily, modelKey, modelScore, launchedModel, launchedModels, dateName, pageTitles, postsOf, labSites, LAB_SITES, SITE_RULES, type ModelFind, type ModelReader } from './models.ts';
+import { ainewsModels, boardNames, modelMentions, modelNames, newsLabelOnly, isRepack, derivedFrom, otherFamily, modelKey, modelScore, launchedModel, launchedModels, dateName, pageTitles, postsOf, labSites, LAB_SITES, SITE_RULES, type ModelFind, type ModelReader } from './models.ts';
 
 test("a lab's launch post names its model", () => {
   const lead = 'Today we are introducing our second model generation with Inkling 2 Small. It is a Mixture-of-Experts model with 594B total parameters.';
@@ -238,4 +238,64 @@ test('a date beside a title is not a model name', () => {
   for (const name of ['Gemini Titanium', 'DeepSeek V4.1 Flash 1214', 'Mistral 5 Flash', 'May 2', 'gpt-4o-2024-08-06']) assert.equal(dateName(name), false, name);
   const lead = 'Introducing Fusion in Devin Desktop & CLI 2026.09.11 Fusion is the most efficient frontier harness for Opus, Fable and GPT models. It routes each step to the model that fits it.';
   assert.deepEqual(launchedModels(['Introducing Fusion in Devin Desktop & CLI | Cognition'], lead), []);
+});
+
+test('AINews headline verbs leave room for the full model name and keep the launch checks', async () => {
+  const articles = [
+    '@AIatMeta: Releases Muse Glimmer 1.5, a 30B Apache 2.0 dense model.',
+    'Launches Aurora Realtime Voice 1.0, a speech model.',
+    'Google DeepMind Introduces Genie 4, its new world model.',
+    'Announces Apache 2.0 licensing for its models.',
+    'Unveils SWE-Bench Pro v2 to test models.',
+    'Rumor: Releases Sky 3, a video model.',
+    'Meta launched the Muse Realtime Voice API.',
+  ];
+  const xml = `<item><pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate><content:encoded><![CDATA[${articles.map((t) => `<li>${t}</li>`).join('')}]]></content:encoded></item>`;
+  const { x, found } = siteReader({ 'https://latent.space/feeds/news.xml': xml }, {});
+  await ainewsModels(x);
+  assert.deepEqual(found, ['Muse Glimmer 1.5', 'Aurora Realtime Voice 1.0', 'Genie 4']);
+});
+
+test('a stale AINews launch verb retires only when the corrected name is cataloged', () => {
+  const news = { kind: 'ainews' as const, source: 'AINews', url: '' };
+  const board = { kind: 'boards' as const, source: 'Leaderboard', url: '' };
+  const name = 'Releases Muse Glimmer 1.5';
+  const known = (n: string) => n === 'Muse Glimmer 1.5';
+  assert.ok(newsLabelOnly({ name, sources: [news] }, known));
+  assert.ok(!newsLabelOnly({ name, sources: [news] }, () => false));
+  assert.ok(!newsLabelOnly({ name, sources: [news, board] }, known));
+  assert.ok(!newsLabelOnly({ name: 'New Muse Glimmer 1.5', sources: [news] }, known));
+});
+
+test('a name can reach two different boards on separate days, once', () => {
+  const name = 'muse-realtime-voice-1.0';
+  const first: [string, string][] = [['speko', name]];
+  const second: [string, string][] = [...first, ['arcada', name], ['arcada', name]];
+  const { x, found } = siteReader({}, { boards: [] });
+  boardNames(x, first, '2026-12-18');
+  boardNames(x, [...first, ...first], '2026-12-18');
+  assert.deepEqual(found, []);
+  x.from = '2026-12-16';
+  boardNames(x, second, '2026-12-19');
+  boardNames(x, second, '2026-12-19');
+  assert.deepEqual(found, [name]);
+});
+
+test('a board baseline and expired first sightings do not become new finds', () => {
+  const { x, found } = siteReader({}, {});
+  boardNames(x, [['one', 'Old 1']], '2026-12-18');
+  const one: [string, string][] = [['one', 'Old 1'], ['one', 'Waiting 1']];
+  boardNames(x, one, '2026-12-18');
+  boardNames(x, [...one, ['two', 'Old 1']], '2026-12-19');
+  x.from = '2026-12-19';
+  boardNames(x, [...one, ['two', 'Old 1'], ['two', 'Waiting 1'], ['one', 'New 1'], ['two', 'New 1']], '2026-12-22');
+  assert.deepEqual(found, ['New 1']);
+  assert.equal(x.seen['boards:pending'], undefined);
+});
+
+test('one board still corroborates a find from other readers', () => {
+  const { x, found } = siteReader({}, { boards: ['aurora1'] });
+  x.finds.set('aurora1', { name: 'Aurora 1' } as ModelFind);
+  boardNames(x, [['one', 'Aurora 1']], '2026-12-18');
+  assert.deepEqual(found, ['Aurora 1']);
 });

@@ -1,7 +1,7 @@
 // Real-SWE measures resolution of private enterprise coding tasks. The makers replaced the live page
 // with version 1.1. This September archive preserves the original table, its confidence whiskers,
 // per-task pass counts and estimated rollout costs. The headline is the exact resolution percentage.
-import { gunzipSync } from 'node:zlib';
+import { checkedWayback } from '../lib/boards/checked-wayback.ts';
 import type { Leaderboard, BoardPart } from './types.ts';
 import { tables } from '../lib/html.ts';
 import { checked } from '../lib/boards/arxiv-span-tables.ts';
@@ -11,12 +11,10 @@ const taskNames = ['API keys & environments', 'Multi-region sweep', 'Entitlement
 const parts: Record<string,BoardPart> = Object.fromEntries(taskNames.map(name => [name.replace(/[^A-Za-z0-9]/g, ''), {name, unit: '%'}]));
 const board: Leaderboard = {
   benchmark: 'real-swe', harnesses: 'system', url: feed.replace('id_/', '/'), feed, parts,
+  headline: 'The Internet Archive captured this edition on September 23, 2026. Later checks verify the same results.',
   terms: 'Specific Labs published these results. The Internet Archive provides the September snapshot (https://archive.org/about/terms.php).',
   async fetch() {
-    const response = await fetch(feed);
-    if (!response.ok) throw new Error('Archive HTTP ' + response.status);
-    const bytes = Buffer.from(await response.arrayBuffer());
-    const html = (bytes[0] === 0x1f && bytes[1] === 0x8b ? gunzipSync(bytes) : bytes).toString();
+    const html = await checkedWayback(feed, 'caebfb0602e7adb7deef203cea9962af0acb14888a18f7b943775426800f61a3');
     const all = tables(html);
     const ranks = all.find(t => t[0].map(c => c.text).join('|') === '#|Model|Harness|Resolution rate');
     const tasks = all.find(t => t[0][0]?.text === 'Task');

@@ -46,6 +46,7 @@ import { poolViews, aheadElsewhere, firstPast, newerClaims } from '../../lib/poo
 import { frontierAttrs } from '../../lib/frontier.ts';
 import { progressFile } from '../../lib/progress-data.ts';
 import { AREA_BY_ID, CATEGORY_NAMES, SUB_BY_ID, LEVEL_BY_ID, SCORING_BY_ID, FORMAT_BY_ID, SECTION_NAMES, RANKED_BY_PEOPLE_OR_MATCHES } from '../../lib/taxonomy.ts';
+import { boardRanks, sharedLead } from '../../lib/board-ranking.ts';
 import { leaderLine, lifeLine, setAsOf } from '../../lib/findings.ts';
 import { monthYear, fullDate, humanDate, longMonthYear, proseDates, boardScore as fmt, boardCost, boardDetail, count, repoName, hostname, shortNum, detailedPercent } from '../../lib/format.ts';
 import githubJson from '../../../data/github.json';
@@ -231,9 +232,14 @@ const ROW_TEXT: Record<string, string> = {
 };
 const reignNames = Object.fromEntries(reignRows.map((r) => [`${b.id}|${r.source}`, { name: ROW_NAME[r.source] }]));
 // the pools the page can switch between: the source it leads with, every independent run, and claims too
-const pools = poolViews(b.id, reignFrom);
+const pools = poolViews(b.id, reignFrom).map(v => {
+  const tie = sharedLead(v.board, unit, 'models');
+  const lead = tie ?? (v.best && `${modelById.get(v.best.model)?.name ?? v.best.model} leads with ${fmt(v.best.value, unit)}`);
+  return { ...v, ranks: boardRanks(v.board), tie, lead };
+});
 const poolOn = pools.length > 1;
-const examLeader = scaleExam ? pools.find((v) => v.pool === 'all')?.best : undefined;
+const examPool = scaleExam ? pools.find((v) => v.pool === 'all') : undefined;
+const examLeader = !examPool?.tie && !sharedLead(s.board, unit, 'models') ? examPool?.best : undefined;
 const examClaim = examLeader?.source === 'card' && examLeader.model !== s.best?.model
   ? [...s.cites, ...s.docCites].find((c) => c.card.id === examLeader.card)?.card
   : undefined;
@@ -326,7 +332,8 @@ const entryViews =
         ...(hasProductsTab ? [{ key: 'products', label: 'Products', scores: s.productBoard, what: 'entries', tip: productTip }] : []),
       ]
     : [];
-const views = entryViews.length > 1 ? entryViews : [{ key: 'every', label: '', scores: s.shown, what: shownWhat, tip: '' }];
+const views = (entryViews.length > 1 ? entryViews : [{ key: 'every', label: '', scores: s.shown, what: shownWhat, tip: '' }])
+  .map(v => ({ ...v, ranks: boardRanks(v.scores) }));
 // the pool the page opens on: whichever independent view has the most entries, so a thin official board opens on
 // every independent run while a full one (Arena's, with entries outside our model list) stays as it is. The view
 // with labs' claims included opens only when it is all there is, so a lab's own number never leads by default.
@@ -354,6 +361,11 @@ const hasIv = (xs: Score[]) => xs.some((x) => x.info?.low !== undefined && x.inf
 const wkPools = [...(views.some((v) => hasIv(v.scores)) ? ['headline'] : []), ...pools.slice(1).filter((v) => hasIv(v.board)).map((v) => v.pool)];
 const sameBest = s.sameHarness?.[0];
 const prodBest = hasProductsTab ? s.productBoard[0] : undefined;
+// A system can tie a model, even when that model leads the Models tab alone.
+const everyTie = arenaClaims ? undefined : sharedLead(s.shown, unit, shownWhat);
+const modelTie = sharedLead(s.board, unit, 'models');
+const sameTie = sharedLead(s.sameHarness ?? [], unit, 'models');
+const productTie = sharedLead(s.productBoard, unit, 'products');
 // every chart of the official board follows the Entries switch: one render per view, shown by CSS
 const officialRuns = leaderboardRunsFor(b.id);
 const runViews = views.map((v) => {
@@ -428,7 +440,7 @@ const trail = [
 ];
 // search results and link previews lead with who is ahead, in the words of the leaderboard heading below, then
 // what the benchmark tests
-const metaLead = otherAhead
+const metaLead = everyTie && shownWhat === 'entries' ? everyTie : otherAhead
   ? `${entryLabel(otherAhead)} tops the leaderboard with ${fmt(otherAhead.value, unit)}`
   : dedicatedHarness && s.best?.system
     ? `${entryLabel(s.best)} tops the leaderboard with ${fmt(s.best.value, unit)}`
@@ -436,7 +448,7 @@ const metaLead = otherAhead
       ? leaderLine(s, gap?.last)
       : '';
 // Search engines get the words people search for. A page with no scores has no leaderboard to offer.
-const searchTitle = s.nScores > 0 ? `${b.name} leaderboard and scores (${longMonthYear(AS_OF)})`
+const searchTitle = s.shown.length > 0 || s.nScores > 0 ? `${b.name} leaderboard and scores (${longMonthYear(AS_OF)})`
   : descriptiveOnly ? `${b.name} descriptive results`
   : taskTables.length ? `${b.name} benchmark scores by task` : `${b.name} benchmark: what it tests`;
 const metaDescription = `${metaLead ? `${metaLead}. ` : ''}${b.description ?? `${b.name}: scores, leaderboard, and which model cards report it.`}`;
@@ -479,28 +491,32 @@ const cite = {
       <h1 class="with-amark">{b.name.split(' ').slice(0, -1).join(' ')} <span class="tail">{b.name.split(' ').at(-1)}<AreaMark area={s.area} size={20} /></span></h1>
       <div class="mast">
         <div class="pool-headline">
-          {otherAhead && (
+          {everyTie && <span class="mast-lead ent-every">{everyTie}</span>}
+          {!everyTie && otherAhead && (
             <span class="mast-lead ent-every">
               <ModelName id={otherAhead.model} name={otherAhead.name} system={otherAhead.system} product={otherAhead.product} harness={otherAhead.harness} models={otherAhead.info?.models} kaggleCompetition={isKaggle} benchmark={b.id} size={18} />
               <b class="num">{fmt(otherAhead.value, unit)}</b>
               <span class="muted">tops its leaderboard</span>
             </span>
           )}
-          {s.best && top && (
-            <span class="mast-lead ent-not-same">
+          {modelTie && <span class="mast-lead ent-models">{modelTie}</span>}
+          {!modelTie && !arenaClaims && s.best && top && (
+            <span class:list={['mast-lead', everyTie ? 'ent-models' : 'ent-not-same']}>
               <ModelName id={s.best.model} system={dedicatedHarness ? s.best.system : undefined} harness={dedicatedHarness ? s.best.harness : undefined} benchmark={b.id} size={18} />
               <b class="num">{fmt(s.best.value, unit)}</b>
               {otherAhead ? <span class="muted">{dedicatedHarness ? 'best in its maker’s or a standard harness' : otherAhead.system ? 'leads as a model on its own' : 'leads the models we track'}</span> : dedicatedHarness ? <span class="muted">tops its leaderboard</span> : since && !productOnly && <span class="muted">leads since {longMonthYear(since)}</span>}
             </span>
           )}
-          {sameBest && (
+          {sameTie && <span class="mast-lead ent-same">{sameTie}</span>}
+          {!sameTie && sameBest && (
             <span class="mast-lead ent-same">
               <ModelName id={sameBest.model} size={18} />
               <b class="num">{fmt(sameBest.value, unit)}</b>
               <span class="muted">leads in {refHref ? <a class="ef-hlink" href={refHref}>{refName}</a> : refName}</span>
             </span>
           )}
-          {prodBest && (
+          {productTie && hasProductsTab && <span class="mast-lead ent-products">{productTie}</span>}
+          {!productTie && prodBest && (
             <span class="mast-lead ent-products">
               <ModelName id={prodBest.model} name={prodBest.name} system={prodBest.system} product={prodBest.product} harness={prodBest.harness} models={prodBest.info?.models} size={18} />
               <b class="num">{fmt(prodBest.value, unit)}</b>
@@ -512,11 +528,13 @@ const cite = {
           (v) =>
             v.best && (
               <div class={`pool-${v.pool}`}>
-                <span class="mast-lead">
-                  <ModelName id={v.best.model} size={18} />
-                  <b class="num">{fmt(v.best.value, unit)}</b>
-                  <span class="muted">{v.since ? `leads since ${longMonthYear(v.since)}` : 'leads'}</span>
-                </span>
+                {v.tie ? <span class="mast-lead">{v.tie}</span> : (
+                  <span class="mast-lead">
+                    <ModelName id={v.best.model} size={18} />
+                    <b class="num">{fmt(v.best.value, unit)}</b>
+                    <span class="muted">{v.since ? `leads since ${longMonthYear(v.since)}` : 'leads'}</span>
+                  </span>
+                )}
               </div>
             ),
         )}
@@ -961,10 +979,10 @@ const cite = {
             <div class="sh">
               <div class="pool-headline">
                 <h2>
-                  <span class="ent-every">{otherAhead ? `${entryLabel(otherAhead)} tops the leaderboard with ${fmt(otherAhead.value, unit)}` : dedicatedHarness && s.best?.system ? `${entryLabel(s.best)} tops the leaderboard with ${fmt(s.best.value, unit)}` : leaderLine(s, gap?.last)}</span>
-                  {views.length > 1 && <span class="ent-models">{dedicatedHarness && s.best?.system ? `${entryLabel(s.best)} leads maker and standard harnesses with ${fmt(s.best.value, unit)}` : leaderLine(s, gap?.last)}</span>}
-                  {sameBest && <span class="ent-same">{`${modelById.get(sameBest.model)?.name ?? sameBest.model} leads with ${fmt(sameBest.value, unit)} in ${refName}`}</span>}
-                  {prodBest && <span class="ent-products">{`${entryLabel(prodBest)} leads hosted products with ${fmt(prodBest.value, unit)}`}</span>}
+                  <span class="ent-every">{metaLead}</span>
+                  {views.length > 1 && <span class="ent-models">{!modelTie && dedicatedHarness && s.best?.system ? `${entryLabel(s.best)} leads maker and standard harnesses with ${fmt(s.best.value, unit)}` : leaderLine(s, gap?.last)}</span>}
+                  {sameBest && <span class="ent-same">{sameTie ? `${sameTie} in ${refName}` : `${modelById.get(sameBest.model)?.name ?? sameBest.model} leads with ${fmt(sameBest.value, unit)} in ${refName}`}</span>}
+                  {prodBest && <span class="ent-products">{productTie ?? `${entryLabel(prodBest)} leads hosted products with ${fmt(prodBest.value, unit)}`}</span>}
                 </h2>
                 <p>
                   {s.shownSource === 'leaderboard' ? (
@@ -977,13 +995,13 @@ const cite = {
                             ? (
                                 <>
                                   {' This benchmark evaluates agent harnesses and scaffolds rather than raw models. Each harness-and-model pair and pooled aggregate is its own entry, and none of these scores count toward raw-model leaders, lab reigns or model pages.'}
-                                  {otherAhead && s.best && ` The best score in its maker’s or a standard harness is ${entryLabel(s.best)}, at ${fmt(s.best.value, unit)}.`}
+                                  {otherAhead && s.best && !modelTie && ` The best score in its maker’s or a standard harness is ${entryLabel(s.best)}, at ${fmt(s.best.value, unit)}.`}
                                 </>
                               )
                             : (
                                 <>
                                   {shownWhat === 'entries' && (s.systems.length ? ` Agents other companies built around a model get a pale shade of that model's lab color. Gray marks blends and entries not in our model list, such as fine-tunes and older models. None of these count toward leaders.` : ` Names in gray aren't in our model list: fine-tunes, agent systems, products and older models. They don't count toward leaders.`)}
-                                  {otherAhead && s.best && ` The best ${otherAhead.system ? 'model on its own' : 'model we track'} is ${modelById.get(s.best.model)?.name ?? s.best.model}, at ${fmt(s.best.value, unit)}.`}
+                                  {otherAhead && s.best && !modelTie && ` The best ${otherAhead.system ? 'model on its own' : 'model we track'} is ${modelById.get(s.best.model)?.name ?? s.best.model}, at ${fmt(s.best.value, unit)}.`}
                                   {s.systems.length > 0 && ` Agents built around a model, such as ${entryLabel(s.systems[0])}, are their own entries. We don't count them as the model's score.`}
                                 </>
                               )}
@@ -1014,7 +1032,7 @@ const cite = {
               </div>
               {pools.slice(1).map((v) => (
                 <div class={`pool-${v.pool}`}>
-                  <h2>{v.best ? `${modelById.get(v.best.model)?.name ?? v.best.model} leads with ${fmt(v.best.value, unit)}${v.pool === 'all' ? ', claims included' : ' across all independent runs'}` : 'No scores yet'}</h2>
+                  <h2>{v.lead ? v.lead + (v.pool === 'all' ? ', claims included' : ' across all independent runs') : 'No scores yet'}</h2>
                   <p>
                     {v.pool === 'independent'
                       ? `Best score per model across ${named ? named.title : fixed ? `the benchmark’s ${fixed}` : 'the official leaderboard'}${alsoText}, Epoch AI’s own runs and any board Epoch AI copied. Dotted bars are reruns by Epoch AI or another board, and each row names its source.`
@@ -1131,7 +1149,7 @@ const cite = {
                     <tbody>
                       {v.scores.map((x, i) => (
                         <tr {...frontierAttrs(x.model)}>
-                          <td class="rank">{i + 1}</td>
+                          <td class="rank">{v.ranks[i]}</td>
                           <td>
                             <ModelName id={x.model} name={x.name} system={x.system} product={x.product} harness={x.harness} models={x.info?.models} verified={verifiedOf(x)} kaggleCompetition={isKaggle} benchmark={b.id} />
                             {aboutOf(x) && <span class="muted about"> {aboutOf(x)}</span>}
@@ -1175,7 +1193,7 @@ const cite = {
                   <tbody>
                     {v.board.map((x, i) => (
                       <tr {...frontierAttrs(x.model)}>
-                        <td class="rank">{i + 1}</td>
+                        <td class="rank">{v.ranks[i]}</td>
                         <td><ModelName id={x.model} name={x.name} product={x.product} harness={x.harness} kaggleCompetition={isKaggle} benchmark={b.id} /></td>
                         <td class="r">{fmt(x.value, unit)}</td>
                         <td class="muted">

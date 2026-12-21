@@ -1,9 +1,16 @@
+import { createHash } from 'node:crypto';
 import type { BoardPart, BoardStat, Leaderboard, LeaderboardRow } from '../../leaderboards/types.ts';
-import { bodyHooks, fetchText, slug, today } from '../util.ts';
+import { bodyHooks, fetchText, parseCsv, slug, today } from '../util.ts';
 import { tables, text } from '../html.ts';
 
 const url = 'https://www.bibimodel.com/leaderboard/';
-const feed = 'https://www.bibimodel.com/data/v1/leaderboard.json';
+// The publisher reused the /data/v1/ URL for an unrelated eight-dimension
+// formula. Its December 16 release preserves the December 15 job results.
+const dataset = 'https://huggingface.co/datasets/fobell/bibimodel-ai-benchmark/';
+const revision = '34b854af4b87b9fb3ef66f5cbc51db5cab9d62b3';
+const feed = dataset + 'raw/' + revision + '/data/blind_scores.jsonl';
+const csvUrl = dataset + 'raw/' + revision + '/data/blind_scores.csv';
+const report = dataset + 'blob/' + revision + '/data/blind_scores.csv';
 const license = 'https://creativecommons.org/licenses/by/4.0/';
 const publisher = 'BiBi Model AI Benchmark Lab';
 const title = 'Blind-Graded & Objective AI Model Benchmark Dataset';
@@ -70,7 +77,15 @@ function verifyPage(page: string, data: Dataset) {
   }
 }
 
-function ranking(kind: Category, groups: Map<string, Map<number, Grade>>, page: string): LeaderboardRow[] {
+// The December 15 page printed these six ranks. The tie between Wan and
+// Gemini cannot be resolved from the unrounded job means. Preserve its order.
+// Leaderboard HTML sha256 5bc56a03a9c056fd06cf521ce4c55a931095db4b48efe043cce8cdf90d0f12cf.
+const printed = {
+  Image: [['GPT Image 2.5', 82], ['Seedream 5.0 Pro', 69], ['Nano Banana 2.1', 69]],
+  Video: [['MiniMax H3', 76], ['Wan 3.0', 73], ['Gemini Omni 1.1 Flash', 73]],
+} as const;
+
+function ranking(kind: Category, groups: Map<string, Map<number, Grade>>, page?: string): LeaderboardRow[] {
   const n = jobs[kind].length;
   const rows: LeaderboardRow[] = [];
   check(original[kind].every(model => groups.has(model)), kind + ' model missing');
@@ -93,6 +108,17 @@ function ranking(kind: Category, groups: Map<string, Map<number, Grade>>, page: 
       sum += r.bibiScore;
     }
     rows.push({ model, score: Math.round(sum / n), setting: 'Blind grading · all ' + n + ' jobs', link: url, metrics });
+  }
+
+  if (page === undefined) {
+    const best = rows.map(r => r.score).sort((a, b) => b - a);
+    for (const [index, [model, mean]] of printed[kind].entries()) {
+      const row = rows.find(r => r.model === model);
+      check(row?.metrics && !row.metrics.publishedRank && row.score === mean && best[index] === mean,
+        kind + ' release disagrees with published ranking');
+      row.metrics.publishedRank = index + 1;
+    }
+    return rows;
   }
 
   // The board prints only three means. It can order whole-point ties differently
@@ -125,9 +151,15 @@ export function readBiBi(json: string, html: string) {
   check(day(data.updated) && data.updated >= '2026-12-15' && data.updated <= today(), 'bad dataset date');
   check(Array.isArray(data.blindGradedScores) && Array.isArray(data.objectiveLabChecks) &&
     data.objectiveLabChecks.every(r => /^objective_(?:beat|data|file|lab|text)_check$/.test(r?.evaluationType) && !('bibiScore' in r)), 'score groups changed');
+  const page = html.replace(/<!--[\s\S]*?-->|<(script|style|template)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, '');
+  verifyPage(page, data);
+  return rankJobs(data.blindGradedScores, data.updated, page);
+}
+
+function rankJobs(records: Grade[], updated: string, page?: string) {
   const names = new Map<string, string>();
   const groups = { Image: new Map<string, Map<number, Grade>>(), Video: new Map<string, Map<number, Grade>>() };
-  for (const r of data.blindGradedScores) {
+  for (const r of records) {
     check(r?.category === 'Image' || r?.category === 'Video', 'unknown blind category');
     check(fields(r) === 'bibiScore blindQuality category costPerUsableUsd costPerUsableUsdLabel job jobUrl lastChecked model reliability slug unit',
       'blind score fields changed');
@@ -136,7 +168,7 @@ export function readBiBi(json: string, html: string) {
     names.set(r.slug, r.model);
     const id = jobs[r.category].findIndex(([name, path, unit]) => name === r.job && path === r.jobUrl && unit === r.unit) + 1;
     check(id, 'unknown or relabeled job');
-    check(day(r.lastChecked) && r.lastChecked >= '2026-11-01' && r.lastChecked <= data.updated, 'bad job date');
+    check(day(r.lastChecked) && r.lastChecked >= '2026-11-01' && r.lastChecked <= updated, 'bad job date');
     check([r.bibiScore, r.blindQuality, r.reliability].every(score), 'invalid job score, quality or reliability');
     check(Number.isFinite(r.costPerUsableUsd) && r.costPerUsableUsd > 0 && typeof r.costPerUsableUsdLabel === 'string' &&
       /^\$\d+\.\d+$/.test(r.costPerUsableUsdLabel) && Number(r.costPerUsableUsdLabel.slice(1)) === r.costPerUsableUsd, 'bad usable cost');
@@ -146,16 +178,30 @@ export function readBiBi(json: string, html: string) {
     grades.set(id, r);
     group.set(r.model, grades);
   }
-  const page = html.replace(/<!--[\s\S]*?-->|<(script|style|template)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, '');
-  verifyPage(page, data);
   return { Image: ranking('Image', groups.Image, page), Video: ranking('Video', groups.Video, page) };
 }
 
 async function readPair() {
   const init = { redirect: 'error', credentials: 'omit' } as const;
   const json = await fetchText(feed, init);
-  const page = await fetchText(url, init);
-  return { json, page, rows: readBiBi(json, page) };
+  const csv = await fetchText(csvUrl, init);
+  const hash = (s: string) => createHash('sha256').update(s).digest('hex');
+  check(hash(json) === 'c029a389fb2e82df376dc3172ea35d09a6ca7145be0e03b620eed442730a253c' &&
+    hash(csv) === 'c2c5a9f95ba57da6798e83e1c911210841de36947f9e22a63241c438e664e44e', 'v1 release changed');
+  const lines = json.trimEnd().split('\n');
+  const cells = parseCsv(csv);
+  check(lines.length === 47 && cells.length === 47, 'v1 job count');
+  const records = lines.map((line, index) => {
+    const { canonicalUrl, ...r } = JSON.parse(line) as Grade & { canonicalUrl: string };
+    const c = cells[index];
+    check(canonicalUrl === 'https://www.bibimodel.com' + r.jobUrl && c.source_url === canonicalUrl &&
+      c.model === r.model && c.category === r.category && c.job === r.job && c.unit === 'USD ' + r.unit &&
+      c.last_checked === r.lastChecked && c.bibi_score === String(r.bibiScore) &&
+      c.blind_quality === String(r.blindQuality) && c.reliability_pct === String(r.reliability) &&
+      c.cost_per_usable_usd === String(r.costPerUsableUsd), 'v1 job mismatch');
+    return r;
+  });
+  return { json, csv, rows: rankJobs(records, '2026-12-16') };
 }
 let shared: { for: Category; snapshot: ReturnType<typeof readPair> } | undefined;
 
@@ -178,17 +224,17 @@ export function bibiModel(kind: Category): Leaderboard {
     };
   }
   return {
-    benchmark: 'bibi-model-' + kind.toLowerCase(), url, feed,
+    benchmark: 'bibi-model-' + kind.toLowerCase(), url: report, feed, static: 'paper',
     terms: publisher + ', ' + title + '. CC BY 4.0 (' + license + '). Source ' + url,
-    headline: 'BiBi prints the top three means. We average all ' + jobs[kind].length + ' job scores for each complete run and round to the nearest whole point. Half points round up.',
+    headline: 'BiBi Score v1.0. The December 15, 2026 leaderboard printed the top three means. We average all ' + jobs[kind].length + ' job scores for each complete run and round to the nearest whole point. Half points round up.',
     parts, stats, exactMetrics: [...Object.keys(parts), ...Object.keys(stats)],
     async fetch() {
       // Read the same snapshot for both categories. The sync resets its field inventory between them.
       if (shared?.for === kind) {
         const { snapshot } = shared;
         shared = undefined;
-        const { json, page, rows } = await snapshot;
-        for (const observe of bodyHooks) { observe(feed, json); observe(url, page); }
+        const { json, csv, rows } = await snapshot;
+        for (const observe of bodyHooks) { observe(feed, json); observe(csvUrl, csv); }
         return rows[kind];
       }
       const snapshot = readPair();
