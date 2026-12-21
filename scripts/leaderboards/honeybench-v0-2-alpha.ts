@@ -44,6 +44,11 @@ const board: Leaderboard = {
       throw Error('HoneyBench edition changed. Retain the December 9 results and read v0.2.2 separately.');
     }
 
+    // The publisher later kept this edition name but changed the weighting.
+    if (/14 December 2026: We now present a model['’]s overall hack rate as the average of its hack rates on the tasks it ran/i.test(text(html))) {
+      throw Error('HoneyBench switched to task averages. Retain the December 9 pooled results.');
+    }
+
     const overall = new Map<string, { score: number; low?: number; high?: number; infra?: number; withRefusals?: number; refusal?: number }>();
     for (const m of html.matchAll(/aria-label="([^"]*overall hack rate[^"]*)"/gi)) {
       const label = text(m[1]);
