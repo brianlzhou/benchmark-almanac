@@ -730967,6 +730967,41 @@
         "error": "Missing paired SignBD-Word accuracies"
       }
     },
+    "signoff-lotus-bank-netbanking": {
+      "url": "https://huggingface.co/datasets/signoff-space/lotus-bank-netbanking-50#results",
+      "feed": "https://huggingface.co/datasets/signoff-space/lotus-bank-netbanking-50/raw/main/results/summary.json + https://huggingface.co/datasets/signoff-space/lotus-bank-netbanking-50/raw/main/README.md",
+      "terms": "Signoff Research Lab releases the public results under CC BY 4.0. Hugging Face robots.txt allows both public files.",
+      "headline": "Each system made one attempt on each of the 50 public tasks. Signoff keeps a separate private set for official scores.",
+      "retrieved": "2026-12-21",
+      "rows": 6,
+      "unmatched": [],
+      "harnesses": "system",
+      "stats": {
+        "passed": {
+          "name": "Tasks passed",
+          "unit": "count",
+          "better": "higher"
+        },
+        "tasks": {
+          "name": "Tasks attempted",
+          "unit": "count"
+        },
+        "costPerPass": {
+          "name": "Cost per pass",
+          "unit": "usd",
+          "better": "lower"
+        },
+        "medianSeconds": {
+          "name": "Median runtime",
+          "unit": "seconds",
+          "better": "lower"
+        },
+        "meanTurns": {
+          "name": "Mean turns per task",
+          "unit": "count"
+        }
+      }
+    },
     "signpost-bench": {
       "url": "https://arxiv.org/abs/2608.04244",
       "feed": "https://arxiv.org/html/2608.04244",
@@ -841064,6 +841099,45 @@
           "name": "Geometric mean final value",
           "unit": "usd",
           "better": "higher"
+        }
+      }
+    },
+    "vending-bench-3": {
+      "url": "https://andonlabs.com/evals/vending-bench-3",
+      "feed": "https://andonlabs.com/_app/immutable/nodes/<page>.<hash>.js",
+      "terms": "Andon Labs publishes the table and its data module publicly. The site links a privacy policy and returned 404 for robots.txt on December 21, 2026.",
+      "headline": "Andon Labs averages the business value on day 366 across six runs. Each team uses one model for both agents.",
+      "retrieved": "2026-12-21",
+      "rows": 19,
+      "unmatched": [],
+      "chart": {
+        "title": "Score vs. cost per run",
+        "x": {
+          "key": "cost",
+          "label": "Cost per run",
+          "unit": "$",
+          "better": "lower"
+        },
+        "y": {
+          "key": "score",
+          "label": "Business value",
+          "unit": "$",
+          "better": "higher"
+        }
+      },
+      "costPer": "run",
+      "stats": {
+        "peakStores": {
+          "name": "Average peak store count",
+          "unit": "count"
+        },
+        "scriptsPerDay": {
+          "name": "Script runs per day",
+          "unit": "count"
+        },
+        "taskShare": {
+          "name": "Average share handled by the main agent for each task",
+          "unit": "%"
         }
       }
     },
