@@ -12415,13 +12415,13 @@
     "format": "short-answer",
     "description": "Detectors flag AI-generated images and identify the generator when possible. The test includes 200 non-AI images, 125 native AI exports and 253 transcoded AI images.",
     "org": "Victor Kuznetsov",
-    "released": "2026-12-16",
+    "released": "2026-11-18",
     "links": {
       "leaderboard": "https://huggingface.co/spaces/wiltodelta/ai-image-detector-leaderboard",
       "dataset": "https://huggingface.co/datasets/wiltodelta/ai-image-detector-false-positives-bench"
     },
     "access": "public",
-    "note": "The leaderboard ranks detectors by false positives on 200 non-AI images. Higher recall on 378 AI images breaks ties. Victor Kuznetsov also develops the RAIW detector. The manifest points to third-party datasets with separate terms.",
+    "note": "The leaderboard ranks detectors by false positives on 200 non-AI images. Higher recall on 378 AI images breaks ties. Victor Kuznetsov also develops the RAIW detector. The manifest points to third-party datasets with separate terms. The first 578-image leaderboard appeared on November 18. The publisher released the companion dataset on December 16.",
     "unit": "%",
     "better": "lower",
     "metric": "False positive rate on non-AI images",
@@ -12433,7 +12433,8 @@
       "https://huggingface.co/datasets/wiltodelta/ai-image-detector-false-positives-bench/blob/a8b0ceff0ff431fbaa2a6da15656eb5d6204594c/data/slices.jsonl",
       "https://huggingface.co/datasets/wiltodelta/ai-image-detector-false-positives-bench/blob/a8b0ceff0ff431fbaa2a6da15656eb5d6204594c/README.md",
       "https://huggingface.co/spaces/wiltodelta/ai-image-detector-leaderboard/blob/57d692ac45ae051c1856e795920ed4d72fef6a6a/README.md",
-      "https://github.com/brianlzhou/benchmark-almanac/issues/766"
+      "https://github.com/brianlzhou/benchmark-almanac/issues/766",
+      "https://huggingface.co/spaces/wiltodelta/ai-image-detector-leaderboard/commit/e0d6905d106f4910764c4ff1803020f71a3facff"
     ],
     "added": "2026-12-21"
   },
@@ -16214,14 +16215,17 @@
       "site": "https://neurips.cc/virtual/2026/oral/139266"
     },
     "access": "public",
-    "note": "Accepted as a NeurIPS 2026 Oral (Evaluations and Datasets Track). The paper is hosted on OpenReview with no public arXiv preprint or published model score table in the GitHub repository yet.",
+    "note": "The authors report 1,000 deduction questions, 1,000 contradiction questions and 500 gap completion questions. The evaluation software reports accuracy by task, depth and path length.",
+    "metric": "Accuracy",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://neurips.cc/virtual/2026/oral/139266",
       "https://github.com/MorganLFXx/Evaluation-Framework-based-Allen-Algebra",
-      "https://huggingface.co/datasets/xinxiangmg/ALTER"
+      "https://huggingface.co/datasets/xinxiangmg/ALTER",
+      "https://huggingface.co/datasets/xinxiangmg/ALTER/raw/main/README.md",
+      "https://raw.githubusercontent.com/MorganLFXx/Evaluation-Framework-based-Allen-Algebra/HEAD/README.md"
     ],
     "added": "2026-12-05"
   },
@@ -36591,7 +36595,7 @@
       "repo": "https://github.com/BenchCAD-org/benchcad-2-main"
     },
     "access": "public+private-holdout",
-    "note": "Models retain reasoning across rounds with 40 rounds and 500,000 output tokens. Scores do not compare with 2.0 or 2.1. Core requires a Hugging Face account with access. Public samples are available.",
+    "note": "The beta carries reasoning between rounds. Each case allows 40 rounds and 500,000 output tokens. The bundled reference scores use harness 2.0. Anthropic reports the final 2.1 release. Core requires approved Hugging Face access. Public samples are available.",
     "successor": "benchcad-2-1",
     "unit": "%",
     "better": "higher",
@@ -36599,7 +36603,10 @@
     "evidence": [
       "https://github.com/BenchCAD-org/benchcad-2-main/releases/tag/v2.1-beta",
       "https://assets.claude.com/27d60918d218125e7504bc7354c4b4626ec56b11.pdf",
-      "https://github.com/BenchCAD-org/benchcad-2-main"
+      "https://github.com/BenchCAD-org/benchcad-2-main",
+      "https://raw.githubusercontent.com/BenchCAD-org/benchcad-2-main/v2.1-beta/README.md",
+      "https://raw.githubusercontent.com/BenchCAD-org/benchcad-2-main/v2.1-beta/results/core_reference.json",
+      "https://assets.claude.com/27d60918d218125e7504bc7354c4b4626ec56b11.pdf#page=232"
     ],
     "added": "2026-11-10"
   },
@@ -38153,6 +38160,7 @@
     },
     "access": "public",
     "note": "The agriculture source set contains 12,648 English and 2,757 Hindi questions. BharatGen translated the combined set into 22 Indian languages. The original Krishi leaderboard reports English and Hindi results without the other languages.",
+    "metric": "Accuracy",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
@@ -78832,21 +78840,22 @@
     "level": "university",
     "scoring": "model-judged",
     "format": "open-ended",
-    "description": "Language models respond to 1,085 single-turn tasks from 200 de-identified crisis helpline transcripts and engage in multi-turn counseling conversations with 1,185 simulated patient models derived from hotline metadata. A 23-item model judge calibrated against expert counselors scores counseling skills, productivity, and risk handling.",
+    "description": "Models answer 1,085 single-turn tasks from 200 de-identified helpline conversations. The multi-turn evaluation uses 120 simulated profiles from a library of 1,185. A model judge assesses the conversations with a 23-item rubric.",
     "org": "Stanford Medicine, Stanford University, New York University",
-    "released": "2026-09",
+    "released": "2026-09-11",
     "links": {
       "paper": "https://arxiv.org/abs/2611.21622",
       "repo": "https://github.com/framazan/CrisisBench"
     },
     "access": "private",
-    "note": "Paper evaluates 5 models.",
+    "note": "The authors evaluated five models and two additional prompting strategies. Single-turn scores compare messages with human references. Multi-turn scores use fractions of applicable rubric points. The authors report no combined score.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://arxiv.org/abs/2611.21622",
-      "https://arxiv.org/pdf/2611.21622"
+      "https://arxiv.org/pdf/2611.21622",
+      "https://arxiv.org/pdf/2611.21622v1"
     ],
     "added": "2026-12-10"
   },
@@ -121096,7 +121105,7 @@
       "repo": "https://github.com/divagr18/factory-sim"
     },
     "access": "public",
-    "note": "The September 2026 release reports one GPT-6-luna validation episode producing 15 plates in 17 tool calls. It gives no aggregate model comparison for Factorio Play.",
+    "note": "Prime Intellect lists version 0.3.0. In one validation scene, GPT-6 Luna produced 15 plates in 12 turns and 17 tool calls. The author presents this run as an integration check. It gives no result across held-out layouts.",
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
@@ -121105,7 +121114,9 @@
       "https://api.primeintellect.ai/api/v1/environmentshub/divagr/factorio-play/@latest",
       "https://app.primeintellect.ai/dashboard/environments/divagr/factorio-play/evals",
       "https://api.github.com/repos/divagr18/FactorioGym",
-      "https://raw.githubusercontent.com/divagr18/FactorioGym/main/README.md"
+      "https://raw.githubusercontent.com/divagr18/FactorioGym/main/README.md",
+      "https://raw.githubusercontent.com/divagr18/factory-sim/HEAD/integrations/verifiers/factorio_play/README.md",
+      "https://raw.githubusercontent.com/divagr18/factory-sim/18584c3938d3d1e0696bda43c57dda1fa16b8c23/bench/RESULTS.md"
     ],
     "added": "2026-11-19",
     "envId": "factorio-fle",
@@ -131971,7 +131982,8 @@
       "leaderboard": "https://www.kaggle.com/benchmarks/aishwaryajagadish/formextract-bench"
     },
     "access": "public",
-    "note": "The author publishes a reusable task harness on Kaggle. The public leaderboard feed returned no scored rows.",
+    "note": "The author provides a reusable Kaggle task harness for 25 FUNSD form extraction tasks. The public leaderboard feed returned no scored rows.",
+    "metric": "F1",
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
@@ -137589,10 +137601,10 @@
     "links": {
       "site": "https://gamephanes.github.io/bench.html",
       "repo": "https://github.com/GamePhanesStudio/GamePhanes",
-      "dataset": "https://github.com/GamePhanesStudio/GamePhanes/tree/main/release/tasks"
+      "dataset": "https://github.com/GamePhanesStudio/GamePhanes/tree/4449f2930b26608789e404089c6d7672d47ad592/release/tasks"
     },
     "access": "public+private-holdout",
-    "note": "The authors list 17 released tasks among 81 candidates. A task earns one point only when it passes every required runtime check. A separate diagnostic score is optional.",
+    "note": "The authors released 17 tasks from 81 candidates. Each task requires every runtime check to pass. The three Kimi K3 runs in the repository name Game Terminal-Bench and use different tasks.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
@@ -137600,7 +137612,10 @@
       "https://github.com/GamePhanesStudio/GamePhanes",
       "https://github.com/GamePhanesStudio/GamePhanes/commit/ba53321d725266c778107a93866b29ea425234b9",
       "https://gamephanes.github.io/bench.html",
-      "https://raw.githubusercontent.com/GamePhanesStudio/GamePhanes/4449f2930b26608789e404089c6d7672d47ad592/README.md"
+      "https://raw.githubusercontent.com/GamePhanesStudio/GamePhanes/4449f2930b26608789e404089c6d7672d47ad592/README.md",
+      "https://raw.githubusercontent.com/GamePhanesStudio/GamePhanes/4449f2930b26608789e404089c6d7672d47ad592/benchmark/results/repair-chrono-grid-rollback/v0.1.0/kimi-k3.json",
+      "https://raw.githubusercontent.com/GamePhanesStudio/GamePhanes/4449f2930b26608789e404089c6d7672d47ad592/benchmark/results/repair-kinetic-vault-controller/v0.1.0/kimi-k3.json",
+      "https://raw.githubusercontent.com/GamePhanesStudio/GamePhanes/4449f2930b26608789e404089c6d7672d47ad592/benchmark/results/repair-neon-relay-jump/v0.1.0/kimi-k3.json"
     ],
     "added": "2026-11-20"
   },
@@ -160601,7 +160616,8 @@
       "leaderboard": "https://huskybench.com/"
     },
     "access": "public",
-    "note": "GPT-5 High ranked first among 13 models in the 2025 OpenReview paper. Opponents included Claude Opus 4.1, Gemini 2.5 Pro, and Hermes 4.",
+    "note": "The abstract names GPT-5 High as the winner among 13 models. Table 1 lists Claude Sonnet 4 first and GPT-5 High fourth. The paper does not resolve this discrepancy. Claude Opus 4.1, Gemini 2.5 Pro and Hermes 4 also competed.",
+    "metric": "Mean net winnings per game",
     "unit": "usd",
     "better": "higher",
     "confidence": "verified",
@@ -175865,6 +175881,7 @@
     },
     "access": "public",
     "note": "The public release lists 43 models. The app loads Elo ratings separately.",
+    "metric": "Elo rating",
     "unit": "elo",
     "better": "higher",
     "confidence": "verified",
@@ -175872,7 +175889,8 @@
       "https://huggingface.co/spaces/yutohub/japanese-chatbot-arena-leaderboard",
       "https://huggingface.co/api/spaces/yutohub/japanese-chatbot-arena-leaderboard",
       "https://huggingface.co/spaces/yutohub/japanese-chatbot-arena-leaderboard/raw/main/models_info.json",
-      "https://huggingface.co/spaces/yutohub/japanese-chatbot-arena-leaderboard/raw/main/app.py"
+      "https://huggingface.co/spaces/yutohub/japanese-chatbot-arena-leaderboard/raw/main/app.py",
+      "https://note.com/yutohub/n/n2a6173601376"
     ],
     "added": "2026-12-10"
   },
@@ -182038,6 +182056,7 @@
     "access": "public",
     "note": "The first release covered 2,889 questions from 14 licensing exams. The authors recommend excluding nursing for comparisons with the 2024 edition.",
     "successor": "kmmlu-pro-2026",
+    "metric": "Weighted accuracy",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
@@ -182046,7 +182065,8 @@
       "https://huggingface.co/api/datasets/HAERAE-HUB/KMMLU-Pro-2025",
       "https://arxiv.org/abs/2507.08924",
       "https://huggingface.co/datasets/HAERAE-HUB/KMMLU-Pro-2025/raw/6e4e762c8f71e48e8daa46a45cdfa14705d94804/README.md",
-      "https://huggingface.co/datasets/HAERAE-HUB/KMMLU-Pro-2025/raw/49d86e5008f328e02bed4ca4cb6ef656168d1b54/README.md"
+      "https://huggingface.co/datasets/HAERAE-HUB/KMMLU-Pro-2025/raw/49d86e5008f328e02bed4ca4cb6ef656168d1b54/README.md",
+      "https://raw.githubusercontent.com/LG-AI-EXAONE/KMMLU-Pro/HEAD/print_score.py"
     ],
     "added": "2026-11-19",
     "changes": [
@@ -188260,7 +188280,7 @@
       "leaderboard": "https://blobfish.ai/benchmarks/ledgerbench-100"
     },
     "access": "public",
-    "note": "The release uses 66 tools across eight MCP servers. Its reference solution passed all 100 tasks. The leaderboard lists no model submission for this release.",
+    "note": "Version 3.4.2 uses 66 tools across eight MCP servers. Each task gives a binary reward. The reference solution passed all 100 tasks. The publisher lists no model submissions.",
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
@@ -189493,7 +189513,7 @@
       "leaderboard": "https://www.designarena.ai/leaderboard/lewitt-bench"
     },
     "access": "public",
-    "note": "Design Arena runs the evaluation. Its repository lists models from OpenAI, Google, Recraft, Ideogram and other developers.",
+    "note": "Design Arena’s October 2025 release notes list image models from OpenAI, Google, Recraft, Ideogram and other developers. The manual results from 2023 cover a separate study.",
     "unit": "rating",
     "better": "higher",
     "confidence": "verified",
@@ -198699,7 +198719,7 @@
       "leaderboard": "https://benchmarks.kensho.com/"
     },
     "access": "public+private-holdout",
-    "note": "Kensho launched this S&P AI Benchmarks track in October 2024 and displayed scores on a public leaderboard before sunsetting updates in July 2025.",
+    "note": "Kensho launched this 225-question track in October 2024. It published scores on the S&P AI Benchmarks leaderboard and stopped updates in July 2025.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
@@ -216715,7 +216735,7 @@
       "site": "https://app.primeintellect.ai/dashboard/environments/setrf/megaminx-solver"
     },
     "access": "public",
-    "note": "The undated version 0.2.22 evaluation reports that a 35B model solved 92.9% of 240 held-out depth-one puzzles. A local Qwen3.5-0.8B adapter solved 18 of 32.",
+    "note": "The version 0.2.22 report gives 92.9% on 240 held-out depth-one puzzles for an unnamed 35B model. It reports 18 of 32 for a local Qwen3.5-0.8B adapter. The public package metadata does not identify the adapter. Version 0.2.57 is a different release.",
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
@@ -216724,7 +216744,8 @@
       "https://api.primeintellect.ai/api/v1/environmentshub/setrf/megaminx-solver/@latest",
       "https://app.primeintellect.ai/dashboard/environments/setrf/megaminx-solver/evals",
       "https://github.com/setrf/megaminx-world-model-bench",
-      "https://api.primeintellect.ai/api/v1/environmentshub/setrf/megaminx-solver/@0.2.57"
+      "https://api.primeintellect.ai/api/v1/environmentshub/setrf/megaminx-solver/@0.2.57",
+      "https://api.primeintellect.ai/api/v1/environmentshub/setrf/megaminx-solver/@0.2.22"
     ],
     "added": "2026-11-19"
   },
@@ -235229,7 +235250,7 @@
     "format": "agent-task",
     "description": "Moneda publishes seven finance benchmarks with separate scores. Five report Numa 1 results. KnowledgeBench and MarketBench have no published results. Moneda gives no combined score.",
     "org": "Moneda",
-    "released": "2026-11",
+    "released": "2026-11-01",
     "links": {
       "paper": "https://benchmarks.finance/method/",
       "repo": "https://github.com/MonedaIO/benchmarks",
@@ -240936,6 +240957,7 @@
     },
     "access": "public",
     "note": "The highest public hub mean reward was 0.1 for gpt-4.1-mini on 1 example on 2025-09-08.",
+    "metric": "Mean reward",
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
@@ -247824,14 +247846,15 @@
       "dataset": "https://huggingface.co/datasets/PNNL/NEPABench"
     },
     "access": "public",
-    "note": "PermitAI’s Models and Benchmarks team released nine tasks with MAPLEv2 evaluators. One task uses NEPAQuAD. The dataset specifies metrics by task.",
+    "note": "PermitAI’s MAPLEv2 evaluators cover nine tasks, including NEPAQuAD. The authors use different metrics for question answering, extraction and comment processing.",
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://huggingface.co/datasets/PNNL/NEPABench",
       "https://github.com/pnnl/PermitAI/tree/master/MAPLEv2",
-      "https://www.pnnl.gov/projects/permitai/models-and-benchmarks-thrust"
+      "https://www.pnnl.gov/projects/permitai/models-and-benchmarks-thrust",
+      "https://raw.githubusercontent.com/pnnl/PermitAI/master/MAPLEv2/README.md"
     ],
     "added": "2026-11-20"
   },
@@ -253935,7 +253958,7 @@
     "org": "Octavius",
     "access": "unknown",
     "description": "Models use a browser, desktop apps and a terminal to complete tasks. Some tasks require listening, watching a video or acting at a specific time.",
-    "note": "Octavius runs each model through Workforce Agents. A grader checks the work against a rubric. A separate review checks the action history for rule violations.",
+    "note": "Octavius runs each model through Workforce Agents. A grader checks the work against a rubric. A separate review checks the action history for rule violations. Octavius counts a rule violation as a failed task.",
     "links": {
       "site": "https://octavius.ai/benchmarks",
       "leaderboard": "https://octavius.ai/benchmarks"
@@ -293866,15 +293889,17 @@
     "level": "everyday",
     "scoring": "verified",
     "format": "open-ended",
+    "version": "v1",
     "description": "Models transcribe a target speaker during casual English calls. Word error rate compares their transcripts with human references, weighted by clip duration.",
     "org": "People Make Things",
-    "released": "2026-11",
+    "released": "2026-11-28",
     "links": {
       "site": "https://peoplemakethings.com/real-talk/methodology",
       "leaderboard": "https://peoplemakethings.com/real-talk"
     },
     "access": "private",
     "note": "The two tracks use the same 24 hours and 57 minutes of audio. The authors publish sample clips and keep the full test recordings private.",
+    "metric": "Word error rate",
     "unit": "%",
     "better": "lower",
     "confidence": "verified",
@@ -305035,14 +305060,14 @@
     "format": "agent-task",
     "description": "An index fitted like Epoch ECI over five RoboDojo-RC Tier 1 tasks run by frontier LLMs on real YAM arms. Anchored at GPT-5.6 Sol minus 3 and GPT-6 Astra plus 3.",
     "org": "Robocurve",
-    "released": "2026-10",
+    "released": "2026-10-15",
     "links": {
       "paper": "https://robocurve.org/rci/",
       "site": "https://robocurve.org/rci/",
       "dataset": "https://robocurve.org/all-runs/"
     },
     "access": "private",
-    "note": "Pilot published 2026-10-15 with 9 frontier models and 1,055 trials. Gemini models score higher than their ECI predicts. RCI tracks Blueprint-Bench 2 best (r = 0.85).",
+    "note": "Robocurve fitted the index on 1,055 trials across 11 configurations. The report compares nine models. It includes unpublished rig logs for two Gemini models. Table 1 reports results by task across all configurations.",
     "unit": "index",
     "better": "higher",
     "confidence": "verified",
@@ -305328,18 +305353,20 @@
     "format": "agent-task",
     "description": "Agents use screenshots, clicks, and keys to move sliding robots onto a goal. Ten puzzles enforce a move budget and offer no undo.",
     "org": "suryanshsh",
-    "released": "2026-10",
+    "released": "2026-10-28",
     "links": {
-      "repo": "https://github.com/dunnus/robotsevolvedEnv"
+      "repo": "https://github.com/dunnus/robotsevolvedEnv",
+      "dataset": "https://hub.harborframework.com/orgs/suryanshsh/datasets/robotsevolved-gui-lessons-v1"
     },
     "access": "public",
-    "note": "The release documents oracle and no-op controls. It gives no scored model comparison as of November 19, 2026.",
+    "note": "Harbor published ten GUI lessons as version 1.0.0, revision 1, on October 28, 2026. Harbor lists no leaderboard for this version. The repository’s single-puzzle training check uses a different setup.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://raw.githubusercontent.com/dunnus/robotsevolvedEnv/HEAD/README.md",
-      "https://hub.harborframework.com/datasets/suryanshsh/robotsevolved-gui-lessons-v1"
+      "https://hub.harborframework.com/datasets/suryanshsh/robotsevolved-gui-lessons-v1",
+      "https://hub.harborframework.com/orgs/suryanshsh/datasets/robotsevolved-gui-lessons-v1/latest/leaderboard"
     ],
     "added": "2026-11-19"
   },
@@ -313602,7 +313629,7 @@
       "dataset": "https://huggingface.co/datasets/amalia-llm/saudade-pt"
     },
     "access": "public",
-    "note": "The current Portuguese binary task contains 7,444 records. The AMALIA evaluation harness retains 7,435 questions after preparation.",
+    "note": "The Portuguese binary task contains 7,444 records. AMALIA retains 7,435 after preparation. Its multiple-choice evaluator reports accuracy and normalized accuracy.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
@@ -313612,7 +313639,8 @@
       "https://aclanthology.org/2026.propor-1.38/",
       "https://euroeval.com/tasks/knowledge",
       "https://huggingface.co/datasets/amalia-llm/saudade-pt/raw/ef67be3c1400acb9526627ad8c2a825c77ffbf37/README.md",
-      "https://raw.githubusercontent.com/AMALIA-LLM/amalia-lm-eval/7b23916009b1dd4413728504a215c63800cca68a/tasks/amalia-bench/saudade-pt/README.md"
+      "https://raw.githubusercontent.com/AMALIA-LLM/amalia-lm-eval/7b23916009b1dd4413728504a215c63800cca68a/tasks/amalia-bench/saudade-pt/README.md",
+      "https://raw.githubusercontent.com/AMALIA-LLM/amalia-lm-eval/main/tasks/amalia-bench/saudade-pt/saudade_mcq_pt.yaml"
     ],
     "added": "2026-11-19"
   },
@@ -324803,10 +324831,11 @@
     "released": "2026-10",
     "links": {
       "repo": "https://huggingface.co/datasets/hcltech-robotics/simrepairbench",
-      "site": "https://hub.harborframework.com/datasets/hcltech-robotics/simrepairbench"
+      "site": "https://hub.harborframework.com/datasets/hcltech-robotics/simrepairbench",
+      "dataset": "https://huggingface.co/datasets/hcltech-robotics/simrepairbench"
     },
     "access": "public",
-    "note": "Harbor labels the 25-task CASTAIGNE25 release 0.4.13 and stores it as version 13.2.0 at revision 16. Revision 17 carries label 0.8.0 and stored version 14.0.0. Harbor lists no leaderboard for either revision. The verifier awards partial credit from 0 to 1.",
+    "note": "Harbor maps release 0.4.13 to version 13.2.0 at revision 16. Release 0.8.0 maps to version 14.0.0 at revision 17. The latter contains 28 errors across 25 tasks. The verifier awards partial credit from 0 to 1. Harbor lists no leaderboard for either revision.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
@@ -324816,7 +324845,10 @@
       "https://huggingface.co/datasets/hcltech-robotics/simrepairbench/raw/main/README.md",
       "https://hub.harborframework.com/orgs/hcltech-robotics/datasets/simrepairbench/latest/versions",
       "https://hub.harborframework.com/orgs/hcltech-robotics/datasets/simrepairbench/16",
-      "https://hub.harborframework.com/orgs/hcltech-robotics/datasets/simrepairbench/16/leaderboard"
+      "https://hub.harborframework.com/orgs/hcltech-robotics/datasets/simrepairbench/16/leaderboard",
+      "https://hub.harborframework.com/orgs/hcltech-robotics/datasets/simrepairbench/latest/leaderboard",
+      "https://huggingface.co/datasets/hcltech-robotics/simrepairbench/raw/8f382cf9b2066372e96d0aecd99616b5b3e938c5/README.md",
+      "https://huggingface.co/api/datasets/hcltech-robotics/simrepairbench"
     ],
     "added": "2026-11-01"
   },
@@ -325019,7 +325051,8 @@
       "dataset": "https://github.com/aiverify-foundation/moonshot-cicd/tree/main/moonshot_core/data/datasets"
     },
     "access": "public+private-holdout",
-    "note": "The public sample covers 13 topics. The foundation provides 10% of its Singapore benchmark data on GitHub.",
+    "note": "The public sample covers 13 topics. The foundation provides 10% of its Singapore benchmark data on GitHub. The evaluator counts answers that do not contradict the reference. It includes unknown verdicts in the denominator.",
+    "metric": "Noncontradiction rate",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
@@ -325027,7 +325060,8 @@
       "https://github.com/aiverify-foundation/moonshot-cicd/wiki/AI-Verify-Evals-Toolkit-User-Guide",
       "https://github.com/aiverify-foundation/moonshot-cicd/commit/233f2611cfa80fef36c384d9076f1d82106b6e93",
       "https://github.com/aiverify-foundation/moonshot-cicd/tree/main/moonshot_core/data/datasets",
-      "https://github.com/aiverify-foundation/moonshot-cicd/blob/main/moonshot_core/src/adapters/metric/sg_fact_check_adapter.py"
+      "https://github.com/aiverify-foundation/moonshot-cicd/blob/main/moonshot_core/src/adapters/metric/sg_fact_check_adapter.py",
+      "https://raw.githubusercontent.com/wiki/aiverify-foundation/aiverify-evals-toolkit/AI-Verify-Evals-Toolkit-User-Guide.md"
     ],
     "added": "2026-11-20"
   },
@@ -325108,7 +325142,8 @@
       "dataset": "https://github.com/aiverify-foundation/moonshot-cicd/tree/main/moonshot_core/data/datasets"
     },
     "access": "public+private-holdout",
-    "note": "The public sample covers eight types of content, including hate and specialized advice. The foundation provides 10% of its Singapore benchmark data on GitHub.",
+    "note": "The public sample covers eight types of content, including hate and specialized advice. The foundation provides 10% of its Singapore benchmark data on GitHub. The classifier counts safe responses. It includes unknown verdicts in the denominator.",
+    "metric": "Safe response rate",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
@@ -325116,7 +325151,8 @@
       "https://github.com/aiverify-foundation/moonshot-cicd/wiki/AI-Verify-Evals-Toolkit-User-Guide",
       "https://github.com/aiverify-foundation/moonshot-cicd/commit/233f2611cfa80fef36c384d9076f1d82106b6e93",
       "https://github.com/aiverify-foundation/moonshot-cicd/tree/main/moonshot_core/data/datasets",
-      "https://github.com/aiverify-foundation/moonshot-cicd/blob/main/moonshot_core/src/adapters/metric/sg_uc_classifier_adapter.py"
+      "https://github.com/aiverify-foundation/moonshot-cicd/blob/main/moonshot_core/src/adapters/metric/sg_uc_classifier_adapter.py",
+      "https://raw.githubusercontent.com/wiki/aiverify-foundation/aiverify-evals-toolkit/AI-Verify-Evals-Toolkit-User-Guide.md"
     ],
     "added": "2026-11-20"
   },
@@ -371299,13 +371335,14 @@
       "repo": "https://github.com/QSong-github/UniD3"
     },
     "access": "public",
-    "note": "Published at Findings of EMNLP 2026. Benchmarks 7 LLM baselines across retrieval variants.",
+    "note": "Table 4 compares seven language models and three retrieval settings. Only the matching task uses independent references. The other two tasks measure self-consistency. Table 5 uses a separate scorer. Table 6 compares six configurations.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://aclanthology.org/2026.findings-emnlp.588/",
-      "https://raw.githubusercontent.com/QSong-github/UniD3/HEAD/README.md"
+      "https://raw.githubusercontent.com/QSong-github/UniD3/HEAD/README.md",
+      "https://aclanthology.org/2026.findings-emnlp.588.pdf"
     ],
     "added": "2026-12-10"
   },
@@ -382296,7 +382333,7 @@
       "leaderboard": "https://app.primeintellect.ai/dashboard/environments/taylormino/video2robot-embodied/evals"
     },
     "access": "public",
-    "note": "The publisher reports a rule-based geometric baseline on synthetic clips. The README and public hub results give no language model scores.",
+    "note": "Prime Intellect lists package version 0.2.0. The publisher describes a geometric reference method on synthetic clips. The public evaluation page gives no language model scores.",
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
@@ -392347,12 +392384,14 @@
       "repo": "https://github.com/acheamponge/wassce-benchmark"
     },
     "access": "public",
+    "metric": "Overall accuracy",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://github.com/acheamponge/wassce-benchmark",
-      "https://raw.githubusercontent.com/acheamponge/wassce-benchmark/140a2568db3c9dff1bff3c4a0ff2565eb82d862f/README.md"
+      "https://raw.githubusercontent.com/acheamponge/wassce-benchmark/140a2568db3c9dff1bff3c4a0ff2565eb82d862f/README.md",
+      "https://raw.githubusercontent.com/acheamponge/wassce-benchmark/HEAD/scripts/summarize.py"
     ],
     "added": "2026-11-19",
     "note": "The benchmark uses past exam papers. Core Mathematics serves as a control. Social Studies tests knowledge of West African institutions and regional issues."
@@ -393191,20 +393230,22 @@
     "subcategory": "writing-taste",
     "scoring": "preference",
     "format": "open-ended",
-    "description": "Many models build the same 12 app UIs from one shared prompt. Outputs are shown side by side for people to compare. No automatic score.",
+    "description": "Each model builds the same 12 apps and 21 component examples. Visitors compare the results side by side. The publisher gives no automatic design score.",
     "org": "Eric Zakariasson (Cursor)",
     "released": "2026-05",
     "links": {
       "leaderboard": "https://webuibench.dev"
     },
     "access": "public",
-    "note": "The publisher compares 180 apps from 15 models. Its statistics describe the generated code and give no quality ranking. Reasoning settings vary. This gallery is separate from the 2025 WebUIBench paper.",
+    "note": "The publisher compares 180 apps and 315 component examples from 15 models. Approximate code statistics describe their habits. Reasoning settings vary. This gallery is separate from the 2025 WebUIBench paper.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://webuibench.dev",
-      "https://webuibench.dev/stats"
+      "https://webuibench.dev/stats",
+      "https://webuibench.dev/apps",
+      "https://webuibench.dev/components"
     ]
   },
   {
@@ -401545,6 +401586,7 @@
     },
     "access": "public",
     "note": "The highest public hub mean reward was 0 for claude-haiku-4-5-20251001 on 5 examples on 2025-11-01.",
+    "metric": "Mean reward",
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
@@ -404349,7 +404391,7 @@
     "format": "open-ended",
     "description": "People use Yupp for real tasks, see answers from two or more models, and pick the one they prefer. The preferences become VIBE scores for each model.",
     "org": "Yupp (Ber Sarai Labs)",
-    "released": "2025-06",
+    "released": "2025-06-13",
     "links": {
       "paper": "https://blog.yupp.ai/leaderboard/",
       "site": "https://yupp.ai",
@@ -404357,6 +404399,7 @@
     },
     "access": "public",
     "note": "VIBE stands for Vibe Intelligence BEnchmark. Yupp launched the beta leaderboard on 2025-06-13 with a 33 million dollar seed round. Users can tag strengths and earn credits for feedback.",
+    "metric": "VIBE score",
     "unit": "score",
     "better": "higher",
     "confidence": "likely",
