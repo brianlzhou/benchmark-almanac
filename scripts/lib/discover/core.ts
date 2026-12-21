@@ -195,9 +195,10 @@ export function spellings(name: string): string[] {
   const noV = name.replace(/\bv(?=\d)/gi, '');
   // a context length or sampling setting after the name
   const noSetting = noV.replace(/\s*[(,]?\s*\b(?:\d+(?:\.\d+)?[kKmM]|(?:pass|avg|maj|best|mean)@\d+|\d+-shot|zero-shot|few-shot)\)?\s*$/i, '').trim();
-  // a patch release (1.0.6) belongs to its minor version, and version 1 is the original
+  // A patch release (1.0.6) belongs to its minor version. Only a separate 1 or 1.0
+  // can mean the original. Dropping the last digit of 4.1 would also match 4.0.
   const minor = noSetting.replace(/(\d+\.\d+)\.\d+$/, '$1');
-  const original = minor.replace(/[\s-]*(?:1|1\.0)$/, '');
+  const original = minor.replace(/[\s-]+1(?:\.0)?$/, '');
   return [...new Set([name, noV, noSetting, minor, original].filter((s) => key(s).length >= 3))];
 }
 /** The registry id for a name, if the almanac already catalogs it. */

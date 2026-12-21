@@ -3,7 +3,27 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { paperLocation } from '../paper-location.ts';
 import { reviewedLinkLookup } from '../../../src/lib/discovery-links.ts';
-import { byKey, makeReader, touched, papersForCatalog, TODAY, knownFind, stageA, stageB, introBench, paperName, type Candidate } from './core.ts';
+import { byKey, makeReader, touched, papersForCatalog, TODAY, knownFind, spellings, stageA, stageB, introBench, paperName, type Candidate } from './core.ts';
+
+test('a review of a minor release cannot fall back to the previous release', () => {
+  for (const [version, id] of [['2.1', 'terminal-bench-2-1'], ['4.1', 'terminal-bench-4-1']]) {
+    const name = 'Terminal-Bench ' + version;
+    assert.equal(knownFind({ name }), id);
+    assert.equal(knownFind({ name, sameNameAs: id }), undefined);
+    assert.equal(knownFind({ name, introduced: true, org: 'Another maker' }), undefined);
+    assert.deepEqual(spellings(name + '.7'), [name + '.7', name]);
+  }
+});
+
+test('only a separate first edition can also use the original name', () => {
+  for (const suffix of [' 1', '-1', ' v1', ' v1.0', '-v1.0', ' 1.0.6', ' 1.0 (pass@1)']) {
+    assert.ok(spellings('Example' + suffix).includes('Example'), suffix);
+  }
+  for (const suffix of [' 0.1', ' 1.1', ' 11', ' 11.0', ' 4.11', ' 2021', ' R1', '1']) {
+    const name = 'Example' + suffix;
+    assert.deepEqual(spellings(name), [name]);
+  }
+});
 
 test('a cataloged benchmark with no paper link meets a paper with its name as known', () => {
   // GDPx is cataloged from SemiAnalysis's post and site, with no paper. The paper then waits on the New page,
