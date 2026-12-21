@@ -58,12 +58,15 @@ function freezeColumns(table: HTMLTableElement) {
   };
   measure();
   void document.fonts?.ready.then(measure);
-  let w = innerWidth;
-  addEventListener('resize', () => {
-    if (innerWidth === w) return;
-    w = innerWidth;
-    requestAnimationFrame(measure);
-  });
+  // The container may finish resizing after the window resize event. Freezing
+  // columns against its old width clips the last column after rotation.
+  const container = table.parentElement!;
+  let width = container.clientWidth;
+  new ResizeObserver(() => {
+    if (container.clientWidth === width) return;
+    width = container.clientWidth;
+    measure();
+  }).observe(container);
 }
 
 export function wireFilter(name: string) {
@@ -73,7 +76,7 @@ export function wireFilter(name: string) {
   const all = [...table.tBodies[0].rows];
   let rows = all.filter((r) => !r.dataset.parent);
   const kids = all.filter((r) => r.dataset.parent);
-  const parentOf = new Map(kids.map((k) => [k, rows.find((r) => r.dataset.group === k.dataset.parent)]));
+  const groups = new Map(rows.filter((r) => r.dataset.group).map((r) => [r.dataset.group!, r]));
   const toggles = new Map([...table.querySelectorAll<HTMLButtonElement>('[data-toggle]')].map((b) => [b.dataset.toggle!, b]));
   // what a search matches: the row's visible text plus any hidden aliases
   const haystack = new Map(all.map((r) => [r, `${r.textContent ?? ''} ${r.dataset.text ?? ''}`.toLowerCase()]));
@@ -115,6 +118,11 @@ export function wireFilter(name: string) {
   // on, a version that matches it shows under its parent, so a verdict on an earlier version isn't hidden
   const kidKeys = new Set((table.dataset.kidKeys ?? '').split(' ').filter(Boolean));
   let matchingKids: Set<HTMLTableRowElement> | undefined;
+  // Keep manually opened families open. A reader can also close a search
+  // result until the query changes. Sorting preserves both choices.
+  const expanded = new Set<string>();
+  const collapsed = new Set<string>();
+  let versionQuery = '';
 
   const setHidden = (r: HTMLElement, h: boolean) => {
     if (r.hidden !== h) r.hidden = h;
@@ -125,11 +133,23 @@ export function wireFilter(name: string) {
     const text = (q?.value ?? '').trim().toLowerCase();
     const on = new Set(matched.slice(0, limit));
     for (const r of rows) setHidden(r, !on.has(r));
+    const lastVisible = new Map<string, HTMLTableRowElement>();
     for (const k of kids) {
-      const p = parentOf.get(k);
-      const open = toggles.get(k.dataset.parent!)?.getAttribute('aria-expanded') === 'true';
+      const group = k.dataset.parent!;
+      const p = groups.get(group);
       const matchedVersion = matchingKids?.has(k) ?? (!!text && haystack.get(k)!.includes(text));
-      setHidden(k, !p || !!p.hidden || !(open || matchedVersion));
+      const visible = !!p && !p.hidden && (expanded.has(group) || (matchedVersion && !collapsed.has(group)));
+      setHidden(k, !visible);
+      if (visible) {
+        lastVisible.get(group)?.classList.remove('last');
+        lastVisible.set(group, k);
+      }
+    }
+    // A search can hide the oldest row. End the tree at the last visible version.
+    for (const k of lastVisible.values()) k.classList.add('last');
+    for (const [key, toggle] of toggles) {
+      const state = String(lastVisible.has(key));
+      if (toggle.getAttribute('aria-expanded') !== state) toggle.setAttribute('aria-expanded', state);
     }
     const left = matched.length - Math.min(limit, matched.length);
     more.hidden = left <= 0;
@@ -140,6 +160,11 @@ export function wireFilter(name: string) {
     const text = (q?.value ?? '').trim().toLowerCase();
     const filters = selects.map((s) => ({ key: keyOf(s), values: valuesOf(s) })).filter((f) => f.values.length);
     const versionFilters = filters.filter((f) => kidKeys.has(f.key));
+    const query = JSON.stringify([text, versionFilters]);
+    if (versionQuery !== query) {
+      collapsed.clear();
+      versionQuery = query;
+    }
     const familyFilters = filters.filter((f) => !kidKeys.has(f.key));
     // The same edition must match every active version filter. A family can have a reviewed
     // edition and a product comparison without any reviewed edition comparing products.
@@ -152,7 +177,7 @@ export function wireFilter(name: string) {
     matchingKids = versionFilters.length ? new Set() : undefined;
     if (matchingKids) {
       for (const k of kids) {
-        const p = parentOf.get(k);
+        const p = groups.get(k.dataset.parent!);
         if (!p || !matchesVersion(k)) continue;
         matchingKids.add(k);
         kidCount.set(p, (kidCount.get(p) ?? 0) + 1);
@@ -191,9 +216,15 @@ export function wireFilter(name: string) {
     const qs = p.toString();
     history.replaceState(history.state, '', `${location.pathname}${qs ? `?${qs}` : ''}${location.hash}`);
   }
-  for (const b of toggles.values())
+  for (const [group, b] of toggles)
     b.addEventListener('click', () => {
-      b.setAttribute('aria-expanded', String(b.getAttribute('aria-expanded') !== 'true'));
+      if (b.getAttribute('aria-expanded') === 'true') {
+        expanded.delete(group);
+        collapsed.add(group);
+      } else {
+        collapsed.delete(group);
+        expanded.add(group);
+      }
       reveal();
     });
   const next = () => {

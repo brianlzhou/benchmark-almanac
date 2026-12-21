@@ -1,4 +1,6 @@
 ---
+import VersionToggle from '../components/VersionToggle.astro';
+import { versionLabel } from '../lib/version-label.ts';
 import { TASK_ACCESS } from '../lib/types.ts';
 import { qlink } from '../lib/qlink.ts';
 import SortHead from '../components/SortHead.astro';
@@ -102,7 +104,6 @@ const earlier = (id: string) =>
     .slice(0, -1)
     .map((v) => byId.get(v)!)
     .reverse();
-const vlabel = (v: string) => (/^\d+$/.test(v) ? `v${v}` : v);
 // The longest text of each column that cannot wrap, over every row and earlier version. A hidden row
 // holds it under the header, so the table has its final column widths from the first paint (see filter.ts).
 const everyRow = rows.flatMap((s) => [s, ...(s.b.family ? earlier(s.b.id) : [])]);
@@ -238,6 +239,7 @@ const ATIPS = {
                 const prev = s.b.family ? earlier(s.b.id) : [];
                 const kind = kindOf(s);
                 const group = prev.length ? s.b.family : undefined;
+                const edition = group && versionLabel(s.b.name, s.b.version);
                 const ranked = RANKED[s.b.scoring!];
                 return (
                   <>
@@ -253,19 +255,13 @@ const ATIPS = {
                       data-added={addedWindows(s)}
                       data-data={TASK_ACCESS[s.b.access ?? 'unknown'].group}
                       data-code={s.b.links?.repo ? 'yes' : ''}
-                      data-text={[...(s.b.aliases ?? []), ...prev.map((p) => p.b.name), facetWords(s.b.id)].join(' ').trim().toLowerCase() || undefined}
+                      data-text={[...(s.b.aliases ?? []), s.b.version, ...prev.flatMap((p) => [p.b.name, p.b.version, ...(p.b.aliases ?? [])]), facetWords(s.b.id)].join(' ').trim().toLowerCase() || undefined}
                     >
                       <td class="nm">
                         <a href={`/benchmarks/${s.b.id}/`}>{s.b.name}</a>
-                        {group && s.b.version && !s.b.name.includes(s.b.version) && <span class="vtag">{vlabel(s.b.version)}</span>}
+                        {edition && <span class="vtag">{edition}</span>}
                         {s.b.description && <span class="desc">{s.b.description}</span>}
-                        {group && (
-                          <button type="button" class="vt" data-toggle={group} aria-expanded="false" aria-controls={prev.map((p) => `v-${p.b.id}`).join(' ')}>
-                            <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M3.5 2l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-                            {prev.length} earlier {prev.length === 1 ? 'version' : 'versions'}
-                            <span class="vlist">{prev.map((p) => vlabel(p.b.version ?? p.b.name)).join(', ')}</span>
-                          </button>
-                        )}
+                        {group && <VersionToggle group={group} name={s.b.name} ids={prev.map((p) => p.b.id)} />}
                       </td>
                       <td class="org">{s.b.org}</td>
                       <td class="muted kind">{kind}</td>
@@ -292,14 +288,15 @@ const ATIPS = {
                     {prev.map((p, i) => {
                       const ptop = p.best && p.shownSource !== 'card' && p.shownSource !== 'claim' ? modelById.get(p.best.model) : undefined;
                       const next = nextVersion(p.b.id);
+                      const priorEdition = versionLabel(p.b.name, p.b.version);
                       const pkind = kindOf(p);
                       const pranked = RANKED[p.b.scoring!];
                       return (
-                        <tr class:list={['ver', { last: i === prev.length - 1 }]} id={`v-${p.b.id}`} data-parent={group} hidden>
+                        <tr class:list={['ver', { last: i === prev.length - 1 }]} id={`v-${p.b.id}`} data-parent={group} data-text={[p.b.version, ...(p.b.aliases ?? [])].join(' ').trim().toLowerCase() || undefined} hidden>
                           <td class="nm">
                             <span class="tree" aria-hidden="true" />
                             <a href={`/benchmarks/${p.b.id}/`}>{p.b.name}</a>
-                            {p.b.version && !p.b.name.includes(p.b.version) && <span class="vtag">{vlabel(p.b.version)}</span>}
+                            {priorEdition && <span class="vtag">{priorEdition}</span>}
                             {next && <span class="desc">Replaced in {monthYear(next.date)}</span>}
                           </td>
                           <td class="org">{p.b.org !== s.b.org ? p.b.org : ''}</td>
@@ -612,50 +609,10 @@ const ATIPS = {
     overflow: hidden;
   }
   .ax .vtag {
-    margin-left: 8px;
-    padding: 2px 6px;
-    border-radius: 5px;
-    background: var(--panel);
+    margin-inline-start: 5px;
     color: var(--ink-3);
-    font: 500 11.5px/1 var(--mono);
-    vertical-align: 1px;
-  }
-  /* the disclosure for a family's earlier versions */
-  .ax .vt {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    margin: 6px 0 0 -4px;
-    padding: 3px 8px 3px 4px;
-    border: 0;
-    border-radius: 6px;
-    background: none;
-    color: var(--ink-2);
-    font: 500 12.5px/1.2 var(--sans);
-    cursor: pointer;
-    transition: background-color 140ms ease;
-  }
-  .ax .vt:hover {
-    background: var(--panel);
-  }
-  .ax .vt:focus-visible {
-    outline: 2px solid var(--ink-3);
-    outline-offset: 1px;
-  }
-  .ax .vt svg {
-    flex: none;
-    color: var(--ink-3);
-    transition: transform 160ms cubic-bezier(0.2, 0, 0, 1);
-  }
-  .ax .vt[aria-expanded='true'] svg {
-    transform: rotate(90deg);
-  }
-  .ax .vlist {
-    color: var(--ink-4);
-    font-weight: 400;
-  }
-  .ax .vt[aria-expanded='true'] .vlist {
-    display: none;
+    font: 400 12.5px/1.35 var(--sans);
+    overflow-wrap: anywhere;
   }
   /* earlier versions sit under their family, joined by a tree line */
   .ax .at tr.ver td {
@@ -690,14 +647,12 @@ const ATIPS = {
   .ax tr.last .tree {
     bottom: 50%;
   }
+  .ax tr.last .tree::after {
+    top: 100%;
+  }
   .ax tr.ver .desc {
     margin-top: 1px;
     font-size: 12.5px;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .ax .vt svg {
-      transition: none;
-    }
   }
   .ax .org {
     font-size: 13.5px;
@@ -798,7 +753,7 @@ const ATIPS = {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
-  @media (max-width: 900px) {
+  @media (max-width: 970px) {
     .ax .areas {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -822,7 +777,7 @@ const ATIPS = {
       min-width: 140px;
     }
   }
-  /* phones: the model name moves under the mark and score, and the version list folds away */
+  /* phones: the model name moves under the mark and score with room for the version control */
   @media (max-width: 640px) {
     .ax .best {
       flex-wrap: wrap;
@@ -834,9 +789,6 @@ const ATIPS = {
       max-width: 120px;
       font-size: 12.5px;
       color: var(--ink-2);
-    }
-    .ax .vlist {
-      display: none;
     }
     .ax .at th,
     .ax .at td {
@@ -888,6 +840,25 @@ const ATIPS = {
     }
     .ax .at td .tag {
       white-space: normal;
+    }
+  }
+  /* On small phones the Status filter still covers this column. */
+  @media (max-width: 490px) {
+    .ax .at th:nth-child(5),
+    .ax .at td:nth-child(5) {
+      display: none;
+    }
+    .ax .at {
+      table-layout: fixed;
+    }
+    .ax .at th:first-child {
+      width: 60%;
+    }
+    .ax .at .best-c {
+      min-width: 0;
+    }
+    .ax .at .bm {
+      max-width: 100%;
     }
   }
 </style>

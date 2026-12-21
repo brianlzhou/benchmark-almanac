@@ -62,7 +62,6 @@ export const earlier = (id: string) =>
     // a family member that is an arena lives on /arenas/, not in this table
     .filter((s): s is NonNullable<typeof s> => !!s)
     .reverse();
-export const vlabel = (v: string) => (/^\d+$/.test(v) ? `v${v}` : v);
 // Epoch AI's verdicts: a row matches a verdict when it, or one of the earlier versions folded under it, has it, and
 // those versions show under it while the filter is on (data-kid-keys)
 export const reviewTokens = (ids: string[]) => {
