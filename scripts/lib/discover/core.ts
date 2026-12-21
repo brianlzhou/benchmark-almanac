@@ -157,7 +157,7 @@ function otherWithSameName(c: { introduced?: boolean; arxiv?: string; repo?: str
   if (first(c.org) && first(c.org) === first(b.org)) return false;
   return !!(o1 && o2 && !o1.includes(o2) && !o2.includes(o1));
 }
-type Lookup = Pick<Partial<Candidate>, 'title' | 'feeds' | 'curated' | 'registries' | 'site'> & { name: string; url?: string; arxiv?: string; repo?: string; org?: string; introduced?: boolean; sameNameAs?: string };
+type Lookup = Pick<Partial<Candidate>, 'title' | 'feeds' | 'curated' | 'registries' | 'site' | 'dataset'> & { name: string; url?: string; arxiv?: string; repo?: string; org?: string; introduced?: boolean; sameNameAs?: string };
 /** Every record (or left-out mark) a find's name matches. */
 function namedIds(name: string): string[] {
   const id = knownId(name);
