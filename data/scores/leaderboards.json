@@ -21299,6 +21299,181 @@
         }
       }
     },
+    "ai-image-detector-false-positives": {
+      "url": "https://huggingface.co/spaces/wiltodelta/ai-image-detector-leaderboard/blob/57d692ac45ae051c1856e795920ed4d72fef6a6a/data/leaderboard.json",
+      "feed": "https://huggingface.co/spaces/wiltodelta/ai-image-detector-leaderboard/resolve/57d692ac45ae051c1856e795920ed4d72fef6a6a/data/leaderboard.json",
+      "terms": "Victor Kuznetsov publishes the aggregate results under Apache 2.0. The third-party images have separate terms.",
+      "headline": "Lower false positive rates on 200 non-AI images rank first. The publisher breaks ties by higher recall on 378 AI images.",
+      "static": "paper",
+      "retrieved": "2026-12-21",
+      "rows": 0,
+      "unmatched": [
+        "Ateeqq/ai-vs-human-image-detector",
+        "Bombek1/ai-image-detector-siglip-dinov2",
+        "NYUAD-ComNets/NYUAD_AI-generated_images_detector",
+        "Organika/sdxl-detector",
+        "OwensLab/commfor-model-384",
+        "Smogy/SMOGY-Ai-images-detector",
+        "Sumsub/Sumsub-ffs-synthetic-2.0",
+        "TensorFold/detectra-v1",
+        "Thermostatic/community-forensics-frontier-detector-2026-08",
+        "abacusai/Smaug-AI-Image-Detector",
+        "bendavidsteel/openfake-swinv2-base + attribution-head",
+        "bendavidsteel/openfake-swinv2-base + textgraphics-lora",
+        "buildborderless/CommunityForensics-DeepfakeDet-ViT",
+        "dima806/ai_vs_human_generated_image_detection",
+        "haywoodsloan/ai-image-detector-deploy",
+        "prithivMLmods/AI-vs-Deepfake-vs-Real-Siglip2",
+        "prithivMLmods/Deep-Fake-Detector-v2-Model",
+        "s-gehring/detectra-openfake",
+        "umm-maybe/AI-image-detector",
+        "wiltodelta/raiw-source-classify"
+      ],
+      "parts": {
+        "camera_photo": {
+          "name": "Camera photos",
+          "group": "Non-AI image type",
+          "unit": "%",
+          "better": "lower",
+          "note": "Percentage of the 50 images of this type that the detector flagged as AI-generated."
+        },
+        "ui_screenshot": {
+          "name": "UI screenshots",
+          "group": "Non-AI image type",
+          "unit": "%",
+          "better": "lower",
+          "note": "Percentage of the 50 images of this type that the detector flagged as AI-generated."
+        },
+        "science_diagram": {
+          "name": "Science diagrams",
+          "group": "Non-AI image type",
+          "unit": "%",
+          "better": "lower",
+          "note": "Percentage of the 50 images of this type that the detector flagged as AI-generated."
+        },
+        "scanned_document": {
+          "name": "Scanned documents",
+          "group": "Non-AI image type",
+          "unit": "%",
+          "better": "lower",
+          "note": "Percentage of the 50 images of this type that the detector flagged as AI-generated."
+        }
+      },
+      "stats": {
+        "non_ai_total": {
+          "name": "Non-AI images",
+          "unit": "count"
+        },
+        "non_ai_fp": {
+          "name": "False positives",
+          "unit": "count"
+        },
+        "weights_mb": {
+          "name": "Weight size (MB)"
+        },
+        "medianCpuTime": {
+          "name": "Median CPU time",
+          "unit": "ms",
+          "note": "The report gives no CPU model or timing sample count."
+        },
+        "ai_total": {
+          "name": "Images (all AI images)",
+          "unit": "count"
+        },
+        "ai_tp": {
+          "name": "Detections (all AI images)",
+          "unit": "count"
+        },
+        "ai_recall_pct": {
+          "name": "Recall (all AI images)",
+          "unit": "%",
+          "better": "higher",
+          "note": "Percentage of AI images in this group that the detector identified as AI-generated."
+        },
+        "ai_precision_pct": {
+          "name": "Precision (all AI images)",
+          "unit": "%",
+          "better": "higher",
+          "note": "Correct detections in this group divided by those detections plus false positives on the same 200 non-AI images."
+        },
+        "ai_provider_attribution_pct": {
+          "name": "Exact attribution (all AI images)",
+          "unit": "%",
+          "better": "higher",
+          "note": "Correct generator matches among all AI images in this group. Detectors without attribution also score zero."
+        },
+        "ai_provider_attribution_when_classified_pct": {
+          "name": "Attribution after detection (all AI images)",
+          "unit": "%",
+          "better": "higher",
+          "note": "Correct generator matches among the AI images the detector caught in this group."
+        },
+        "native_ai_total": {
+          "name": "Images (native exports)",
+          "unit": "count"
+        },
+        "native_ai_tp": {
+          "name": "Detections (native exports)",
+          "unit": "count"
+        },
+        "native_ai_recall_pct": {
+          "name": "Recall (native exports)",
+          "unit": "%",
+          "better": "higher",
+          "note": "Percentage of AI images in this group that the detector identified as AI-generated."
+        },
+        "native_ai_precision_pct": {
+          "name": "Precision (native exports)",
+          "unit": "%",
+          "better": "higher",
+          "note": "Correct detections in this group divided by those detections plus false positives on the same 200 non-AI images."
+        },
+        "native_ai_provider_attribution_pct": {
+          "name": "Exact attribution (native exports)",
+          "unit": "%",
+          "better": "higher",
+          "note": "Correct generator matches among all AI images in this group. Detectors without attribution also score zero."
+        },
+        "native_ai_provider_attribution_when_classified_pct": {
+          "name": "Attribution after detection (native exports)",
+          "unit": "%",
+          "better": "higher",
+          "note": "Correct generator matches among the AI images the detector caught in this group."
+        },
+        "arena_ai_total": {
+          "name": "Images (transcoded arena images)",
+          "unit": "count"
+        },
+        "arena_ai_tp": {
+          "name": "Detections (transcoded arena images)",
+          "unit": "count"
+        },
+        "arena_ai_recall_pct": {
+          "name": "Recall (transcoded arena images)",
+          "unit": "%",
+          "better": "higher",
+          "note": "Percentage of AI images in this group that the detector identified as AI-generated."
+        },
+        "arena_ai_precision_pct": {
+          "name": "Precision (transcoded arena images)",
+          "unit": "%",
+          "better": "higher",
+          "note": "Correct detections in this group divided by those detections plus false positives on the same 200 non-AI images."
+        },
+        "arena_ai_provider_attribution_pct": {
+          "name": "Exact attribution (transcoded arena images)",
+          "unit": "%",
+          "better": "higher",
+          "note": "Correct generator matches among all AI images in this group. Detectors without attribution also score zero."
+        },
+        "arena_ai_provider_attribution_when_classified_pct": {
+          "name": "Attribution after detection (transcoded arena images)",
+          "unit": "%",
+          "better": "higher",
+          "note": "Correct generator matches among the AI images the detector caught in this group."
+        }
+      }
+    },
     "ai-office-benchmark-moonshot": {
       "url": "https://www.kimi.com/en/blog/kimi-k2-5",
       "feed": "https://kimi-img.kimi.ai/pub/slides/kimi-fs/weaver/assets/d37ffe01e04fbb8833e732cfa055e611.webp",
@@ -580064,6 +580239,35 @@
         },
         "LSAT-rc Δ": {
           "name": "LSAT-rc Δ"
+        }
+      }
+    },
+    "open-factual-ai-text-humanizer": {
+      "url": "https://huggingface.co/spaces/wiltodelta/ai-text-humanizer-leaderboard",
+      "feed": "https://huggingface.co/api/spaces/wiltodelta/ai-text-humanizer-leaderboard",
+      "terms": "Victor Kuznetsov publishes both aggregate releases under Apache 2.0 on Hugging Face.",
+      "headline": "The almanac counts the English posts that kept every number after one rewrite, out of 12. The publisher reports the multilingual and API checks separately.",
+      "retrieved": "2026-12-21",
+      "rows": 0,
+      "unmatched": [
+        "abacusai/Smaug-Humanizer",
+        "jialinyyzz/humanizer",
+        "wiltodelta/raiw-text-rewriter-12b",
+        "wiltodelta/raiw-text-rewriter-4b",
+        "wiltodelta/raiw-text-rewriter-9b"
+      ],
+      "stats": {
+        "allNli": {
+          "name": "Meaning across 28 texts",
+          "unit": "score",
+          "better": "higher",
+          "note": "Bidirectional natural language inference score for all nine languages, from 0 to 1."
+        },
+        "nonEnNli": {
+          "name": "Meaning outside English",
+          "unit": "score",
+          "better": "higher",
+          "note": "One pooled score from 0 to 1 for eight languages. The release omits separate language scores."
         }
       }
     },
