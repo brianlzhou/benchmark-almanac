@@ -6,11 +6,12 @@
 // Measures come with a name, unit and direction from the importer (`parts`, `stats`, `chart` axes, `measures`). A
 // measure the importer stored without one shows a name made from its key and no direction.
 import { openBookPart, type PartOnly } from '../lib/score-eligibility.ts';
-import { LEADERBOARDS, leaderboardRunsFor, partOnlyScores, modelById, entryLabel, benchById, labById } from '../lib/data.ts';
+import { LEADERBOARDS, partOnlyScores, modelById, productById, entryLabel, benchById, labById } from '../lib/data.ts';
 import { boardCostLabel } from '../lib/board-entries.ts';
+import { boardRanks, publishedKey } from '../lib/board-ranking.ts';
 import Dropdown from './Dropdown.astro';
 import { labColor, agentTint } from '../lib/palette.ts';
-import { boardCost } from '../lib/format.ts';
+import { boardCost, boardScore, count as countOf } from '../lib/format.ts';
 import type { Score } from '../lib/types.ts';
 import { measureGroups, measureLabel, type BoardMeasure as Measure } from '../lib/measure-groups.ts';
 
@@ -21,8 +22,11 @@ interface Props {
   better: 'higher' | 'lower';
   /** How the page names the board: "the benchmark's own leaderboard", "Vals AI's leaderboard". */
   boardName: string;
+  /** Best headline run for each published entry. The source link counts the same entries. */
+  best: ReadonlyMap<string, Score>;
+  alternate: boolean;
 }
-const { benchmark, unit, better, boardName } = Astro.props;
+const { benchmark, unit, better, boardName, best, alternate } = Astro.props;
 const board = LEADERBOARDS[benchmark];
 
 // intervals and spreads describe another number, so they are never a measure of their own
@@ -32,17 +36,24 @@ const human = (k: string) => {
   return s.charAt(0).toUpperCase() + s.slice(1);
 };
 
-// each entry's best run on the headline score
-const all = leaderboardRunsFor(benchmark);
-const best = new Map<string, Score>();
-for (const s of all) {
-  const k = entryLabel(s);
-  const had = best.get(k);
-  if (!had || (better === 'lower' ? s.value < had.value : s.value > had.value)) best.set(k, s);
-}
 // A separately valid open-book run can have no eligible headline at all.
-const partial = partOnlyScores.filter(s => s.benchmark === benchmark && !best.has(entryLabel(s)));
+const partial = partOnlyScores.filter(s => s.benchmark === benchmark && !best.has(publishedKey(s, entryLabel(s))));
 const runs: (Score | PartOnly)[] = [...best.values(), ...partial];
+// Only add a version or product qualifier when two entries would read alike.
+const names = new Set<string>();
+const repeated = new Set<string>();
+for (const r of runs) {
+  const label = entryLabel(r);
+  if (names.has(label)) repeated.add(label);
+  names.add(label);
+}
+function publishedName(run: Score | PartOnly) {
+  const name = entryLabel(run);
+  if (!repeated.has(name)) return name;
+  const product = run.product && productById.get(run.product)?.name;
+  const qualifier = [modelById.get(run.model)?.version, product].filter(Boolean).join(', ');
+  return qualifier ? `${name} (${qualifier})` : name;
+}
 
 // every key some run carries, with how many entries have it
 // Some boards use a metric called cost or tokens for a different quantity, such as the entire evaluation.
@@ -64,7 +75,7 @@ const axes = [board?.chart?.x, board?.chart?.y].filter(Boolean) as { key: string
 const benchMeasures = benchById.get(benchmark)?.measures ?? [];
 // the headline keeps the board's own name for it when the board's chart gives one ("Mean SoS share")
 const headName = axes.find((a) => a.key === 'score')?.label ?? (/^(rating|elo)$/i.test(unit) ? 'Rating' : 'Headline score');
-const candidates: Measure[] = [{ key: 'score', name: headName, unit, better, group: 'Headline' }];
+const candidates: Measure[] = [{ key: 'score', name: headName, unit, better, group: 'Headline', shared: true }];
 for (const [k, n] of seen) {
   const p = parts[k];
   const st = stats[k];
@@ -112,7 +123,7 @@ const singles = available.flatMap((m) => {
   const value = m.key === 'cost' && hasCost ? boardCost(x)
     : unit === '%' ? x + '%' : unit === 'usd' || unit === '$' ? '$' + x
     : !unit || unit === 'score' || unit === 'count' ? String(x) : x + ' ' + unit;
-  return [{ name: m.name, partGroup: m.partGroup, note: m.note, entry: entryLabel(run), setting: run.setting, value }];
+  return [{ name: m.name, partGroup: m.partGroup, note: m.note, entry: publishedName(run), setting: run.setting, value }];
 });
 
 const rows = runs.map((s) => {
@@ -127,7 +138,7 @@ const rows = runs.map((s) => {
   // A row with both settings also powers the open-book chart. Use its channel as the shared label.
   const setting = benchmark === 'samepinout-v0' && s.metrics?.openJudgeAcc !== undefined && s.value !== undefined
     ? s.setting?.replace(/^closed-book,? ?/, '') : s.setting;
-  return { n: entryLabel(s), s: setting ?? '', lab: m && !s.system ? m.lab : '', c: color, listed: !!m && !s.system, v };
+  return { n: publishedName(s), s: setting ?? '', lab: m && !s.system ? m.lab : '', c: color, listed: !!m && !s.system, v };
 });
 const labs = [...new Set(rows.flatMap((r) => (r.lab ? [r.lab] : [])))].map((id) => ({ id, name: labById.get(id)?.name ?? id }));
 // the dropdowns list measures under their group's title
@@ -139,6 +150,12 @@ const defaults = prior.length >= 3 ? measures.filter((m) => count(m) >= 3) : mea
 const second = defaults.find((m) => m.group !== 'Headline' && m.group !== 'Parts') ?? defaults[1];
 const search = measures.length > 10;
 const show = measures.length >= 2 && rows.length >= 2;
+// With only a headline score there is no measure picker. Keep the entries reachable even
+// when another source leads the page. Hosted products already have a separate table.
+const simple = alternate && !show ? [...best.values()].filter(r => !r.product)
+  .sort((a, b) => better === 'lower' ? a.value - b.value : b.value - a.value) : [];
+const simpleRanks = boardRanks(simple);
+const hosted = best.size - simple.length;
 const json = JSON.stringify({ measures, rows }).replace(/</g, '\\u003c');
 const nOther = measures.filter((m) => m.group === 'Other measures' || m.group === 'Not yet labeled').length;
 const nParts = measures.filter((m) => m.group === 'Parts').length;
@@ -149,22 +166,21 @@ const what = [
   nOther ? `${nOther} other ${nOther === 1 ? 'measure' : 'measures'}` : '',
 ].filter(Boolean);
 const listed = what.length > 2 ? `${what.slice(0, -1).join(', ')} and ${what.at(-1)}` : what.join(' and ');
-const intro =
-  `${boardName.charAt(0).toUpperCase()}${boardName.slice(1)} lists ${listed}. Some entries may omit a measure. ` +
-  'Choose a measure to rank entries, compare the table columns, or plot two measures.' +
-  (partial.length ? ' Open-book results stand on their own. A dash marks a missing or void result.' :
-    ' Each row is the entry’s best run on the headline score.') +
-  (unlabeled
-    ? ` ${unlabeled} ${unlabeled === 1 ? 'measure has' : 'measures have'} no label from the importer yet, so ${unlabeled === 1 ? 'it shows' : 'they show'} the board’s own key and no direction.`
-    : '');
+const sourceName = boardName.charAt(0).toUpperCase() + boardName.slice(1);
 ---
 
 {
   show && (
     <section class="views msr" data-msr>
       <div class="sh">
-        <h2>Everything the board measures</h2>
-        <p>{intro}</p>
+        <h2 id={alternate ? 'published-results' : undefined} tabindex={alternate ? -1 : undefined}>{alternate ? 'Published results' : 'Everything the board measures'}</h2>
+        <p>
+          {alternate ? <a href={board.url}>{sourceName}</a> : sourceName} lists {listed}.
+          {!alternate && ' Some entries may omit a measure. Choose a measure to rank entries, compare the table columns, or plot two measures.'}
+          {partial.length ? ' Open-book results stand on their own. A dash marks a missing or void result.' :
+            ' Each row shows the entry’s best run on the headline score.'}
+          {unlabeled > 0 && ` We use the original field names for ${countOf(unlabeled, 'unlabeled measure')} and leave the ranking direction unspecified.`}
+        </p>
       </div>
       <div class="ctl-row msr-ctl">
         <div class="seg" role="group" aria-label="View">
@@ -206,6 +222,34 @@ const intro =
   )
 }
 
+{simple.length > 0 && (
+  <section class="views msr-simple">
+    <div class="sh">
+      <h2 id="published-results" tabindex="-1">Published results</h2>
+      <p>
+        Best score per entry from <a href={board.url}>{boardName}</a>. {better === 'lower' ? 'Lower' : 'Higher'} is better.
+        {hosted > 0 && <>{' '}See the separate table for <a href="#hosted-products">{countOf(hosted, 'hosted product entry', 'hosted product entries')}</a>.</>}
+      </p>
+    </div>
+    <table class="t">
+      <thead><tr><th scope="col">Rank</th><th scope="col">Entry</th><th scope="col" class="r">{headName}</th></tr></thead>
+      <tbody id="published-entries">
+        {simple.map((run, i) => (
+          <tr>
+            <td class="rank">{simpleRanks[i]}</td>
+            <th scope="row">
+              {publishedName(run)}
+              {run.setting && run.setting !== 'unknown' && <small>{run.setting}</small>}
+            </th>
+            <td class="r num" data-v={run.value}>{boardScore(run.value, unit)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    {simple.length > 15 && <button type="button" class="msr-more" aria-controls="published-entries" aria-expanded="false" hidden>Show all {simple.length}</button>}
+  </section>
+)}
+
 {singles.length > 0 && (
   <details class="msr-single" data-msr-single>
     <summary>{singles.length === 1 ? 'One measure with a single result' : singles.length + ' measures with a single result'}</summary>
@@ -230,6 +274,19 @@ const intro =
   import { measureGroups, measureLabel, type BoardMeasure as M } from '../lib/measure-groups.ts';
   import { boardDetail, detailedPercent } from '../lib/format.ts';
 
+  const moreEntries = document.querySelector<HTMLButtonElement>('.msr-simple .msr-more');
+  if (moreEntries) {
+    const entries = document.querySelectorAll<HTMLTableRowElement>('#published-entries tr');
+    const expand = (all: boolean) => {
+      entries.forEach((row, i) => { row.hidden = !all && i >= 15; });
+      moreEntries.setAttribute('aria-expanded', String(all));
+      moreEntries.textContent = all ? 'Show the top 15' : `Show all ${entries.length}`;
+    };
+    expand(false);
+    moreEntries.hidden = false;
+    moreEntries.addEventListener('click', () => expand(moreEntries.getAttribute('aria-expanded') !== 'true'));
+  }
+
   // Keep a nonzero rate visible, even in a column whose typical value rounds to a whole percent.
   const percentLabel = (x: number, text: string) => {
     const rounded = Number(text);
@@ -238,6 +295,9 @@ const intro =
   };
 
   type R = { n: string; s: string; lab: string; c: string; listed: boolean; v: Record<string, number> };
+  // Published labels can contain quotes and angle brackets. Keep them as text in every view.
+  const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const entryText = (r: R) => esc(r.n) + (r.s ? `<em>${esc(r.s)}</em>` : '');
   const fmt = (x: number, unit: string) => {
     const a = Math.abs(x);
     // three significant digits at most, with no trailing zeros, so a count of 9 reads 9 and not 9.00
@@ -303,11 +363,12 @@ const intro =
       q<HTMLOListElement>('[data-msr-bars]').innerHTML = top
         .map((r, i) => {
           const w = Math.max(1.5, ((r.v[m.key] - lo) / span) * 100);
-          return `<li><span class="msr-rk">${ranks?.[i] ?? i + 1}</span><span class="msr-nm${r.listed ? '' : ' un'}" title="${r.n}${r.s ? ` (${r.s})` : ''}"><i style="background:${r.c}"></i>${r.n}${r.s ? `<em>${r.s}</em>` : ''}</span><span class="msr-bar"><b style="width:${w}%;background:${r.c}"></b></span><span class="msr-v">${fmtCol(r.v[m.key], m, rows)}</span></li>`;
+          return `<li><span class="msr-rk">${ranks?.[i] ?? i + 1}</span><span class="msr-nm${r.listed ? '' : ' un'}"><i style="background:${r.c}"></i>${entryText(r)}</span><span class="msr-bar"><b style="width:${w}%;background:${r.c}"></b></span><span class="msr-v">${fmtCol(r.v[m.key], m, rows)}</span></li>`;
         })
         .join('');
       const more = q<HTMLButtonElement>('[data-msr-more]');
       more.hidden = have.length <= 15;
+      more.setAttribute('aria-expanded', String(showAll));
       more.textContent = showAll ? 'Show the top 15' : `Show all ${have.length}`;
       note.textContent = `${measureLabel(m)}${unitLabel(m)}: ${m.better ? (m.better === 'lower' ? 'lower is better.' : 'higher is better.') : 'direction not declared, so the largest value is first.'} ${have.length} of ${rows.length} entries have it.${m.note ? ` ${m.note}` : ''}`;
     };
@@ -368,7 +429,7 @@ const intro =
         labels.append(cell);
       }
       const body = sorted
-        .map((r) => `<tr><th class="msr-first${r.listed ? '' : ' un'}"><span class="msr-en"><i style="background:${r.c}"></i>${r.n}${r.s ? `<em>${r.s}</em>` : ''}</span></th>${columns.map((m) => `<td>${m.key in r.v ? fmtCol(r.v[m.key], m, rows) : '<span class="msr-na">–</span>'}</td>`).join('')}</tr>`)
+        .map((r) => `<tr><th class="msr-first${r.listed ? '' : ' un'}"><span class="msr-en"><i style="background:${r.c}"></i>${entryText(r)}</span></th>${columns.map((m) => `<td>${m.key in r.v ? fmtCol(r.v[m.key], m, rows) : '<span class="msr-na">–</span>'}</td>`).join('')}</tr>`)
         .join('');
       table.createTBody().innerHTML = body;
       note.textContent = `${rows.length} entries and ${measures.length} measures. Select a column name to sort by it.`;
@@ -417,16 +478,16 @@ const intro =
       // the best few on Y get a name, so the chart reads without hovering
       const labelled = new Set([...pts].sort((a, b) => (my.better === 'lower' ? 1 : -1) * (a.v[my.key] - b.v[my.key])).slice(0, 5).map((r) => r.n + r.s));
       const svg = pts.length < 2
-        ? `<p class="msr-empty">Fewer than two entries have both ${mx.name.toLowerCase()} and ${my.name.toLowerCase()}.</p>`
-        : `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${my.name} against ${mx.name}">
+        ? `<p class="msr-empty">Fewer than two entries have both ${esc(mx.name.toLowerCase())} and ${esc(my.name.toLowerCase())}.</p>`
+        : `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(my.name)} against ${esc(mx.name)}">
           ${gy.map((t) => `<line x1="${L}" x2="${W - Rm}" y1="${sy(t)}" y2="${sy(t)}" class="g"/><line x1="${L - 5}" x2="${L}" y1="${sy(t)}" y2="${sy(t)}" class="axl"/><text x="${L - 9}" y="${sy(t) + 4}" class="tk" text-anchor="end">${fmt(t, my.unit)}</text>`).join('')}
           ${gx.map((t) => `<line y1="${T}" y2="${H - B}" x1="${sx(t)}" x2="${sx(t)}" class="g"/><line y1="${H - B}" y2="${H - B + 5}" x1="${sx(t)}" x2="${sx(t)}" class="axl"/><text y="${H - B + 19}" x="${sx(t)}" class="tk" text-anchor="middle">${fmt(t, mx.unit)}</text>`).join('')}
           <line x1="${L}" x2="${L}" y1="${T}" y2="${H - B}" class="axl"/>
           <line x1="${L}" x2="${W - Rm}" y1="${H - B}" y2="${H - B}" class="axl"/>
-          <text x="${(L + W - Rm) / 2}" y="${H - 8}" class="ax" text-anchor="middle">${mx.name}${unitLabel(mx)}${mx.better ? (mx.better === 'lower' ? ', lower is better' : ', higher is better') : ''}</text>
-          <text x="${L - 8}" y="14" class="ax" text-anchor="start">${my.name}${unitLabel(my)}${my.better ? (my.better === 'lower' ? ', lower is better' : ', higher is better') : ''}</text>
+          <text x="${(L + W - Rm) / 2}" y="${H - 8}" class="ax" text-anchor="middle">${esc(mx.name)}${esc(unitLabel(mx))}${mx.better ? (mx.better === 'lower' ? ', lower is better' : ', higher is better') : ''}</text>
+          <text x="${L - 8}" y="14" class="ax" text-anchor="start">${esc(my.name)}${esc(unitLabel(my))}${my.better ? (my.better === 'lower' ? ', lower is better' : ', higher is better') : ''}</text>
           ${pts.map((r, i) => `<circle cx="${sx(r.v[mx.key])}" cy="${sy(r.v[my.key])}" r="5.5" fill="${r.c}" class="pt" data-i="${i}"/>`).join('')}
-          ${pts.filter((r) => labelled.has(r.n + r.s)).map((r) => { const x = sx(r.v[mx.key]); const right = x > W * 0.72; return `<text x="${right ? x - 9 : x + 9}" y="${sy(r.v[my.key]) + 4}" class="lb" text-anchor="${right ? 'end' : 'start'}">${r.n}</text>`; }).join('')}
+          ${pts.filter((r) => labelled.has(r.n + r.s)).map((r) => { const x = sx(r.v[mx.key]); const right = x > W * 0.72; return `<text x="${right ? x - 9 : x + 9}" y="${sy(r.v[my.key]) + 4}" class="lb" text-anchor="${right ? 'end' : 'start'}">${esc(r.n)}</text>`; }).join('')}
         </svg>`;
       plot.innerHTML = svg;
       const chart = plot.querySelector('svg');
@@ -437,7 +498,7 @@ const intro =
         const r = pts[+c.dataset.i!];
         const on = () => {
           tip.hidden = false;
-          tip.innerHTML = `<strong>${r.n}</strong>${r.s ? `<em>${r.s}</em>` : ''}<span>${mx.name}: ${fmtCol(r.v[mx.key], mx, rows)}</span><span>${my.name}: ${fmtCol(r.v[my.key], my, rows)}</span>`;
+          tip.innerHTML = `<strong>${esc(r.n)}</strong>${r.s ? `<em>${esc(r.s)}</em>` : ''}<span>${esc(mx.name)}: ${fmtCol(r.v[mx.key], mx, rows)}</span><span>${esc(my.name)}: ${fmtCol(r.v[my.key], my, rows)}</span>`;
           const box = plot.getBoundingClientRect(), p = c.getBoundingClientRect();
           tip.style.left = `${Math.min(p.left - box.left + 12, box.width - 220)}px`;
           tip.style.top = `${p.top - box.top - 10}px`;
@@ -476,6 +537,14 @@ const intro =
 </script>
 
 <style is:global>
+  #published-results { width: fit-content; outline-offset: 4px; }
+  .msr-simple [hidden] { display: none !important; }
+  .msr-simple table { width: 100%; table-layout: fixed; }
+  .msr-simple :is(th, td) { overflow-wrap: anywhere; white-space: normal; padding-inline: 4px; }
+  .msr-simple thead th:first-child { width: 48px; }
+  .msr-simple thead th:last-child { width: clamp(84px, 22%, 180px); }
+  .msr-simple tbody th { color: var(--ink); font-size: 14px; font-weight: 400; border-top: 1px solid var(--grid); padding-block: 10px; }
+  .msr-simple small { display: block; color: var(--ink-3); }
   .msr-single { margin-top: 24px; font-size: 14px; }
   .msr-single summary { cursor: pointer; font-weight: 500; }
   .msr-single p, .msr-single small { display: block; color: var(--ink-3); margin: 6px 0; }
@@ -499,14 +568,15 @@ const intro =
   .msr-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
   .msr-bars li { display: grid; grid-template-columns: 28px minmax(140px, 260px) minmax(0, 1fr) minmax(84px, max-content); gap: 10px; align-items: center; font-size: 14px; }
   .msr-rk { font-family: var(--mono); font-size: 12px; color: var(--ink-4); text-align: right; }
-  .msr-nm { display: flex; gap: 8px; align-items: center; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .msr-nm { position: relative; min-width: 0; padding-left: 17px; overflow-wrap: anywhere; line-height: 1.35; }
+  .msr-nm i { position: absolute; left: 0; top: 0.36em; }
   .msr-nm i, .msr-table .msr-first i, .msr-legend i { flex: none; width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
   .msr-nm em, .msr-first em, .msr-tip em { font-style: normal; color: var(--ink-3); font-size: 12px; margin-left: 6px; }
   .msr-nm.un, .msr-first.un { color: var(--ink-3); }
   .msr-bar { height: 10px; background: var(--panel); border-radius: 3px; overflow: hidden; }
   .msr-bar b { display: block; height: 100%; border-radius: 0 4px 4px 0; }
   .msr-v { max-width: 44vw; overflow-wrap: anywhere; font-family: var(--mono); font-size: 13px; text-align: right; }
-  .msr-more { margin-top: 10px; font-size: 13px; background: none; border: 1px solid var(--line); border-radius: var(--radius); padding: 4px 10px; color: var(--ink-2); cursor: pointer; }
+  .msr-more { margin-top: 10px; min-height: var(--ctl-h); font-size: 14px; background: none; border: 1px solid var(--line); border-radius: var(--radius); padding: 6px 12px; color: var(--ink-2); cursor: pointer; }
   .msr-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); }
   .msr-table { border-collapse: collapse; font-size: 13px; width: max-content; min-width: 100%; }
   .msr-table th, .msr-table td { padding: 6px 10px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
