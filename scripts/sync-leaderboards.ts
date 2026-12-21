@@ -156,6 +156,14 @@ const exact = rematch ? exactModelResolver(models) : undefined;
 const boardAliases: Record<string, Record<string, string>> = existsSync(dataPath('board-aliases.json')) ? readJson<{ boards: Record<string, Record<string, string>> }>(dataPath('board-aliases.json')).boards : {};
 const aliasesOf = (board: Leaderboard) => ({ ...(boardAliases[board.benchmark] ?? {}), ...(board.aliases ?? {}) });
 
+// Speech Bench supplies complete Hugging Face repository names. A fork may
+// share the filename of an original model. Retain the owner in both read paths.
+function resolverFor(board: Leaderboard): ReturnType<typeof makeResolver> {
+  if (board.benchmark !== 'hf-speech-bench') return makeResolver(aliasesOf(board));
+  const repo = exact ?? exactModelResolver(models);
+  return name => name.includes('/') ? repo(name) ?? null : null;
+}
+
 // a board's measure columns as stored: each declared column the rows actually keep
 function measuresOf(board: Leaderboard, rows: Row[]): Record<string, string> | undefined {
   const kept = new Set(rows.flatMap((r) => Object.keys(r[8] ?? {})));
@@ -213,7 +221,7 @@ function settingOf(own: string | null | undefined, hit: { setting?: string; vari
 // them: the model's release in the date column and the board's own date in info.run
 let rematched = 0;
 function rematchBoard(board: Leaderboard) {
-  const resolve = makeResolver(aliasesOf(board));
+  const resolve = resolverFor(board);
   const moved: Row[] = [];
   const left: Row[] = [];
   const previous = previousRows(board.benchmark);
@@ -356,7 +364,7 @@ for (const f of files) {
     failed++;
     continue;
   }
-  const resolve = makeResolver(aliasesOf(board));
+  const resolve = resolverFor(board);
   try {
     begin();
     const pinned = board.archived;

@@ -105,6 +105,7 @@ const board: Leaderboard = {
       }
 
       if (clean === undefined || other === undefined) continue;
+      if (!/^[\w.-]+\/[\w.-]+$/.test(m.id)) throw new Error('Invalid Speech Bench repository name');
       const metrics: Record<string, number> = { clean, other };
       if (cv11 !== undefined) metrics.cv11 = cv11;
       if (cv8 !== undefined) metrics.cv8 = cv8;
