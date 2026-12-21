@@ -31,6 +31,17 @@ const models: Model[] = [
   { id: 'elevenlabs-harper-2.0', name: 'ElevenLabs Agents', provider: 'ElevenLabs' },
   { id: 'haru', name: 'Haru-4B', provider: 'Higurashi AI', openWeights: true },
   { id: 'haru-122b-a10b-preview', name: 'Haru-122B-A10B-Preview', provider: 'Higurashi AI', openWeights: true },
+  { id: 'gpt-live-1-2', name: 'GPT-Live-1.2', provider: 'OpenAI', version: '1.2', details: [
+    { label: 'Model ID', value: 'gpt-live-1.2' },
+    { label: 'Backend LLM', value: 'gpt-5.6-terra' },
+    { label: 'Reasoning effort', value: 'low' },
+    { label: 'Voice', value: 'marin' },
+  ] },
+  { id: 'muse-realtime-voice-1.0', name: 'Muse Realtime Voice 1.0', provider: 'Meta', version: '1.0', details: [
+    { label: 'Model ID', value: 'muse-realtime-voice-1.0' },
+    { label: 'Access', value: 'Meta Realtime Voice API (WebSocket)' },
+    { label: 'Voice', value: 'jade' },
+  ] },
 ];
 
 // Deliberately distinct synthetic scores. The app removes an older model
@@ -51,7 +62,7 @@ const parse = (b: Result, m = models) => eqArenaRows(b.id, [{ id: b.categoryId }
 test('EQ Arena distinguishes the new Gemini models while keeping the earlier pair where published', () => {
   const b = resistance();
   const rows = parse(b);
-  assert.equal(rows.length, 14);
+  assert.equal(rows.length, 16);
   assert.deepEqual(rows.map(r => r.model), models.slice(2).map(m => m.name));
   assert.deepEqual(rows.slice(0, 3).map(r => [r.score, r.metrics?.extra5]), [[12, 16], [13, 17], [14, 18]]);
   assert.deepEqual(rows.slice(0, 3).map(r => r.setting), [undefined, 'minimal thinking', 'low thinking, Fola voice']);
@@ -64,6 +75,26 @@ test('EQ Arena distinguishes the new Gemini models while keeping the earlier pai
     modelNotes: { 'gpt-realtime': '25.0% (111/444)', 'gemini-live': '50.0% (222/444)' },
   });
   assert.deepEqual(pair.map(r => [r.model, r.metrics?.positiveCalls]), [['GPT-Live-1', 111], ['Gemini 3.8 Live', 222]]);
+});
+
+test('EQ Arena retains both newer GPT versions and checks the two new voice configurations', () => {
+  const b = resistance(), rows = parse(b);
+  assert.equal(rows.find(r => r.model === 'GPT-Live-1.1')?.score, 15);
+  assert.deepEqual(rows.slice(-2).map(r => [r.model, r.setting, r.score, r.metrics?.extra5]), [
+    ['GPT-Live-1.2', 'gpt-5.6-terra backend, low reasoning, marin voice', 26, 30],
+    ['Muse Realtime Voice 1.0', 'jade voice', 27, 31],
+  ]);
+  for (const index of [16, 17]) {
+    const m = models[index], details = m.details!;
+    assert.throws(() => parse({ ...b, scores: b.scores.filter(r => r.modelId !== m.id) }), /Missing EQ Arena/);
+    assert.throws(() => parse(b, models.with(index, { ...m, provider: 'Other' })), /model identity/);
+    assert.throws(() => parse(b, models.with(index, { ...m, version: 'next' })), /voice settings/);
+    for (const changed of [[], details.slice(1), [...details, details[0]],
+      ...details.map((entry, i) => details.with(i, { ...entry, value: 'changed' }))]) {
+      assert.throws(() => parse(b, models.with(index, { ...m, details: changed })), /voice settings/);
+    }
+  }
+  assert.throws(() => parse({ ...b, scores: [...b.scores, { modelId: 'future', overall: 50 }] }), /Missing EQ Arena/);
 });
 
 test('EQ Arena rejects missing or substituted models, duplicates and changed measures', () => {

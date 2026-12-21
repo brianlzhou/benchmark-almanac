@@ -116489,9 +116489,28 @@
     "confidence": "likely",
     "evidence": [
       "https://huggingface.co/papers/2605.13841",
-      "https://aclanthology.org/2026.findings-emnlp.2182/"
+      "https://aclanthology.org/2026.findings-emnlp.2182/",
+      "https://research.meta.ai/blog/muse-realtime-voice"
     ],
-    "added": "2026-11-01"
+    "added": "2026-11-01",
+    "measures": [
+      {
+        "id": "v3-eva-a-pass-1",
+        "name": "3.0 EVA-A pass@1",
+        "kind": "metric",
+        "note": "EVA-A measures whether an agent completed the task correctly on one attempt.",
+        "unit": "%",
+        "better": "higher"
+      },
+      {
+        "id": "v3-eva-x-pass-1",
+        "name": "3.0 EVA-X pass@1",
+        "kind": "metric",
+        "note": "EVA-X measures how natural, concise and appropriate a spoken interaction was on one attempt.",
+        "unit": "%",
+        "better": "higher"
+      }
+    ]
   },
   {
     "id": "eva-bench-embodied",
@@ -404471,11 +404490,65 @@
     "confidence": "verified",
     "evidence": [
       "https://taubench.com/",
-      "https://huggingface.co/papers/2603.13686"
+      "https://huggingface.co/papers/2603.13686",
+      "https://phonic.ai/blog/phonic-1-1",
+      "https://deepmind.google/models/evals-methodology/gemini-4-live",
+      "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf",
+      "https://research.meta.ai/blog/muse-realtime-voice"
     ],
     "added": "2026-11-01",
     "envId": "tau-bench-env",
-    "gymScope": "built-on"
+    "gymScope": "built-on",
+    "measures": [
+      {
+        "id": "aa-v1",
+        "name": "1.0 overall (AA)",
+        "kind": "metric",
+        "note": "Artificial Analysis reports the overall result for the original voice evaluation.",
+        "unit": "%",
+        "better": "higher"
+      },
+      {
+        "id": "aa-v2",
+        "name": "2.0 overall (AA)",
+        "kind": "metric",
+        "note": "Artificial Analysis reports the overall result for the second edition across airline, retail and telecom calls.",
+        "unit": "%",
+        "better": "higher"
+      },
+      {
+        "id": "aa-v2-airline",
+        "name": "2.0 airline (AA)",
+        "kind": "part",
+        "note": "This covers only the airline calls in the Artificial Analysis evaluation.",
+        "unit": "%",
+        "better": "higher"
+      },
+      {
+        "id": "aa-v2-retail",
+        "name": "2.0 retail (AA)",
+        "kind": "part",
+        "note": "This covers only the retail calls in the Artificial Analysis evaluation.",
+        "unit": "%",
+        "better": "higher"
+      },
+      {
+        "id": "aa-v2-telecom",
+        "name": "2.0 telecom (AA)",
+        "kind": "part",
+        "note": "This covers only the telecom calls in the Artificial Analysis evaluation.",
+        "unit": "%",
+        "better": "higher"
+      },
+      {
+        "id": "sierra-v3",
+        "name": "3.0 pass@1",
+        "kind": "metric",
+        "note": "Google reports overall pass@1 for Sierra Tau Voice 3.0.",
+        "unit": "%",
+        "better": "higher"
+      }
+    ]
   },
   {
     "id": "tau-tau-bench",
