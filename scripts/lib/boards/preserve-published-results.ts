@@ -5,7 +5,7 @@ import { dataPath, readJson } from '../util.ts';
 import { shardOf } from '../scores.ts';
 
 type Stored = [string, string, string | null, string | null, number, string | null, number | null, number | null,
-  Record<string, number>?, { low?: number; high?: number }?];
+  Record<string, number>?, { low?: number; high?: number; trials?: number }?];
 
 // The site can serve an old, intact copy after a newer release. A digest alone would accept it.
 // Compare both catalog IDs and unlisted names, including alternative settings of the same system.
@@ -31,8 +31,9 @@ export function preservePublishedResults(
       const r = lookup.get(key(model, setting, harness));
       if (!r || seen.has(r)) throw new Error(board + ': review stored participants');
       const interval = r.low === undefined ? undefined : { low: r.low, high: r.high };
+      const expected = r.trials === undefined ? interval : { ...interval, trials: r.trials };
       if (r.score !== score || (r.cost ?? null) !== cost || (r.tokens ?? null) !== tokens ||
-          !isDeepStrictEqual(metrics, r.metrics) || !isDeepStrictEqual(info, interval))
+          !isDeepStrictEqual(metrics, r.metrics) || !isDeepStrictEqual(info, expected))
         throw new Error(board + ': review stored measurements');
       seen.add(r);
     }
