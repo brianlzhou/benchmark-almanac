@@ -1,6 +1,7 @@
 // Headlines that state what the data shows, written from the numbers at build time.
 import type { BenchSummary, ModelSummary } from './data.ts';
 import { benchById, modelById, SATURATED } from './data.ts';
+import { sharedLead } from './board-ranking.ts';
 import { boardScore, longMonthYear } from './format.ts';
 import { RANKED_BY_PEOPLE_OR_MATCHES } from './taxonomy.ts';
 
@@ -15,9 +16,8 @@ export function leaderLine(s: BenchSummary, testedUntil?: string): string {
     const n = new Set(s.shown.map((x) => x.model)).size;
     return n === 1 ? `Only ${name(top.model)} has a rating here, from its lab’s own post` : `${n} models have ratings here, all from their labs’ own posts`;
   }
-  const tie = s.board.filter((x) => x.value === top.value).length;
   const v = boardScore(top.value, s.b.unit ?? '%');
-  const lead = tie > 1 ? `${tie} models share the top score of ${v}` : `${name(top.model)} leads with ${v}`;
+  const lead = sharedLead(s.board, s.b.unit ?? '%', 'models') ?? `${name(top.model)} leads with ${v}`;
   return testedUntil ? `${lead} among models released by ${longMonthYear(testedUntil)}` : lead;
 }
 
