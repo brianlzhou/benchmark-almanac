@@ -1,0 +1,69 @@
+---
+import type { Card } from '../lib/types.ts';
+import { benchById, modelById } from '../lib/data.ts';
+import { fullDate } from '../lib/format.ts';
+
+interface Props {
+  previous?: Card;
+  omitted: string[];
+}
+
+const { previous, omitted } = Astro.props;
+const name = previous && (modelById.get(previous.model)?.name ?? previous.model);
+const href = previous?.kind === 'launch' ? '#' + previous.id : previous?.url;
+const kind = previous?.doc ?? 'launch post';
+---
+
+{previous && omitted.length > 0 && (
+  <details class="comparison">
+    <summary>
+      <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M3.5 2l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      <span>{omitted.length} {omitted.length === 1 ? 'benchmark' : 'benchmarks'} only in the {name} {kind}</span>
+    </summary>
+    <div class="earlier">
+      <p>
+        {href ? <a href={href}>{name}</a> : name}, {fullDate(previous.date)}
+      </p>
+      <ul>
+        {omitted.map(id => <li><a href={`/benchmarks/${id}/`}>{benchById.get(id)?.name ?? id}</a></li>)}
+      </ul>
+    </div>
+  </details>
+)}
+
+<style>
+  .comparison {
+    margin-top: 6px;
+    font-size: 13px;
+    color: var(--ink-3);
+  }
+  summary {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 5px 0;
+    cursor: pointer;
+    list-style: none;
+    overflow-wrap: anywhere;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover, summary:focus-visible, details[open] summary { color: var(--ink); }
+  svg { flex: none; }
+  details[open] svg { transform: rotate(90deg); }
+  .earlier {
+    margin: 3px 0 0 4px;
+    border-left: 1px solid var(--line);
+    padding: 2px 0 3px 13px;
+  }
+  p { margin: 0 0 6px; }
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  li { min-width: 0; overflow-wrap: anywhere; }
+  a { color: var(--ink-2); }
+</style>
