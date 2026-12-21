@@ -763,3 +763,44 @@ test('FirmMem carries the old Flash date only for the confirmed October result',
     assert.deepEqual(posts(before, view([row], [])), [key(row)]);
   }
 });
+
+test('RoboMME reuses only the joint GPS-VLA date after separating both duplicate checkpoint pairs', () => {
+  const names = ['counting', 'BinFill', 'PickXtimes', 'SwingXtimes', 'StopCube',
+    'permanence', 'VideoUnmask', 'VideoUnmaskSwap', 'ButtonUnmask', 'ButtonUnmaskSwap',
+    'reference', 'PickHighlight', 'VideoRepick', 'VideoPlaceButton', 'VideoPlaceOrder',
+    'imitation', 'MoveCube', 'InsertPeg', 'PatternLock', 'RouteStick'];
+  function policy(label: string, score: number, values: number[]): Row {
+    return [robomme, label, null, null, score, null, null, null,
+      Object.fromEntries(names.map((name, i) => [name, values[i]])), { open: true, params: label === 'GPS-VLA' ? 3.45 : 5.71 }];
+  }
+  const gps = policy('GPS-VLA', 77.71, [85.33, 78.67, 99.33, 94.67, 68.67, 92, 96, 88.67, 95.33, 88,
+    81.67, 77.33, 81.33, 82.67, 85.33, 51.83, 83.33, 14, 60, 50]);
+  const extra = policy('GPS-VLA', 85.96, [90.17, 76.67, 100, 96.67, 87.33, 94.67, 98.67, 94, 96, 90,
+    80.83, 74, 83.33, 84, 82, 78.17, 80, 53.33, 85.33, 94]);
+  const one = policy('SimpleMemVLA', 79.83, [87.5, 69.33, 99.33, 96, 85.33, 67.33, 98.67, 36, 95.33, 39.33,
+    79.67, 93.33, 50, 85.33, 90, 84.83, 92.67, 50.67, 98, 98]);
+  const two = policy('SimpleMemVLA', 87.8, [89.5, 71.2, 98.4, 98.6, 89.8, 95.65, 99.8, 90.6, 97.4, 94.8,
+    82.2, 91.6, 63, 86, 88.2, 83.85, 95, 48, 94.4, 98]);
+  const gpsId = 'gps-vla-1x', released = '2026-12-11', observed = '2026-12-16', now = '2026-12-21';
+  const snap = (rows: Row[], others: Row[], feed = pages.robomme) => snapshot({
+    boards: { robomme: { url: pages.robomme, feed } }, rows, others,
+  }, [{ id: gpsId, name: 'GPS-VLA (1×)', released }]);
+  const matched = gps.with(1, gpsId).with(5, released) as Row;
+  const a = one.with(1, 'SimpleMemVLA (1×)') as Row, b = two.with(1, 'SimpleMemVLA (2×)') as Row;
+  const start = snap([], [extra, two, gps, one]), end = snap([matched], [a, b]);
+  const state = ledger([robomme, '~GPS-VLA', null, null, observed], [robomme, '~SimpleMemVLA', null, null, day]);
+  assert.deepEqual(updateLedger(state, start, end, now).rows, []);
+  assert.equal(state.rows.length, 3);
+  assert.deepEqual(state.rows.at(-1), [robomme, gpsId, null, null, observed]);
+  updateLedger(state, start, end, now);
+  assert.equal(state.rows.length, 3);
+  const wrong = ledger([robomme, '~GPS-VLA', null, null, day]);
+  updateLedger(wrong, start, end, now);
+  assert.equal(wrong.rows.length, 1);
+  const changed = structuredClone(extra);
+  (changed[8] as Record<string, number>).StopCube = 0;
+  for (const prior of [snap([], [gps, changed]), snap([], [gps, gps]), snap([], [gps, extra, extra]),
+    snap([], [extra, gps], 'https://example.org/results')]) assert(posts(prior, end).includes(key(matched)));
+  assert(posts(start, snap([matched], [a])).includes(rawKey(a)));
+  assert(posts(start, snap([matched], [a, b, b])).includes(rawKey(b)));
+});

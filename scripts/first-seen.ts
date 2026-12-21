@@ -69,6 +69,7 @@ function keysOf(s: Scores) {
   const webDevRows: BoardRow[] = [];
   const arenaRows: BoardRow[] = [];
   const speechRows: BoardRow[] = [];
+  const robotRows: BoardRow[] = [];
   const xtdRows = new Map<string, BoardRow>();
   const perBoard = new Map<string, number>();
   // A historical table has its own publication date. Keep it out of the live
@@ -84,6 +85,7 @@ function keysOf(s: Scores) {
     if (r[0] === 'webdev-arena') webDevRows.push(r);
     if (arenaBoards.has(r[0]) && entry === r[1]) arenaRows.push(r);
     if (r[0] === 'hf-speech-bench') speechRows.push(r);
+    if (r[0] === 'robomme' && entry.startsWith('~')) robotRows.push(r);
     if (r[0] === xtd) xtdRows.set(k, r);
     if (info.models) blends.set(k, r);
     entries.set(k, entries.has(k) ? null : facts);
@@ -94,7 +96,7 @@ function keysOf(s: Scores) {
     const b = k.slice(0, k.indexOf('\t'));
     perBoard.set(b, (perBoard.get(b) ?? 0) + 1);
   }
-  return { entries, blends, annotated, researchRows, webDevRows, arenaRows, speechRows, xtdRows, perBoard, boards: s.boards };
+  return { entries, blends, annotated, researchRows, webDevRows, arenaRows, speechRows, robotRows, xtdRows, perBoard, boards: s.boards };
 }
 
 export function snapshot(scores: Scores, models: CatalogModel[], aliases: BoardAliases = {}) {
@@ -642,7 +644,55 @@ function speechMoves(prev: Snapshot, cur: Snapshot, moved: Map<string, string>) 
   }
 }
 
+// The original board used each bare name twice. Match both rows, including all 16
+// tasks and four suites, before recognizing the switch to checkpoint labels.
+const gpsOld = rowKey('robomme', '~GPS-VLA', null, null);
+const gpsOne = rowKey('robomme', 'gps-vla-1x', null, null);
+function robotMoves(prev: Snapshot, cur: Snapshot, moved: Map<string, string>, candidates: Set<string>) {
+  const board = 'robomme';
+  if (prev.boards[board]?.url !== robo || prev.boards[board].feed !== robo ||
+      !sameSource(prev.boards[board], cur.boards[board])) return;
+  const names = ['counting', 'BinFill', 'PickXtimes', 'SwingXtimes', 'StopCube',
+    'permanence', 'VideoUnmask', 'VideoUnmaskSwap', 'ButtonUnmask', 'ButtonUnmaskSwap',
+    'reference', 'PickHighlight', 'VideoRepick', 'VideoPlaceButton', 'VideoPlaceOrder',
+    'imitation', 'MoveCube', 'InsertPeg', 'PatternLock', 'RouteStick'];
+  function prior(label: string, score: number, params: number, values: number[]) {
+    const metrics = Object.fromEntries(names.map((name, i) => [name, values[i]]));
+    return [board, label, null, null, score, null, null, null, metrics, { open: true, params }];
+  }
+  function matches(label: string, a: unknown[], b: unknown[]) {
+    const old = rowKey(board, '~' + label, null, null);
+    const rows = prev.robotRows.filter(r => r[1] === label);
+    return prev.entries.get(old) === null && !cur.entries.has(old) && rows.length === 2 &&
+      rows.some(r => isDeepStrictEqual(r, a)) && rows.some(r => isDeepStrictEqual(r, b));
+  }
+  function same(key: string, next: unknown[]) {
+    return !prev.entries.has(key) && !candidates.has(key) && !!cur.entries.get(key) &&
+      isDeepStrictEqual(cur.annotated.get(key), next);
+  }
+  const gps = prior('GPS-VLA', 77.71, 3.45, [85.33, 78.67, 99.33, 94.67, 68.67, 92, 96, 88.67, 95.33, 88,
+    81.67, 77.33, 81.33, 82.67, 85.33, 51.83, 83.33, 14, 60, 50]);
+  const reference = prior('GPS-VLA', 85.96, 3.45, [90.17, 76.67, 100, 96.67, 87.33, 94.67, 98.67, 94, 96, 90,
+    80.83, 74, 83.33, 84, 82, 78.17, 80, 53.33, 85.33, 94]);
+  if (matches('GPS-VLA', gps, reference) && cur.released.get('gps-vla-1x') === '2026-12-11' &&
+      !cur.entries.has(rowKey(board, 'gps-vla-2-2x', null, null)) &&
+      same(gpsOne, gps.with(1, 'gps-vla-1x').with(5, '2026-12-11'))) moved.set(gpsOne, gpsOld);
+  const one = prior('SimpleMemVLA', 79.83, 5.71, [87.5, 69.33, 99.33, 96, 85.33, 67.33, 98.67, 36, 95.33, 39.33,
+    79.67, 93.33, 50, 85.33, 90, 84.83, 92.67, 50.67, 98, 98]);
+  const two = prior('SimpleMemVLA', 87.8, 5.71, [89.5, 71.2, 98.4, 98.6, 89.8, 95.65, 99.8, 90.6, 97.4, 94.8,
+    82.2, 91.6, 63, 86, 88.2, 83.85, 95, 48, 94.4, 98]);
+  const first = rowKey(board, '~SimpleMemVLA (1×)', null, null);
+  const second = rowKey(board, '~SimpleMemVLA (2×)', null, null);
+  if (matches('SimpleMemVLA', one, two) && same(first, one.with(1, 'SimpleMemVLA (1×)')) &&
+      same(second, two.with(1, 'SimpleMemVLA (2×)'))) {
+    const old = rowKey(board, '~SimpleMemVLA', null, null);
+    moved.set(first, old);
+    moved.set(second, old);
+  }
+}
+
 function annotationMoves(prev: Snapshot, cur: Snapshot, moved: Map<string, string>, candidates: Set<string>) {
+  robotMoves(prev, cur, moved, candidates);
   speechMoves(prev, cur, moved);
   webDevMoves(prev, cur, moved, candidates);
   arenaMoves(prev, cur, moved, candidates);
@@ -874,8 +924,11 @@ export function updateLedger(ledger: Ledger, prev: Snapshot, cur: Snapshot, day:
     ledger.rows.push([b, entry, setting || null, harness || null, first]);
   };
   for (const [key, old] of moved) {
-    if (prev.entries.get(old) === null) continue; // No unique first day for a duplicate label.
     const first = known.get(old)?.[4];
+    // Both GPS-VLA checkpoints first appeared together in 3d2fc439 on December 16.
+    // Only that audited pair has a documented common date for a duplicate key.
+    if (prev.entries.get(old) === null &&
+        !(old === gpsOld && key === gpsOne && first === '2026-12-16')) continue;
     const dest = known.get(key);
     if (!first || (dest && dest[4] <= first)) continue;
     if (dest) dest[4] = first;
