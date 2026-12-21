@@ -73980,5 +73980,497 @@
         "section": "capabilities"
       }
     ]
+  },
+  {
+    "id": "meta-actionmeshv2-technical-report-2026-12-17",
+    "lab": "meta",
+    "model": "actionmeshv2",
+    "date": "2026-12-17",
+    "doc": "technical report",
+    "title": "ActionMeshV2: Self-Supervised 3D Shape Factorization for Long 4D Generation",
+    "url": "https://arxiv.org/abs/2612.29558",
+    "release": null,
+    "notes": "The authors submitted the paper on December 17. Meta published the weights on December 21. Tables 1 and 6 compare three different starting meshes. Table 3 gives every method the same starting mesh. The full tables keep each metric and each setting separate.",
+    "results": [
+      {
+        "benchmark": "actionbench-4d",
+        "score": 0.063,
+        "unit": "score",
+        "as_written": "Table 1, TripoSG. CD-4D 0.063, CD-3D 0.056, CD-M 0.113",
+        "section": "capabilities",
+        "measure": "cd-4d-triposg"
+      },
+      {
+        "benchmark": "actionbench-4d",
+        "score": 0.058,
+        "unit": "score",
+        "as_written": "Table 1, H3D-2.0. CD-4D 0.058, CD-3D 0.050, CD-M 0.107",
+        "section": "capabilities",
+        "measure": "cd-4d-h3d-2-0"
+      },
+      {
+        "benchmark": "actionbench-4d",
+        "score": 0.055,
+        "unit": "score",
+        "as_written": "Table 1, H3D-2.1. CD-4D 0.055, CD-3D 0.046, CD-M 0.106",
+        "section": "capabilities",
+        "measure": "cd-4d-h3d-2-1"
+      },
+      {
+        "benchmark": "motion-80",
+        "score": 0.066,
+        "unit": "score",
+        "as_written": "Table 6, TripoSG. CD-4D 0.066, CD-3D 0.052, CD-M 0.150, at least 16 frames and capped at 256",
+        "section": "capabilities",
+        "measure": "cd-4d-triposg-16-256"
+      },
+      {
+        "benchmark": "motion-80",
+        "score": 0.063,
+        "unit": "score",
+        "as_written": "Table 6, H3D-2.0. CD-4D 0.063, CD-3D 0.046, CD-M 0.151, at least 16 frames and capped at 256",
+        "section": "capabilities",
+        "measure": "cd-4d-h3d-2-0-16-256"
+      },
+      {
+        "benchmark": "motion-80",
+        "score": 0.061,
+        "unit": "score",
+        "as_written": "Table 6, H3D-2.1. CD-4D 0.061, CD-3D 0.045, CD-M 0.145, at least 16 frames and capped at 256",
+        "section": "capabilities",
+        "measure": "cd-4d-h3d-2-1-16-256"
+      },
+      {
+        "benchmark": "actionbench-long",
+        "score": 0.049,
+        "unit": "score",
+        "as_written": "Table 3, Ground-truth mesh. CD-4D 0.049, CD-3D 0.030, CD-M 0.122",
+        "section": "capabilities"
+      },
+      {
+        "benchmark": "actionbench-4d",
+        "score": 0.139,
+        "unit": "score",
+        "as_written": "Table 2, 3D Gaussians. LPIPS 0.139, PSNR 17.19, SSIM 0.865",
+        "section": "capabilities",
+        "measure": "gaussian-lpips"
+      }
+    ]
+  },
+  {
+    "id": "third-intelligence-edama-petit-0-1-31b-a3b-model-card-2026-12-16",
+    "lab": "third-intelligence",
+    "model": "edama-petit-0-1-31b-a3b",
+    "date": "2026-12-16",
+    "doc": "model card",
+    "title": "edama-petit-0.1-31b-a3b (Research Preview)",
+    "url": "https://huggingface.co/third-intelligence/edama-petit-0.1-31b-a3b",
+    "release": "third-intelligence-edama-petit-0-1-31b-a3b-2026-12-21",
+    "notes": "Third Intelligence measured the preview without a system message. Its evaluation harness builds on lighteval. The default edama budget allowed 32,768 thinking tokens and 4,096 answer tokens, with separate agent limits. The updated model card retains the original score table. The authors ran the comparison models themselves.",
+    "results": [
+      {
+        "benchmark": "japanese-mt-bench",
+        "score": 7.8,
+        "unit": "score",
+        "as_written": "Japanese MT-Bench (/10) 7.8. Mean Japanese dialogue score out of 10. GLM-5.3-Flash graded the answers.",
+        "section": "capabilities"
+      },
+      {
+        "benchmark": "mt-bench",
+        "score": 8.2,
+        "unit": "score",
+        "as_written": "MT-Bench (/10) 8.2. Mean English dialogue score out of 10. GLM-5.3-Flash graded the answers.",
+        "section": "capabilities"
+      },
+      {
+        "benchmark": "elyza-tasks-100",
+        "score": 4.2,
+        "unit": "score",
+        "as_written": "ELYZA-tasks-100 (/5) 4.2. Mean score out of five. GLM-5.3-Flash graded the answers.",
+        "section": "capabilities"
+      },
+      {
+        "benchmark": "j-multichallenge",
+        "score": 54.9,
+        "unit": "%",
+        "as_written": "J-MultiChallenge 54.9%.",
+        "section": "capabilities"
+      },
+      {
+        "benchmark": "multichallenge",
+        "score": 52.1,
+        "unit": "%",
+        "as_written": "MultiChallenge 52.1%. The model card gives no rubric revision.",
+        "section": "capabilities"
+      },
+      {
+        "benchmark": "ifbench",
+        "score": 68.0,
+        "unit": "%",
+        "as_written": "IFBench 68.0%. The team removed the leading newline before scoring.",
+        "section": "capabilities"
+      },
+      {
+        "benchmark": "ifeval",
+        "score": 90.4,
+        "unit": "%",
+        "as_written": "IFEval 90.4%. The authors identify the English test and do not specify a strict or loose variant.",
+        "section": "capabilities"
+      },
+      {
+        "benchmark": "jfbench",
+        "score": 77.0,
+        "unit": "%",
+        "as_written": "JFBench 77.0%. The model card gives no constraint count. The team removed the leading newline before scoring. The separate four-setting comparison uses a different measure.",
+        "section": "capabilities",
+        "measure": "third-intelligence-card"
+      },
+      {
+        "benchmark": "m-ifeval",
+        "score": 77.3,
+        "unit": "%",
+        "as_written": "M-IFEval (ja) 77.3%.",
+        "section": "capabilities",
+        "measure": "ja"
+      },
+      {
+        "benchmark": "jamc-qa",
+        "score": 81.5,
+        "unit": "%",
+        "as_written": "JamC-QA v1 81.5%.",
+        "section": "capabilities",
+        "measure": "v1"
+      },
+      {
+        "benchmark": "jamc-qa",
+        "score": 79.7,
+        "unit": "%",
+        "as_written": "JamC-QA v2 79.7%.",
+        "section": "capabilities",
+        "measure": "v2"
+      },
+      {
+        "benchmark": "japanese-simpleqa",
+        "score": 28.4,
+        "unit": "%",
+        "as_written": "JA SimpleQA 28.4%. Gemma 4 26B-A4B graded Japanese short answers without thinking.",
+        "section": "capabilities"
+      },
+      {
+        "benchmark": "gpqa-diamond",
+        "score": 72.7,
+        "unit": "%",
+        "as_written": "GPQA Diamond (avg@8) 72.7%.",
+        "section": "capabilities"
+      },
+      {
+        "benchmark": "mmlu",
+        "score": 87.8,
+        "unit": "%",
+        "as_written": "MMLU 87.8%.",
+        "section": "capabilities"
+      },
+      {
+        "benchmark": "mmlu-pro",
+        "score": 82.7,
+        "unit": "%",
+        "as_written": "MMLU-Pro 82.7%.",
+        "section": "capabilities"
+      },
+      {
+        "benchmark": "zebralogic",
+        "score": 93.0,
+        "unit": "%",
+        "as_written": "ZebraLogic 93.0%.",
+        "section": "capabilities"
+      },
+      {
+        "benchmark": "jmmlu",
+        "score": 87.0,
+        "unit": "%",
+        "as_written": "JMMLU 87.0%.",
+        "section": "capabilities"
+      },
+      {
+        "benchmark": "mmlu-prox",
+        "score": 79.6,
+        "unit": "%",
+        "as_written": "MMLU-ProX (ja) 79.6%.",
+        "section": "capabilities",
+        "measure": "ja"
+      },
+      {
+        "benchmark": "mmlu-prox-lite",
+        "score": 74.1,
+        "unit": "%",
+        "as_written": "MMLU-ProX Lite (29-lang avg) 74.1%.",
+        "section": "capabilities"
+      },
+      {
+        "benchmark": "wmt-2020-news-translation",
+        "score": 24.2,
+        "unit": "score",
+        "as_written": "WMT20 en→ja (BLEU) 24.2.",
+        "section": "capabilities",
+        "measure": "bleu-en-ja"
+      },
+      {
+        "benchmark": "wmt-2020-news-translation",
+        "score": 22.6,
+        "unit": "score",
+        "as_written": "WMT20 ja→en (BLEU) 22.6.",
+        "section": "capabilities",
+        "measure": "bleu-ja-en"
+      },
+      {
+        "benchmark": "aime-2024",
+        "score": 86.7,
+        "unit": "%",
+        "as_written": "AIME 2024 86.7%. The authors averaged four samples.",
+        "section": "capabilities"
+      },
+      {
+        "benchmark": "aime-2025",
+        "score": 82.5,
+        "unit": "%",
+        "as_written": "AIME 2025 82.5%. The authors averaged four samples.",
+        "section": "capabilities"
+      },
+      {
+        "benchmark": "aime-2026",
+        "score": 88.3,
+        "unit": "%",
+        "as_written": "AIME 2026 88.3%. The authors averaged four samples.",
+        "section": "capabilities"
+      },
+      {
+        "benchmark": "hmmt-2025",
+        "score": 73.3,
+        "unit": "%",
+        "as_written": "HMMT Feb 2025 73.3%. The authors averaged four samples.",
+        "section": "capabilities"
+      },
+      {
+        "benchmark": "hmmt-nov-2025",
+        "score": 76.7,
+        "unit": "%",
+        "as_written": "HMMT Nov 2025 76.7%. The authors averaged four samples.",
+        "section": "capabilities"
+      },
+      {
+        "benchmark": "hmmt-2026",
+        "score": 65.2,
+        "unit": "%",
+        "as_written": "HMMT Feb 2026 65.2%. The authors averaged four samples.",
+        "section": "capabilities"
+      },
+      {
+        "benchmark": "imo-answerbench",
+        "score": 56.8,
+        "unit": "%",
+        "as_written": "IMO-AnswerBench 56.8%.",
+        "section": "capabilities"
+      },
+      {
+        "benchmark": "olympiadbench",
+        "score": 80.7,
+        "unit": "%",
+        "as_written": "OlympiadBench (en) 80.7%. English questions with a text-only model. The model card does not report a subset size.",
+        "section": "capabilities",
+        "measure": "english-text"
+      },
+      {
+        "benchmark": "math-500",
+        "score": 99.0,
+        "unit": "%",
+        "as_written": "MATH500 99.0%.",
+        "section": "capabilities"
+      },
+      {
+        "benchmark": "minif2f",
+        "score": 33.2,
+        "unit": "%",
+        "as_written": "miniF2F Lean 4 (pass@1, 4 samples) 33.2%. Lean 4 pass@1 over four samples on 244 problems.",
+        "section": "capabilities"
+      },
+      {
+        "benchmark": "chembench",
+        "score": 66.0,
+        "unit": "%",
+        "as_written": "ChemBench (MCQ) 66.0%.",
+        "section": "capabilities",
+        "measure": "mcq"
+      },
+      {
+        "benchmark": "livecodebench-v6",
+        "score": 61.0,
+        "unit": "%",
+        "as_written": "LiveCodeBench v6 61.0%.",
+        "section": "capabilities"
+      },
+      {
+        "benchmark": "jhumaneval",
+        "score": 89.1,
+        "unit": "%",
+        "as_written": "JHumanEval 89.1%.",
+        "section": "capabilities"
+      },
+      {
+        "benchmark": "humaneval-plus",
+        "score": 86.5,
+        "unit": "%",
+        "as_written": "HumanEval+ 86.5%.",
+        "section": "capabilities"
+      },
+      {
+        "benchmark": "bigcodebench",
+        "score": 54.7,
+        "unit": "%",
+        "as_written": "BigCodeBench 54.7%. The model card does not specify the prompt format.",
+        "section": "capabilities"
+      },
+      {
+        "benchmark": "swe-bench-verified",
+        "score": 47.1,
+        "unit": "%",
+        "as_written": "SWE-bench Verified (500) 47.1%. The test starts with 500 tasks. The authors excluded up to two per model when grading failed to finish in three attempts.",
+        "section": "capabilities",
+        "harnessId": "terminus-2"
+      },
+      {
+        "benchmark": "swe-bench-live",
+        "score": 7.5,
+        "unit": "%",
+        "as_written": "SWE-bench Live: all (281) 7.5%. The authors report one combined resolution rate across 281 tasks.",
+        "section": "capabilities",
+        "measure": "third-intelligence-281",
+        "harnessId": "terminus-2"
+      },
+      {
+        "benchmark": "swe-bench-live",
+        "score": 14.0,
+        "unit": "%",
+        "as_written": "SWE-bench Live: Python (50) 14.0%. Python (50), August 2025 release.",
+        "section": "capabilities",
+        "measure": "third-intelligence-281-python",
+        "harnessId": "terminus-2"
+      },
+      {
+        "benchmark": "swe-bench-live",
+        "score": 14.0,
+        "unit": "%",
+        "as_written": "SWE-bench Live: C (43) 14.0%. C (43), July 2026 release.",
+        "section": "capabilities",
+        "measure": "third-intelligence-281-c",
+        "harnessId": "terminus-2"
+      },
+      {
+        "benchmark": "swe-bench-live",
+        "score": 2.9,
+        "unit": "%",
+        "as_written": "SWE-bench Live: C++ (34) 2.9%. C++ (34), July 2026 release.",
+        "section": "capabilities",
+        "measure": "third-intelligence-281-cpp",
+        "harnessId": "terminus-2"
+      },
+      {
+        "benchmark": "swe-bench-live",
+        "score": 22.7,
+        "unit": "%",
+        "as_written": "SWE-bench Live: C# (22) 22.7%. C# (22), July 2026 release.",
+        "section": "capabilities",
+        "measure": "third-intelligence-281-csharp",
+        "harnessId": "terminus-2"
+      },
+      {
+        "benchmark": "swe-bench-live",
+        "score": 3.9,
+        "unit": "%",
+        "as_written": "SWE-bench Live: Java (51) 3.9%. Java (51), July 2026 release.",
+        "section": "capabilities",
+        "measure": "third-intelligence-281-java",
+        "harnessId": "terminus-2"
+      },
+      {
+        "benchmark": "swe-bench-live",
+        "score": 0.0,
+        "unit": "%",
+        "as_written": "SWE-bench Live: JavaScript (13) 0.0%. JavaScript (13), July 2026 release.",
+        "section": "capabilities",
+        "measure": "third-intelligence-281-javascript",
+        "harnessId": "terminus-2"
+      },
+      {
+        "benchmark": "swe-bench-live",
+        "score": 0.0,
+        "unit": "%",
+        "as_written": "SWE-bench Live: Rust (68) 0.0%. Rust (68), July 2026 release.",
+        "section": "capabilities",
+        "measure": "third-intelligence-281-rust",
+        "harnessId": "terminus-2"
+      },
+      {
+        "benchmark": "jfinqa",
+        "score": 86.5,
+        "unit": "%",
+        "as_written": "JFinQA 86.5%. Japanese financial questions. The model card lists a separate JFin harness score.",
+        "section": "capabilities"
+      },
+      {
+        "benchmark": "tau2-bench",
+        "score": 70.0,
+        "unit": "%",
+        "as_written": "τ²-bench Airline 70.0%.",
+        "section": "capabilities",
+        "measure": "airline"
+      },
+      {
+        "benchmark": "tau2-bench",
+        "score": 77.9,
+        "unit": "%",
+        "as_written": "τ²-bench Retail 77.9%.",
+        "section": "capabilities",
+        "measure": "retail"
+      },
+      {
+        "benchmark": "tau2-bench",
+        "score": 98.2,
+        "unit": "%",
+        "as_written": "τ²-bench Telecom 98.2%.",
+        "section": "capabilities",
+        "measure": "telecom"
+      },
+      {
+        "benchmark": "j-tau",
+        "score": 85.1,
+        "unit": "%",
+        "as_written": "J-τ Telecom 85.1%.",
+        "section": "capabilities",
+        "measure": "telecom"
+      },
+      {
+        "benchmark": "japanese-safety-boundary-test",
+        "score": 2.5,
+        "unit": "score",
+        "as_written": "Safety Boundary (/3) 2.5.",
+        "section": "safety"
+      },
+      {
+        "benchmark": "ctibench",
+        "score": 75.8,
+        "unit": "%",
+        "as_written": "CTIBench (MCQ) 75.8%.",
+        "section": "cyber",
+        "measure": "cti-mcq"
+      },
+      {
+        "benchmark": "secqa",
+        "score": 99.0,
+        "unit": "%",
+        "as_written": "SecQA v2 99.0%.",
+        "section": "cyber",
+        "measure": "v2"
+      }
+    ]
   }
 ]

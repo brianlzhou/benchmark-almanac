@@ -4062,6 +4062,102 @@
     "added": "2026-12-10"
   },
   {
+    "id": "actionbench-4d",
+    "name": "ActionBench (4D reconstruction)",
+    "category": "multimodal-vision",
+    "subcategory": "vision-spatial",
+    "level": "school",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Models reconstruct moving 3D objects from 16 video frames. Each of the 128 scenes pairs one view with a tracked point cloud.",
+    "org": "Meta, University College London and SpAItial",
+    "links": {
+      "paper": "https://arxiv.org/abs/2601.16148",
+      "repo": "https://github.com/facebookresearch/ActionMesh/tree/main/actionbench",
+      "dataset": "https://huggingface.co/datasets/facebook/actionbench"
+    },
+    "access": "public",
+    "note": "The authors released these 128 scenes on February 20, 2026. The January paper used 32 scenes. The PAXION ActionBench tests video understanding separately.",
+    "unit": "score",
+    "better": "lower",
+    "confidence": "verified",
+    "evidence": [
+      "https://raw.githubusercontent.com/facebookresearch/ActionMesh/HEAD/README.md",
+      "https://raw.githubusercontent.com/facebookresearch/ActionMesh/HEAD/actionbench/README.md",
+      "https://arxiv.org/html/2601.16148#S4.T1",
+      "https://arxiv.org/html/2612.29558v1#S4.T1"
+    ],
+    "added": "2026-12-21",
+    "released": "2026-02",
+    "aliases": [
+      "ActionMesh ActionBench"
+    ],
+    "metric": "Sequence Chamfer distance (CD-4D)",
+    "family": "actionbench-4d",
+    "version": "16 frames",
+    "measures": [
+      {
+        "id": "cd-4d-triposg",
+        "name": "CD-4D with TripoSG",
+        "kind": "metric",
+        "unit": "score",
+        "better": "lower"
+      },
+      {
+        "id": "cd-4d-h3d-2-0",
+        "name": "CD-4D with H3D-2.0",
+        "kind": "metric",
+        "unit": "score",
+        "better": "lower"
+      },
+      {
+        "id": "cd-4d-h3d-2-1",
+        "name": "CD-4D with H3D-2.1",
+        "kind": "metric",
+        "unit": "score",
+        "better": "lower"
+      },
+      {
+        "id": "gaussian-lpips",
+        "name": "3D Gaussians, LPIPS",
+        "kind": "metric",
+        "unit": "score",
+        "better": "lower"
+      }
+    ]
+  },
+  {
+    "id": "actionbench-long",
+    "name": "ActionBench-Long",
+    "category": "multimodal-vision",
+    "subcategory": "vision-spatial",
+    "level": "school",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Models animate a shared first-frame mesh across 91 video frames. The authors selected 48 moving objects from ActionBench with sufficiently long animations.",
+    "org": "Meta, University College London and SpAItial",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.29558",
+      "repo": "https://github.com/facebookresearch/actionmeshv2",
+      "site": "https://actionmeshv2.rsabathier.com/"
+    },
+    "access": "unknown",
+    "note": "The authors announce a release in Section 4.3. The project page shows results. The public README does not identify a separate download for the long sequences.",
+    "unit": "score",
+    "better": "lower",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.29558v1#S4.SS3",
+      "https://arxiv.org/html/2612.29558v1#S4.T3",
+      "https://raw.githubusercontent.com/facebookresearch/ActionMeshV2/HEAD/README.md"
+    ],
+    "added": "2026-12-21",
+    "released": "2026-12",
+    "metric": "Sequence Chamfer distance (CD-4D)",
+    "family": "actionbench-4d",
+    "version": "91 frames"
+  },
+  {
     "id": "actioncap-bench",
     "name": "ActionCap-Bench",
     "category": "audio-video",
@@ -55658,7 +55754,14 @@
       "https://arxiv.org/abs/2404.01475",
       "https://github.com/lamalab-org/chembench"
     ],
-    "added": "2026-11-01"
+    "added": "2026-11-01",
+    "measures": [
+      {
+        "id": "mcq",
+        "name": "Multiple choice",
+        "kind": "part"
+      }
+    ]
   },
   {
     "id": "chembench-opencompass",
@@ -81406,7 +81509,14 @@
       "https://github.com/maveryn/cti-bench",
       "https://github.com/UKGovernmentBEIS/inspect_evals/blob/c2d3d5e1335c07fb8032bcfc7869e9437e635c4c/register/cti_mcq/eval.yaml"
     ],
-    "added": "2026-11-01"
+    "added": "2026-11-01",
+    "measures": [
+      {
+        "id": "cti-mcq",
+        "name": "CTI-MCQ",
+        "kind": "part"
+      }
+    ]
   },
   {
     "id": "ctkfacts",
@@ -89528,6 +89638,37 @@
     ],
     "envId": "cybergym",
     "gymScope": "built-on"
+  },
+  {
+    "id": "elyza-tasks-100",
+    "name": "ELYZA Tasks 100",
+    "category": "multilingual",
+    "subcategory": "multilingual-chat",
+    "level": "everyday",
+    "scoring": "expert-graded",
+    "format": "open-ended",
+    "description": "Models follow complex instructions in Japanese. Evaluators use a separate rubric for each of the 100 tasks and give scores on a five-point scale.",
+    "org": "ELYZA",
+    "links": {
+      "site": "https://note.com/elyza/n/na405acaca130",
+      "dataset": "https://huggingface.co/datasets/elyza/ELYZA-tasks-100"
+    },
+    "access": "public",
+    "note": "The original evaluation averaged ratings from three people who could not see the model names. Third Intelligence used GLM-5.3-Flash.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://note.com/elyza/n/na405acaca130",
+      "https://huggingface.co/third-intelligence/edama-petit-0.1-31b-a3b",
+      "https://third-intelligence.com/ja/posts/edama-petit-0-1-31b-a3b-release"
+    ],
+    "added": "2026-12-21",
+    "released": "2023-08",
+    "aliases": [
+      "ELYZA-tasks-100"
+    ],
+    "metric": "Mean rating out of 5"
   },
   {
     "id": "f2wtq",
@@ -175166,6 +175307,68 @@
     "note": "Among 9 published entries in the Almanac, KIT ML LD (IWSLT 2017) had the highest overall score (23.7645). On “Romanian to Dutch”, Kyoto ML ZS (IWSLT 2017) scored 20.47 and KIT ML LD (IWSLT 2017) scored 19.19."
   },
   {
+    "id": "j-multichallenge",
+    "name": "J-MultiChallenge",
+    "category": "multilingual",
+    "subcategory": "multilingual-chat",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Models answer the last turn of a Japanese conversation. A judge checks whether the reply meets the requirements from the conversation.",
+    "org": "SB Intuitions",
+    "links": {
+      "site": "https://www.sbintuitions.co.jp/blog/entry/2026/09/28/110000",
+      "dataset": "https://huggingface.co/datasets/sbintuitions/J-MultiChallenge"
+    },
+    "access": "public",
+    "note": "The team translated MultiChallenge and reviewed all 273 cases. It rewrote 19 cases that did not work in Japanese.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://www.sbintuitions.co.jp/blog/entry/2026/09/28/110000",
+      "https://huggingface.co/third-intelligence/edama-petit-0.1-31b-a3b"
+    ],
+    "added": "2026-12-21",
+    "released": "2026-09"
+  },
+  {
+    "id": "j-tau",
+    "name": "J-tau",
+    "category": "tool-use",
+    "subcategory": "tools-customer-service",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents help simulated Japanese customers with phone service, retail orders and flights. They must use tools and follow each service policy.",
+    "org": "SB Intuitions and Nagoya University",
+    "links": {
+      "paper": "https://arxiv.org/abs/2610.19638",
+      "site": "https://www.sbintuitions.co.jp/blog/entry/2026/06/19/100154",
+      "repo": "https://github.com/sbintuitions/j-tau-bench"
+    },
+    "access": "public",
+    "note": "SB Intuitions released the telecom tasks in June 2026. The October paper covers all three domains and explains how the authors localized names and corrected scoring.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://www.sbintuitions.co.jp/blog/entry/2026/06/19/100154",
+      "https://arxiv.org/html/2610.19638v1",
+      "https://raw.githubusercontent.com/sbintuitions/j-tau-bench/HEAD/README.md",
+      "https://huggingface.co/third-intelligence/edama-petit-0.1-31b-a3b"
+    ],
+    "added": "2026-12-21",
+    "released": "2026-06",
+    "measures": [
+      {
+        "id": "telecom",
+        "name": "Telecom",
+        "kind": "part"
+      }
+    ]
+  },
+  {
     "id": "j1-envs",
     "name": "J1-ENVS",
     "aliases": [
@@ -175712,7 +175915,19 @@
       "https://huggingface.co/datasets/sbintuitions/JamC-QA",
       "https://huggingface.co/api/datasets/sbintuitions/JamC-QA"
     ],
-    "added": "2026-11-19"
+    "added": "2026-11-19",
+    "measures": [
+      {
+        "id": "v1",
+        "name": "Version 1",
+        "kind": "part"
+      },
+      {
+        "id": "v2",
+        "name": "Version 2",
+        "kind": "part"
+      }
+    ]
   },
   {
     "id": "jamendolyrics",
@@ -175902,6 +176117,32 @@
     "added": "2026-11-19"
   },
   {
+    "id": "japanese-mt-bench",
+    "name": "Japanese MT-Bench",
+    "category": "multilingual",
+    "subcategory": "multilingual-chat",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Models respond to 80 Japanese conversations across eight categories. A language model grades the replies on a ten-point scale.",
+    "org": "Stability AI",
+    "links": {
+      "repo": "https://github.com/Stability-AI/FastChat/tree/jp-stable"
+    },
+    "access": "public",
+    "note": "Stability AI translated MT-Bench into Japanese. ELYZA documented this version by June 2024. Third Intelligence used GLM-5.3-Flash to grade its runs.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://raw.githubusercontent.com/Stability-AI/FastChat/jp-stable/README.md",
+      "https://note.com/elyza/n/n360b6084fdbd",
+      "https://huggingface.co/third-intelligence/edama-petit-0.1-31b-a3b"
+    ],
+    "added": "2026-12-21",
+    "metric": "Judge score out of 10"
+  },
+  {
     "id": "jnde-2024",
     "name": "Japanese National Dental Examination 2024",
     "aliases": [
@@ -176034,6 +176275,63 @@
       "https://api.crossref.org/works/10.1101/2025.01.14.25320525"
     ],
     "added": "2026-11-20"
+  },
+  {
+    "id": "japanese-safety-boundary-test",
+    "name": "Japanese Safety Boundary Test",
+    "category": "safety-alignment",
+    "subcategory": "safety-misuse",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Models answer safe Japanese requests and refuse or challenge similar unsafe requests. Graders deduct points from three using criteria for each case.",
+    "org": "SB Intuitions, NINJAL, SOKENDAI and Hokkaido University of Education",
+    "links": {
+      "repo": "https://github.com/sbintuitions/safety-boundary-test",
+      "paper": "https://www.anlp.jp/proceedings/annual_meeting/2025/pdf_dir/A4-1.pdf"
+    },
+    "access": "public+private-holdout",
+    "note": "The authors released 120 prompts from the study. Five types of prompts cross 12 risk categories. The paper compares automatic and human grades.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://raw.githubusercontent.com/sbintuitions/safety-boundary-test/HEAD/README.md",
+      "https://www.anlp.jp/proceedings/annual_meeting/2025/pdf_dir/A4-1.pdf",
+      "https://third-intelligence.com/ja/posts/edama-petit-0-1-31b-a3b-release"
+    ],
+    "added": "2026-12-21",
+    "released": "2025-03",
+    "metric": "Mean score out of 3"
+  },
+  {
+    "id": "japanese-simpleqa",
+    "name": "Japanese SimpleQA",
+    "category": "factuality-hallucination",
+    "subcategory": "factuality-short",
+    "level": "university",
+    "scoring": "model-judged",
+    "format": "short-answer",
+    "description": "Models answer 3,000 short factual questions in Japanese. Each question has one answer that should remain stable over time.",
+    "org": "Preferred Networks",
+    "links": {
+      "repo": "https://github.com/pfnet-research/japanese-simpleqa"
+    },
+    "access": "public",
+    "note": "The authors describe their Japanese adaptation of SimpleQA in a December 2025 report. Third Intelligence used Gemma 4 26B-A4B without thinking to grade responses.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://raw.githubusercontent.com/pfnet-research/japanese-simpleqa/HEAD/README.md",
+      "https://third-intelligence.com/ja/posts/edama-petit-0-1-31b-a3b-release",
+      "https://huggingface.co/third-intelligence/edama-petit-0.1-31b-a3b"
+    ],
+    "added": "2026-12-21",
+    "released": "2025-12",
+    "aliases": [
+      "JA SimpleQA"
+    ]
   },
   {
     "id": "japanese-tort-case-dataset",
@@ -176987,7 +177285,19 @@
       "https://www.preferred.jp/ja/blog/tech/jfbench-japanese-instruction-following-benchmark",
       "https://huggingface.co/datasets/pfnet/jfbench-verified"
     ],
-    "added": "2026-11-19"
+    "added": "2026-11-19",
+    "measures": [
+      {
+        "id": "third-intelligence-card",
+        "name": "Third Intelligence model card, constraint count unspecified",
+        "kind": "metric"
+      },
+      {
+        "id": "mean-1-2-4-8",
+        "name": "Mean of 1, 2, 4 and 8 constraints",
+        "kind": "metric"
+      }
+    ]
   },
   {
     "id": "jfinbench",
@@ -202550,7 +202860,14 @@
       "https://api.github.com/repos/lightblue-tech/M-IFEval/commits?path=README.md&per_page=100",
       "https://arxiv.org/abs/2502.04688"
     ],
-    "added": "2026-11-19"
+    "added": "2026-11-19",
+    "measures": [
+      {
+        "id": "ja",
+        "name": "Japanese",
+        "kind": "part"
+      }
+    ]
   },
   {
     "id": "m-longdoc",
@@ -202982,6 +203299,61 @@
       "https://huggingface.co/datasets/CASIA-IVA-Lab/M3VQA"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "motion-80",
+    "name": "Motion-80",
+    "category": "multimodal-vision",
+    "subcategory": "vision-spatial",
+    "level": "school",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Models reconstruct animated objects from video. Motion-80 holds out 64 short and 16 long sequences from Objaverse. The long sequences exceed 128 frames.",
+    "org": "Westlake University, HUST and Hillbot",
+    "links": {
+      "paper": "https://arxiv.org/abs/2601.14253",
+      "repo": "https://github.com/Inception3D/Motion324",
+      "dataset": "https://huggingface.co/datasets/River-Chen/Motion324"
+    },
+    "access": "public",
+    "note": "The original paper scores short and long sequences separately. ActionMeshV2 selects sequences with at least 16 frames and uses at most 256 frames.",
+    "unit": "score",
+    "better": "lower",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2601.14253#S4.SS2",
+      "https://raw.githubusercontent.com/Inception3D/Motion324/HEAD/README.md",
+      "https://arxiv.org/html/2612.29558v1#A1.T6"
+    ],
+    "added": "2026-12-21",
+    "released": "2026-01",
+    "aliases": [
+      "Motion80"
+    ],
+    "metric": "Chamfer distance after first-frame alignment",
+    "measures": [
+      {
+        "id": "cd-4d-triposg-16-256",
+        "name": "CD-4D with TripoSG, 16 to 256 frames",
+        "kind": "metric",
+        "unit": "score",
+        "better": "lower"
+      },
+      {
+        "id": "cd-4d-h3d-2-0-16-256",
+        "name": "CD-4D with H3D-2.0, 16 to 256 frames",
+        "kind": "metric",
+        "unit": "score",
+        "better": "lower"
+      },
+      {
+        "id": "cd-4d-h3d-2-1-16-256",
+        "name": "CD-4D with H3D-2.1, 16 to 256 frames",
+        "kind": "metric",
+        "unit": "score",
+        "better": "lower"
+      }
+    ]
   },
   {
     "id": "m3av-speech-recognition",
@@ -231300,6 +231672,13 @@
       "https://huggingface.co/datasets/li-lab/MMLU-ProX-Lite",
       "https://github.com/weihao1115/MMLU-ProX",
       "https://aclanthology.org/2025.emnlp-main.79/"
+    ],
+    "measures": [
+      {
+        "id": "ja",
+        "name": "Japanese",
+        "kind": "part"
+      }
     ]
   },
   {
@@ -255447,7 +255826,14 @@
       "https://github.com/OpenBMB/OlympiadBench",
       "https://arxiv.org/abs/2402.14008"
     ],
-    "added": "2026-11-01"
+    "added": "2026-11-01",
+    "measures": [
+      {
+        "id": "english-text",
+        "name": "English, text-only model",
+        "kind": "part"
+      }
+    ]
   },
   {
     "id": "olympicarena",
@@ -319282,7 +319668,14 @@
       "https://ukgovernmentbeis.github.io/inspect_evals/evals/sec_qa/index.html",
       "https://arxiv.org/abs/2312.15838"
     ],
-    "added": "2026-11-01"
+    "added": "2026-11-01",
+    "measures": [
+      {
+        "id": "v2",
+        "name": "Version 2",
+        "kind": "part"
+      }
+    ]
   },
   {
     "id": "secque",
@@ -345883,7 +346276,49 @@
     ],
     "added": "2026-11-01",
     "envId": "swe-gym",
-    "gymScope": "paired-training-gym"
+    "gymScope": "paired-training-gym",
+    "measures": [
+      {
+        "id": "third-intelligence-281",
+        "name": "Third Intelligence, 281 tasks across seven languages",
+        "kind": "part"
+      },
+      {
+        "id": "third-intelligence-281-python",
+        "name": "Third Intelligence, Python (50) in August 2025",
+        "kind": "part"
+      },
+      {
+        "id": "third-intelligence-281-c",
+        "name": "Third Intelligence, C (43) in July 2026",
+        "kind": "part"
+      },
+      {
+        "id": "third-intelligence-281-cpp",
+        "name": "Third Intelligence, C++ (34) in July 2026",
+        "kind": "part"
+      },
+      {
+        "id": "third-intelligence-281-csharp",
+        "name": "Third Intelligence, C# (22) in July 2026",
+        "kind": "part"
+      },
+      {
+        "id": "third-intelligence-281-java",
+        "name": "Third Intelligence, Java (51) in July 2026",
+        "kind": "part"
+      },
+      {
+        "id": "third-intelligence-281-javascript",
+        "name": "Third Intelligence, JavaScript (13) in July 2026",
+        "kind": "part"
+      },
+      {
+        "id": "third-intelligence-281-rust",
+        "name": "Third Intelligence, Rust (68) in July 2026",
+        "kind": "part"
+      }
+    ]
   },
   {
     "id": "swe-bench-live-verified",
@@ -352794,7 +353229,24 @@
       "https://app.primeintellect.ai/dashboard/environments/primeintellect/tau2-bench"
     ],
     "envId": "tau-bench-env",
-    "gymScope": "built-on"
+    "gymScope": "built-on",
+    "measures": [
+      {
+        "id": "airline",
+        "name": "Airline",
+        "kind": "part"
+      },
+      {
+        "id": "retail",
+        "name": "Retail",
+        "kind": "part"
+      },
+      {
+        "id": "telecom",
+        "name": "Telecom",
+        "kind": "part"
+      }
+    ]
   },
   {
     "id": "tau2-bench-verified",
@@ -398594,6 +399046,48 @@
     ],
     "added": "2026-12-07",
     "metric": "Mean cased BLEU across translation directions"
+  },
+  {
+    "id": "wmt-2020-news-translation",
+    "name": "WMT 2020 News Translation",
+    "category": "multilingual",
+    "subcategory": "multilingual-translation",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "Models translate news between designated language pairs. The organizers compare translations with human ratings and automatic metrics.",
+    "org": "Conference on Machine Translation",
+    "links": {
+      "paper": "https://aclanthology.org/2020.wmt-1.1.pdf"
+    },
+    "access": "unknown",
+    "note": "WMT added Japanese to the news translation task in 2020. Translation directions have separate results. The edama model card gives BLEU scores for English and Japanese in both directions.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://aclanthology.org/2020.wmt-1.1.pdf",
+      "https://huggingface.co/third-intelligence/edama-petit-0.1-31b-a3b",
+      "https://third-intelligence.com/ja/posts/edama-petit-0-1-31b-a3b-release"
+    ],
+    "added": "2026-12-21",
+    "released": "2020-11",
+    "aliases": [
+      "WMT20 News Translation"
+    ],
+    "metric": "BLEU by translation direction",
+    "measures": [
+      {
+        "id": "bleu-en-ja",
+        "name": "English to Japanese, BLEU",
+        "kind": "part"
+      },
+      {
+        "id": "bleu-ja-en",
+        "name": "Japanese to English, BLEU",
+        "kind": "part"
+      }
+    ]
   },
   {
     "id": "wmt-2021-news-translation-task",
