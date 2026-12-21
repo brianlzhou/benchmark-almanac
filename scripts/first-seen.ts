@@ -69,6 +69,7 @@ function keysOf(s: Scores) {
   const webDevRows: BoardRow[] = [];
   const arenaRows: BoardRow[] = [];
   const speechRows: BoardRow[] = [];
+  const xtdRows = new Map<string, BoardRow>();
   const perBoard = new Map<string, number>();
   // A historical table has its own publication date. Keep it out of the live
   // post count, including when --backfill replays the import from git.
@@ -83,6 +84,7 @@ function keysOf(s: Scores) {
     if (r[0] === 'webdev-arena') webDevRows.push(r);
     if (arenaBoards.has(r[0]) && entry === r[1]) arenaRows.push(r);
     if (r[0] === 'hf-speech-bench') speechRows.push(r);
+    if (r[0] === xtd) xtdRows.set(k, r);
     if (info.models) blends.set(k, r);
     entries.set(k, entries.has(k) ? null : facts);
   }
@@ -92,7 +94,7 @@ function keysOf(s: Scores) {
     const b = k.slice(0, k.indexOf('\t'));
     perBoard.set(b, (perBoard.get(b) ?? 0) + 1);
   }
-  return { entries, blends, annotated, researchRows, webDevRows, arenaRows, speechRows, perBoard, boards: s.boards };
+  return { entries, blends, annotated, researchRows, webDevRows, arenaRows, speechRows, xtdRows, perBoard, boards: s.boards };
 }
 
 export function snapshot(scores: Scores, models: CatalogModel[], aliases: BoardAliases = {}) {
@@ -747,6 +749,32 @@ function rematches(prev: Snapshot, cur: Snapshot) {
   return moved;
 }
 
+const xtd = 'cross-lingual-test-dataset';
+// During the XTD-10 refresh, a math subscript became part of each model name.
+// Check both directions for historical replays. The older reader rounded the mean.
+function sameXtdTable(prev: Snapshot, cur: Snapshot): boolean {
+  const feed = 'https://arxiv.org/html/2012.05107', page = 'https://arxiv.org/abs/2012.05107';
+  const [flat, split] = prev.entries.has(rowKey(xtd, '~LASER_{M3L}', null, null)) ? [prev, cur] : [cur, prev];
+  if (flat.boards[xtd]?.feed !== feed || flat.boards[xtd].url !== page ||
+      split.boards[xtd]?.feed !== feed || ![feed, page].includes(split.boards[xtd].url ?? '') ||
+      flat.perBoard.get(xtd) !== 4 || split.perBoard.get(xtd) !== 4) return false;
+  const languages = ['en', 'de', 'fr', 'it', 'es', 'ru', 'ja', 'zh', 'pl', 'tr', 'ko'];
+  for (const model of ['LASER', 'mUSE']) for (const setting of ['M3L', 'PATR']) {
+    const raw = rowKey(xtd, '~' + model + '_{' + setting + '}', null, null);
+    const key = rowKey(xtd, model === 'LASER' ? 'laser' : '~mUSE', setting, null);
+    const a = flat.xtdRows.get(raw), b = split.xtdRows.get(key);
+    if (!a || !b || !flat.entries.get(raw) || !split.entries.get(key) || a[5] !== null ||
+        b[5] !== (model === 'LASER' ? split.released.get('laser') : null) ||
+        !isDeepStrictEqual(a.slice(6), b.slice(6))) return false;
+    const metrics = a[8] as Record<string, number> | undefined;
+    if (!metrics || Object.keys(metrics).length !== languages.length ||
+        !languages.every(lang => Number.isFinite(metrics[lang]) && metrics[lang] >= 0 && metrics[lang] <= 1)) return false;
+    const mean = languages.reduce((sum, lang) => sum + metrics[lang], 0) / languages.length;
+    if (a[4] !== Number(mean.toPrecision(15)) || (b[4] !== a[4] && b[4] !== Number(mean.toFixed(4)))) return false;
+  }
+  return true;
+}
+
 // These four results were already in the authors' November 2023 table.
 // https://github.com/wietsedv/dumbench/blob/9c37a7d3ab00bf4c60707eb0f1a4d76917989bb6/src/table.json
 // Limit this to the change from the paper to that feed. Later posts and returns count as usual.
@@ -798,6 +826,7 @@ export function newPosts(prev: Snapshot, cur: Snapshot, known: Pick<Set<string>,
     if (k === capKey && regroupedCAP(prev, cur)) continue;
     if (oldDutchResult(prev, cur, k)) continue;
     const [b, entry] = k.split('\t');
+    if (b === xtd && sameXtdTable(prev, cur)) continue;
     if (!Object.hasOwn(prev.boards, b)) continue;
     // Kaggle masks withdrawn identities on the closed Feedback Prize board.
     // A deletion marker supplies neither a new submission nor a reliable team match.
