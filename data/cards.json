@@ -61824,8 +61824,15 @@
     "title": "Introducing OpenAI Voyager",
     "url": "https://openai.com/index/voyager/",
     "tier": "flagship",
-    "notes": "OpenAI offered GPT-Ada to selected enterprises by invitation through Voyager. The results come from the charts in the announcement. The ForecastBench chart attributes the 14.5% reduction to a separate internal model.",
+    "notes": "OpenAI offers GPT-Ada to selected enterprises by invitation through Voyager. The simulation scores on its internal robotics test use two harnesses. GPT-Ada scored 83.1 with OpenAI’s own harness and 69.1 with Open-RUA. The real robot chart shows three token counts. A separate internal model achieved the 14.5% reduction in forecast error.",
     "results": [
+      {
+        "benchmark": "risc-v-64-core-design-openai",
+        "measure": "pass-rate",
+        "score": 90,
+        "unit": "%",
+        "as_written": "64-bit RISC-V core designs meeting all three criteria at maximum reasoning effort"
+      },
       {
         "benchmark": "gdpx",
         "measure": "chip-design",
@@ -61846,6 +61853,71 @@
         "score": 60.8,
         "unit": "%",
         "as_written": "BEHAVIOR-1K 2026, 100 simulated household tasks"
+      },
+      {
+        "benchmark": "internal-robotics-openai",
+        "measure": "simulation",
+        "score": 83.1,
+        "unit": "score",
+        "as_written": "Internal Robotics Benchmark, simulation on 50 tasks with the OpenAI internal harness"
+      },
+      {
+        "benchmark": "internal-robotics-openai",
+        "measure": "simulation",
+        "score": 69.1,
+        "unit": "score",
+        "as_written": "Internal Robotics Benchmark, simulation on 50 tasks with Open-RUA",
+        "harnessId": "open-rua"
+      },
+      {
+        "benchmark": "robocoliseum-ii",
+        "measure": "no-practice",
+        "score": 58.4,
+        "unit": "score",
+        "as_written": "RoboColiseum II, no practice runs with Open-RUA",
+        "harnessId": "open-rua"
+      },
+      {
+        "benchmark": "diode-pcb-gym",
+        "measure": "hard-layouts",
+        "score": 62.6,
+        "unit": "score",
+        "as_written": "Diode PCB Gym, mean layout score on the hardest problems"
+      },
+      {
+        "benchmark": "internal-physical-engineering-openai",
+        "measure": "circuit-board-layout",
+        "score": 45.48,
+        "unit": "score",
+        "as_written": "Internal physical engineering eval, Circuit board layout, mean task score out of 100"
+      },
+      {
+        "benchmark": "internal-physical-engineering-openai",
+        "measure": "freecad-design",
+        "score": 17.74,
+        "unit": "score",
+        "as_written": "Internal physical engineering eval, FreeCAD design, mean task score out of 100"
+      },
+      {
+        "benchmark": "internal-physical-engineering-openai",
+        "measure": "equipment-design",
+        "score": 5.49,
+        "unit": "score",
+        "as_written": "Internal physical engineering eval, Equipment design, mean task score out of 100"
+      },
+      {
+        "benchmark": "internal-physical-engineering-openai",
+        "measure": "fluid-and-structural-design",
+        "score": 36.32,
+        "unit": "score",
+        "as_written": "Internal physical engineering eval, Fluid and structural design, mean task score out of 100"
+      },
+      {
+        "benchmark": "internal-physical-engineering-openai",
+        "measure": "physics-prediction",
+        "score": 28.21,
+        "unit": "score",
+        "as_written": "Internal physical engineering eval, Physics prediction, mean task score out of 100"
       },
       {
         "benchmark": "forecastbench",
