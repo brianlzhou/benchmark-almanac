@@ -42886,6 +42886,43 @@
     "added": "2026-11-01"
   },
   {
+    "id": "blimp-it",
+    "name": "BLiMP-IT",
+    "aliases": [
+      "Italian Benchmark of Linguistic Minimal Pairs"
+    ],
+    "category": "multilingual",
+    "subcategory": "multilingual-reasoning",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "org": "NeTS Lab, IUSS Pavia",
+    "released": "2025-09",
+    "description": "Models choose the grammatical sentence in an Italian pair. A small change in agreement, word order or another grammatical feature makes the other sentence unacceptable.",
+    "note": "The authors have released 69 of 78 planned tests in four groups. EleutherAI compares sentence probabilities without examples and gives each test equal weight.",
+    "links": {
+      "site": "https://nets-lab.github.io/blimpit-generation/",
+      "paper": "https://aclanthology.org/2025.clicit-1.8/",
+      "dataset": "https://huggingface.co/datasets/NeTSlab/BLiMP-IT",
+      "repo": "https://github.com/EleutherAI/lm-evaluation-harness/tree/main/lm_eval/tasks/blimp_it"
+    },
+    "access": "public",
+    "metric": "Pairwise accuracy",
+    "unit": "%",
+    "better": "higher",
+    "evidence": [
+      "https://huggingface.co/datasets/NeTSlab/BLiMP-IT/raw/main/README.md",
+      "https://raw.githubusercontent.com/EleutherAI/lm-evaluation-harness/main/lm_eval/tasks/blimp_it/_template_yaml",
+      "https://raw.githubusercontent.com/EleutherAI/lm-evaluation-harness/main/lm_eval/tasks/blimp_it/_blimp_it.yaml",
+      "https://api.github.com/repos/EleutherAI/lm-evaluation-harness/contents/lm_eval/tasks/blimp_it",
+      "https://api.github.com/repos/EleutherAI/lm-evaluation-harness/commits?path=lm_eval%2Ftasks%2Fblimp_it&per_page=5",
+      "https://aclanthology.org/2025.clicit-1.8/",
+      "https://nets-lab.github.io/blimpit-generation/"
+    ],
+    "added": "2026-12-21",
+    "confidence": "verified"
+  },
+  {
     "id": "blimp-nl",
     "name": "BLiMP-NL",
     "category": "multilingual",
@@ -76239,6 +76276,37 @@
     "added": "2026-12-10"
   },
   {
+    "id": "cotwatch",
+    "name": "CoTWatch",
+    "category": "safety-alignment",
+    "subcategory": "safety-alignment",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "prediction",
+    "org": "University of Southern Denmark",
+    "released": "2026-12-18",
+    "description": "Monitors predict what Qwen3-8B will do after part of its reasoning. Seven tasks include checking an answer, changing it and calling a tool.",
+    "note": "The authors test monitors on familiar and held-out sources. They report a separate five-language comparison for three tasks. The main six-task means exclude Forced Answer. Some source texts require separate access.",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.30946",
+      "dataset": "https://huggingface.co/datasets/namazifard/CoTWatch",
+      "repo": "https://github.com/namazifard/cotwatch"
+    },
+    "access": "public+restricted-inputs",
+    "metric": "Area under the ROC curve",
+    "unit": "score",
+    "better": "higher",
+    "evidence": [
+      "https://arxiv.org/abs/2612.30946",
+      "https://arxiv.org/html/2612.30946",
+      "https://raw.githubusercontent.com/namazifard/cotwatch/main/README.md",
+      "https://huggingface.co/datasets/namazifard/CoTWatch/raw/main/README.md",
+      "https://huggingface.co/api/datasets/namazifard/CoTWatch"
+    ],
+    "added": "2026-12-21",
+    "confidence": "verified"
+  },
+  {
     "id": "counselbench-100",
     "name": "CounselBench-100",
     "category": "domain-legal-finance-medical",
@@ -94028,6 +94096,41 @@
       "https://aclanthology.org/2026.emnlp-main.602/"
     ],
     "added": "2026-11-15"
+  },
+  {
+    "id": "deskeval-slides",
+    "name": "DeskEval-Slides",
+    "aliases": [
+      "WorkBuddy Bench DeskEval-Slides"
+    ],
+    "category": "economic-work",
+    "subcategory": "work-office",
+    "level": "university",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "org": "Tencent",
+    "released": "2026-12-18",
+    "description": "Agents create editable presentations for 192 English assignments. One hundred assignments include reference files. Tencent checks whether slides render, present reliable information and use space well.",
+    "note": "This WorkBuddy Bench track tests presentation generation separately from the 50 Office tasks. Automated layout checks and model judgments contribute to the score. A deck that fails to render scores zero.",
+    "links": {
+      "site": "https://workbuddybench.com/en-US/deskeval-slides.html",
+      "leaderboard": "https://workbuddybench.com/en-US/deskeval-slides.html#leaderboard",
+      "repo": "https://github.com/Tencent/workbuddy-bench/tree/deskeval/slides",
+      "dataset": "https://huggingface.co/datasets/tencent/workbuddy-bench"
+    },
+    "access": "public",
+    "metric": "Overall presentation score",
+    "unit": "score",
+    "better": "higher",
+    "evidence": [
+      "https://workbuddybench.com/en-US/deskeval-slides.html",
+      "https://workbuddybench.com/deskeval-slides/assets/site-app.js?v=wb-20261219b",
+      "https://raw.githubusercontent.com/Tencent/workbuddy-bench/deskeval/slides/README.md",
+      "https://huggingface.co/datasets/tencent/workbuddy-bench/raw/main/README.md",
+      "https://api.github.com/repos/Tencent/workbuddy-bench/commits?sha=deskeval%2Fslides&per_page=6"
+    ],
+    "added": "2026-12-21",
+    "confidence": "verified"
   },
   {
     "id": "destructive-action-avoidance-openai",
@@ -258764,6 +258867,37 @@
     "added": "2026-11-19"
   },
   {
+    "id": "open-llm-benchmark-h100",
+    "name": "Open LLM Benchmark on One H100",
+    "aliases": [
+      "Open LLM benchmark on 1x H100",
+      "Open LLM benchmark on 1x H100 (Dec 2026)"
+    ],
+    "category": "other",
+    "subcategory": "other-misc",
+    "level": "expert",
+    "scoring": "verified",
+    "org": "debjyoti007",
+    "released": "2026-12-21",
+    "description": "Eight open models answer the same questions on one NVIDIA H100 NVL. The study compares accuracy, tool use, code, response times and GPU rental costs.",
+    "note": "Each question gets one attempt. The study uses 140 MMLU-Pro questions and 200 IFEval prompts. It reports each test separately. A ninth configuration tests speed only.",
+    "links": {
+      "dataset": "https://huggingface.co/datasets/debjyoti007/open-llm-benchmark-h100",
+      "repo": "https://github.com/debjyoti003/open-llm-benchmark-h100"
+    },
+    "access": "public+restricted-inputs",
+    "evidence": [
+      "https://huggingface.co/datasets/debjyoti007/open-llm-benchmark-h100/raw/main/README.md",
+      "https://raw.githubusercontent.com/debjyoti003/open-llm-benchmark-h100/main/README.md",
+      "https://huggingface.co/datasets/debjyoti007/open-llm-benchmark-h100/raw/9697c8f0ac6c12417ace6e55351e30b12577a875/results/h100/summary.csv",
+      "https://huggingface.co/datasets/debjyoti007/open-llm-benchmark-h100/raw/9697c8f0ac6c12417ace6e55351e30b12577a875/results/h100/perf_by_concurrency.csv",
+      "https://huggingface.co/datasets/debjyoti007/open-llm-benchmark-h100/raw/9697c8f0ac6c12417ace6e55351e30b12577a875/results/h100/custom_grades.csv",
+      "https://huggingface.co/api/datasets/debjyoti007/open-llm-benchmark-h100"
+    ],
+    "added": "2026-12-21",
+    "confidence": "verified"
+  },
+  {
     "id": "open-llm-leaderboard-v1",
     "name": "Open LLM Leaderboard v1",
     "category": "other",
@@ -292253,7 +292387,7 @@
       "site": "https://www.rapidflare.ai/resources/rapidbench"
     },
     "access": "private",
-    "note": "116 tasks. 7 models in the Fireworks Specialized Intelligence Index.",
+    "note": "Seven models appear in the Fireworks Specialized Intelligence Index. Rapidflare reports 25 configurations on 116 tasks in version 0.0.5.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
