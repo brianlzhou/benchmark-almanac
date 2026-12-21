@@ -10680,6 +10680,41 @@
     "added": "2026-11-01"
   },
   {
+    "id": "agentx-semianalysis",
+    "name": "AgentX 1.0",
+    "aliases": [
+      "SemiAnalysis AgentX",
+      "AgentX v1.0",
+      "InferenceX AgentX"
+    ],
+    "category": "ai-rnd-rsi",
+    "subcategory": "rnd-kernels",
+    "format": "code",
+    "description": "AgentX replays request patterns from 393 coding sessions to measure inference speed and cost. It preserves the timing and dependencies between requests.",
+    "links": {
+      "site": "https://inferencex.semianalysis.com/infx/agentx",
+      "repo": "https://github.com/SemiAnalysisAI/agentx-harness",
+      "dataset": "https://huggingface.co/datasets/semianalysisai/cc-traces-weka-062126"
+    },
+    "access": "public",
+    "note": "The Voyager comparison uses Kimi K3.1 Pro on three GPU platforms. GPT-Ada wrote the optimized implementations in Codex. The chart pairs generation speed with estimated tokens per dollar at each operating point.",
+    "unit": "score",
+    "metric": "Throughput, interactivity and cost",
+    "confidence": "verified",
+    "evidence": [
+      "https://newsletter.semianalysis.com/p/agentx-inferencexv3-does-cuda-moat",
+      "https://inferencex.semianalysis.com/infx/agentx/methodology",
+      "https://openai.com/index/voyager/",
+      "https://openai.com/index/voyager/#kernel-efficiency"
+    ],
+    "level": "expert",
+    "org": "SemiAnalysis",
+    "released": "2026-08-24",
+    "added": "2026-12-21",
+    "better": "higher",
+    "scoring": "verified"
+  },
+  {
     "id": "ageval",
     "name": "AgEval",
     "category": "domain-legal-finance-medical",
@@ -96423,6 +96458,50 @@
     "added": "2026-11-19"
   },
   {
+    "id": "diode-pcb-gym",
+    "name": "Diode PCB Gym",
+    "aliases": [
+      "PCB Gym",
+      "PCBGym"
+    ],
+    "category": "engineering-design",
+    "subcategory": "engineering-electronics",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Agents place components and route copper traces on printed circuit boards in KiCad. Automated checks reject invalid layouts. Claude Opus 5.5 compares each remaining layout with a reference design.",
+    "org": "Diode Computers",
+    "released": "2026",
+    "links": {
+      "site": "https://pcbgym.diode.computer/",
+      "leaderboard": "https://pcbgym.diode.computer/#rankings",
+      "paper": "https://openreview.net/pdf?id=pmTb2ABgfA"
+    },
+    "access": "public+private-holdout",
+    "note": "Diode schedules three attempts on each of 16 public boards. The leaderboard reports mean layout quality across attempts. Diode reports six private boards separately.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Mean layout quality",
+    "confidence": "verified",
+    "evidence": [
+      "https://pcbgym.diode.computer/",
+      "https://pcbgym.diode.computer/#methodology",
+      "https://www.anthropic.com/research/claude-electronics-design",
+      "https://openai.com/index/voyager/"
+    ],
+    "added": "2026-12-21",
+    "measures": [
+      {
+        "id": "hard-layouts",
+        "name": "Hard layouts (OpenAI Voyager)",
+        "kind": "part",
+        "unit": "score",
+        "better": "higher",
+        "note": "OpenAI reports a score from 0 to 100 without identifying the task set. Diode scores public and private boards separately."
+      }
+    ]
+  },
+  {
     "id": "dior",
     "name": "DIOR",
     "category": "multimodal-vision",
@@ -171659,6 +171738,69 @@
     "metric": "Survey responses by question"
   },
   {
+    "id": "internal-physical-engineering-openai",
+    "name": "Internal physical engineering eval",
+    "aliases": [
+      "OpenAI internal physical engineering evaluation"
+    ],
+    "category": "engineering-design",
+    "level": "expert",
+    "format": "open-ended",
+    "description": "OpenAI compares models on circuit board layouts, mechanical designs and physics predictions. It reports separate scores for five task groups.",
+    "links": {
+      "site": "https://openai.com/index/voyager/#physical-engineering"
+    },
+    "evidence": [
+      "https://openai.com/index/voyager/",
+      "https://openai.com/index/voyager/#physical-engineering-chart"
+    ],
+    "metric": "Mean task score (0–100)",
+    "note": "OpenAI reports each group on a scale from 0 to 100. The launch post gives no overall score or group sizes.",
+    "measures": [
+      {
+        "id": "circuit-board-layout",
+        "name": "Circuit board layout",
+        "kind": "part",
+        "unit": "score",
+        "better": "higher"
+      },
+      {
+        "id": "freecad-design",
+        "name": "FreeCAD design",
+        "kind": "part",
+        "unit": "score",
+        "better": "higher"
+      },
+      {
+        "id": "equipment-design",
+        "name": "Equipment design",
+        "kind": "part",
+        "unit": "score",
+        "better": "higher"
+      },
+      {
+        "id": "fluid-and-structural-design",
+        "name": "Fluid and structural design",
+        "kind": "part",
+        "unit": "score",
+        "better": "higher"
+      },
+      {
+        "id": "physics-prediction",
+        "name": "Physics prediction",
+        "kind": "part",
+        "unit": "score",
+        "better": "higher"
+      }
+    ],
+    "org": "OpenAI",
+    "access": "private",
+    "added": "2026-12-21",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified"
+  },
+  {
     "id": "internal-research-debugging-openai",
     "name": "Internal Research Debugging Evaluation",
     "aliases": [
@@ -171684,6 +171826,51 @@
       "paper": "https://deploymentsafety.openai.com/gpt-6-3-astra/gpt-6-3-astra.pdf"
     },
     "metric": "Mean rubric credit"
+  },
+  {
+    "id": "internal-robotics-openai",
+    "name": "Internal Robotics Benchmark (OpenAI)",
+    "aliases": [
+      "Internal Robotics Benchmark",
+      "Internal Robotics Benchmark (real world)",
+      "Internal Robotics Benchmark (simulation)"
+    ],
+    "category": "robotics-embodied",
+    "subcategory": "robotics-real",
+    "level": "everyday",
+    "format": "agent-task",
+    "description": "OpenAI evaluates robot control on the same 50 tasks in its lab and in simulation. Tasks include unlocking a padlock and sorting moving blocks.",
+    "links": {
+      "site": "https://openai.com/index/voyager/#robotics"
+    },
+    "evidence": [
+      "https://openai.com/index/voyager/",
+      "https://openai.com/index/voyager/#internal-benchmark"
+    ],
+    "note": "The real robot chart reports mean reward against generated tokens. The simulation chart reports scores for two harnesses on a separate scale.",
+    "measures": [
+      {
+        "id": "real-world",
+        "name": "Mean reward",
+        "kind": "metric",
+        "unit": "score",
+        "better": "higher"
+      },
+      {
+        "id": "simulation",
+        "name": "Simulation",
+        "kind": "metric",
+        "unit": "score",
+        "better": "higher",
+        "note": "OpenAI reports separate scores from 0 to 100 with its own harness and with Open-RUA."
+      }
+    ],
+    "org": "OpenAI",
+    "access": "private",
+    "added": "2026-12-21",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified"
   },
   {
     "id": "internal-vulnerability-research-google",
@@ -299041,6 +299228,35 @@
     "added": "2026-11-19"
   },
   {
+    "id": "research-execution-openai",
+    "name": "Research Execution",
+    "aliases": [
+      "OpenAI Research Execution"
+    ],
+    "category": "ai-rnd-rsi",
+    "subcategory": "rnd-lab-internal",
+    "level": "frontier",
+    "format": "agent-task",
+    "description": "OpenAI gives the model a research idea and evaluates how well it completes the work and documents the results for another researcher.",
+    "org": "OpenAI",
+    "released": "2026-12-21",
+    "links": {
+      "paper": "https://deploymentsafety.openai.com/gpt-ada#research-execution"
+    },
+    "access": "unknown",
+    "note": "OpenAI compared GPT-Ada with GPT-6.2 Astra at the same reasoning budget. The addendum does not specify the grading method.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Research Execution score (0 to 1)",
+    "confidence": "verified",
+    "evidence": [
+      "https://deploymentsafety.openai.com/gpt-ada#research-execution",
+      "https://deploymentsafety.openai.com/gpt-ada#fig-17",
+      "https://deploymentsafety.openai.com/data/eval-sets/gpt-ada/assets/images/image13.png"
+    ],
+    "added": "2026-12-21"
+  },
+  {
     "id": "research-plan-generation-meta",
     "name": "Research Plan Generation",
     "category": "ai-rnd-rsi",
@@ -301176,6 +301392,44 @@
     "added": "2026-11-01"
   },
   {
+    "id": "risc-v-64-core-design-openai",
+    "name": "64-bit RISC-V core design",
+    "aliases": [
+      "OpenAI RISC-V CPU core design (64-bit)"
+    ],
+    "category": "engineering-design",
+    "subcategory": "engineering-electronics",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "OpenAI compares three models on 64-bit processor design. It reports estimated throughput relative to a reference core and the share of GPT-Ada designs that passed.",
+    "links": {
+      "site": "https://openai.com/index/voyager/#chip-design"
+    },
+    "access": "private",
+    "note": "OpenAI averages estimated throughput over passing designs. It averages weighted tokens across all attempts with usage data. The 90% pass rate applies to GPT-Ada at maximum reasoning effort.",
+    "unit": "speedup",
+    "metric": "Throughput vs. reference (×)",
+    "confidence": "verified",
+    "evidence": [
+      "https://openai.com/index/voyager/",
+      "https://openai.com/index/voyager/#chip-throughput"
+    ],
+    "measures": [
+      {
+        "id": "pass-rate",
+        "name": "Designs meeting all three criteria",
+        "kind": "metric",
+        "unit": "%",
+        "better": "higher"
+      }
+    ],
+    "level": "expert",
+    "org": "OpenAI",
+    "released": "2026-12-21",
+    "added": "2026-12-21",
+    "better": "higher"
+  },
+  {
     "id": "rise",
     "name": "RISE",
     "aliases": [
@@ -303018,7 +303272,57 @@
       "https://robocoliseum.ai/leaderboard"
     ],
     "envId": "isaac-sim",
-    "gymScope": "built-on"
+    "gymScope": "built-on",
+    "family": "robocoliseum",
+    "version": "Season I",
+    "successor": "robocoliseum-ii"
+  },
+  {
+    "id": "robocoliseum-ii",
+    "name": "RoboColiseum Season II",
+    "aliases": [
+      "RoboColiseum II",
+      "RoboColiseum Season 2"
+    ],
+    "category": "robotics-embodied",
+    "subcategory": "robotics-simulation",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents and robot policies perform 50 simulated tasks in Genie Sim 3.6. The four tracks test dexterity, precision, whole-body coordination and transfer between robots.",
+    "org": "AgiBot",
+    "released": "2026-11",
+    "links": {
+      "repo": "https://github.com/AgibotTech/genie_sim",
+      "leaderboard": "https://robocoliseum.ai/robocoliseum/leaderboard?season=season2&model_type=all",
+      "site": "https://robocoliseum.ai/robocoliseum/usage"
+    },
+    "access": "public+private-holdout",
+    "note": "The organizers use a fixed test set for the official score. They use a second hidden set to check for overfitting. Season II changes the tasks and scoring from Season I. OpenAI reports which systems used practice runs.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Season II overall score (0 to 100)",
+    "measures": [
+      {
+        "id": "no-practice",
+        "name": "Without practice",
+        "kind": "metric",
+        "note": "OpenAI reports the score out of 100 before any practice runs on the tasks. The chart names the robot control software."
+      }
+    ],
+    "confidence": "verified",
+    "evidence": [
+      "https://robocoliseum.ai/robocoliseum/leaderboard?season=season2&model_type=all",
+      "https://robocoliseum.ai/robocoliseum/usage#leader-season2",
+      "https://robocoliseum.ai/robocoliseum/usage#guide-participant-notice",
+      "https://github.com/HexaFuture/HexaShell/blob/11d48444ca8a09413cb03fe9d6e2521d3e1e8fa3/README.md#L574-L605",
+      "https://openai.com/index/voyager/#simulations"
+    ],
+    "added": "2026-12-21",
+    "envId": "genie-sim",
+    "gymScope": "built-on",
+    "family": "robocoliseum",
+    "version": "Season II"
   },
   {
     "id": "robocolosseum",
