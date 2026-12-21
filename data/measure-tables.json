@@ -349076,6 +349076,857 @@
       ]
     }
   ],
+  "cua-speedrun": [
+    {
+      "key": "osworld-ablations",
+      "title": "OSWorld single-action tests",
+      "source": "https://cuaspeedrun.com/results.html",
+      "locator": "OSWorld · 50 tasks, Include ablations",
+      "retrieved": "2026-12-21",
+      "condition": "These runs restrict action batching on the same 50 OSWorld tasks. The board excludes them from its main track.",
+      "columns": [
+        {
+          "name": "Score",
+          "definition": "Mean verifier score with partial credit.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Mean time",
+          "definition": "Mean seconds per task, excluding setup and grading.",
+          "unit": "seconds",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Median time",
+          "definition": "Median seconds per task.",
+          "unit": "seconds",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "API cost",
+          "definition": "Reported model API cost per task, excluding Modal compute.",
+          "unit": "usd",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Steps",
+          "definition": "Mean action batches per task.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Tool calls",
+          "definition": "Mean individual actions per task, including waits.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Turns",
+          "definition": "Mean interaction turns per task.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Output length",
+          "definition": "Mean output length in tokens.",
+          "unit": "tokens",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6 Astra · Single action",
+          "model": "gpt-6-astra",
+          "setting": "xhigh",
+          "values": [
+            91.61904360085809,
+            182.72978732688,
+            109.528088381,
+            1.36372984,
+            16.5,
+            16.5,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Kimi K3 · Single tool call",
+          "model": "kimi-k3",
+          "setting": "max",
+          "values": [
+            85.61904360085809,
+            606.2705898115,
+            291.077490049,
+            0.715786356,
+            12.18,
+            61.24,
+            13.98,
+            null
+          ]
+        },
+        {
+          "label": "Kimi K3 · Single tool call",
+          "model": "kimi-k3",
+          "setting": "high",
+          "values": [
+            81.61904360085809,
+            305.07266010828,
+            145.162273211,
+            0.414053082,
+            8.92,
+            113.6,
+            10.7,
+            707.1532710280375
+          ]
+        },
+        {
+          "label": "Kimi K3 · Single tool call",
+          "model": "kimi-k3",
+          "setting": "low",
+          "values": [
+            71.61904360085809,
+            176.6093889107,
+            84.13998422899999,
+            0.280166118,
+            8.12,
+            55.1,
+            9.62,
+            329.5966735966736
+          ]
+        }
+      ]
+    },
+    {
+      "key": "osworld2-k52",
+      "title": "OSWorld 2.0 · 52 tasks",
+      "source": "https://cuaspeedrun.com/dataset-osworld2-k52.html",
+      "locator": "OSWorld 2.0 · 52 tasks, Table",
+      "retrieved": "2026-12-21",
+      "condition": "The authors evaluate the OSWorld 2.0 subset of 52 tasks independently.",
+      "columns": [
+        {
+          "name": "Score",
+          "definition": "Mean verifier score with partial credit.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Mean time",
+          "definition": "Mean seconds per task, excluding setup and grading.",
+          "unit": "seconds",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Median time",
+          "definition": "Median seconds per task.",
+          "unit": "seconds",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "API cost",
+          "definition": "Reported model API cost per task, excluding Modal compute.",
+          "unit": "usd",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Steps",
+          "definition": "Mean action batches per task.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Tool calls",
+          "definition": "Mean individual actions per task, including waits.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Turns",
+          "definition": "Mean interaction turns per task.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Output length",
+          "definition": "Mean output length in tokens.",
+          "unit": "tokens",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Opus 5.5 · Claude Code",
+          "model": "claude-opus-5-5",
+          "harnessId": "claude-code",
+          "setting": "max",
+          "values": [
+            85.06374640475177,
+            3050.040332028211,
+            2574.5076681924993,
+            15.173288657692307,
+            91.82692307692308,
+            379.5769230769231,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5 · Claude Code",
+          "model": "claude-opus-5-5",
+          "harnessId": "claude-code",
+          "setting": "high",
+          "values": [
+            77.54232721544821,
+            1262.4955121272885,
+            812.710560885,
+            4.627746396153847,
+            65.15384615384616,
+            284.63461538461536,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "setting": "xhigh",
+          "values": [
+            76.9016160783479,
+            1237.2831666631346,
+            970.0857832639999,
+            8.174599923076924,
+            52.80769230769231,
+            194.09615384615384,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5 · Claude Code",
+          "model": "claude-opus-5-5",
+          "harnessId": "claude-code",
+          "setting": "xhigh",
+          "values": [
+            75.5745082479786,
+            1851.4400762841346,
+            1311.8031947225004,
+            7.898023,
+            69.0576923076923,
+            281.61538461538464,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "setting": "high",
+          "values": [
+            75.0164311586559,
+            914.0425841820191,
+            824.5325481560001,
+            7.390932730769231,
+            51.28846153846154,
+            149.01923076923077,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Meta Muse Wonder 1.0 · Muse Code",
+          "model": "muse-wonder",
+          "harnessId": "muse-code",
+          "setting": "max",
+          "values": [
+            71.28238010553413,
+            3465.7612722126537,
+            2524.2277899399996,
+            9.180410283653845,
+            137.59615384615384,
+            411.9807692307692,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Meta Muse Wonder 1.0 · Muse Code",
+          "model": "muse-wonder",
+          "harnessId": "muse-code",
+          "setting": "xhigh",
+          "values": [
+            68.5967838139861,
+            3117.96982499125,
+            2505.9326107865,
+            7.887961533653846,
+            125.38461538461539,
+            351.21153846153845,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Meta Muse Wonder 1.0 · Muse Code",
+          "model": "muse-wonder",
+          "harnessId": "muse-code",
+          "setting": "medium",
+          "values": [
+            68.59129213322556,
+            3096.5965823686347,
+            2063.6895677015,
+            6.7417285019230775,
+            116.86538461538461,
+            468.1923076923077,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "GPT-6.1 Terra · Codex",
+          "model": "gpt-6-1-terra",
+          "harnessId": "codex",
+          "setting": "max",
+          "values": [
+            68.3954438697002,
+            1479.4424594212885,
+            1069.639428864,
+            1.5118760346153846,
+            79.36538461538461,
+            358.96153846153845,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "setting": "low",
+          "values": [
+            68.17110435279882,
+            904.2353977893654,
+            677.1419179625,
+            6.336339961538462,
+            42.57692307692308,
+            151.40384615384616,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Meta Muse Wonder 1.0 · Muse Code",
+          "model": "muse-wonder",
+          "harnessId": "muse-code",
+          "setting": "low",
+          "values": [
+            67.85624661912712,
+            2189.0205166966152,
+            1981.7986036440002,
+            5.560273594230769,
+            96.5576923076923,
+            336.78846153846155,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "setting": "medium",
+          "values": [
+            67.18250285536132,
+            828.1029622646154,
+            700.9397634865,
+            6.519167346153846,
+            45.46153846153846,
+            151.07692307692307,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "GPT-6.1 Terra · Codex",
+          "model": "gpt-6-1-terra",
+          "harnessId": "codex",
+          "setting": "xhigh",
+          "values": [
+            66.56587564503985,
+            1058.3842595289038,
+            775.910247456,
+            0.8573223346153847,
+            54.84615384615385,
+            282.2692307692308,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Meta Muse Wonder 1.0 · Muse Code",
+          "model": "muse-wonder",
+          "harnessId": "muse-code",
+          "setting": "high",
+          "values": [
+            66.41717601797993,
+            2759.6762237334615,
+            2132.9870887109996,
+            7.3116293548076925,
+            114.15384615384616,
+            435.36538461538464,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Gemini 3.8 Flash",
+          "model": "gemini-3-8-flash",
+          "setting": "high",
+          "values": [
+            60.17515083251204,
+            3058.7615230564998,
+            2591.0340092750002,
+            5.019472442307693,
+            216.53846153846155,
+            331.88461538461536,
+            218.48076923076923,
+            330.2302614206496
+          ]
+        },
+        {
+          "label": "Gemini 3.8 Flash",
+          "model": "gemini-3-8-flash",
+          "setting": "medium",
+          "values": [
+            59.93102689627893,
+            2051.8210410221154,
+            1559.9580825889998,
+            2.9147833240384617,
+            167.78846153846155,
+            252.65384615384616,
+            169.65384615384616,
+            291.9569258671503
+          ]
+        },
+        {
+          "label": "GPT-6.1 Terra · Codex",
+          "model": "gpt-6-1-terra",
+          "harnessId": "codex",
+          "setting": "high",
+          "values": [
+            57.266709072189705,
+            614.0884230000769,
+            510.220630019,
+            0.47846092692307696,
+            39.71153846153846,
+            374.9423076923077,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5 · Claude Code",
+          "model": "claude-opus-5-5",
+          "harnessId": "claude-code",
+          "setting": "low",
+          "values": [
+            56.55625693792633,
+            628.0358810726154,
+            348.4754535915,
+            1.5418240461538462,
+            46.11538461538461,
+            197.98076923076923,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "GPT-6.1 Terra · Codex",
+          "model": "gpt-6-1-terra",
+          "harnessId": "codex",
+          "setting": "low",
+          "values": [
+            54.92864206722386,
+            487.5522005442308,
+            408.9012120245,
+            0.3620853923076923,
+            32.88461538461539,
+            360.0192307692308,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "GPT-6.1 Terra · Codex",
+          "model": "gpt-6-1-terra",
+          "harnessId": "codex",
+          "setting": "medium",
+          "values": [
+            54.59170064819114,
+            531.3799911582115,
+            437.81547121949995,
+            0.4057970538461539,
+            37.44230769230769,
+            242.5,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Meta Muse Wonder 1.0 · Muse Code",
+          "model": "muse-wonder",
+          "harnessId": "muse-code",
+          "setting": "minimal",
+          "values": [
+            54.45792267059504,
+            1775.6570787505962,
+            972.3881796255,
+            4.364343577884616,
+            82.63461538461539,
+            320.61538461538464,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Claude Opus 5",
+          "model": "claude-opus-5",
+          "setting": "low",
+          "values": [
+            52.06271724264461,
+            1385.680655156154,
+            1120.803646337,
+            10.006317384615384,
+            146.51923076923077,
+            316.1730769230769,
+            158.28846153846155,
+            194.70878386587293
+          ]
+        },
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "setting": "max",
+          "values": [
+            47.741153054741886,
+            7744.34303145073,
+            4502.772679252499,
+            10.72613850576923,
+            101.07692307692308,
+            1109.6923076923076,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5",
+          "model": "claude-sonnet-5",
+          "setting": "low",
+          "values": [
+            39.079439506141085,
+            1993.6084919779616,
+            1664.6346779239998,
+            8.863014275,
+            237.25,
+            378.53846153846155,
+            253.5,
+            224.92429069943864
+          ]
+        },
+        {
+          "label": "Gemini 3.8 Flash",
+          "model": "gemini-3-8-flash",
+          "setting": "low",
+          "values": [
+            35.29254812275505,
+            1386.6517991032115,
+            974.1764620825002,
+            1.8751714038461533,
+            127.03846153846153,
+            200.75,
+            128.82692307692307,
+            154.00194058814748
+          ]
+        },
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "setting": "low",
+          "values": [
+            34.879650665141,
+            2115.51221251375,
+            1478.0942326265,
+            2.6425043596153848,
+            54.03846153846154,
+            578.5,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "MiniMax M3",
+          "model": "minimax-m3",
+          "setting": "thinking_on",
+          "values": [
+            23.18605788318011,
+            4675.640513448808,
+            4347.346002422,
+            2.3252218188461535,
+            320.36538461538464,
+            1577.2307692307693,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "GLM-5V Turbo",
+          "model": "glm-5v-turbo",
+          "setting": "thinking_on",
+          "values": [
+            8.435384615384615,
+            10358.941330627731,
+            8150.017443295499,
+            3.2052348446153847,
+            193.1346153846154,
+            253.25,
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "key": "cua-world-long-k26",
+      "title": "CUA-World · 26 tasks",
+      "source": "https://cuaspeedrun.com/dataset-cua-world-long-k26.html",
+      "locator": "CUA-World · 26 tasks, Table",
+      "retrieved": "2026-12-21",
+      "condition": "The authors evaluate the CUA-World subset of 26 tasks independently.",
+      "note": "A Gemini model grades these tasks.",
+      "columns": [
+        {
+          "name": "Score",
+          "definition": "Mean verifier score with partial credit.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Mean time",
+          "definition": "Mean seconds per task, excluding setup and grading.",
+          "unit": "seconds",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Median time",
+          "definition": "Median seconds per task.",
+          "unit": "seconds",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "API cost",
+          "definition": "Reported model API cost per task, excluding Modal compute.",
+          "unit": "usd",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Steps",
+          "definition": "Mean action batches per task.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Tool calls",
+          "definition": "Mean individual actions per task, including waits.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "setting": "high",
+          "values": [
+            94.23076923076923,
+            1107.9446157068462,
+            789.805603959,
+            11.109073846153846,
+            83.07692307692308,
+            345.34615384615387
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "setting": "xhigh",
+          "values": [
+            92.98076923076923,
+            1515.4057694185383,
+            825.901089452,
+            15.061029846153845,
+            103.11538461538461,
+            528.1538461538462
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "setting": "low",
+          "values": [
+            90.28846153846153,
+            806.8412924521155,
+            639.678005643,
+            9.286949615384616,
+            68.34615384615384,
+            220.69230769230768
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "setting": "medium",
+          "values": [
+            86.73076923076923,
+            810.4962436197309,
+            689.6562195219999,
+            8.42456176923077,
+            66.6923076923077,
+            221.53846153846155
+          ]
+        }
+      ]
+    },
+    {
+      "key": "mypcbench-energy38",
+      "title": "MyPCBench · 38 tasks",
+      "source": "https://cuaspeedrun.com/dataset-mypcbench-energy38.html",
+      "locator": "MyPCBench · 38 tasks, Table",
+      "retrieved": "2026-12-21",
+      "condition": "The authors evaluate the MyPCBench subset of 38 tasks independently.",
+      "note": "A Gemini model grades these tasks.",
+      "columns": [
+        {
+          "name": "Score",
+          "definition": "Mean verifier score with partial credit.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Mean time",
+          "definition": "Mean seconds per task, excluding setup and grading.",
+          "unit": "seconds",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Median time",
+          "definition": "Median seconds per task.",
+          "unit": "seconds",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "API cost",
+          "definition": "Reported model API cost per task, excluding Modal compute.",
+          "unit": "usd",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Steps",
+          "definition": "Mean action batches per task.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Tool calls",
+          "definition": "Mean individual actions per task, including waits.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6 Astra · Codex",
+          "model": "gpt-6-astra",
+          "harnessId": "codex",
+          "setting": "xhigh",
+          "values": [
+            93.55263157894737,
+            619.1620519224474,
+            654.4426635405,
+            4.809898789473684,
+            42.13157894736842,
+            123.57894736842105
+          ]
+        },
+        {
+          "label": "GPT-6 Astra · Codex",
+          "model": "gpt-6-astra",
+          "harnessId": "codex",
+          "setting": "low",
+          "values": [
+            89.86842105263158,
+            514.2687531146843,
+            396.02210642100005,
+            4.574090263157895,
+            36.5,
+            93.52631578947368
+          ]
+        },
+        {
+          "label": "GPT-6 Astra · Codex",
+          "model": "gpt-6-astra",
+          "harnessId": "codex",
+          "setting": "high",
+          "values": [
+            88.63157894736842,
+            568.3168793826579,
+            556.610181835,
+            4.812435210526315,
+            40.36842105263158,
+            112.13157894736842
+          ]
+        },
+        {
+          "label": "GPT-6 Astra · Codex",
+          "model": "gpt-6-astra",
+          "harnessId": "codex",
+          "setting": "medium",
+          "values": [
+            88.34210526315789,
+            495.36015863834217,
+            419.82664201750003,
+            4.332102315789474,
+            36.71052631578947,
+            97.39473684210526
+          ]
+        }
+      ]
+    }
+  ],
   "cultural-dominance-llm": [
     {
       "key": "topics",
