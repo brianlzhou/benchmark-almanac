@@ -3569,5 +3569,99 @@
     },
     "benchmarkId": "sudomancerbench-v1",
     "note": "The public game uses a shared world. SudoDev ran the benchmark in separate worlds with a private runner."
+  },
+  {
+    "id": "patch-bench-minimization",
+    "name": "Patch-Bench (data and privilege minimization)",
+    "kind": "agent-sandbox",
+    "domain": "safety-alignment",
+    "org": "Hong Kong University of Science and Technology and National University of Singapore",
+    "released": "2026-12",
+    "description": "The Docker environment checks task completion and whether agents respect data and privilege limits.",
+    "reality": "sim",
+    "reward": "verifiable",
+    "taskMode": "fixed-pool",
+    "interfaces": [
+      "docker"
+    ],
+    "scale": "100 tasks",
+    "hasHeldOutEval": false,
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.30302",
+      "repo": "https://github.com/teapotliid/patchbench",
+      "site": "https://teapotliid.github.io/patchbench/"
+    },
+    "benchmarkId": "patch-bench-minimization"
+  },
+  {
+    "id": "sonoarena",
+    "name": "SonoArena",
+    "kind": "simulator",
+    "domain": "general-rl",
+    "org": "University of Oxford, Shenzhen University and eSonic Imaging",
+    "released": "2026-12",
+    "description": "Agents select views in a symbolic ultrasound simulator. The reward accounts for findings and scan time.",
+    "reality": "sim",
+    "reward": "verifiable",
+    "taskMode": "both",
+    "interfaces": [
+      "python"
+    ],
+    "scale": "360 test cases per seed",
+    "hasHeldOutEval": true,
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.30897",
+      "repo": "https://github.com/ale256/SonoArena"
+    },
+    "benchmarkId": "sonoarena",
+    "license": "MIT (code)",
+    "note": "The authors provide case identifiers and prompts. The source reports have separate access terms."
+  },
+  {
+    "id": "histogym",
+    "name": "HistoGym",
+    "kind": "simulator",
+    "domain": "general-rl",
+    "org": "Zhi-Bo Liu et al.",
+    "released": "2026-12",
+    "description": "Agents move between tiles and magnifications. A success requires reaching a qualifying tile at 20× magnification.",
+    "reality": "sim",
+    "reward": "verifiable",
+    "taskMode": "fixed-pool",
+    "interfaces": [
+      "gymnasium",
+      "python"
+    ],
+    "scale": "698 evaluation windows",
+    "hasHeldOutEval": true,
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.18471",
+      "repo": "https://github.com/zhibo-liu/histogym"
+    },
+    "benchmarkId": "histogym",
+    "license": "MIT (code)"
+  },
+  {
+    "id": "chemverse",
+    "name": "ChemVerse",
+    "kind": "simulator",
+    "domain": "general-rl",
+    "org": "Henlius and Qingyan Technology",
+    "released": "2026-12",
+    "description": "The Xenoverse simulator generates fictional worlds with hidden rules. Agents test hypotheses within a resource budget.",
+    "reality": "sim",
+    "reward": "verifiable",
+    "taskMode": "procedural",
+    "interfaces": [
+      "python"
+    ],
+    "scale": "20 worlds per difficulty in the paper",
+    "hasHeldOutEval": false,
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.19752",
+      "repo": "https://github.com/FutureAGI/Xenoverse"
+    },
+    "benchmarkId": "chemverse",
+    "license": "Apache-2.0"
   }
 ]
