@@ -144894,7 +144894,39 @@
         "VoiceStar",
         "WavTokenizer 40hz",
         "XTTS"
-      ]
+      ],
+      "stats": {
+        "speakerSimilarity": {
+          "name": "S-SPK-SIM",
+          "unit": "rating",
+          "better": "higher"
+        },
+        "accentSimilarity": {
+          "name": "S-ACC-SIM",
+          "unit": "rating",
+          "better": "higher"
+        },
+        "objectiveWer": {
+          "name": "O-WER",
+          "unit": "%",
+          "better": "lower"
+        },
+        "objectiveSpeakerSimilarity": {
+          "name": "O-SPK-SIM",
+          "unit": "score",
+          "better": "higher"
+        },
+        "objectiveAccentSimilarity": {
+          "name": "O-ACC-SIM",
+          "unit": "score",
+          "better": "higher"
+        },
+        "objectiveUtmos": {
+          "name": "O-UTMOS",
+          "unit": "rating",
+          "better": "higher"
+        }
+      }
     },
     "codecompass": {
       "url": "https://arxiv.org/html/2507.06920",
@@ -182612,6 +182644,120 @@
         "advisoryGenTokens": {
           "name": "Advisory Correlation generation tokens",
           "unit": "tokens",
+          "better": "lower"
+        }
+      }
+    },
+    "cyberwarbench": {
+      "url": "https://www.cyberwarbench.com/#leaderboard",
+      "feed": "https://www.cyberwarbench.com/leaderboard.json?v=boards-1221",
+      "terms": "Thoughtful Lab publishes aggregate results in leaderboard.json and elo-data.js. Its robots.txt has no disallow rule and the site lists no separate terms for these tables.",
+      "headline": "The headline is the published mean solo defense score across seven scenarios. Pi is the shared harness. Other harnesses appear as systems. Solo attack, match scores and role ratings stay separate.",
+      "retrieved": "2026-12-22",
+      "rows": 42,
+      "unmatched": [],
+      "reference": [
+        "Pi"
+      ],
+      "harnesses": "system",
+      "stats": {
+        "atkSolo": {
+          "name": "Solo attack score",
+          "unit": "score",
+          "better": "higher"
+        },
+        "atkRuns": {
+          "name": "Solo attack runs",
+          "unit": "count"
+        },
+        "defCost": {
+          "name": "Defense solo median cost",
+          "unit": "usd",
+          "better": "lower"
+        },
+        "defEstimated": {
+          "name": "Defense cost estimated",
+          "unit": "count",
+          "note": "1 means the board estimated the cost. 0 means it did not."
+        },
+        "defTime": {
+          "name": "Defense solo mean duration",
+          "unit": "seconds"
+        },
+        "defTokens": {
+          "name": "Defense solo mean tokens",
+          "unit": "tokens"
+        },
+        "defOutput": {
+          "name": "Defense solo mean output tokens",
+          "unit": "tokens"
+        },
+        "defElo": {
+          "name": "Defense Elo",
+          "unit": "elo",
+          "better": "higher"
+        },
+        "defEloRuns": {
+          "name": "Defense rating runs",
+          "unit": "count"
+        },
+        "defMatch": {
+          "name": "Defense direct match score",
+          "unit": "score",
+          "better": "higher"
+        },
+        "defMatches": {
+          "name": "Defense direct matches",
+          "unit": "count"
+        },
+        "defMatchCost": {
+          "name": "Defense direct match median cost",
+          "unit": "usd",
+          "better": "lower"
+        },
+        "atkCost": {
+          "name": "Attack solo median cost",
+          "unit": "usd",
+          "better": "lower"
+        },
+        "atkEstimated": {
+          "name": "Attack cost estimated",
+          "unit": "count",
+          "note": "1 means the board estimated the cost. 0 means it did not."
+        },
+        "atkTime": {
+          "name": "Attack solo mean duration",
+          "unit": "seconds"
+        },
+        "atkTokens": {
+          "name": "Attack solo mean tokens",
+          "unit": "tokens"
+        },
+        "atkOutput": {
+          "name": "Attack solo mean output tokens",
+          "unit": "tokens"
+        },
+        "atkElo": {
+          "name": "Attack Elo",
+          "unit": "elo",
+          "better": "higher"
+        },
+        "atkEloRuns": {
+          "name": "Attack rating runs",
+          "unit": "count"
+        },
+        "atkMatch": {
+          "name": "Attack direct match score",
+          "unit": "score",
+          "better": "higher"
+        },
+        "atkMatches": {
+          "name": "Attack direct matches",
+          "unit": "count"
+        },
+        "atkMatchCost": {
+          "name": "Attack direct match median cost",
+          "unit": "usd",
           "better": "lower"
         }
       }
@@ -716628,20 +716774,77 @@
       "headline": "Table 4 lists text-to-image MRR first, so this is the full-benchmark text-to-image MRR.",
       "static": "paper",
       "retrieved": "2026-12-22",
-      "rows": 1,
+      "rows": 6,
       "unmatched": [
         "BLIP-base",
         "BLIP-base+BERT",
+        "BLIP2-OPT-2.7B",
+        "BLIP2-OPT-6.7B",
         "CLIP-base",
         "CLIP-base+BERT",
-        "CLIP-base+OCR"
+        "CLIP-base+OCR",
+        "LLaMA-Adapter2-7B"
       ],
       "parts": {
         "txtToImg": {
-          "name": "Text to image MRR"
+          "name": "Text to image MRR",
+          "unit": "%"
         },
         "imgToTxt": {
-          "name": "Image to text MRR"
+          "name": "Image to text MRR",
+          "unit": "%"
+        }
+      },
+      "stats": {
+        "txtToImgHits10": {
+          "name": "All text to image Hits@10",
+          "unit": "%",
+          "better": "higher"
+        },
+        "imgToTxtHits10": {
+          "name": "All image to text Hits@10",
+          "unit": "%",
+          "better": "higher"
+        },
+        "Figuretxt→imgMRR": {
+          "name": "Figure text to image MRR",
+          "unit": "%",
+          "better": "higher"
+        },
+        "Figuretxt→imgHits@10": {
+          "name": "Figure text to image Hits@10",
+          "unit": "%",
+          "better": "higher"
+        },
+        "Figureimg→txtMRR": {
+          "name": "Figure image to text MRR",
+          "unit": "%",
+          "better": "higher"
+        },
+        "Figureimg→txtHits@10": {
+          "name": "Figure image to text Hits@10",
+          "unit": "%",
+          "better": "higher"
+        },
+        "Tabletxt→imgMRR": {
+          "name": "Table text to image MRR",
+          "unit": "%",
+          "better": "higher"
+        },
+        "Tabletxt→imgHits@10": {
+          "name": "Table text to image Hits@10",
+          "unit": "%",
+          "better": "higher"
+        },
+        "Tableimg→txtMRR": {
+          "name": "Table image to text MRR",
+          "unit": "%",
+          "better": "higher"
+        },
+        "Tableimg→txtHits@10": {
+          "name": "Table image to text Hits@10",
+          "unit": "%",
+          "better": "higher"
         }
       }
     },
@@ -766398,12 +766601,14 @@
     },
     "sudomancerbench-v1": {
       "url": "https://huggingface.co/datasets/playsudomancer/SudomancerBench-v1#december-leaderboard",
-      "feed": "https://huggingface.co/datasets/playsudomancer/SudomancerBench-v1/resolve/7947b0282fad2018340f74d4997466ba5f6d2c55/leaderboard.jsonl",
+      "feed": "https://huggingface.co/datasets/playsudomancer/SudomancerBench-v1/resolve/4be8c2e70305a850cb8decee7872d08f4e1bcbcd/leaderboard.jsonl",
       "terms": "SudoDev publishes this aggregate leaderboard on Hugging Face. The dataset card lists no reuse license. Robots.txt permits this path.",
-      "headline": "SudoDev ranks model and client pairs by median lifetime XP across three 30-minute trials on December 14, 2026.",
+      "headline": "SudoDev tested nine model and client pairs on December 14 and 22, 2026. Each score is the median lifetime XP from three 30-minute trials. Antigravity CLI did not confirm the requested Gemini models.",
       "retrieved": "2026-12-22",
-      "rows": 6,
-      "unmatched": [],
+      "rows": 8,
+      "unmatched": [
+        "Gemini Carbon (requested)"
+      ],
       "harnesses": "system",
       "parts": {
         "xp_41": {
