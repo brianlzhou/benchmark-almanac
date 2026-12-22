@@ -22,6 +22,31 @@ function ledger(...rows: Ledger['rows']): Ledger {
   return { about: '', since, updated: first, boards: {}, columns: [], rows };
 }
 
+test('EBench relinks the two TeX labels only when the published Test scores agree', () => {
+  const feed = 'https://arxiv.org/html/2606.18239';
+  const url = feed + '#S5.T2';
+  for (const [label, id, released, score, partialScore] of [
+    ['π 0 \\pi_{0}', 'pi0', '2024-10-31', 34.4, 50.9],
+    ['π 0.5 \\pi_{0.5}', 'pi0-5', '2025-04-22', 41, 56.8],
+  ] as const) {
+    const models = [{ id, released }];
+    const old: Row = ['ebench', label, null, null, score, null, null, null, { partialScore }];
+    const next: Row = ['ebench', id, null, null, score, released, null, null, { partialScore, testSD: 1 }, { trials: 3 }];
+    const previous = snapshot({ boards: { ebench: { url: feed, feed } }, rows: [], others: [old] }, models);
+    const read = (row: Row, page = url) => snapshot({ boards: { ebench: { url: page, feed } }, rows: [row] }, models);
+    const current = read(next);
+    const data = ledger(['ebench', '~' + label, null, null, first]);
+    assert.deepEqual(newPosts(previous, current, new Set()).rows, []);
+    updateLedger(data, previous, current, day);
+    assert.deepEqual(data.rows[1], ['ebench', id, null, null, first]);
+    for (const changed of [
+      read(next, feed + '#S5.T3'), read(next.with(4, score + 1) as Row),
+      read(next.with(8, { partialScore: partialScore + 1 }) as Row),
+      read(next.with(9, { trials: 2 }) as Row), read(next.with(2, 'Test-Mini') as Row),
+    ]) assert.equal(newPosts(previous, changed, new Set()).rows.length, 1);
+  }
+});
+
 test('PhAIL public tables retain the first DROID observation only for the same policy and measurements', () => {
   const id = 'phail-droid-everyday';
   const url = 'https://phail.ai/benchmark/droid';

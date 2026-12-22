@@ -192,21 +192,23 @@ export default {
     check(b.daysPerExam===10 && b.requestsPerDay===10 && ex.daysPerModelMode===60);
     check(ex.currency==='CNY' && Number.isFinite(ex.usdToCny) && ex.usdToCny>0);
     check(b.scenes.length===6 && scenes.every(s=>b.scenes.includes(s)) && b.modes.length===2 && modes.every(k=>b.modes.includes(k)));
-    check(b.models.length>=16 && Object.keys(b.results).length===b.models.length);
+    check(b.models.length>=(b.asOf>='2026-12-19'?20:18) && Object.keys(b.results).length===b.models.length);
     const seen=new Set<string>(), labels=new Set<string>(), rows:LeaderboardRow[]=[];
     for(const entry of b.models) {
       const {id,name:model,harness}=entry;
       const label=JSON.stringify([model,harness]);
       check(id && model && harness && !seen.has(id) && !labels.has(label));seen.add(id);labels.add(label);
       check(Object.keys(b.results[id]).length===6 && ex.modelCosts[id].label===id);
-      // The December 16 feed reports all 120 scene days, costs and timings for
-      // Astra without output tokens. A rollback to the day-one data must fail.
+      // Both captures have the same 120 Astra scene days, costs and timings, with
+      // no output tokens. Pin each dated payload so a partial rollback fails.
       const missingTokens=id==='gpt-6.3-astra' && !Object.hasOwn(ex.totalOutputTokens,id);
       if(missingTokens) {
         check(model==='GPT-6.3 Astra' && harness==='Codex');
         const raw=JSON.stringify([b.asOf,entry,b.results[id],
           ex.modelCosts[id],ex.modelExecutionMinutes[id],ex.usdToCny]);
-        check(createHash('sha256').update(raw).digest('hex')==='3e1136442bd822689707a9fb3a36caaf21e42a5f8dd61a23c225e99d7880c9f1');
+        const digest=createHash('sha256').update(raw).digest('hex');
+        check(digest==='3e1136442bd822689707a9fb3a36caaf21e42a5f8dd61a23c225e99d7880c9f1' ||
+          digest==='7cb5789809e4a735734fa5fa938632320c46c394e204672e234b4420e40e1203');
       }
       for(const mode of modes) {
         const daily=scenes.map(s=>b.results[id][s][mode]);

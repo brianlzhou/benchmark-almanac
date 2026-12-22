@@ -105404,26 +105404,66 @@
     "level": "everyday",
     "scoring": "verified",
     "format": "agent-task",
-    "description": "26 Isaac Sim household mobile-manipulation task types annotated by 5 capability and 4 generalization dimensions. Platform-scored success rate.",
+    "description": "Robot policies perform 26 types of household tasks in Isaac Sim. The paper reports success and partial credit over 510 held-out episodes.",
     "org": "Shanghai AI Lab (InternRobotics)",
     "released": "2026-06",
     "links": {
-      "repo": "https://github.com/InternRobotics/EBench",
+      "repo": "https://github.com/Sage-PhysicalAI/EBench",
       "dataset": "https://huggingface.co/datasets/InternRobotics/EBench-Dataset",
-      "leaderboard": "https://internrobotics.shlab.org.cn/eval",
       "paper": "https://arxiv.org/abs/2606.18239",
-      "site": "https://internrobotics.github.io/EBench-doc/"
+      "site": "https://sage-physicalai.github.io/EBench-doc/"
     },
     "access": "public+private-holdout",
-    "note": "Diagnostic profile instead of one scalar. Leaderboard uses held-out Test-Mini split. Board lacks dates and trial counts. In September 2026 the maker raised the step limits for the bottle and shop tasks from 3,000 to 5,000 and called it a minor fix.",
+    "note": "The authors ran each policy three times. Table 2 gives the mean and standard deviation. The public leaderboard uses Test-Mini and lists different runs.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
-      "https://github.com/InternRobotics/EBench"
+      "https://github.com/InternRobotics/EBench",
+      "https://github.com/Sage-PhysicalAI/EBench",
+      "https://sage-physicalai.github.io/EBench-doc/",
+      "https://arxiv.org/html/2606.18239#S5.T2"
     ],
     "envId": "isaac-sim",
-    "gymScope": "built-on"
+    "gymScope": "built-on",
+    "metric": "Test success rate",
+    "family": "ebench",
+    "version": "Paper Test"
+  },
+  {
+    "id": "ebench-test-mini",
+    "name": "EBench Test-Mini",
+    "category": "robotics-embodied",
+    "subcategory": "robotics-simulation",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "The EBench server evaluates robot policies on held-out household tasks in Isaac Sim. Success requires completing the goal within the step limit.",
+    "org": "Shanghai AI Lab (InternRobotics)",
+    "released": "2026-06",
+    "links": {
+      "repo": "https://github.com/Sage-PhysicalAI/EBench",
+      "dataset": "https://huggingface.co/datasets/InternRobotics/EBench-Dataset",
+      "paper": "https://arxiv.org/abs/2606.18239",
+      "site": "https://sage-physicalai.github.io/EBench-doc/",
+      "leaderboard": "https://internrobotics.shlab.org.cn/eval/evaluation-list"
+    },
+    "access": "public+private-holdout",
+    "note": "The organizers raised the limits for the bottle and shop tasks from 3,000 to 5,000 steps in September 2026. The leaderboard gives completion dates but omits trial counts.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "envId": "isaac-sim",
+    "gymScope": "built-on",
+    "metric": "Success rate",
+    "family": "ebench",
+    "version": "Test-Mini",
+    "evidence": [
+      "https://github.com/Sage-PhysicalAI/EBench",
+      "https://sage-physicalai.github.io/EBench-doc/challenge/",
+      "https://internrobotics.shlab.org.cn/eval/evaluation-list"
+    ],
+    "added": "2026-12-22"
   },
   {
     "id": "ebench-18k",
@@ -326664,7 +326704,7 @@
       "leaderboard": "https://robocurve.org/all-runs/?leaderboard=six-easy-tasks"
     },
     "access": "public",
-    "note": "At launch, each of two systems attempted each task six times. Neither succeeded in 36 trials. A later system attempted each task 20 times. The run index reports estimated costs.",
+    "note": "The two launch systems failed all 36 trials each. Three later systems attempted each task 20 times. Robocurve estimates Codex and Antigravity costs. Two Claude Opus 5.6 trials lack billing and token data.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",

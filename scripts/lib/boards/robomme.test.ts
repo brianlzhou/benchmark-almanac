@@ -17,10 +17,12 @@ function fixture() {
   const authors = { author_result: { tasks: grid(0.75) } };
   const models = [
     ...['Human', 'SimpleSG+Oracle', 'GroundSG+Oracle'].map(name => ({ name, baseline: true })),
-    { name: 'GR-SAC', ...extra, ...authors, reference_only: true, training_rollouts: { total: 201, lower_bound: true } },
+    { name: 'GR-SAC', tags: ['open_sourced_model', 'interaction'], ...authors, training_data_scale: 0,
+      training_rollouts: { total: 201, lower_bound: true, display_label: '≥200' } },
     { name: 'GPS-VLA', training_data_scale: 1, training_data_scale_note: '1,600 official demonstrations', training_rollouts: { total: 0 } },
     { name: 'GPS-VLA', ...extra, reference_only: true, training_data_scale: 2.2,
-      evaluation_note: 'Test failures guided data collection.', training_rollouts: { total: 251 } },
+      evaluation_note: 'Test failures guided data collection.', training_demo_count: 3588,
+      training_data_scale_note: '3,588 training episodes: 1,600 official demonstrations, 1,737 scripted solver demonstrations and 251 policy corrections.' },
     { name: 'SimpleMemVLA', training_data_scale: 1 },
     { name: 'SimpleMemVLA', ...extra, ...authors, training_data_scale: 2 },
     { name: 'Extra', ...extra, ...authors },
@@ -41,17 +43,22 @@ test('RoboMME separates checkpoints, controls, author measurements and generaliz
   const { page } = fixture();
   const html = page().replace('"BinFill":0,', '"BinFill":0 / 20,\n // source annotation\n');
   const { rows, tables } = parseRoboMME(html, day);
-  assert.equal(rows.length, 37);
+  assert.equal(rows.length, 38);
   const policy = rows.find(r => r.model === 'GPS-VLA (1×)')!;
   assert.equal(policy.score, 99.38);
   assert.equal(policy.metrics!.counting, 99.38);
   assert.equal(rows.find(r => r.model === 'SimpleMemVLA (2×)')?.score, 0);
   assert(rows.some(r => r.model === 'SimpleMemVLA (1×)'));
   assert(rows.some(r => r.model === 'Extra'));
-  assert(!rows.some(r => /2\.2×|GR-SAC|Human|Oracle/.test(r.model)));
+  assert(!rows.some(r => /2\.2×|Human|Oracle/.test(r.model)));
+  const gr = rows.find(r => r.model === 'GR-SAC')!;
+  assert.equal(gr.setting, 'Interaction');
+  assert.equal(gr.score, 0);
   const [ref, controls, authors, ood] = tables.robomme;
   assert.deepEqual(ref.rows.map(r => r.label), ['GR-SAC', 'GPS-VLA (2.2×)']);
   assert.equal(ref.rows[1].model, 'gps-vla-2-2x');
+  assert.equal(ref.rows[0].values[0], gr.score);
+  assert(ref.condition.includes('rank GR-SAC under Interaction'));
   assert.equal(controls.rows.length, 3);
   assert.deepEqual(authors.rows.map(r => r.values[0]), [75, 75, 75]);
   assert.deepEqual(ood.rows.slice(0, 2).map(r => [r.model, r.values[0], r.values[21], r.values[22]]),
@@ -63,6 +70,11 @@ test('RoboMME rejects drift instead of accepting incomplete comparisons', () => 
   const html = page();
   for (const [from, to] of [
     ['"baseline":true', '"baseline":false'], ['"reference_only":true', '"reference_only":false'],
+    ['"GR-SAC"', '"GR-SAC","reference_only":true'], ['"interaction"', '"extra_data"'],
+    ['"total":201', '"total":200'], ['"display_label":"≥200"', '"display_label":"200"'],
+    ['"training_data_scale":0', '"training_data_scale":1'],
+    ['"training_demo_count":3588', '"training_demo_count":3587'], ['Test failures', 'Validation failures'],
+    ['251 policy corrections', '251 attempts'], ['"training_demo_count"', '"training_rollouts":{"total":251},"training_demo_count"'],
     ['"training_data_scale":1', '"training_data_scale":2.2'], ['"lower_bound":true', '"lower_bound":false'],
     ['"BinFill":0,', ''], ['"BinFill":0,', '"BinFill":null,'], ['"BinFill":0,', '"Unknown":0,'],
     ['"BinFill":0,', '"BinFill":1.01,'], ['"BinFill":0,', '"BinFill":-0.01,'],

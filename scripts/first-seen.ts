@@ -296,7 +296,29 @@ const plotly = 'dataanalyticsbench-plotly';
 const beyondArena = 'beyondarena-tabular';
 const firmMem = 'firmmem-bench';
 const phailDroid = 'phail-droid-everyday';
-const correctedBoards = new Set([firmMem, beyondArena, plotly, ...corrections.map(([id]) => id), research, maze, legacyMaze, zero, agri, phailDroid]);
+const correctedBoards = new Set([firmMem, beyondArena, plotly, ...corrections.map(([id]) => id), research, maze, legacyMaze, zero, agri, phailDroid, 'ebench']);
+
+// Table 2 rendered both the subscript and the underlying TeX in the old labels.
+// Relink those two Test rows only. The live Test-Mini ranking is a different split.
+function ebenchMoves(prev: Snapshot, cur: Snapshot, moved: Map<string, string>, candidates: Set<string>) {
+  const feed = 'https://arxiv.org/html/2606.18239';
+  const was = prev.boards.ebench, now = cur.boards.ebench;
+  if (was?.url !== feed || was.feed !== feed || now?.url !== feed + '#S5.T2' || now.feed !== feed) return;
+  for (const [name, id, score, partialScore] of [
+    ['π 0 \\pi_{0}', 'pi0', 34.4, 50.9],
+    ['π 0.5 \\pi_{0.5}', 'pi0-5', 41, 56.8],
+  ] as const) {
+    const old = rowKey('ebench', '~' + name, null, null), key = rowKey('ebench', id, null, null);
+    if (candidates.has(key) || prev.entries.has(key) || cur.entries.has(old) ||
+        !prev.entries.get(old) || !cur.entries.get(key)) continue;
+    const a = prev.annotated.get(old), b = cur.annotated.get(key);
+    if (!a || !b || !isDeepStrictEqual(a.slice(4), [score, null, null, null, { partialScore }]) ||
+        !cur.released.get(id) || b[5] !== cur.released.get(id) || b[4] !== score || b[6] !== null || b[7] !== null ||
+        (b[8] as Record<string, number> | undefined)?.partialScore !== partialScore ||
+        !isDeepStrictEqual(b[9], { trials: 3 })) continue;
+    moved.set(key, old);
+  }
+}
 
 // Switching from the DROID chart to the public model tables also identified
 // three existing runs. Require the original measurements and the new policy link.
@@ -511,6 +533,7 @@ function reviewedChanges(prev: Snapshot, cur: Snapshot, moved: Map<string, strin
 }
 
 function correctionMoves(prev: Snapshot, cur: Snapshot, moved: Map<string, string>, candidates: Set<string>) {
+  ebenchMoves(prev, cur, moved, candidates);
   phailMoves(prev, cur, moved);
   reviewedChanges(prev, cur, moved, candidates);
   plotlyFlashMove(prev, cur, moved, candidates);

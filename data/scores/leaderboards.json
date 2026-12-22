@@ -224015,21 +224015,71 @@
       }
     },
     "ebench": {
-      "url": "https://arxiv.org/html/2606.18239",
+      "url": "https://arxiv.org/html/2606.18239#S5.T2",
       "feed": "https://arxiv.org/html/2606.18239",
-      "terms": "Public maker-published results. Robots rules checked on 2026-11-08. Scores remain credited to the source.",
+      "terms": "Public results in Table 2 of the authors’ paper. The arXiv robots policy permits the HTML path.",
+      "headline": "The paper reports mean success over three runs on the Test split. Retention divides Test performance by Val-Train performance.",
       "static": "paper",
-      "retrieved": "2026-12-21",
-      "rows": 2,
-      "unmatched": [
-        "π 0 \\pi_{0}",
-        "π 0.5 \\pi_{0.5}"
-      ],
+      "retrieved": "2026-12-22",
+      "rows": 4,
+      "unmatched": [],
       "stats": {
         "partialScore": {
           "name": "Partial score",
           "unit": "%",
           "better": "higher"
+        },
+        "testSD": {
+          "name": "Test success, standard deviation",
+          "unit": "%"
+        },
+        "partialSD": {
+          "name": "Test partial score, standard deviation",
+          "unit": "%"
+        },
+        "valTrain": {
+          "name": "Val-Train success",
+          "unit": "%",
+          "better": "higher"
+        },
+        "valTrainSD": {
+          "name": "Val-Train success, standard deviation",
+          "unit": "%"
+        },
+        "trainPartial": {
+          "name": "Val-Train partial score",
+          "unit": "%",
+          "better": "higher"
+        },
+        "trainPartialSD": {
+          "name": "Val-Train partial score, standard deviation",
+          "unit": "%"
+        },
+        "valUnseen": {
+          "name": "Val-Unseen success",
+          "unit": "%",
+          "better": "higher"
+        },
+        "valUnseenSD": {
+          "name": "Val-Unseen success, standard deviation",
+          "unit": "%"
+        },
+        "unseenPartial": {
+          "name": "Val-Unseen partial score",
+          "unit": "%",
+          "better": "higher"
+        },
+        "unseenPartialSD": {
+          "name": "Val-Unseen partial score, standard deviation",
+          "unit": "%"
+        },
+        "retention": {
+          "name": "Success retention ratio",
+          "unit": "score"
+        },
+        "partialRetention": {
+          "name": "Partial score retention ratio",
+          "unit": "score"
         }
       }
     },
@@ -224151,6 +224201,32 @@
           "name": "Accuracy rank (LMM4Edit)",
           "unit": "count",
           "better": "lower"
+        }
+      }
+    },
+    "ebench-test-mini": {
+      "url": "https://internrobotics.shlab.org.cn/eval/evaluation-list",
+      "feed": "https://internrobotics.shlab.org.cn/eval/api/v1/benchmark/rankingList/list (public EBench generalist list, order_by=success_rate)",
+      "terms": "The public leaderboard queries this list without login. Robots.txt returns the Intern Robotics homepage. The board links no separate usage terms.",
+      "headline": "Test-Mini ranks policies by success rate. The separate progress score gives partial credit. Dates mark evaluation completion.",
+      "retrieved": "2026-12-22",
+      "rows": 8,
+      "unmatched": [
+        "Amapbot",
+        "FastWAM",
+        "InternW0-Δ",
+        "Motubrain 2.0",
+        "Motubrain 2.0 Nano",
+        "PICA-WAM",
+        "Qwen-RobotManip",
+        "SimplEvo",
+        "Vela"
+      ],
+      "stats": {
+        "partialScore": {
+          "name": "Partial score",
+          "unit": "%",
+          "better": "higher"
         }
       }
     },
@@ -688365,6 +688441,42 @@
         }
       }
     },
+    "robocoliseum-ii": {
+      "url": "https://robocoliseum.ai/robocoliseum/leaderboard?season=season2&model_type=all",
+      "feed": "https://robocoliseum.ai/api/challenge/leaderboard/v2?page=N&per-page=100&model_type=all&sort=score&order=desc (ranked Overall)",
+      "terms": "Aggregate public leaderboard JSON. Robots.txt serves the site shell. No extra board usage terms appear on the public leaderboard or guide.",
+      "headline": "Season II reports overall points on a 0 to 100 scale. The leaderboard marks entries without track scores as unranked.",
+      "retrieved": "2026-12-22",
+      "rows": 21,
+      "unmatched": [
+        "Auriga",
+        "DECO",
+        "Dream-1 SFT 10k steps",
+        "FF Omnimind",
+        "GCWM-TCAM",
+        "GreenVLA 2.0",
+        "JoyIndustrial-RUA",
+        "NexusBrain",
+        "PoliSys",
+        "StarVLA",
+        "Wall-OSS-1.0-Lite"
+      ],
+      "harnesses": "system",
+      "parts": {
+        "finemanip": {
+          "name": "Precision Manipulation"
+        },
+        "crsemb": {
+          "name": "Cross-Embodiment Transfer"
+        },
+        "wbc": {
+          "name": "Whole-Body Coordination"
+        },
+        "dexmanip": {
+          "name": "Dexterous Manipulation"
+        }
+      }
+    },
     "robocolosseum": {
       "url": "https://robocolosseum.ai/#leaderboard",
       "feed": "https://robocolosseum.ai/api/leaderboard?track=open",
@@ -688419,7 +688531,7 @@
       "feed": "https://robo-commons.github.io/static/data/leaderboard.json",
       "terms": "RoboCommons links the score feed as a public JSON download on its leaderboard.",
       "headline": "RoboCommons reports the share of successful episodes across 100 repaired tasks in RoboEval Blocks.",
-      "retrieved": "2026-12-20",
+      "retrieved": "2026-12-22",
       "rows": 17,
       "unmatched": [
         "Cosmos3-Edge-Policy",
@@ -688558,10 +688670,6 @@
           "name": "Rating standard error",
           "unit": "rating"
         }
-      },
-      "failed": {
-        "date": "2026-12-22",
-        "error": "Check policy, track or rerun"
       }
     },
     "robocommons-droid-kitchen": {
@@ -688569,7 +688677,7 @@
       "feed": "https://robo-commons.github.io/static/data/leaderboard.json",
       "terms": "RoboCommons links the score feed as a public JSON download on its leaderboard.",
       "headline": "RoboCommons reports the share of successful episodes across 100 repaired tasks in MolmoSpaces Kitchen.",
-      "retrieved": "2026-12-20",
+      "retrieved": "2026-12-22",
       "rows": 17,
       "unmatched": [
         "Cosmos3-Edge-Policy",
@@ -688708,10 +688816,6 @@
           "name": "Rating standard error",
           "unit": "rating"
         }
-      },
-      "failed": {
-        "date": "2026-12-22",
-        "error": "Check policy, track or rerun"
       }
     },
     "robocommons-libero-520": {
@@ -688719,7 +688823,7 @@
       "feed": "https://robo-commons.github.io/static/data/leaderboard.json",
       "terms": "RoboCommons links the score feed as a public JSON download on its leaderboard.",
       "headline": "RoboCommons reports the share of successful episodes across 100 repaired tasks in LIBERO with a 520-step limit. Compare each 2,000-step rerun only with the same agent at 520 steps.",
-      "retrieved": "2026-12-20",
+      "retrieved": "2026-12-22",
       "rows": 15,
       "unmatched": [
         "DreamFree",
@@ -688945,10 +689049,6 @@
           "name": "Rating standard error",
           "unit": "rating"
         }
-      },
-      "failed": {
-        "date": "2026-12-22",
-        "error": "Check policy, track or rerun"
       }
     },
     "robocup-soccer-simulation-2d-league": {
@@ -691329,7 +691429,8 @@
       "url": "https://robomme.github.io/leaderboard.html",
       "feed": "https://robomme.github.io/leaderboard.html",
       "terms": "Public leaderboard published on GitHub Pages by the RoboMME authors.",
-      "retrieved": "2026-12-21",
+      "headline": "RoboMME averages 16 task success rates. GR-SAC, COMPASS2-High and GigaEvo-Robotics compete under Interaction. GigaEvo-Robotics estimates development cost and reports no API spending during evaluation.",
+      "retrieved": "2026-12-22",
       "rows": 2,
       "unmatched": [
         "3-tier Astra",
@@ -691342,6 +691443,7 @@
         "FrameSamp+Context",
         "FrameSamp+Expert",
         "FrameSamp+Modul",
+        "GR-SAC",
         "GigaEvo-Robotics",
         "GroundSG+Gemini",
         "GroundSG+QwenVL",
@@ -691450,10 +691552,6 @@
           "name": "RouteStick",
           "group": "Task"
         }
-      },
-      "failed": {
-        "date": "2026-12-22",
-        "error": "RoboMME: review ranking status of GR-SAC"
       }
     },
     "robomme-plus": {
@@ -692259,8 +692357,8 @@
       "feed": "https://www.robot-daily-exam.com/data/leaderboard.json",
       "terms": "The authors publish the official daily scores and execution totals as public JSON. The community submission feed is separate.",
       "headline": "The physical score weights six workplaces equally. Each workplace averages ten days. Motors and nav are separate settings. The unit for cost is one simulated workday.",
-      "retrieved": "2026-12-18",
-      "rows": 36,
+      "retrieved": "2026-12-22",
+      "rows": 40,
       "unmatched": [],
       "chart": {
         "title": "Score against cost and latency",
@@ -692934,10 +693032,6 @@
           "unit": "count",
           "better": "higher"
         }
-      },
-      "failed": {
-        "date": "2026-12-22",
-        "error": "Robot Daily Exam aggregate changed"
       }
     },
     "robotap": {
@@ -736598,10 +736692,10 @@
     "six-easy-tasks": {
       "url": "https://robocurve.org/all-runs/?leaderboard=six-easy-tasks",
       "feed": "https://robocurve.org/all-runs/?leaderboard=six-easy-tasks",
-      "terms": "Robocurve links its public run index from the benchmark page. This reader uses only aggregate scores and resource estimates.",
-      "headline": "The score is the percentage of successful Six Easy Tasks trials. Each system attempts all six tasks equally often. Dates mark the last trial. Robocurve estimates the cost of Codex runs from token usage.",
-      "retrieved": "2026-12-17",
-      "rows": 3,
+      "terms": "Robocurve allows reference use of its public index and excludes AI training. Only score and resource metadata enter these aggregates.",
+      "headline": "The score is the percentage of successful Six Easy Tasks trials. Each system attempts all six tasks equally often. Dates mark the last trial. Robocurve estimates Codex and Antigravity costs. Cost and token means require complete data for every trial.",
+      "retrieved": "2026-12-22",
+      "rows": 5,
       "unmatched": [],
       "harnesses": "system",
       "parts": {
@@ -736644,7 +736738,7 @@
         "inputTokens": {
           "name": "Mean input tokens per trial",
           "unit": "tokens",
-          "note": "The Codex input count includes cache reads. Claude Code reports those separately."
+          "note": "The Codex input count includes cache reads. Claude Code and Antigravity report them separately."
         },
         "outputTokens": {
           "name": "Mean output tokens per trial",
@@ -736683,6 +736777,14 @@
           "name": "Trials graded by a person",
           "unit": "count"
         },
+        "agentReviewed": {
+          "name": "Trials reviewed by an agent",
+          "unit": "count"
+        },
+        "usageMissing": {
+          "name": "Trials without cost and usage data",
+          "unit": "count"
+        },
         "policyLimit": {
           "name": "Time limit per trial",
           "unit": "seconds"
@@ -736705,10 +736807,6 @@
           "name": "Average calls per trial",
           "unit": "count"
         }
-      },
-      "failed": {
-        "date": "2026-12-22",
-        "error": "Review changed cohort"
       }
     },
     "sk-bench": {
