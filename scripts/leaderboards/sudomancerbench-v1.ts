@@ -4,11 +4,18 @@ import type { Leaderboard, LeaderboardRow } from './types.ts';
 import { fetchText } from '../lib/util.ts';
 
 const base = 'https://huggingface.co/datasets/playsudomancer/SudomancerBench-v1';
-const feed = base + '/resolve/7947b0282fad2018340f74d4997466ba5f6d2c55/leaderboard.jsonl';
-const clients = new Map([
-  ['GPT-6.3 Astra', 'Codex'], ['GPT-6 Luna', 'Codex'],
-  ['Claude Sonnet 5.5', 'Claude Code'], ['Claude Haiku 5.5', 'Claude Code'],
-  ['Gemini 4 Hydrogen', 'Antigravity CLI'], ['Qwen3.8-27B', 'Sudomancer LM Studio adapter'],
+const feed = base + '/resolve/4be8c2e70305a850cb8decee7872d08f4e1bcbcd/leaderboard.jsonl';
+// The aggregate file gives the model and date. The trial file identifies each client.
+const clients = new Map<string, [string, string]>([
+  ['GPT-6.3 Astra', ['2026-12-14', 'Codex']],
+  ['GPT-6 Luna', ['2026-12-14', 'Codex']],
+  ['Claude Sonnet 5.5', ['2026-12-14', 'Claude Code']],
+  ['Claude Haiku 5.5', ['2026-12-14', 'Claude Code']],
+  ['Gemini 4 Hydrogen', ['2026-12-14', 'Antigravity CLI']],
+  ['Qwen3.8-27B', ['2026-12-14', 'Sudomancer LM Studio adapter']],
+  ['Claude Opus 5.6', ['2026-12-22', 'Claude Code']],
+  ['GPT-6.2 Astra', ['2026-12-22', 'Codex']],
+  ['Gemini Carbon (requested)', ['2026-12-22', 'Antigravity CLI']],
 ]);
 
 const stats: NonNullable<Leaderboard['stats']> = {
@@ -26,8 +33,9 @@ export function sudomancerRows(body: string): LeaderboardRow[] {
   const seen = new Set<string>();
   const rows = body.trim().split(/\r?\n/).map(line => {
     const row = JSON.parse(line);
-    const harness = clients.get(row.model);
-    if (!harness || seen.has(row.model) || row.date !== '2026-12-14') throw new Error('Review Sudomancer participants or date');
+    const client = clients.get(row.model);
+    if (!client || seen.has(row.model) || row.date !== client[0]) throw new Error('Review Sudomancer participants or date');
+    const harness = client[1];
     seen.add(row.model);
     const { model, date, median_xp: score, ...metrics } = row;
     const fields = ['xp_41', 'xp_42', 'xp_43', ...Object.keys(stats)];
@@ -48,7 +56,7 @@ const board: Leaderboard = {
   url: base + '#december-leaderboard',
   feed,
   terms: 'SudoDev publishes this aggregate leaderboard on Hugging Face. The dataset card lists no reuse license. Robots.txt permits this path.',
-  headline: 'SudoDev ranks model and client pairs by median lifetime XP across three 30-minute trials on December 14, 2026.',
+  headline: 'SudoDev tested nine model and client pairs on December 14 and 22, 2026. Each score is the median lifetime XP from three 30-minute trials. Antigravity CLI did not confirm the requested Gemini models.',
   harnesses: 'system',
   parts: {
     xp_41: { name: 'Seed 41', group: 'Lifetime XP' },

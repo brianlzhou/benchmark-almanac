@@ -25,21 +25,29 @@ test('ScriptMem separates systems on the same model and checks the backbone and 
 });
 
 const clients = ['GPT-6.3 Astra', 'GPT-6 Luna', 'Claude Sonnet 5.5', 'Claude Haiku 5.5', 'Gemini 4 Hydrogen', 'Qwen3.8-27B'];
-const leaderboard = clients.map(model => JSON.stringify({
-  model, date: '2026-12-14', median_xp: 12, xp_41: 12, xp_42: 20, xp_43: 9,
+const additions = ['Claude Opus 5.6', 'GPT-6.2 Astra', 'Gemini Carbon (requested)'];
+const leaderboard = [...clients, ...additions].map(model => JSON.stringify({
+  model, date: additions.includes(model) ? '2026-12-22' : '2026-12-14', median_xp: 12, xp_41: 12, xp_42: 20, xp_43: 9,
   median_level: 1, median_quests: 2, median_kills: 0, median_deaths: 0, median_calls: 3,
   failed_calls: 2, total_calls: 9, pending_calls: 1,
 })).join('\n');
 
-test('Sudomancer checks the median and requires six complete series from the same experiment', () => {
+test('Sudomancer checks all nine medians and binds each model to its client and run date', () => {
   const rows = sudomancerRows(leaderboard);
-  assert.equal(rows.length, 6);
+  assert.equal(rows.length, 9);
   assert.equal(rows[0].score, 12);
   assert.equal(rows[0].metrics?.xp_43, 9);
   assert.equal(rows[0].trials, 3);
   assert.equal(rows[0].harness, 'Codex');
-  assert.equal(rows.at(-1)?.harness, 'Sudomancer LM Studio adapter');
+  assert.equal(rows[5].harness, 'Sudomancer LM Studio adapter');
+  assert.deepEqual(rows.slice(6).map(r => [r.model, r.harness, r.date]), [
+    ['Claude Opus 5.6', 'Claude Code', '2026-12-22'],
+    ['GPT-6.2 Astra', 'Codex', '2026-12-22'],
+    ['Gemini Carbon (requested)', 'Antigravity CLI', '2026-12-22'],
+  ]);
   for (const broken of [leaderboard.split('\n').slice(1).join('\n'), leaderboard.replace(clients[0], clients[1]),
+    leaderboard.split('\n').slice(0, 6).join('\n'), leaderboard.replace(additions[2], 'Gemini 4 Carbon'),
+    leaderboard.replace('2026-12-22', '2026-12-14'), leaderboard.replace('2026-12-14', '2026-12-22'),
     leaderboard.replace('2026-12-14', '2026-11-21'), leaderboard.replace('"xp_43":9', '"xp_43":null'),
     leaderboard.replace('"median_xp":12', '"median_xp":10'), leaderboard.replace('"failed_calls":2', '"failed_calls":9')]) {
     assert.throws(() => sudomancerRows(broken));
