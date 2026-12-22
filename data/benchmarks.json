@@ -81093,6 +81093,216 @@
     "added": "2026-12-10"
   },
   {
+    "id": "frontieranimation",
+    "name": "FrontierAnimation",
+    "category": "coding",
+    "subcategory": "coding-projects",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Coding agents create 115 editable 2D and 3D animations across 14 domains and four rendering stacks via iterative code-render-inspect loops. A multimodal judge computes an overall score from anchored general quality and 1,437 prerequisite-gated rubric criteria.",
+    "org": "Chinese University of Hong Kong, Alibaba Token Hub, and University of Hong Kong",
+    "released": "2026-12-20",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.33372"
+    },
+    "access": "unknown",
+    "note": "Covers 115 tasks (40 2D and 75 3D) across 14 domains and four rendering stacks with 1,437 binary rubric criteria. Table 1 evaluates 11 models (1,265 deliverables) on Overall score (S), General quality (D), and Rubrics fulfillment (R). The primary judge is Qwen3.8-Flash from coauthor Alibaba, and the authors report that a human evaluation reproduced the model ranking. No public repository or dataset link is provided in the paper.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Overall score (S)",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.33372v1#S4.T1",
+      "https://arxiv.org/abs/2612.33372"
+    ],
+    "added": "2026-12-23"
+  },
+  {
+    "id": "labatlas",
+    "name": "LabAtlas",
+    "category": "robotics-embodied",
+    "subcategory": "robotics-simulation",
+    "level": "frontier",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Embodied agents execute 45 physics-grounded simulated scientific experiments across eight disciplines and ten robotic platforms to answer prescribed research questions. Independent verifiers check 353 physical execution and observation criteria, reporting complete success rate (CSR).",
+    "org": "Central South University, University of Washington, LMU Munich, Pengcheng Laboratory, SMART, and National University of Singapore",
+    "released": "2026-12-21",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.35038",
+      "site": "https://csu-jpg.github.io/LabAtlas.github.io/",
+      "repo": "https://github.com/CSU-JPG/LabAtlas",
+      "dataset": "https://huggingface.co/datasets/CSU-JPG/LabAtlas",
+      "leaderboard": "https://csu-jpg.github.io/LabAtlas.github.io/#/leaderboard"
+    },
+    "access": "public",
+    "note": "Covers 45 simulated experiments across eight disciplines and 10 robotic platforms, evaluated on 353 physical execution and observation criteria. Table 1 evaluates 8 coding agents (one trial per experiment at high reasoning effort), reporting Complete Success Rate (CSR), Global Completion Rate (GCR), and Mean Completion Rate (MCR).",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Complete Success Rate (CSR)",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.35038v1#S3.T1",
+      "https://arxiv.org/abs/2612.35038",
+      "https://github.com/CSU-JPG/LabAtlas",
+      "https://csu-jpg.github.io/LabAtlas.github.io/"
+    ],
+    "added": "2026-12-23"
+  },
+  {
+    "id": "livegenebench",
+    "name": "LiveGeneBench",
+    "category": "bio-chem",
+    "subcategory": "bio-life-sciences",
+    "level": "frontier",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Autonomous agents nominate causal disease genes and functional variants inside a pre-2022 multi-omics sandbox with blinded GWAS statistics and date-gated search. Scoring combines target ranking accuracy with trajectory-grounded mechanistic rubric verification.",
+    "org": "Beijing Academy of Artificial Intelligence, Renmin University of China, Peking University, and Beijing Tiantan Hospital",
+    "released": "2026-12-21",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.34691",
+      "site": "https://shuqilu.github.io/LiveGeneBench/",
+      "repo": "https://github.com/ShuqiLu/LiveGeneBench",
+      "dataset": "https://huggingface.co/datasets/shuqi/LiveGeneBench",
+      "leaderboard": "https://shuqilu.github.io/LiveGeneBench/"
+    },
+    "access": "public",
+    "note": "Release v2.3 has 71 primary tasks (27 Open-Discovery, 44 Perturbation-V2F) with 65 tasks carrying mechanistic rubrics, evaluated across 16 native agent systems in Table 3. Ranking uses nDCG@10 and Adjusted MAP, while mechanistic rubrics are graded by a frozen gpt-6.2-sol judge. Ground-truth labels and rubrics sit in a password-protected Hugging Face canary archive.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Joint score",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.34691v1#S4.T3",
+      "https://arxiv.org/html/2612.34691v1#S3.T2",
+      "https://arxiv.org/abs/2612.34691",
+      "https://shuqilu.github.io/LiveGeneBench/",
+      "https://github.com/ShuqiLu/LiveGeneBench"
+    ],
+    "added": "2026-12-23"
+  },
+  {
+    "id": "miaodabench",
+    "name": "MiaodaBench",
+    "category": "coding",
+    "subcategory": "coding-projects",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Coding agents build complete runnable applications from 184 bilingual specifications across web apps, tools, games, mini programs, and mobile apps. An interactive evaluator operates each deployed app to score usability and a 47-item aesthetic checklist.",
+    "org": "Baidu and Beijing Institute of Technology",
+    "released": "2026-12-19",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.32326",
+      "repo": "https://github.com/baidubce/Miaoda-Bench",
+      "dataset": "https://huggingface.co/datasets/baidu/miaoda_bench"
+    },
+    "access": "public",
+    "note": "Contains 184 tasks distilled from Miaoda production traffic with parallel Chinese and English specifications across five app categories and four difficulty tiers. Table 5 evaluates 9 models with up to four build attempts per task, reporting Excellent Rate, Usable Rate, Aesthetic Mean, and Aesthetic Pass Rate.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Excellent Rate",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.32326v1#S6.T5",
+      "https://arxiv.org/html/2612.32326v1#S3.T3",
+      "https://arxiv.org/abs/2612.32326",
+      "https://github.com/baidubce/Miaoda-Bench"
+    ],
+    "added": "2026-12-23"
+  },
+  {
+    "id": "modal-bench",
+    "name": "Modal-Bench",
+    "category": "coding",
+    "subcategory": "coding-projects",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Coding agents build and deploy 16 production cloud workloads on Modal, including model serving, batch GPU jobs, sandboxes, and multi-node training. Automated verifiers grade each live deployment on correctness, latency, quota, and cost out of 100.",
+    "org": "Modal",
+    "released": "2026-12-21",
+    "links": {
+      "site": "https://modal.com/benchmark",
+      "repo": "https://github.com/modal-projects/modal-bench",
+      "leaderboard": "https://modal.com/benchmark"
+    },
+    "access": "public",
+    "note": "Covers 16 Harbor-format tasks reflecting production Modal workloads. The Modal and Harbor Hub leaderboards report mean verifier scores out of 100 with 95% confidence intervals across 30 model-and-harness configurations, alongside wall time and development cost.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Verifier Score",
+    "confidence": "verified",
+    "evidence": [
+      "https://hub.harborframework.com/datasets/modal/modal-bench",
+      "https://modal.com/benchmark",
+      "https://modal.com/blog/modal-bench-measuring-coding-agent-performance-on-production-cloud-workloads",
+      "https://github.com/modal-projects/modal-bench"
+    ],
+    "added": "2026-12-23"
+  },
+  {
+    "id": "mribench",
+    "name": "MRIBench",
+    "category": "domain-legal-finance-medical",
+    "subcategory": "domain-medicine",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents analyze real MRI studies across the brain, spine, chest, heart, abdomen, pelvis, and limbs to locate, outline, and measure abnormalities. The leaderboard reports the share of attempts reaching the correct answer.",
+    "org": "LatchBio",
+    "released": "2026-12",
+    "links": {
+      "site": "https://benchmarks.bio/mribench",
+      "repo": "https://github.com/latchbio/mribench",
+      "leaderboard": "https://benchmarks.bio/mribench"
+    },
+    "access": "private",
+    "note": "Current V1 covers 50 evaluations across 30 model-and-harness configurations, with three runs each. Refusals, timeouts, provider errors, and runs without an answer count as failures. The twelve Anthropic configurations use the LSVP safety-filter-exempt variant. Only five example tasks are public, and the graders, ground truth, and input data are withheld.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://benchmarks.bio/mribench",
+      "https://benchmarks.bio/benchmarks/mribench/latest.json",
+      "https://github.com/latchbio/mribench"
+    ],
+    "added": "2026-12-23"
+  },
+  {
+    "id": "programbench-pro",
+    "name": "ProgramBench Pro",
+    "category": "coding",
+    "subcategory": "coding-projects",
+    "level": "frontier",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Coding agents explore running reference software through a black-box interface and rebuild 37 full-stack web, browser, desktop, and terminal applications from scratch over eight hours. Scoring averages full-episode pass rates across tasks.",
+    "org": "Einsia.AI, Tsinghua University, Peking University, and collaborators",
+    "released": "2026-12-21",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.33947",
+      "site": "https://lab.einsia.ai/programbench-pro/",
+      "repo": "https://github.com/Einsia/ProgramBench-Pro",
+      "dataset": "https://huggingface.co/datasets/Einsia/ProgramBench-Pro"
+    },
+    "access": "public",
+    "note": "Covers 37 applications across five categories (full-stack web, browser front-end, desktop document, desktop media, and terminal TUI), graded by an agentic verifier for frontend workflows and deterministic scripts for backend state. Table 1 evaluates 11 models across 21 model-effort configurations.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Episode pass rate",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.33947v1#S3.T1",
+      "https://arxiv.org/abs/2612.33947",
+      "https://github.com/Einsia/ProgramBench-Pro",
+      "https://lab.einsia.ai/programbench-pro/"
+    ],
+    "added": "2026-12-23"
+  },
+  {
     "id": "csfd-sentiment",
     "name": "ČSFD Sentiment",
     "aliases": [
