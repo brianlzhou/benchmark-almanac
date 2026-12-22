@@ -181,6 +181,27 @@ test('a reviewed paper title requires one exact primary link and no conflicting 
     assert.equal(reviewedLinkLookup([{ ...b, ...changed }], [])(c), undefined);
 });
 
+test('a repeat AINews read corrects its own citation but preserves a separate source', t => {
+  const key = 'examplecitationsbench';
+  const lead = { key, title: 'ExampleCitationsBench', name: 'ExampleCitationsBench', url: 'https://x.com/wrong/status/1' };
+  const source = { curated: { source: 'AINews', url: 'https://news.example.org/issue' } };
+  const reader = makeReader('example', new AbortController().signal);
+  assert.equal(byKey.has(key), false);
+  t.after(() => {
+    reader.close(false);
+    const c = byKey.get(key);
+    if (c) touched.delete(c);
+    byKey.delete(key);
+  });
+  reader.add(lead, source);
+  const corrected = { ...lead, url: 'https://x.com/maker/status/2' };
+  reader.add(corrected, source);
+  assert.equal(byKey.get(key)?.url, corrected.url);
+  reader.add(lead, { feed: 'Feed' });
+  reader.add(lead, source);
+  assert.equal(byKey.get(key)?.url, corrected.url);
+});
+
 test('a curated listing adds evidence without replacing a confirmed Space owner', t => {
   const key = 'examplemirrorcheck';
   const reader = makeReader('example', new AbortController().signal);

@@ -1,8 +1,32 @@
 // Tests for reading registries and hubs: run with `npm test`.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import type { Find, Reader } from './core.ts';
-import { hubName, resultsModels, parseHfSpaces, parseEuroEvalConfig, parseHfCollections, awesomeAiBenchmarks, parseAwesomeBenchmarkLinks } from './registries.ts';
+import type { Candidate, Find, Reader } from './core.ts';
+import { epochNames, epochFragment, hubName, resultsModels, parseHfSpaces, parseEuroEvalConfig, parseHfCollections, awesomeAiBenchmarks, parseAwesomeBenchmarkLinks } from './registries.ts';
+
+test('Epoch uses the benchmark column, keeping distinct settings after a quoted comma', () => {
+  const csv = '\uFEFFsource,benchmark,other\r\n' +
+    'a,"SpireClimb (game 1, cold baseline)",0\r\nb,"SpireClimb (game 1, marathon)",1\r\n' +
+    'c,"Some ""quoted"" test","two\nlines"\r\nd,Simple,1\r\ne,Simple,2\r\n';
+  assert.deepEqual(epochNames(csv), ['SpireClimb (game 1, cold baseline)', 'SpireClimb (game 1, marathon)', 'Some "quoted" test', 'Simple']);
+  assert.throws(() => epochNames('benchmark,source\n,a'));
+  assert.throws(() => epochNames('name,source\nExample,a'));
+  assert.throws(() => epochNames('benchmark,source\n'));
+});
+
+test('only an Epoch-only fragment with a recovered full label can leave the queue', () => {
+  const name = '"SpireClimb (game 1';
+  const url = 'https://epoch.ai/benchmarks';
+  const c: Candidate = { key: 'spireclimbgame1', name, title: name, url, first: '2026-12-21', last: '2026-12-21',
+    feeds: [], curated: [], registries: [{ source: 'Epoch AI', url }], stageA: 5, general: true, niche: false, score: 13, decision: 'catalog' };
+  const current = ['SpireClimb (game 1, cold baseline)'];
+  assert.equal(epochFragment(c, current), true);
+  assert.equal(epochFragment(c, [name]), false);
+  assert.equal(epochFragment(c, ['SpireClimb (game 10, cold baseline)']), false);
+  for (const patch of [{ name: name.slice(1) }, { feeds: ['arXiv'] }, { site: 'https://a.org' }, { title: 'Different' },
+    { registries: [] }, { url: 'https://b.org' }, { curated: [{ source: 'AINews', url }] }])
+    assert.equal(epochFragment({ ...c, ...patch }, current), false);
+});
 
 test('a dataset card whose results table names current models from two labs', () => {
   // ShadowBench's card, 2026-11-05

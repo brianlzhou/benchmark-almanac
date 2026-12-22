@@ -412,6 +412,13 @@ function upsert(c: Find, how: How): { known: string } | { candidate: Candidate }
     byKey.get(key(c.name)) ??
     ({ key: c.key, name: c.name, title: c.title, url: c.url, first: TODAY, last: TODAY, feeds: [], curated: [], registries: [], stageA: 0, general: false, niche: false, score: 0, decision: 'watch' } as Candidate);
   cur.last = TODAY;
+  // Re-reading the same AINews issue can correct a citation previously taken from
+  // the start of a mixed bullet. Leave candidates with independent evidence alone.
+  if (how.curated?.source === 'AINews' && cur.curated.length === 1 && cur.curated[0].source === 'AINews' &&
+      cur.curated[0].url === how.curated.url && cur.key === c.key && !cur.feeds.length && !cur.registries.length &&
+      !cur.arxiv && !cur.repo && !cur.site && !cur.dataset &&
+      (cur.url === how.curated.url || /^https?:\/\/(?:www\.)?(?:x|twitter)\.com\/\w+\/status\/\d+/.test(cur.url)))
+    cur.url = c.url;
   // a find first listed under its paper title takes the name a later source gives it
   if (cur.name === cur.title && c.name !== c.title && c.name !== cur.name) cur.name = c.name;
   // and a paper first listed under its system's name ("GeoFaham") takes the benchmark's name ("GeoFaham-Bench")

@@ -20,7 +20,7 @@ import { ainews, zvi, importAi, epochSubstack, interconnects, semianalysis, dwar
 import { saveAudits } from './lib/discover/audits.ts';
 import { bluesky } from './lib/discover/social.ts';
 import { xGrok, X_SECONDS } from './lib/discover/x.ts';
-import { epochHub, inspectEvals, evalscope, opencompass, hfOfficial, harbor, harborRegistry, primeHub, everyEvalEver, vlmevalkit, awesomeAiLeaderboard, awesomeCua, benchmarkList, hfBenchmarkResults, hfSpaces, lmEvalHarness, lmmsEval, lighteval, stanfordHelm, olmes, openbench, euroeval, hfCollections, awesomeAiBenchmarks } from './lib/discover/registries.ts';
+import { epochHub, epochFragment, inspectEvals, evalscope, opencompass, hfOfficial, harbor, harborRegistry, primeHub, everyEvalEver, vlmevalkit, awesomeAiLeaderboard, awesomeCua, benchmarkList, hfBenchmarkResults, hfSpaces, lmEvalHarness, lmmsEval, lighteval, stanfordHelm, olmes, openbench, euroeval, hfCollections, awesomeAiBenchmarks } from './lib/discover/registries.ts';
 import { vals, arena, kaggle, fireworksSii, benchmarksBio, snorkelWp, polarisBio, evalAi, codabench } from './lib/discover/leaderboards.ts';
 import { labs } from './lib/discover/labs.ts';
 import { sites } from './lib/discover/sites.ts';
@@ -170,6 +170,7 @@ const results = settled.flatMap((s) => (s.status === 'fulfilled' ? [s.value] : [
 const all = [...new Set(byKey.values())];
 if (!DRY) await githubStars(all.filter((c) => c.last === TODAY && !c.stars));
 const items = all
+  .filter((c) => !epochFragment(c))
   .map((c) => {
     c.score = stageB(c);
     c.decision = c.score >= 8 ? 'catalog' : 'watch';

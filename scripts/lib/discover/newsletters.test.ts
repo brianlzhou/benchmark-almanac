@@ -1,8 +1,43 @@
 // Tests for reading launches from newsletter posts: run with `npm test`.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { launchSite, parseLesswrongPosts } from './newsletters.ts';
+import { ainews, ainewsLink, launchSite, parseLesswrongPosts } from './newsletters.ts';
+import type { Find } from './core.ts';
 import { storyBenchmarks } from './text.ts';
+
+test('AINews links a benchmark in a mixed launch to the citation following its own mention', async () => {
+  const body = '<li><p><b>Model 1.2 &amp; ExampleBench:</b> A new score on TestBench ' +
+    '<a href="https://x.com/a/status/1">@a</a>, and a cost report <a href="https://example.com/other">here</a>. ' +
+    'On the new <b>ExampleBench</b>, Model 1.2 scored 48% <a href="https://x.com/maker/status/2">@maker</a>, ' +
+    '<a href="https://x.com/maker/status/3">details</a>.</p></li>';
+  const finds: Find[] = [];
+  const xml = '<item><pubDate>' + new Date().toUTCString() + '</pubDate><link>https://example.org/news</link>' +
+    '<content:encoded><![CDATA[' + body + ']]></content:encoded></item>';
+  await ainews({ read() {}, text: async () => xml, add: c => { finds.push(c); } });
+  assert.deepEqual(finds.map(c => [c.name, c.url]), [['ExampleBench', 'https://x.com/maker/status/2']]);
+});
+
+test('AINews keeps single citations, matches linked names and avoids guessing between claims', () => {
+  const issue = 'https://example.org/news';
+  const a = '<a href="https://a.org/?p=1&amp;utm_source=feed">report</a>';
+  const b = '<a href="https://b.org/">notes</a>';
+  const title = '<b>AlphaBench and BetaBench:</b> ';
+  assert.equal(ainewsLink(title + a, 'AlphaBench', issue), 'https://a.org/?p=1');
+  assert.equal(ainewsLink(title + a + b, 'BetaBench', issue), issue);
+  assert.equal(ainewsLink(title + a + b.replace('notes', '<em>BetaBench</em>'), 'BetaBench', issue), 'https://b.org/');
+  assert.equal(ainewsLink(title + 'BetaBench improved. Other work ' + a + b, 'BetaBench', issue), issue);
+  assert.equal(ainewsLink(title + 'AlphaBench and BetaBench ' + a + b, 'BetaBench', issue), issue);
+  assert.equal(ainewsLink(title + 'AlphaBench ' + a + ' and BetaBench ' + b, 'BetaBench', issue), 'https://b.org/');
+  assert.equal(ainewsLink(title + 'No links', 'AlphaBench', issue), issue);
+});
+
+test('a topic with a short alias does not suppress benchmark names in the body', async () => {
+  const html = '<li><b>Video and OCR:</b> The new ExampleBench results <a href="https://a.org/">here</a>.</li>';
+  const xml = '<item><pubDate>' + new Date().toUTCString() + '</pubDate><description><![CDATA[' + html + ']]></description></item>';
+  const found: string[] = [];
+  await ainews({ read() {}, text: async () => xml, add: c => { found.push(c.name); } });
+  assert.deepEqual(found, ['ExampleBench']);
+});
 
 test('a launch post that names its benchmark only by the site it links', () => {
   // Dwarkesh Patel's post of 2026-11-05 never writes "Clocktower Bench"

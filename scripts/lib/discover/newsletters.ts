@@ -2,7 +2,7 @@
 // Substack's and beehiiv's terms ban scraping, and the feed carries each issue in full.
 import { key } from '../util.ts';
 import { BARE, FROM, names, phraseNames, knownId, launchNames, arxivId, githubRepo, type Reader } from './core.ts';
-import { parseFeed, benchmarkMentions, storyBenchmarks, stripTags } from './text.ts';
+import { parseFeed, benchmarkMentions, storyBenchmarks, stripTags, decode } from './text.ts';
 import { noteAudit } from './audits.ts';
 
 /**
@@ -15,7 +15,30 @@ function benchName(s: string): string | undefined {
   return names(s)[0] ?? (knownId(s) ? s : undefined);
 }
 
-export async function ainews(r: Reader) {
+/** Match a name to its citation in this bullet. Some leads group unrelated launches. */
+export function ainewsLink(body: string, name: string, issue: string): string {
+  const links = [...body.matchAll(/<a\b[^>]*?\bhref=["'](https?:\/\/[^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi)];
+  const url = (href: string) => decode(href).replace(/[?&]utm_.*$/, '');
+  if (!links.length) return issue;
+  if (links.length === 1) return url(links[0][1]);
+  const target = key(name);
+  // An anchor naming the benchmark is stronger evidence than a nearby mention.
+  const direct = links.find(([, , label]) => key(stripTags(label)) === target);
+  if (direct) return url(direct[1]);
+  const lead = body.match(/^\s*(?:<p>)?\s*<(strong|b)>[^<]+<\/\1>/i);
+  let start = lead?.[0].length ?? 0;
+  const pattern = new RegExp('(?:^|[^a-z0-9])' + name.replace(/[.*+?^$()|[\]{}\\]/g, '\\$&') + '(?![a-z0-9])', 'i');
+  for (const anchor of links) {
+    const context = stripTags(body.slice(start, anchor.index)).split(/(?<=[.!?])\s+/).at(-1)!;
+    start = anchor.index + anchor[0].length;
+    if (!pattern.test(context)) continue;
+    const other = [...names(context), ...phraseNames(context)].some(n => !target.includes(key(n)));
+    if (!other) return url(anchor[1]);
+  }
+  return issue;
+}
+
+export async function ainews(r: Pick<Reader, 'text' | 'read' | 'add'>) {
   // AINews (Latent Space) names new evals in its recap, with a link to the announcement.
   const xml = await r.text('https://latent.space/feeds/news.xml');
   for (const m of xml.matchAll(/<item>([\s\S]*?)<\/item>/g)) {
@@ -38,21 +61,28 @@ export async function ainews(r: Reader) {
         noteAudit({ key: src && !/x\.com|twitter\.com/.test(src) ? src : `${link}#${key(first)}`, title: lead ? `${lead[2].replace(/[.:\s]+$/, '')}: ${first}` : first, text, url: src && !/x\.com|twitter\.com/.test(src) ? src : link, source: 'AINews', date });
       }
       if (!lead) continue;
-      const bold = lead[2].replace(/\s*\([^)]*\)\s*/g, ' ').replace(/[.:\s]+$/, '').trim();
+      const bold = decode(lead[2]).replace(/\s*\([^)]*\)\s*/g, ' ').replace(/[.:\s]+$/, '').trim();
       const plain = body.replace(/<[^>]+>/g, ' ');
       const before = html.slice(Math.max(0, (li.index ?? 0) - 2000), li.index ?? 0);
       const launch = /\b(introduc|launch|releas|new\b|announc|open-sourc|unveil|debut)/i.test(plain);
       const evalsHeading = /<(?:strong|b)>[^<]*\b(evals?|benchmarks?)\b[^<]*<\/(?:strong|b)>[^<]{0,4}(?:<\/p>)?\s*<ul/i.test(before);
       if (!launch && !evalsHeading) continue;
-      const href = (body.match(/href="(https?:\/\/[^"]+)"/) ?? [])[1]?.replace(/[?&]utm_[^"]*$/, '').replace(/&amp;/g, '&') ?? link;
+      const add = (nm: string, stageA: number) => {
+        const url = ainewsLink(body, nm, link);
+        r.add({ key: key(nm), name: nm, title: nm, url, stageA, general: true }, { curated: { source: 'AINews', url: link } });
+      };
       // one bullet can name two benchmarks: "AutomationBench and OfficeQA Pro v2"
       const parts = bold.split(/\s+(?:and|&)\s+/);
+      // A topic like “Video and OCR” can contain a catalog alias. In a mixed lead
+      // prefer benchmark-style names. Otherwise search the prose as before.
+      const explicit = parts.filter(p => names(p).length || phraseNames(p).length);
+      const subjects = parts.every(benchName) ? parts : explicit.length ? explicit : [bold];
       let named = false;
-      for (const part of parts.length > 1 && parts.every(benchName) ? parts : [bold]) {
+      for (const part of subjects) {
         const nm = benchName(part);
         if (nm) {
           named = true;
-          r.add({ key: key(nm), name: nm, title: nm, url: href, stageA: 5, general: true }, { curated: { source: 'AINews', url: link } });
+          add(nm, 5);
         }
       }
       // a bullet led by a topic ("Reasoning effort: On the HF Harness Leaderboard, high effort ...") can still name a
@@ -65,8 +95,7 @@ export async function ainews(r: Reader) {
           const pre = i > 0 ? text.slice(Math.max(0, i - 4), i).match(/(?:^|[^\w])(\d+)$/) : null;
           return pre ? `${pre[1]}${nm}` : nm;
         };
-        for (const nm of new Set([...names(text), ...phraseNames(text)].map(whole)))
-          r.add({ key: key(nm), name: nm, title: nm, url: href, stageA: 4, general: true }, { curated: { source: 'AINews', url: link } });
+        for (const nm of new Set([...names(text), ...phraseNames(text)].map(whole))) add(nm, 4);
       }
     }
   }
