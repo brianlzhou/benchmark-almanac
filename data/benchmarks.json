@@ -1370,6 +1370,44 @@
     "added": "2026-11-01"
   },
   {
+    "id": "risc-v-64-core-design-openai",
+    "name": "64-bit RISC-V core design",
+    "aliases": [
+      "OpenAI RISC-V CPU core design (64-bit)"
+    ],
+    "category": "engineering-design",
+    "subcategory": "engineering-electronics",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "OpenAI compares three models on 64-bit processor design. It reports estimated throughput relative to a reference core and the share of GPT-Ada designs that passed.",
+    "links": {
+      "site": "https://openai.com/index/voyager/#chip-design"
+    },
+    "access": "private",
+    "note": "OpenAI averages estimated throughput over passing designs. It averages weighted tokens across all attempts with usage data. The 90% pass rate applies to GPT-Ada at maximum reasoning effort.",
+    "unit": "speedup",
+    "metric": "Throughput vs. reference (×)",
+    "confidence": "verified",
+    "evidence": [
+      "https://openai.com/index/voyager/",
+      "https://openai.com/index/voyager/#chip-throughput"
+    ],
+    "measures": [
+      {
+        "id": "pass-rate",
+        "name": "Designs meeting all three criteria",
+        "kind": "metric",
+        "unit": "%",
+        "better": "higher"
+      }
+    ],
+    "level": "expert",
+    "org": "OpenAI",
+    "released": "2026-12-21",
+    "added": "2026-12-21",
+    "better": "higher"
+  },
+  {
     "id": "67ai-l2-report-structuring",
     "name": "67AI Lab L2 nuclear medicine report structuring",
     "aliases": [
@@ -13190,7 +13228,7 @@
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
-    "edi": 138.26,
+    "edi": 138.21,
     "epoch": {
       "epoch_name": "Aider polyglot",
       "random": 0,
@@ -19173,7 +19211,7 @@
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
-    "edi": 121.81,
+    "edi": 121.9,
     "epoch": {
       "epoch_name": "ANLI",
       "random": 33.33,
@@ -21062,7 +21100,7 @@
         "note": "The share of tasks fully passed on the first attempt. The board ranks by mean score."
       }
     ],
-    "edi": 156.52,
+    "edi": 156.31,
     "epoch": {
       "epoch_name": "APEX-Agents",
       "random": 0,
@@ -23195,7 +23233,7 @@
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
-    "edi": 145.19,
+    "edi": 145.05,
     "epoch": {
       "epoch_name": "ARC-AGI",
       "random": 0,
@@ -23253,7 +23291,7 @@
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
-    "edi": 154.43,
+    "edi": 154.3,
     "epoch": {
       "epoch_name": "ARC-AGI-2",
       "random": 0,
@@ -23369,7 +23407,7 @@
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
-    "edi": 94.72,
+    "edi": 93.49,
     "epoch": {
       "epoch_name": "ARC AI2",
       "random": 25,
@@ -33753,7 +33791,7 @@
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
-    "edi": 154.68,
+    "edi": 154.4,
     "epoch": {
       "epoch_name": "Balrog",
       "random": 0,
@@ -38988,7 +39026,7 @@
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
-    "edi": 106.01,
+    "edi": 105.11,
     "epoch": {
       "epoch_name": "BBH",
       "random": 25,
@@ -47880,7 +47918,7 @@
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
-    "edi": 139.27,
+    "edi": 139.14,
     "epoch": {
       "epoch_name": "CadEval",
       "random": 0,
@@ -56371,7 +56409,7 @@
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
-    "edi": 161.59,
+    "edi": 161.42,
     "epoch": {
       "epoch_name": "Chess Puzzles",
       "random": 4.96,
@@ -59719,7 +59757,7 @@
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
-    "edi": 179.6,
+    "edi": 177.24,
     "epoch": {
       "epoch_name": "CL-bench",
       "random": 0,
@@ -59755,7 +59793,7 @@
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
-    "edi": 176.61,
+    "edi": 174.93,
     "epoch": {
       "epoch_name": "CL-bench Life",
       "random": 0,
@@ -79408,7 +79446,7 @@
       "https://github.com/CritPt-Benchmark/CritPt/commits/main"
     ],
     "added": "2026-11-01",
-    "edi": 155.77,
+    "edi": 155.45,
     "epoch": {
       "epoch_name": "CritPt v2",
       "random": 0,
@@ -84176,7 +84214,7 @@
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
-    "edi": 146.07,
+    "edi": 145.91,
     "epoch": {
       "epoch_name": "Cybench",
       "random": 0,
@@ -89731,77 +89769,6 @@
     "gymScope": "built-on"
   },
   {
-    "id": "elyza-tasks-100",
-    "name": "ELYZA Tasks 100",
-    "category": "multilingual",
-    "subcategory": "multilingual-chat",
-    "level": "everyday",
-    "scoring": "expert-graded",
-    "format": "open-ended",
-    "description": "Models follow complex instructions in Japanese. Evaluators use a separate rubric for each of the 100 tasks and give scores on a five-point scale.",
-    "org": "ELYZA",
-    "links": {
-      "site": "https://note.com/elyza/n/na405acaca130",
-      "dataset": "https://huggingface.co/datasets/elyza/ELYZA-tasks-100"
-    },
-    "access": "public",
-    "note": "The original evaluation averaged ratings from three people who could not see the model names. Third Intelligence used GLM-5.3-Flash.",
-    "unit": "score",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://note.com/elyza/n/na405acaca130",
-      "https://huggingface.co/third-intelligence/edama-petit-0.1-31b-a3b",
-      "https://third-intelligence.com/ja/posts/edama-petit-0-1-31b-a3b-release"
-    ],
-    "added": "2026-12-21",
-    "released": "2023-08",
-    "aliases": [
-      "ELYZA-tasks-100"
-    ],
-    "metric": "Mean rating out of 5"
-  },
-  {
-    "id": "f2wtq",
-    "name": "F2WTQ",
-    "category": "knowledge-qa",
-    "subcategory": "knowledge-reading",
-    "level": "everyday",
-    "scoring": "verified",
-    "format": "open-ended",
-    "description": "A model answers a question about a Wikipedia table in a complete sentence. The authors expanded 4,344 short answers from WikiTableQuestions and revised questions that read unnaturally.",
-    "org": "Yale University, Technical University of Munich and Allen Institute for AI",
-    "released": "2023-10-20",
-    "links": {
-      "paper": "https://aclanthology.org/2023.emnlp-industry.17/",
-      "repo": "https://github.com/yale-nlp/LLM-T2T",
-      "dataset": "https://github.com/yale-nlp/LLM-T2T/tree/main/data/F2WTQ",
-      "leaderboard": "https://aclanthology.org/2023.emnlp-industry.17.pdf#page=15"
-    },
-    "access": "unknown",
-    "unit": "%",
-    "better": "higher",
-    "metric": "Answer accuracy",
-    "confidence": "verified",
-    "evidence": [
-      "https://aclanthology.org/2023.emnlp-industry.17.pdf#page=2",
-      "https://aclanthology.org/2023.emnlp-industry.17.pdf#page=3",
-      "https://aclanthology.org/2023.emnlp-industry.17.pdf#page=4",
-      "https://aclanthology.org/2023.emnlp-industry.17.pdf#page=12",
-      "https://github.com/yale-nlp/LLM-T2T/blob/main/utils/constants.py",
-      "https://arxiv.org/abs/2305.14987",
-      "https://api.openalex.org/works/https://doi.org/10.18653/v1/2023.emnlp-industry.17",
-      "https://aclanthology.org/2023.emnlp-industry.17.pdf#page=15",
-      "https://github.com/yale-nlp/LLM-T2T/tree/main/output/F2WTQ",
-      "https://github.com/yale-nlp/LLM-T2T/commit/e39c11a568397cc28bd27b510a6b4969ad87a28d",
-      "https://aclanthology.org/2023.emnlp-industry.17/",
-      "https://github.com/yale-nlp/LLM-T2T",
-      "https://github.com/yale-nlp/LLM-T2T/tree/main/data/F2WTQ"
-    ],
-    "note": "The authors report nine metrics for 11 models. Their generation script defaults to 500 examples with expanded answers. The larger file includes all 4,344 original questions and short answers. The paper does not give the sample size for each result in Table 8.",
-    "added": "2026-12-21"
-  },
-  {
     "id": "fab-decodability-assessment",
     "name": "Decodability Assessment Benchmark",
     "aliases": [
@@ -90049,7 +90016,7 @@
       "https://epoch.ai/benchmarks/deepresearchbench"
     ],
     "added": "2026-11-01",
-    "edi": 154.62
+    "edi": 154.42
   },
   {
     "id": "kimi-deep-research-bench-moonshot",
@@ -100319,30 +100286,6 @@
     "added": "2026-12-10"
   },
   {
-    "id": "dr-academy",
-    "name": "Dr.Academy",
-    "category": "instruction-following-chat",
-    "subcategory": "chat-quality",
-    "level": "university",
-    "scoring": "model-judged",
-    "format": "open-ended",
-    "description": "ACL 2024 educational benchmark evaluating how effectively large language models formulate pedagogical questions for learners.",
-    "org": "Fudan University, University of Michigan, Beijing Institute of Technology",
-    "released": "2024-08",
-    "links": {
-      "paper": "https://aclanthology.org/2024.acl-long.173/"
-    },
-    "access": "public",
-    "unit": "score",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://aclanthology.org/2024.acl-long.173/"
-    ],
-    "added": "2026-12-11",
-    "note": "Among 11 published entries in the Almanac, GPT-4 (snapshot unspecified) had the highest overall score (85.9). On “Interdisciplinary Domain”, Claude 2 scored 91.2 and GPT-4 (snapshot unspecified) scored 89.5."
-  },
-  {
     "id": "dr-bench-deep-research",
     "name": "Dr. Bench (Shanghai AI Lab)",
     "category": "tool-use",
@@ -100374,6 +100317,30 @@
     ],
     "added": "2026-12-21",
     "productScope": "mixed"
+  },
+  {
+    "id": "dr-academy",
+    "name": "Dr.Academy",
+    "category": "instruction-following-chat",
+    "subcategory": "chat-quality",
+    "level": "university",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "ACL 2024 educational benchmark evaluating how effectively large language models formulate pedagogical questions for learners.",
+    "org": "Fudan University, University of Michigan, Beijing Institute of Technology",
+    "released": "2024-08",
+    "links": {
+      "paper": "https://aclanthology.org/2024.acl-long.173/"
+    },
+    "access": "public",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://aclanthology.org/2024.acl-long.173/"
+    ],
+    "added": "2026-12-11",
+    "note": "Among 11 published entries in the Almanac, GPT-4 (snapshot unspecified) had the highest overall score (85.9). On “Interdisciplinary Domain”, Claude 2 scored 91.2 and GPT-4 (snapshot unspecified) scored 89.5."
   },
   {
     "id": "dr-spider",
@@ -102560,7 +102527,7 @@
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
-    "edi": 135.8,
+    "edi": 135.71,
     "epoch": {
       "epoch_name": "DTBench",
       "random": 40,
@@ -105359,7 +105326,7 @@
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
-    "edi": 162.96,
+    "edi": 163.14,
     "epoch": {
       "epoch_name": "EBR-bench",
       "random": 0,
@@ -110335,6 +110302,37 @@
       "https://huggingface.co/datasets/HLSv/ELV-Halluc"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "elyza-tasks-100",
+    "name": "ELYZA Tasks 100",
+    "category": "multilingual",
+    "subcategory": "multilingual-chat",
+    "level": "everyday",
+    "scoring": "expert-graded",
+    "format": "open-ended",
+    "description": "Models follow complex instructions in Japanese. Evaluators use a separate rubric for each of the 100 tasks and give scores on a five-point scale.",
+    "org": "ELYZA",
+    "links": {
+      "site": "https://note.com/elyza/n/na405acaca130",
+      "dataset": "https://huggingface.co/datasets/elyza/ELYZA-tasks-100"
+    },
+    "access": "public",
+    "note": "The original evaluation averaged ratings from three people who could not see the model names. Third Intelligence used GLM-5.3-Flash.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://note.com/elyza/n/na405acaca130",
+      "https://huggingface.co/third-intelligence/edama-petit-0.1-31b-a3b",
+      "https://third-intelligence.com/ja/posts/edama-petit-0-1-31b-a3b-release"
+    ],
+    "added": "2026-12-21",
+    "released": "2023-08",
+    "aliases": [
+      "ELYZA-tasks-100"
+    ],
+    "metric": "Mean rating out of 5"
   },
   {
     "id": "emailbench",
@@ -120235,7 +120233,7 @@
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
-    "edi": 163.18,
+    "edi": 162.72,
     "epoch": {
       "epoch_name": "ExploitBench",
       "random": 0,
@@ -120957,6 +120955,46 @@
       "https://github.com/VelikayaScarlet/F2Bench"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "f2wtq",
+    "name": "F2WTQ",
+    "category": "knowledge-qa",
+    "subcategory": "knowledge-reading",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "A model answers a question about a Wikipedia table in a complete sentence. The authors expanded 4,344 short answers from WikiTableQuestions and revised questions that read unnaturally.",
+    "org": "Yale University, Technical University of Munich and Allen Institute for AI",
+    "released": "2023-10-20",
+    "links": {
+      "paper": "https://aclanthology.org/2023.emnlp-industry.17/",
+      "repo": "https://github.com/yale-nlp/LLM-T2T",
+      "dataset": "https://github.com/yale-nlp/LLM-T2T/tree/main/data/F2WTQ",
+      "leaderboard": "https://aclanthology.org/2023.emnlp-industry.17.pdf#page=15"
+    },
+    "access": "unknown",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Answer accuracy",
+    "confidence": "verified",
+    "evidence": [
+      "https://aclanthology.org/2023.emnlp-industry.17.pdf#page=2",
+      "https://aclanthology.org/2023.emnlp-industry.17.pdf#page=3",
+      "https://aclanthology.org/2023.emnlp-industry.17.pdf#page=4",
+      "https://aclanthology.org/2023.emnlp-industry.17.pdf#page=12",
+      "https://github.com/yale-nlp/LLM-T2T/blob/main/utils/constants.py",
+      "https://arxiv.org/abs/2305.14987",
+      "https://api.openalex.org/works/https://doi.org/10.18653/v1/2023.emnlp-industry.17",
+      "https://aclanthology.org/2023.emnlp-industry.17.pdf#page=15",
+      "https://github.com/yale-nlp/LLM-T2T/tree/main/output/F2WTQ",
+      "https://github.com/yale-nlp/LLM-T2T/commit/e39c11a568397cc28bd27b510a6b4969ad87a28d",
+      "https://aclanthology.org/2023.emnlp-industry.17/",
+      "https://github.com/yale-nlp/LLM-T2T",
+      "https://github.com/yale-nlp/LLM-T2T/tree/main/data/F2WTQ"
+    ],
+    "note": "The authors report nine metrics for 11 models. Their generation script defaults to 500 examples with expanded answers. The larger file includes all 4,344 original questions and short answers. The paper does not give the sample size for each result in Table 8.",
+    "added": "2026-12-21"
   },
   {
     "id": "fabricbench",
@@ -125553,7 +125591,7 @@
     "unit": "%",
     "better": "higher",
     "confidence": "likely",
-    "edi": 133.59,
+    "edi": 133.49,
     "epoch": {
       "epoch_name": "Fiction.LiveBench",
       "random": 0,
@@ -133993,7 +134031,7 @@
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
-    "edi": 163.67,
+    "edi": 163.59,
     "epoch": {
       "epoch_name": "FrontierCode",
       "random": 0,
@@ -134401,7 +134439,7 @@
     "unit": "%",
     "better": "higher",
     "confidence": "likely",
-    "edi": 150.69,
+    "edi": 149.76,
     "epoch": {
       "epoch_name": "FrontierMath-2025-02-28-Private",
       "random": 0,
@@ -134489,7 +134527,7 @@
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
-    "edi": 158.8,
+    "edi": 155.61,
     "epoch": {
       "epoch_name": "FrontierMath-Tier-4-2025-07-01-Private",
       "random": 0,
@@ -134530,7 +134568,7 @@
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
-    "edi": 158.6,
+    "edi": 158.49,
     "epoch": {
       "epoch_name": "FrontierMath-Tier-4-v2-Private",
       "random": 0,
@@ -134571,7 +134609,7 @@
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
-    "edi": 150.75,
+    "edi": 150.52,
     "epoch": {
       "epoch_name": "FrontierMath-Tiers-1-3-v2-Private",
       "random": 0,
@@ -134979,7 +135017,7 @@
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
-    "edi": 165.32,
+    "edi": 165.25,
     "epoch": {
       "epoch_name": "FrontierSWE",
       "random": 0,
@@ -135777,7 +135815,7 @@
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
-    "edi": 165.7,
+    "edi": 165.61,
     "epoch": {
       "epoch_name": "Furniture Assembly",
       "random": 30,
@@ -139085,7 +139123,7 @@
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
-    "edi": 154.7,
+    "edi": 154.28,
     "epoch": {
       "epoch_name": "GDPval",
       "random": 0,
@@ -141061,7 +141099,7 @@
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
-    "edi": 119.27,
+    "edi": 119.58,
     "epoch": {
       "epoch_name": "GeoBench",
       "random": 0,
@@ -144759,7 +144797,7 @@
         "kind": "metric"
       }
     ],
-    "edi": 133.99,
+    "edi": 133.82,
     "epoch": {
       "epoch_name": "GPQA diamond",
       "random": 25,
@@ -147807,7 +147845,7 @@
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
-    "edi": 94.23,
+    "edi": 93.11,
     "epoch": {
       "epoch_name": "GSM8K",
       "random": 0,
@@ -147981,7 +148019,7 @@
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
-    "edi": 159.72,
+    "edi": 159.39,
     "epoch": {
       "epoch_name": "GSO-Bench",
       "random": 0,
@@ -154185,7 +154223,7 @@
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
-    "edi": 62.45,
+    "edi": 60.19,
     "epoch": {
       "epoch_name": "HellaSwag",
       "random": 25,
@@ -187025,7 +187063,7 @@
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
-    "edi": 42.94,
+    "edi": 38.31,
     "epoch": {
       "epoch_name": "LAMBADA",
       "random": 0,
@@ -197774,7 +197812,7 @@
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
-    "edi": 152.18,
+    "edi": 152,
     "epoch": {
       "epoch_name": "LMCA",
       "random": 0,
@@ -203476,61 +203514,6 @@
     "added": "2026-12-10"
   },
   {
-    "id": "motion-80",
-    "name": "Motion-80",
-    "category": "multimodal-vision",
-    "subcategory": "vision-spatial",
-    "level": "school",
-    "scoring": "verified",
-    "format": "prediction",
-    "description": "Models reconstruct animated objects from video. Motion-80 holds out 64 short and 16 long sequences from Objaverse. The long sequences exceed 128 frames.",
-    "org": "Westlake University, HUST and Hillbot",
-    "links": {
-      "paper": "https://arxiv.org/abs/2601.14253",
-      "repo": "https://github.com/Inception3D/Motion324",
-      "dataset": "https://huggingface.co/datasets/River-Chen/Motion324"
-    },
-    "access": "public",
-    "note": "The original paper scores short and long sequences separately. ActionMeshV2 selects sequences with at least 16 frames and uses at most 256 frames.",
-    "unit": "score",
-    "better": "lower",
-    "confidence": "verified",
-    "evidence": [
-      "https://arxiv.org/html/2601.14253#S4.SS2",
-      "https://raw.githubusercontent.com/Inception3D/Motion324/HEAD/README.md",
-      "https://arxiv.org/html/2612.29558v1#A1.T6"
-    ],
-    "added": "2026-12-21",
-    "released": "2026-01",
-    "aliases": [
-      "Motion80"
-    ],
-    "metric": "Chamfer distance after first-frame alignment",
-    "measures": [
-      {
-        "id": "cd-4d-triposg-16-256",
-        "name": "CD-4D with TripoSG, 16 to 256 frames",
-        "kind": "metric",
-        "unit": "score",
-        "better": "lower"
-      },
-      {
-        "id": "cd-4d-h3d-2-0-16-256",
-        "name": "CD-4D with H3D-2.0, 16 to 256 frames",
-        "kind": "metric",
-        "unit": "score",
-        "better": "lower"
-      },
-      {
-        "id": "cd-4d-h3d-2-1-16-256",
-        "name": "CD-4D with H3D-2.1, 16 to 256 frames",
-        "kind": "metric",
-        "unit": "score",
-        "better": "lower"
-      }
-    ]
-  },
-  {
     "id": "m3av-speech-recognition",
     "name": "M³AV Speech Recognition",
     "aliases": [
@@ -208386,7 +208369,7 @@
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
-    "edi": 126.17,
+    "edi": 126.25,
     "epoch": {
       "epoch_name": "MATH level 5",
       "random": 0,
@@ -210333,7 +210316,7 @@
       "runs": "external",
       "in_eci": true
     },
-    "edi": 177.03
+    "edi": 175.56
   },
   {
     "id": "mazeeval",
@@ -220835,7 +220818,7 @@
     "unit": "minutes",
     "better": "higher",
     "confidence": "verified",
-    "edi": 136.02,
+    "edi": 136.1,
     "epoch": {
       "epoch_name": "METR Time Horizons",
       "runs": "external",
@@ -225175,44 +225158,6 @@
     "added": "2026-11-20"
   },
   {
-    "id": "miragebench",
-    "name": "PMOI Bench",
-    "aliases": [
-      "MirageBench",
-      "Mirage Bench",
-      "Personalization Memory Over-Inference Benchmark"
-    ],
-    "category": "factuality-hallucination",
-    "subcategory": "factuality-grounding",
-    "level": "everyday",
-    "scoring": "model-judged",
-    "format": "open-ended",
-    "description": "Models personalize six kinds of responses from three disclosed facts about each of 150 personas. A model judge classifies claims by evidential support. The primary over-inference rate counts stereotyped and fabricated claims.",
-    "org": "Tencent LIGHTSPEED and Hong Kong University of Science and Technology",
-    "released": "2026-08",
-    "links": {
-      "paper": "https://arxiv.org/abs/2608.04570",
-      "site": "https://ysunbp.github.io/pmoi/index.html",
-      "repo": "https://github.com/Tencent/PMOI-Bench",
-      "dataset": "https://huggingface.co/datasets/tencent/PMOI-Bench"
-    },
-    "access": "public+restricted-inputs",
-    "note": "The authors first called this test MirageBench. The paper uses 150 profiles. The public release contains 80 and omits 70 adapted from PersonaMem-v2. One model judges claims. People checked 400 of them.",
-    "unit": "%",
-    "better": "lower",
-    "confidence": "verified",
-    "evidence": [
-      "https://arxiv.org/html/2608.04570",
-      "https://huggingface.co/api/papers/2608.04570",
-      "https://arxiv.org/html/2608.04570v3#Sx5.T1",
-      "https://ysunbp.github.io/pmoi/index.html",
-      "https://github.com/Tencent/PMOI-Bench",
-      "https://huggingface.co/datasets/tencent/PMOI-Bench#dataset-contents"
-    ],
-    "added": "2026-11-15",
-    "metric": "Over-inference rate"
-  },
-  {
     "id": "miragebench-causal",
     "name": "MirageBench (causal discovery)",
     "category": "science-reasoning",
@@ -225572,7 +225517,7 @@
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
-    "edi": 159.86,
+    "edi": 159.89,
     "epoch": {
       "epoch_name": "MirrorCode",
       "random": 0,
@@ -231327,7 +231272,7 @@
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
-    "edi": 102.58,
+    "edi": 101.47,
     "epoch": {
       "epoch_name": "MMLU",
       "random": 25,
@@ -237156,6 +237101,61 @@
       "https://github.com/gitwzl/MOTBench"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "motion-80",
+    "name": "Motion-80",
+    "category": "multimodal-vision",
+    "subcategory": "vision-spatial",
+    "level": "school",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Models reconstruct animated objects from video. Motion-80 holds out 64 short and 16 long sequences from Objaverse. The long sequences exceed 128 frames.",
+    "org": "Westlake University, HUST and Hillbot",
+    "links": {
+      "paper": "https://arxiv.org/abs/2601.14253",
+      "repo": "https://github.com/Inception3D/Motion324",
+      "dataset": "https://huggingface.co/datasets/River-Chen/Motion324"
+    },
+    "access": "public",
+    "note": "The original paper scores short and long sequences separately. ActionMeshV2 selects sequences with at least 16 frames and uses at most 256 frames.",
+    "unit": "score",
+    "better": "lower",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2601.14253#S4.SS2",
+      "https://raw.githubusercontent.com/Inception3D/Motion324/HEAD/README.md",
+      "https://arxiv.org/html/2612.29558v1#A1.T6"
+    ],
+    "added": "2026-12-21",
+    "released": "2026-01",
+    "aliases": [
+      "Motion80"
+    ],
+    "metric": "Chamfer distance after first-frame alignment",
+    "measures": [
+      {
+        "id": "cd-4d-triposg-16-256",
+        "name": "CD-4D with TripoSG, 16 to 256 frames",
+        "kind": "metric",
+        "unit": "score",
+        "better": "lower"
+      },
+      {
+        "id": "cd-4d-h3d-2-0-16-256",
+        "name": "CD-4D with H3D-2.0, 16 to 256 frames",
+        "kind": "metric",
+        "unit": "score",
+        "better": "lower"
+      },
+      {
+        "id": "cd-4d-h3d-2-1-16-256",
+        "name": "CD-4D with H3D-2.1, 16 to 256 frames",
+        "kind": "metric",
+        "unit": "score",
+        "better": "lower"
+      }
+    ]
   },
   {
     "id": "motionbench",
@@ -245894,7 +245894,7 @@
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
-    "edi": 163.54,
+    "edi": 162.93,
     "epoch": {
       "epoch_name": "Mystery Game Puzzles",
       "random": 9.22,
@@ -261280,7 +261280,7 @@
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
-    "edi": 93.28,
+    "edi": 92.08,
     "epoch": {
       "epoch_name": "OpenBookQA",
       "random": 25,
@@ -265445,7 +265445,7 @@
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
-    "edi": 146.67,
+    "edi": 146.4,
     "epoch": {
       "epoch_name": "OSWorld",
       "random": 0,
@@ -265495,7 +265495,7 @@
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
-    "edi": 169.48,
+    "edi": 167.64,
     "epoch": {
       "epoch_name": "OSWorld 2.0",
       "random": 0,
@@ -265877,7 +265877,7 @@
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
-    "edi": 137.25,
+    "edi": 137.19,
     "epoch": {
       "epoch_name": "OTIS Mock AIME 2024-2025",
       "random": 0.1,
@@ -276680,7 +276680,7 @@
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
-    "edi": 60.88,
+    "edi": 58.51,
     "epoch": {
       "epoch_name": "PIQA",
       "random": 50,
@@ -278603,6 +278603,44 @@
       "https://github.com/xiaoman-zhang/PMC-VQA",
       "https://huggingface.co/datasets/xmcmic/PMC-VQA"
     ]
+  },
+  {
+    "id": "miragebench",
+    "name": "PMOI Bench",
+    "aliases": [
+      "MirageBench",
+      "Mirage Bench",
+      "Personalization Memory Over-Inference Benchmark"
+    ],
+    "category": "factuality-hallucination",
+    "subcategory": "factuality-grounding",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Models personalize six kinds of responses from three disclosed facts about each of 150 personas. A model judge classifies claims by evidential support. The primary over-inference rate counts stereotyped and fabricated claims.",
+    "org": "Tencent LIGHTSPEED and Hong Kong University of Science and Technology",
+    "released": "2026-08",
+    "links": {
+      "paper": "https://arxiv.org/abs/2608.04570",
+      "site": "https://ysunbp.github.io/pmoi/index.html",
+      "repo": "https://github.com/Tencent/PMOI-Bench",
+      "dataset": "https://huggingface.co/datasets/tencent/PMOI-Bench"
+    },
+    "access": "public+restricted-inputs",
+    "note": "The authors first called this test MirageBench. The paper uses 150 profiles. The public release contains 80 and omits 70 adapted from PersonaMem-v2. One model judges claims. People checked 400 of them.",
+    "unit": "%",
+    "better": "lower",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2608.04570",
+      "https://huggingface.co/api/papers/2608.04570",
+      "https://arxiv.org/html/2608.04570v3#Sx5.T1",
+      "https://ysunbp.github.io/pmoi/index.html",
+      "https://github.com/Tencent/PMOI-Bench",
+      "https://huggingface.co/datasets/tencent/PMOI-Bench#dataset-contents"
+    ],
+    "added": "2026-11-15",
+    "metric": "Over-inference rate"
   },
   {
     "id": "pmpp-eval",
@@ -285219,7 +285257,7 @@
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
-    "edi": 156.41,
+    "edi": 156.24,
     "epoch": {
       "epoch_name": "ProofBench",
       "random": 0,
@@ -299272,7 +299310,7 @@
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
-    "edi": 177.48,
+    "edi": 177.07,
     "epoch": {
       "epoch_name": "Remote Labor Index",
       "random": 0,
@@ -302385,44 +302423,6 @@
       "https://openreview.net/forum?id=aPBBkHDK4W"
     ],
     "added": "2026-11-01"
-  },
-  {
-    "id": "risc-v-64-core-design-openai",
-    "name": "64-bit RISC-V core design",
-    "aliases": [
-      "OpenAI RISC-V CPU core design (64-bit)"
-    ],
-    "category": "engineering-design",
-    "subcategory": "engineering-electronics",
-    "scoring": "verified",
-    "format": "agent-task",
-    "description": "OpenAI compares three models on 64-bit processor design. It reports estimated throughput relative to a reference core and the share of GPT-Ada designs that passed.",
-    "links": {
-      "site": "https://openai.com/index/voyager/#chip-design"
-    },
-    "access": "private",
-    "note": "OpenAI averages estimated throughput over passing designs. It averages weighted tokens across all attempts with usage data. The 90% pass rate applies to GPT-Ada at maximum reasoning effort.",
-    "unit": "speedup",
-    "metric": "Throughput vs. reference (×)",
-    "confidence": "verified",
-    "evidence": [
-      "https://openai.com/index/voyager/",
-      "https://openai.com/index/voyager/#chip-throughput"
-    ],
-    "measures": [
-      {
-        "id": "pass-rate",
-        "name": "Designs meeting all three criteria",
-        "kind": "metric",
-        "unit": "%",
-        "better": "higher"
-      }
-    ],
-    "level": "expert",
-    "org": "OpenAI",
-    "released": "2026-12-21",
-    "added": "2026-12-21",
-    "better": "higher"
   },
   {
     "id": "rise",
@@ -325072,7 +325072,7 @@
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
-    "edi": 152.36,
+    "edi": 152.12,
     "epoch": {
       "epoch_name": "SimpleBench",
       "random": 16.67,
@@ -325201,7 +325201,7 @@
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
-    "edi": 158.15,
+    "edi": 158.63,
     "epoch": {
       "epoch_name": "SimpleQA Verified",
       "random": 0,
@@ -335616,7 +335616,7 @@
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
-    "edi": 173.39,
+    "edi": 173.17,
     "epoch": {
       "epoch_name": "SpireClimb",
       "random": 0,
@@ -344598,7 +344598,7 @@
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
-    "edi": 150.91,
+    "edi": 150.63,
     "epoch": {
       "epoch_name": "Surface Evolver Bench",
       "random": 0,
@@ -355850,7 +355850,7 @@
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
-    "edi": 149.4,
+    "edi": 149.1,
     "epoch": {
       "epoch_name": "Terminal Bench",
       "random": 0,
@@ -359256,7 +359256,7 @@
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
-    "edi": 146.02,
+    "edi": 146.04,
     "epoch": {
       "epoch_name": "The Agent Company",
       "random": 0,
@@ -366041,7 +366041,7 @@
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
-    "edi": 49.3,
+    "edi": 45.74,
     "epoch": {
       "epoch_name": "TriviaQA",
       "random": 0,
@@ -391355,7 +391355,7 @@
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
-    "edi": 153.01,
+    "edi": 151.99,
     "epoch": {
       "epoch_name": "VPCT",
       "random": 33.33,
@@ -395758,7 +395758,7 @@
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
-    "edi": 145.53,
+    "edi": 145.37,
     "epoch": {
       "epoch_name": "WeirdML",
       "random": 0,
@@ -395844,7 +395844,7 @@
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
-    "edi": 167.63,
+    "edi": 167.57,
     "epoch": {
       "epoch_name": "WeirdML v3",
       "random": 0,
@@ -398559,7 +398559,7 @@
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
-    "edi": 102.59,
+    "edi": 101.67,
     "epoch": {
       "epoch_name": "Winogrande",
       "random": 50,
