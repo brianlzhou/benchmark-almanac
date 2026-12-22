@@ -4,6 +4,15 @@ import { bestPublishedEntries, boardRanks, publishedKey, sharedLead } from '../.
 
 const board = (...scores: number[]) => scores.map(value => ({ value }));
 
+test('only an official PhAIL view shows its published rank ranges, even after filtering', () => {
+  const rows = [84, 82, 63].map((value, i) => ({ benchmark: 'phail-droid-everyday', source: 'leaderboard',
+    value, metrics: i === 2 ? { rankLow: 3, rankHigh: 3 } : { rankLow: 1, rankHigh: 2 } }));
+  assert.deepEqual(boardRanks(rows), ['1–2', '1–2', 3]);
+  assert.deepEqual(boardRanks(rows.slice(1)), ['1–2', 3]);
+  assert.deepEqual(boardRanks(rows.map(r => ({ ...r, benchmark: 'robolab' }))), [1, 2, 3]);
+  assert.deepEqual(boardRanks([...rows, { ...rows[2], source: 'card', value: 60 }]), [1, 2, 3, 4]);
+});
+
 test('published entries keep the best complete run per label, including unlisted systems and tied runs', () => {
   const rows = [
     { name: 'A', value: 3, cost: 1 },

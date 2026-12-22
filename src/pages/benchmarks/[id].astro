@@ -5,6 +5,8 @@ import { qlink } from '../../lib/qlink.ts';
 import Base from '../../layouts/Base.astro';
 import { editionName } from '../../lib/version-label.ts';
 import VersionMenu from '../../components/VersionMenu.astro';
+import PhailBoards from '../../components/PhailBoards.astro';
+import { phailBoards } from '../../lib/phail.ts';
 import ScoreChart from '../../components/ScoreChart.astro';
 import BarBoard from '../../components/BarBoard.astro';
 import Columns from '../../components/Columns.astro';
@@ -86,6 +88,7 @@ setAsOf(AS_OF);
 const { id } = Astro.params;
 const s = benchSummary(id!);
 const b = s.b;
+const isPhail = Object.hasOwn(phailBoards, b.id);
 const taskTables = measureTablesFor(b.id);
 const separateTasks = (suiteScores.get(b.id) ?? []).flatMap((key) => {
   const task = benchById.get(key);
@@ -131,6 +134,8 @@ const chartNum = (v: number, unit?: string) => {
 const openIssues = unresolved(issues).length;
 // What the official board says about each entry, beyond its score. A column shows only when some entry has it.
 const infoRows = s.shownSource === 'leaderboard' ? s.shown : [];
+const showPolicyStats = isPhail && infoRows.some(x => x.metrics?.speed !== undefined);
+const showSetting = !showPolicyStats || infoRows.some(x => x.setting || x.harness);
 const runOf = (x: Score) => x.info?.run ?? (!x.model && !x.info?.reportedRelease ? (x.date ?? undefined) : undefined);
 const hasBy = infoRows.some((x) => x.info?.submitter);
 const hasAgentBy = infoRows.some((x) => x.info?.agentOrg);
@@ -142,6 +147,7 @@ const verifiedOf = (x: Score) => (x.info?.verified && verifiedMeans ? `Verified:
 const round1 = (v: number) => String(Math.round(v * 10) / 10);
 // the board's interval: "±2.1" when it is even around the score, otherwise its two ends
 const pmOf = (x: Score) => {
+  if (isPhail && x.metrics?.scoreMargin !== undefined) return `±${round1(x.metrics.scoreMargin)}`;
   const lo = x.info?.low;
   const hi = x.info?.high;
   if (lo === undefined || hi === undefined || hi <= lo) return undefined;
@@ -150,6 +156,7 @@ const pmOf = (x: Score) => {
 };
 // what the board's interval is, when we know: "95% confidence interval, bootstrap over battles"
 const intervalWords = (() => {
+  if (isPhail) return '95% range';
   const name = intervalName(b.id);
   const m = INTERVALS[b.id]?.method;
   return name ? `${name.replace(/^./, (c) => c.toUpperCase())}${m ? `, ${m}` : ''}` : 'Interval';
@@ -157,6 +164,7 @@ const intervalWords = (() => {
 // the score column's heading names the interval when the board shows one: "± 95% CI", "± CI", "± 1 SE"
 const pmShort = (() => {
   if (!infoRows.some((x) => pmOf(x))) return '';
+  if (isPhail) return '± half the 95% range';
   const i = INTERVALS[b.id];
   if (!i) return '±';
   if (i.kind === 'standard error') return '± 1 SE';
@@ -516,7 +524,9 @@ const cite = {
             <span class:list={['mast-lead', everyTie ? 'ent-models' : 'ent-not-same']}>
               <ModelName id={s.best.model} system={dedicatedHarness ? s.best.system : undefined} harness={dedicatedHarness ? s.best.harness : undefined} benchmark={b.id} size={18} />
               <b class="num">{fmt(s.best.value, unit)}</b>
-              {otherAhead ? <span class="muted">{dedicatedHarness ? 'best in its maker’s or a standard harness' : otherAhead.system ? 'leads as a model on its own' : 'leads the models we track'}</span> : dedicatedHarness ? <span class="muted">tops its leaderboard</span> : since && !productOnly && <span class="muted">leads since {longMonthYear(since)}</span>}
+              {isPhail && s.best.metrics?.rankLow && s.best.metrics?.rankHigh ? (
+                <span class="muted">PhAIL rank {s.best.metrics.rankLow}{s.best.metrics.rankHigh !== s.best.metrics.rankLow && `–${s.best.metrics.rankHigh}`}</span>
+              ) : otherAhead ? <span class="muted">{dedicatedHarness ? 'best in its maker’s or a standard harness' : otherAhead.system ? 'leads as a model on its own' : 'leads the models we track'}</span> : dedicatedHarness ? <span class="muted">tops its leaderboard</span> : since && !productOnly && <span class="muted">leads since {longMonthYear(since)}</span>}
             </span>
           )}
           {sameTie && <span class="mast-lead ent-same">{sameTie}</span>}
@@ -580,6 +590,7 @@ const cite = {
           </a>
         )}
       </div>
+      {isPhail && <PhailBoards current={b.id} />}
       <div class="intro">
         <div class="prose">
           {
@@ -822,7 +833,7 @@ const cite = {
                 )}
                 {s.lastAdded && (
                   <div>
-                    <dt>Last model added</dt>
+                    <dt>{isPhail && s.lastAdded.source === 'leaderboard' ? 'Newest model release' : 'Last model added'}</dt>
                     <dd title={modelById.get(s.lastAdded.model)?.name ?? s.lastAdded.model}>{longMonthYear(s.lastAdded.date)}</dd>
                   </div>
                 )}
@@ -1132,12 +1143,21 @@ const cite = {
                 <div class={`ent-${v.key}`}>
                   <table class="t" data-sort>
                     <thead>
-                      <tr><th>#</th><th>{v.what === 'entries' ? 'Entry' : 'Model'}</th><th class="r" title={pmShort ? intervalWords : undefined}>Score{pmShort && <span class="muted pm-h"> {pmShort}</span>}</th><th>Setting</th>{hasBy && <th>Submitted by</th>}{hasAgentBy && <th>Agent by</th>}<th>{hasReportedRelease ? 'Catalog release' : hasRun ? 'Released' : 'Date'}</th>{hasReportedRelease && <th>Release per board</th>}{hasRun && <th>Run on</th>}{hasLink && <th>Link</th>}<th>Source</th></tr>
+                      <tr>
+                        <th>{showPolicyStats ? 'Rank' : '#'}</th>
+                        <th>{v.what === 'entries' ? 'Entry' : 'Model'}</th>
+                        <th class="r" title={pmShort ? intervalWords : undefined}>{showPolicyStats ? 'Reliability' : 'Score'}{pmShort && <span class="muted pm-h"> {pmShort}</span>}</th>
+                        {showPolicyStats && <><th class="r">Speed ({boardChart?.x.unit})</th><th class="r">Runs</th></>}
+                        {showSetting && <th>Setting</th>}
+                        {hasBy && <th>Submitted by</th>}{hasAgentBy && <th>Agent by</th>}
+                        <th>{hasReportedRelease ? 'Catalog release' : hasRun || showPolicyStats ? 'Released' : 'Date'}</th>
+                        {hasReportedRelease && <th>Release per board</th>}{hasRun && <th>Run on</th>}{hasLink && <th>Link</th>}<th>Source</th>
+                      </tr>
                     </thead>
                     <tbody>
                       {v.scores.map((x, i) => (
                         <tr {...frontierAttrs(x.model)}>
-                          <td class="rank">{v.ranks[i]}</td>
+                          <td class="rank nowrap">{v.ranks[i]}</td>
                           <td>
                             <ModelName id={x.model} name={x.name} system={x.system} product={x.product} harness={x.harness} models={x.info?.models} verified={verifiedOf(x)} kaggleCompetition={isKaggle} benchmark={b.id} />
                             {aboutOf(x) && <span class="muted about"> {aboutOf(x)}</span>}
@@ -1146,7 +1166,16 @@ const cite = {
                             {fmt(x.value, unit)}
                             {pmOf(x) && <span class="pm muted"> {pmOf(x)}</span>}
                           </td>
-                          <td class="muted">
+                          {showPolicyStats && (
+                            <>
+                              <td class="r nowrap" data-v={x.metrics?.speed} title="Speed ± half the 95% range">
+                                {x.metrics?.speed}
+                                {x.metrics?.speedMargin !== undefined && <span class="pm muted"> ±{x.metrics.speedMargin}</span>}
+                              </td>
+                              <td class="r">{x.info?.trials}</td>
+                            </>
+                          )}
+                          {showSetting && <td class="muted">
                             {(() => {
                               const setVal = x.setting && x.setting !== 'unknown' ? x.setting : null;
                               const hVal = !x.system && x.harness && x.harness !== 'unknown' ? x.harness : null;
@@ -1157,7 +1186,7 @@ const cite = {
                                 </>
                               );
                             })()}
-                          </td>
+                          </td>}
                           {hasBy && <td class="muted">{x.info?.submitter ?? ''}</td>}
                           {hasAgentBy && <td class="muted">{x.info?.agentOrg ?? ''}</td>}
                           <td class="muted num nowrap">{(hasRun || hasReportedRelease) && !x.model ? '' : hasReportedRelease ? x.date : monthYear(x.date)}</td>

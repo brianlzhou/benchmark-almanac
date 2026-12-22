@@ -164,6 +164,16 @@ test('the two mixed RRC boards credit their historical paper tables separately',
   }
 });
 
+test('PhAIL keeps its public pages and skips chart and replay API requests', async (t) => {
+  const net = t.mock.method(globalThis, 'fetch', () => { throw new Error('unexpected request'); });
+  assert.ok(!pausedURL('https://phail.ai/benchmark/robolab?thinking=free'));
+  assert.ok(!pausedURL('https://phail.ai/model/NVIDIA%20GR00T'));
+  assert.ok(!pausedURL('https://phail.ai.example.org/api/'));
+  assert.ok(pausedURL('https://PHAIL.AI.:443/api/episode/1'));
+  await assert.rejects(fetchText('https://phail.ai/api/benchmark/droid/charts'), /paused/);
+  assert.equal(net.mock.callCount(), 0);
+});
+
 test('RoboColosseum pauses both API tracks and keeps the public landing page', async (t) => {
   const net = t.mock.method(globalThis, 'fetch', () => { throw new Error('unexpected request'); });
   assert.ok(!pausedURL(robocolosseum.url));

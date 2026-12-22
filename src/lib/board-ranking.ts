@@ -1,5 +1,6 @@
 import { boardScore } from './format.ts';
 import { sharedRanks } from './score-eligibility.ts';
+import { phailBoards } from './phail.ts';
 
 type Row = { value: number };
 
@@ -33,6 +34,15 @@ export function sharedLead(rows: readonly Row[], unit: string, what: 'models' | 
   return `${n} ${what} share the top score of ${boardScore(rows[0].value, unit)}`;
 }
 
-export function boardRanks(rows: readonly Row[]) {
-  return sharedRanks(rows.map(row => row.value));
+// PhAIL reports the full range of ranks the measurements support. The range
+// applies to the official board, including policies without a catalog record.
+export function boardRanks(rows: readonly (Row & { benchmark?: string; source?: string; metrics?: Record<string, number> })[]) {
+  const ranks = sharedRanks(rows.map(row => row.value));
+  const id = rows[0]?.benchmark;
+  if (!id || !Object.hasOwn(phailBoards, id) || !rows.every(r => r.benchmark === id && r.source === 'leaderboard')) return ranks;
+  return rows.map(({ metrics }, i) => {
+    const lo = metrics?.rankLow, hi = metrics?.rankHigh;
+    if (!lo || !hi || !Number.isInteger(lo) || !Number.isInteger(hi) || lo < 1 || hi < lo) return ranks[i];
+    return lo === hi ? lo : `${lo}–${hi}`;
+  });
 }

@@ -628905,25 +628905,54 @@
       }
     },
     "phail": {
-      "url": "https://phail.ai/",
-      "feed": "https://phail.ai/ (home page Pick and Place ranked list)",
-      "terms": "Server-rendered public page and JSON chart endpoints on phail.ai, whose robots.txt allows public access and publishes no separate terms.",
+      "url": "https://phail.ai/benchmark/pick-and-place-droid-v1.0",
+      "feed": "https://phail.ai/benchmark/pick-and-place-droid-v1.0",
+      "terms": "Public PhAIL benchmark, model and home pages. The reader skips the API excluded in robots.txt.",
       "retrieved": "2026-12-22",
       "rows": 3,
       "unmatched": [
         "ACT"
-      ]
+      ],
+      "chart": {
+        "title": "Reliability vs. speed at 120 seconds",
+        "x": {
+          "key": "speed",
+          "label": "Speed",
+          "unit": "items/min",
+          "better": "higher"
+        },
+        "y": {
+          "key": "score",
+          "label": "Reliability",
+          "unit": "%",
+          "better": "higher"
+        },
+        "note": "Speed counts only successful completions within the time limit."
+      },
+      "stats": {
+        "episodes": {
+          "name": "Episodes",
+          "unit": "count"
+        },
+        "scoreMargin": {
+          "name": "Reliability ± (points)",
+          "unit": "score",
+          "note": "Half the 95% range published by PhAIL."
+        },
+        "speedMargin": {
+          "name": "Speed ± (items/min)",
+          "unit": "score",
+          "note": "Half the 95% range published by PhAIL."
+        }
+      }
     },
     "phail-droid-everyday": {
       "url": "https://phail.ai/benchmark/droid",
-      "feed": "https://phail.ai/api/benchmark/droid/charts",
-      "terms": "Server-rendered public page and JSON chart endpoints on phail.ai, whose robots.txt allows public access and publishes no separate terms.",
+      "feed": "https://phail.ai/benchmark/droid",
+      "terms": "Public PhAIL benchmark, model and home pages. The reader skips the API excluded in robots.txt.",
       "retrieved": "2026-12-22",
-      "rows": 12,
-      "unmatched": [
-        "FLUX-mimic-x",
-        "Spirit v1.6"
-      ],
+      "rows": 14,
+      "unmatched": [],
       "chart": {
         "title": "Reliability vs. speed at 240 seconds",
         "x": {
@@ -628937,12 +628966,131 @@
           "label": "Reliability",
           "unit": "%",
           "better": "higher"
-        }
+        },
+        "note": "Speed counts only successful completions within the time limit."
       },
       "stats": {
         "episodes": {
           "name": "Episodes",
           "unit": "count"
+        },
+        "scoreMargin": {
+          "name": "Reliability ± (points)",
+          "unit": "score",
+          "note": "Half the 95% range published by PhAIL."
+        },
+        "speedMargin": {
+          "name": "Speed ± (tasks/min)",
+          "unit": "score",
+          "note": "Half the 95% range published by PhAIL."
+        }
+      }
+    },
+    "phail-molmospaces": {
+      "url": "https://phail.ai/benchmark/molmospaces",
+      "feed": "https://phail.ai/benchmark/molmospaces",
+      "terms": "Public PhAIL benchmark, model and home pages. The reader skips the API excluded in robots.txt.",
+      "retrieved": "2026-12-22",
+      "rows": 9,
+      "unmatched": [
+        "GR00T"
+      ],
+      "chart": {
+        "title": "Reliability vs. speed at 46 simulated seconds",
+        "x": {
+          "key": "speed",
+          "label": "Speed",
+          "unit": "tasks/min",
+          "better": "higher"
+        },
+        "y": {
+          "key": "score",
+          "label": "Reliability",
+          "unit": "%",
+          "better": "higher"
+        },
+        "note": "The simulated clock runs during inference. Speed counts successful tasks per simulated minute."
+      },
+      "stats": {
+        "episodes": {
+          "name": "Episodes",
+          "unit": "count"
+        },
+        "scoreMargin": {
+          "name": "Reliability ± (points)",
+          "unit": "score",
+          "note": "Half the 95% range published by PhAIL."
+        },
+        "speedMargin": {
+          "name": "Speed ± (tasks/min)",
+          "unit": "score",
+          "note": "Half the 95% range published by PhAIL."
+        },
+        "freeScore": {
+          "name": "Reliability · Thinking is free",
+          "unit": "%",
+          "better": "higher",
+          "note": "The simulator pauses during inference. PhAIL shows these results for the policies on its home page."
+        },
+        "freeSpeed": {
+          "name": "Speed · Thinking is free (tasks/min)",
+          "unit": "score",
+          "better": "higher",
+          "note": "The simulator pauses during inference. PhAIL shows these results for the policies on its home page."
+        }
+      }
+    },
+    "phail-robolab": {
+      "url": "https://phail.ai/benchmark/robolab",
+      "feed": "https://phail.ai/benchmark/robolab",
+      "terms": "Public PhAIL benchmark, model and home pages. The reader skips the API excluded in robots.txt.",
+      "retrieved": "2026-12-22",
+      "rows": 9,
+      "unmatched": [
+        "GR00T"
+      ],
+      "chart": {
+        "title": "Reliability vs. speed at 300 simulated seconds",
+        "x": {
+          "key": "speed",
+          "label": "Speed",
+          "unit": "tasks/min",
+          "better": "higher"
+        },
+        "y": {
+          "key": "score",
+          "label": "Reliability",
+          "unit": "%",
+          "better": "higher"
+        },
+        "note": "The simulated clock runs during inference. Speed counts successful tasks per simulated minute."
+      },
+      "stats": {
+        "episodes": {
+          "name": "Episodes",
+          "unit": "count"
+        },
+        "scoreMargin": {
+          "name": "Reliability ± (points)",
+          "unit": "score",
+          "note": "Half the 95% range published by PhAIL."
+        },
+        "speedMargin": {
+          "name": "Speed ± (tasks/min)",
+          "unit": "score",
+          "note": "Half the 95% range published by PhAIL."
+        },
+        "freeScore": {
+          "name": "Reliability · Thinking is free",
+          "unit": "%",
+          "better": "higher",
+          "note": "The simulator pauses during inference. PhAIL shows these results for the policies on its home page."
+        },
+        "freeSpeed": {
+          "name": "Speed · Thinking is free (tasks/min)",
+          "unit": "score",
+          "better": "higher",
+          "note": "The simulator pauses during inference. PhAIL shows these results for the policies on its home page."
         }
       }
     },
@@ -689916,7 +690064,7 @@
       "feed": "https://research.nvidia.com/labs/srl/projects/robolab/leaderboard.html (leaderboard table, SR%)",
       "terms": "Static public page; robots.txt allows it with a search=yes, ai-input=yes content signal, and the page states no further terms.",
       "retrieved": "2026-12-22",
-      "rows": 17,
+      "rows": 18,
       "unmatched": [
         "AMP1",
         "Astranomy Agentic",
@@ -689929,7 +690077,6 @@
         "Cosmic",
         "Cosmos3-Edge-Policy",
         "Cosmos3-Nano-Policy",
-        "FLUX-mimic-x",
         "HiDream-O1-Embodied",
         "Lakeside",
         "NEON",
