@@ -139563,6 +139563,41 @@
     }
   },
   {
+    "id": "gdpval-kaggle",
+    "name": "GDPval-Kaggle",
+    "category": "economic-work",
+    "subcategory": "work-occupations",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Agents complete the 220 public GDPval tasks in Harbor. Kaggle checks the submitted files and uses blind model comparisons to calculate Elo ratings.",
+    "org": "Kaggle",
+    "links": {
+      "site": "https://www.kaggle.com/benchmarks/kaggle/gdpval-kaggle",
+      "leaderboard": "https://www.kaggle.com/benchmarks/kaggle/gdpval-kaggle",
+      "dataset": "https://huggingface.co/datasets/openai/gdpval"
+    },
+    "access": "public",
+    "note": "Kaggle sets the human reference at 1,000 Elo and reports 95% confidence intervals. Some agents accessed public answers. Kaggle kept those runs. The table omits some opponents, so the win and loss counts differ.",
+    "unit": "elo",
+    "better": "higher",
+    "metric": "Elo rating",
+    "confidence": "verified",
+    "evidence": [
+      "https://www.kaggle.com/benchmarks/kaggle/gdpval-kaggle",
+      "https://www.kaggle.com/api/v1/benchmarks/kaggle/gdpval-kaggle/leaderboard",
+      "https://www.kaggle.com/benchmarks/kaggle/gdpval-kaggle/versions/1"
+    ],
+    "referenceHarness": {
+      "id": "stirrup",
+      "source": "https://www.kaggle.com/benchmarks/kaggle/gdpval-kaggle/versions/1"
+    },
+    "added": "2026-12-22",
+    "released": "2026-12",
+    "envId": "harbor",
+    "gymScope": "built-on"
+  },
+  {
     "id": "gdpval-mm",
     "name": "GDPval-MM",
     "category": "economic-work",
@@ -156980,7 +157015,9 @@
     "evidence": [
       "https://arxiv.org/html/2602.13964",
       "https://github.com/SKYLENAGE-AI/HLE-Verified",
-      "https://arxiv.org/html/2602.13964#S5.T2"
+      "https://arxiv.org/html/2602.13964#S5.T2",
+      "https://www.kaggle.com/benchmarks/kaggle/hle-verified",
+      "https://www.kaggle.com/api/v1/benchmarks/kaggle/hle-verified/leaderboard"
     ],
     "added": "2026-11-08"
   },
@@ -293671,6 +293708,36 @@
       "https://huggingface.co/datasets/Time-RA/RATs40K/tree/main"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "rattlebench-upgrade-review",
+    "name": "RattleBench: Upgrade Review",
+    "category": "coding",
+    "subcategory": "coding-repositories",
+    "level": "expert",
+    "format": "short-answer",
+    "description": "Models review two library upgrades in separate chats and return structured JSON answers. A Python grader checks both answers before awarding a pass.",
+    "org": "Dev Pratap Singh",
+    "links": {
+      "site": "https://www.kaggle.com/benchmarks/devpratapsingh05/rattlebench-upgrade-review",
+      "leaderboard": "https://www.kaggle.com/benchmarks/devpratapsingh05/rattlebench-upgrade-review",
+      "repo": "https://github.com/rattle-stack/rattlebench"
+    },
+    "access": "public",
+    "note": "Each of six public development tasks counts equally. The grader accepts any valid witness and checks the full finite input domain. The tasks require no tools.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Reviews passed",
+    "confidence": "verified",
+    "evidence": [
+      "https://www.kaggle.com/benchmarks/devpratapsingh05/rattlebench-upgrade-review",
+      "https://www.kaggle.com/api/v1/benchmarks/devpratapsingh05/rattlebench-upgrade-review/leaderboard",
+      "https://www.kaggle.com/benchmarks/devpratapsingh05/rattlebench-upgrade-review/versions/1",
+      "https://github.com/rattle-stack/rattlebench"
+    ],
+    "added": "2026-12-22",
+    "released": "2026-12",
+    "scoring": "verified"
   },
   {
     "id": "rauh-bundestag-sentiment",

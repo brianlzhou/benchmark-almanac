@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import type { Leaderboard, LeaderboardRow } from '../../leaderboards/types.ts';
 import { KAGGLE_TERMS, kaggleFeed } from '../../leaderboards/kaggle-game-arena.ts';
 import { fetchJson } from '../util.ts';
+import { checkKaggleRun } from './kaggle-configurations.ts';
 
 interface Value {
   value: number;
@@ -38,6 +39,8 @@ interface Entry {
   modelVersionSlug: string;
   modelVersionConfigName?: string;
   modelVersionConfigSlug?: string;
+  hasModelVersionConfigName?: boolean;
+  hasModelVersionConfigSlug?: boolean;
   harnessName?: string;
   harnessSlug?: string;
   agentName?: string;
@@ -54,7 +57,7 @@ type Spec = {
 } & (
   | { kind: 'fraction'; tasks: Task[]; preserveScorePrecision?: true }
   | { kind: 'percentage-points' | 'ladder'; tasks: Task[] }
-  | { kind: 'pass-rate'; count: number; taskDigest: string }
+  | { kind: 'pass-rate'; count: number; taskDigest: string; grades?: Record<string, string> }
 );
 
 function requireValue(test: unknown, message: string): asserts test {
@@ -91,6 +94,7 @@ function score(spec: Spec, cells: Cell[]): Omit<LeaderboardRow, 'model'> | undef
   const overall = map.get('');
   requireValue(map.size === cells.length && overall?.benchmarkTaskName === '(Overall)' &&
     overall.taskVersion === 1 && overall.displayType === 'rawValues', 'unexpected overall or duplicate task');
+  if (spec.kind === 'pass-rate' && spec.grades) checkKaggleRun(cells, overall);
   map.delete('');
   const total = read(overall);
   requireValue(total === undefined || typeof total === 'number', 'invalid overall');
@@ -105,6 +109,17 @@ function score(spec: Spec, cells: Cell[]): Omit<LeaderboardRow, 'model'> | undef
     if (total === undefined || grades.includes(undefined)) return;
     requireValue(grades.every(x => typeof x === 'boolean'), 'expected binary grades');
     same(total, 100 * grades.filter(Boolean).length / grades.length);
+    if (spec.grades) {
+      // Each Boolean is one named review, shown in the same percentage unit as the board.
+      requireValue(Object.keys(spec.grades).length === map.size, 'grade list changed');
+      const metrics: Record<string, number> = {};
+      for (const key of Object.keys(spec.grades)) {
+        const cell = map.get('/benchmarks/tasks/' + spec.owner + '/' + key);
+        requireValue(cell?.benchmarkTaskName === key, 'review label changed');
+        metrics[key] = cell.result.booleanResult ? 100 : 0;
+      }
+      return { score: total, date, metrics };
+    }
     return { score: total, date };
   }
 
@@ -149,7 +164,7 @@ function score(spec: Spec, cells: Cell[]): Omit<LeaderboardRow, 'model'> | undef
 
 export function kaggleVersioned(spec: Spec): Leaderboard {
   const feed = kaggleFeed(spec.owner, spec.slug);
-  const parts = spec.kind !== 'pass-rate' && spec.tasks.length > 1
+  const parts = spec.kind === 'pass-rate' ? spec.grades : spec.tasks.length > 1
     ? Object.fromEntries(spec.tasks.map(t => [t.key!, { name: t.label!, group: 'Task' }]))
     : undefined;
   return {
@@ -160,7 +175,8 @@ export function kaggleVersioned(spec: Spec): Leaderboard {
     headline: spec.headline,
     parts,
     async fetch() {
-      const { rows } = await fetchJson<{ rows: Entry[] }>(feed);
+      const { rows, nextPageToken } = await fetchJson<{ rows: Entry[]; nextPageToken?: string }>(feed);
+      requireValue(!nextPageToken && Array.isArray(rows), 'missing rows or unexpected pagination');
       const out: LeaderboardRow[] = [];
       const byName = new Map<string, string>(), bySlug = new Map<string, string>();
       const seen = new Set<string>(), seenSlugs = new Set<string>();
@@ -168,6 +184,11 @@ export function kaggleVersioned(spec: Spec): Leaderboard {
         const model = r.modelVersionName.trim(), slug = r.modelVersionSlug.trim();
         requireValue(model && slug && r.candidateClass === 'modelVersion' && !r.agentName && !r.agentSlug &&
           !r.harnessName && !r.harnessSlug, 'unexpected candidate type');
+        if (spec.kind === 'pass-rate' && spec.grades) {
+          const named = !!r.modelVersionConfigName?.trim(), coded = !!r.modelVersionConfigSlug?.trim();
+          requireValue(named === coded && named === (r.hasModelVersionConfigName ?? false) &&
+            coded === (r.hasModelVersionConfigSlug ?? false), 'partial model configuration');
+        }
         const v = score(spec, r.taskResults);
         if (!v) continue;
         const name = model.toLowerCase();
