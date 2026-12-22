@@ -137,6 +137,8 @@ export interface Leaderboard {
   headline?: string;
   /** Keep the last successful headline until fetch() reads the next scoring rule. */
   headlineFromFeed?: true;
+  /** Refuse a refresh that loses a participant, setting or dated run, even if the row count grows. */
+  retainDatedRuns?: true;
   /**
    * 'paper' marks fixed results that gain no models. A full sync reads these about once a month.
    * For a report, also register the exact citation in src/lib/fixed-sources.ts.

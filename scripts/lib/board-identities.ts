@@ -35,3 +35,29 @@ export function checkBoardIdentities(before: Snapshot, next: Snapshot) {
   }
   return ambiguous.length;
 }
+
+/** Check the stored run date, not the release date in matched rows. An unlisted
+ * name may become a catalog ID through the explicit rematch path. */
+export function checkRetainedRuns(before: Snapshot, next: Snapshot, today: string) {
+  for (const section of ['rows', 'others'] as const) {
+    const dates = (snapshot: Snapshot) => {
+      const result = new Map<string, string>();
+      for (const row of snapshot[section] ?? []) {
+        const key = JSON.stringify(row.slice(0, 4));
+        const day = section === 'rows' ? (row[9] as { run?: string } | undefined)?.run : row[5];
+        if (typeof day !== 'string' || !/^\d{4}-\d\d-\d\d$/.test(day) || day > today ||
+            !Number.isFinite(Date.parse(day)) || new Date(day).toISOString().slice(0, 10) !== day)
+          throw new Error('Invalid or future leaderboard run date');
+        if (result.has(key)) throw new Error('Ambiguous participant or setting');
+        result.set(key, day);
+      }
+      return result;
+    };
+    const incoming = dates(next);
+    for (const [key, day] of dates(before)) {
+      const fresh = incoming.get(key);
+      if (!fresh) throw new Error('Leaderboard lost a participant or setting');
+      if (fresh < day) throw new Error('Leaderboard run date moved backwards');
+    }
+  }
+}

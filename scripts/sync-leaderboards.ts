@@ -21,7 +21,7 @@ import { pathToFileURL } from 'node:url';
 import { ROOT, dataPath, readJson, today, bodyHooks } from './lib/util.ts';
 import { ROWS_DIR, readScores, shardOf, updateScoreSections, writeScores } from './lib/scores.ts';
 import { intervalValue, scoreValues } from './lib/score-precision.ts';
-import { checkBoardIdentities } from './lib/board-identities.ts';
+import { checkBoardIdentities, checkRetainedRuns } from './lib/board-identities.ts';
 import { pausedBoard } from '../src/lib/source-pauses.ts';
 import { LOCAL_BOARDS } from './lib/local-boards.ts';
 import { withoutNonModels } from './lib/not-models.ts';
@@ -381,14 +381,15 @@ for (const f of files) {
       tablesInput ??= readFileSync(tablesPath, 'utf8');
       nextTables = refreshBoardTables(tablesOutput ?? tablesInput, snapshot.tables, benchmarks, new Set(released.keys()));
     }
-    {
+    const updateFields = (board: Leaderboard) => {
       const watched = review(raw, feedFields[board.benchmark], new Set(Object.keys(decided[board.benchmark] ?? {})));
       if (scoped) observed.add(board.benchmark);
       if (watched.fields.length) feedFields[board.benchmark] = watched.fields;
       if (watched.flags.length) fieldReview[board.benchmark] = watched.flags;
       else delete fieldReview[board.benchmark];
       if (dry && watched.flags.length) console.log(`    field watch: ${watched.flags.map((f) => `${f.field} (${f.kind}, ${f.why})`).join(', ')}`);
-    }
+    };
+    if (!board.retainDatedRuns) updateFields(board);
     const rows: Row[] = [];
     const others: Row[] = [];
     const unmatched = new Set<string>();
@@ -415,6 +416,11 @@ for (const f of files) {
     }
     const previous = previousRows(board.benchmark);
     const duplicates = checkBoardIdentities(previous, { rows, others });
+    if (board.retainDatedRuns) {
+      // Keep the old field inventory with the old scores if a run disappears.
+      checkRetainedRuns(previous, { rows, others }, today());
+      updateFields(board);
+    }
     if (duplicates) console.log(`  ${board.benchmark}: preserving ${duplicates} existing ambiguous groups`);
     console.log(`  ${board.benchmark}: ${raw.length} rows, ${rows.length} matched${unmatched.size ? `, unmatched: ${[...unmatched].slice(0, 12).join(' | ')}` : ''}`);
     if (dry) {
