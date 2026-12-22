@@ -1,5 +1,5 @@
 import type { Leaderboard } from './types.ts';
-import { paperChartRows } from '../lib/boards/arxiv-throttled.ts';
+import { checkedArticleRows } from '../lib/boards/checked-arxiv-article.ts';
 import { completePaperScores, type PaperComponents } from '../lib/boards/complete-paper-scores.ts';
 
 // Tables 5 and 8 on pages 7 and 9. Tables 3, 6 and 7 describe the same semantic evaluation. Section 3 specifies the two datasets.
@@ -50,8 +50,8 @@ const rows: PaperComponents[] = [
 
 const board: Leaderboard = {
   benchmark: 'test-of-time',
-  url: 'https://arxiv.org/abs/2406.09170',
-  feed: 'https://arxiv.org/html/2406.09170',
+  url: 'https://arxiv.org/abs/2406.09170v1',
+  feed: 'https://arxiv.org/html/2406.09170v1',
   terms: 'Results from arXiv:2406.09170.',
   static: 'paper',
   headline:
@@ -126,9 +126,9 @@ const board: Leaderboard = {
     completeRecall: { name: 'Complete graph · timeline recall', unit: 'score', better: 'higher' },
   },
   async fetch() {
-    return paperChartRows(
+    return checkedArticleRows(
       board.feed,
-      '457c1dce73520b8fa662bd3c041cf64d5510afe4d9f6428abdf6e4d74aee5896',
+      '89be1f77f225aac3872cabab46aae0c6e1ce441ae45aa8716c4e979ee8c69dee',
       completePaperScores(rows, {
         kind: 'mean',
         keys: [

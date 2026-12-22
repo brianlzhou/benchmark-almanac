@@ -1,12 +1,11 @@
-import { createHash } from 'node:crypto';
 import { publishedArxiv, publishedRows, publishedTables } from '../lib/boards/published-arxiv.ts';
-import { paperHtml } from '../lib/boards/arxiv-throttled.ts';
+import { checkedArticle } from '../lib/boards/checked-arxiv-article.ts';
 import type { Leaderboard } from './types.ts';
 
 // Include the model list, protocol notes and captions in the source check.
 const source: Parameters<typeof publishedArxiv>[0] = {
   benchmark: 'halawi-llm-forecasting',
-  paper: '2402.18563',
+  paper: '2402.18563v1',
   terms:
     'Results from Table 7, Table 9 of arXiv:2402.18563. The paper lists CC BY 4.0. Tables 2b, 3, 4, 5 and 6 add main results, ablations, breakdowns, standard errors and quoted prices.',
   headline:
@@ -249,11 +248,7 @@ const paper = publishedArxiv(source);
 const board: Leaderboard = {
   ...paper,
   async fetch() {
-    const html = await paperHtml(paper.feed);
-    if (
-      createHash('sha256').update(html).digest('hex') !== 'f6b75122e92c692f7de1c37f9cf0bdb864c97f9e86a7b3f0978543dac444d4bc'
-    )
-      throw Error('The paper changed. Review the model labels, settings and results.');
+    const html = await checkedArticle(paper.feed, '3cd18290d264138ff1da3b686934be7a2105ca11013d06a15ff0fc280d855a96');
     const rows = publishedRows(html, source.blocks);
     if (rows.length !== 28) throw Error('Unexpected paper row count');
 

@@ -1,5 +1,5 @@
 import type { Leaderboard } from './types.ts';
-import { paperChartRows } from '../lib/boards/arxiv-throttled.ts';
+import { checkedArticleRows } from '../lib/boards/checked-arxiv-article.ts';
 import { completePaperScores, type PaperComponents } from '../lib/boards/complete-paper-scores.ts';
 
 // Table 2 (S4.T2), 200-rule Rubric columns. Table 8(a), Table 6 discussion and Appendix C Tables 13–16.
@@ -464,8 +464,8 @@ const rows: PaperComponents[] = [
 
 const board: Leaderboard = {
   benchmark: 'ruleweaver',
-  url: 'https://arxiv.org/abs/2608.26832',
-  feed: 'https://arxiv.org/html/2608.26832',
+  url: 'https://arxiv.org/abs/2608.26832v1',
+  feed: 'https://arxiv.org/html/2608.26832v1',
   terms: 'Results from arXiv:2608.26832.',
   static: 'paper',
   headline:
@@ -523,9 +523,9 @@ const board: Leaderboard = {
     ironclad: { name: 'Correct application · IRONCLAD', unit: '%', better: 'higher' },
   },
   async fetch() {
-    return paperChartRows(
+    return checkedArticleRows(
       board.feed,
-      '12e3f07092b2b2cfb73ab491cba53af840ce3cf4082d2fab02b54ad1cd7d85a2',
+      '65cf397e936e2f2d6db259d864c62f3b0fdc5094c9c9029bdfe86ba994baf3f3',
       completePaperScores(rows, { kind: 'mean', keys: ['same', 'cross'] }),
     );
   },
