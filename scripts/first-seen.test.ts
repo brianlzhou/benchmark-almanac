@@ -22,6 +22,30 @@ function ledger(...rows: Ledger['rows']): Ledger {
   return { about: '', since, updated: first, boards: {}, columns: [], rows };
 }
 
+test('PhAIL public tables retain the first DROID observation only for the same policy and measurements', () => {
+  const id = 'phail-droid-everyday';
+  const url = 'https://phail.ai/benchmark/droid';
+  const charts = { url, feed: 'https://phail.ai/api/benchmark/droid/charts' };
+  const link = 'https://phail.ai/model/mimic%20FLUX-mimic-x';
+  const model = 'flux-mimic-x', label = 'FLUX-mimic-x', released = '2026-11-16';
+  const metrics = { episodes: 230, speed: 2.91, ciLow: 64.9, ciHigh: 75.4, speedLow: 2.53, speedHigh: 3.37 };
+  const info = { low: 64.9, high: 75.4 };
+  const a: Row = [id, label, null, null, 70.2, null, null, null, metrics, info];
+  const b: Row = [id, model, null, null, 70.2, released, null, null, { ...metrics, scoreMargin: 5.2 }, { ...info, link, trials: 230 }];
+  function compare(next: Row, feed = url) {
+    const data = ledger([id, '~' + label, null, null, '2026-11-26']);
+    const oldBoard = snapshot({ boards: { [id]: charts }, rows: [], others: [a] }, []);
+    const currentBoard = snapshot({ boards: { [id]: { url, feed } }, rows: [next] }, [{ id: model, name: label, released }]);
+    updateLedger(data, oldBoard, currentBoard, '2026-12-22');
+    return data.rows[1];
+  }
+  assert.deepEqual(compare(b), [id, model, null, null, '2026-11-26']);
+  assert.equal(compare(b, 'https://example.org/'), undefined);
+  assert.equal(compare(b.with(9, { ...info, link: 'https://example.org/', trials: 230 }) as Row), undefined);
+  assert.equal(compare(b.with(8, { ...metrics, speedHigh: 3.41 }) as Row), undefined);
+  assert.equal(compare(b.with(4, 70.3) as Row), undefined);
+});
+
 test('a verified rematch inherits a date, keeps its old key and never adds a post on retry', () => {
   const data = ledger([...prior]);
   assert.deepEqual(updateLedger(data, before, after, day), { rows: [], boards: [], mass: [] });

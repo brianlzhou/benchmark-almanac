@@ -295,7 +295,35 @@ const agri = 'agrieval-harbin';
 const plotly = 'dataanalyticsbench-plotly';
 const beyondArena = 'beyondarena-tabular';
 const firmMem = 'firmmem-bench';
-const correctedBoards = new Set([firmMem, beyondArena, plotly, ...corrections.map(([id]) => id), research, maze, legacyMaze, zero, agri]);
+const phailDroid = 'phail-droid-everyday';
+const correctedBoards = new Set([firmMem, beyondArena, plotly, ...corrections.map(([id]) => id), research, maze, legacyMaze, zero, agri, phailDroid]);
+
+// Switching from the DROID chart to the public model tables also identified
+// three existing runs. Require the original measurements and the new policy link.
+function phailMoves(prev: Snapshot, cur: Snapshot, moved: Map<string, string>) {
+  const page = 'https://phail.ai/benchmark/droid';
+  const was = prev.boards[phailDroid], now = cur.boards[phailDroid];
+  if (was?.url !== page || was.feed !== 'https://phail.ai/api/benchmark/droid/charts' ||
+      now?.url !== page || now.feed !== page) return;
+  for (const [from, to, name, score, speed, trials] of [
+    ['cosmos3-nano', 'cosmos3-nano-policy-droid', 'NVIDIA Cosmos3 Nano', 64.1, 1.21, 661],
+    ['~FLUX-mimic-x', 'flux-mimic-x', 'mimic FLUX-mimic-x', 70.2, 2.91, 230],
+    ['~Spirit v1.6', 'spirit-v1-6', 'Spirit AI Spirit v1.6', 58.8, 1.47, 99],
+  ] as const) {
+    const old = rowKey(phailDroid, from, null, null), key = rowKey(phailDroid, to, null, null);
+    const a = prev.annotated.get(old), b = cur.annotated.get(key);
+    if (!a || !b || prev.entries.has(key) || cur.entries.has(old) || !prev.entries.get(old) || !cur.entries.get(key) ||
+        !cur.released.get(to) || b[5] !== cur.released.get(to) || a[4] !== score || b[4] !== score ||
+        a[5] !== (from.startsWith('~') ? null : prev.released.get(from))) continue;
+    const before = a[8] as Record<string, number>, after = b[8] as Record<string, number>;
+    if (before?.episodes !== trials || before.speed !== speed || !after ||
+        !Object.keys(before).every(k => before[k] === after[k]) ||
+        !isDeepStrictEqual(a[9], { low: before.ciLow, high: before.ciHigh }) ||
+        !isDeepStrictEqual(b[9], { low: before.ciLow, high: before.ciHigh, trials,
+          link: 'https://phail.ai/model/' + encodeURIComponent(name) })) continue;
+    moved.set(key, old);
+  }
+}
 
 // The AgriEval paper names the API products without dates. Moving the original
 // scores to those names must not date them as new posts when pinning revision 1.
@@ -483,6 +511,7 @@ function reviewedChanges(prev: Snapshot, cur: Snapshot, moved: Map<string, strin
 }
 
 function correctionMoves(prev: Snapshot, cur: Snapshot, moved: Map<string, string>, candidates: Set<string>) {
+  phailMoves(prev, cur, moved);
   reviewedChanges(prev, cur, moved, candidates);
   plotlyFlashMove(prev, cur, moved, candidates);
   agriMoves(prev, cur, moved, candidates);

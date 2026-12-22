@@ -273878,9 +273878,9 @@
   },
   {
     "id": "phail",
-    "name": "PhAIL",
+    "name": "PhAIL Pick and Place",
     "aliases": [
-      "PhAIL Pick and Place",
+      "PhAIL",
       "Physical AI Leaderboard",
       "Pick and Place v1.0"
     ],
@@ -273889,25 +273889,28 @@
     "level": "everyday",
     "scoring": "verified",
     "format": "agent-task",
-    "description": "Real Franka bin-to-bin picking of four object types. VLAs scored on throughput and completion against human and teleop references.",
+    "description": "A Franka FR3 moves household objects between bins. Reliability measures the share of items placed within 120 seconds of the previous item.",
     "org": "Positronic Robotics",
-    "released": "2026-03",
+    "released": "2026-03-31",
     "links": {
       "repo": "https://github.com/Positronic-Robotics/phail-paper",
-      "leaderboard": "https://phail.ai/",
+      "leaderboard": "https://phail.ai/benchmark/pick-and-place-droid-v1.0",
       "paper": "https://arxiv.org/abs/2605.29710",
       "site": "https://positronic.ro/press/phail-launch",
       "dataset": "https://phail.ai/releases/v1.0"
     },
     "access": "public",
-    "note": "PhAIL scores throughput, not just success. Teleop reaches 330 units/hour and humans 1,331. One narrow task. Repo holds paper analysis scripts. PhAIL launched on 2026-03-31. The paper followed in May 2026. The board now also hosts a separate DROID: Everyday tasks benchmark.",
+    "note": "Each object type has equal weight. Speed counts items per minute during successful placements. The human reference reaches 100% at 5.6 items per minute. The launch paper used throughput. PhAIL now ranks policies by reliability.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://positronic.ro/blog",
       "https://phail.ai/about",
-      "https://phail.ai/"
+      "https://phail.ai/",
+      "https://positronic.ro/press/phail-launch",
+      "https://phail.ai/benchmark/pick-and-place-droid-v1.0",
+      "https://phail.ai/releases/v1.0"
     ]
   },
   {
@@ -273922,7 +273925,7 @@
     "level": "everyday",
     "scoring": "expert-graded",
     "format": "agent-task",
-    "description": "Policies run 286 language-instructed tabletop tasks worded as DROID annotations on a real Franka FR3. Operators mark stages reached within 240 seconds.",
+    "description": "A Franka FR3 follows instructions from a pool of 291 tabletop tasks. Operators mark the steps it completes within 240 seconds.",
     "org": "Positronic Robotics",
     "released": "2026-10",
     "links": {
@@ -273930,16 +273933,87 @@
       "leaderboard": "https://phail.ai/benchmark/droid"
     },
     "access": "private",
-    "note": "Reliability comes from an item-response ranking model fitted over all tasks, with bootstrap 95% ranges. Absent from a June 2026 snapshot.",
+    "note": "PhAIL estimates the chance of completing a task on a new setup. Its ranking model accounts for differences in task difficulty. Speed uses successful runs. The human reference reaches 95.4% at 1.83 tasks per minute.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://phail.ai/benchmark/droid",
+      "https://phail.ai/about",
+      "https://nebius.com/blog/posts/physical-ai-competition",
+      "https://phail.ai/",
+      "https://phail.ai/model/NVIDIA%20Cosmos3%20Nano"
+    ],
+    "added": "2026-11-01"
+  },
+  {
+    "id": "phail-molmospaces",
+    "name": "PhAIL MolmoSpaces-320",
+    "aliases": [
+      "PhAIL Ai2 MolmoSpaces"
+    ],
+    "category": "robotics-embodied",
+    "subcategory": "robotics-simulation",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "A simulated Franka FR3 attempts 320 MolmoSpaces tasks in MuJoCo. Reliability measures the share that pass the simulator’s success check within 46 seconds.",
+    "org": "Positronic Robotics",
+    "released": "2026-11-11",
+    "links": {
+      "leaderboard": "https://phail.ai/benchmark/molmospaces",
+      "site": "https://phail.ai/about",
+      "repo": "https://github.com/allenai/molmospaces"
+    },
+    "access": "public",
+    "note": "PhAIL runs each task once. GPT-6 Astra has 319 recordings. The clock runs during inference. The separate “Thinking is free” results pause it.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://phail.ai/benchmark/molmospaces",
+      "https://phail.ai/about",
+      "https://phail.ai/",
+      "https://phail.ai/benchmark/molmospaces?thinking=free"
+    ],
+    "added": "2026-12-22",
+    "envId": "mujoco",
+    "gymScope": "built-on"
+  },
+  {
+    "id": "phail-robolab",
+    "name": "PhAIL RoboLab-120",
+    "aliases": [
+      "PhAIL NVIDIA RoboLab"
+    ],
+    "category": "robotics-embodied",
+    "subcategory": "robotics-simulation",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "A simulated Franka Panda attempts 120 RoboLab tasks three times each in Isaac Sim. PhAIL reports the mean subtask score at 300 simulated seconds.",
+    "org": "Positronic Robotics",
+    "released": "2026-11",
+    "links": {
+      "leaderboard": "https://phail.ai/benchmark/robolab",
+      "site": "https://phail.ai/about",
+      "repo": "https://github.com/NVlabs/RoboLab"
+    },
+    "access": "public",
+    "note": "RoboLab gives partial credit for completed steps. Each task has a time limit between 20 and 300 seconds. The clock runs during inference. The separate “Thinking is free” results pause it.",
     "unit": "%",
     "better": "higher",
     "confidence": "likely",
     "evidence": [
-      "https://phail.ai/benchmark/droid",
+      "https://phail.ai/benchmark/robolab",
       "https://phail.ai/about",
-      "https://nebius.com/blog/posts/physical-ai-competition"
+      "https://phail.ai/",
+      "https://phail.ai/benchmark/robolab?thinking=free",
+      "https://positronic.ro/what-a-robot-loses-while-it-thinks"
     ],
-    "added": "2026-11-01"
+    "added": "2026-12-22",
+    "envId": "isaac-sim",
+    "gymScope": "built-on"
   },
   {
     "id": "phantom-finance",
