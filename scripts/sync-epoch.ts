@@ -11,11 +11,14 @@ import { epochNamedClaim, epochModelOverride, epochSetting, epochScoreColumn, ep
 import { proofBenchEdition, proofFile, proofSource, retainsProofRuns, type ProofShard } from './lib/epoch-proofbench.ts';
 import { liveBenchCopies, type LiveBenchShard } from './lib/epoch-livebench.ts';
 import { provenance, excludedEpochFeed, type Via } from './lib/epoch-provenance.ts';
+import { chessName, chessFile, chessHeader, chessData, retainsChess } from './lib/epoch-precision-chess.ts';
 
 const ZIP_URL = 'https://epoch.ai/data/benchmark_data.zip';
 
 // Epoch benchmark name -> [csv file, score column] where its metadata leaves them blank
 const FILE_GUESS: Record<string, [string, string]> = {
+  // Epoch publishes centipawn loss in mean_score. Its cross-scorer column uses a different scale.
+  [chessName]: [chessFile, 'mean_score'],
   'SWE-Bench verified': ['swe_bench_verified.csv', 'Best score (across scorers)'],
   'Lech Mazur Writing': ['lech_mazur_writing_external.csv', 'Mean score'],
   HLE: ['hle_external.csv', 'Accuracy'],
@@ -45,6 +48,7 @@ const FILE_GUESS: Record<string, [string, string]> = {
   'SpireClimb (Slay the Spire 2, Ascension 10)': ['spireclimb_sts2_a10.csv', 'Best score (across scorers)'],
 };
 const NON_PCT: Record<string, string> = {
+  [chessName]: 'score',
   'WebDev Arena': 'elo',
   'METR Time Horizons': 'minutes',
   'Vending-Bench 2': 'usd',
@@ -135,7 +139,8 @@ function labId(org: string): string | undefined {
 }
 
 // ---- models -----------------------------------------------------------------------------------------
-const meta = new Map((file('model_metadata.csv') ?? []).filter((r) => r.model_version).map((r) => [r.model_version, r]));
+const versions = (file('model_metadata.csv') ?? []).filter(r => r.model_version);
+const meta = new Map(versions.map(r => [r.model_version, r]));
 const byGroup = new Map(models.filter((m) => m.epoch).map((m) => [m.epoch!, m]));
 const byKey = new Map(models.map((m) => [key(m.version ? `${m.name} (${m.version})` : m.name), m]));
 function modelFor(group: string): Model {
@@ -219,6 +224,14 @@ if (prior.rows.some(r => r[0] === 'deepresearch-bench') ||
   throw new Error('Review the FutureSearch and USTC copies before refreshing Epoch');
 const knownResearch = prior.rows.filter(r => r[0] === researchId);
 let researchExpected = 0;
+// The December archive leaves both mapping fields blank. Keep a partial update
+// or a renamed score column from replacing the reviewed centipawn measurements.
+const chess = benchmarks.find(b => b.id === 'precision-chess');
+const chessHeaders = bmeta.filter(m => key(m.benchmark) === key(chessName) || m.source_file === chessFile);
+const priorChess = prior.rows.filter(r => r[0] === 'precision-chess');
+const unlistedChess = (prior.others ?? []).filter(r => r[0] === 'precision-chess');
+const chessRuns: EpochRow[] = [];
+let chessExpected = 0;
 // Unmarked ProofBench runs can only be placed after resolving each model.
 const proofCopies: EpochRow[] = [];
 const proofShard = readJson<ProofShard>(dataPath('scores', 'rows', 'p.json'));
@@ -228,6 +241,10 @@ const viaCount = new Map<string, Partial<Record<Via, number>>>();
 
 for (const m of [...bmeta, ...Object.keys(FILE_GUESS).filter((n) => !bmeta.some((r) => r.benchmark === n)).map((n) => ({ benchmark: n }) as Record<string, string>)]) {
   const ename = m.benchmark;
+  if (ename === chessName || chessHeaders.includes(m)) {
+    if (!chess || chess.unit !== 'score' || chess.better !== 'lower' || chessHeaders.length !== 1 ||
+        chessHeaders[0] !== m || !chessHeader(m) || unlistedChess.length) continue;
+  }
   if (researchHeaders.includes(m) && (researchHeaders.length !== 1 || ename !== researchName ||
       m.source_file !== researchFile || m.score_column !== 'Average score' || Number(m.scale) !== 1 ||
       !m.random_baseline?.trim() || Number(m.random_baseline) !== 0 || Number(m.score_ceiling) !== 1 ||
@@ -239,6 +256,10 @@ for (const m of [...bmeta, ...Object.keys(FILE_GUESS).filter((n) => !bmeta.some(
   }
   col = epochScoreColumn(ename, col);
   const data = f ? file(f) : null;
+  if (ename === chessName) {
+    if (!data || !chessData(data, versions, models.flatMap(m => m.epoch ? [m.epoch] : []))) continue;
+    chessExpected = data.length;
+  }
   if (ename === researchName) {
     if (!data?.length || new Set(data.map(r => r.id)).size !== data.length ||
         data.some(r => !r.id?.trim() || !/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(r['Release date']) ||
@@ -290,7 +311,7 @@ for (const m of [...bmeta, ...Object.keys(FILE_GUESS).filter((n) => !bmeta.some(
     skip(`no data: ${ename}`);
     continue;
   }
-  const b = benchFor(ename, m.release_date);
+  const b = ename === chessName ? chess! : benchFor(ename, m.release_date);
   // The first import of a pinned edition also needs its difficulty index.
   byEpoch.set(ename, b);
   const unit = NON_PCT[ename] ?? '%';
@@ -341,6 +362,10 @@ for (const m of [...bmeta, ...Object.keys(FILE_GUESS).filter((n) => !bmeta.some(
     const score = ename === researchName ? futureSearchScore(r)! : Math.round(value * 100) / 100;
     const output: EpochRow = [target.id, model?.id ?? sourceName, setting, harness, score,
       (r['Release date'] || mm.date || '').slice(0, 10) || null, epochSecondaryMetrics(ename, r), via, from];
+    if (ename === chessName) {
+      if (model && via === 'epoch') chessRuns.push(output);
+      continue;
+    }
     if (ename === researchName) {
       if (model && target === research && via === 'board') researchCopies.push(output);
       continue;
@@ -353,7 +378,7 @@ for (const m of [...bmeta, ...Object.keys(FILE_GUESS).filter((n) => !bmeta.some(
     const vc = viaCount.get(target.id) ?? viaCount.set(target.id, {}).get(target.id)!;
     vc[via] = (vc[via] ?? 0) + 1;
   }
-  if (ename === researchName) continue;
+  if (ename === researchName || ename === chessName) continue;
   const rb = Number(m.random_baseline || 0);
   const ceil = Number(m.score_ceiling || 1);
   b.unit = unit;
@@ -364,6 +389,17 @@ for (const m of [...bmeta, ...Object.keys(FILE_GUESS).filter((n) => !bmeta.some(
     in_eci: m.in_eci === 'True',
   };
   if (ename === 'ForecastBench' || ename === 'BTF-3') b.better = 'lower';
+}
+
+if (chess && retainsChess(priorChess, chessRuns, chessExpected)) {
+  rows.push(...chessRuns);
+  chess.epoch = { epoch_name: chessName, runs: 'epoch', in_eci: false };
+  viaCount.set(chess.id, { epoch: chessRuns.length });
+} else {
+  rows.push(...priorChess);
+  others.push(...unlistedChess);
+  skip('Precision Chess needs review, kept the previous measurements');
+  console.warn('::warning::Epoch Precision Chess needs review. No changes to its measurements.');
 }
 
 const researchFresh = researchExpected > 0 && researchCopies.length === researchExpected &&

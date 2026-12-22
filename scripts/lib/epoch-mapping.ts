@@ -62,6 +62,7 @@ export function epochScoreColumn(benchmark: string, column: string): string {
 }
 
 export function epochSecondaryMetrics(benchmark: string, row: Record<string, string>): Record<string, number> | null {
+  if (benchmark === 'Precision Chess') return { standardError: Number(row.stderr) };
   if (benchmark === 'MazeBench') {
     if (!row.Cost?.trim()) return null;
     const costUSD = Number(row.Cost);
