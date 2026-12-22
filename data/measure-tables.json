@@ -1231140,6 +1231140,165 @@
       ]
     }
   ],
+  "robocommons-droid-blocks": [
+    {
+      "key": "adaptive-sample",
+      "title": "Difficulty-adjusted rating on a partial sample",
+      "source": "https://robo-commons.github.io/leaderboard.html",
+      "locator": "RoboEval Blocks, Claude Fable 5.2 (as policy)",
+      "retrieved": "2026-12-22",
+      "condition": "RoboCommons chose some tasks at random and others near the policy’s estimated 50% success threshold. It ran three episodes per task.",
+      "note": "Only the rating is comparable with full runs. The success rate on this sample stays outside the 100-task ranking.",
+      "columns": [
+        {
+          "name": "Rating",
+          "definition": "The difficulty-adjusted rating from RoboCommons.",
+          "unit": "rating",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Standard error",
+          "definition": "The standard error of the rating.",
+          "unit": "rating",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Tasks",
+          "definition": "The number of tasks sampled from the 100-task set.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Episodes",
+          "definition": "The number of episodes across the sampled tasks.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Fable 5.2 (as policy)",
+          "model": "claude-fable-5-2",
+          "values": [
+            1998,
+            65,
+            17,
+            51
+          ]
+        }
+      ]
+    }
+  ],
+  "robocommons-droid-kitchen": [
+    {
+      "key": "adaptive-sample",
+      "title": "Difficulty-adjusted rating on a partial sample",
+      "source": "https://robo-commons.github.io/leaderboard.html",
+      "locator": "MolmoSpaces Kitchen, Claude Fable 5.2 (as policy)",
+      "retrieved": "2026-12-22",
+      "condition": "RoboCommons chose some tasks at random and others near the policy’s estimated 50% success threshold. It ran three episodes per task.",
+      "note": "Only the rating is comparable with full runs. The success rate on this sample stays outside the 100-task ranking.",
+      "columns": [
+        {
+          "name": "Rating",
+          "definition": "The difficulty-adjusted rating from RoboCommons.",
+          "unit": "rating",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Standard error",
+          "definition": "The standard error of the rating.",
+          "unit": "rating",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Tasks",
+          "definition": "The number of tasks sampled from the 100-task set.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Episodes",
+          "definition": "The number of episodes across the sampled tasks.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Fable 5.2 (as policy)",
+          "model": "claude-fable-5-2",
+          "values": [
+            1559,
+            62,
+            16,
+            48
+          ]
+        }
+      ]
+    }
+  ],
+  "robocommons-libero-520": [
+    {
+      "key": "adaptive-sample",
+      "title": "Difficulty-adjusted rating on a partial sample",
+      "source": "https://robo-commons.github.io/leaderboard.html",
+      "locator": "LIBERO with a 520-step limit, Claude Fable 5.2 (as policy)",
+      "retrieved": "2026-12-22",
+      "condition": "RoboCommons chose some tasks at random and others near the policy’s estimated 50% success threshold. It ran three episodes per task.",
+      "note": "Only the rating is comparable with full runs. The success rate on this sample stays outside the 100-task ranking.",
+      "columns": [
+        {
+          "name": "Rating",
+          "definition": "The difficulty-adjusted rating from RoboCommons.",
+          "unit": "rating",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Standard error",
+          "definition": "The standard error of the rating.",
+          "unit": "rating",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Tasks",
+          "definition": "The number of tasks sampled from the 100-task set.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Episodes",
+          "definition": "The number of episodes across the sampled tasks.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Fable 5.2 (as policy)",
+          "model": "claude-fable-5-2",
+          "values": [
+            1794,
+            61,
+            17,
+            51
+          ]
+        }
+      ]
+    }
+  ],
   "robocurve-rci": [
     {
       "key": "robocurve-rci-pilot-calibration",
@@ -1236675,11 +1236834,11 @@
   "robomme": [
     {
       "key": "reference-runs",
-      "title": "Reference runs outside the ranking",
+      "title": "Training conditions for GR-SAC and GPS-VLA",
       "source": "https://robomme.github.io/leaderboard.html",
-      "retrieved": "2026-12-21",
-      "locator": "RoboMME, Extra Data, reference-only entries",
-      "condition": "The organizers exclude these two runs from the ranking. GR-SAC used at least 201 training attempts. GPS-VLA used 1,600 official demonstrations, 1,737 solver demonstrations and 251 retained corrections. Test failures guided data collection.",
+      "retrieved": "2026-12-22",
+      "locator": "RoboMME, Interaction for GR-SAC and Extra Data for GPS-VLA (2.2×)",
+      "condition": "The organizers rank GR-SAC under Interaction. They round its lower bound of 201 training attempts to ≥200. GPS-VLA (2.2×) remains outside the ranking. It used 1,600 official demonstrations, 1,737 solver demonstrations and 251 retained corrections. Test failures guided data collection.",
       "note": "The 251 corrections count retained examples. The authors did not report the total number of attempts.",
       "columns": [
         {
@@ -1236908,7 +1237067,7 @@
       "key": "baselines",
       "title": "Human and oracle baselines",
       "source": "https://robomme.github.io/leaderboard.html",
-      "retrieved": "2026-12-21",
+      "retrieved": "2026-12-22",
       "locator": "RoboMME, Human and the two oracle subgoal controls",
       "condition": "The organizers report these controls separately from the competing methods.",
       "columns": [
@@ -1237165,7 +1237324,7 @@
       "key": "author-tasks",
       "title": "Results reported by the method authors",
       "source": "https://robomme.github.io/leaderboard.html",
-      "retrieved": "2026-12-21",
+      "retrieved": "2026-12-22",
       "locator": "RoboMME, author_result task values in the published results",
       "condition": "The method authors reported these task success rates. The main comparison uses the organizers’ evaluations.",
       "columns": [
@@ -1237352,7 +1237511,7 @@
       "key": "ood-split",
       "title": "Generalization beyond the training range",
       "source": "https://robomme.github.io/leaderboard.html",
-      "retrieved": "2026-12-21",
+      "retrieved": "2026-12-22",
       "locator": "RoboMME, OOD Split, attempts and successes by task",
       "condition": "Policies face larger counts, longer sequences and new layouts without adapting to these tasks. The organizers pool attempts across seeds and average the 16 task rates.",
       "columns": [
@@ -1777064,10 +1777223,10 @@
       "key": "season-ii-agent",
       "title": "Season II agents",
       "source": "https://robocoliseum.ai/robocoliseum/leaderboard?season=season2&model_type=agent",
-      "locator": "Season II, Agent, Overall, page 1. Track columns follow their names.",
-      "retrieved": "2026-12-21",
+      "retrieved": "2026-12-22",
+      "locator": "Season II, Agent, Overall, ranked entries in score order.",
       "condition": "The organizers score 50 tasks on a fixed test set. They rank agents and policies separately.",
-      "note": "HexaShell used GPT-6.2 Astra with practice rounds. The organizers also list a separate GPT-6.2 Astra baseline. OpenAI reports GPT-Ada in its launch comparison.",
+      "note": "HexaShell used GPT-6.2 Astra with practice rounds. The organizers also list a separate GPT-6.2 Astra baseline. The organizers list GPT-Ada at 58.4 points without a rank, track scores or a practice condition.",
       "columns": [
         {
           "name": "Overall",
@@ -1777127,6 +1777286,17 @@
             37.06,
             51.46,
             20.07
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "values": [
+            39.31,
+            63.35,
+            41.44,
+            34.27,
+            18.16
           ]
         },
         {
@@ -1777218,7 +1777388,7 @@
           "label": "NexusBrain",
           "values": [
             11.27,
-            16.32,
+            16.33,
             12.5,
             12.2,
             4.06
@@ -1777285,8 +1777455,8 @@
       "key": "season-ii-policy",
       "title": "Season II robot policies",
       "source": "https://robocoliseum.ai/robocoliseum/leaderboard?season=season2&model_type=policy",
-      "locator": "Season II, Policy, Overall, page 1. Track columns follow their names.",
-      "retrieved": "2026-12-21",
+      "retrieved": "2026-12-22",
+      "locator": "Season II, Policy, Overall, ranked entries in score order.",
       "condition": "The organizers score 50 tasks on a fixed test set. They rank agents and policies separately.",
       "note": "Each score uses the organizer’s 100-point scale. The hidden test for overfitting does not contribute to the overall score.",
       "columns": [
@@ -1777327,6 +1777497,16 @@
         }
       ],
       "rows": [
+        {
+          "label": "GreenVLA 2.0",
+          "values": [
+            23.29,
+            13.56,
+            11.39,
+            32.76,
+            35.47
+          ]
+        },
         {
           "label": "Xiaomi-Robotics-1",
           "model": "xiaomi-robotics-1",
@@ -1777411,6 +1777591,16 @@
             3.06,
             0.3,
             15.19
+          ]
+        },
+        {
+          "label": "DECO",
+          "values": [
+            5.08,
+            1.05,
+            2.43,
+            4.82,
+            12.03
           ]
         },
         {
@@ -1906752,6 +1906942,122 @@
             0.7224,
             10.4451,
             4.288
+          ]
+        }
+      ]
+    }
+  ],
+  "ebench": [
+    {
+      "key": "pretraining",
+      "title": "EBench Test scores with and without pretraining",
+      "source": "https://arxiv.org/html/2606.18239#S7.T3",
+      "retrieved": "2026-12-22",
+      "locator": "Section 7, Table 3, EBench-Test (SR) and EBench-Test (Score).",
+      "condition": "The Test split has 510 episodes across 26 tasks. The authors trained each architecture on the EBench training split. Each gain compares two initializations of the same architecture.",
+      "note": "Table 3 gives pretrained XVLA a partial score of 38.7%. Table 2 gives 37.5%. The authors do not explain the difference. Fast-WAM has no pretrained counterpart.",
+      "columns": [
+        {
+          "name": "Success rate",
+          "definition": "Share of successful Test episodes.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Partial score",
+          "definition": "Continuous task progress on Test, including partial credit.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Success rate gain",
+          "definition": "Published increase in success rate over training from scratch.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Partial score gain",
+          "definition": "Published increase in partial score over training from scratch.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "XVLA",
+          "setting": "Trained from scratch",
+          "values": [
+            15.7,
+            27.7,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "π0",
+          "setting": "Trained from scratch",
+          "values": [
+            24.8,
+            39.2,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "π0.5",
+          "setting": "Trained from scratch",
+          "values": [
+            15.9,
+            25,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Fast-WAM",
+          "setting": "Trained from scratch",
+          "values": [
+            25,
+            36.6,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "XVLA",
+          "model": "x-vla",
+          "setting": "Fine-tuned pretrained checkpoint",
+          "values": [
+            24.7,
+            38.7,
+            9,
+            11
+          ]
+        },
+        {
+          "label": "π0",
+          "model": "pi0",
+          "setting": "Fine-tuned pretrained checkpoint",
+          "values": [
+            34.4,
+            50.9,
+            9.6,
+            11.7
+          ]
+        },
+        {
+          "label": "π0.5",
+          "model": "pi0-5",
+          "setting": "Fine-tuned pretrained checkpoint",
+          "values": [
+            41,
+            56.8,
+            25.1,
+            31.8
           ]
         }
       ]

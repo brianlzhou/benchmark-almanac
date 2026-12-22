@@ -14,13 +14,14 @@ interface RoboMmeModel {
   reference_only?: boolean;
   training_data_scale?: number;
   training_data_scale_note?: string;
-  training_rollouts?: { total: number; lower_bound?: boolean };
+  training_demo_count?: number;
+  training_rollouts?: { total: number; lower_bound?: boolean; display_label?: string };
   evaluation_note?: string;
   author_result?: { tasks: Record<string, number> };
   total_size?: string;
   organization?: string;
   tags?: string[];
-  api_cost?: { total_usd?: number | null; display_usd?: number | null };
+  api_cost?: { total_usd?: number | null; display_usd?: number | null; approximate?: boolean; evaluation_usd?: number };
   tasks: Record<string, number>;
 }
 
@@ -50,7 +51,7 @@ const pct = (v: number) => Math.round((v + Number.EPSILON) * 10000) / 100;
 const tasks = Object.values(SUITES).flat();
 const suites = Object.keys(SUITES);
 const baselines = ['Human', 'SimpleSG+Oracle', 'GroundSG+Oracle'];
-const references = ['GR-SAC', 'GPS-VLA (2.2×)'];
+const references = ['GPS-VLA (2.2×)'];
 const scales = new Map([['SimpleMemVLA', [1, 2]], ['GPS-VLA', [1, 2.2]]]);
 
 function labelFor(m: RoboMmeModel): string {
@@ -150,8 +151,16 @@ export function parseRoboMME(html: string, retrieved: string) {
     if ((m.baseline ?? false) !== isBaseline || (m.reference_only ?? false) !== isReference ||
         (!isBaseline && /human|oracle/i.test(m.name + ' ' + m.model_type)))
       throw new Error('RoboMME: review ranking status of ' + label);
-    if ((label === 'GR-SAC' && (m.training_rollouts?.total !== 201 || m.training_rollouts.lower_bound !== true)) ||
-        (label === 'GPS-VLA (2.2×)' && (m.training_rollouts?.total !== 251 || !m.evaluation_note?.includes('Test failures'))) ||
+    const grSac = label === 'GR-SAC';
+    if ((grSac && (m.training_rollouts?.total !== 201 || m.training_rollouts.lower_bound !== true ||
+          m.training_rollouts.display_label !== '≥200' || m.training_data_scale !== 0 ||
+          !Array.isArray(m.tags) || !m.tags.includes('interaction') || m.tags.includes('extra_data') || !m.author_result)) ||
+        (label === 'GigaEvo-Robotics' && (m.api_cost?.approximate !== true || m.api_cost.evaluation_usd !== 0 ||
+          !Number.isFinite(m.api_cost.total_usd) || !m.tags?.includes('interaction'))) ||
+        (label === 'COMPASS2-High' && !m.tags?.includes('interaction')) ||
+        (label === 'GPS-VLA (2.2×)' && (m.training_rollouts !== undefined || m.training_demo_count !== 3588 ||
+          m.training_data_scale_note !== '3,588 training episodes: 1,600 official demonstrations, 1,737 scripted solver demonstrations and 251 policy corrections.' ||
+          !m.evaluation_note?.includes('Test failures'))) ||
         (label === 'GPS-VLA (1×)' && (m.training_rollouts?.total !== 0 || !m.training_data_scale_note?.includes('1,600 official demonstrations'))))
       throw new Error('RoboMME: review training conditions');
     const params = parseParamsB(m.total_size);
@@ -160,13 +169,16 @@ export function parseRoboMME(html: string, retrieved: string) {
       rates(scores, order);
       authorRows.push({ label, values: tasks.map(k => pct(scores[k])) });
     }
-    if (isReference || isBaseline) {
+    // GR-SAC moved to the Interaction leaderboard. Keep its supplementary
+    // measurements alongside GPS-VLA so all previous columns remain available.
+    if (isReference || isBaseline || grSac) {
       const row = comparison(label, m.tasks, order, gpsId(label));
       row.values.push(params ?? null, m.training_data_scale || null);
-      (isReference ? referenceRows : baselineRows).push(row);
-      continue;
+      (isBaseline ? baselineRows : referenceRows).push(row);
+      if (!grSac) continue;
     }
     const row: LeaderboardRow = { model: label, ...rates(m.tasks, order) };
+    if (grSac) row.setting = 'Interaction';
     if (params !== undefined) row.params = params;
     if (m.tags?.includes('open_sourced_model')) row.open = true;
     else if (m.tags?.includes('proprietary_model')) row.open = false;
@@ -174,14 +186,14 @@ export function parseRoboMME(html: string, retrieved: string) {
     if (typeof cost === 'number' && Number.isFinite(cost) && cost > 0) row.cost = cost;
     rows.push(row);
   }
-  const required = [...baselines, ...references, 'GPS-VLA (1×)', 'SimpleMemVLA (1×)', 'SimpleMemVLA (2×)'];
-  if (rows.length < 37 || required.some(s => !seen.has(s)) || authorRows.length < 3)
+  const required = [...baselines, ...references, 'GR-SAC', 'GPS-VLA (1×)', 'SimpleMemVLA (1×)', 'SimpleMemVLA (2×)'];
+  if (rows.length < 38 || required.some(s => !seen.has(s)) || authorRows.length < 3)
     throw new Error('RoboMME: incomplete comparison');
   const source = PAGE;
   const tables: MeasureTable[] = [
-    { key: 'reference-runs', title: 'Reference runs outside the ranking', source, retrieved,
-      locator: 'RoboMME, Extra Data, reference-only entries',
-      condition: 'The organizers exclude these two runs from the ranking. GR-SAC used at least 201 training attempts. GPS-VLA used 1,600 official demonstrations, 1,737 solver demonstrations and 251 retained corrections. Test failures guided data collection.',
+    { key: 'reference-runs', title: 'Training conditions for GR-SAC and GPS-VLA', source, retrieved,
+      locator: 'RoboMME, Interaction for GR-SAC and Extra Data for GPS-VLA (2.2×)',
+      condition: 'The organizers rank GR-SAC under Interaction. They round its lower bound of 201 training attempts to ≥200. GPS-VLA (2.2×) remains outside the ranking. It used 1,600 official demonstrations, 1,737 solver demonstrations and 251 retained corrections. Test failures guided data collection.',
       note: 'The 251 corrections count retained examples. The authors did not report the total number of attempts.',
       columns: details, rows: referenceRows },
     { key: 'baselines', title: 'Human and oracle baselines', source, retrieved,
@@ -213,6 +225,7 @@ const board: Leaderboard = {
   url: PAGE,
   feed: PAGE,
   terms: 'Public leaderboard published on GitHub Pages by the RoboMME authors.',
+  headline: 'RoboMME averages 16 task success rates. GR-SAC, COMPASS2-High and GigaEvo-Robotics compete under Interaction. GigaEvo-Robotics estimates development cost and reports no API spending during evaluation.',
   costPer: 'run',
   parts: {
     counting: { name: 'Counting', group: 'Suite' },

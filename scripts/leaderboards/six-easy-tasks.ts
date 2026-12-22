@@ -10,6 +10,8 @@ const models = [
   ['codex-gpt-6.2-astra', 'GPT-6.2 Astra', 'Codex', 'ultrafast', 'Codex (GPT-6.2 Astra)', 6],
   ['claude-code-fable-5-2', 'Claude Fable 5.2', 'Claude Code', 'fast', 'Claude Code (Fable 5.2)', 6],
   ['codex-gpt-6.3-astra', 'GPT-6.3 Astra', 'Codex', 'fast', 'Codex (GPT-6.3 Astra)', 20],
+  ['antigravity-gemini-helium-robotics', 'Gemini Helium', 'Antigravity', 'standard', 'Antigravity (Gemini Helium, Robotics plugin)', 20],
+  ['claude-code-opus-5-6', 'Claude Opus 5.6', 'Claude Code', 'standard', 'Claude Code (Opus 5.6)', 20],
 ] as const;
 type Run = {
   benchmark: string;
@@ -24,12 +26,12 @@ type Run = {
   replacement: boolean;
   rerun: string | null;
   trial: number;
-  cost: number;
+  cost: number | null;
   minutes: number;
-  tokens: number;
+  tokens: number | null;
   calls: number;
   date: string;
-  usage: { input: number; cached_input: number; cache_write: number; output: number; thinking: number | null };
+  usage: { input: number; cached_input: number; cache_write: number | null; output: number; thinking: number | null } | null;
   grading: string;
   termination: string;
   cost_is_estimate: boolean;
@@ -42,9 +44,9 @@ const board: Leaderboard = {
   url: 'https://robocurve.org/all-runs/?leaderboard=six-easy-tasks',
   feed: 'https://robocurve.org/all-runs/?leaderboard=six-easy-tasks',
   terms:
-    'Robocurve links its public run index from the benchmark page. This reader uses only aggregate scores and resource estimates.',
+    'Robocurve allows reference use of its public index and excludes AI training. Only score and resource metadata enter these aggregates.',
   headline:
-    'The score is the percentage of successful Six Easy Tasks trials. Each system attempts all six tasks equally often. Dates mark the last trial. Robocurve estimates the cost of Codex runs from token usage.',
+    'The score is the percentage of successful Six Easy Tasks trials. Each system attempts all six tasks equally often. Dates mark the last trial. Robocurve estimates Codex and Antigravity costs. Cost and token means require complete data for every trial.',
   parts: {
     Bottle: { name: 'Bottle', unit: '%', better: 'higher' },
     Envelope: { name: 'Envelope', unit: '%', better: 'higher' },
@@ -58,7 +60,7 @@ const board: Leaderboard = {
     inputTokens: {
       name: 'Mean input tokens per trial',
       unit: 'tokens',
-      note: 'The Codex input count includes cache reads. Claude Code reports those separately.',
+      note: 'The Codex input count includes cache reads. Claude Code and Antigravity report them separately.',
     },
     outputTokens: { name: 'Mean output tokens per trial', unit: 'tokens' },
     reasoningTokens: { name: 'Mean reasoning tokens per trial', unit: 'tokens' },
@@ -69,6 +71,8 @@ const board: Leaderboard = {
     operatorStops: { name: 'Trials stopped by the operator', unit: 'count' },
     timeouts: { name: 'Trials that reached the time limit', unit: 'count' },
     humanGraded: { name: 'Trials graded by a person', unit: 'count' },
+    agentReviewed: { name: 'Trials reviewed by an agent', unit: 'count' },
+    usageMissing: { name: 'Trials without cost and usage data', unit: 'count' },
     policyLimit: { name: 'Time limit per trial', unit: 'seconds' },
     trialsSolved: { name: 'Trials solved', unit: 'count', better: 'higher' },
     trials: { name: 'Trials attempted', unit: 'count' },
@@ -126,6 +130,9 @@ const board: Leaderboard = {
       const batch = runs.filter((r) => r.model === id);
       const n = batch.length / tasks.length;
       if (!Number.isInteger(n) || n < minimum) throw new Error('Incomplete Robocurve run set');
+      const antigravity = harness === 'Antigravity';
+      const opus = id === 'claude-code-opus-5-6';
+      let missing = 0;
       const metrics: Record<string, number> = { trials: batch.length, trialsSolved: 0 };
       for (const task of tasks) {
         const family = batch.filter((r) => r.task === task);
@@ -142,14 +149,10 @@ const board: Leaderboard = {
             r.replacement !== false ||
             r.rerun !== null ||
             !((r.score === 0 && r.outcome === 'zero') || (r.score === 1 && r.outcome === 'complete')) ||
-            !Number.isFinite(r.cost) ||
-            r.cost <= 0 ||
             !Number.isFinite(r.minutes) ||
             r.minutes <= 0 ||
             !Number.isSafeInteger(r.calls) ||
-            r.calls < 1 ||
-            !Number.isSafeInteger(r.tokens) ||
-            r.tokens < 1
+            r.calls < 1
           )
             throw new Error('Review changed trial metadata');
         }
@@ -157,38 +160,53 @@ const board: Leaderboard = {
         metrics[task] = ratio(solved, n);
         metrics.trialsSolved += solved;
       }
-      const avg = (k: 'cost' | 'minutes' | 'calls' | 'tokens') => batch.reduce((s, r) => s + r[k], 0) / batch.length;
+      const avg = (k: 'minutes' | 'calls') => batch.reduce((s, r) => s + r[k], 0) / batch.length;
       metrics.minutes = avg('minutes');
       metrics.calls = avg('calls');
       const dates: number[] = [];
       for (const r of batch) {
         const u = r.usage;
-        const estimated = harness === 'Codex';
+        const estimated = harness === 'Codex' || antigravity;
         if (
-          !u ||
           typeof r.date !== 'string' ||
           !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(r.date) ||
           !Number.isFinite(Date.parse(r.date)) ||
           new Date(r.date).toISOString().slice(0, 19) !== r.date.slice(0, 19) ||
           r.policy_time_limit_s !== 360 ||
           r.cost_is_estimate !== estimated ||
-          !['Human-labeled', 'Autograded'].includes(r.grading) ||
-          !['time_limit', 'operator', 'done'].includes(r.termination) ||
-          ![u.input, u.cached_input, u.cache_write, u.output].every((n) => Number.isSafeInteger(n) && n >= 0) ||
-          (u.thinking !== null && (!Number.isSafeInteger(u.thinking) || u.thinking < 0)) ||
-          r.tokens !== u.input + u.output + (estimated ? 0 : u.cached_input + u.cache_write)
-        )
-          throw new Error('Review Robocurve usage, date or grading');
+          !(antigravity ? ['Agent review', 'Autograded'] : ['Human-labeled', 'Autograded']).includes(r.grading) ||
+          !['time_limit', 'operator', 'done'].includes(r.termination)
+        ) throw new Error('Review Robocurve date, grading or pricing');
         dates.push(Date.parse(r.date));
+        // Two scored Opus trials lack all billing fields. They still count toward task success.
+        if (opus && r.usage === null && r.cost === null && r.tokens === null &&
+          ((r.task === 'Bottle' && r.trial === 5) || (r.task === 'Padlock' && r.trial === 6))) {
+          missing++;
+          continue;
+        }
+        if (
+          !u || r.cost === null || !Number.isFinite(r.cost) || r.cost <= 0 ||
+          r.tokens === null || !Number.isSafeInteger(r.tokens) || r.tokens < 1 ||
+          (antigravity ? u.cache_write !== null : u.cache_write === null) ||
+          ![u.input, u.cached_input, u.output, u.cache_write ?? 0].every((n) => Number.isSafeInteger(n) && n >= 0) ||
+          (u.thinking !== null && (!Number.isSafeInteger(u.thinking) || u.thinking < 0)) ||
+          r.tokens !== u.input + u.output + (harness === 'Codex' ? 0 : u.cached_input + (u.cache_write ?? 0))
+        ) throw new Error('Review Robocurve usage');
       }
-      const usageMean = (k: keyof Run['usage']) => batch.reduce((s, r) => s + (r.usage[k] ?? 0), 0) / batch.length;
-      metrics.totalTokens = avg('tokens');
-      metrics.inputTokens = usageMean('input');
-      metrics.outputTokens = usageMean('output');
-      if (batch.every((r) => r.usage.thinking !== null)) metrics.reasoningTokens = usageMean('thinking');
-      metrics.cachedInputTokens = usageMean('cached_input');
-      metrics.cacheWriteTokens = usageMean('cache_write');
-      metrics.meanCost = avg('cost');
+      if (missing) {
+        metrics.usageMissing = missing;
+      } else {
+        const usageMean = (k: keyof NonNullable<Run['usage']>) =>
+          batch.reduce((s, r) => s + r.usage![k]!, 0) / batch.length;
+        metrics.totalTokens = batch.reduce((s, r) => s + r.tokens!, 0) / batch.length;
+        metrics.inputTokens = usageMean('input');
+        metrics.outputTokens = usageMean('output');
+        if (batch.every((r) => r.usage!.thinking !== null)) metrics.reasoningTokens = usageMean('thinking');
+        metrics.cachedInputTokens = usageMean('cached_input');
+        if (!antigravity) metrics.cacheWriteTokens = usageMean('cache_write');
+        metrics.meanCost = batch.reduce((s, r) => s + r.cost!, 0) / batch.length;
+      }
+      if (antigravity) metrics.agentReviewed = batch.filter((r) => r.grading === 'Agent review').length;
       metrics.estimatedCosts = batch.filter((r) => r.cost_is_estimate).length;
       metrics.operatorStops = batch.filter((r) => r.termination === 'operator').length;
       metrics.timeouts = batch.filter((r) => r.termination === 'time_limit').length;
@@ -200,11 +218,10 @@ const board: Leaderboard = {
         trials: batch.length,
         model,
         harness,
-        setting: mode + ', high reasoning, ' + n + ' trials per task',
+        setting: (antigravity ? 'Robotics plugin, ' : '') + mode + ', high reasoning, ' + n + ' trials per task',
         score: ratio(metrics.trialsSolved, batch.length),
         metrics,
-        cost: Number(avg('cost').toPrecision(4)),
-        tokens: Math.round(metrics.outputTokens),
+        ...(missing ? {} : { cost: Number(metrics.meanCost.toPrecision(4)), tokens: Math.round(metrics.outputTokens) }),
       });
     }
     return rows;
