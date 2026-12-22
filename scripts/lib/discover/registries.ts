@@ -4,19 +4,38 @@ import { execFileSync } from 'node:child_process';
 import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { key, githubHeaders, readJson, dataPath, daysAgo } from '../util.ts';
+import { key, githubHeaders, readJson, dataPath, daysAgo, parseCsv } from '../util.ts';
 import { projectLink } from './project-link.ts';
 import { parseSitemap } from './sites.ts';
-import { FROM, GENERAL, NICHE, KNOWN_ORGS, seen, knownId, names, hubStageA, humanize, arxivId, githubRepo, isoDate, type Reader } from './core.ts';
+import { FROM, GENERAL, NICHE, KNOWN_ORGS, seen, knownId, names, hubStageA, humanize, arxivId, githubRepo, isoDate, type Candidate, type Reader } from './core.ts';
+
+export function epochNames(csv: string): string[] {
+  const rows = parseCsv(csv.replace(/^\uFEFF/, ''));
+  if (!rows.length || rows.some(row => !row.benchmark?.trim())) throw new Error('Missing Epoch benchmark names');
+  return [...new Set(rows.map(row => row.benchmark.trim()))];
+}
+
+// Early reads split quoted names at the first comma. Retire a fragment only after a
+// successful read identified its full name, and only if no other source contributed.
+export function epochFragment(c: Candidate, current = seen.epoch): boolean {
+  const hub = 'https://epoch.ai/benchmarks';
+  return c.name.startsWith('"') && c.title === c.name && c.url === hub && c.key === key(c.name)
+    && !c.feeds.length && !c.curated.length && !c.repo && !c.site && !c.arxiv && !c.dataset
+    && c.registries.length === 1 && c.registries[0].source === 'Epoch AI' && c.registries[0].url === hub
+    && !!current?.some(name => name.startsWith(c.name.slice(1) + ','));
+}
 
 export async function epochHub(r: Reader) {
   const zipBytes = await r.bytes('https://epoch.ai/data/benchmark_data.zip', { timeout: 100_000 });
   const dir = mkdtempSync(join(tmpdir(), 'epoch-'));
   const zip = join(dir, 'b.zip');
-  writeFileSync(zip, zipBytes);
-  const csv = execFileSync('unzip', ['-p', zip, 'benchmark_metadata.csv']).toString();
-  rmSync(dir, { recursive: true, force: true });
-  const rows = csv.split('\n').slice(1).map((l: string) => l.split(',')[0]).filter(Boolean);
+  let rows: string[];
+  try {
+    writeFileSync(zip, zipBytes);
+    rows = epochNames(execFileSync('unzip', ['-p', zip, 'benchmark_metadata.csv']).toString());
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
   r.read(rows.length);
   for (const name of await r.fresh('epoch', rows))
     r.add({ key: key(name), name, title: name, url: 'https://epoch.ai/benchmarks', stageA: 5, general: true }, { registry: { source: 'Epoch AI', url: 'https://epoch.ai/benchmarks' } });
