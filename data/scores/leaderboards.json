@@ -144894,7 +144894,39 @@
         "VoiceStar",
         "WavTokenizer 40hz",
         "XTTS"
-      ]
+      ],
+      "stats": {
+        "speakerSimilarity": {
+          "name": "S-SPK-SIM",
+          "unit": "rating",
+          "better": "higher"
+        },
+        "accentSimilarity": {
+          "name": "S-ACC-SIM",
+          "unit": "rating",
+          "better": "higher"
+        },
+        "objectiveWer": {
+          "name": "O-WER",
+          "unit": "%",
+          "better": "lower"
+        },
+        "objectiveSpeakerSimilarity": {
+          "name": "O-SPK-SIM",
+          "unit": "score",
+          "better": "higher"
+        },
+        "objectiveAccentSimilarity": {
+          "name": "O-ACC-SIM",
+          "unit": "score",
+          "better": "higher"
+        },
+        "objectiveUtmos": {
+          "name": "O-UTMOS",
+          "unit": "rating",
+          "better": "higher"
+        }
+      }
     },
     "codecompass": {
       "url": "https://arxiv.org/html/2507.06920",
@@ -716742,20 +716774,77 @@
       "headline": "Table 4 lists text-to-image MRR first, so this is the full-benchmark text-to-image MRR.",
       "static": "paper",
       "retrieved": "2026-12-22",
-      "rows": 1,
+      "rows": 6,
       "unmatched": [
         "BLIP-base",
         "BLIP-base+BERT",
+        "BLIP2-OPT-2.7B",
+        "BLIP2-OPT-6.7B",
         "CLIP-base",
         "CLIP-base+BERT",
-        "CLIP-base+OCR"
+        "CLIP-base+OCR",
+        "LLaMA-Adapter2-7B"
       ],
       "parts": {
         "txtToImg": {
-          "name": "Text to image MRR"
+          "name": "Text to image MRR",
+          "unit": "%"
         },
         "imgToTxt": {
-          "name": "Image to text MRR"
+          "name": "Image to text MRR",
+          "unit": "%"
+        }
+      },
+      "stats": {
+        "txtToImgHits10": {
+          "name": "All text to image Hits@10",
+          "unit": "%",
+          "better": "higher"
+        },
+        "imgToTxtHits10": {
+          "name": "All image to text Hits@10",
+          "unit": "%",
+          "better": "higher"
+        },
+        "Figuretxt→imgMRR": {
+          "name": "Figure text to image MRR",
+          "unit": "%",
+          "better": "higher"
+        },
+        "Figuretxt→imgHits@10": {
+          "name": "Figure text to image Hits@10",
+          "unit": "%",
+          "better": "higher"
+        },
+        "Figureimg→txtMRR": {
+          "name": "Figure image to text MRR",
+          "unit": "%",
+          "better": "higher"
+        },
+        "Figureimg→txtHits@10": {
+          "name": "Figure image to text Hits@10",
+          "unit": "%",
+          "better": "higher"
+        },
+        "Tabletxt→imgMRR": {
+          "name": "Table text to image MRR",
+          "unit": "%",
+          "better": "higher"
+        },
+        "Tabletxt→imgHits@10": {
+          "name": "Table text to image Hits@10",
+          "unit": "%",
+          "better": "higher"
+        },
+        "Tableimg→txtMRR": {
+          "name": "Table image to text MRR",
+          "unit": "%",
+          "better": "higher"
+        },
+        "Tableimg→txtHits@10": {
+          "name": "Table image to text Hits@10",
+          "unit": "%",
+          "better": "higher"
         }
       }
     },
