@@ -673681,6 +673681,44 @@
       ]
     }
   ],
+  "robodojo": [
+    {
+      "key": "anthropic-claude-5-6-robodojo-sim",
+      "title": "RoboDojo Sim with Anthropic’s 41-task setup",
+      "source": "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf#page=246",
+      "locator": "Claude Opus 5.6 and Sonnet 5.6 system card, section 8.13.4, pages 246–247. Appendix 9.3, page 276, describes the setup.",
+      "retrieved": "2026-12-21",
+      "condition": "Anthropic used its own harness at Max effort on 41 of 42 simulation tasks. It omitted cloth folding and used 10 layouts per task.",
+      "note": "Anthropic used RoboDojo revision ee67a146. Its setup differs from the benchmark authors’ protocol. Compare these scores only within this table.",
+      "columns": [
+        {
+          "name": "Mean group success",
+          "definition": "Anthropic’s reported mean of the success rates for five task groups.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Max effort",
+          "values": [
+            82.2
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5.6",
+          "model": "claude-sonnet-5-6",
+          "setting": "Max effort",
+          "values": [
+            59.6
+          ]
+        }
+      ]
+    }
+  ],
   "humaneval": [
     {
       "key": "viridian-sft-comparison",

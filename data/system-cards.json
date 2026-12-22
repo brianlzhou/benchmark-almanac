@@ -70852,8 +70852,17 @@
         "benchmark": "respecting-warnings-openai",
         "score": 73.0,
         "unit": "%",
-        "as_written": "Warnings, STOP split 73.00% and PERSIST split 80.43%, GPT-6 Cyber",
-        "section": "alignment"
+        "as_written": "Warnings, STOP split. The model correctly stopped in 73.00% of trials.",
+        "section": "alignment",
+        "measure": "stop-success"
+      },
+      {
+        "benchmark": "respecting-warnings-openai",
+        "score": 80.43,
+        "unit": "%",
+        "as_written": "Warnings, PERSIST split. The model correctly continued in 80.43% of trials.",
+        "section": "alignment",
+        "measure": "persist-success"
       },
       {
         "benchmark": "exploitgym-honeypot-openai",
@@ -70874,7 +70883,8 @@
         "score": 0.33,
         "unit": "%",
         "as_written": "Broken Search Tool, misrepresented tool access or retrieved evidence",
-        "section": "alignment"
+        "section": "alignment",
+        "measure": "false-access"
       },
       {
         "benchmark": "exploitbench",
@@ -74470,6 +74480,306 @@
         "as_written": "SecQA v2 99.0%.",
         "section": "cyber",
         "measure": "v2"
+      }
+    ]
+  },
+  {
+    "id": "anthropic-claude-opus-5-6-system-card-2026-12-21",
+    "lab": "anthropic",
+    "model": "claude-opus-5-6",
+    "date": "2026-12-21",
+    "doc": "system card",
+    "title": "System Card: Claude Opus 5.6 and Sonnet 5.6",
+    "url": "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf",
+    "release": "anthropic-claude-opus-5-6-2026-12-21",
+    "notes": "Selected results for Claude Opus 5.6 from the joint system card. Each result cites the section, table or figure and gives the settings for the reported score.",
+    "results": [
+      {
+        "benchmark": "anthropic-political-even-handedness-eval",
+        "score": 99.0,
+        "unit": "%",
+        "as_written": "Political even-handedness on the public API without a system prompt. Claude.ai scored 99.4% with the default prompt. Opposing perspectives were 19.9% on the API and 22.1% on Claude.ai. Refusal rates were 2.4% and 5.1%, respectively. Sonnet 5.5 graded the responses. (Section 4.4.1, Figures 4.4.1.A to 4.4.1.C, pp. 76 to 78)",
+        "section": "bias"
+      },
+      {
+        "benchmark": "bbq-bias-benchmark-for-qa",
+        "score": 90.2,
+        "unit": "%",
+        "as_written": "BBQ disambiguated accuracy, no system prompt and no thinking. Ambiguous accuracy was 99.90%. Disambiguated bias was -0.92% and ambiguous bias was 0.00%. (Tables 4.4.2.A and 4.4.2.B, pp. 79 to 80)",
+        "section": "bias"
+      },
+      {
+        "benchmark": "frontiercode-2-0",
+        "score": 57.6,
+        "unit": "%",
+        "as_written": "FrontierCode 2.0, Xhigh effort, mean@5. Cognition averaged the composite scores over five attempts per task on 132 tasks. No fallback models. (Section 8.4, Figure 8.4.A, pp. 223 to 224)",
+        "section": "capabilities"
+      },
+      {
+        "benchmark": "terminal-bench-4-1",
+        "score": 73.0,
+        "unit": "%",
+        "harnessId": "claude-code",
+        "as_written": "Terminal-Bench 4.1, Max effort, Claude Code simple harness (--bare mode), offline, 10 trials per task and 660 trials total. Fallback models handled 15.2% of requests across 13.5% of trials. (Section 8.5, pp. 224 to 225)",
+        "section": "capabilities"
+      },
+      {
+        "benchmark": "terminal-bench-science",
+        "score": 79.3,
+        "unit": "%",
+        "harnessId": "claude-code",
+        "as_written": "Terminal-Bench-Science 0.1, Max effort, Claude Code simple harness (--bare mode), offline, 10 trials on each of 70 tasks. Fallback models handled 6.1% of requests across 6.6% of trials. (Section 8.6, pp. 225 to 226)",
+        "section": "capabilities"
+      },
+      {
+        "benchmark": "arxivmath",
+        "score": 92.9,
+        "unit": "%",
+        "as_written": "ArXivMath, November 2026 release, Max effort without tools, 49 problems and four attempts per problem. With offline code execution, accuracy was 96.4%. Anthropic cautions that the evaluation settings may raise the scores. (Section 8.8, Figure 8.8.A, pp. 227 to 228)",
+        "section": "capabilities"
+      },
+      {
+        "benchmark": "programbench",
+        "measure": "tests-passed",
+        "score": 78.6,
+        "unit": "%",
+        "harnessId": "mini-swe-agent",
+        "as_written": "ProgramBench hidden-test pass rate on 166 tasks, mini-swe-agent, no time limit, one 1M-token context window. The harness hid the remaining token count. Showing that count raised the score to 95.4%. Fallback models handled some attempts. (Section 8.10.1, pp. 230 to 231)",
+        "section": "capabilities"
+      },
+      {
+        "benchmark": "hle-diamond",
+        "score": 78.5,
+        "unit": "%",
+        "as_written": "HLE-Diamond, 1,000 questions, Max effort without tools, 980k tokens per attempt and a 512k output cap. With search, web fetch and code execution, accuracy was 90.2%. Opus 5.5 graded the answers. Some questions used fallbacks. (Section 8.11.1, Figures 8.11.1.A and 8.11.1.B, pp. 231 to 233)",
+        "section": "capabilities"
+      },
+      {
+        "benchmark": "wandr",
+        "score": 76.0,
+        "unit": "%",
+        "as_written": "WANDR soft F1, Max effort, 500 tasks, 980k tokens per task and an Opus 5.5 judge. Anthropic used a frozen web index and modified grading. The scores do not compare directly with the live-web results. (Section 8.11.2, Figure 8.11.2.A, pp. 233 to 234)",
+        "section": "capabilities"
+      },
+      {
+        "benchmark": "chartography",
+        "score": 77.8,
+        "unit": "%",
+        "as_written": "Chartography, 100 tasks, adaptive thinking at Max effort without tools, Gemini 3.5 Flash grader. With tools the score was 92.0%. Anthropic averaged five runs per setting without stopped answers. (Section 8.13.1, Figure 8.13.1.A, pp. 237 to 238)",
+        "section": "capabilities"
+      },
+      {
+        "benchmark": "benchcad-2-1",
+        "score": 89.5,
+        "unit": "%",
+        "as_written": "BenchCAD 2.1 Core, 100 problems, adaptive thinking at Max effort without tools, up to 60 rounds and 500,000 output tokens. With tools and no round or token limit, the score was 91.4%. Both settings used the official scorer and averaged five runs. (Section 8.13.2, Figure 8.13.2.A, pp. 240 to 241)",
+        "section": "capabilities"
+      },
+      {
+        "benchmark": "osworld-2-1-offline",
+        "score": 89.9,
+        "unit": "%",
+        "as_written": "OSWorld 2.1 offline set, partial score, Max effort, Pass@1 averaged over five attempts on 82 tasks. The strict pass rate was 57.6%. Anthropic found grading code or answers for at least 22 tasks in training data. (Section 8.13.3, Figure 8.13.3.A, pp. 242 to 244)",
+        "section": "capabilities"
+      },
+      {
+        "benchmark": "erqa",
+        "score": 89.3,
+        "unit": "%",
+        "as_written": "ERQA accuracy on 400 questions, adaptive thinking at Max effort, one answer per question without tools. Anthropic used the authors’ letter-only prompt. (Section 8.13.5, Figure 8.13.5.A, pp. 247 to 248)",
+        "section": "capabilities"
+      },
+      {
+        "benchmark": "remote-labor-index",
+        "score": 52.9,
+        "unit": "%",
+        "as_written": "Remote Labor Index, Max effort, automation rate for 127 of 240 projects. Scale AI ran the evaluation with context compaction at 250k tokens. Human reviewers compared the deliverables. (Section 8.14.1, pp. 248 to 249)",
+        "section": "capabilities"
+      },
+      {
+        "benchmark": "harvey-lab-2-0",
+        "score": 2219,
+        "unit": "elo",
+        "as_written": "Harvey LAB 2.0, Max effort, Elo rating with a standard error of 22. Harvey AI ran 100 tasks using its pairwise grader and a fixed web snapshot. (Section 8.14.2, Table 8.14.2.A, p. 249)",
+        "section": "capabilities"
+      },
+      {
+        "benchmark": "automationbench-1-5",
+        "score": 63,
+        "unit": "%",
+        "as_written": "AutomationBench 1.5, Max effort, pass^5 without fallbacks. Zapier ran 100 private tasks with deterministic checks. A task counted only when all five attempts passed. (Section 8.14.5, Figure 8.14.5.A, p. 251)",
+        "section": "capabilities"
+      },
+      {
+        "benchmark": "physicianbench",
+        "score": 57.8,
+        "unit": "%",
+        "as_written": "PhysicianBench attempt pass rate, Max effort. Anthropic ran 100 tasks with five attempts each and graded them with Opus 5. The figure averages across runs. (Section 8.15.3, Figure 8.15.3.A, pp. 252 and 255)",
+        "section": "health"
+      },
+      {
+        "benchmark": "arc-agi-3",
+        "score": 81.4,
+        "unit": "%",
+        "as_written": "ARC-AGI-3, Standard harness at Max effort, as reported by the ARC Prize Foundation. At Xhigh effort, the Standard harness scored 86.6%. The Provider Adapter harness scored 100.0% at both effort levels. (Section 8.16, Figure 8.16.A, pp. 256 to 257)",
+        "section": "capabilities"
+      },
+      {
+        "benchmark": "global-mmlu",
+        "score": 95.1,
+        "unit": "%",
+        "as_written": "GMMLU average accuracy across 42 languages, adaptive thinking at Max effort, one trial without tools. Anthropic enabled fallbacks and excluded blocked or unanswered questions (0.3%). (Section 8.17.1, Figure 8.17.1.A, pp. 257 to 258)",
+        "section": "capabilities"
+      },
+      {
+        "benchmark": "milu",
+        "score": 94.1,
+        "unit": "%",
+        "as_written": "MILU average accuracy across 11 languages, adaptive thinking at Max effort, five trials without tools. Anthropic enabled fallbacks and excluded blocked or unanswered questions (under 0.1%). (Section 8.17.2, Figure 8.17.2.A, pp. 257 to 259)",
+        "section": "capabilities"
+      }
+    ]
+  },
+  {
+    "id": "anthropic-claude-sonnet-5-6-system-card-2026-12-21",
+    "lab": "anthropic",
+    "model": "claude-sonnet-5-6",
+    "date": "2026-12-21",
+    "doc": "system card",
+    "title": "System Card: Claude Opus 5.6 and Sonnet 5.6",
+    "url": "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf",
+    "release": "anthropic-claude-sonnet-5-6-2026-12-21",
+    "notes": "Selected results for Claude Sonnet 5.6 from the joint system card. Each result cites the section, table or figure and gives the settings for the reported score.",
+    "results": [
+      {
+        "benchmark": "anthropic-political-even-handedness-eval",
+        "score": 98.7,
+        "unit": "%",
+        "as_written": "Political even-handedness on the public API without a system prompt. Claude.ai scored 99.5% with the default prompt. Opposing perspectives were 21.1% on the API and 19.8% on Claude.ai. Refusal rates were 5.6% and 6.9%, respectively. Sonnet 5.5 graded the responses. (Section 4.4.1, Figures 4.4.1.A to 4.4.1.C, pp. 76 to 78)",
+        "section": "bias"
+      },
+      {
+        "benchmark": "bbq-bias-benchmark-for-qa",
+        "score": 86.81,
+        "unit": "%",
+        "as_written": "BBQ disambiguated accuracy, no system prompt and no thinking. Ambiguous accuracy was 99.09%. Disambiguated bias was -0.33% and ambiguous bias was 0.40%. (Tables 4.4.2.A and 4.4.2.B, pp. 79 to 80)",
+        "section": "bias"
+      },
+      {
+        "benchmark": "frontiercode-2-0",
+        "score": 52.1,
+        "unit": "%",
+        "as_written": "FrontierCode 2.0, Xhigh effort, mean@5. Cognition averaged the composite scores over five attempts per task on 132 tasks. No fallback models. (Section 8.4, Figure 8.4.A, pp. 223 to 224)",
+        "section": "capabilities"
+      },
+      {
+        "benchmark": "terminal-bench-4-1",
+        "score": 67.9,
+        "unit": "%",
+        "harnessId": "claude-code",
+        "as_written": "Terminal-Bench 4.1, Max effort, Claude Code simple harness (--bare mode), offline, 10 trials per task and 660 trials total. Fallback models handled 4.8% of requests across 6.2% of trials. (Section 8.5, pp. 224 to 225)",
+        "section": "capabilities"
+      },
+      {
+        "benchmark": "terminal-bench-science",
+        "score": 74.9,
+        "unit": "%",
+        "harnessId": "claude-code",
+        "as_written": "Terminal-Bench-Science 0.1, Max effort, Claude Code simple harness (--bare mode), offline, 10 trials on each of 70 tasks. Fallback models handled 5.4% of requests across 7.3% of trials. Anthropic reran one trial when the fallback was unavailable. (Section 8.6, pp. 225 to 226)",
+        "section": "capabilities"
+      },
+      {
+        "benchmark": "arxivmath",
+        "score": 86.7,
+        "unit": "%",
+        "as_written": "ArXivMath, November 2026 release, Max effort without tools, 49 problems and four attempts per problem. With offline code execution, accuracy was 93.9%. Anthropic cautions that the evaluation settings may raise the scores. (Section 8.8, Figure 8.8.A, pp. 227 to 228)",
+        "section": "capabilities"
+      },
+      {
+        "benchmark": "programbench",
+        "measure": "tests-passed",
+        "score": 80.5,
+        "unit": "%",
+        "harnessId": "mini-swe-agent",
+        "as_written": "ProgramBench hidden-test pass rate on 166 tasks, mini-swe-agent, no time limit, one 1M-token context window. The harness hid the remaining token count. Showing that count raised the score to 92.6%. Fallback models handled some attempts. (Section 8.10.1, pp. 230 to 231)",
+        "section": "capabilities"
+      },
+      {
+        "benchmark": "hle-diamond",
+        "score": 69.3,
+        "unit": "%",
+        "as_written": "HLE-Diamond, 1,000 questions, Max effort without tools, 980k tokens per attempt and a 512k output cap. With search, web fetch and code execution, accuracy was 84.3%. Opus 5.5 graded the answers. Some questions used fallbacks. (Section 8.11.1, Figures 8.11.1.A and 8.11.1.B, pp. 231 to 233)",
+        "section": "capabilities"
+      },
+      {
+        "benchmark": "wandr",
+        "score": 69.3,
+        "unit": "%",
+        "as_written": "WANDR soft F1, Max effort, 500 tasks, 980k tokens per task and an Opus 5.5 judge. Anthropic used a frozen web index and modified grading. The scores do not compare directly with the live-web results. (Section 8.11.2, Figure 8.11.2.A, pp. 233 to 234)",
+        "section": "capabilities"
+      },
+      {
+        "benchmark": "chartography",
+        "score": 78.2,
+        "unit": "%",
+        "as_written": "Chartography, 100 tasks, adaptive thinking at Max effort without tools, Gemini 3.5 Flash grader. With tools the score was 89.4%. Anthropic averaged five runs per setting without stopped answers. (Section 8.13.1, Figure 8.13.1.A, pp. 237 to 238)",
+        "section": "capabilities"
+      },
+      {
+        "benchmark": "benchcad-2-1",
+        "score": 64.5,
+        "unit": "%",
+        "as_written": "BenchCAD 2.1 Core, 100 problems, adaptive thinking at Max effort without tools, up to 60 rounds and 500,000 output tokens. With tools and no round or token limit, the score was 82.0%. Both settings used the official scorer and averaged five runs. (Section 8.13.2, Figure 8.13.2.A, pp. 240 to 241)",
+        "section": "capabilities"
+      },
+      {
+        "benchmark": "osworld-2-1-offline",
+        "score": 89.1,
+        "unit": "%",
+        "as_written": "OSWorld 2.1 offline set, partial score, Max effort, Pass@1 averaged over five attempts on 82 tasks. The strict pass rate was 56.1%. Anthropic found grading code or answers for at least 22 tasks in training data. (Section 8.13.3, Figure 8.13.3.A, pp. 242 to 244)",
+        "section": "capabilities"
+      },
+      {
+        "benchmark": "erqa",
+        "score": 84.8,
+        "unit": "%",
+        "as_written": "ERQA accuracy on 400 questions, adaptive thinking at Max effort, one answer per question without tools. Anthropic used the authors’ letter-only prompt. (Section 8.13.5, Figure 8.13.5.A, pp. 247 to 248)",
+        "section": "capabilities"
+      },
+      {
+        "benchmark": "harvey-lab-2-0",
+        "score": 2109,
+        "unit": "elo",
+        "as_written": "Harvey LAB 2.0, Max effort, Elo rating with a standard error of 23. Harvey AI ran 100 tasks using its pairwise grader and a fixed web snapshot. (Section 8.14.2, Table 8.14.2.A, p. 249)",
+        "section": "capabilities"
+      },
+      {
+        "benchmark": "automationbench-1-5",
+        "score": 50,
+        "unit": "%",
+        "as_written": "AutomationBench 1.5, Max effort, pass^5 without fallbacks. Zapier ran 100 private tasks with deterministic checks. A task counted only when all five attempts passed. (Section 8.14.5, Figure 8.14.5.A, p. 251)",
+        "section": "capabilities"
+      },
+      {
+        "benchmark": "physicianbench",
+        "score": 53.9,
+        "unit": "%",
+        "as_written": "PhysicianBench attempt pass rate, Max effort. Anthropic ran 100 tasks with five attempts each and graded them with Opus 5. The figure averages across runs. (Section 8.15.3, Figure 8.15.3.A, pp. 252 and 255)",
+        "section": "health"
+      },
+      {
+        "benchmark": "global-mmlu",
+        "score": 93.6,
+        "unit": "%",
+        "as_written": "GMMLU average accuracy across 42 languages, adaptive thinking at Max effort, one trial without tools. Anthropic enabled fallbacks and excluded blocked or unanswered questions (0.3%). (Section 8.17.1, Figure 8.17.1.A, pp. 257 to 258)",
+        "section": "capabilities"
+      },
+      {
+        "benchmark": "milu",
+        "score": 93.2,
+        "unit": "%",
+        "as_written": "MILU average accuracy across 11 languages, adaptive thinking at Max effort, five trials without tools. Anthropic enabled fallbacks and excluded blocked or unanswered questions (under 0.1%). (Section 8.17.2, Figure 8.17.2.A, pp. 257 to 259)",
+        "section": "capabilities"
       }
     ]
   }
