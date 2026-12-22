@@ -14,12 +14,49 @@ import {
   buildCatalogSites,
   extractHubLinks,
   selectFreshEntries,
+  pagesToCheck,
   siteAttribution,
   siteForPage,
   readingOrder,
   openedKey,
 } from './sites.ts';
 import { WIDE_GENERAL } from './papers.ts';
+
+test('PhAIL checks uncataloged protocols even when an undated sitemap was already seen', () => {
+  const root = 'https://phail.ai';
+  const board = (slug: string) => ({ url: root + '/benchmark/' + slug });
+  const catalog = ['droid', 'pick-and-place-droid-v1.0/'].map(slug => ({
+    org: 'Positronic Robotics', links: { leaderboard: board(slug).url, site: root + '/about' },
+  }));
+  const [site] = buildCatalogSites(catalog, 2, { seeds: [] });
+  const maps = [board('droid'), board('pick-and-place-droid-v1.0'), board('robolab'), board('robolab'),
+    board('molmospaces'), board('robolab?thinking=free'), board('private'), board('x/results'),
+    { url: 'https://other.phail.ai/benchmark/not-ours' }, { url: root + '/holidays' }, { url: root + '/model/Robot-Bench' }];
+  const robots = parseRobots('User-agent: *\nDisallow: /benchmark/private');
+  const first = selectFreshEntries(maps, site.host, robots, '2026-12-22');
+  const again = selectFreshEntries(maps, site.host, robots, '2026-12-22', first.ids);
+  assert.deepEqual(again.fresh, []);
+  assert.deepEqual(pagesToCheck(site, first), [board('robolab'), board('molmospaces')]);
+  assert.deepEqual(pagesToCheck(site, again), pagesToCheck(site, first));
+  site.protocols!.add('/benchmark/robolab');
+  site.protocols!.add('/benchmark/molmospaces');
+  assert.deepEqual(pagesToCheck(site, again), []);
+  const news = { url: root + '/blog/new-tasks' };
+  assert.deepEqual(pagesToCheck(site, { entries: again.entries, fresh: [maps[0], news] }), [news]);
+  assert.equal(pageRank(root + '/model/Robot-Bench'), 0);
+  assert.equal(pageRank(root + '/holidays'), 0);
+});
+
+test('PhAIL reads each task label and checks the replay identity before proposing it', () => {
+  const url = 'https://phail.ai/benchmark/robolab';
+  const html = '<title>PhAIL – Best in-sim policy (NVIDIA RoboLab)</title>' +
+    '<p class="bench-details">RoboLab-120 · Simulated Franka Panda</p><positronic-replay data-benchmark="robolab">';
+  assert.deepEqual(pageFinds(html, url).names, ['PhAIL RoboLab-120']);
+  assert.deepEqual(pageFinds(html, url.replace('robolab', 'molmospaces')).names, []);
+  assert.deepEqual(pageFinds(html.replace('RoboLab-120', 'For fun, not a benchmark'), url).names, []);
+  assert.deepEqual(pageFinds(html.replace('bench-details', 'missing'), url).names, []);
+  assert.deepEqual(pageFinds(html, url.replace('phail.ai', 'example.org')).names, []);
+});
 
 test('robots.txt: this reader follows its own group when there is one, else the group for every agent', () => {
   const txt = ['User-agent: *', 'Disallow: /private/', 'Allow: /private/press/', '', 'User-agent: GPTBot', 'Disallow: /', '', 'Sitemap: https://example.org/sitemap.xml'].join('\n');

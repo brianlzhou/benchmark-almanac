@@ -122,6 +122,8 @@ export interface Site {
   org: string;
   records: number;
   rootRecords?: number;
+  /** PhAIL lists its protocols at separate, undated URLs. */
+  protocols?: Set<string>;
   /** On note.com each account has its own maker and publication history. */
   accounts?: Map<string, Site>;
 }
@@ -160,6 +162,7 @@ export function buildCatalogSites(
   const rootOrgs = new Map<string, Map<string, number>>();
   const rootCount = new Map<string, number>();
   const accounts = new Map<string, Site>();
+  const protocols = new Set<string>();
 
   for (const b of registry) {
     const hosts = new Set<string>();
@@ -170,6 +173,7 @@ export function buildCatalogSites(
         try {
           const page = new URL(u);
           const h = page.hostname.toLowerCase().replace(/^www\./, '');
+          if (h === 'phail.ai' && kind === 'leaderboard') protocols.add(page.pathname.replace(/\/$/, ''));
           if (h === 'note.com') {
             const author = noteAuthor(page.pathname);
             if (!author || !b.org) continue;
@@ -249,6 +253,8 @@ export function buildCatalogSites(
   // A link from a catalog entry to this directory does not identify the maker of its other entries.
   const atlas = byHost.get('atlas.village.dev');
   if (atlas) atlas.org = '';
+  const phail = byHost.get('phail.ai');
+  if (phail) phail.protocols = protocols;
 
   return [...byHost.values()].sort((a, b) => (b.rootRecords ?? b.records) - (a.rootRecords ?? a.records) || b.records - a.records || a.host.localeCompare(b.host));
 }
@@ -366,6 +372,7 @@ export function pageRank(url: string): number {
   if (!p || p === '/' || SKIP_PATH.test(p)) return 0;
   const host = new URL(url).hostname.replace(/^www\./, '');
   const path = p.split('?')[0];
+  if (host === 'phail.ai' && (path.startsWith('/model/') || path === '/holidays')) return 0;
   if (host === '21st.dev' && /^\/@[^/]+\/(?:templates|components)(?:\/|$)/i.test(path)) return 0;
   if (host === 'atlas.village.dev' && /^\/models(?:\/|$)/.test(path)) return 0;
   // A glossary definition can also look like an audit. Exclude it before either queue sees the page.
@@ -416,6 +423,18 @@ export function pageFinds(html: string, url: string): { names: string[]; introdu
   const clean = (n: string) => n.replace(LEAD_WORDS, '').replace(PAGE_SUFFIX, '').replace(/\s+(?:A|An|The)$/, '').trim();
   const path = pathOf(url).split('?')[0];
   const host = path ? new URL(url).hostname.replace(/^www\./, '') : '';
+  // Every PhAIL title starts with the same site name. The board supplies the task
+  // underneath the heading and repeats its protocol ID on the episode list.
+  if (host === 'phail.ai' && path.startsWith('/benchmark/')) {
+    const slug = path.match(/^\/benchmark\/([a-z0-9][\w.-]*)\/?$/i)?.[1];
+    const replay = html.match(/<positronic-replay\b[^>]*\bdata-benchmark="([^"]+)"/i)?.[1];
+    const details = stripTags(html.match(/<p class="bench-details">([\s\S]*?)<\/p>/i)?.[1] ?? '').trim();
+    const task = details.split(' · ')[0].trim();
+    if (!task || !slug || replay !== slug || /\bnot a benchmark\b/i.test(details))
+      return { names: [], introduced: false, title, text };
+    const name = 'PhAIL ' + task;
+    return { names: [name], introduced: true, title: name, text };
+  }
   const reviewed = reviewedArticles.get(host + path.replace(/\/$/, ''));
   if (reviewed && title.replace(/’/g, "'").replace(/\s+\|\s+(?:G2 AI|Deepgram)$/, '') === reviewed)
     return { names: [], introduced: false, title: head, text };
@@ -516,6 +535,19 @@ export function selectFreshEntries(
   const old = new Set(prevSeen ?? ids);
   const fresh = worth.filter((e) => !old.has(short(pathOf(e.url))));
   return { entries, fresh, mode: isBaseline ? 'list, first baseline' : 'list', ids, isBaseline };
+}
+
+// The first sitemap scan saved both simulation boards as seen without cataloging
+// them. Reconcile the allowed board URLs against the catalog on every scan, even
+// after a failed page read. Keep ordinary freshness rules for news and other sites.
+export function pagesToCheck(site: Site, selection: Pick<ReturnType<typeof selectFreshEntries>, 'entries' | 'fresh'>): Entry[] {
+  if (site.host !== 'phail.ai' || !site.protocols) return selection.fresh;
+  const missing = new Map<string, Entry>();
+  for (const entry of selection.entries) {
+    const path = entry.url.match(/^https:\/\/phail\.ai(\/benchmark\/[a-z0-9][\w.-]*)\/?$/i)?.[1];
+    if (path && !site.protocols.has(path)) missing.set(path, entry);
+  }
+  return [...missing.values(), ...selection.fresh.filter(e => !pathOf(e.url).startsWith('/benchmark/'))];
 }
 
 /**
@@ -662,7 +694,7 @@ export async function sites(r: Reader) {
     if (sel.isBaseline) baselines++;
     if (sel.ids?.length) r.remember(name, sel.ids);
     let n = 0;
-    for (const entry of sel.fresh) {
+    for (const entry of pagesToCheck(site, sel)) {
       const rank = pageRank(entry.url);
       if (!rank) continue;
       const publisher = siteForPage(site, entry.url);
