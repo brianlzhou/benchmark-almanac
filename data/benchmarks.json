@@ -4133,7 +4133,6 @@
       "ActionMesh ActionBench"
     ],
     "metric": "Sequence Chamfer distance (CD-4D)",
-    "family": "actionbench-4d",
     "version": "16 frames",
     "measures": [
       {
@@ -4194,7 +4193,6 @@
     "added": "2026-12-21",
     "released": "2026-12",
     "metric": "Sequence Chamfer distance (CD-4D)",
-    "family": "actionbench-4d",
     "version": "91 frames"
   },
   {
@@ -106896,7 +106894,6 @@
     "envId": "isaac-sim",
     "gymScope": "built-on",
     "metric": "Test success rate",
-    "family": "ebench",
     "version": "Paper Test"
   },
   {
@@ -106925,12 +106922,12 @@
     "envId": "isaac-sim",
     "gymScope": "built-on",
     "metric": "Success rate",
-    "family": "ebench",
     "version": "Test-Mini",
     "evidence": [
       "https://github.com/Sage-PhysicalAI/EBench",
       "https://sage-physicalai.github.io/EBench-doc/challenge/",
-      "https://internrobotics.shlab.org.cn/eval/evaluation-list"
+      "https://internrobotics.shlab.org.cn/eval/evaluation-list",
+      "https://raw.githubusercontent.com/Sage-PhysicalAI/EBench/HEAD/README.md"
     ],
     "added": "2026-12-22"
   },
@@ -279718,7 +279715,6 @@
     "level": "everyday",
     "scoring": "verified",
     "format": "short-answer",
-    "family": "pixmo",
     "version": "Count",
     "description": "Models count objects in natural images and give the exact number. Scored by accuracy on the test split.",
     "org": "Allen Institute for AI (Molmo and PixMo)",
@@ -279750,7 +279746,6 @@
     "level": "expert",
     "scoring": "verified",
     "format": "prediction",
-    "family": "pixmo",
     "version": "Points-Eval",
     "description": "Models locate objects described by referring expressions in images. The test contains 436 examples with human-filtered points and segmentation masks.",
     "org": "Allen Institute for AI",
@@ -323726,7 +323721,6 @@
     "level": "everyday",
     "scoring": "verified",
     "format": "multiple-choice",
-    "family": "seed-bench",
     "version": "2-Plus",
     "description": "Multimodal models answer multiple-choice questions about text-rich images such as charts, maps and web pages.",
     "org": "Tencent AI Lab (ARC Lab)",
@@ -323737,12 +323731,14 @@
       "dataset": "https://huggingface.co/datasets/AILab-CVC/SEED-Bench-2-plus"
     },
     "access": "public",
-    "note": "A text-rich companion to SEED-Bench-2, not a replacement.",
+    "note": "SEED-Bench-2-Plus focuses on charts, maps and web pages. It complements the broader SEED-Bench-2 test.",
     "unit": "%",
     "better": "higher",
     "confidence": "likely",
     "evidence": [
-      "https://huggingface.co/papers/2404.16790"
+      "https://huggingface.co/papers/2404.16790",
+      "https://github.com/AILab-CVC/SEED-Bench",
+      "https://huggingface.co/datasets/AILab-CVC/SEED-Bench-2-plus"
     ],
     "added": "2026-11-01"
   },
@@ -323754,7 +323750,6 @@
     "level": "expert",
     "scoring": "verified",
     "format": "multiple-choice",
-    "family": "seed-bench",
     "version": "R1",
     "description": "Models answer multiple-choice questions about real videos and everyday planning. Three evaluation levels test in-distribution performance and generalization across environments and tasks.",
     "org": "Tencent ARC Lab",
@@ -349763,7 +349758,6 @@
     "level": "expert",
     "scoring": "verified",
     "format": "code",
-    "family": "swe-bench-live",
     "version": "original",
     "description": "Agents resolve recent GitHub issues gathered by an automated pipeline, with 50 new verified Python tasks added each month. Tests in a docker sandbox check each patch.",
     "org": "Microsoft",
@@ -349776,14 +349770,15 @@
       "leaderboard": "https://swe-bench-live.github.io/"
     },
     "access": "public",
-    "note": "MultiLang (January 2026, 1,077 tasks in 8 languages by August 2026) and Windows (March 2026) splits have their own leaderboards. Scores depend on the snapshot month. Published at NeurIPS 2025 (Datasets & Benchmarks).",
+    "note": "This page shows the frozen Python Lite leaderboard. Verified uses a different split. MultiLang launched in January 2026 and Windows in March. By August 2026, MultiLang covered 1,077 tasks in eight languages. Windows covered 66 tasks. The authors presented SWE-bench-Live at NeurIPS 2025.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://github.com/microsoft/SWE-bench-Live",
       "https://arxiv.org/abs/2505.23419",
-      "https://neurips.cc/virtual/2025/poster/121677"
+      "https://neurips.cc/virtual/2025/poster/121677",
+      "https://swe-bench-live.github.io/"
     ],
     "added": "2026-11-01",
     "envId": "swe-gym",
@@ -349839,7 +349834,6 @@
     "level": "expert",
     "scoring": "verified",
     "format": "code",
-    "family": "swe-bench-live",
     "version": "verified",
     "description": "Task success on the official Verified split. The source reports each submission denominator separately. Other language and platform splits remain separate.",
     "org": "Microsoft",
@@ -349852,12 +349846,13 @@
       "leaderboard": "https://swe-bench-live.github.io/"
     },
     "access": "public",
-    "note": "Task success on the official Verified split. The source reports each submission denominator separately. Other language and platform splits remain separate.",
+    "note": "The authors keep both Verified and Lite fixed as the full test grows. The leaderboard gives the number of tasks for each submission.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
-      "https://swe-bench-live.github.io/"
+      "https://swe-bench-live.github.io/",
+      "https://github.com/microsoft/SWE-bench-Live"
     ],
     "added": "2026-11-01"
   },
@@ -356635,7 +356630,6 @@
     "level": "everyday",
     "scoring": "verified",
     "format": "agent-task",
-    "family": "tau-bench",
     "version": "airline",
     "description": "Agents help simulated airline customers through tools while following airline policies on the original tasks. The score is pass^1 as a percentage.",
     "org": "Sierra",
@@ -356665,7 +356659,6 @@
     "level": "everyday",
     "scoring": "verified",
     "format": "agent-task",
-    "family": "tau-bench",
     "version": "retail",
     "description": "Agents help simulated retail customers through tools while following store policies on the original tasks. The score is pass^1 as a percentage.",
     "org": "Sierra",
@@ -357581,7 +357574,6 @@
     "level": "frontier",
     "scoring": "verified",
     "format": "agent-task",
-    "family": "tcsexam",
     "version": "Full",
     "description": "Agents prove theorems, write solvers, build mathematical constructions and address open conjectures in theoretical computer science.",
     "org": "Moonshot AI",
@@ -357595,7 +357587,6 @@
     },
     "access": "public",
     "note": "The Full leaderboard reports seven models on 100 tasks. Its index combines four track scores and can exceed 100 points.",
-    "successor": "tcsexam-lite",
     "unit": "index",
     "better": "higher",
     "confidence": "verified",
@@ -357617,7 +357608,6 @@
     "level": "frontier",
     "scoring": "verified",
     "format": "agent-task",
-    "family": "tcsexam",
     "version": "Lite",
     "description": "Agents solve 20 theoretical computer science tasks, five per track. The default solver protocol gives hidden feedback only after submission.",
     "org": "Moonshot AI",
@@ -390983,7 +390973,6 @@
       "https://research.nvidia.com/labs/lpr/visualreasoninggym/"
     ],
     "added": "2026-12-17",
-    "family": "visualgym-ladder",
     "version": "Full",
     "envId": "visualreasoninggym",
     "gymScope": "eval-split"
@@ -391015,7 +391004,6 @@
       "https://research.nvidia.com/labs/lpr/visualreasoninggym/"
     ],
     "added": "2026-12-17",
-    "family": "visualgym-ladder",
     "version": "MINI",
     "envId": "visualreasoninggym",
     "gymScope": "eval-split"
