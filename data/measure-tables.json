@@ -1113585,132 +1113585,6 @@
       "displayDecimals": 1
     }
   ],
-  "frontier3d-million": [
-    {
-      "key": "overall-elo",
-      "title": "Overall game preference ratings",
-      "source": "https://www.frontier-3d.com/",
-      "locator": "Overall leaderboard, Model and Elo columns",
-      "retrieved": "2026-12-23",
-      "condition": "The publisher reports ratings across games. The confidence limits are signed offsets from each rating.",
-      "columns": [
-        {
-          "name": "Elo",
-          "definition": "Overall preference rating.",
-          "unit": "elo",
-          "better": "higher",
-          "kind": "score"
-        },
-        {
-          "name": "Upper offset",
-          "definition": "Offset from the rating to the upper 95% confidence limit.",
-          "unit": "elo",
-          "better": null,
-          "kind": "stat"
-        },
-        {
-          "name": "Lower offset",
-          "definition": "Offset from the rating to the lower 95% confidence limit.",
-          "unit": "elo",
-          "better": null,
-          "kind": "stat"
-        }
-      ],
-      "rows": [
-        {
-          "label": "GPT-6.3 Astra",
-          "values": [
-            1531,
-            238,
-            -132
-          ],
-          "model": "gpt-6-3-astra"
-        },
-        {
-          "label": "Fable 5.2",
-          "values": [
-            1490,
-            170,
-            -101
-          ],
-          "model": "claude-fable-5-2"
-        },
-        {
-          "label": "Opus 5.5",
-          "values": [
-            1325,
-            130,
-            -78
-          ],
-          "model": "claude-opus-5-5"
-        },
-        {
-          "label": "Gemini 4 Neon",
-          "values": [
-            1154,
-            74,
-            -57
-          ],
-          "model": "gemini-4-neon"
-        },
-        {
-          "label": "DeepSeek V4.1 Flash 1214",
-          "values": [
-            1038,
-            100,
-            -94
-          ],
-          "model": "deepseek-v4-1-flash-1214"
-        },
-        {
-          "label": "Kimi K3.1 Pro",
-          "values": [
-            889,
-            103,
-            -114
-          ],
-          "model": "kimi-k3-1-pro"
-        },
-        {
-          "label": "Qwen 4 Max",
-          "values": [
-            883,
-            110,
-            -125
-          ],
-          "model": "qwen4-max"
-        },
-        {
-          "label": "Muse Wonder 1.0",
-          "values": [
-            685,
-            93,
-            -130
-          ],
-          "model": "muse-wonder"
-        },
-        {
-          "label": "Grok 4.7",
-          "values": [
-            580,
-            122,
-            -200
-          ],
-          "model": "grok-4-7"
-        },
-        {
-          "label": "GLM-5.4",
-          "values": [
-            539,
-            118,
-            -255
-          ],
-          "model": "glm-5-4"
-        }
-      ],
-      "displayDecimals": 0
-    }
-  ],
   "genread-cn": [
     {
       "key": "recovery",
@@ -1982116,20 +1981990,13 @@
   "deskeval-slides": [
     {
       "key": "presentations",
-      "title": "Presentation quality and cost",
+      "title": "Presentation quality by dimension",
       "source": "https://workbuddybench.com/deskeval-slides/assets/site-app.js?v=wb-20261219b",
-      "locator": "MODELS array and leaderboard column descriptions. The DeskEval-Slides README also lists the counts and scores.",
-      "retrieved": "2026-12-21",
+      "retrieved": "2026-12-23",
+      "locator": "DeskEval-Slides MODELS array, L0, valid deck counts and L1 through L3.",
       "condition": "Each configuration attempts all 192 tasks. The overall score weights structure at 35%, content at 30% and visual quality at 35%. Invalid decks score zero.",
-      "note": "Tencent reports cost per task and validity separately. The table keeps the published overall scores and effort labels.",
+      "note": "The ranking reports Overall and mean cost per task. This table lists render validity and the three quality dimensions.",
       "columns": [
-        {
-          "name": "Overall",
-          "definition": "Mean deck score across the 192 tasks.",
-          "unit": "points",
-          "better": "higher",
-          "kind": "score"
-        },
         {
           "name": "L0",
           "definition": "Share of presentations that render successfully.",
@@ -1982164,13 +1982031,6 @@
           "unit": "points",
           "better": "higher",
           "kind": "score"
-        },
-        {
-          "name": "Cost",
-          "definition": "Mean cost per task in US dollars.",
-          "unit": "USD/task",
-          "better": "lower",
-          "kind": "stat"
         }
       ],
       "rows": [
@@ -1982180,13 +1982040,11 @@
           "harnessId": "claude-code",
           "setting": "Claude Code, effort Medium",
           "values": [
-            84.16,
             100,
             192,
             98.71,
             90.27,
-            64.38,
-            2.07
+            64.38
           ]
         },
         {
@@ -1982195,13 +1982053,11 @@
           "harnessId": "codex",
           "setting": "Codex, effort Medium",
           "values": [
-            83.84,
             100,
             192,
             95.93,
             91.6,
-            65.1,
-            4.28
+            65.1
           ]
         },
         {
@@ -1982210,13 +1982066,11 @@
           "harnessId": "codex",
           "setting": "Codex, effort Medium",
           "values": [
-            83.81,
             100,
             192,
             96.74,
             92.17,
-            63.7,
-            0.69
+            63.7
           ]
         },
         {
@@ -1982225,13 +1982079,11 @@
           "harnessId": "opencode",
           "setting": "OpenCode, effort High",
           "values": [
-            82.32,
             100,
             192,
             94.99,
             89.26,
-            63.69,
-            1.14
+            63.69
           ]
         },
         {
@@ -1982240,13 +1982092,11 @@
           "harnessId": "opencode",
           "setting": "OpenCode, effort High",
           "values": [
-            81.77,
             100,
             192,
             95.68,
             84.49,
-            65.52,
-            0.96
+            65.52
           ]
         },
         {
@@ -1982255,13 +1982105,11 @@
           "harnessId": "claude-code",
           "setting": "Claude Code, effort Medium",
           "values": [
-            79.87,
             100,
             192,
             97.53,
             87.85,
-            55.37,
-            0.39
+            55.37
           ]
         },
         {
@@ -1982270,13 +1982118,11 @@
           "harnessId": "opencode",
           "setting": "OpenCode, effort High",
           "values": [
-            79.11,
             99.48,
             191,
             93.87,
             86.35,
-            58.15,
-            0.04
+            58.15
           ]
         },
         {
@@ -1982285,13 +1982131,11 @@
           "harnessId": "opencode",
           "setting": "OpenCode, effort Max",
           "values": [
-            77.35,
             97.92,
             188,
             94.4,
             84.68,
-            54,
-            1.04
+            54
           ]
         },
         {
@@ -1982300,13 +1982144,11 @@
           "harnessId": "opencode",
           "setting": "OpenCode, effort Max",
           "values": [
-            73.25,
             97.92,
             188,
             86.24,
             80.06,
-            54.42,
-            0.09
+            54.42
           ]
         },
         {
@@ -1982315,13 +1982157,11 @@
           "harnessId": "opencode",
           "setting": "OpenCode, effort N/A",
           "values": [
-            70.88,
             99.48,
             191,
             92.19,
             82.45,
-            39.66,
-            0.15
+            39.66
           ]
         },
         {
@@ -1982330,13 +1982170,11 @@
           "harnessId": "opencode",
           "setting": "OpenCode, effort High",
           "values": [
-            70.79,
             97.4,
             187,
             88.45,
             82.4,
-            43.17,
-            0.16
+            43.17
           ]
         },
         {
@@ -1982345,13 +1982183,11 @@
           "harnessId": "codex",
           "setting": "Codex, effort Medium",
           "values": [
-            52.66,
             72.4,
             139,
             61.13,
             61.75,
-            36.39,
-            0.27
+            36.39
           ]
         }
       ]
