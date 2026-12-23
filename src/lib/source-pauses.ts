@@ -62,8 +62,13 @@ export function pausedURL(url?: string): boolean {
   if (!url || !URL.canParse(url)) return false;
   const { hostname, pathname } = new URL(url);
   if (hostname.replace(/\.+$/, '') === 'pmc.ncbi.nlm.nih.gov' && /^\/articles(?:\/|$)/.test(pathname)) return true;
+  // Both direct CursorBench readers record restrictions on automated extraction.
+  if (/^(?:www\.)?cursor\.com$/.test(hostname.replace(/\.+$/, '')) &&
+      /^\/(?:cursorbench|blog\/composer-2)(?:\/|$)/.test(pathname)) return true;
   // See section 3 of https://www.nvidia.com/en-us/about-nvidia/terms-of-service/ for extraction restrictions.
   if (hostname.replace(/\.+$/, '') === 'research.nvidia.com' && /^\/benchmarks\/sol-execbench(?:\/|$)/.test(pathname)) return true;
+  // The AI FPL reader records a robots.txt exclusion for the WordPress API.
+  if (hostname.replace(/\.+$/, '') === 'www.ai-fpl.com' && pathname.startsWith('/wp-json/')) return true;
   // The public dashboard allows readers. The app excludes /api in robots.txt (2026-12-17).
   if (hostname.replace(/\.+$/, '') === 'app.primeintellect.ai' && pathname.startsWith('/api')) return true;
   // RoboColosseum allows the website but excludes /api/ in robots.txt (checked 2026-12-15).
