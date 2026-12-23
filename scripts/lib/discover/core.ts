@@ -3,6 +3,7 @@
 import { setTimeout as sleep } from 'node:timers/promises';
 import { githubRequest } from './github.ts';
 import { spaceLookup } from '../../../src/lib/hf-spaces.ts';
+import { reviewedDiscoveryLookup, reviewedNamesake } from '../../../src/lib/reviewed-discoveries.ts';
 import { reviewedLinkLookup } from '../../../src/lib/discovery-links.ts';
 import { pausedURL } from '../../../src/lib/source-pauses.ts';
 import { existsSync } from 'node:fs';
@@ -102,6 +103,7 @@ const reviewedPath = dataPath('reviewed.json');
 const reviewed = existsSync(reviewedPath) ? readJson<{ rejected?: { name: string; url?: string }[] }>(reviewedPath) : {};
 const knownSpace = spaceLookup(registry, reviewed.rejected ?? []);
 const knownLink = reviewedLinkLookup(registry, reviewed.rejected ?? []);
+const reviewedFind = reviewedDiscoveryLookup(registry, reviewed.rejected ?? []);
 if (reviewed.rejected) {
   for (const r of reviewed.rejected) {
     const file = /^LightEval module ([\w-]+\.py)$/.exec(r.name)?.[1];
@@ -157,7 +159,7 @@ function otherWithSameName(c: { introduced?: boolean; arxiv?: string; repo?: str
   if (first(c.org) && first(c.org) === first(b.org)) return false;
   return !!(o1 && o2 && !o1.includes(o2) && !o2.includes(o1));
 }
-type Lookup = Pick<Partial<Candidate>, 'title' | 'feeds' | 'curated' | 'registries' | 'site' | 'dataset'> & { name: string; url?: string; arxiv?: string; repo?: string; org?: string; introduced?: boolean; sameNameAs?: string };
+type Lookup = Pick<Partial<Candidate>, 'key' | 'decision' | 'title' | 'feeds' | 'curated' | 'registries' | 'site' | 'dataset'> & { name: string; url?: string; arxiv?: string; repo?: string; org?: string; introduced?: boolean; sameNameAs?: string };
 /** Every record (or left-out mark) a find's name matches. */
 function namedIds(name: string): string[] {
   const id = knownId(name);
@@ -176,13 +178,22 @@ export function knownFind(c: Lookup, how?: How): string | undefined {
       return b && catalogPaper(b) === ax;
     }) ?? paper;
   }
-  const linked = knownLink(c, how);
+  const linked = knownLink(c, how) ?? reviewedFind(c, how);
   if (linked) return linked;
   if (c.url && !ax && !c.introduced && !c.org && !c.repo && !c.site &&
       !c.feeds?.length && !c.curated?.length && !c.registries?.some((r) => r.source !== 'lighteval') &&
       reviewedLightEval.get(c.url) === key(c.name)) return 'left-out:' + key(c.url);
   // known when any record with the name is this test: a left-out mark, or a record it does not differ from
   return namedIds(c.name).find((id) => id.startsWith('left-out:') || (c.sameNameAs !== id && !otherWithSameName(c, id))) ?? knownSpace(c);
+}
+
+/** Saved findings omit the introduction flag. Restore it for a fresh name check unless a source review
+ *  needs the original namesake, which a different edition can change. */
+export function knownOnRecheck(c: Candidate): string | undefined {
+  if (!c.sameNameAs) return knownFind(c);
+  const twin = reviewedNamesake(c);
+  if (twin) return c.sameNameAs === twin ? knownFind(c) : undefined;
+  return knownFind({ ...c, sameNameAs: undefined, introduced: true });
 }
 /** The cataloged record a find shares its name with, when the find is a different test. */
 export function sameNameAs(c: Lookup, how?: How): string | undefined {
@@ -407,10 +418,12 @@ function upsert(c: Find, how: How): { known: string } | { candidate: Candidate }
   const k = knownFind(c, how);
   if (k) return { known: k };
   const twin = sameNameAs(c, how);
-  const cur =
-    byKey.get(c.key) ??
-    byKey.get(key(c.name)) ??
-    ({ key: c.key, name: c.name, title: c.title, url: c.url, first: TODAY, last: TODAY, feeds: [], curated: [], registries: [], stageA: 0, general: false, niche: false, score: 0, decision: 'watch' } as Candidate);
+  // Merging another edition into a reviewed record would retain its old title and URL and hide the new lead.
+  const previous = byKey.get(c.key) ?? byKey.get(key(c.name));
+  const cur: Candidate = previous && !reviewedFind(previous) ? previous : {
+    key: c.key, name: c.name, title: c.title, url: c.url, first: TODAY, last: TODAY,
+    feeds: [], curated: [], registries: [], stageA: 0, general: false, niche: false, score: 0, decision: 'watch',
+  };
   cur.last = TODAY;
   // Re-reading the same AINews issue can correct a citation previously taken from
   // the start of a mixed bullet. Leave candidates with independent evidence alone.
