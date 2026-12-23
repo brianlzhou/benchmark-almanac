@@ -15,8 +15,7 @@ export function writeJson(path: string, value: unknown) {
   writeFileSync(path, `${JSON.stringify(value, null, 2)}\n`);
 }
 
-/** Loose match key: "SWE-bench Verified" and "SWE Bench verified" meet; versions stay apart. */
-export function key(name: string): string {
+function foldedName(name: string): string {
   return name
     // compatibility forms become plain ones: subscript and superscript digits ("π₀.₅", "π³"), full-width letters
     .normalize('NFKC')
@@ -28,8 +27,25 @@ export function key(name: string): string {
     .replace(/²/g, '2')
     .replace(/’/g, "'")
     .replace(/(\d)\.0\b/g, '$1')
-    .replace(/\b(benchmark|the)\b/g, '')
-    .replace(/[^a-z0-9]/g, '');
+    .replace(/\b(benchmark|the)\b/g, '');
+}
+
+/** Loose match key: "SWE-bench Verified" and "SWE Bench verified" meet; versions stay apart. */
+export function key(name: string): string {
+  return foldedName(name).replace(/[^a-z0-9]/g, '');
+}
+
+// Model names can mix scripts. Dropping letters from 医大模型2.0 leaves only the version.
+export function modelKey(name: string): string {
+  // Physical Intelligence publishes both π0.6 and π*0.6. The star names the trained variant.
+  const folded = foldedName(name).replace(/^pi\s*[*∗]\s*(?=\d)/, 'pistar');
+  // Claude 2.1 and its catalog ID claude-2-1 mean the same version. Claude 21 does not.
+  const version = folded.trim().match(/^claude[\s_-]*(\d+)[._-](\d+)$/);
+  if (version) return 'claude:' + version[1] + '.' + version[2];
+  const compact = folded.replace(/[^\p{L}\p{M}\p{N}]/gu, '');
+  if (/\p{L}/u.test(compact)) return compact;
+  // An explicitly listed number needs its own punctuation. Marks alone cannot identify a model.
+  return /\p{N}/u.test(compact) ? name.normalize('NFKC').trim() : '';
 }
 
 export function slug(name: string): string {

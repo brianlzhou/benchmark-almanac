@@ -1,6 +1,6 @@
 // Maps the names outside sources give models ("opus-5.5-max", "anthropic/claude-opus-4-20250514",
 // "GPT-6 Astra (xhigh)") to ids in data/models.json, and splits off the setting (reasoning effort).
-import { dataPath, readJson, key } from './util.ts';
+import { dataPath, readJson, modelKey as key } from './util.ts';
 
 interface Model {
   id: string;
@@ -88,14 +88,18 @@ export function makeResolver(extra: Record<string, string> = {}) {
   for (const m of models) {
     for (const n of modelNames(m)) {
       add(n, m);
-      if (DROPPABLE.test(n)) add(n.replace(DROPPABLE, ''), m);
+      if (DROPPABLE.test(n)) {
+        const short = n.replace(DROPPABLE, '');
+        // Dropping a brand must leave a name. Otherwise "Claude 2" owns every bare "2".
+        if (/\p{L}/u.test(key(short))) add(short, m);
+      }
     }
   }
   // names that carry a setting in their words: the model and the setting together
   const withSetting = new Map<string, Resolved>();
   for (const m of models) for (const [n, setting] of Object.entries(m.settingAliases ?? {})) if (key(n)) withSetting.set(key(n), { id: m.id, setting, variant: true });
   // an importer's own aliases. One that points at a model we do not have is dropped, so it cannot write rows
-  // for a nonexistent id. A name with no ASCII letters or digits keys to "" and is never looked up.
+  // for a nonexistent id. Empty keys are never looked up.
   const ids = new Set(models.map((m) => m.id));
   const extraKeys = new Map<string, string>();
   for (const [n, id] of Object.entries(extra)) {
