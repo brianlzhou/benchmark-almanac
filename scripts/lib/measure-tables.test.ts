@@ -36,6 +36,20 @@ test('separate measures keep zero, null, repeat settings and unlisted labels dis
   check(d);
   assert.deepEqual(d, ok);
 });
+test('links from an earlier table survive a split without shadowing current rows or tables', () => {
+  const d = structuredClone(ok);
+  const table = d.demo[0];
+  table.previousAnchor = 'study-old';
+  table.rows[1].previousAnchor = 'measure-old-row-1';
+  check(d);
+  for (const bad of ['study-old', 'measure-part-a-row-1', 'measure-old-row-1', 'measure-a-row-0', 'other']) {
+    table.rows[0].previousAnchor = bad;
+    assert.throws(() => check(d), /measure anchor/);
+  }
+  delete table.rows[0].previousAnchor;
+  d.demo.push({ ...ok.demo[0], key: 'old' });
+  assert.throws(() => check(d), /measure anchor/);
+});
 test('a table can reproduce published decimal places without changing the stored values', () => {
   const data = structuredClone(ok);
   const t = data.demo[0];
