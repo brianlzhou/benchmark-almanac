@@ -480839,6 +480839,533 @@
       ]
     }
   ],
+  "ember-bench": [
+    {
+      "key": "human-reference",
+      "title": "Human accuracy with video history",
+      "source": "https://zhaoalexgoat.github.io/EMBER-Bench/leaderboard.html",
+      "locator": "Unranked human reference above the model results.",
+      "retrieved": "2026-12-23",
+      "condition": "The authors report the mean accuracy of two people on the same 699 questions. The human reference has no rank.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "Overall",
+          "definition": "Accuracy across all 699 questions.",
+          "kind": "score",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "name": "Prediction",
+          "definition": "Prediction accuracy for all 548 predictions.",
+          "kind": "score",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "name": "Prediction · L1",
+          "definition": "Prediction accuracy for Task progress.",
+          "kind": "score",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "name": "Prediction · L2",
+          "definition": "Prediction accuracy for Self-induced anomaly.",
+          "kind": "score",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "name": "Prediction · L3",
+          "definition": "Prediction accuracy for External intervention.",
+          "kind": "score",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "name": "Prediction · L4",
+          "definition": "Prediction accuracy for Compound long-horizon.",
+          "kind": "score",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "name": "Traceback",
+          "definition": "Traceback accuracy for all 151 traceback questions.",
+          "kind": "score",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "name": "Traceback · L2",
+          "definition": "Traceback accuracy for Self-induced anomaly.",
+          "kind": "score",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "name": "Traceback · L3",
+          "definition": "Traceback accuracy for External intervention.",
+          "kind": "score",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "name": "Traceback · L4",
+          "definition": "Traceback accuracy for Compound long-horizon.",
+          "kind": "score",
+          "unit": "%",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Human (mean of 2)",
+          "values": [
+            98.3,
+            97.8,
+            100,
+            96.9,
+            97.7,
+            94.6,
+            100,
+            100,
+            100,
+            100
+          ]
+        }
+      ]
+    },
+    {
+      "key": "current-frame",
+      "title": "Prediction from the current frame",
+      "source": "https://arxiv.org/html/2610.05013#A4.T6",
+      "locator": "Table 6, all 16 models. The mean row is a summary.",
+      "retrieved": "2026-12-13",
+      "condition": "Models see the goal, question, answer options and current frame for 548 predictions. This comparison omits video history and causal traceback.",
+      "columns": [
+        {
+          "name": "Accuracy",
+          "definition": "Share of correct next-action predictions.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Correct",
+          "definition": "Correct answers out of 548 predictions.",
+          "unit": "count",
+          "better": "higher",
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 3.8 Flash",
+          "model": "gemini-3-8-flash",
+          "values": [
+            30.29,
+            166
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Pro",
+          "model": "gemini-3-1-pro",
+          "values": [
+            26.82,
+            147
+          ]
+        },
+        {
+          "label": "Qwen3.8 Omni Flash",
+          "model": "qwen3-8-omni-flash",
+          "values": [
+            26.64,
+            146
+          ]
+        },
+        {
+          "label": "Qwen3.8 Max",
+          "model": "qwen-3-8-max",
+          "values": [
+            26.64,
+            146
+          ]
+        },
+        {
+          "label": "Qwen3-VL 32B",
+          "values": [
+            26.46,
+            145
+          ]
+        },
+        {
+          "label": "Qwen3.8 Flash",
+          "model": "qwen3-8-flash",
+          "values": [
+            26.09,
+            143
+          ]
+        },
+        {
+          "label": "MiMo V2.6 Pro",
+          "model": "mimo-v2-6-pro",
+          "values": [
+            26.28,
+            144
+          ]
+        },
+        {
+          "label": "Qwen3.5 122B-A10B",
+          "model": "qwen3-5-122b-a10b",
+          "values": [
+            25.73,
+            141
+          ]
+        },
+        {
+          "label": "Qwen3.5 397B-A17B",
+          "model": "qwen3-5-397b-a17b",
+          "values": [
+            26.09,
+            143
+          ]
+        },
+        {
+          "label": "Qwen3.8 27B",
+          "model": "qwen-3-8-27b",
+          "values": [
+            25.91,
+            142
+          ]
+        },
+        {
+          "label": "Qwen3-VL 8B",
+          "values": [
+            24.45,
+            134
+          ]
+        },
+        {
+          "label": "Qwen3.5 35B-A3B",
+          "model": "qwen3-5-35b-a3b",
+          "values": [
+            27.74,
+            152
+          ]
+        },
+        {
+          "label": "Qwen3-VL 235B-A22B",
+          "model": "qwen3-vl-235b-a22b",
+          "values": [
+            26.46,
+            145
+          ]
+        },
+        {
+          "label": "GPT-6 Sol",
+          "model": "gpt-6-sol",
+          "values": [
+            25.73,
+            141
+          ]
+        },
+        {
+          "label": "MiMo V2.6 Flash",
+          "model": "mimo-v2-6-flash",
+          "values": [
+            25.18,
+            138
+          ]
+        },
+        {
+          "label": "Doubao-Seed-2.1-Pro",
+          "model": "doubao-seed-2-1-pro",
+          "values": [
+            27.37,
+            150
+          ]
+        }
+      ]
+    },
+    {
+      "key": "paired-inputs",
+      "title": "Prediction with logs and event annotations",
+      "source": "https://arxiv.org/html/2610.05013#A5.T11",
+      "locator": "Table 11, six models and both paired gains.",
+      "retrieved": "2026-12-13",
+      "condition": "The authors compare three inputs on 151 prediction questions that have a paired traceback question.",
+      "columns": [
+        {
+          "name": "Video",
+          "definition": "Accuracy with video history.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Video and logs",
+          "definition": "Accuracy with video history and action logs.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Video, logs and events",
+          "definition": "Accuracy with video history, action logs and event annotations.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Log gain",
+          "definition": "Change after adding logs to video history.",
+          "unit": "percentage points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Log gain · lower",
+          "definition": "The lower endpoint of the reported 95% confidence interval.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Log gain · upper",
+          "definition": "The upper endpoint of the reported 95% confidence interval.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Event gain",
+          "definition": "Change after adding event annotations to video and logs.",
+          "unit": "percentage points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Event gain · lower",
+          "definition": "The lower endpoint of the reported 95% confidence interval.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Event gain · upper",
+          "definition": "The upper endpoint of the reported 95% confidence interval.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 3.8 Flash",
+          "model": "gemini-3-8-flash",
+          "values": [
+            49.7,
+            53.0,
+            72.8,
+            3.3,
+            -4.6,
+            11.3,
+            19.9,
+            12.9,
+            27.2
+          ]
+        },
+        {
+          "label": "Qwen3.5 397B-A17B",
+          "model": "qwen3-5-397b-a17b",
+          "values": [
+            37.7,
+            36.4,
+            53.6,
+            -1.3,
+            -7.2,
+            4.3,
+            17.2,
+            10.2,
+            24.5
+          ]
+        },
+        {
+          "label": "Qwen3.8 Omni Flash",
+          "model": "qwen3-8-omni-flash",
+          "values": [
+            35.8,
+            38.4,
+            55.6,
+            2.6,
+            -4.0,
+            9.4,
+            17.2,
+            11.0,
+            23.7
+          ]
+        },
+        {
+          "label": "Qwen3.8 27B",
+          "model": "qwen-3-8-27b",
+          "values": [
+            31.8,
+            33.1,
+            43.0,
+            1.3,
+            -4.2,
+            7.0,
+            9.9,
+            3.9,
+            16.1
+          ]
+        },
+        {
+          "label": "Qwen3.8 Flash",
+          "model": "qwen3-8-flash",
+          "values": [
+            31.1,
+            32.5,
+            42.4,
+            1.3,
+            -4.7,
+            7.6,
+            9.9,
+            2.7,
+            17.2
+          ]
+        },
+        {
+          "label": "Qwen3.5 122B-A10B",
+          "model": "qwen3-5-122b-a10b",
+          "values": [
+            30.5,
+            33.1,
+            37.1,
+            2.6,
+            -2.1,
+            7.4,
+            4.0,
+            -1.2,
+            9.3
+          ]
+        }
+      ]
+    },
+    {
+      "key": "paired-cot",
+      "title": "Prediction with causal chain-of-thought guidance",
+      "source": "https://arxiv.org/html/2610.05013#A5.T12",
+      "locator": "Table 12, all 151 questions and the correct-traceback subgroup.",
+      "retrieved": "2026-12-13",
+      "condition": "The authors compare direct answers with causal chain-of-thought guidance. The subgroup contains questions with correct causal traceback.",
+      "columns": [
+        {
+          "name": "Corrected",
+          "definition": "Answers that changed from wrong to right.",
+          "unit": "count",
+          "better": "higher",
+          "kind": "stat"
+        },
+        {
+          "name": "Newly wrong",
+          "definition": "Answers that changed from right to wrong.",
+          "unit": "count",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Net gain",
+          "definition": "Change in accuracy on all 151 paired questions.",
+          "unit": "percentage points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Net gain · lower",
+          "definition": "The lower endpoint of the reported 95% confidence interval.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Net gain · upper",
+          "definition": "The upper endpoint of the reported 95% confidence interval.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Subgroup size",
+          "definition": "Questions with correct causal traceback.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Subgroup corrected",
+          "definition": "Answers that changed from wrong to right in the subgroup.",
+          "unit": "count",
+          "better": "higher",
+          "kind": "stat"
+        },
+        {
+          "name": "Subgroup newly wrong",
+          "definition": "Answers that changed from right to wrong in the subgroup.",
+          "unit": "count",
+          "better": "lower",
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 3.8 Flash",
+          "model": "gemini-3-8-flash",
+          "values": [
+            21,
+            9,
+            7.9,
+            1.4,
+            14.7,
+            108,
+            19,
+            5
+          ]
+        },
+        {
+          "label": "Qwen3.8 Flash",
+          "model": "qwen3-8-flash",
+          "values": [
+            18,
+            13,
+            3.3,
+            -3.6,
+            10.6,
+            67,
+            7,
+            4
+          ]
+        },
+        {
+          "label": "Qwen3.8 27B",
+          "model": "qwen-3-8-27b",
+          "values": [
+            13,
+            19,
+            -4.0,
+            -12.1,
+            3.6,
+            65,
+            8,
+            8
+          ]
+        }
+      ]
+    }
+  ],
   "embodied-safeworld": [
     {
       "key": "vista",
@@ -563193,6 +563720,378 @@
         }
       ],
       "note": "The default generation file contains 500 examples with expanded answers. The larger file contains 4,344 original short-answer examples. The paper gives no exact sample count for Table 8."
+    }
+  ],
+  "fabricbench": [
+    {
+      "key": "generalization-sr",
+      "title": "Generalization · success rate",
+      "source": "https://fabricbench.github.io/leaderboard.html#generalization",
+      "locator": "Generalization leaderboard, assets/leaderboard_data.js, models.g, sr.",
+      "retrieved": "2026-12-22",
+      "condition": "Each policy trains on 200 demonstrations per task. The authors report 50 fixed-seed episodes per condition. C0 repeats the main comparison.",
+      "columns": [
+        {
+          "name": "Flatten T-shirt · C0",
+          "definition": "Flatten T-shirt success rate under the default initial state.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Flatten T-shirt · C1",
+          "definition": "Flatten T-shirt success rate under the intermediate initial state.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Flatten T-shirt · C2",
+          "definition": "Flatten T-shirt success rate under the heavily crumpled initial state.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Flatten T-shirt · +App.",
+          "definition": "Flatten T-shirt success rate under held-out colors and textures at C0.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Flatten silk · C0",
+          "definition": "Flatten silk success rate under the default initial state.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Flatten silk · C1",
+          "definition": "Flatten silk success rate under the intermediate initial state.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Flatten silk · C2",
+          "definition": "Flatten silk success rate under the heavily crumpled initial state.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Flatten silk · +App.",
+          "definition": "Flatten silk success rate under held-out colors and textures at C0.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "π0.5",
+          "setting": "FabricBench trained",
+          "values": [
+            82,
+            44,
+            12,
+            76,
+            86,
+            20,
+            2,
+            64
+          ]
+        },
+        {
+          "label": "LingBot-VA",
+          "setting": "FabricBench trained",
+          "values": [
+            86,
+            62,
+            10,
+            84,
+            86,
+            22,
+            0,
+            86
+          ]
+        },
+        {
+          "label": "Fast-WAM",
+          "setting": "FabricBench trained",
+          "values": [
+            92,
+            34,
+            14,
+            42,
+            64,
+            16,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "GR00T",
+          "setting": "FabricBench trained",
+          "values": [
+            72,
+            34,
+            14,
+            58,
+            46,
+            18,
+            0,
+            38
+          ]
+        },
+        {
+          "label": "ACT",
+          "setting": "FabricBench trained",
+          "values": [
+            70,
+            16,
+            6,
+            28,
+            10,
+            6,
+            0,
+            4
+          ]
+        },
+        {
+          "label": "DP",
+          "setting": "FabricBench trained",
+          "values": [
+            78,
+            32,
+            10,
+            50,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "generalization-sc",
+      "title": "Generalization · score",
+      "source": "https://fabricbench.github.io/leaderboard.html#generalization",
+      "locator": "Generalization leaderboard, assets/leaderboard_data.js, models.g, sc.",
+      "retrieved": "2026-12-22",
+      "condition": "Each policy trains on 200 demonstrations per task. The authors report 50 fixed-seed episodes per condition. C0 repeats the main comparison.",
+      "columns": [
+        {
+          "name": "Flatten T-shirt · C0",
+          "definition": "Flatten T-shirt score under the default initial state.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Flatten T-shirt · C1",
+          "definition": "Flatten T-shirt score under the intermediate initial state.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Flatten T-shirt · C2",
+          "definition": "Flatten T-shirt score under the heavily crumpled initial state.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Flatten T-shirt · +App.",
+          "definition": "Flatten T-shirt score under held-out colors and textures at C0.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Flatten silk · C0",
+          "definition": "Flatten silk score under the default initial state.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Flatten silk · C1",
+          "definition": "Flatten silk score under the intermediate initial state.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Flatten silk · C2",
+          "definition": "Flatten silk score under the heavily crumpled initial state.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Flatten silk · +App.",
+          "definition": "Flatten silk score under held-out colors and textures at C0.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "π0.5",
+          "setting": "FabricBench trained",
+          "values": [
+            82.4,
+            73.4,
+            35.7,
+            80.3,
+            94.5,
+            60.4,
+            42.2,
+            85.3
+          ]
+        },
+        {
+          "label": "LingBot-VA",
+          "setting": "FabricBench trained",
+          "values": [
+            83.0,
+            73.5,
+            28.2,
+            77.1,
+            97.0,
+            61.6,
+            40.4,
+            97.0
+          ]
+        },
+        {
+          "label": "Fast-WAM",
+          "setting": "FabricBench trained",
+          "values": [
+            81.6,
+            71.8,
+            27.9,
+            64.1,
+            87.2,
+            70.7,
+            43.1,
+            74.8
+          ]
+        },
+        {
+          "label": "GR00T",
+          "setting": "FabricBench trained",
+          "values": [
+            76.9,
+            62.9,
+            31.1,
+            69.2,
+            80.4,
+            71.0,
+            44.6,
+            77.8
+          ]
+        },
+        {
+          "label": "ACT",
+          "setting": "FabricBench trained",
+          "values": [
+            79.6,
+            36.1,
+            25.8,
+            59.1,
+            70.3,
+            60.5,
+            43.4,
+            65.5
+          ]
+        },
+        {
+          "label": "DP",
+          "setting": "FabricBench trained",
+          "values": [
+            78.8,
+            62.9,
+            26.5,
+            70.4,
+            57.3,
+            55.8,
+            41.7,
+            53.1
+          ]
+        }
+      ]
+    },
+    {
+      "key": "real-piper",
+      "title": "Zero-shot deployment · dual-arm Piper",
+      "source": "https://fabricbench.github.io/leaderboard.html#sim2real",
+      "locator": "Sim-to-real leaderboard, assets/leaderboard_data.js, models.real.",
+      "retrieved": "2026-12-22",
+      "condition": "The authors ran 20 physical trials per task with the camera in its simulation position. Each score counts successes out of 20.",
+      "columns": [
+        {
+          "name": "Lift silk",
+          "definition": "Successful physical trials out of 20 for Lift silk.",
+          "unit": "count",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Flatten silk",
+          "definition": "Successful physical trials out of 20 for Flatten silk.",
+          "unit": "count",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Flatten T-shirt",
+          "definition": "Successful physical trials out of 20 for Flatten T-shirt.",
+          "unit": "count",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Carry bag",
+          "definition": "Successful physical trials out of 20 for Carry bag.",
+          "unit": "count",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pack snack",
+          "definition": "Successful physical trials out of 20 for Pack snack.",
+          "unit": "count",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Fold T-shirt",
+          "definition": "Successful physical trials out of 20 for Fold T-shirt.",
+          "unit": "count",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "π0.5",
+          "setting": "FabricBench trained",
+          "values": [
+            14,
+            13,
+            11,
+            10,
+            17,
+            7
+          ]
+        }
+      ]
     }
   ],
   "facet": [
@@ -679240,6 +680139,756 @@
             0.91,
             0.004,
             23.1
+          ]
+        }
+      ]
+    }
+  ],
+  "humanoiddojo": [
+    {
+      "key": "dex-wuji",
+      "title": "Dex · Wuji Hand",
+      "source": "https://humanoiddojo.github.io/leaderboard/#dex",
+      "locator": "Dex leaderboard, data.js, leaderboard.dex, Table 4.",
+      "retrieved": "2026-12-22",
+      "condition": "Each policy uses a five-finger Wuji Hand with 20 degrees of freedom on four simulated tasks.",
+      "columns": [
+        {
+          "name": "Overall · success",
+          "definition": "Success rate for Overall.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Overall · progress",
+          "definition": "Stage-weighted progress for Overall.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "S01 · success",
+          "definition": "Success rate for S01.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "S01 · progress",
+          "definition": "Stage-weighted progress for S01.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "S02 · success",
+          "definition": "Success rate for S02.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "S02 · progress",
+          "definition": "Stage-weighted progress for S02.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "S03 · success",
+          "definition": "Success rate for S03.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "S03 · progress",
+          "definition": "Stage-weighted progress for S03.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "S04 · success",
+          "definition": "Success rate for S04.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "S04 · progress",
+          "definition": "Stage-weighted progress for S04.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "XR-1",
+          "values": [
+            31.3,
+            45.6,
+            30.0,
+            48.3,
+            70.0,
+            73.5,
+            25.0,
+            48.7,
+            0.0,
+            11.8
+          ]
+        },
+        {
+          "label": "π0.5",
+          "model": "pi0-5",
+          "values": [
+            27.5,
+            39.9,
+            35.0,
+            55.0,
+            75.0,
+            77.9,
+            0.0,
+            14.7,
+            0.0,
+            11.8
+          ]
+        },
+        {
+          "label": "Xiaomi-Robotics-1",
+          "model": "xiaomi-robotics-1",
+          "values": [
+            10.0,
+            32.7,
+            0.0,
+            25.8,
+            30.0,
+            35.9,
+            10.0,
+            57.4,
+            0.0,
+            11.8
+          ]
+        },
+        {
+          "label": "Ψ0",
+          "values": [
+            16.3,
+            29.5,
+            5.0,
+            15.3,
+            50.0,
+            55.3,
+            5.0,
+            31.3,
+            5.0,
+            16.2
+          ]
+        },
+        {
+          "label": "Fast-WAM",
+          "values": [
+            22.5,
+            26.3,
+            0.0,
+            10.0,
+            90.0,
+            91.2,
+            0.0,
+            0.0,
+            0.0,
+            4.1
+          ]
+        },
+        {
+          "label": "GR00T N1.7",
+          "model": "gr00t-n1-7",
+          "values": [
+            0.0,
+            1.1,
+            0.0,
+            4.5,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tac-dex3",
+      "title": "Tac · Dex3-1",
+      "source": "https://humanoiddojo.github.io/leaderboard/#tac",
+      "locator": "Tac leaderboard, data.js, leaderboard.tac, dex3Tasks, Table 5.",
+      "retrieved": "2026-12-22",
+      "condition": "Each policy receives tactile input from the Dex3-1 on four tasks. Overall covers this hand only.",
+      "columns": [
+        {
+          "name": "Overall · success",
+          "definition": "Success rate for Overall.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Overall · progress",
+          "definition": "Stage-weighted progress for Overall.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Task 1 · success",
+          "definition": "Success rate for Task 1.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Task 1 · progress",
+          "definition": "Stage-weighted progress for Task 1.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Task 2 · success",
+          "definition": "Success rate for Task 2.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Task 2 · progress",
+          "definition": "Stage-weighted progress for Task 2.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Task 3 · success",
+          "definition": "Success rate for Task 3.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Task 3 · progress",
+          "definition": "Stage-weighted progress for Task 3.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Task 4 · success",
+          "definition": "Success rate for Task 4.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Task 4 · progress",
+          "definition": "Stage-weighted progress for Task 4.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Ψ0",
+          "values": [
+            20.0,
+            34.8,
+            0.0,
+            8.6,
+            0.0,
+            39.1,
+            30.0,
+            30.0,
+            50.0,
+            61.4
+          ]
+        },
+        {
+          "label": "XR-1",
+          "values": [
+            11.3,
+            16.6,
+            20.0,
+            22.9,
+            5.0,
+            16.8,
+            0.0,
+            0.0,
+            20.0,
+            26.7
+          ]
+        },
+        {
+          "label": "Xiaomi-Robotics-1",
+          "model": "xiaomi-robotics-1",
+          "values": [
+            6.3,
+            13.7,
+            5.0,
+            6.4,
+            0.0,
+            3.6,
+            0.0,
+            0.0,
+            20.0,
+            44.8
+          ]
+        },
+        {
+          "label": "π0.5",
+          "model": "pi0-5",
+          "values": [
+            11.3,
+            12.1,
+            5.0,
+            6.4,
+            0.0,
+            0.0,
+            20.0,
+            20.0,
+            20.0,
+            21.9
+          ]
+        },
+        {
+          "label": "Fast-WAM",
+          "values": [
+            8.8,
+            10.3,
+            25.0,
+            29.3,
+            0.0,
+            0.0,
+            10.0,
+            10.0,
+            0.0,
+            1.9
+          ]
+        },
+        {
+          "label": "GR00T N1.7",
+          "model": "gr00t-n1-7",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tac-wuji",
+      "title": "Tac · Wuji Hand",
+      "source": "https://humanoiddojo.github.io/leaderboard/#tac",
+      "locator": "Tac leaderboard, data.js, leaderboard.tac, wujiTasks, Table 5.",
+      "retrieved": "2026-12-22",
+      "condition": "Each policy receives tactile input from the Wuji Hand on four tasks. Overall covers this hand only.",
+      "columns": [
+        {
+          "name": "Overall · success",
+          "definition": "Success rate for Overall.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Overall · progress",
+          "definition": "Stage-weighted progress for Overall.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Task 1 · success",
+          "definition": "Success rate for Task 1.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Task 1 · progress",
+          "definition": "Stage-weighted progress for Task 1.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Task 2 · success",
+          "definition": "Success rate for Task 2.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Task 2 · progress",
+          "definition": "Stage-weighted progress for Task 2.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Task 3 · success",
+          "definition": "Success rate for Task 3.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Task 3 · progress",
+          "definition": "Stage-weighted progress for Task 3.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Task 4 · success",
+          "definition": "Success rate for Task 4.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Task 4 · progress",
+          "definition": "Stage-weighted progress for Task 4.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Ψ0",
+          "values": [
+            8.8,
+            23.2,
+            5.0,
+            13.5,
+            20.0,
+            32.9,
+            10.0,
+            32.1,
+            0.0,
+            14.4
+          ]
+        },
+        {
+          "label": "XR-1",
+          "values": [
+            20.0,
+            38.9,
+            5.0,
+            34.8,
+            70.0,
+            73.5,
+            5.0,
+            30.3,
+            0.0,
+            17.1
+          ]
+        },
+        {
+          "label": "Xiaomi-Robotics-1",
+          "model": "xiaomi-robotics-1",
+          "values": [
+            1.3,
+            7.1,
+            0.0,
+            4.3,
+            0.0,
+            1.8,
+            5.0,
+            10.3,
+            0.0,
+            11.8
+          ]
+        },
+        {
+          "label": "π0.5",
+          "model": "pi0-5",
+          "values": [
+            21.3,
+            41.0,
+            0.0,
+            19.0,
+            70.0,
+            73.5,
+            15.0,
+            59.7,
+            0.0,
+            11.8
+          ]
+        },
+        {
+          "label": "Fast-WAM",
+          "values": [
+            20.0,
+            24.4,
+            0.0,
+            10.0,
+            80.0,
+            82.4,
+            0.0,
+            0.0,
+            0.0,
+            5.3
+          ]
+        },
+        {
+          "label": "GR00T N1.7",
+          "model": "gr00t-n1-7",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "real-g1",
+      "title": "Real · Unitree G1",
+      "source": "https://humanoiddojo.github.io/leaderboard/#real",
+      "locator": "Real leaderboard, data.js, leaderboard.real, Table 6.",
+      "retrieved": "2026-12-22",
+      "condition": "The authors report success rates on four physical Unitree G1 tasks.",
+      "columns": [
+        {
+          "name": "Overall",
+          "definition": "Success rate for Overall.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "RW1 · Drawer",
+          "definition": "Success rate for RW1 · Drawer.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "RW2 · Cushion",
+          "definition": "Success rate for RW2 · Cushion.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "RW3 · Pedal",
+          "definition": "Success rate for RW3 · Pedal.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "RW4 · Kneel",
+          "definition": "Success rate for RW4 · Kneel.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Xiaomi-Robotics-1",
+          "model": "xiaomi-robotics-1",
+          "values": [
+            20.0,
+            40.0,
+            20.0,
+            20.0,
+            0.0
+          ]
+        },
+        {
+          "label": "π0.5",
+          "model": "pi0-5",
+          "values": [
+            20.0,
+            20.0,
+            0.0,
+            60.0,
+            0.0
+          ]
+        },
+        {
+          "label": "XR-1",
+          "values": [
+            20.0,
+            20.0,
+            0.0,
+            60.0,
+            0.0
+          ]
+        },
+        {
+          "label": "Ψ0",
+          "values": [
+            10.0,
+            0.0,
+            20.0,
+            0.0,
+            20.0
+          ]
+        },
+        {
+          "label": "GR00T N1.7",
+          "model": "gr00t-n1-7",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "main-difficulty",
+      "title": "Main · difficulty groups",
+      "source": "https://humanoiddojo.github.io/leaderboard/#main",
+      "locator": "Main policy details, data.js, modelDetails, Table 2.",
+      "retrieved": "2026-12-22",
+      "condition": "The authors compare six learned policies on basic, extended and coupled tasks across the four Main environments.",
+      "columns": [
+        {
+          "name": "Basic (BLM) · success",
+          "definition": "Success rate for Basic (BLM).",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Basic (BLM) · progress",
+          "definition": "Stage-weighted progress for Basic (BLM).",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Extended (ELM) · success",
+          "definition": "Success rate for Extended (ELM).",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Extended (ELM) · progress",
+          "definition": "Stage-weighted progress for Extended (ELM).",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Coupled (CLM) · success",
+          "definition": "Success rate for Coupled (CLM).",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Coupled (CLM) · progress",
+          "definition": "Stage-weighted progress for Coupled (CLM).",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Xiaomi-Robotics-1",
+          "model": "xiaomi-robotics-1",
+          "values": [
+            46.3,
+            53.2,
+            31.0,
+            47.0,
+            6.9,
+            22.8
+          ]
+        },
+        {
+          "label": "Fast-WAM",
+          "values": [
+            37.9,
+            42.1,
+            30.0,
+            43.1,
+            3.1,
+            19.8
+          ]
+        },
+        {
+          "label": "π0.5",
+          "model": "pi0-5",
+          "values": [
+            32.9,
+            40.8,
+            20.0,
+            37.1,
+            8.1,
+            25.9
+          ]
+        },
+        {
+          "label": "XR-1",
+          "values": [
+            34.6,
+            40.4,
+            15.3,
+            26.7,
+            2.5,
+            15.3
+          ]
+        },
+        {
+          "label": "Ψ0",
+          "values": [
+            19.2,
+            23.6,
+            12.0,
+            26.2,
+            1.3,
+            14.1
+          ]
+        },
+        {
+          "label": "GR00T N1.7",
+          "model": "gr00t-n1-7",
+          "values": [
+            2.5,
+            7.6,
+            2.3,
+            8.4,
+            0.0,
+            5.6
           ]
         }
       ]
@@ -1296958,6 +1298607,230 @@
             -31.9
           ],
           "model": "deepseek-v4-1-flash"
+        }
+      ]
+    },
+    {
+      "key": "astra-63-designs",
+      "title": "GPT-6.3 Astra · timing by robot design",
+      "source": "https://ruabench.github.io/leaderboard/",
+      "locator": "Public leaderboard, OPENAI63, four robot designs and four timing modes.",
+      "retrieved": "2026-12-22",
+      "condition": "The low-effort run spans 73 configurations. Each row covers one robot design. The board computes its combined display from these rounded inputs.",
+      "columns": [
+        {
+          "name": "Offline · success",
+          "definition": "Success rate in Offline mode.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Offline · score",
+          "definition": "Published subtask score in Offline mode.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Online slow · success",
+          "definition": "Success rate in Online slow mode.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Online slow · score",
+          "definition": "Published subtask score in Online slow mode.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Online medium · success",
+          "definition": "Success rate in Online medium mode.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Online medium · score",
+          "definition": "Published subtask score in Online medium mode.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Real-time · success",
+          "definition": "Success rate in Real-time mode.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Real-time · score",
+          "definition": "Published subtask score in Real-time mode.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Single-arm gripper, low",
+          "values": [
+            35.08,
+            54.69,
+            26.67,
+            45.06,
+            23.97,
+            41.75,
+            2.86,
+            12.66
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Bimanual gripper, low",
+          "values": [
+            22.22,
+            39.97,
+            6.67,
+            14.2,
+            2.96,
+            8.81,
+            0,
+            3.62
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Single-arm dexterous hand, low",
+          "values": [
+            20.0,
+            30.62,
+            4.17,
+            9.35,
+            0.83,
+            4.67,
+            0,
+            3.42
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Bimanual dexterous hand, low",
+          "values": [
+            14.67,
+            27.97,
+            0,
+            6.27,
+            0,
+            4.85,
+            0,
+            1.2
+          ]
+        }
+      ]
+    },
+    {
+      "key": "skydive-preliminary",
+      "title": "Skydive · preliminary task results",
+      "source": "https://ruabench.github.io/leaderboard/",
+      "locator": "Public leaderboard, Test, Skydive, two task records and four timing modes.",
+      "retrieved": "2026-12-22",
+      "condition": "This computer-use agent completed only two task evaluations. The authors describe six to seven episodes per timing mode.",
+      "columns": [
+        {
+          "name": "Offline · success",
+          "definition": "Success rate in Offline mode.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Offline · score",
+          "definition": "Published subtask score in Offline mode.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Online slow · success",
+          "definition": "Success rate in Online slow mode.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Online slow · score",
+          "definition": "Published subtask score in Online slow mode.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Online medium · success",
+          "definition": "Success rate in Online medium mode.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Online medium · score",
+          "definition": "Published subtask score in Online medium mode.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Real-time · success",
+          "definition": "Success rate in Real-time mode.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Real-time · score",
+          "definition": "Published subtask score in Real-time mode.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Skydive",
+          "setting": "Hang Mug",
+          "values": [
+            16.67,
+            29.17,
+            0,
+            15.0,
+            14.29,
+            25.0,
+            0,
+            12.5
+          ]
+        },
+        {
+          "label": "Skydive",
+          "setting": "Pull Yellow Book",
+          "values": [
+            28.57,
+            39.29,
+            14.29,
+            28.57,
+            50.0,
+            62.5,
+            0,
+            20.83
+          ]
         }
       ]
     }
@@ -1983736,6 +1985609,69 @@
             null,
             0.3722,
             2368.9
+          ]
+        }
+      ]
+    }
+  ],
+  "ember-0": [
+    {
+      "key": "xdof-launch",
+      "title": "XDOF launch results",
+      "source": "https://www.xdof.ai/blog/evaluating-llms",
+      "locator": "Results, first chart. The authors label five bars and give 95% bootstrap intervals without numeric endpoints.",
+      "retrieved": "2026-12-23",
+      "displayDecimals": 1,
+      "condition": "On October 23, 2026, XDOF reported five models at high reasoning effort. Each of the 16 physical tasks carries equal weight. XDOF excluded invalidated attempts and evaluation failures.",
+      "note": "The chart calls Muse Wonder 1 “Meta Muse”. It reports 19.4% for GPT-6.1 Sol. Playground later reports 19.33%.",
+      "columns": [
+        {
+          "name": "Success rate",
+          "definition": "Mean success rate over the 16 tasks as printed in the launch chart.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "setting": "High reasoning effort",
+          "values": [
+            19.6
+          ]
+        },
+        {
+          "label": "Fable 5.1",
+          "model": "claude-fable-5-1",
+          "setting": "High reasoning effort",
+          "values": [
+            9.1
+          ]
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "model": "gpt-6-1-sol",
+          "setting": "High reasoning effort",
+          "values": [
+            19.4
+          ]
+        },
+        {
+          "label": "Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "High reasoning effort",
+          "values": [
+            11.6
+          ]
+        },
+        {
+          "label": "Meta Muse",
+          "model": "muse-wonder",
+          "setting": "High reasoning effort",
+          "values": [
+            4.4
           ]
         }
       ]
