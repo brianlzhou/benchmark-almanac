@@ -149,6 +149,11 @@ const credits = new Map([
 // participant is a new observation. Never infer a rename from equal scores alone.
 type Identity = [entry: string, setting: string | null, harness: string | null];
 const corrections: [board: string, feed: string, before: Identity, after: Identity, score?: number][] = [];
+// The March 11 result changed only the capitalization of its model label.
+const unhingedPage = 'https://huggingface.co/spaces/overhead520/Unhinged-ERP-Benchmark';
+corrections.push(['unhinged-erp-benchmark', unhingedPage + '/raw/main/index.html',
+  ['~Qwen-3.5-27b-derestricted', 'non-thinking, IQ4_XS', null],
+  ['~Qwen-3.5-27b-Derestricted', 'non-thinking, IQ4_XS', null]]);
 // micro1 marks early access with an asterisk. Decision Bench includes the Modal host in its label.
 corrections.push(['realworkdecision-micro1', 'https://www.micro1.ai/benchmarks/real-work-decision',
   ['~Gemini Helium*', null, null], ['gemini-helium', 'early access', null], 61.1]);
@@ -227,6 +232,10 @@ for (const id of icelandicBoards) {
       [flash, effort, null], [october, effort, null]]);
   }
 }
+// OpenRSI identified its November 16 Codex CLI run as the October checkpoint.
+const physics = 'https://openrsi.foundation/openrsi-physics/';
+corrections.push(['openphysics-bench', physics + 'data/site.json',
+  [flash, 'max', 'Codex CLI'], [october, 'max', 'Codex CLI'], 20.73]);
 // These publishers added the checkpoint to two existing Flash labels.
 corrections.push(['autorlbench', 'https://raw.githubusercontent.com/Thinking-Space/AutoRLBench/main/page/trace-data.js',
   [flash, null, 'DeepSeek Harness'], [october, null, 'DeepSeek Harness'], 25]);
@@ -548,10 +557,24 @@ function correctionMoves(prev: Snapshot, cur: Snapshot, moved: Map<string, strin
     if (cur.entries.has(old) || prev.entries.has(key) || candidates.has(key)) continue;
     if (!prev.entries.get(old) || !cur.entries.get(key)) continue;
     const a = prev.annotated.get(old), b = cur.annotated.get(key);
+    if (id === 'openphysics-bench') {
+      const metrics = { fullRuns: 50, runningRuns: 0, lite: 23.11, nL2: 30, nL3: 11, nL4: 4,
+        quantum: 19.87, condensed: 26.67, geometry: 13.04, classical: 25.73, fluids: 15.58, atomic: 12.11 };
+      const info = { run: '2026-11-16', low: 15.9, high: 26.4 };
+      if (cur.boards[id].url === physics + '#leaderboard' && a && b &&
+          prev.released.get(flash) === '2026-09-09' && cur.released.get(october) === '2026-10-17' &&
+          isDeepStrictEqual(a.slice(4), [score, '2026-09-09', 1.84, null, metrics, info]) &&
+          [metrics, { ...metrics, lean4: 32.38 }].some(m =>
+            isDeepStrictEqual(b.slice(4), [score, '2026-10-17', 1.84, null, m, info]))) moved.set(key, old);
+      continue;
+    }
     if (!a || !b || !Number.isFinite(a[4]) || a[4] !== b[4] || !isDeepStrictEqual(a.slice(6, 9), b.slice(6, 9))) continue;
     if (score !== undefined && (a[4] !== score || !cur.released.get(b[1]) || b[5] !== cur.released.get(b[1]) ||
         (!before[0].startsWith('~') && a[5] !== prev.released.get(a[1])))) continue;
-    if (after[0] === october) {
+    if (id === 'unhinged-erp-benchmark') {
+      if (cur.boards[id].url !== unhingedPage || a[4] !== 66 || a[5] !== '2026-03-11' ||
+          !isDeepStrictEqual(a.slice(4), b.slice(4))) continue;
+    } else if (after[0] === october) {
       if (a[5] !== '2026-09-09' || b[5] !== '2026-10-17' ||
           prev.released.get(a[1]) !== a[5] || cur.released.get(b[1]) !== b[5]) continue;
       if (id === 'deepfinance') {
@@ -916,6 +939,21 @@ function regroupedCAP(prev: Snapshot, cur: Snapshot): boolean {
   return true;
 }
 
+// Procurement Lab added six models to a nine-model table in one release.
+// Require the same nine original keys and the six new keys on the same feed.
+function procurementExpansion(prev: Snapshot, cur: Snapshot, added: string[]) {
+  const id = 'procurement-bench-v1', url = 'https://procurementlab.org/en/models/';
+  if (cur.boards[id]?.url !== url || cur.boards[id].feed !== url + ' (public HTML tables)' ||
+      !sameSource(prev.boards[id], cur.boards[id]) || prev.perBoard.get(id) !== 9 ||
+      cur.perBoard.get(id) !== 15 || added.length !== 6) return false;
+  const key = (model: string) => rowKey(id, model, null, null);
+  return ['gemini-3-8-flash', 'claude-opus-5-5', 'gpt-6-luna', 'claude-sonnet-5-5', 'mistral-large-4',
+    'claude-haiku-5-5', 'claude-fable-5-2', 'gemini-4-hydrogen', 'gpt-6-2-sol']
+    .every(model => prev.entries.get(key(model)) && cur.entries.get(key(model))) &&
+    ['gpt-6-3-astra', 'mistral-5-flash', 'mistral-5-nano', 'gemini-helium', 'claude-opus-5-6', 'claude-sonnet-5-6']
+      .every(model => added.includes(key(model)) && cur.entries.get(key(model)));
+}
+
 /**
  * The rows new in `cur` against `prev`, as posts we can date: on a board we already read, for a model already in the
  * catalog, and not part of a board-wide change of keys. Also returns the boards read for the first time.
@@ -941,7 +979,8 @@ export function newPosts(prev: Snapshot, cur: Snapshot, known: Pick<Set<string>,
   const mass: string[] = [];
   for (const [b, ks] of byBoard) {
     const before = prev.perBoard.get(b) ?? 0;
-    if (ks.length >= MASS && ks.length > before / 2) mass.push(`${b} (${ks.length} of ${before})`);
+    if (ks.length >= MASS && ks.length > before / 2 &&
+        !(b === 'procurement-bench-v1' && procurementExpansion(prev, cur, ks))) mass.push(`${b} (${ks.length} of ${before})`);
     else rows.push(...ks);
   }
   return { rows, boards, mass };

@@ -26,7 +26,8 @@ const board: Leaderboard = {
       for (const cells of t.slice(2,-1)) {
         const name = cells[0].replace(/^\d+\.\s*/,'');
         const key = name.toLowerCase().replace(/[^a-z0-9]+/g,'_');
-        board.parts![key] = name;
+        if (!Object.hasOwn(board.parts!, key) || Object.hasOwn(metrics, key))
+          throw new Error('Unknown or repeated AV-SafetyBench category: ' + name);
         if (!/^\d+\.\d+$/.test(cells[i])) throw new Error('Missing category percentage');
         metrics[key] = Number(cells[i]);
       }

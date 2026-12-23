@@ -3,6 +3,22 @@ import { test } from 'node:test';
 import coraal from '../../leaderboards/coraal.ts';
 import spgi from '../../leaderboards/spgispeech.ts';
 import omni from '../../leaderboards/omnicompass-vl.ts';
+import physics from '../../leaderboards/openphysics-bench.ts';
+
+test('OpenPhysics retains zeroes and rejects a missing published domain', async t => {
+  const labels = ['Quantum information & codes', 'Condensed matter & statistical physics',
+    'Packings, foams & spherical geometry', 'Classical dynamics & mathematical physics',
+    'Fluids, plasmas & gravitation', 'Atomic, optical & field theory', 'Mathematical physics (Lean 4)'];
+  const models = Array.from({ length: 23 }, (_, i) => ({
+    name: 'Model ' + i, status: 'complete', full_tasks_done: 50, mean_full: i,
+    domain_means: Object.fromEntries(labels.map(label => [label, { mean: i }])),
+  }));
+  t.mock.method(globalThis, 'fetch', async () => Response.json({ n_full: 50, models }));
+  const rows = await physics.fetch();
+  assert.deepEqual(rows.map(row => row.metrics?.lean4), models.map((_, i) => i));
+  delete models[3].domain_means[labels[6]];
+  await assert.rejects(physics.fetch(), /missing domain: Mathematical physics/);
+});
 
 const odesa = 'SperoAI/odesa-1-pro';
 const label = (name: string, ensemble = false) =>
@@ -13,7 +29,7 @@ test('Open ASR keeps the two Odesa runs separate in each corpus', async t => {
   const short = {
     headers: ['model', 'Average WER', 'SPGISpeech', 'RTFx'],
     data: [odesa, 'kiefer/sophea-asr-k2', 'AISpeech/aispeech-ASR-pro-1212-hf', 'ishiki-labs/ishiki-asr-1.0',
-      ...Array.from({length: 85}, (_, i) => 'entry-' + i)]
+      ...Array.from({length: 87}, (_, i) => 'entry-' + i)]
       .map((name, i) => [label(name, i < 4), 8, 1.72, i === 1 ? null : 46.02]),
   };
   const long = {
@@ -24,7 +40,18 @@ test('Open ASR keeps the two Odesa runs separate in each corpus', async t => {
     components: [short, long].map(value => ({type: 'dataframe', props: {value}})),
   }));
   const s = await spgi.fetch(), c = await coraal.fetch();
-  assert.equal(s.length, 90);
+  assert.equal(s.length, 98);
+  const archived = s.filter(r => r.source === 'v1200');
+  assert.equal(spgi.sources?.v1200.published, '2026-12-18');
+  assert.equal(archived.length, 6);
+  assert.deepEqual(archived.map(r => [r.score, r.metrics?.rtfx]),
+    [[8.39, 5799.4], [5.16, 579.75], [4.71, 20971], [2.75, 24659], [2.74, 710.44], [2.61, 1940.8]]);
+  assert.equal(archived[3].link, 'https://github.com/SoundsGoodAI/fast-gpu-asr');
+  const last = short.data.pop()!;
+  await assert.rejects(spgi.fetch(), /only 90 rows/);
+  short.data.push([label(archived[0].model), 8, 8.39, 5799.4]);
+  await assert.rejects(spgi.fetch(), /returning SPGISpeech/);
+  short.data[short.data.length - 1] = last;
   assert.equal(c.length, 20);
   assert.equal(s.find(r => r.model === odesa)?.score, 1.81);
   assert.equal(s.find(r => r.model === odesa)?.metrics?.rtfx, undefined);

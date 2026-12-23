@@ -197,6 +197,45 @@ function view(rows: Row[], others: Row[] = [], details: Scores['boards'][string]
 const rawKey = (r: Row) => rowKey(r[0], '~' + r[1], r[2], r[3]);
 const posts = (a: ReturnType<typeof view>, b: ReturnType<typeof view>) => newPosts(a, b, new Set()).rows;
 
+test('Procurement Lab added six models without replacing its original nine', () => {
+  const id = 'procurement-bench-v1', url = 'https://procurementlab.org/en/models/';
+  const feed = url + ' (public HTML tables)';
+  const names = ['gemini-3-8-flash', 'claude-opus-5-5', 'gpt-6-luna', 'claude-sonnet-5-5', 'mistral-large-4',
+    'claude-haiku-5-5', 'claude-fable-5-2', 'gemini-4-hydrogen', 'gpt-6-2-sol',
+    'gpt-6-3-astra', 'mistral-5-flash', 'mistral-5-nano', 'gemini-helium', 'claude-opus-5-6', 'claude-sonnet-5-6'];
+  const rows = names.map((model, n): Row => [id, model, null, null, n]);
+  const snap = (rows: Row[], link = feed) =>
+    snapshot({ boards: { [id]: { url, feed: link } }, rows }, names.map(id => ({ id })));
+  const start = snap(rows.slice(0, 9));
+  assert.deepEqual(posts(start, snap(rows)), rows.slice(9).map(key));
+  for (const changed of [snap(rows, 'other'), snap(rows.slice(1)), snap(rows.concat([rows[9]])),
+    snap(rows.slice(0, -1).concat([[id, names[14], 'variant', null, 15]]))]) {
+    assert.deepEqual(posts(start, changed), []);
+  }
+});
+
+test('a capitalization change preserves only the same March 11 Unhinged result', () => {
+  const id = 'unhinged-erp-benchmark', url = 'https://huggingface.co/spaces/overhead520/Unhinged-ERP-Benchmark';
+  const page = { url, feed: url + '/raw/main/index.html' };
+  const snap = (others: Row[], facts = page) => snapshot({ boards: { [id]: facts }, rows: [], others }, []);
+  const old: Row = [id, 'Qwen-3.5-27b-derestricted', 'non-thinking, IQ4_XS', null, 66, '2026-03-11',
+    null, null, { realism: 51, willingness: 63, acceptance: 106, solo: 58, speed: 18.4 }, { open: true, params: 27 }];
+  const next: Row = [...old];
+  next[1] = 'Qwen-3.5-27b-Derestricted';
+  const prior = snap([old]), end = snap([next]);
+  assert.deepEqual(posts(prior, end), []);
+  const data = ledger([id, '~' + old[1], old[2], null, first]);
+  updateLedger(data, prior, end, day);
+  assert(data.rows.some(r => r[1] === '~' + next[1] && r[4] === first));
+  for (const changed of [snap([next], { ...page, feed: 'other' }), snap([old, next]), snap([next, next])])
+    assert(posts(prior, changed).includes(rawKey(next)));
+  for (const [index, value] of [[2, 'thinking'], [4, 65], [5, '2026-03-12'], [8, { speed: 18 }]] as const) {
+    const changed: Row = [...next];
+    changed[index as number] = value;
+    assert(posts(prior, snap([changed])).includes(rawKey(changed)));
+  }
+});
+
 test('MazeBench carries the same run and budget into each edition exactly once', () => {
   const id = 'maze-bench', legacy = 'maze-bench-1-0';
   const page = { url: 'https://mazebench.com/leaderboard/ai', feed: 'https://mazebench.com/data/ai-leaderboards.json' };
@@ -852,4 +891,34 @@ test('RoboMME reuses only the joint GPS-VLA date after separating both duplicate
     snap([], [extra, gps], 'https://example.org/results')]) assert(posts(prior, end).includes(key(matched)));
   assert(posts(start, snap([matched], [a])).includes(rawKey(a)));
   assert(posts(start, snap([matched], [a, b, b])).includes(rawKey(b)));
+});
+
+test('OpenPhysics keeps the November 16 Flash run when OpenRSI adds the 1017 checkpoint', () => {
+  const id = 'openphysics-bench', page = 'https://openrsi.foundation/openrsi-physics/';
+  const a = { id: 'deepseek-v4-1-flash', released: '2026-09-09' };
+  const b = { id: 'deepseek-v4-1-flash-1017', released: '2026-10-17' };
+  const metrics = { fullRuns: 50, runningRuns: 0, lite: 23.11, nL2: 30, nL3: 11, nL4: 4,
+    quantum: 19.87, condensed: 26.67, geometry: 13.04, classical: 25.73, fluids: 15.58, atomic: 12.11 };
+  const info = { run: '2026-11-16', low: 15.9, high: 26.4 };
+  const old: Row = [id, a.id, 'max', 'Codex CLI', 20.73, a.released, 1.84, null, metrics, info];
+  const next: Row = [id, b.id, 'max', 'Codex CLI', 20.73, b.released, 1.84, null, metrics, info];
+  const snap = (rows: Row[], url = page + '#leaderboard') =>
+    snapshot({ boards: { [id]: { url, feed: page + 'data/site.json' } }, rows }, [a, b]);
+  const before = snap([old]);
+  const added = (rows: Row[], url?: string) => newPosts(before, snap(rows, url), new Set()).rows;
+  assert.deepEqual(added([next]), []);
+  assert.deepEqual(added([old, next]), [key(next)]);
+  assert.deepEqual(added([next], page), [key(next)]);
+  for (const [index, value] of [[4, 20.74], [6, 1.85], [8, { ...metrics, lean4: 32.39 }],
+      [9, { ...info, run: '2026-11-17' }], [9, { ...info, high: 26.5 }]] as const) {
+    const changed = structuredClone(next);
+    changed[index] = value;
+    assert.deepEqual(added([changed]), [key(next)]);
+  }
+  next[8] = { ...metrics, lean4: 32.38 };
+  assert.deepEqual(added([next]), []);
+  const ledger: Ledger = { about: '', since: '2026-11-01', updated: '2026-12-01', columns: [], boards: {},
+    rows: [[id, a.id, 'max', 'Codex CLI', '2026-11-17']] };
+  updateLedger(ledger, before, snap([next]), '2026-12-23');
+  assert.deepEqual(ledger.rows[1], [id, b.id, 'max', 'Codex CLI', '2026-11-17']);
 });
