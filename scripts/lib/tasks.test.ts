@@ -193,3 +193,17 @@ test('saved discoveries use the rejected Space URL and require the same owner', 
   const other = { ...saved, org: 'Other' };
   assert.deepEqual(discoveryQueue([saved, other], [], rejected).ready, [other]);
 });
+
+test('short benchmark names do not match unrelated labels after stripping non-ASCII letters', () => {
+  const aliases = ['אדם או AI?', 'איזה מודל AI הכי מכיר את ישראל?', '音声'];
+  const catalog = [{ ...bench('suite', 'Suite'), aliases }];
+  const ai = find('AI');
+  const another = find('数学', { decision: 'watch' });
+  const leads = [ai, another, ...aliases.map((n) => find(n)), find('אדם או ai')];
+  assert.deepEqual(discoveryQueue(leads, catalog, []), { ready: [ai], watch: [another] });
+  assert.deepEqual(discoveryQueue(leads, [], aliases), { ready: [ai], watch: [another] });
+  assert.deepEqual(discoveryQueue([ai], [bench('ai', 'AI™')], []).ready, []);
+  assert.deepEqual(discoveryQueue([ai], [], ['AI Benchmark']).ready, []);
+  const namesake = find(aliases[0], { sameNameAs: 'suite' });
+  assert.deepEqual(discoveryQueue([namesake], catalog, []).ready, [namesake]);
+});

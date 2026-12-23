@@ -149,19 +149,33 @@ export const nameKey = (s: string) =>
     .replace(/\b(benchmark|the)\b/g, '')
     .replace(/[^a-z0-9]/g, '');
 
+// A label such as "אדם או AI?" reduces to just "ai". Keep its other letters when
+// the legacy name key has fewer than three characters. Model discovery uses nameKey directly.
+function discoveryNameKey(label: string) {
+  const key = nameKey(label);
+  if (key.length >= 3 || !/[^\x00-\x7f]/.test(label)) return key;
+  const text = label.normalize('NFC').toLowerCase();
+  return /[\p{L}\p{N}]/u.test(text.replace(/[a-z0-9]/g, '')) ? text.replace(/[^\p{L}\p{M}\p{N}]/gu, '') : key;
+}
+
 // /new/, the contribution tasks and the health report read the same saved findings.
 // A paper, repository or evidence URL can describe several tasks or editions.
 export function discoveryQueue<T extends Find>(finds: T[], benchmarks: Benchmark[], rejected: TaskInput['rejected']) {
   const ids = new Map<string, string[]>();
-  for (const b of benchmarks) for (const n of [b.name, ...(b.aliases ?? [])]) ids.set(nameKey(n), [...(ids.get(nameKey(n)) ?? []), b.id]);
+  for (const b of benchmarks) {
+    for (const name of [b.name, ...(b.aliases ?? [])]) {
+      const key = discoveryNameKey(name);
+      ids.set(key, [...(ids.get(key) ?? []), b.id]);
+    }
+  }
   const papers = new Set(benchmarks.map((b) => b.links?.paper?.match(/(\d{4}\.\d{4,5})/)?.[1]).filter(Boolean));
   const reviews = rejected.map((r) => typeof r === 'string' ? { name: r } : r);
-  const left = new Set(reviews.map((r) => nameKey(r.name)));
+  const left = new Set(reviews.map((r) => discoveryNameKey(r.name)));
   const knownSpace = spaceLookup(benchmarks, reviews);
   const knownLink = reviewedLinkLookup(benchmarks, reviews);
   const reviewed = reviewedDiscoveryLookup(benchmarks, reviews);
   const open = finds.filter((f) => {
-    const key = nameKey(f.name);
+    const key = discoveryNameKey(f.name);
     if (left.has(key) || (f.arxiv && papers.has(f.arxiv))) return false;
     if (ids.get(key)?.some((id) => id !== f.sameNameAs)) return false;
     return !knownSpace(f) && !knownLink(f) && !reviewed(f);

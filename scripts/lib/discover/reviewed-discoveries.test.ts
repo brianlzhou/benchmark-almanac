@@ -133,3 +133,57 @@ test('the BBEH publication matches only with both distinct scoring records prese
   assert.equal(knownOnRecheck({ ...f, title: 'BIG-Bench Extra Hard micro average' }), undefined);
   assert.deepEqual(discoveryQueue([f], catalog.filter((b) => b.id !== 'big-bench-extra-hard-micro'), rejected).ready, [f]);
 });
+
+test('the two Vals registry pages resolve independently and only with the reviewed board', () => {
+  const url = 'https://www.vals.ai/benchmarks/harness-benchmark';
+  const lead = { key: 'harness', name: 'Harness Benchmark', title: 'Harness Benchmark', url, org: 'Vals AI' };
+  const pages = ['hand-built-language-model', 'claude-opus-sonnet-5-6-evaluation']
+    .map((slug) => ({ source: 'Vals AI', url: 'https://www.vals.ai/research/' + slug }));
+  const [old, latest] = pages.map((registry) => ({ ...saved, ...lead, curated: [], registries: [registry] }));
+  const id = 'vals-harness-benchmark';
+  const target = catalog.find((b) => b.id === id)!;
+  for (const registry of pages) assert.equal(knownFind(lead, { registry }), id);
+  for (const f of [old, latest]) assert.equal(knownOnRecheck(f), id);
+  const open = [{ ...latest, registries: pages }, { ...latest, title: 'Harness Benchmark 2.0' },
+    { ...latest, registries: [{ ...pages[1], url: pages[1].url + '-update' }] }];
+  assert.deepEqual(discoveryQueue([old, latest, ...open], [target], []).ready, open);
+  assert.deepEqual(discoveryQueue([old, latest], [target], [{ name: 'Other', url: pages[1].url }]).ready, [latest]);
+  assert.deepEqual(discoveryQueue([latest], [{ ...target, version: '2' }], []).ready, [latest]);
+});
+
+test('the Hugging Face TwinEnv paper requires the exact repository, attribution and reviewed owners', () => {
+  const f = {
+    ...saved, key: '2612.28863', name: 'TwinEnv-Bench', org: 'TraceLite AI', sameNameAs: 'twinenv-bench',
+    title: 'TwinEnv-Bench: Beyond Greenhouse Sandboxes via Counterfactual Evaluation of Reactive and Proactive Environment Adaptation in Software Agents',
+    url: 'https://huggingface.co/papers/2612.28863', repo: 'https://github.com/TraceLite-AI/TwinEnv-Bench',
+    arxiv: '2612.28863', feeds: ['hf'], curated: [],
+  };
+  const target = catalog.find((b) => b.id === f.sameNameAs)!;
+  assert.equal(knownOnRecheck(f), target.id);
+  assert.equal(knownOnRecheck({ ...f, url: 'https://arxiv.org/abs/2612.28863', feeds: ['arxiv', 'hf'] }), target.id);
+  // A changed namesake is a recheck case. The display independently matches the original name.
+  assert.equal(knownOnRecheck({ ...f, sameNameAs: 'other' }), undefined);
+  const open = [{ repo: undefined }, { org: 'Other' }, { feeds: ['hf', 'arxiv'] },
+    { title: 'TwinEnv-Bench 2' }, { url: f.url + 'v2' }].map((change) => ({ ...f, ...change }));
+  for (const lead of open) assert.equal(knownOnRecheck(lead), undefined);
+  assert.deepEqual(discoveryQueue([f, ...open], [target], []).ready, open);
+  assert.deepEqual(discoveryQueue([f], [target], [{ name: 'Other', url: f.repo }]).ready, [f]);
+  assert.deepEqual(discoveryQueue([f], [target, { id: 'other', name: 'Other', links: { site: f.url } }], []).ready, [f]);
+  assert.deepEqual(discoveryQueue([f], [{ ...target, version: '2' }], []).ready, [f]);
+});
+
+test('two editorial labels require the reviewed source, title and complete owners', () => {
+  const article = 'https://deepgram.com/blog/humaneval-llm-benchmark';
+  const post = 'https://mistral.ai/news/mistral-5/';
+  const intro = { ...saved, key: 'humaneval', name: 'HumanEval', org: 'Deepgram', sameNameAs: 'humaneval',
+    title: 'HumanEval: LLM benchmark for code generation', url: article, curated: [{ source: 'Deepgram site', url: article }] };
+  const chart = { ...saved, key: 'svginternalspreadsheet', org: undefined, name: 'SVG Internal Spreadsheet Benchmark',
+    title: 'SVG Internal Spreadsheet Benchmark', url: post, curated: [{ source: 'Mistral AI', url: post }] };
+  assert.equal(knownOnRecheck(intro), 'humaneval');
+  assert.equal(knownOnRecheck(chart), 'internal-spreadsheet-benchmark-mistral');
+  assert.equal(knownOnRecheck({ ...intro, title: 'HumanEval for voice agents' }), undefined);
+  assert.equal(knownOnRecheck({ ...chart, title: 'SVG Benchmark' }), undefined);
+  assert.deepEqual(discoveryQueue([intro, chart], catalog, []).ready, []);
+  assert.deepEqual(discoveryQueue([intro, chart], catalog, [{ name: 'Other', url: article }]).ready, [intro]);
+  assert.deepEqual(discoveryQueue([chart], catalog.filter((b) => b.id !== 'internal-frontend-benchmark-mistral'), []).ready, [chart]);
+});
