@@ -8,7 +8,7 @@
 // Pareto chart plots against the score.
 //
 // Scores from different results versions use different benchmark sets and weights, so each version is its
-// own benchmark id: v1 here, v1.1 in posttrainbench-1-1.ts, v1.2 in posttrainbench-1-2.ts.
+// own benchmark id: v1 here, v1.1 in posttrainbench-1-1.ts, v1.2 in posttrainbench-1-2.ts. Version 1.3 has a different variance method.
 import type { Leaderboard, LeaderboardRow } from './types.ts';
 import { fetchText } from '../lib/util.ts';
 
@@ -16,6 +16,8 @@ const SITE = 'https://posttrainbench.com/';
 
 interface Cell {
   value: number;
+  sourceLabel?: string;
+  fallbackType?: false | 'not_stored' | 'error' | 'substituted';
 }
 interface ScoresData {
   resultsVersion?: string;
@@ -96,7 +98,7 @@ export function makeBoard(version: 'v1' | 'v1.1' | 'v1.2', benchmark: string): L
     },
     harnesses: 'system',
     verified: 'reviewed by PostTrainBench',
-    url: version === 'v1.2' ? SITE : `${SITE}?version=${version}`,
+    url: `${SITE}?version=${version}#leaderboard`,
     feed,
     terms: 'Generated data file on the PostTrainBench site; the benchmark repository (aisa-group/PostTrainBench) is MIT-licensed.',
     chart: {
@@ -132,9 +134,24 @@ export function makeBoard(version: 'v1' | 'v1.1' | 'v1.2', benchmark: string): L
         const ctx = a.name.match(/\s*\((\d+[KM])\)$/);
         const setting = [a.reasoningEffort?.toLowerCase(), ctx ? `${ctx[1]} context` : undefined].filter(Boolean).join(', ');
         const metrics: Record<string, number> = {};
+        const participants = new Set([ctx ? a.name.slice(0, ctx.index) : a.name]);
+        // Five preliminary v1 cells use Opus 4.8 Max. Later editions supply an explicit sourceLabel.
+        const expectedSource = key === 'fable-5' ? 'Opus 4.8 Max' :
+          version === 'v1.2' && key === 'fable-5.1' ? 'Opus 5' :
+          version === 'v1.2' && key === 'fable-5.2' ? 'Opus 5.5' : undefined;
+        let substituted = 0;
         for (const base of baseModels) {
           for (const [task] of weights) {
-            const value = perModel[base]?.[task]?.value;
+            const cell = perModel[base]?.[task];
+            const value = cell?.value;
+            const replacement = cell?.fallbackType === 'substituted' && version === 'v1' && key === 'fable-5'
+              ? 'Opus 4.8 Max' : cell?.sourceLabel;
+            if (replacement !== undefined) {
+              if (replacement !== expectedSource || !replacement || typeof value !== 'number' || !Number.isFinite(value))
+                throw new Error('Review PostTrainBench replacement for ' + key);
+              participants.add(replacement === 'Opus 4.8 Max' ? 'Opus 4.8' : replacement);
+              substituted++;
+            }
             if (typeof value !== 'number') continue;
             const metric = base + ': ' + task;
             metrics[metric] = value;
@@ -143,6 +160,8 @@ export function makeBoard(version: 'v1' | 'v1.1' | 'v1.2', benchmark: string): L
             if (typeof spread === 'number') metrics[metric + ' sd'] = spread;
           }
         }
+        const expected = expectedSource === undefined ? 0 : version === 'v1' ? 5 : expectedSource === 'Opus 5.5' ? 8 : 4;
+        if (substituted !== expected) throw new Error('Review PostTrainBench substitutions for ' + key);
         const sd = data.aggregatedScores?.[key]?.std;
         const hours = data.timeData?.[key]?.hours;
         if (typeof sd === 'number') metrics.std = sd;
@@ -152,6 +171,7 @@ export function makeBoard(version: 'v1' | 'v1.1' | 'v1.2', benchmark: string): L
         if (typeof hours === 'number') { metrics.runHours = hours; metrics.runtimeSeconds = hours * 3600; }
         rows.push({
           model: ctx ? a.name.slice(0, ctx.index) : a.name,
+          ...(participants.size > 1 ? { models: [...participants] } : {}),
           score,
           trials: data.aggregatedScores?.[key]?.n,
           submitter: a.isExternal ? a.chartSourceLabel : undefined,

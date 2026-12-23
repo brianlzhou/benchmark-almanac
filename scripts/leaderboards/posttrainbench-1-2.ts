@@ -1,4 +1,4 @@
-// PostTrainBench results version 1.2 (released 2026-09-30), the site's current default. The parser lives
+// PostTrainBench results version 1.2 (released 2026-09-30). The parser lives
 // in posttrainbench.ts. Kaggle Benchmarks runs are added alongside the official board via withKaggle.
 import { makeBoard } from './posttrainbench.ts';
 import { withKaggle } from '../lib/boards/kaggle.ts';
