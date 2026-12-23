@@ -214,6 +214,42 @@ test('Procurement Lab added six models without replacing its original nine', () 
   }
 });
 
+test('the two December revisions require exact feeds, complete cohorts and unchanged harnesses', () => {
+  const next = 'nextjs-full-app-evals', sle = 'sciences-last-exam';
+  const systems = ['claude-fable-5-2', 'claude-haiku-5-5', 'gpt-6-3-astra', 'gpt-6-2-sol',
+    'gpt-6-luna', 'gemini-4-neon', 'deepseek-v4-1-flash'];
+  const app = (names: string[], setting: string) => [...systems, ...names].map((m): Row =>
+    [next, m, setting, m.startsWith('claude-') ? 'Claude Code' : m.startsWith('gpt-') ? 'Codex' : 'Pi', 10]);
+  const science = (suffix: string) => ['gpt-6-1-sol', 'claude-opus-5', 'gemini-4-argon', 'deepseek-v4-1-flash',
+    'qwen-3-8-max', 'glm-5-3-flash', 'kimi-k3-1-pro', 'minimax-m3', 'mimo-v2-6-pro'].map((m): Row =>
+    [sle, m, (/^(gemini|qwen)/.test(m) ? 'default' : 'high') + suffix,
+      (/^(gemini|gpt)/.test(m) ? 'Codex' : 'Claude Code') + '; DiscoveryRSI for Hypothesis Discovery', 10]);
+  for (const [id, url, suffix, before, after] of [
+    [next, 'https://nextjs.org/evals', '.md',
+      app(['claude-opus-5-5', 'claude-sonnet-5-5', 'gpt-6-2-astra', 'grok-4-7', 'kimi-k3', 'glm-5-3-flash'], 'Next.js 16.5.1'),
+      app(['claude-opus-5-6', 'claude-sonnet-5-6'], 'Next.js 16.5.1 and 16.5.3')],
+    [sle, 'https://sciences-last-exam.org/leaderboard', ' (current assets/data.*.js, leaderboard.results.all)',
+      science(''), science(' · Dec 22 revision')],
+  ] as const) {
+    const names = [...new Set([...before, ...after].map(r => r[1]))].map(id => ({ id }));
+    const data = (rows: Row[], feed = url + suffix) => snapshot({ boards: { [id]: { url, feed } }, rows }, names);
+    const old = data(before), current = data(after);
+    assert.deepEqual(posts(old, current), after.map(key));
+    assert.deepEqual(posts(current, current), []);
+    assert.deepEqual(posts(data(before.slice(1)), current), []);
+    assert.deepEqual(posts(old, data(after.slice(1))), []);
+    assert.deepEqual(posts(old, data(after, url + '/other')), []);
+    for (const column of [1, 2, 3]) {
+      const modified = structuredClone(after);
+      modified[0][column] = 'other';
+      assert.deepEqual(posts(old, data(modified)), []);
+      const earlier = structuredClone(before);
+      earlier[0][column] = 'other';
+      assert.deepEqual(posts(data(earlier), current), []);
+    }
+  }
+});
+
 test('a capitalization change preserves only the same March 11 Unhinged result', () => {
   const id = 'unhinged-erp-benchmark', url = 'https://huggingface.co/spaces/overhead520/Unhinged-ERP-Benchmark';
   const page = { url, feed: url + '/raw/main/index.html' };
