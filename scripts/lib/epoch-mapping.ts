@@ -8,6 +8,12 @@ export function epochModelOverride(benchmark: string, version: string): EpochMod
   return undefined;
 }
 
+// Epoch gives Inkling-Small the original Inkling date. Thinking Machines dates
+// the smaller model to July 30 (https://thinkingmachines.ai/news/inkling-small/).
+export function epochReleaseDate(model: { id: string; released?: string } | undefined, date: string | null) {
+  return model?.id === 'inkling-small' && model.released === '2026-07-30' && date === '2026-07-15' ? model.released : date;
+}
+
 // The December export shortened Gemma's display name but kept the hosting
 // distinction in its model version. Preserve the separate reasoning setting.
 export function epochSetting(version: string, setting: string | null): string | null {

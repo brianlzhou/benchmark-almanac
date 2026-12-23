@@ -7,7 +7,7 @@ import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { dataPath, readJson, writeJson, key, slug, parseCsv, today } from './lib/util.ts';
-import { epochNamedClaim, epochModelOverride, epochSetting, epochScoreColumn, epochSecondaryMetrics, epochBenchmarkOverride, epochRecord, futureSearchScore, retainsFutureSearch, researchName, researchFile } from './lib/epoch-mapping.ts';
+import { epochNamedClaim, epochReleaseDate, epochModelOverride, epochSetting, epochScoreColumn, epochSecondaryMetrics, epochBenchmarkOverride, epochRecord, futureSearchScore, retainsFutureSearch, researchName, researchFile } from './lib/epoch-mapping.ts';
 import { proofBenchEdition, proofFile, proofSource, retainsProofRuns, type ProofShard } from './lib/epoch-proofbench.ts';
 import { liveBenchCopies, type LiveBenchShard } from './lib/epoch-livebench.ts';
 import { provenance, excludedEpochFeed, type Via } from './lib/epoch-provenance.ts';
@@ -361,7 +361,8 @@ for (const m of [...bmeta, ...Object.keys(FILE_GUESS).filter((n) => !bmeta.some(
     const { via, from } = provenance(f, r);
     const score = ename === researchName ? futureSearchScore(r)! : Math.round(value * 100) / 100;
     const output: EpochRow = [target.id, model?.id ?? sourceName, setting, harness, score,
-      (r['Release date'] || mm.date || '').slice(0, 10) || null, epochSecondaryMetrics(ename, r), via, from];
+      epochReleaseDate(model, (r['Release date'] || mm.date || '').slice(0, 10) || null),
+      epochSecondaryMetrics(ename, r), via, from];
     if (ename === chessName) {
       if (model && via === 'epoch') chessRuns.push(output);
       continue;
