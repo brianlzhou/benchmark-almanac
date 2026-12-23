@@ -16,7 +16,7 @@
 // on, and whoever closes it out gets the credit (ARC-AGI-2 came out in March 2025, long before anyone took
 // ARC-AGI-1 past 85%). When testing stopped around the time the next version came out, the stop reads as
 // a replacement.
-import { epochScores, cardScores, leaderboardScores, viaBoardScores, collectedClaims, benchById, benchmarks, benchSummary, modelById, eciByModel, models, AS_OF, SATURATED } from './data.ts';
+import { epochScores, cardScores, leaderboardScores, viaBoardScores, collectedClaims, benchById, benchmarkEditions, benchSummary, modelById, eciByModel, models, AS_OF, SATURATED } from './data.ts';
 import { releaseDay } from './scale.ts';
 import type { Score } from './types.ts';
 
@@ -181,19 +181,16 @@ export function reignRow(benchmark: string, source: Source): ReignRow | null {
 export function nextVersion(benchmark: string): { benchmark: string; date: string } | undefined {
   const b = benchById.get(benchmark);
   if (!b?.family || !b.released) return undefined;
-  const fam = benchmarks.filter((x) => x.family === b.family && x.released).sort((x, y) => x.released!.localeCompare(y.released!));
-  const next = fam[fam.findIndex((x) => x.id === b.id) + 1];
-  return next ? { benchmark: next.id, date: releaseDay(next.released!) } : undefined;
+  const fam = benchmarkEditions.get(b.family)!;
+  const next = fam[fam.indexOf(b) + 1];
+  return next?.released ? { benchmark: next.id, date: releaseDay(next.released) } : undefined;
 }
 
 /** All versions of a benchmark's family, oldest first. */
 export function familyOf(benchmark: string): string[] {
   const b = benchById.get(benchmark);
   if (!b?.family) return [benchmark];
-  return benchmarks
-    .filter((x) => x.family === b.family)
-    .sort((x, y) => (x.released ?? '').localeCompare(y.released ?? ''))
-    .map((x) => x.id);
+  return benchmarkEditions.get(b.family)!.map((x) => x.id);
 }
 
 /** Number one on the Epoch Capabilities Index, by release date. The index has no ceiling, so it never closes out. */

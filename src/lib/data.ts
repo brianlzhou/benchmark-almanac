@@ -13,6 +13,7 @@ import labsJson from '../../data/labs.json';
 import modelsJson from '../../data/models.json';
 // check-data validates the catalog. Reading the JSON as text keeps TypeScript from inferring a type for every record.
 import benchmarksText from '../../data/benchmarks.json?raw';
+import { groupEditions } from './benchmark-editions.ts';
 import resourcesJson from '../../data/resources.json';
 import cardsJson from '../../data/cards.json';
 import systemCardsJson from '../../data/system-cards.json';
@@ -47,6 +48,7 @@ import { dedicatedHarnessSystem, entryDedupKey, formatEntryLabel } from './board
 export const labs = labsJson as Lab[];
 export const models = modelsJson as Model[];
 export const benchmarks: Benchmark[] = JSON.parse(benchmarksText);
+export const benchmarkEditions = groupEditions(benchmarks);
 export const resources = resourcesJson as Resource[];
 /** Launch posts: the headline results a lab chose to show for a release. */
 export const cards = (cardsJson as Card[]).map((c) => ({ ...c, kind: 'launch' as const })).sort((a, b) => a.date.localeCompare(b.date));
