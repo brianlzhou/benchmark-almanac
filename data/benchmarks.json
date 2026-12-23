@@ -15572,6 +15572,38 @@
     "added": "2026-12-10"
   },
   {
+    "id": "alienlab",
+    "name": "AlienLab",
+    "category": "science-reasoning",
+    "subcategory": "science-lab",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Agents use images and simulated experiments to identify changes to scientific laws. A complete attempt must support every change, pass every prediction test and avoid false claims.",
+    "org": "Yale NLP Lab, University of Chicago, New York University and University of Illinois Urbana-Champaign",
+    "released": "2026-12-22",
+    "links": {
+      "site": "https://alienlab-bench.github.io/",
+      "leaderboard": "https://alienlab-bench.github.io/#leaderboard",
+      "repo": "https://github.com/AlienLab-Bench/AlienLab",
+      "paper": "https://huggingface.co/papers/2612.37602",
+      "dataset": "https://huggingface.co/datasets/AlienLab-Bench/AlienLab"
+    },
+    "access": "registration",
+    "note": "Code checks the predictions. Qwen4-35B-A3B judges the evidence and claims. The human comparison covers a separate sample of 80 instances.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Complete attempts",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/api/papers/2612.37602",
+      "https://raw.githubusercontent.com/AlienLab-Bench/AlienLab/main/README.md",
+      "https://alienlab-bench.github.io/",
+      "https://raw.githubusercontent.com/AlienLab-Bench/AlienLab-Bench.github.io/0c8bc2f6181913a9e77f2bc4480d99873286d863/assets/data/leaderboard.js"
+    ],
+    "added": "2026-12-23"
+  },
+  {
     "id": "alignbench",
     "name": "AlignBench",
     "aliases": [
@@ -34216,6 +34248,34 @@
       "https://mteb-leaderboard-backend.hf.space/v1/tasks/BQ/scores"
     ],
     "added": "2026-11-20"
+  },
+  {
+    "id": "bank-statement-parser-okrapdf",
+    "name": "Bank Statement Parser Benchmark",
+    "category": "multimodal-vision",
+    "subcategory": "vision-documents",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Ten parsers read 30 synthetic bank statements. The scorer counts a statement as correct only if every transaction date, amount, sign and balance matches.",
+    "org": "okraPDF",
+    "released": "2026-12-22",
+    "links": {
+      "site": "https://okrapdf.com/blog/bank-statement-parser-benchmark/",
+      "leaderboard": "https://okrapdf.com/benchmarks/bank-statements",
+      "dataset": "https://okrapdf.com/benchmarks/bank-statements#samples"
+    },
+    "access": "public",
+    "note": "The publisher tests its own parser alongside nine others. The test uses ten statements in three formats and runs each parser once per file.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Correct statements out of 30",
+    "confidence": "verified",
+    "evidence": [
+      "https://okrapdf.com/blog/bank-statement-parser-benchmark/",
+      "https://okrapdf.com/benchmarks/bank-statements"
+    ],
+    "added": "2026-12-23"
   },
   {
     "id": "bankertoolbench",
@@ -82024,6 +82084,39 @@
     "aliases": [
       "Nogal Wiedes"
     ]
+  },
+  {
+    "id": "oeabench",
+    "name": "OEABench",
+    "category": "audio-video",
+    "subcategory": "video-understanding",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "Models answer 5,154 questions about videos. Each question uses a cue from one source to identify the evidence needed from another.",
+    "org": "Meituan and Zhejiang University",
+    "released": "2026-12-22",
+    "links": {
+      "site": "https://wenxujia-dev.github.io/OEABench/",
+      "leaderboard": "https://wenxujia-dev.github.io/OEABench/#results",
+      "repo": "https://github.com/WenxuJia-dev/OEABench",
+      "paper": "https://huggingface.co/papers/2612.19105",
+      "dataset": "https://huggingface.co/datasets/Jaywilson/OEABench"
+    },
+    "access": "public",
+    "note": "The authors give each of ten tasks equal weight. They exclude answers they cannot parse and technical failures from task accuracy.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Macro-average accuracy with full audiovisual input",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/api/papers/2612.19105",
+      "https://raw.githubusercontent.com/WenxuJia-dev/OEABench/main/README.md",
+      "https://wenxujia-dev.github.io/OEABench/",
+      "https://raw.githubusercontent.com/WenxuJia-dev/OEABench/main/OEABench-eval/README.md",
+      "https://raw.githubusercontent.com/WenxuJia-dev/OEABench/b96e8def8eebd4129880c443c5f6019ef5aa6551/results.csv"
+    ],
+    "added": "2026-12-23"
   },
   {
     "id": "omnistream-bench",
