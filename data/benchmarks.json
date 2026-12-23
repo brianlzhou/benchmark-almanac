@@ -55177,6 +55177,12 @@
         "unit": "%",
         "better": "higher",
         "note": "Each pass runs the model’s looped layers once at inference time."
+      },
+      {
+        "id": "with-python",
+        "name": "With Python",
+        "kind": "metric",
+        "note": "Moonshot allows Python and gives no loop count."
       }
     ]
   },
@@ -268456,7 +268462,15 @@
       "https://www.mercor.com/blog/introducing-owe-bench/",
       "https://www.mercor.com/apex/open-world-engineer-leaderboard/"
     ],
-    "added": "2026-11-12"
+    "added": "2026-11-12",
+    "measures": [
+      {
+        "id": "cpu-only",
+        "name": "CPU-only subset",
+        "kind": "part",
+        "note": "Moonshot reports the CPU-only subset without specifying how many tasks it contains."
+      }
+    ]
   },
   {
     "id": "owe-voice",
@@ -277094,7 +277108,15 @@
       "https://ple-bench.com/",
       "https://arxiv.org/abs/2610.30537"
     ],
-    "added": "2026-11-01"
+    "added": "2026-11-01",
+    "measures": [
+      {
+        "id": "dev-29-kimi-k3-1-pro",
+        "name": "29 development tasks, Kimi K3.1 Pro judge",
+        "kind": "part",
+        "note": "Moonshot used the 29-question development set and Kimi K3.1 Pro at maximum effort as judge."
+      }
+    ]
   },
   {
     "id": "physicalai-ood",
@@ -408294,6 +408316,18 @@
         "name": "Subquestion pass@1",
         "kind": "part",
         "note": "The authors average subquestion accuracy within each main question and give each main question equal weight."
+      },
+      {
+        "id": "python-avg-5",
+        "name": "Main questions with Python, avg@5",
+        "kind": "metric",
+        "note": "Moonshot reports the mean across five responses with Python."
+      },
+      {
+        "id": "python-pass-5",
+        "name": "Main questions with Python, pass@5",
+        "kind": "metric",
+        "note": "Moonshot reports success in at least one of five responses with Python."
       }
     ]
   },
