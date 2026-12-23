@@ -29,6 +29,14 @@ test('MedBench keeps the official and submitted dataset scores separate from lan
   }
 });
 
+test('MedBench v3 links the 22 dataset scores for the same August Grok-2 release as the overall result', () => {
+  const matches = study(3, 'official-language-datasets').rows.filter(r => r.label === 'Grok-2');
+  assert.equal(matches.length, 1);
+  assert.equal(matches[0].model, 'grok-2-aug-2024');
+  assert.equal(matches[0].setting, 'N/A · 2025-08-13 04:34:49');
+  assert.equal(matches[0].values.length, 22);
+});
+
 test('MedBench publishes normalized scores above 100 and explicit zeros', () => {
   const second = study(2, 'self-test');
   const third = study(3, 'self-test');
