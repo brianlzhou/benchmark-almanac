@@ -65,7 +65,8 @@ function freezeColumns(table: HTMLTableElement) {
   new ResizeObserver(() => {
     if (container.clientWidth === width) return;
     width = container.clientWidth;
-    measure();
+    // Wrapped rows can change the observed height. Measure after observer delivery.
+    requestAnimationFrame(measure);
   }).observe(container);
 }
 
