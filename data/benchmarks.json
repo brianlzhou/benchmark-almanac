@@ -349750,8 +349750,8 @@
     "name": "SWE-bench-Live",
     "aliases": [
       "SWE-bench Live",
-      "SWE-bench-Live/MultiLang",
-      "SWE-bench-Live/Windows"
+      "SWE-bench-Live Lite",
+      "SWE-bench-Live Python Lite"
     ],
     "category": "coding",
     "subcategory": "coding-repositories",
@@ -349759,18 +349759,18 @@
     "scoring": "verified",
     "format": "code",
     "version": "original",
-    "description": "Agents resolve recent GitHub issues gathered by an automated pipeline, with 50 new verified Python tasks added each month. Tests in a docker sandbox check each patch.",
+    "description": "Agents resolve recent GitHub issues in Python repositories. Automated tests in Linux containers check their patches. The official leaderboard here uses the Lite split.",
     "org": "Microsoft",
     "released": "2025-05",
     "links": {
       "paper": "https://arxiv.org/abs/2505.23419",
       "repo": "https://github.com/microsoft/SWE-bench-Live",
       "site": "https://swe-bench-live.github.io/",
-      "dataset": "https://huggingface.co/collections/SWE-bench-Live/swe-bench-live",
-      "leaderboard": "https://swe-bench-live.github.io/"
+      "dataset": "https://huggingface.co/datasets/SWE-bench-Live/SWE-bench-Live",
+      "leaderboard": "https://swe-bench-live.github.io/#leaderboard-lite"
     },
     "access": "public",
-    "note": "This page shows the frozen Python Lite leaderboard. Verified uses a different split. MultiLang launched in January 2026 and Windows in March. By August 2026, MultiLang covered 1,077 tasks in eight languages. Windows covered 66 tasks. The authors presented SWE-bench-Live at NeurIPS 2025.",
+    "note": "The project froze the 300-task Lite split. One report uses 267 tasks. Third Intelligence tested a separate selection of 281 tasks across seven languages. The authors presented SWE-bench-Live at NeurIPS 2025.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
@@ -349778,7 +349778,11 @@
       "https://github.com/microsoft/SWE-bench-Live",
       "https://arxiv.org/abs/2505.23419",
       "https://neurips.cc/virtual/2025/poster/121677",
-      "https://swe-bench-live.github.io/"
+      "https://swe-bench-live.github.io/",
+      "https://huggingface.co/collections/SWE-bench-Live/swe-bench-live",
+      "https://huggingface.co/datasets/SWE-bench-Live/SWE-bench-Live/raw/main/README.md",
+      "https://swe-bench-live.github.io/#leaderboard-lite",
+      "https://swe-bench-live.github.io/leaderboard.js"
     ],
     "added": "2026-11-01",
     "envId": "swe-gym",
@@ -349827,6 +349831,271 @@
     ]
   },
   {
+    "id": "swe-bench-live-full",
+    "name": "SWE-bench-Live Full",
+    "aliases": [
+      "SWE-bench-Live Python Full"
+    ],
+    "category": "coding",
+    "subcategory": "coding-repositories",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "code",
+    "description": "Agents resolve Python repository issues in Linux containers. Automated tests check each patch. The Full test grows as the project adds issues.",
+    "org": "Microsoft",
+    "released": "2025-05",
+    "links": {
+      "paper": "https://www.microsoft.com/en-us/research/publication/swe-bench-goes-live/",
+      "repo": "https://github.com/microsoft/SWE-bench-Live",
+      "site": "https://swe-bench-live.github.io/",
+      "dataset": "https://huggingface.co/datasets/SWE-bench-Live/SWE-bench-Live",
+      "leaderboard": "https://swe-bench-live.github.io/#leaderboard-full"
+    },
+    "access": "public",
+    "note": "The May 2025 results use 1,319 tasks. Later releases include more tasks. Each submission shows its own denominator.",
+    "unit": "%",
+    "metric": "Resolution rate",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://swe-bench-live.github.io/",
+      "https://huggingface.co/datasets/SWE-bench-Live/SWE-bench-Live/raw/main/README.md",
+      "https://www.microsoft.com/en-us/research/publication/swe-bench-goes-live/",
+      "https://raw.githubusercontent.com/microsoft/SWE-bench-Live/main/README.md",
+      "https://swe-bench-live.github.io/#leaderboard-full",
+      "https://swe-bench-live.github.io/leaderboard.js"
+    ],
+    "added": "2026-12-23"
+  },
+  {
+    "id": "swe-bench-live-ccpp",
+    "name": "SWE-bench-Live MultiLang C/C++",
+    "aliases": [
+      "SWE-bench-Live/MultiLang C and C++"
+    ],
+    "category": "coding",
+    "subcategory": "coding-repositories",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "code",
+    "description": "Agents resolve GitHub issues in C and C++ repositories. Automated tests check their patches in Linux containers.",
+    "org": "Microsoft",
+    "released": "2026-01",
+    "links": {
+      "paper": "https://www.microsoft.com/en-us/research/publication/repolaunch-automating-build-and-management-of-code-repositories-across-languages-and-platforms/",
+      "repo": "https://github.com/microsoft/SWE-bench-Live",
+      "site": "https://swe-bench-live.github.io/",
+      "dataset": "https://huggingface.co/datasets/SWE-bench-Live/MultiLang",
+      "leaderboard": "https://swe-bench-live.github.io/#leaderboard-ccpp"
+    },
+    "access": "public",
+    "note": "The leaderboard combines C and C++ in one score. The number of tasks varies by submission.",
+    "unit": "%",
+    "metric": "Resolution rate",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://swe-bench-live.github.io/",
+      "https://raw.githubusercontent.com/microsoft/SWE-bench-Live/main/README.md",
+      "https://huggingface.co/datasets/SWE-bench-Live/MultiLang",
+      "https://huggingface.co/datasets/SWE-bench-Live/MultiLang/blob/main/README.md",
+      "https://repolaunch.github.io/",
+      "https://swe-bench-live.github.io/#leaderboard-ccpp",
+      "https://swe-bench-live.github.io/leaderboard.js"
+    ],
+    "added": "2026-12-23"
+  },
+  {
+    "id": "swe-bench-live-csharp",
+    "name": "SWE-bench-Live MultiLang C#",
+    "aliases": [
+      "SWE-bench-Live/MultiLang C Sharp"
+    ],
+    "category": "coding",
+    "subcategory": "coding-repositories",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "code",
+    "description": "Agents resolve GitHub issues in C# repositories. Automated tests check their patches in Linux containers.",
+    "org": "Microsoft",
+    "released": "2026-01",
+    "links": {
+      "paper": "https://www.microsoft.com/en-us/research/publication/repolaunch-automating-build-and-management-of-code-repositories-across-languages-and-platforms/",
+      "repo": "https://github.com/microsoft/SWE-bench-Live",
+      "site": "https://swe-bench-live.github.io/",
+      "dataset": "https://huggingface.co/datasets/SWE-bench-Live/MultiLang",
+      "leaderboard": "https://swe-bench-live.github.io/#leaderboard-csharp"
+    },
+    "access": "public",
+    "note": "The dataset uses the split name cs. The leaderboard reports different task totals for each submission period.",
+    "unit": "%",
+    "metric": "Resolution rate",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://swe-bench-live.github.io/",
+      "https://raw.githubusercontent.com/microsoft/SWE-bench-Live/main/README.md",
+      "https://huggingface.co/datasets/SWE-bench-Live/MultiLang",
+      "https://huggingface.co/datasets/SWE-bench-Live/MultiLang/blob/main/README.md",
+      "https://repolaunch.github.io/",
+      "https://swe-bench-live.github.io/#leaderboard-csharp",
+      "https://swe-bench-live.github.io/leaderboard.js"
+    ],
+    "added": "2026-12-23"
+  },
+  {
+    "id": "swe-bench-live-go",
+    "name": "SWE-bench-Live MultiLang Go",
+    "aliases": [
+      "SWE-bench-Live Go"
+    ],
+    "category": "coding",
+    "subcategory": "coding-repositories",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "code",
+    "description": "Agents resolve GitHub issues in Go repositories. Automated tests check their patches in Linux containers.",
+    "org": "Microsoft",
+    "released": "2026-01",
+    "links": {
+      "paper": "https://www.microsoft.com/en-us/research/publication/repolaunch-automating-build-and-management-of-code-repositories-across-languages-and-platforms/",
+      "repo": "https://github.com/microsoft/SWE-bench-Live",
+      "site": "https://swe-bench-live.github.io/",
+      "dataset": "https://huggingface.co/datasets/SWE-bench-Live/MultiLang",
+      "leaderboard": "https://swe-bench-live.github.io/#leaderboard-go"
+    },
+    "access": "public",
+    "note": "This leaderboard covers the go split of SWE-bench-Live/MultiLang. Task totals vary by submission date.",
+    "unit": "%",
+    "metric": "Resolution rate",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://swe-bench-live.github.io/",
+      "https://raw.githubusercontent.com/microsoft/SWE-bench-Live/main/README.md",
+      "https://huggingface.co/datasets/SWE-bench-Live/MultiLang",
+      "https://huggingface.co/datasets/SWE-bench-Live/MultiLang/blob/main/README.md",
+      "https://repolaunch.github.io/",
+      "https://swe-bench-live.github.io/#leaderboard-go",
+      "https://swe-bench-live.github.io/leaderboard.js"
+    ],
+    "added": "2026-12-23"
+  },
+  {
+    "id": "swe-bench-live-java",
+    "name": "SWE-bench-Live MultiLang Java",
+    "aliases": [
+      "SWE-bench-Live Java"
+    ],
+    "category": "coding",
+    "subcategory": "coding-repositories",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "code",
+    "description": "Agents resolve GitHub issues in Java repositories. Automated tests check their patches in Linux containers.",
+    "org": "Microsoft",
+    "released": "2026-01",
+    "links": {
+      "paper": "https://www.microsoft.com/en-us/research/publication/repolaunch-automating-build-and-management-of-code-repositories-across-languages-and-platforms/",
+      "repo": "https://github.com/microsoft/SWE-bench-Live",
+      "site": "https://swe-bench-live.github.io/",
+      "dataset": "https://huggingface.co/datasets/SWE-bench-Live/MultiLang",
+      "leaderboard": "https://swe-bench-live.github.io/#leaderboard-java"
+    },
+    "access": "public",
+    "note": "This leaderboard covers the java split of SWE-bench-Live/MultiLang. Task totals vary by submission date.",
+    "unit": "%",
+    "metric": "Resolution rate",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://swe-bench-live.github.io/",
+      "https://raw.githubusercontent.com/microsoft/SWE-bench-Live/main/README.md",
+      "https://huggingface.co/datasets/SWE-bench-Live/MultiLang",
+      "https://huggingface.co/datasets/SWE-bench-Live/MultiLang/blob/main/README.md",
+      "https://repolaunch.github.io/",
+      "https://swe-bench-live.github.io/#leaderboard-java",
+      "https://swe-bench-live.github.io/leaderboard.js"
+    ],
+    "added": "2026-12-23"
+  },
+  {
+    "id": "swe-bench-live-rust",
+    "name": "SWE-bench-Live MultiLang Rust",
+    "aliases": [
+      "SWE-bench-Live Rust"
+    ],
+    "category": "coding",
+    "subcategory": "coding-repositories",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "code",
+    "description": "Agents resolve GitHub issues in Rust repositories. Automated tests check their patches in Linux containers.",
+    "org": "Microsoft",
+    "released": "2026-01",
+    "links": {
+      "paper": "https://www.microsoft.com/en-us/research/publication/repolaunch-automating-build-and-management-of-code-repositories-across-languages-and-platforms/",
+      "repo": "https://github.com/microsoft/SWE-bench-Live",
+      "site": "https://swe-bench-live.github.io/",
+      "dataset": "https://huggingface.co/datasets/SWE-bench-Live/MultiLang",
+      "leaderboard": "https://swe-bench-live.github.io/#leaderboard-rust"
+    },
+    "access": "public",
+    "note": "This leaderboard covers the rust split of SWE-bench-Live/MultiLang. Task totals vary by submission date.",
+    "unit": "%",
+    "metric": "Resolution rate",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://swe-bench-live.github.io/",
+      "https://raw.githubusercontent.com/microsoft/SWE-bench-Live/main/README.md",
+      "https://huggingface.co/datasets/SWE-bench-Live/MultiLang",
+      "https://huggingface.co/datasets/SWE-bench-Live/MultiLang/blob/main/README.md",
+      "https://repolaunch.github.io/",
+      "https://swe-bench-live.github.io/#leaderboard-rust",
+      "https://swe-bench-live.github.io/leaderboard.js"
+    ],
+    "added": "2026-12-23"
+  },
+  {
+    "id": "swe-bench-live-tsjs",
+    "name": "SWE-bench-Live MultiLang TS/JS",
+    "aliases": [
+      "SWE-bench-Live/MultiLang TypeScript and JavaScript"
+    ],
+    "category": "coding",
+    "subcategory": "coding-repositories",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "code",
+    "description": "Agents resolve GitHub issues in TypeScript and JavaScript repositories. Automated tests check their patches in Linux containers.",
+    "org": "Microsoft",
+    "released": "2026-01",
+    "links": {
+      "paper": "https://www.microsoft.com/en-us/research/publication/repolaunch-automating-build-and-management-of-code-repositories-across-languages-and-platforms/",
+      "repo": "https://github.com/microsoft/SWE-bench-Live",
+      "site": "https://swe-bench-live.github.io/",
+      "dataset": "https://huggingface.co/datasets/SWE-bench-Live/MultiLang",
+      "leaderboard": "https://swe-bench-live.github.io/#leaderboard-tsjs"
+    },
+    "access": "public",
+    "note": "The leaderboard combines TypeScript and JavaScript in one score. The number of tasks varies by submission.",
+    "unit": "%",
+    "metric": "Resolution rate",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://swe-bench-live.github.io/",
+      "https://raw.githubusercontent.com/microsoft/SWE-bench-Live/main/README.md",
+      "https://huggingface.co/datasets/SWE-bench-Live/MultiLang",
+      "https://huggingface.co/datasets/SWE-bench-Live/MultiLang/blob/main/README.md",
+      "https://repolaunch.github.io/",
+      "https://swe-bench-live.github.io/#leaderboard-tsjs",
+      "https://swe-bench-live.github.io/leaderboard.js"
+    ],
+    "added": "2026-12-23"
+  },
+  {
     "id": "swe-bench-live-verified",
     "name": "SWE-bench-Live Verified",
     "category": "coding",
@@ -349835,26 +350104,69 @@
     "scoring": "verified",
     "format": "code",
     "version": "verified",
-    "description": "Task success on the official Verified split. The source reports each submission denominator separately. Other language and platform splits remain separate.",
+    "description": "Agents fix Python repository issues from a frozen subset of 500 tasks. The project used a language model to select these tasks from the full dataset.",
     "org": "Microsoft",
-    "released": "2025-05",
+    "released": "2025-07",
     "links": {
       "paper": "https://arxiv.org/abs/2505.23419",
       "repo": "https://github.com/microsoft/SWE-bench-Live",
       "site": "https://swe-bench-live.github.io/",
-      "dataset": "https://huggingface.co/collections/SWE-bench-Live/swe-bench-live",
-      "leaderboard": "https://swe-bench-live.github.io/"
+      "dataset": "https://huggingface.co/datasets/SWE-bench-Live/SWE-bench-Live",
+      "leaderboard": "https://swe-bench-live.github.io/#leaderboard-verified"
     },
     "access": "public",
-    "note": "The authors keep both Verified and Lite fixed as the full test grows. The leaderboard gives the number of tasks for each submission.",
+    "note": "These 500 tasks cover issues from July 2024 through April 2025. The split name is independent of the check mark for submissions that maintainers verify.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://swe-bench-live.github.io/",
-      "https://github.com/microsoft/SWE-bench-Live"
+      "https://github.com/microsoft/SWE-bench-Live",
+      "https://huggingface.co/collections/SWE-bench-Live/swe-bench-live",
+      "https://huggingface.co/datasets/SWE-bench-Live/SWE-bench-Live/raw/main/README.md",
+      "https://huggingface.co/datasets/SWE-bench-Live/SWE-bench-Live/commits/main",
+      "https://swe-bench-live.github.io/#leaderboard-verified",
+      "https://swe-bench-live.github.io/leaderboard.js"
     ],
     "added": "2026-11-01"
+  },
+  {
+    "id": "swe-bench-live-windows",
+    "name": "SWE-bench-Live Windows",
+    "aliases": [
+      "SWE-bench-Live/Windows"
+    ],
+    "category": "coding",
+    "subcategory": "coding-repositories",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "code",
+    "description": "Agents use PowerShell to fix Windows-specific issues in public GitHub repositories. Automated tests check their patches in Windows containers.",
+    "org": "Microsoft",
+    "released": "2026-03",
+    "links": {
+      "paper": "https://www.microsoft.com/en-us/research/publication/repolaunch-automating-build-and-management-of-code-repositories-across-languages-and-platforms/",
+      "repo": "https://github.com/microsoft/SWE-bench-Live",
+      "site": "https://swe-bench-live.github.io/",
+      "dataset": "https://huggingface.co/datasets/SWE-bench-Live/Windows",
+      "leaderboard": "https://swe-bench-live.github.io/#leaderboard-windows"
+    },
+    "access": "public",
+    "note": "The project announced the Windows leaderboard on March 8, 2026. The earliest runs date to January. Submissions use different numbers of tasks.",
+    "unit": "%",
+    "metric": "Resolution rate",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://swe-bench-live.github.io/",
+      "https://huggingface.co/datasets/SWE-bench-Live/Windows",
+      "https://raw.githubusercontent.com/microsoft/SWE-bench-Live/main/README.md",
+      "https://github.com/microsoft/SWE-bench-Live/releases/tag/v1.0-multi-language-multi-os-benchmarking",
+      "https://repolaunch.github.io/",
+      "https://swe-bench-live.github.io/#leaderboard-windows",
+      "https://swe-bench-live.github.io/leaderboard.js"
+    ],
+    "added": "2026-12-23"
   },
   {
     "id": "swe-bench-plus",

@@ -70,7 +70,7 @@ const COLUMNS = ['benchmark', 'model', 'setting', 'harness', 'score', 'date', 'c
 const OTHER_COLUMNS = ['benchmark', 'name', 'setting', 'harness', 'score', 'date', 'cost', 'tokens', 'metrics', 'info'];
 interface Store {
   retrieved: string | null;
-  boards: Record<string, { url: string; feed: string; terms: string; host?: string; headline?: string; static?: 'paper'; retrieved: string; rows: number; unmatched: string[]; chart?: Leaderboard['chart']; costPer?: 'run'; reference?: string[]; harnesses?: 'system'; verified?: string; parts?: Record<string, BoardPart>; stats?: Leaderboard['stats']; measures?: Record<string, string>; sources?: Record<string, BoardSource>; local?: true; failed?: { date: string; error: string }; archived?: Leaderboard['archived'] }>;
+  boards: Record<string, { url: string; feed: string; terms: string; host?: string; headline?: string; static?: 'paper'; retrieved: string; rows: number; unmatched: string[]; chart?: Leaderboard['chart']; costPer?: 'run'; reference?: string[]; harnesses?: 'system'; showUnlistedHarness?: true; verified?: string; parts?: Record<string, BoardPart>; stats?: Leaderboard['stats']; measures?: Record<string, string>; sources?: Record<string, BoardSource>; local?: true; failed?: { date: string; error: string }; archived?: Leaderboard['archived'] }>;
   columns: string[];
   rows: Row[];
   otherColumns?: string[];
@@ -425,14 +425,14 @@ for (const f of files) {
     const duplicates = checkBoardIdentities(previous, { rows, others });
     if (board.retainDatedRuns) {
       // Keep the old field inventory with the old scores if a run disappears.
-      checkRetainedRuns(previous, { rows, others }, today());
+      checkRetainedRuns(previous, { rows, others }, today(), board.retainDatedRuns);
       updateFields(board);
     }
     if (duplicates) console.log(`  ${board.benchmark}: preserving ${duplicates} existing ambiguous groups`);
     console.log(`  ${board.benchmark}: ${raw.length} rows, ${rows.length} matched${unmatched.size ? `, unmatched: ${[...unmatched].slice(0, 12).join(' | ')}` : ''}`);
     if (dry) {
       if (process.env.SYNC_DUMP)
-        appendFileSync(process.env.SYNC_DUMP, JSON.stringify({ board: board.benchmark, reference: board.reference, harnesses: board.harnesses, verified: board.verified, parts: partsOf(board, [...rows, ...others]), rows, others, tables: snapshot?.tables }) + '\n');
+        appendFileSync(process.env.SYNC_DUMP, JSON.stringify({ board: board.benchmark, reference: board.reference, harnesses: board.harnesses, showUnlistedHarness: board.showUnlistedHarness, verified: board.verified, parts: partsOf(board, [...rows, ...others]), rows, others, tables: snapshot?.tables }) + '\n');
       for (const r of rows.sort((a, b) => b[4] - a[4]).slice(0, 8)) console.log(`      ${r[4]}  ${r[1]}${r[2] ? ` (${r[2]})` : ''}${r[3] ? ` [${r[3]}]` : ''}${r[9] ? `  ${JSON.stringify(r[9]).slice(0, 160)}` : ''}`);
       continue;
     }
@@ -470,7 +470,7 @@ for (const f of files) {
     const parts = partsOf(board, [...rows, ...others]);
     const stats = statsOf(board, [...rows, ...others], parts);
     const measures = measuresOf(board, [...rows, ...others]);
-    store.boards[board.benchmark] = { url: board.url, feed: archived && !directCapture ? `${board.feed}, read from the Wayback Machine capture of ${archived.date} (${archived.url}) because the site refused the sync's read` : board.feed, terms: board.terms, ...(board.host ? { host: board.host } : {}), ...(board.headline ? { headline: board.headline } : {}), ...(board.static ? { static: board.static } : {}), ...(LOCAL_BOARDS[f.replace(/\.ts$/, '')] ? { local: true as const } : {}), retrieved: archived?.date ?? today(), ...(archived ? { archived } : {}), rows: rows.length, unmatched: [...unmatched].sort(), ...(board.chart ? { chart: board.chart } : {}), ...(board.costPer === 'run' ? { costPer: 'run' as const } : {}), ...(board.reference?.length ? { reference: board.reference } : {}), ...(board.harnesses === 'system' ? { harnesses: 'system' as const } : {}), ...(board.verified ? { verified: board.verified } : {}), ...(parts ? { parts } : {}), ...(stats ? { stats } : {}), ...(measures ? { measures } : {}), ...(board.sources ? { sources: board.sources } : {}) };
+    store.boards[board.benchmark] = { url: board.url, feed: archived && !directCapture ? `${board.feed}, read from the Wayback Machine capture of ${archived.date} (${archived.url}) because the site refused the sync's read` : board.feed, terms: board.terms, ...(board.host ? { host: board.host } : {}), ...(board.headline ? { headline: board.headline } : {}), ...(board.static ? { static: board.static } : {}), ...(LOCAL_BOARDS[f.replace(/\.ts$/, '')] ? { local: true as const } : {}), retrieved: archived?.date ?? today(), ...(archived ? { archived } : {}), rows: rows.length, unmatched: [...unmatched].sort(), ...(board.chart ? { chart: board.chart } : {}), ...(board.costPer === 'run' ? { costPer: 'run' as const } : {}), ...(board.reference?.length ? { reference: board.reference } : {}), ...(board.harnesses === 'system' ? { harnesses: 'system' as const, ...(board.showUnlistedHarness && { showUnlistedHarness: true as const }) } : {}), ...(board.verified ? { verified: board.verified } : {}), ...(parts ? { parts } : {}), ...(stats ? { stats } : {}), ...(measures ? { measures } : {}), ...(board.sources ? { sources: board.sources } : {}) };
     if (scoped) replaced.set(board.benchmark, { rows, others });
     if (nextTables !== undefined) tablesOutput = nextTables;
     if (store.unread) delete store.unread[board.benchmark];

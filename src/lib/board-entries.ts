@@ -18,16 +18,17 @@ export function isNamedAggregate(s: {
 }
 
 /**
- * Harness label to attach as `system` on a dedicated harness benchmark so lab-native agents, reference
- * scaffolds, and unlisted pooled aggregates stay visible and distinct on the `Every entry` view.
+ * Harness label to attach as `system` on a dedicated harness benchmark. A system board can also
+ * opt in for unlisted entries whose names only describe the models, including blends.
  * Returns undefined when the row has no usable harness or when the harness repeats one of `ownNames`.
  */
 export function dedicatedHarnessSystem(
   benchmark: Pick<Benchmark, 'id' | 'harnessScope'> | undefined,
   harness: string | null | undefined,
   ownNames: readonly (string | null | undefined)[],
+  showUnlistedHarness = false,
 ): string | undefined {
-  if (!isDedicatedHarnessBenchmark(benchmark)) return undefined;
+  if (!showUnlistedHarness && !isDedicatedHarnessBenchmark(benchmark)) return undefined;
   const h = harness?.trim();
   if (!h || h.toLowerCase() === 'unknown') return undefined;
   const hk = hkey(h);

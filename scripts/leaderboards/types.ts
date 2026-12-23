@@ -137,8 +137,9 @@ export interface Leaderboard {
   headline?: string;
   /** Keep the last successful headline until fetch() reads the next scoring rule. */
   headlineFromFeed?: true;
-  /** Refuse a refresh that loses a participant, setting or dated run, even if the row count grows. */
-  retainDatedRuns?: true;
+  /** Refuse a refresh that loses a participant, setting or dated run, even if the row count grows.
+   * A submissions archive must also retain the original day, counts, links and verification marks. */
+  retainDatedRuns?: true | 'submissions';
   /**
    * 'paper' marks fixed results that gain no models. A full sync reads these about once a month.
    * For a report, also register the exact citation in src/lib/fixed-sources.ts.
@@ -167,6 +168,8 @@ export interface Leaderboard {
    * treats the harness as a label on the model's own score, as when it only names the board's tool setup.
    */
   harnesses?: 'system' | 'model';
+  /** Unlisted labels contain only model names. Prefix them with the published agent, too. */
+  showUnlistedHarness?: true;
   /** What the board's verified mark means, in a few words: "checked by the SWE-bench team". */
   verified?: string;
   /**

@@ -38,10 +38,10 @@ export function checkBoardIdentities(before: Snapshot, next: Snapshot) {
 
 /** Check the stored run date, not the release date in matched rows. An unlisted
  * name may become a catalog ID through the explicit rematch path. */
-export function checkRetainedRuns(before: Snapshot, next: Snapshot, today: string) {
+export function checkRetainedRuns(before: Snapshot, next: Snapshot, today: string, mode: true | 'submissions' = true) {
   for (const section of ['rows', 'others'] as const) {
-    const dates = (snapshot: Snapshot) => {
-      const result = new Map<string, string>();
+    const runs = (snapshot: Snapshot) => {
+      const result = new Map<string, { day: string; row: Entry }>();
       for (const row of snapshot[section] ?? []) {
         const key = JSON.stringify(row.slice(0, 4));
         const day = section === 'rows' ? (row[9] as { run?: string } | undefined)?.run : row[5];
@@ -49,15 +49,27 @@ export function checkRetainedRuns(before: Snapshot, next: Snapshot, today: strin
             !Number.isFinite(Date.parse(day)) || new Date(day).toISOString().slice(0, 10) !== day)
           throw new Error('Invalid or future leaderboard run date');
         if (result.has(key)) throw new Error('Ambiguous participant or setting');
-        result.set(key, day);
+        result.set(key, { day, row });
       }
       return result;
     };
-    const incoming = dates(next);
-    for (const [key, day] of dates(before)) {
+    const incoming = runs(next);
+    for (const [key, { day, row }] of runs(before)) {
       const fresh = incoming.get(key);
       if (!fresh) throw new Error('Leaderboard lost a participant or setting');
-      if (fresh < day) throw new Error('Leaderboard run date moved backwards');
+      if (fresh.day < day) throw new Error('Leaderboard run date moved backwards');
+      if (mode === 'submissions') {
+        if (fresh.day !== day) throw new Error('Submission date changed');
+        // New fields may be filled. Never replace a published count, link,
+        // verified mark or team with a different value or a blank.
+        for (const col of [8, 9]) {
+          const values = fresh.row[col] as Record<string, unknown> | null;
+          for (const [field, old] of Object.entries(row[col] ?? {})) {
+            if (JSON.stringify(values?.[field]) !== JSON.stringify(old))
+              throw new Error('Submission changed or lost a published field');
+          }
+        }
+      }
     }
   }
 }

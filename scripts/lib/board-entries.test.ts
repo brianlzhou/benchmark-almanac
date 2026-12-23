@@ -40,6 +40,15 @@ test('dedicatedHarnessSystem preserves distinct harness labels on dedicated boar
   assert.equal(dedicatedHarnessSystem(REG, 'Claude Code', ['Claude Opus 4.6']), undefined);
 });
 
+test('a system board can keep the agent and both effort labels on an unlisted blend', () => {
+  const name = 'GPT5.2 (Medium) + Flash3 (Minimal)';
+  const system = dedicatedHarnessSystem(REG, 'Brokk', [name], true);
+  const info = { models: ['~GPT5.2 (Medium)', '~Flash3 (Minimal)'] };
+  assert.equal(formatEntryLabel({ model: '', name, system, info }, nameOf), 'Brokk (' + name + ')');
+  assert.equal(dedicatedHarnessSystem(REG, 'Brokk', ['Brokk'], true), undefined);
+  assert.equal(dedicatedHarnessSystem(REG, 'Brokk', [name]), undefined);
+});
+
 test('entryDedupKey keeps lab, reference, and pooled aggregate rows distinct on dedicated harness boards', () => {
   // Single-model lab vs reference harness stay distinct on Every entry
   const zcode = entryDedupKey({ model: 'glm-5-3', harness: 'ZCode', system: 'ZCode' }, FH);

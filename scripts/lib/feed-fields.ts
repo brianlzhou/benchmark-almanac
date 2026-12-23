@@ -74,7 +74,10 @@ export function begin() {
 const empty = (x: unknown) => x == null || (Array.isArray(x) && !x.length) ||
   (typeof x === 'string' && /^(?:|-+|–|—|\?+|n\/?a|none|null|nil|tbd|hidden|unknown|not reported|not disclosed)$/i.test(x.trim()));
 
-function recordSet(set: Record<string, unknown>[]) {
+/** Importers with an explicit tab or JSONL split can identify the record set
+ * without the size heuristic used when scanning arbitrary response bodies. */
+export function recordSet(set: Record<string, unknown>[]) {
+  if (!current) return;
   const fields: Records = new Map();
   for (const r of set) {
     const found = new Set<string>();
