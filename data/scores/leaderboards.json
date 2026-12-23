@@ -876076,7 +876076,7 @@
     },
     "wbench-long": {
       "url": "https://meituan-longcat.github.io/WBench/long/#leaderboard",
-      "feed": "https://meituan-longcat.github.io/WBench/long/scores.js (scores.all, Revisit Excess)",
+      "feed": "https://meituan-longcat.github.io/WBench/long/scores.js (scores.full.all, Revisit Excess)",
       "terms": "Static GitHub Pages site of the WBench-Long project, which has no robots.txt; the WBench repository is MIT-licensed.",
       "retrieved": "2026-12-23",
       "rows": 0,
@@ -876101,12 +876101,22 @@
       ],
       "stats": {
         "rre": {
-          "name": "Relative rotation error",
+          "name": "Relative rotation error (degrees)",
           "unit": "score",
           "better": "lower"
         },
         "rte": {
-          "name": "Relative translation error",
+          "name": "Travel direction error (degrees)",
+          "unit": "score",
+          "better": "lower"
+        },
+        "speed": {
+          "name": "Speed ratio error",
+          "unit": "score",
+          "better": "lower"
+        },
+        "idle": {
+          "name": "Idle rotation (degrees per second)",
           "unit": "score",
           "better": "lower"
         },
@@ -876151,7 +876161,7 @@
           "better": "lower"
         },
         "latency": {
-          "name": "First-frame latency",
+          "name": "Chunk latency (95th percentile)",
           "unit": "seconds",
           "better": "lower"
         },
@@ -876160,10 +876170,6 @@
           "unit": "gb",
           "better": "lower"
         }
-      },
-      "failed": {
-        "date": "2026-12-23",
-        "error": "WBench-Long: changed aggregate or schema"
       }
     },
     "wbench-meituan": {
