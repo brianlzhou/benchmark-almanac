@@ -145,7 +145,7 @@ export function check(s: Submission) {
   return { record, related, rejected, missing, status: record ? 'already-cataloged' : rejected ? 'left-out-before' : 'needs-review' };
 }
 
-function reply(s: Submission, c: ReturnType<typeof check>): string {
+export function reply(s: Submission, c: ReturnType<typeof check>): string {
   const lines = ['Thanks for the submission. This reply comes from an automatic check. A person reviews every submission.', ''];
   if (c.record) {
     const where = SITE ? `[${c.record.name}](${SITE}/benchmarks/${c.record.id}/)` : `**${c.record.name}** (\`${c.record.id}\`)`;
@@ -159,8 +159,14 @@ function reply(s: Submission, c: ReturnType<typeof check>): string {
     lines.push('**New.** The almanac does not have this benchmark yet.');
   }
   lines.push('');
-  if (!s.passes.length) lines.push('**Tests.** No test is ticked. The almanac adds a benchmark when it passes at least one of the four tests, so tick the ones it passes and link the evidence.', '');
-  else lines.push(`**Tests.** The submission says it passes: ${s.passes.join(', ').toLowerCase()}.`, '');
+  if (!s.passes.length) {
+    const guidance = s.leaderboard
+      ? 'The benchmark’s own leaderboard can qualify. We’ll check the linked results for at least five named models or a comparison of agent harnesses on shared tasks.'
+      : 'We’ll check the evidence against the four tests. You can add links to published results, including a comparison from the benchmark’s makers.';
+    lines.push('**Tests.** No box was selected. ' + guidance, '');
+  } else {
+    lines.push(`**Tests.** The submission says it passes: ${s.passes.join(', ').toLowerCase()}.`, '');
+  }
   if (c.missing.length) lines.push('**Would help.** Edit the submission to add these, where they exist:', ...c.missing.map((m) => `- ${m}`));
   return lines.join('\n') + '\n';
 }

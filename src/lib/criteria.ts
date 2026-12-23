@@ -8,8 +8,8 @@ export const CRITERIA = [
     d: 'A lab that ships frontier or widely used models reports it in a launch post, model card, system card or technical report. Passing this test overrides every exclusion below: anything a frontier lab reports in a model card or system card goes in.',
   },
   {
-    t: 'An independent leaderboard runs it',
-    d: 'Its makers or a third party publish scores for five or more named models of its modality or era, with no year cutoff, or compare agent harnesses and scaffolds on a shared task set. High-adoption landmarks (1,000+ GitHub stars, or 500+ stars, 100+ citations or a flagship conference award) also qualify across vision, 3D, RL, speech, robotics and classical ML.',
+    t: 'Its makers or another group publish a comparison',
+    d: 'The benchmark qualifies with scores for five or more named models of its modality or era. There is no year cutoff. A comparison of agent harnesses or scaffolds on shared tasks also qualifies. High-adoption landmarks (1,000+ GitHub stars, or 500+ stars, 100+ citations or a flagship conference award) also qualify across vision, 3D, RL, speech, robotics and classical ML.',
   },
   {
     t: 'An established evaluation group made it',

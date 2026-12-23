@@ -15,9 +15,9 @@ Most help arrives as an issue. Each form asks for what a reviewer needs:
 | **Suggest an idea** | A page, chart, filter or data source you'd like to see. |
 
 A workflow checks each benchmark submission against the catalog and replies within a minute. A person then
-reviews it. A benchmark joins the catalog when it passes at least one of four tests: a major lab reports it, an
-independent leaderboard runs it, an established evaluation group made it, or people use it. The site's Submit
-page explains each test.
+reviews it. A benchmark needs to pass at least one of the [four tests](https://www.benchmarkalmanac.com/submit/).
+The benchmark's makers can supply the comparison themselves. Link results for at least five named models
+of the same modality or era, or a comparison of agent harnesses on shared tasks.
 
 ### After a maintainer accepts an issue
 
