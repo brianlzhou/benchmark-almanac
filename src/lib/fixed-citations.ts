@@ -305,6 +305,7 @@ export const reportSources = new Map<string, string>([
   ['project-fetch-phase-two', 'https://www.anthropic.com/research/project-fetch-phase-two'],
   ['prolific-deployer-manipulation', 'https://digital-strategy.ec.europa.eu/en/library/report-evaluates-manipulation-risks-ai-models'],
   ['propaganda-eval-nous', 'https://nousresearch.com/arete'],
+  ['prosus-vending-bench-2', 'https://github.com/ProsusAI/vending-bench/blob/acb3bade01032ec984dbfe8a403b9f1739cfe8dc/results/baselines/models-30d/README.md'],
   ['psival', 'https://research.meta.ai/blog/psival'],
   ['qodo-code-review-benchmark', 'https://www.qodo.ai/ai-code-review-benchmark/'],
   ['qwenchinesebench', 'https://qwen.ai/blog?id=qwen3.6-max-preview'],
