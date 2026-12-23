@@ -1,24 +1,14 @@
-// Orbia (worldbench): evaluates generative video world models on 3D world consistency across six
-// dimensions (Control, Quality, Input preservation, Persistence, 3D consistency, and Stability).
-// Reads the live HTML leaderboard table on https://orbia-bench.github.io.
+// Orbia v1.1 publishes two diagnostics after six scored dimensions.
+// Use the printed overall and keep the diagnostics separate from the dimensions.
 import { fetchText } from '../lib/util.ts';
+import { tables, text } from '../lib/html.ts';
 import type { Leaderboard, LeaderboardRow } from './types.ts';
 
 const SITE = 'https://orbia-bench.github.io';
-
-const strip = (s: string) =>
-  s
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/&nbsp;/g, ' ')
-    .replace(/&amp;/g, '&')
-    .replace(/\s+/g, ' ')
-    .trim();
-
 const board: Leaderboard = {
-  benchmark: 'orbia',
-  url: SITE,
-  feed: SITE,
+  benchmark: 'orbia', url: SITE, feed: SITE,
   terms: 'Public research benchmark website published by the Orbia authors.',
+  headline: 'Orbia v1.1 reports the overall score. Reach% and Tail quality are diagnostics. The earlier table uses different scores.',
   parts: {
     control: { name: 'Control', unit: 'score', better: 'higher' },
     quality: { name: 'Quality', unit: 'score', better: 'higher' },
@@ -27,42 +17,38 @@ const board: Leaderboard = {
     consistency3d: { name: '3D consistency', unit: 'score', better: 'higher' },
     stability: { name: 'Stability', unit: 'score', better: 'higher' },
   },
-  async fetch(): Promise<LeaderboardRow[]> {
-    const html = await fetchText(SITE);
-    const table = html.match(/<table[\s\S]*?<\/table>/i)?.[0];
-    if (!table) throw new Error('Orbia: leaderboard table not found');
-    const rowMatches = [...table.matchAll(/<tr[^>]*class="[^"]*lb-row[^"]*"[^>]*>([\s\S]*?)<\/tr>/gi)];
-    const partKeys = ['control', 'quality', 'inputPreservation', 'persistence', 'consistency3d', 'stability'] as const;
-    const rows: LeaderboardRow[] = [];
-
-    for (const rm of rowMatches) {
-      const tr = rm[1];
-      const thHtml = tr.match(/<th[^>]*>([\s\S]*?)<\/th>/i)?.[1] ?? '';
-      const spanHtml = thHtml.match(/<span>([\s\S]*?)<\/span>/i)?.[1] ?? thHtml;
-      const setting = strip(spanHtml.match(/<small[^>]*>([\s\S]*?)<\/small>/i)?.[1] ?? '') || undefined;
-      const model = strip(spanHtml.replace(/<small[^>]*>[\s\S]*?<\/small>/gi, ''));
-      const hrefRaw = thHtml.match(/<a[^>]*class="[^"]*lb-link[^"]*"[^>]*href="([^"]+)"/i)?.[1]?.replace(/&amp;/g, '&');
-      const link = hrefRaw && /^https?:\/\/\S+$/.test(hrefRaw) ? hrefRaw : undefined;
-
-      const tdVals = [...tr.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/gi)].map((m) => Number(strip(m[1])));
-      if (!model || tdVals.length < 7 || !Number.isFinite(tdVals[0])) continue;
-
-      const metrics: Record<string, number> = {};
-      for (let i = 0; i < partKeys.length; i++) {
-        const v = tdVals[i + 1];
-        if (Number.isFinite(v)) metrics[partKeys[i]] = v;
-      }
-
-      rows.push({
-        model,
-        score: tdVals[0],
-        ...(setting ? { setting } : {}),
-        ...(link ? { link } : {}),
-        ...(Object.keys(metrics).length ? { metrics } : {}),
-      });
-    }
-    return rows;
+  stats: {
+    reach: { name: 'Reach%', unit: '%', better: 'higher', note: 'Share of cases that reach both revisit checkpoints.' },
+    tailQuality: { name: 'Tail quality', unit: 'score', better: 'higher', note: 'Visual quality in the lowest 10% of five-second windows.' },
   },
+  async fetch() { return orbiaRows(await fetchText(SITE)); },
 };
 
+export function orbiaRows(html: string): LeaderboardRow[] {
+  const [table, ...extra] = tables(html);
+  const header = 'Model|Overall|Control|Quality|Input preservation|Persistence|3D consistency|Stability|Reach%|Tail quality';
+  if (extra.length || table?.[0]?.map(c => c.text).join('|') !== header ||
+      !text(html).includes('ORBIA v1.1 · Reach%') || table.length < 34)
+    throw new Error('Orbia: review edition, columns or coverage');
+  const seen = new Set<string>();
+  return table.slice(1).map(r => {
+    const label = r[0]?.html.match(/<span>([\s\S]*?)<small[^>]*>([\s\S]*?)<\/small><\/span>/i);
+    const model = text(label?.[1] ?? ''), setting = text(label?.[2] ?? '');
+    const link = r[0]?.html.match(/<a[^>]*class="[^"]*lb-link[^"]*"[^>]*href="([^"]+)"/i)?.[1]?.replace(/&amp;/g, '&');
+    const key = JSON.stringify([model, setting]);
+    if (!model || !['Camera', 'Text', 'Action'].includes(setting) || seen.has(key) || r.length !== 10 ||
+        (link ? !/^https?:\/\/\S+$/.test(link) : model !== 'Canova-Space'))
+      throw new Error('Orbia: incomplete or duplicate row');
+    seen.add(key);
+    const [score, control, quality, inputPreservation, persistence, consistency3d, stability, reach, tailQuality] =
+      r.slice(1).map((c, i) => {
+        const number = i === 7 ? /^(\d+(?:\.\d+)?)%$/ : /^(\d+(?:\.\d+)?)$/;
+        const value = Number(c.text.match(number)?.[1]);
+        if (!Number.isFinite(value) || value > 100) throw new Error('Orbia: invalid measurement');
+        return value;
+      });
+    return { model, setting, score, ...(link ? { link } : {}),
+      metrics: { control, quality, inputPreservation, persistence, consistency3d, stability, reach, tailQuality } };
+  });
+}
 export default board;

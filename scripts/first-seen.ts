@@ -542,6 +542,17 @@ function reviewedChanges(prev: Snapshot, cur: Snapshot, moved: Map<string, strin
 }
 
 function correctionMoves(prev: Snapshot, cur: Snapshot, moved: Map<string, string>, candidates: Set<string>) {
+  // Orbia v1.1 renamed and re-scored this Camera entry. Both editions link
+  // the same project. Keep its original first day, not the re-evaluation day.
+  const orbia = 'https://orbia-bench.github.io';
+  const oldWorld = rowKey('orbia', '~WorldCrafter-Fast', 'Camera', null);
+  const newWorld = rowKey('orbia', '~WorldCrafter', 'Camera', null);
+  const project = 'https://drexubery.github.io/WorldCrafter/';
+  if (cur.boards.orbia?.url === orbia && cur.boards.orbia.feed === orbia &&
+      sameSource(prev.boards.orbia, cur.boards.orbia) && !cur.entries.has(oldWorld) &&
+      !prev.entries.has(newWorld) && !candidates.has(newWorld) &&
+      prev.entries.get(oldWorld)?.link === project && cur.entries.get(newWorld)?.link === project)
+    moved.set(newWorld, oldWorld);
   ebenchMoves(prev, cur, moved, candidates);
   phailMoves(prev, cur, moved);
   reviewedChanges(prev, cur, moved, candidates);
@@ -939,6 +950,36 @@ function regroupedCAP(prev: Snapshot, cur: Snapshot): boolean {
   return true;
 }
 
+// The earlier reader stopped at rank 100. Compare the full mixed standings
+// in https://benchmarks.duellab.org/releases/gb2-20261217-3982e6a67423/
+// and https://benchmarks.duellab.org/releases/gb2-20261222-3d6325cf1063/.
+// Only these 29 settings were new when the other 237 came into view.
+function duelLabAdditions(prev: Snapshot, cur: Snapshot): Set<string> | undefined {
+  const id = 'duellab-gamebench-2', url = 'https://benchmarks.duellab.org/';
+  if (prev.perBoard.get(id) !== 127 || cur.perBoard.get(id) !== 393 ||
+      cur.boards[id]?.feed !== url || cur.boards[id].url !== url || !sameSource(prev.boards[id], cur.boards[id])) return;
+  const additions = new Set<string>();
+  for (const [model, slug, levels] of [
+    ['claude-opus-5-6', 'claude-opus-5-6', 'Low Medium XHigh'],
+    ['claude-sonnet-5-6', 'claude-sonnet-5-6', 'Low Medium XHigh'],
+    ['deepseek-v4-1-flash-1214', 'deepseek-deepseek-v4-1-flash-1214', 'High Max None'],
+    ['gemini-helium', 'gemini-helium', 'Medium Minimal XHigh'],
+    ['mistral-5-flash', 'mistralai-mistral-5-flash', 'High Low Max'],
+    ['mistral-5-nano', 'mistralai-mistral-5-nano', 'High Low Max'],
+    ['muse-ember-1-1', 'meta-muse-ember-1-1', 'Medium Minimal XHigh'],
+    ['muse-glimmer-1-5', 'meta-muse-glimmer-1-5', 'Low Medium XHigh'],
+    ['~INTELLECT-4', 'prime-intellect-intellect-4', 'High Low Max'],
+    ['~Nex-IC', 'nex-agi-nex-ic', 'Enabled None'],
+  ]) {
+    for (const level of levels.split(' ')) {
+      const key = rowKey(id, model, 'ranked; ' + level, null);
+      if (prev.entries.has(key) || cur.entries.get(key)?.link !== url + 'model-' + slug) return;
+      additions.add(key);
+    }
+  }
+  return additions;
+}
+
 // Procurement Lab added six models to a nine-model table in one release.
 // Require the same nine original keys and the six new keys on the same feed.
 function procurementExpansion(prev: Snapshot, cur: Snapshot, added: string[]) {
@@ -961,11 +1002,13 @@ function procurementExpansion(prev: Snapshot, cur: Snapshot, added: string[]) {
 export function newPosts(prev: Snapshot, cur: Snapshot, known: Pick<Set<string>, 'has'>, moved = rematches(prev, cur)) {
   const boards = Object.keys(cur.boards).filter((b) => !Object.hasOwn(prev.boards, b));
   const byBoard = new Map<string, string[]>();
+  const duelLab = duelLabAdditions(prev, cur);
   for (const k of cur.entries.keys()) {
     if (prev.entries.has(k) || known.has(k) || moved.has(k)) continue;
     if (k === capKey && regroupedCAP(prev, cur)) continue;
     if (oldDutchResult(prev, cur, k)) continue;
     const [b, entry] = k.split('\t');
+    if (b === 'duellab-gamebench-2' && duelLab && !duelLab.has(k)) continue;
     if (b === xtd && sameXtdTable(prev, cur)) continue;
     if (!Object.hasOwn(prev.boards, b)) continue;
     // Kaggle masks withdrawn identities on the closed Feedback Prize board.
