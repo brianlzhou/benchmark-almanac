@@ -7023,7 +7023,7 @@
       "leaderboard": "https://scalableworlds.ai/research/afterswe/paper.pdf"
     },
     "access": "public",
-    "note": "Evaluates eight systems on 40 Harbor tasks across 18 projects in Python, Go, Rust, and TypeScript, using five attempts per task (200 runs per system) with web tools disabled. Each trial earns a reward from 0 to 1, scaled by 100 for the AfterSWE score. Passing patches that add unwanted options or alter existing probe behavior receive lower rewards. Broken tools or unpatched sessions score zero.",
+    "note": "Evaluates eight systems on 40 Harbor tasks across 18 projects in Python, Go, Rust, and TypeScript, using five attempts per task (200 runs per system) with network access and web tools allowed in the reference runs. Each trial earns a reward from 0 to 1, scaled by 100 for the AfterSWE score. Passing patches that add unwanted options or alter existing probe behavior receive lower rewards. Broken tools or unpatched sessions score zero.",
     "unit": "score",
     "better": "higher",
     "metric": "AfterSWE score",
@@ -14086,6 +14086,14 @@
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
+    "measures": [
+      {
+        "id": "speech",
+        "name": "Foundation speech tasks",
+        "kind": "part",
+        "note": "NVIDIA reports accuracy for the speech tasks. The full Foundation score covers 19 tasks."
+      }
+    ],
     "evidence": [
       "https://github.com/OFA-Sys/AIR-Bench"
     ],
@@ -46771,6 +46779,7 @@
     "access": "public",
     "unit": "%",
     "better": "higher",
+    "metric": "Completion",
     "confidence": "verified",
     "evidence": [
       "https://businessbench.org/",
