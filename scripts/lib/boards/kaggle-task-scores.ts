@@ -26,7 +26,7 @@ type TaskCell = Cell & {
     numericResult?: { hasStandardDeviation?: boolean; standardDeviation?: number };
   };
 };
-type Entry = {
+export type KaggleTaskEntry = {
   candidateClass: string;
   modelVersionName: string;
   modelVersionSlug: string;
@@ -39,7 +39,7 @@ type Entry = {
   taskResults: TaskCell[];
 };
 
-function identity(r: Entry) {
+export function kaggleTaskIdentity(r: KaggleTaskEntry) {
   const model = r.modelVersionName, slug = r.modelVersionSlug;
   requireKaggle(typeof model === 'string' && model && model.trim() === model &&
     typeof slug === 'string' && slug && slug.trim() === slug &&
@@ -117,13 +117,13 @@ export function kaggleTaskScores(spec: Board): Leaderboard {
     name: t.label, group: 'Task', unit: 'score', note: 'Version ' + t.version + '. ' + unit,
   }]));
   async function read() {
-    const data = await fetchJson<{ rows: Entry[]; nextPageToken?: string }>(feed, { redirect: 'error' });
+    const data = await fetchJson<{ rows: KaggleTaskEntry[]; nextPageToken?: string }>(feed, { redirect: 'error' });
     requireKaggle(Array.isArray(data.rows) && !data.nextPageToken && Object.keys(data).every(k =>
       k === 'rows' || k === 'nextPageToken'), 'missing rows or unexpected pagination');
     const names = new Map<string, string>(), slugs = new Map<string, string>();
     const labels = new Set<string>(), configs = new Set<string>();
     const rows = data.rows.map(r => {
-      const { model, slug, setting, config } = identity(r);
+      const { model, slug, setting, config } = kaggleTaskIdentity(r);
       const key = model.toLowerCase(), label = JSON.stringify([key, setting.toLowerCase()]);
       requireKaggle((names.get(key) ?? slug) === slug && (slugs.get(slug) ?? key) === key &&
         !labels.has(label) && (!config || !configs.has(config.toLowerCase())), 'duplicate or conflicting model configuration');
