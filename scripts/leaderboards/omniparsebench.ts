@@ -4,7 +4,9 @@ import type { Leaderboard, LeaderboardRow } from './types.ts';
 import { fetchText } from '../lib/util.ts';
 import { markdownTables } from '../lib/boards/github-markdown.ts';
 
-const FEED = 'https://raw.githubusercontent.com/datalab-to/omni_parse_bench/main/docs/leaderboard.md';
+// Later editions regrade the benchmark and omit the refusal column.
+const revision = '9f8843b21e81a685ad5fbd73bea98f5e43719784';
+const FEED = 'https://raw.githubusercontent.com/datalab-to/omni_parse_bench/' + revision + '/docs/leaderboard.md';
 const header = 'parser|weights|parameters|headline|text|tables|layout|USD / 1,000 pages|refused pages';
 
 function percent(cell: string): number {
@@ -51,14 +53,17 @@ const board: Leaderboard = {
     tables: { name: 'Tables', group: 'Category' },
     layout: { name: 'Layout', group: 'Category' },
   },
-  url: 'https://github.com/datalab-to/omni_parse_bench',
+  url: 'https://github.com/datalab-to/omni_parse_bench/blob/' + revision + '/docs/leaderboard.md',
   feed: FEED + ' (All rows table, headline)',
   terms: 'Leaderboard table in the datalab-to/omni_parse_bench repository (code Apache-2.0), reading only the published numbers.',
   stats: {
     refusals: { name: 'Refused pages', unit: 'count', better: 'lower', note: 'Pages where the provider refused a required output. A blank means the authors did not measure refusals.' },
   },
   async fetch() {
-    const { rows, version } = omniRows(await fetchText(FEED));
+    const source = await fetchText(FEED);
+    const { rows, version } = omniRows(source);
+    if (version !== '1.10.6' || rows.length !== 42 || !/dataset revision c7afc687911f/.test(source))
+      throw new Error('Review the archived Omni Parse Bench edition');
     board.headline = 'Omni Parse Bench ' + version + ' excludes parsers awaiting regrading or missing layout output. Gemini 4 scores and costs include retries on failed pages.';
     return rows;
   },

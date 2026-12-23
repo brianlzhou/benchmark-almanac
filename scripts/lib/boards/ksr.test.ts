@@ -1,4 +1,5 @@
 import test from 'node:test';
+import priorErrors from './ksr-4-1-errors.json' with { type: 'json' };
 import assert from 'node:assert/strict';
 import board, { ksrRows, type KsrRow, type KsrManifest } from '../../leaderboards/ksr-4-1.ts';
 
@@ -59,9 +60,9 @@ function row(i: number, measured: number, point: number | null, se = 2.5): KsrRo
   };
 }
 
-function feed() {
+function feed(count = 60) {
   const ranked: KsrRow[] = [];
-  for (let i = 0; i < 60; i++) ranked.push(row(i, 9, Number((95 - i * 1.25).toFixed(6))));
+  for (let i = 0; i < count; i++) ranked.push(row(i, 9, Number((95 - i * (count === 60 ? 1.25 : 1)).toFixed(6))));
   ranked.sort((a, b) => b.point! - a.point!).forEach((r, i) => (r.rank = i + 1));
   const thin = [row(900, 2, null), row(901, 1, null)];
   // Two identities, one printed name. KSR carries exactly this case today, on a row with no total.
@@ -273,19 +274,29 @@ test('KSR holds its interval inside the score scale', () => {
 });
 
 test('KSR reads its own two files and nothing else', async (t) => {
-  const { ranking, manifest } = feed();
+  const { ranking, manifest } = feed(87);
+  for (const [id, item] of Object.entries(priorErrors.rows)) {
+    const r = ranking[item.rank - 1];
+    r.entity_id = id;
+    r.standard_error = item.snapshot;
+    r.lower = r.ci_low = hold(r.point! - item.snapshot * 1.96);
+    r.upper = r.ci_high = hold(r.point! + item.snapshot * 1.96);
+  }
   const asked: string[] = [];
   t.mock.method(globalThis, 'fetch', async (url: string) => {
     asked.push(String(url));
     return new Response(JSON.stringify(String(url).endsWith('manifest.json') ? manifest : ranking));
   });
   const rows = await board.fetch();
-  assert.equal(rows.length, 60);
+  assert.equal(rows.length, 87);
+  for (const item of Object.values(priorErrors.rows)) assert.equal(rows[item.rank - 1].metrics?.scoreSe, item.previous);
   assert.deepEqual(asked.sort(), [
-    'https://dideass.github.io/ksr-leaderboard/data/manifest.json',
-    'https://dideass.github.io/ksr-leaderboard/data/ranking.json',
+    'https://raw.githubusercontent.com/dideass/ksr-leaderboard/0c63da4d4900ef67c6ee1685057fac03ec48abc5/docs/data/manifest.json',
+    'https://raw.githubusercontent.com/dideass/ksr-leaderboard/0c63da4d4900ef67c6ee1685057fac03ec48abc5/docs/data/ranking.json',
   ]);
   assert.ok(!asked.some((u) => /artificialanalysis|vals\.ai|arcprize|livebench/.test(u)));
+  ranking[13].standard_error! += 1e-9;
+  await assert.rejects(board.fetch(), /review archived standard errors/);
 });
 
 test('KSR refuses a feed that is not the published pair', async (t) => {

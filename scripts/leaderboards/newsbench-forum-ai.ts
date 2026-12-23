@@ -1,36 +1,37 @@
-// Forum AI publishes overall NewsBench scores and three component scores. The overview page embeds these scores and component confidence intervals.
-import type { Leaderboard } from './types.ts';
-import { jsonAfter } from '../lib/html.ts';
+// The redesigned election table still gives all four point estimates but
+// omits the confidence bounds. Use the dated source only for exact matches.
+import type { Leaderboard, LeaderboardRow } from './types.ts';
+import { text } from '../lib/html.ts';
 import { fetchText } from '../lib/util.ts';
+import archive from '../lib/boards/newsbench-august-2026.json' with { type: 'json' };
 
-const feed = "https://byforum.com/newsbench";
+export function newsRows(page: string): LeaderboardRow[] {
+  const sections = [...page.matchAll(/<section\b[^>]*aria-label="NewsBench leaderboard"[^>]*>([\s\S]*?)<\/section>/g)];
+  const section = sections[0]?.[1] ?? '';
+  const headers = [...section.matchAll(/<option>([^<]+)<\/option>/g)].map(m => m[1]);
+  const records = [...section.matchAll(/<li data-scores="([^"]+)"><strong>([^<]+)<\/strong>[\s\S]*?<span>([\d.]+)<\/span><\/li>/g)];
+  if (!text(page).includes(archive.edition) || sections.length !== 1 ||
+      headers.join('|') !== 'Overall score|Accuracy|Neutrality|Source quality' ||
+      records.length !== archive.rows.length || (section.match(/<li\b/g) ?? []).length !== records.length)
+    throw new Error('NewsBench: review election edition or coverage');
+  const seen = new Set<string>();
+  return records.map(([, encoded, label, shown]) => {
+    const original = archive.rows.find(row => row.label === text(label));
+    if (!original || seen.has(original.model)) throw new Error('NewsBench: changed participant');
+    seen.add(original.model);
+    const { score, metrics } = original;
+    const expected = [score, metrics.factuality, metrics.neutrality, metrics.sourceTransparency];
+    if (Number(shown) !== score || JSON.stringify(JSON.parse(encoded)) !== JSON.stringify(expected))
+      throw new Error('NewsBench: review estimates before using prior intervals');
+    return { model: original.label, score, metrics: { ...metrics } };
+  });
+}
 const board: Leaderboard = {
-  benchmark: 'newsbench-forum-ai',
-  url: "https://byforum.com/newsbench",
-  feed,
-  terms: "The site allows crawling. Forum AI reserves all rights. The page embeds the scores and gives no separate reuse license. https://byforum.com/newsbench/v/may-2026",
-  parts: { neutrality: 'Neutrality', factuality: 'Factuality', sourceTransparency: 'Source Quality' },
-  async fetch() {
-    const page = await fetchText(feed);
-    const dataPath = page.match(/<script[^>]+src="(\/newsbench\/data\/[^"]+)"/)?.[1];
-    const dataSource = dataPath ? await fetchText(new URL(dataPath, feed).href) : page;
-    const models = jsonAfter<{id: string; name: string}[]>(dataSource, 'const MODELS = ');
-    const overall = jsonAfter<Record<string, number>>(dataSource, 'const OVERALL = ');
-    const parts = jsonAfter<Record<string, Record<string, number>>>(dataSource, 'const SUB_SCORES = ');
-    const cis = jsonAfter<Record<string, Record<string, {lower: number; upper: number}>>>(dataSource, 'const SUB_SCORE_CIS = ');
-    if (models.length < 8) throw new Error('Missing NewsBench models');
-    return models.map(m => {
-      const score = overall[m.id], metrics: Record<string, number> = {};
-      if (!m.name || !Number.isFinite(score)) throw new Error('Missing overall score');
-      for (const key of Object.keys(board.parts!)) {
-        const part = parts[key]?.[m.id], ci = cis[key]?.[m.id];
-        if (!Number.isFinite(part) || !ci) throw new Error('Incomplete NewsBench dimension');
-        metrics[key] = part;
-        metrics[key + 'Low'] = ci.lower;
-        metrics[key + 'High'] = ci.upper;
-      }
-      return { model: m.name, score, metrics };
-    });
-  },
+  benchmark: 'newsbench-forum-ai', url: archive.url, feed: archive.url,
+  terms: 'Forum AI reserves all rights. The public page lists eight models for the August 2026 election edition.',
+  headline: 'Forum AI publishes overall scores and three dimensions for the August 2026 election edition. The confidence intervals come from the table read on 22 December 2026.',
+  aliases: Object.fromEntries(archive.rows.map(r => [r.label, r.model])),
+  parts: { neutrality: 'Neutrality', factuality: 'Accuracy', sourceTransparency: 'Source quality' },
+  async fetch() { return newsRows(await fetchText(archive.url)); },
 };
 export default board;
