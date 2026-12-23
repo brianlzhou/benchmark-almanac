@@ -36,6 +36,18 @@ test('separate measures keep zero, null, repeat settings and unlisted labels dis
   check(d);
   assert.deepEqual(d, ok);
 });
+test('a table can reproduce published decimal places without changing the stored values', () => {
+  const data = structuredClone(ok);
+  const t = data.demo[0];
+  t.displayDecimals = 1;
+  t.rows[0].values[0] = 100 / 3;
+  check(data);
+  assert.equal(t.rows[0].values[0], 100 / 3);
+  for (const invalid of [null, -1, 0.5, 16, NaN, '1']) {
+    Object.assign(t, { displayDecimals: invalid });
+    assert.throws(() => check(data), /display precision/);
+  }
+});
 test('a harness can apply to one measure without claiming the rest of a row', () => {
   const data = structuredClone(ok);
   const row = data.demo[0].rows[0];

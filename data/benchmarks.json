@@ -107515,6 +107515,37 @@
     "added": "2026-12-10"
   },
   {
+    "id": "efe-98",
+    "name": "EFE-98",
+    "category": "robotics-embodied",
+    "subcategory": "robotics-simulation",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "code",
+    "description": "Coding agents write control programs for 98 frozen tests from 18 Embodied First Exam suites. Each test uses the original simulator and one graded attempt.",
+    "org": "Playground",
+    "released": "2026-11-18",
+    "links": {
+      "leaderboard": "https://www.withplayground.ai/leaderboard/benchmarks/efe-98",
+      "site": "https://www.withplayground.ai/leaderboard/methodology",
+      "dataset": "https://www.withplayground.ai/leaderboard/efe-98/tests.txt"
+    },
+    "access": "public",
+    "note": "Playground froze the list on November 17. Four runs cover all 98 tests. The other ten entries use 96 matching tests from the full exam.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://www.withplayground.ai/leaderboard/benchmarks/efe-98",
+      "https://www.withplayground.ai/leaderboard/methodology",
+      "https://www.withplayground.ai/leaderboard/efe-98/tests.txt",
+      "https://raw.githubusercontent.com/mll-lab-nu/embodied-first-exam/ebd10b62b0f4d5c299c3249555d2746e9eb51880/README.md"
+    ],
+    "added": "2026-12-22",
+    "envId": "harbor",
+    "gymScope": "built-on"
+  },
+  {
     "id": "effective-fps",
     "name": "Effective FPS",
     "category": "audio-video",
@@ -110781,6 +110812,33 @@
     "added": "2026-12-10"
   },
   {
+    "id": "ember-0",
+    "name": "Ember-0",
+    "category": "robotics-embodied",
+    "subcategory": "robotics-real",
+    "level": "everyday",
+    "scoring": "expert-graded",
+    "format": "agent-task",
+    "description": "Multimodal models control two physical arms on 16 shared manipulation tasks. The protocol specifies 30 repetitions per task and independent review of human scores.",
+    "org": "XDOF Evaluations",
+    "released": "2026-10-23",
+    "links": {
+      "site": "https://www.xdof.ai/blog/evaluating-llms",
+      "leaderboard": "https://benchmarks.xdof.ai/"
+    },
+    "access": "unknown",
+    "note": "XDOF gives each task equal weight. It excludes invalid trials and evaluation failures. The launch study tested five models at high reasoning effort.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://www.xdof.ai/blog/evaluating-llms",
+      "https://benchmarks.xdof.ai/",
+      "https://www.withplayground.ai/leaderboard/benchmarks/ember-0"
+    ],
+    "added": "2026-12-22"
+  },
+  {
     "id": "ember-bench",
     "name": "EMBER-Bench",
     "category": "robotics-embodied",
@@ -110870,6 +110928,69 @@
     "added": "2026-11-15",
     "envId": "virtualhome",
     "gymScope": "built-on"
+  },
+  {
+    "id": "embodied-analysis-physical-agent",
+    "name": "Embodied Analysis Physical Agent Capability Index",
+    "category": "robotics-embodied",
+    "subcategory": "robotics-simulation",
+    "level": "everyday",
+    "scoring": "preference",
+    "format": "agent-task",
+    "description": "Human judges compare two simulated robot runs on the same task. Embodied Analysis combines their preferences into Elo ratings.",
+    "org": "Embodied Analysis",
+    "released": "2026-09-20",
+    "links": {
+      "leaderboard": "https://embodiedanalysis.com/articles/action-model-eval-method",
+      "site": "https://embodiedanalysis.com/"
+    },
+    "access": "unknown",
+    "note": "The publisher plans real-robot trials. The current ratings use simulation. Vision-language models receive an average across direct control and control through a low-level policy.",
+    "unit": "elo",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://embodiedanalysis.com/articles/action-model-eval-method",
+      "https://embodiedanalysis.com/",
+      "https://embodiedanalysis.com/articles",
+      "https://embodiedanalysis.com/assets/data/physical-agent-efficiency-2026-11-20-README.md",
+      "https://embodiedanalysis.com/assets/data/cost_per_task_2026-11-20.csv",
+      "https://embodiedanalysis.com/assets/data/model_metrics_2026-12-04.csv"
+    ],
+    "added": "2026-12-22",
+    "aliases": [
+      "Physical Agent Capability Index"
+    ]
+  },
+  {
+    "id": "embodied-analysis-world-model",
+    "name": "Embodied Analysis World Model Capability Index",
+    "category": "world-models",
+    "subcategory": "world-video",
+    "level": "everyday",
+    "scoring": "preference",
+    "format": "open-ended",
+    "description": "Human judges compare robot videos generated from the same initial image and instruction. They assess six dimensions including physical plausibility and goal completion.",
+    "org": "Embodied Analysis",
+    "released": "2026-09-20",
+    "links": {
+      "leaderboard": "https://embodiedanalysis.com/articles/world-model-eval-method",
+      "site": "https://embodiedanalysis.com/"
+    },
+    "access": "unknown",
+    "note": "The board reports average Elo for generated videos. Its separate physical agent evaluation compares control policies.",
+    "unit": "elo",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://embodiedanalysis.com/articles/world-model-eval-method",
+      "https://embodiedanalysis.com/",
+      "https://embodiedanalysis.com/articles"
+    ],
+    "added": "2026-12-22",
+    "aliases": [
+      "World Model Capability Index"
+    ]
   },
   {
     "id": "embodied-first-exam",
@@ -191209,6 +191330,49 @@
     "gymScope": "built-on"
   },
   {
+    "id": "libero-pro2",
+    "name": "LIBERO-Pro2.0",
+    "category": "robotics-embodied",
+    "subcategory": "robotics-simulation",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Robot policies face 22 static perturbations and 20 runtime interventions across six dimensions. Success rates measure adaptation to changed conditions.",
+    "org": "LIBERO-Pro Team",
+    "released": "2026-10-14",
+    "links": {
+      "leaderboard": "https://racingemperor.github.io/LIBERO-Pro2.0/leaderboard.html",
+      "site": "https://racingemperor.github.io/LIBERO-Pro2.0/index.html",
+      "paper": "https://arxiv.org/abs/2610.24587",
+      "repo": "https://github.com/LIBERO-Pro-Team/LIBERO-Pro2.0",
+      "dataset": "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro2.0-Eval"
+    },
+    "access": "public",
+    "note": "The authors average success across 167 combinations of suites and perturbations. Fi-1-Preview used one trial per task and condition on December 17. The live results replace some paper runs.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://racingemperor.github.io/LIBERO-Pro2.0/leaderboard.html",
+      "https://raw.githubusercontent.com/LIBERO-Pro-Team/LIBERO-Pro2.0/main/README.md",
+      "https://racingemperor.github.io/LIBERO-Pro2.0/data/results.json",
+      "https://arxiv.org/abs/2610.24587",
+      "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro2.0-Eval",
+      "https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro2.0-Eval/raw/main/docs/evaluation.md",
+      "https://racingemperor.github.io/LIBERO-Pro2.0/assets/scores.js",
+      "https://racingemperor.github.io/LIBERO-Pro2.0/data/catalogue.json",
+      "https://racingemperor.github.io/LIBERO-Pro2.0/data/tasks.json",
+      "https://racingemperor.github.io/LIBERO-Pro2.0/data/model-profiles.json"
+    ],
+    "added": "2026-12-22",
+    "aliases": [
+      "LIBERO-Pro2",
+      "LIBERO-Pro 2.0"
+    ],
+    "envId": "libero",
+    "gymScope": "built-on"
+  },
+  {
     "id": "libero-rig",
     "name": "LIBERO-RIG",
     "category": "robotics-embodied",
@@ -270529,6 +270693,38 @@
       "https://aclanthology.org/2026.emnlp-main.714/"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "paw-gen-10",
+    "name": "PAW-GEN-10",
+    "category": "robotics-embodied",
+    "subcategory": "robotics-real",
+    "level": "everyday",
+    "scoring": "expert-graded",
+    "format": "agent-task",
+    "description": "Agents and trained robot policies manipulate objects in ten physical environments. The benchmark measures overall success across three placement conditions.",
+    "org": "Poke & Wiggle GmbH",
+    "released": "2026-09-29",
+    "links": {
+      "leaderboard": "https://pokeandwiggle.com/leaderboard"
+    },
+    "access": "public+private-holdout",
+    "note": "Five environments have public specifications. The other five count toward every result but remain private. The Agentic track uses ten demonstrations per environment. M0 and M100 use zero and 100 hours of mid-training, respectively.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://pokeandwiggle.com/leaderboard",
+      "https://pokeandwiggle.com/blog",
+      "https://pokeandwiggle.com/",
+      "https://pokeandwiggle.com/blog/introducing-paw-10",
+      "https://pokeandwiggle.com/blog/agentic-robotics"
+    ],
+    "added": "2026-12-22",
+    "aliases": [
+      "Poke & Wiggle Reality Check",
+      "PAW-GEN-10-Agentic"
+    ]
   },
   {
     "id": "pawbench",
@@ -388786,6 +388982,37 @@
       "https://kakigo.github.io/VLA-FixBench"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "vla-replica",
+    "name": "VLA-Replica",
+    "category": "robotics-embodied",
+    "subcategory": "robotics-real",
+    "level": "everyday",
+    "scoring": "expert-graded",
+    "format": "agent-task",
+    "description": "Robot policies control an SO-101 arm. Each trial requires completing the instruction and returning to the home pose. The evaluator logs success or failure.",
+    "org": "Intelligent Robotics and Vision Lab, UT Dallas",
+    "released": "2026-05-20",
+    "links": {
+      "leaderboard": "https://robot-replica.org/vla-replica",
+      "paper": "https://arxiv.org/abs/2605.20774",
+      "repo": "https://github.com/IRVLUTD/VLAReplica",
+      "dataset": "https://huggingface.co/datasets/HenryZhang/VLAReplica_SFT_data"
+    },
+    "access": "public",
+    "note": "The lab trains six policies from released checkpoints and three from scratch. Each uses 500 demonstrations. The ranking covers ten tasks with 15 trials per task. The tables separate transfer tests and zero-shot runs.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://robot-replica.org/vla-replica",
+      "https://robot-replica.org/",
+      "https://arxiv.org/abs/2605.20774",
+      "https://raw.githubusercontent.com/IRVLUTD/VLAReplica/main/README.md",
+      "https://arxiv.org/html/2605.20774v2"
+    ],
+    "added": "2026-12-22"
   },
   {
     "id": "vla-retain",

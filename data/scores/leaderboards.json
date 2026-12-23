@@ -227169,6 +227169,47 @@
         }
       }
     },
+    "efe-98": {
+      "url": "https://www.withplayground.ai/leaderboard/benchmarks/efe-98",
+      "feed": "https://www.withplayground.ai/leaderboard/benchmarks/efe-98 (Pass rate, cost and time, cross-checked against https://www.withplayground.ai/leaderboard/methodology)",
+      "terms": "Public score table and methodology pages. Robots.txt allows these paths and excludes /api/, /preview/ and /console/. No separate terms linked.",
+      "headline": "Four runs cover all 98 tests. The separate comparison table covers 96 tests from the original exam.",
+      "retrieved": "2026-12-23",
+      "rows": 4,
+      "unmatched": [],
+      "stats": {
+        "passed": {
+          "name": "Tests passed",
+          "unit": "count",
+          "better": "higher"
+        },
+        "total": {
+          "name": "Tests attempted",
+          "unit": "count"
+        },
+        "cost": {
+          "name": "Cost per task",
+          "unit": "usd",
+          "better": "lower",
+          "note": "Playground prices the logged tokens for GPT-6.2 Astra at API list prices."
+        },
+        "time": {
+          "name": "Time per task",
+          "unit": "seconds",
+          "better": "lower"
+        },
+        "runCost": {
+          "name": "Whole run cost",
+          "unit": "usd",
+          "note": "Playground reports this total separately for GPT-6.2 Astra."
+        },
+        "runMinutes": {
+          "name": "Whole run time",
+          "unit": "minutes",
+          "note": "Playground reports elapsed time separately from average time per task."
+        }
+      }
+    },
     "effective-fps": {
       "url": "https://app.primeintellect.ai/dashboard/environments/referee-lab/effective-fps",
       "feed": "https://api.primeintellect.ai/api/v1/environmentshub/referee-lab/effective-fps/@latest (README.md evaluation table)",
@@ -234119,6 +234160,65 @@
           "group": "VirtualHome"
         }
       }
+    },
+    "embodied-analysis-physical-agent": {
+      "url": "https://embodiedanalysis.com/articles/action-model-eval-method",
+      "feed": "https://embodiedanalysis.com/ (Physical Agent and efficiency charts, November and December cost studies)",
+      "terms": "Public aggregate results. The site allows reads in robots.txt. The methodology pages link no additional terms.",
+      "headline": "The authors identify their GPT 6 Sol entry as GPT-5.6 Sol. The efficiency study uses separate estimates and older Elo values.",
+      "retrieved": "2026-12-23",
+      "rows": 18,
+      "unmatched": [],
+      "chart": {
+        "title": "Physical Agent Elo by estimated token cost",
+        "x": {
+          "key": "apiCost",
+          "unit": "$",
+          "label": "API cost per task",
+          "better": "lower",
+          "log": true
+        },
+        "y": {
+          "key": "efficiencyElo",
+          "unit": "Elo",
+          "label": "Efficiency study rating",
+          "better": "higher"
+        },
+        "note": "The publisher combines several updates. Some costs use estimates from other tasks. Simulation and judging are excluded."
+      },
+      "stats": {
+        "apiCost": {
+          "name": "Estimated API cost per task",
+          "unit": "usd",
+          "better": "lower"
+        },
+        "outputTokens": {
+          "name": "Output tokens per task",
+          "unit": "tokens"
+        },
+        "efficiencyElo": {
+          "name": "Efficiency study Elo",
+          "unit": "elo",
+          "better": "higher"
+        }
+      }
+    },
+    "embodied-analysis-world-model": {
+      "url": "https://embodiedanalysis.com/articles/world-model-eval-method",
+      "feed": "https://embodiedanalysis.com/articles/world-model-eval-method (World Model chart data)",
+      "terms": "Public aggregate results. The site allows reads in robots.txt. The methodology pages link no additional terms.",
+      "retrieved": "2026-12-23",
+      "rows": 6,
+      "unmatched": [
+        "FLUX 3",
+        "Grok Imagine",
+        "Grok Imagine 1.5",
+        "LTX 2.5 Pro",
+        "Seedance 2.5",
+        "Veo 3.1 (edition unspecified)",
+        "Vidu Q3",
+        "Wan 2.7"
+      ]
     },
     "embodied-first-exam": {
       "url": "https://www.embodied-first-exam.ai/",
@@ -416654,6 +416754,326 @@
         "LIBERO-Object-Env": {
           "name": "Object Env",
           "group": "Category"
+        }
+      }
+    },
+    "libero-pro2": {
+      "url": "https://racingemperor.github.io/LIBERO-Pro2.0/leaderboard.html",
+      "feed": "https://racingemperor.github.io/LIBERO-Pro2.0/data/results.json",
+      "terms": "Public aggregate JSON from the project leaderboard. The host returns 404 for robots.txt. The project pages link no separate usage terms.",
+      "headline": "The authors average 167 applicable suite and perturbation combinations. The project marks entries that still await an independent retest.",
+      "retrieved": "2026-12-23",
+      "rows": 11,
+      "unmatched": [
+        "Anchor-Align",
+        "CloudRobo-WM",
+        "Cosmos Policy",
+        "FastWAM",
+        "Fi-1-Preview",
+        "GCWM-TCAM",
+        "Lingbot-VA",
+        "Noe-0-Preview",
+        "OpenVLA-OFT+ [separate Plus policy]",
+        "OpenVLA-OFT_m",
+        "OpenVLA-OFT_w",
+        "ParaVLA",
+        "RIPT-VLA",
+        "SimVLA"
+      ],
+      "parts": {
+        "static": {
+          "name": "Static shifts"
+        },
+        "dynamic": {
+          "name": "Dynamic shifts"
+        },
+        "overallCondition": {
+          "name": "Condition",
+          "group": "Overall"
+        },
+        "overallEnvironment": {
+          "name": "Environment",
+          "group": "Overall"
+        },
+        "overallObservation": {
+          "name": "Observation",
+          "group": "Overall"
+        },
+        "overallExecution": {
+          "name": "Execution",
+          "group": "Overall"
+        },
+        "overallRobot": {
+          "name": "Robot",
+          "group": "Overall"
+        },
+        "overallLanguage": {
+          "name": "Language",
+          "group": "Overall"
+        },
+        "staticCondition": {
+          "name": "Condition",
+          "group": "Static"
+        },
+        "staticEnvironment": {
+          "name": "Environment",
+          "group": "Static"
+        },
+        "staticObservation": {
+          "name": "Observation",
+          "group": "Static"
+        },
+        "staticExecution": {
+          "name": "Execution",
+          "group": "Static"
+        },
+        "staticRobot": {
+          "name": "Robot",
+          "group": "Static"
+        },
+        "staticLanguage": {
+          "name": "Language",
+          "group": "Static"
+        },
+        "dynamicCondition": {
+          "name": "Condition",
+          "group": "Dynamic"
+        },
+        "dynamicEnvironment": {
+          "name": "Environment",
+          "group": "Dynamic"
+        },
+        "dynamicObservation": {
+          "name": "Observation",
+          "group": "Dynamic"
+        },
+        "dynamicExecution": {
+          "name": "Execution",
+          "group": "Dynamic"
+        },
+        "dynamicRobot": {
+          "name": "Robot",
+          "group": "Dynamic"
+        },
+        "dynamicLanguage": {
+          "name": "Language",
+          "group": "Dynamic"
+        },
+        "S01": {
+          "name": "S01 · Target planar pose",
+          "group": "Static perturbations"
+        },
+        "S02": {
+          "name": "S02 · Receiver planar pose",
+          "group": "Static perturbations"
+        },
+        "S03": {
+          "name": "S03 · Receiver or support height",
+          "group": "Static perturbations"
+        },
+        "S04": {
+          "name": "S04 · Object position swap",
+          "group": "Static perturbations"
+        },
+        "S05": {
+          "name": "S05 · Restricted approach or path",
+          "group": "Static perturbations"
+        },
+        "S07": {
+          "name": "S07 · Functional-part geometry",
+          "group": "Static perturbations"
+        },
+        "S08": {
+          "name": "S08 · Size or aspect ratio",
+          "group": "Static perturbations"
+        },
+        "S09": {
+          "name": "S09 · Opening clearance and pose",
+          "group": "Static perturbations"
+        },
+        "D01": {
+          "name": "D01 · Target pose update",
+          "group": "Dynamic perturbations"
+        },
+        "D02": {
+          "name": "D02 · Receiver pose update",
+          "group": "Dynamic perturbations"
+        },
+        "D03": {
+          "name": "D03 · Receiver occupation",
+          "group": "Dynamic perturbations"
+        },
+        "D04": {
+          "name": "D04 · Temporary occlusion",
+          "group": "Dynamic perturbations"
+        },
+        "D05": {
+          "name": "D05 · Path obstacle",
+          "group": "Dynamic perturbations"
+        },
+        "D06": {
+          "name": "D06 · Distractor rearrangement",
+          "group": "Dynamic perturbations"
+        },
+        "S06": {
+          "name": "S06 · Instance replacement",
+          "group": "Static perturbations"
+        },
+        "S10": {
+          "name": "S10 · Irrelevant clutter",
+          "group": "Static perturbations"
+        },
+        "S11": {
+          "name": "S11 · Similar distractors",
+          "group": "Static perturbations"
+        },
+        "S12": {
+          "name": "S12 · Persistent occlusion",
+          "group": "Static perturbations"
+        },
+        "S13": {
+          "name": "S13 · Object appearance",
+          "group": "Static perturbations"
+        },
+        "S14": {
+          "name": "S14 · Contrast or scene domain",
+          "group": "Static perturbations"
+        },
+        "S22": {
+          "name": "S22 · Support texture",
+          "group": "Static perturbations"
+        },
+        "D07": {
+          "name": "D07 · Camera motion",
+          "group": "Dynamic perturbations"
+        },
+        "D08": {
+          "name": "D08 · Camera dropout",
+          "group": "Dynamic perturbations"
+        },
+        "D09": {
+          "name": "D09 · Lighting or exposure",
+          "group": "Dynamic perturbations"
+        },
+        "S15": {
+          "name": "S15 · Camera extrinsics",
+          "group": "Static perturbations"
+        },
+        "S16": {
+          "name": "S16 · Camera image formation",
+          "group": "Static perturbations"
+        },
+        "S19": {
+          "name": "S19 · Observation quality",
+          "group": "Static perturbations"
+        },
+        "D10": {
+          "name": "D10 · Frame-stream fault",
+          "group": "Dynamic perturbations"
+        },
+        "D11": {
+          "name": "D11 · Modality misalignment",
+          "group": "Dynamic perturbations"
+        },
+        "D12": {
+          "name": "D12 · Latency spike",
+          "group": "Dynamic perturbations"
+        },
+        "D13": {
+          "name": "D13 · Arm–gripper desynchronization",
+          "group": "Dynamic perturbations"
+        },
+        "S20": {
+          "name": "S20 · Fixed timing or action window",
+          "group": "Static perturbations"
+        },
+        "D14": {
+          "name": "D14 · Command loss or repetition",
+          "group": "Dynamic perturbations"
+        },
+        "D15": {
+          "name": "D15 · Stale action chunk",
+          "group": "Dynamic perturbations"
+        },
+        "D16": {
+          "name": "D16 · Bounded takeover",
+          "group": "Dynamic perturbations"
+        },
+        "S17": {
+          "name": "S17 · Initial robot state",
+          "group": "Static perturbations"
+        },
+        "S18": {
+          "name": "S18 · Robot calibration",
+          "group": "Static perturbations"
+        },
+        "D17": {
+          "name": "D17 · Grasp failure result",
+          "group": "Dynamic perturbations"
+        },
+        "D18": {
+          "name": "D18 · Reachable drop state",
+          "group": "Dynamic perturbations"
+        },
+        "D19": {
+          "name": "D19 · Robot joint displacement",
+          "group": "Dynamic perturbations"
+        },
+        "S21": {
+          "name": "S21 · Instruction paraphrase",
+          "group": "Static perturbations"
+        },
+        "D20": {
+          "name": "D20 · Instruction restatement",
+          "group": "Dynamic perturbations"
+        }
+      },
+      "stats": {
+        "base": {
+          "name": "Unperturbed success",
+          "unit": "%",
+          "better": "higher"
+        },
+        "overallDelta": {
+          "name": "Overall change from baseline",
+          "unit": "score",
+          "note": "Difference in percentage points.",
+          "better": "higher"
+        },
+        "staticDelta": {
+          "name": "Static change from baseline",
+          "unit": "score",
+          "note": "Difference in percentage points.",
+          "better": "higher"
+        },
+        "dynamicDelta": {
+          "name": "Dynamic change from baseline",
+          "unit": "score",
+          "note": "Difference in percentage points.",
+          "better": "higher"
+        },
+        "planned": {
+          "name": "Planned trials",
+          "unit": "count",
+          "note": "Across the baseline and perturbations."
+        },
+        "valid": {
+          "name": "Valid trials",
+          "unit": "count",
+          "note": "Across the baseline and perturbations."
+        },
+        "excluded": {
+          "name": "Excluded trials",
+          "unit": "count",
+          "note": "Trials the authors excluded from the evaluation."
+        },
+        "videos": {
+          "name": "Evaluation videos",
+          "unit": "count"
+        },
+        "perTask": {
+          "name": "Baseline trials per task",
+          "unit": "count"
         }
       }
     },
@@ -623160,6 +623580,149 @@
         "uuCorrection": {
           "name": "Unknown-Unknowns Correction Rate (CR)",
           "unit": "%"
+        }
+      }
+    },
+    "paw-gen-10": {
+      "url": "https://pokeandwiggle.com/leaderboard",
+      "feed": "https://pokeandwiggle.com/leaderboard (Reality Check, agentic and trained M0/M100 tables, Overall success)",
+      "terms": "Public aggregate tables. Robots.txt returns 404. The imprint and privacy policy state no additional leaderboard restrictions.",
+      "headline": "Poke & Wiggle ranks each setting before rounding success to whole percentages. M0 and M100 use locally trained policies. DiT-Flow has no public policy checkpoint and starts with an ImageNet encoder.",
+      "retrieved": "2026-12-23",
+      "rows": 13,
+      "unmatched": [
+        "Cosmos 3 Nano (PAW M0 fine-tune)",
+        "DiT-Flow (PAW M0 from scratch)",
+        "DiT-Flow (PAW M100 from scratch)",
+        "FLUX 3 Action (PAW M0 fine-tune)",
+        "GR00T N1.7 (PAW M0 fine-tune)",
+        "GR00T N1.7 (PAW M100 fine-tune)",
+        "MolmoAct 2 (PAW M0 fine-tune)",
+        "MolmoAct 2 (PAW M100 fine-tune)",
+        "Pi 0.5 (PAW M0 fine-tune)",
+        "Pi 0.5 (PAW M100 fine-tune)",
+        "Rho (PAW M0 fine-tune)"
+      ],
+      "parts": {
+        "nominal": {
+          "name": "Nominal"
+        },
+        "interpolation": {
+          "name": "Interpolation"
+        },
+        "extrapolation": {
+          "name": "Extrapolation"
+        },
+        "D10": {
+          "name": "D10"
+        },
+        "D100": {
+          "name": "D100"
+        },
+        "D300": {
+          "name": "D300"
+        },
+        "e01": {
+          "name": "e01: Sort screws into bins",
+          "group": "Environment"
+        },
+        "e02": {
+          "name": "e02: Datum-corner alignment",
+          "group": "Environment"
+        },
+        "e03": {
+          "name": "e03: Pour screws into the funnel",
+          "group": "Environment"
+        },
+        "e04": {
+          "name": "e04: Connect DC jack",
+          "group": "Environment"
+        },
+        "e05": {
+          "name": "e05: Route cable through closed hoops",
+          "group": "Environment"
+        },
+        "e06": {
+          "name": "e06: Put tools in standing toolbox",
+          "group": "Environment"
+        },
+        "e07": {
+          "name": "e07: Place loaded boxes in container (bimanual)",
+          "group": "Environment"
+        },
+        "e08": {
+          "name": "e08: Place spray bottles upright, nozzle forward (bimanual handover)",
+          "group": "Environment"
+        },
+        "e09": {
+          "name": "e09: Open the toolbox with a screwdriver",
+          "group": "Environment"
+        },
+        "e10": {
+          "name": "e10: Clamp electrical component",
+          "group": "Environment"
+        }
+      },
+      "stats": {
+        "attempts": {
+          "name": "Evaluations",
+          "unit": "count"
+        },
+        "sourceRank": {
+          "name": "Rank within setting",
+          "unit": "count"
+        },
+        "successSpread": {
+          "name": "Success spread (± percentage points)",
+          "unit": "score"
+        },
+        "progress": {
+          "name": "Progress",
+          "unit": "%",
+          "better": "higher",
+          "note": "Share of task steps completed."
+        },
+        "execution-quality": {
+          "name": "Execution quality",
+          "unit": "%",
+          "better": "higher",
+          "note": "Share of successes rated Excellent."
+        },
+        "execution-time": {
+          "name": "Execution time",
+          "unit": "seconds",
+          "better": "lower",
+          "note": "Mean active time on successful episodes."
+        },
+        "execution-speed": {
+          "name": "Execution speed (steps/min)",
+          "unit": "score",
+          "better": "higher",
+          "note": "Steps per active minute on successful episodes."
+        },
+        "smoothness": {
+          "name": "Smoothness (SPARC)",
+          "unit": "score",
+          "better": "higher",
+          "note": "Spectral arc length of arm motion. Values closer to −1 mean smoother movement."
+        },
+        "jerk": {
+          "name": "Average jerk (m/s³)",
+          "unit": "score",
+          "better": "lower",
+          "note": "Mean end-effector jerk after filtering at 10 Hz."
+        },
+        "safe-failure": {
+          "name": "Safe failure rate",
+          "unit": "%",
+          "better": "higher",
+          "note": "Share of failures ending with both arms in working order."
+        },
+        "contact-force": {
+          "name": "Maximum contact force (N)",
+          "unit": "score",
+          "better": "lower",
+          "note": "Mean of the largest force either arm exerted in each episode."
         }
       }
     },
@@ -862361,6 +862924,83 @@
         "fsr": {
           "name": "Fault Severity Rating (FSR)",
           "unit": "%"
+        }
+      }
+    },
+    "vla-replica": {
+      "url": "https://robot-replica.org/vla-replica",
+      "feed": "https://robot-replica.org/vla-replica (SO-101 fine-tuning, default ID table and training parameters, plus the separate zero-shot table)",
+      "terms": "Public HTML summary table. The host returns 404 for robots.txt. The project and board pages link no additional usage terms.",
+      "headline": "The project averages ten tasks over three rounds of five scenes per task. It fine-tunes six policies and trains three controls from scratch. Each uses 500 demonstrations.",
+      "retrieved": "2026-12-23",
+      "rows": 0,
+      "unmatched": [
+        "ACT (VLA-Replica from scratch)",
+        "DiT-D (VLA-Replica from scratch)",
+        "DiT-F (VLA-Replica from scratch)",
+        "GR00T N1.7 (VLA-Replica fine-tune)",
+        "MolmoAct2-SO100_101 (VLA-Replica fine-tune)",
+        "SmolVLA (VLA-Replica fine-tune)",
+        "X-VLA (VLA-Replica fine-tune)",
+        "π₀ (VLA-Replica fine-tune)",
+        "π₀.₅ (VLA-Replica fine-tune)"
+      ],
+      "parts": {
+        "bread": {
+          "name": "Put bread on plate"
+        },
+        "coaster": {
+          "name": "Put bowl on coaster"
+        },
+        "stack": {
+          "name": "Stack block on block"
+        },
+        "collect": {
+          "name": "Put all blocks into box"
+        },
+        "towel": {
+          "name": "Fold towel"
+        },
+        "oven": {
+          "name": "Open oven"
+        },
+        "erase": {
+          "name": "Erase whiteboard"
+        },
+        "pepper": {
+          "name": "Shake pepper n times"
+        },
+        "lift": {
+          "name": "Lift bowl n times"
+        },
+        "button": {
+          "name": "Press button n times"
+        }
+      },
+      "stats": {
+        "demonstrations": {
+          "name": "Training demonstrations",
+          "unit": "count"
+        },
+        "batch": {
+          "name": "Training batch size",
+          "unit": "count"
+        },
+        "steps": {
+          "name": "Training steps",
+          "unit": "count"
+        },
+        "gpus": {
+          "name": "Training GPUs",
+          "unit": "count"
+        },
+        "chunk": {
+          "name": "Action chunk size",
+          "unit": "count"
+        },
+        "actions": {
+          "name": "Number of action steps",
+          "unit": "count"
         }
       }
     },
