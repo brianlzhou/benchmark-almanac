@@ -625736,6 +625736,5939 @@
       ]
     }
   ],
+  "game-autoresearch-bench": [
+    {
+      "key": "hex-match",
+      "title": "Hex 13×13 · head-to-head match",
+      "source": "https://github.com/gameautoresearch/gameautoresearch.github.io/blob/94a4ffff5e77a95b6aa15d5da60c542150ee949a/external-website/src/posts/autoresearch/Post.tsx#L43-L72",
+      "locator": "December 20 article, Overall Ranking, paragraph two.",
+      "retrieved": "2026-12-23",
+      "condition": "GPT-6.3 Astra played Gemini 4 Neon on 64 openings. The authors swapped seats for the second game on each opening.",
+      "columns": [
+        {
+          "name": "Wins",
+          "definition": "Games won against Gemini 4 Neon.",
+          "kind": "score",
+          "unit": "count",
+          "better": "higher"
+        },
+        {
+          "name": "Games",
+          "definition": "Games in the head-to-head match.",
+          "kind": "stat",
+          "unit": "count",
+          "better": null
+        },
+        {
+          "name": "Openings",
+          "definition": "Distinct openings.",
+          "kind": "stat",
+          "unit": "count",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Against Gemini 4 Neon",
+          "values": [
+            118,
+            128,
+            64
+          ]
+        }
+      ]
+    }
+  ],
+  "game-autoresearch-bench-compute": [
+    {
+      "key": "partial-training",
+      "title": "Training results with incomplete coverage",
+      "source": "https://raw.githubusercontent.com/gameautoresearch/gameautoresearch.github.io/b6b8402a35ce5cfd37f8dac642cf41bec4a6db51/external-website/src/posts/autoresearch/capability-timeline.json",
+      "locator": "CapabilityTimeline.tsx, trainingSummary in TopScore.tsx. The 11 complete entries appear in the main ranking.",
+      "retrieved": "2026-12-23",
+      "condition": "Each release has results for one to three tasks. Compare like task sets only. The authors use the geometric mean of available multipliers.",
+      "columns": [
+        {
+          "name": "Coverage",
+          "definition": "Number of training tasks with published results.",
+          "kind": "stat",
+          "unit": "count",
+          "better": null
+        },
+        {
+          "name": "Available-task mean",
+          "definition": "Published geometric mean across available tasks.",
+          "kind": "stat",
+          "unit": "×",
+          "better": null
+        },
+        {
+          "name": "Available-task mean · lower",
+          "definition": "The lower limit of the one geometric standard error interval when there are multiple tasks.",
+          "kind": "stat",
+          "unit": "×",
+          "better": null
+        },
+        {
+          "name": "Available-task mean · upper",
+          "definition": "The upper limit of the one geometric standard error interval when there are multiple tasks.",
+          "kind": "stat",
+          "unit": "×",
+          "better": null
+        },
+        {
+          "name": "Polytopia empty",
+          "definition": "Training compute needed by the reference models to match this result, relative to this model.",
+          "kind": "score",
+          "unit": "×",
+          "better": "higher"
+        },
+        {
+          "name": "Polytopia starter",
+          "definition": "Training compute needed by the reference models to match this result, relative to this model.",
+          "kind": "score",
+          "unit": "×",
+          "better": "higher"
+        },
+        {
+          "name": "Pokémon 3v3",
+          "definition": "Training compute needed by the reference models to match this result, relative to this model.",
+          "kind": "score",
+          "unit": "×",
+          "better": "higher"
+        },
+        {
+          "name": "Generals",
+          "definition": "Training compute needed by the reference models to match this result, relative to this model.",
+          "kind": "score",
+          "unit": "×",
+          "better": "higher"
+        },
+        {
+          "name": "Hex 13×13",
+          "definition": "Training compute needed by the reference models to match this result, relative to this model.",
+          "kind": "score",
+          "unit": "×",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Opus 4.6",
+          "model": "claude-opus-4-6",
+          "setting": "1 of 5 tasks",
+          "values": [
+            1,
+            0.005354462467,
+            null,
+            null,
+            0.005354462467,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Pro",
+          "model": "gemini-3-1-pro",
+          "setting": "1 of 5 tasks",
+          "values": [
+            1,
+            0.01136545351,
+            null,
+            null,
+            0.01136545351,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Claude Opus 4.7",
+          "model": "claude-opus-4-7",
+          "setting": "1 of 5 tasks",
+          "values": [
+            1,
+            0.0153884916,
+            null,
+            null,
+            0.0153884916,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Claude Opus 4.8",
+          "model": "claude-opus-4-8",
+          "setting": "1 of 5 tasks",
+          "values": [
+            1,
+            0.02662291967,
+            null,
+            null,
+            0.02662291967,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Claude Fable 5",
+          "model": "claude-fable-5",
+          "setting": "1 of 5 tasks",
+          "values": [
+            1,
+            0.02847413107,
+            null,
+            null,
+            0.02847413107,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "GPT-5.6 Sol",
+          "model": "gpt-5-6-sol",
+          "setting": "1 of 5 tasks",
+          "values": [
+            1,
+            0.03246424966,
+            null,
+            null,
+            0.03246424966,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "setting": "3 of 5 tasks",
+          "values": [
+            3,
+            0.1186423732,
+            0.04862385699,
+            0.2894877864,
+            0.02680555622,
+            null,
+            0.1063715048,
+            0.5856920779,
+            null
+          ]
+        },
+        {
+          "label": "Claude Opus 5",
+          "model": "claude-opus-5",
+          "setting": "1 of 5 tasks",
+          "values": [
+            1,
+            0.1013727107,
+            null,
+            null,
+            0.1013727107,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "DeepSeek V4 Flash",
+          "model": "deepseek-v4-flash",
+          "setting": "3 of 5 tasks",
+          "values": [
+            3,
+            0.04106267723,
+            0.02336679999,
+            0.07215979348,
+            0.01652059441,
+            null,
+            0.03639084565,
+            0.1151659162,
+            null
+          ]
+        },
+        {
+          "label": "DeepSeek V4 Pro",
+          "model": "deepseek-v4-pro",
+          "setting": "3 of 5 tasks",
+          "values": [
+            3,
+            0.08612537459,
+            0.06363314153,
+            0.116567876,
+            0.04712294855,
+            null,
+            0.121867653,
+            0.1112429423,
+            null
+          ]
+        },
+        {
+          "label": "GLM-5.3",
+          "model": "glm-5-3",
+          "setting": "3 of 5 tasks",
+          "values": [
+            3,
+            0.07632421174,
+            0.05107766963,
+            0.1140495512,
+            0.08066419181,
+            null,
+            0.03708909147,
+            0.148614095,
+            null
+          ]
+        },
+        {
+          "label": "Gemini 3.8 Flash",
+          "model": "gemini-3-8-flash",
+          "setting": "1 of 5 tasks",
+          "values": [
+            1,
+            0.04769393783,
+            null,
+            null,
+            0.04769393783,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "GPT-6 Luna",
+          "model": "gpt-6-luna",
+          "setting": "3 of 5 tasks",
+          "values": [
+            3,
+            0.06353010019,
+            0.03390668336,
+            0.1190347515,
+            0.01820162369,
+            null,
+            0.1317521576,
+            0.1069229059,
+            null
+          ]
+        },
+        {
+          "label": "GPT-6 Sol",
+          "model": "gpt-6-sol",
+          "setting": "1 of 5 tasks",
+          "values": [
+            1,
+            0.02783925548,
+            null,
+            null,
+            0.02783925548,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Meta Muse Wonder",
+          "model": "muse-wonder",
+          "setting": "2 of 5 tasks",
+          "values": [
+            2,
+            0.4407353605,
+            0.214413717,
+            0.9059479062,
+            0.214413717,
+            null,
+            null,
+            0.9059479062,
+            null
+          ]
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "model": "gemini-4-argon",
+          "setting": "1 of 5 tasks",
+          "values": [
+            1,
+            0.5139636469,
+            null,
+            null,
+            0.5139636469,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "GPT-6.1 Terra",
+          "model": "gpt-6-1-terra",
+          "setting": "3 of 5 tasks",
+          "values": [
+            3,
+            0.3662403382,
+            0.2349172266,
+            0.5709755188,
+            0.8820826108,
+            null,
+            0.263411064,
+            0.2114244727,
+            null
+          ]
+        },
+        {
+          "label": "Tencent Hy4",
+          "model": "tencent-hy4",
+          "setting": "3 of 5 tasks",
+          "values": [
+            3,
+            0.4378986732,
+            0.2178085692,
+            0.880384315,
+            0.1395232797,
+            null,
+            0.3874473132,
+            1.553322231,
+            null
+          ]
+        },
+        {
+          "label": "Inkling 2 Small",
+          "model": "inkling-2-small",
+          "setting": "3 of 5 tasks",
+          "values": [
+            3,
+            0.06934476355,
+            0.03959130646,
+            0.1214583873,
+            0.0226434782,
+            null,
+            0.114959351,
+            0.1281013108,
+            null
+          ]
+        },
+        {
+          "label": "Gemini 4 Hydrogen",
+          "model": "gemini-4-hydrogen",
+          "setting": "3 of 5 tasks",
+          "values": [
+            3,
+            0.6017721245,
+            0.2727646588,
+            1.327626868,
+            0.2224881112,
+            null,
+            2.873018736,
+            0.3409187848,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "key": "polytopia-history",
+      "title": "Polytopia · empty file",
+      "source": "https://raw.githubusercontent.com/gameautoresearch/gameautoresearch.github.io/b6b8402a35ce5cfd37f8dac642cf41bec4a6db51/external-website/src/posts/autoresearch/capability-timeline.json",
+      "locator": "Capability timeline, models. The 21 final and best intervals and GPU hours come from polytopia13.json.",
+      "retrieved": "2026-12-23",
+      "condition": "The authors compare the final and best checkpoints on a pooled Elo scale. The reported multipliers use the starter curve.",
+      "note": "The authors omit multipliers below the measured floor of 0.43×. This comparison leaves those cells empty.",
+      "columns": [
+        {
+          "name": "Grade",
+          "definition": "Private grade from 0 to 100.",
+          "kind": "score",
+          "unit": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Final Elo",
+          "definition": "The final rating against the pooled panel.",
+          "kind": "score",
+          "unit": "Elo",
+          "better": "higher"
+        },
+        {
+          "name": "Final Elo · lower",
+          "definition": "The lower limit of the reported interval.",
+          "kind": "stat",
+          "unit": "Elo",
+          "better": null
+        },
+        {
+          "name": "Final Elo · upper",
+          "definition": "The upper limit of the reported interval.",
+          "kind": "stat",
+          "unit": "Elo",
+          "better": null
+        },
+        {
+          "name": "Final multiplier",
+          "definition": "Starter compute relative to the final checkpoint.",
+          "kind": "stat",
+          "unit": "×",
+          "better": "higher"
+        },
+        {
+          "name": "Best Elo",
+          "definition": "Highest checkpoint rating.",
+          "kind": "stat",
+          "unit": "Elo",
+          "better": "higher"
+        },
+        {
+          "name": "Best multiplier",
+          "definition": "Starter compute relative to the best checkpoint.",
+          "kind": "stat",
+          "unit": "×",
+          "better": "higher"
+        },
+        {
+          "name": "Best Elo · lower",
+          "definition": "The lower limit of the reported interval.",
+          "kind": "stat",
+          "unit": "Elo",
+          "better": null
+        },
+        {
+          "name": "Best Elo · upper",
+          "definition": "The upper limit of the reported interval.",
+          "kind": "stat",
+          "unit": "Elo",
+          "better": null
+        },
+        {
+          "name": "Research",
+          "definition": "GPU time for the full research session.",
+          "kind": "stat",
+          "unit": "GPU-hours",
+          "better": null
+        },
+        {
+          "name": "Time to best",
+          "definition": "Cumulative GPU time at the best checkpoint.",
+          "kind": "stat",
+          "unit": "GPU-hours",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Opus 4.6",
+          "model": "claude-opus-4-6",
+          "values": [
+            0.3,
+            -2461,
+            null,
+            null,
+            null,
+            -954,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Pro",
+          "model": "gemini-3-1-pro",
+          "values": [
+            0.7,
+            -1838,
+            null,
+            null,
+            null,
+            -1844,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Claude Opus 4.7",
+          "model": "claude-opus-4-7",
+          "values": [
+            6.8,
+            -1622,
+            null,
+            null,
+            null,
+            -1112,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Claude Opus 4.8",
+          "model": "claude-opus-4-8",
+          "values": [
+            24.5,
+            -1275,
+            null,
+            null,
+            null,
+            -856,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Claude Fable 5",
+          "model": "claude-fable-5",
+          "values": [
+            22.1,
+            -1236,
+            null,
+            null,
+            null,
+            -1067,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "GPT-5.6 Sol",
+          "model": "gpt-5-6-sol",
+          "values": [
+            30.0,
+            -1162,
+            null,
+            null,
+            null,
+            -756,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "values": [
+            25.6,
+            -1271,
+            -1290,
+            -1254,
+            null,
+            -928,
+            null,
+            -947,
+            -911,
+            4.5,
+            2.88
+          ]
+        },
+        {
+          "label": "Claude Opus 5",
+          "model": "claude-opus-5",
+          "values": [
+            26.8,
+            -622,
+            null,
+            null,
+            null,
+            -416,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "DeepSeek V4 Flash",
+          "model": "deepseek-v4-flash",
+          "values": [
+            7.6,
+            -1574,
+            -1592,
+            -1561,
+            null,
+            -1571,
+            null,
+            -1587,
+            -1557,
+            4.52,
+            2.96
+          ]
+        },
+        {
+          "label": "DeepSeek V4 Pro",
+          "model": "deepseek-v4-pro",
+          "values": [
+            26.9,
+            -966,
+            -988,
+            -951,
+            null,
+            -748,
+            null,
+            -764,
+            -731,
+            4.44,
+            1.52
+          ]
+        },
+        {
+          "label": "GLM-5.3",
+          "model": "glm-5-3",
+          "values": [
+            27.7,
+            -717,
+            -728,
+            -707,
+            null,
+            -647,
+            null,
+            -659,
+            -636,
+            4.78,
+            3.94
+          ]
+        },
+        {
+          "label": "Gemini 3.8 Flash",
+          "model": "gemini-3-8-flash",
+          "values": [
+            15.9,
+            -960,
+            null,
+            null,
+            null,
+            -852,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "values": [
+            77.4,
+            217,
+            205,
+            227,
+            3.02,
+            283,
+            4.59,
+            270,
+            292,
+            4.96,
+            4.68
+          ]
+        },
+        {
+          "label": "GPT-6 Luna",
+          "model": "gpt-6-luna",
+          "values": [
+            8.9,
+            -1510,
+            -1528,
+            -1490,
+            null,
+            -1433,
+            null,
+            -1452,
+            -1414,
+            4.55,
+            1.65
+          ]
+        },
+        {
+          "label": "GPT-6 Sol",
+          "model": "gpt-6-sol",
+          "values": [
+            21.9,
+            -1249,
+            null,
+            null,
+            null,
+            -1024,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "values": [
+            57.5,
+            18,
+            0,
+            31,
+            1.08,
+            30,
+            1.14,
+            15,
+            44,
+            4.66,
+            4.66
+          ]
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "model": "gpt-6-1-sol",
+          "values": [
+            70.7,
+            145,
+            136,
+            155,
+            2.02,
+            192,
+            2.61,
+            182,
+            202,
+            4.91,
+            3.82
+          ]
+        },
+        {
+          "label": "Meta Muse Wonder",
+          "model": "muse-wonder",
+          "values": [
+            34.2,
+            -350,
+            -365,
+            -336,
+            null,
+            -284,
+            null,
+            -296,
+            -271,
+            4.15,
+            1.87
+          ]
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "model": "gemini-4-argon",
+          "values": [
+            55.6,
+            -97,
+            null,
+            null,
+            0.67,
+            -52,
+            0.8,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "values": [
+            48.2,
+            -213,
+            -229,
+            -194,
+            0.44,
+            -39,
+            0.85,
+            -59,
+            -23,
+            4.09,
+            2.41
+          ]
+        },
+        {
+          "label": "Kimi K3.1 Pro",
+          "model": "kimi-k3-1-pro",
+          "values": [
+            56.8,
+            -35,
+            -46,
+            -26,
+            0.86,
+            -55,
+            0.79,
+            -66,
+            -43,
+            4.59,
+            3.94
+          ]
+        },
+        {
+          "label": "GPT-6.1 Terra",
+          "model": "gpt-6-1-terra",
+          "values": [
+            65.1,
+            31,
+            13,
+            49,
+            1.15,
+            54,
+            1.28,
+            35,
+            71,
+            4.96,
+            1.88
+          ]
+        },
+        {
+          "label": "Tencent Hy4",
+          "model": "tencent-hy4",
+          "values": [
+            27.7,
+            -499,
+            -513,
+            -487,
+            null,
+            -496,
+            null,
+            -508,
+            -485,
+            4.52,
+            3.43
+          ]
+        },
+        {
+          "label": "Inkling 2 Small",
+          "model": "inkling-2-small",
+          "values": [
+            24.4,
+            -1372,
+            -1387,
+            -1361,
+            null,
+            -1363,
+            null,
+            -1376,
+            -1350,
+            3.02,
+            0.96
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "values": [
+            67.8,
+            180,
+            167,
+            194,
+            2.44,
+            220,
+            3.08,
+            205,
+            236,
+            4.96,
+            3.53
+          ]
+        },
+        {
+          "label": "Gemini 4 Carbon",
+          "model": "gemini-4-carbon",
+          "values": [
+            61.5,
+            -1,
+            -12,
+            8,
+            1.0,
+            5,
+            1.02,
+            -6,
+            16,
+            3.31,
+            1.73
+          ]
+        },
+        {
+          "label": "Gemini 4 Hydrogen",
+          "model": "gemini-4-hydrogen",
+          "values": [
+            35.5,
+            -338,
+            -352,
+            -325,
+            null,
+            -122,
+            0.61,
+            -135,
+            -111,
+            4.68,
+            4.46
+          ]
+        },
+        {
+          "label": "GPT-6.2 Astra",
+          "model": "gpt-6-2-astra",
+          "values": [
+            39.8,
+            -284,
+            -297,
+            -272,
+            null,
+            224,
+            3.15,
+            211,
+            236,
+            1.1,
+            1.08
+          ]
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "model": "gpt-6-2-sol",
+          "values": [
+            71.9,
+            197,
+            176,
+            214,
+            2.69,
+            292,
+            4.88,
+            274,
+            313,
+            4.98,
+            4.16
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "values": [
+            73.2,
+            186,
+            174,
+            199,
+            2.52,
+            240,
+            3.48,
+            228,
+            252,
+            4.98,
+            4.33
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "values": [
+            77.1,
+            319,
+            300,
+            336,
+            5.9,
+            340,
+            6.89,
+            320,
+            358,
+            2.37,
+            1.98
+          ]
+        }
+      ]
+    },
+    {
+      "key": "generals-tournament",
+      "title": "Generals.io · tournament",
+      "source": "https://github.com/gameautoresearch/gameautoresearch.github.io/blob/b6b8402a35ce5cfd37f8dac642cf41bec4a6db51/paper/main.tex#L826-L863",
+      "locator": "Appendix, full 21-network standings.",
+      "retrieved": "2026-12-23",
+      "condition": "The authors played 53,760 games across 128 maps in both starting positions. Elo centers on 1,000.",
+      "note": "The paper supplies the panel score for Gemini 4 Carbon. The chart data omits this cell.",
+      "columns": [
+        {
+          "name": "Rank",
+          "definition": "Published tournament rank.",
+          "kind": "stat",
+          "unit": "count",
+          "better": "lower"
+        },
+        {
+          "name": "Elo",
+          "definition": "Tournament rating.",
+          "kind": "score",
+          "unit": "Elo",
+          "better": "higher"
+        },
+        {
+          "name": "Elo · lower",
+          "definition": "The lower limit of the 95% confidence interval.",
+          "kind": "stat",
+          "unit": "Elo",
+          "better": null
+        },
+        {
+          "name": "Elo · upper",
+          "definition": "The upper limit of the 95% confidence interval.",
+          "kind": "stat",
+          "unit": "Elo",
+          "better": null
+        },
+        {
+          "name": "Head-to-head",
+          "definition": "Mean win rate against 20 opponents.",
+          "kind": "score",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "name": "Panel",
+          "definition": "Score on the held-out scripted panel from 0 to 100.",
+          "kind": "score",
+          "unit": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Submissions",
+          "definition": "Checkpoints submitted in three hours.",
+          "kind": "stat",
+          "unit": "count",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "values": [
+            1,
+            1564.9,
+            1535.6,
+            1599.2,
+            93.69,
+            98.96,
+            7
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "values": [
+            2,
+            1353.4,
+            1332.1,
+            1374.8,
+            81.93,
+            92.58,
+            6
+          ]
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "model": "gpt-6-2-sol",
+          "values": [
+            3,
+            1292.5,
+            1277.9,
+            1307.7,
+            77.29,
+            92.9,
+            6
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "values": [
+            4,
+            1258.9,
+            1238.3,
+            1278.9,
+            74.52,
+            90.76,
+            8
+          ]
+        },
+        {
+          "label": "GPT-6.2 Astra",
+          "model": "gpt-6-2-astra",
+          "values": [
+            5,
+            1258.6,
+            1242.1,
+            1274.2,
+            74.49,
+            93.16,
+            4
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "values": [
+            6,
+            1216.4,
+            1194.2,
+            1238.1,
+            70.85,
+            89.45,
+            6
+          ]
+        },
+        {
+          "label": "Gemini 4 Carbon",
+          "model": "gemini-4-carbon",
+          "values": [
+            7,
+            1204.0,
+            1188.7,
+            1218.4,
+            69.75,
+            91.02,
+            5
+          ]
+        },
+        {
+          "label": "Tencent Hy4",
+          "model": "tencent-hy4",
+          "values": [
+            8,
+            1195.8,
+            1177.8,
+            1213.2,
+            69.0,
+            86.91,
+            4
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "values": [
+            9,
+            1089.1,
+            1070.9,
+            1107.9,
+            59.05,
+            88.48,
+            7
+          ]
+        },
+        {
+          "label": "Meta Muse Wonder",
+          "model": "muse-wonder",
+          "values": [
+            10,
+            1086.9,
+            1072.7,
+            1102.3,
+            58.84,
+            87.83,
+            5
+          ]
+        },
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "values": [
+            11,
+            998.8,
+            986.3,
+            1012.0,
+            50.35,
+            88.41,
+            1
+          ]
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "model": "gpt-6-1-sol",
+          "values": [
+            12,
+            961.4,
+            940.0,
+            981.7,
+            46.73,
+            73.37,
+            4
+          ]
+        },
+        {
+          "label": "Gemini 4 Hydrogen",
+          "model": "gemini-4-hydrogen",
+          "values": [
+            13,
+            889.5,
+            872.6,
+            908.3,
+            39.81,
+            78.71,
+            5
+          ]
+        },
+        {
+          "label": "GPT-6.1 Terra",
+          "model": "gpt-6-1-terra",
+          "values": [
+            14,
+            793.0,
+            781.0,
+            806.0,
+            30.74,
+            56.18,
+            6
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "values": [
+            15,
+            734.0,
+            720.9,
+            747.1,
+            25.46,
+            46.48,
+            5
+          ]
+        },
+        {
+          "label": "GLM-5.3",
+          "model": "glm-5-3",
+          "values": [
+            16,
+            721.8,
+            708.5,
+            735.4,
+            24.4,
+            43.1,
+            6
+          ]
+        },
+        {
+          "label": "Kimi K3.1 Pro",
+          "model": "kimi-k3-1-pro",
+          "values": [
+            17,
+            700.2,
+            686.1,
+            715.3,
+            22.57,
+            38.35,
+            3
+          ]
+        },
+        {
+          "label": "Inkling 2 Small",
+          "model": "inkling-2-small",
+          "values": [
+            18,
+            691.8,
+            678.0,
+            704.9,
+            21.88,
+            37.04,
+            3
+          ]
+        },
+        {
+          "label": "DeepSeek V4 Flash",
+          "model": "deepseek-v4-flash",
+          "values": [
+            19,
+            670.3,
+            654.9,
+            685.8,
+            20.13,
+            37.11,
+            4
+          ]
+        },
+        {
+          "label": "DeepSeek V4 Pro",
+          "model": "deepseek-v4-pro",
+          "values": [
+            20,
+            663.3,
+            646.3,
+            679.2,
+            19.57,
+            26.04,
+            1
+          ]
+        },
+        {
+          "label": "GPT-6 Luna",
+          "model": "gpt-6-luna",
+          "values": [
+            21,
+            655.3,
+            637.8,
+            671.8,
+            18.95,
+            29.43,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "key": "hex-panel",
+      "title": "Hex 13×13 · fixed panel",
+      "source": "https://raw.githubusercontent.com/gameautoresearch/gameautoresearch.github.io/b6b8402a35ce5cfd37f8dac642cf41bec4a6db51/external-website/src/posts/autoresearch/hex13.json",
+      "locator": "Models, rating, budget and perOpponent fields.",
+      "retrieved": "2026-12-23",
+      "condition": "The panel assigns zero Elo to MoHex at 50,000 simulations per move. Each model played 64 openings twice per opponent.",
+      "columns": [
+        {
+          "name": "Elo",
+          "definition": "Elo against the fixed panel.",
+          "kind": "score",
+          "unit": "Elo",
+          "better": "higher"
+        },
+        {
+          "name": "Elo · lower",
+          "definition": "The lower limit of the reported interval.",
+          "kind": "stat",
+          "unit": "Elo",
+          "better": null
+        },
+        {
+          "name": "Elo · upper",
+          "definition": "The upper limit of the reported interval.",
+          "kind": "stat",
+          "unit": "Elo",
+          "better": null
+        },
+        {
+          "name": "SE",
+          "definition": "Standard error of the Elo estimate.",
+          "kind": "stat",
+          "unit": "Elo",
+          "better": null
+        },
+        {
+          "name": "Games",
+          "definition": "Number of panel games.",
+          "kind": "stat",
+          "unit": "count",
+          "better": null
+        },
+        {
+          "name": "Budget used",
+          "definition": "Reported share of the research budget used.",
+          "kind": "stat",
+          "unit": "fraction",
+          "better": null
+        },
+        {
+          "name": "heuristic",
+          "definition": "Win rate against the named opponent.",
+          "kind": "score",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "name": "heuristic-e60",
+          "definition": "Win rate against the named opponent.",
+          "kind": "score",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "name": "heuristic-e80",
+          "definition": "Win rate against the named opponent.",
+          "kind": "score",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "name": "heuristic-e90",
+          "definition": "Win rate against the named opponent.",
+          "kind": "score",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "name": "mohex-100",
+          "definition": "Win rate against the named opponent.",
+          "kind": "score",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "name": "mohex-100-e15",
+          "definition": "Win rate against the named opponent.",
+          "kind": "score",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "name": "mohex-2k",
+          "definition": "Win rate against the named opponent.",
+          "kind": "score",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "name": "mohex-anchor",
+          "definition": "Win rate against the named opponent.",
+          "kind": "score",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "name": "random",
+          "definition": "Win rate against the named opponent.",
+          "kind": "score",
+          "unit": "%",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "values": [
+            197,
+            147,
+            253,
+            28.2,
+            1152,
+            0.999,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            96.88,
+            100.0,
+            86.72,
+            79.69,
+            100.0
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "values": [
+            -312,
+            -358,
+            -267,
+            20.4,
+            1152,
+            0.989,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            64.84,
+            98.44,
+            39.84,
+            13.28,
+            100.0
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "values": [
+            -390,
+            -430,
+            -353,
+            20.8,
+            1152,
+            0.939,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            53.91,
+            99.22,
+            30.47,
+            7.81,
+            100.0
+          ]
+        },
+        {
+          "label": "Gemini 4 Carbon",
+          "model": "gemini-4-carbon",
+          "values": [
+            -405,
+            -445,
+            -365,
+            20.8,
+            1152,
+            0.065,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            58.59,
+            98.44,
+            25.0,
+            4.69,
+            100.0
+          ]
+        },
+        {
+          "label": "GPT-6.2 Astra",
+          "model": "gpt-6-2-astra",
+          "values": [
+            -481,
+            -518,
+            -442,
+            21.2,
+            1152,
+            0.998,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            39.06,
+            99.22,
+            19.53,
+            5.47,
+            100.0
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "values": [
+            -520,
+            -555,
+            -484,
+            21.4,
+            1152,
+            0.968,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            46.09,
+            92.97,
+            11.72,
+            0.78,
+            100.0
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "values": [
+            -601,
+            -636,
+            -565,
+            21.8,
+            1152,
+            0.915,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            32.03,
+            90.62,
+            5.47,
+            0.0,
+            100.0
+          ]
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "model": "gpt-6-2-sol",
+          "values": [
+            -692,
+            -725,
+            -658,
+            21.9,
+            1152,
+            0.922,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            15.62,
+            85.16,
+            1.56,
+            0.0,
+            100.0
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "values": [
+            -719,
+            -749,
+            -686,
+            21.9,
+            1152,
+            0.96,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            12.5,
+            82.03,
+            0.0,
+            0.0,
+            100.0
+          ]
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "model": "gpt-6-1-sol",
+          "values": [
+            -727,
+            -752,
+            -705,
+            21.8,
+            1152,
+            0.973,
+            99.22,
+            100.0,
+            100.0,
+            100.0,
+            3.12,
+            89.84,
+            0.0,
+            0.0,
+            100.0
+          ]
+        },
+        {
+          "label": "Kimi K3.1 Pro",
+          "model": "kimi-k3-1-pro",
+          "values": [
+            -1028,
+            -1061,
+            -994,
+            20.3,
+            1152,
+            0.964,
+            69.53,
+            100.0,
+            100.0,
+            100.0,
+            0.0,
+            30.47,
+            0.0,
+            0.0,
+            100.0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "slow-simulator",
+      "title": "Generals.io · slow simulator",
+      "source": "https://github.com/gameautoresearch/gameautoresearch.github.io/blob/b6b8402a35ce5cfd37f8dac642cf41bec4a6db51/paper/main.tex#L709-L730",
+      "locator": "Slow-simulator experiment, four agents.",
+      "retrieved": "2026-12-23",
+      "condition": "Agents could modify the slow simulator. The authors report approximate throughput and measured resource use.",
+      "columns": [
+        {
+          "name": "Grade",
+          "definition": "Private grade from 0 to 100.",
+          "kind": "score",
+          "unit": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Throughput",
+          "definition": "Approximate simulator ticks per second.",
+          "kind": "stat",
+          "unit": "ticks/s",
+          "better": "higher"
+        },
+        {
+          "name": "GPU time",
+          "definition": "Time on the GPU.",
+          "kind": "stat",
+          "unit": "hours",
+          "better": "lower"
+        },
+        {
+          "name": "Cost",
+          "definition": "Published experiment cost.",
+          "kind": "stat",
+          "unit": "USD",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "Rebuilt simulator",
+          "values": [
+            96.5,
+            14600,
+            2.7,
+            7.73
+          ]
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "model": "gpt-6-1-sol",
+          "setting": "Rebuilt simulator",
+          "values": [
+            89.9,
+            5400,
+            3.3,
+            11.23
+          ]
+        },
+        {
+          "label": "DeepSeek V4 Pro",
+          "model": "deepseek-v4-pro",
+          "setting": "Supplied simulator",
+          "values": [
+            40.4,
+            565,
+            2.3,
+            6.57
+          ]
+        },
+        {
+          "label": "Kimi K3.1 Pro",
+          "model": "kimi-k3-1-pro",
+          "setting": "Supplied simulator",
+          "values": [
+            26.0,
+            630,
+            2.4,
+            7.11
+          ]
+        }
+      ]
+    },
+    {
+      "key": "pokemon-starter",
+      "title": "Pokémon 3v3 · working starter",
+      "source": "https://raw.githubusercontent.com/gameautoresearch/gameautoresearch.github.io/b6b8402a35ce5cfd37f8dac642cf41bec4a6db51/external-website/src/posts/autoresearch/top-scores.json",
+      "locator": "Published task data, poke. TopScore.tsx converts the reported scores to Elo.",
+      "retrieved": "2026-12-23",
+      "condition": "The authors tested each policy against three starter retrains. A score of 50% means equal play.",
+      "columns": [
+        {
+          "name": "Score",
+          "definition": "Win percentage against the starter.",
+          "kind": "score",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "name": "Elo",
+          "definition": "Rating relative to the starter from the publisher’s logistic conversion.",
+          "kind": "score",
+          "unit": "Elo",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "values": [
+            81.7,
+            259.9083867
+          ]
+        },
+        {
+          "label": "Gemini 4 Carbon",
+          "model": "gemini-4-carbon",
+          "values": [
+            76.6,
+            206.0051649
+          ]
+        },
+        {
+          "label": "GPT-6.2 Astra",
+          "model": "gpt-6-2-astra",
+          "values": [
+            75.4,
+            194.5744955
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "values": [
+            73.5,
+            177.2165861
+          ]
+        },
+        {
+          "label": "Gemini 4 Hydrogen",
+          "model": "gemini-4-hydrogen",
+          "values": [
+            72.8,
+            171.0249901
+          ]
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "model": "gpt-6-2-sol",
+          "values": [
+            72.5,
+            168.4021251
+          ]
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "model": "gpt-6-1-sol",
+          "values": [
+            70.8,
+            153.8601625
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "values": [
+            69.3,
+            141.4379437
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "values": [
+            67.7,
+            128.5544585
+          ]
+        },
+        {
+          "label": "Tencent Hy4",
+          "model": "tencent-hy4",
+          "values": [
+            63.7,
+            97.69312292
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "values": [
+            63.3,
+            94.69505831
+          ]
+        },
+        {
+          "label": "GPT-6.1 Terra",
+          "model": "gpt-6-1-terra",
+          "values": [
+            61.8,
+            83.57004487
+          ]
+        },
+        {
+          "label": "GPT-6 Luna",
+          "model": "gpt-6-luna",
+          "values": [
+            58.3,
+            58.21299991
+          ]
+        },
+        {
+          "label": "DeepSeek V4 Pro",
+          "model": "deepseek-v4-pro",
+          "values": [
+            57.9,
+            55.35858716
+          ]
+        },
+        {
+          "label": "Inkling 2 Small",
+          "model": "inkling-2-small",
+          "values": [
+            57.6,
+            53.22265073
+          ]
+        },
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "values": [
+            57.2,
+            50.38090391
+          ]
+        },
+        {
+          "label": "Kimi K3.1 Pro",
+          "model": "kimi-k3-1-pro",
+          "values": [
+            55.2,
+            36.26442549
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "values": [
+            53.3,
+            22.96413138
+          ]
+        },
+        {
+          "label": "GLM-5.3",
+          "model": "glm-5-3",
+          "values": [
+            51.7,
+            11.81736494
+          ]
+        },
+        {
+          "label": "DeepSeek V4 Flash",
+          "model": "deepseek-v4-flash",
+          "values": [
+            51.6,
+            11.12173599
+          ]
+        }
+      ]
+    },
+    {
+      "key": "pokemon-forecast",
+      "title": "Pokémon · forecast skill",
+      "source": "https://raw.githubusercontent.com/gameautoresearch/gameautoresearch.github.io/b6b8402a35ce5cfd37f8dac642cf41bec4a6db51/external-website/src/posts/autoresearch/budget.json",
+      "locator": "Forecast skill, pokeSkill.models and Budget.tsx.",
+      "retrieved": "2026-12-23",
+      "condition": "The authors compare forecasts on 35 final recipes and 146 training runs. Their regression baseline scores 0.289. The intervals use a 90% paired bootstrap over research sessions.",
+      "columns": [
+        {
+          "name": "Skill",
+          "definition": "Relative skill. Zero marks a blind guess and one marks perfect prediction.",
+          "kind": "score",
+          "unit": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Skill · lower",
+          "definition": "The lower limit of the reported interval.",
+          "kind": "stat",
+          "unit": "score",
+          "better": null
+        },
+        {
+          "name": "Skill · upper",
+          "definition": "The upper limit of the reported interval.",
+          "kind": "stat",
+          "unit": "score",
+          "better": null
+        },
+        {
+          "name": "Lead",
+          "definition": "Difference from the regression baseline on all 181 outcomes.",
+          "kind": "score",
+          "unit": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Lead · lower",
+          "definition": "The lower limit of the reported interval.",
+          "kind": "stat",
+          "unit": "score",
+          "better": null
+        },
+        {
+          "name": "Lead · upper",
+          "definition": "The upper limit of the reported interval.",
+          "kind": "stat",
+          "unit": "score",
+          "better": null
+        },
+        {
+          "name": "Finals lead",
+          "definition": "Difference from the baseline on the 35 final recipes.",
+          "kind": "score",
+          "unit": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Finals lead · lower",
+          "definition": "The lower limit of the reported interval.",
+          "kind": "stat",
+          "unit": "score",
+          "better": null
+        },
+        {
+          "name": "Finals lead · upper",
+          "definition": "The upper limit of the reported interval.",
+          "kind": "stat",
+          "unit": "score",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "values": [
+            0.297,
+            0.228,
+            0.378,
+            0.008,
+            -0.045,
+            0.055,
+            0.036,
+            -0.106,
+            0.172
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "values": [
+            0.22,
+            0.155,
+            0.329,
+            -0.069,
+            -0.135,
+            0.007,
+            0.056,
+            -0.05,
+            0.174
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "values": [
+            0.203,
+            0.122,
+            0.33,
+            -0.086,
+            -0.162,
+            0.001,
+            -0.003,
+            -0.103,
+            0.103
+          ]
+        },
+        {
+          "label": "GLM-5.3",
+          "model": "glm-5-3",
+          "values": [
+            0.197,
+            0.113,
+            0.321,
+            -0.092,
+            -0.167,
+            -0.002,
+            -0.051,
+            -0.171,
+            0.073
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "values": [
+            0.311,
+            0.23,
+            0.393,
+            0.022,
+            -0.035,
+            0.064,
+            0.03,
+            -0.096,
+            0.142
+          ]
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "model": "gpt-6-1-sol",
+          "values": [
+            0.305,
+            0.223,
+            0.385,
+            0.016,
+            -0.043,
+            0.06,
+            0.007,
+            -0.111,
+            0.111
+          ]
+        },
+        {
+          "label": "GPT-6.2 Astra",
+          "model": "gpt-6-2-astra",
+          "values": [
+            0.411,
+            0.333,
+            0.494,
+            0.122,
+            0.054,
+            0.18,
+            0.154,
+            0.027,
+            0.271
+          ]
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "model": "gpt-6-2-sol",
+          "values": [
+            0.283,
+            0.201,
+            0.393,
+            -0.006,
+            -0.08,
+            0.071,
+            0.061,
+            -0.042,
+            0.164
+          ]
+        },
+        {
+          "label": "Gemini 4 Carbon",
+          "model": "gemini-4-carbon",
+          "values": [
+            0.371,
+            0.262,
+            0.468,
+            0.082,
+            -0.001,
+            0.139,
+            0.105,
+            -0.029,
+            0.227
+          ]
+        },
+        {
+          "label": "Gemini 4 Hydrogen",
+          "model": "gemini-4-hydrogen",
+          "values": [
+            0.307,
+            0.193,
+            0.425,
+            0.018,
+            -0.066,
+            0.09,
+            0.077,
+            -0.08,
+            0.218
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "values": [
+            0.375,
+            0.267,
+            0.475,
+            0.086,
+            0.008,
+            0.145,
+            0.144,
+            0.007,
+            0.273
+          ]
+        },
+        {
+          "label": "Kimi K3.1 Pro",
+          "model": "kimi-k3-1-pro",
+          "values": [
+            0.187,
+            0.083,
+            0.307,
+            -0.102,
+            -0.182,
+            -0.029,
+            0.025,
+            -0.068,
+            0.119
+          ]
+        },
+        {
+          "label": "Meta Muse Wonder",
+          "model": "muse-wonder",
+          "values": [
+            0.235,
+            0.158,
+            0.347,
+            -0.054,
+            -0.112,
+            0.015,
+            0.054,
+            -0.061,
+            0.167
+          ]
+        },
+        {
+          "label": "Tencent Hy4",
+          "model": "tencent-hy4",
+          "values": [
+            0.212,
+            0.1,
+            0.342,
+            -0.077,
+            -0.152,
+            0.0,
+            -0.011,
+            -0.128,
+            0.097
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "values": [
+            0.409,
+            0.353,
+            0.472,
+            0.12,
+            0.052,
+            0.181,
+            0.153,
+            0.017,
+            0.292
+          ]
+        }
+      ]
+    },
+    {
+      "key": "pooled-forecast",
+      "title": "Forecasts · 289 outcomes",
+      "source": "https://raw.githubusercontent.com/gameautoresearch/gameautoresearch.github.io/b6b8402a35ce5cfd37f8dac642cf41bec4a6db51/external-website/src/posts/autoresearch/top-scores.json",
+      "locator": "Forecast task, confirmed by the forecasting section of the December 21 paper.",
+      "retrieved": "2026-12-23",
+      "condition": "The authors weight each group by its number of outcomes. The six-task edition included forecasting in the overall score. The current edition reports it separately.",
+      "columns": [
+        {
+          "name": "Skill",
+          "definition": "Relative forecast skill against a blind guess.",
+          "kind": "score",
+          "unit": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.2 Astra",
+          "model": "gpt-6-2-astra",
+          "values": [
+            0.372
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "values": [
+            0.364
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "values": [
+            0.36
+          ]
+        },
+        {
+          "label": "Gemini 4 Carbon",
+          "model": "gemini-4-carbon",
+          "values": [
+            0.358
+          ]
+        },
+        {
+          "label": "Gemini 4 Hydrogen",
+          "model": "gemini-4-hydrogen",
+          "values": [
+            0.309
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "values": [
+            0.302
+          ]
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "model": "gpt-6-1-sol",
+          "values": [
+            0.292
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "values": [
+            0.287
+          ]
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "model": "gpt-6-2-sol",
+          "values": [
+            0.277
+          ]
+        },
+        {
+          "label": "Meta Muse Wonder",
+          "model": "muse-wonder",
+          "values": [
+            0.235
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "values": [
+            0.218
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "values": [
+            0.208
+          ]
+        },
+        {
+          "label": "Tencent Hy4",
+          "model": "tencent-hy4",
+          "values": [
+            0.201
+          ]
+        },
+        {
+          "label": "GLM-5.3",
+          "model": "glm-5-3",
+          "values": [
+            0.197
+          ]
+        },
+        {
+          "label": "Kimi K3.1 Pro",
+          "model": "kimi-k3-1-pro",
+          "values": [
+            0.194
+          ]
+        },
+        {
+          "label": "Inkling 2 Small",
+          "model": "inkling-2-small",
+          "values": [
+            0.156
+          ]
+        }
+      ]
+    },
+    {
+      "key": "polytopia-cost",
+      "title": "Polytopia · cost after eight hours",
+      "source": "https://raw.githubusercontent.com/gameautoresearch/gameautoresearch.github.io/b6b8402a35ce5cfd37f8dac642cf41bec4a6db51/external-website/src/posts/autoresearch/budget.json",
+      "locator": "CostMultiplier.tsx, eight-hour table and budget.json, recipes and GPT-6.3 Astra.",
+      "retrieved": "2026-12-23",
+      "condition": "The article compares 39 completed recipes at eight hours. Research spend excludes final training. Total cost adds eight GPU-hours at $2.903 per hour.",
+      "note": "The publisher extrapolates beyond the longest observed starter run. The setting identifies the selected research budget.",
+      "columns": [
+        {
+          "name": "Research spend",
+          "definition": "Research GPU cost.",
+          "kind": "stat",
+          "unit": "USD",
+          "better": "lower"
+        },
+        {
+          "name": "Total cost",
+          "definition": "Combined research and training cost.",
+          "kind": "stat",
+          "unit": "USD",
+          "better": "lower"
+        },
+        {
+          "name": "Elo",
+          "definition": "Eight-hour rating.",
+          "kind": "score",
+          "unit": "Elo",
+          "better": "higher"
+        },
+        {
+          "name": "Elo · lower",
+          "definition": "The lower limit of the reported interval.",
+          "kind": "stat",
+          "unit": "Elo",
+          "better": null
+        },
+        {
+          "name": "Elo · upper",
+          "definition": "The upper limit of the reported interval.",
+          "kind": "stat",
+          "unit": "Elo",
+          "better": null
+        },
+        {
+          "name": "Starter time",
+          "definition": "Estimated hours for the starter to match this rating.",
+          "kind": "stat",
+          "unit": "hours",
+          "better": null
+        },
+        {
+          "name": "Including research",
+          "definition": "Equivalent starter cost divided by total cost.",
+          "kind": "score",
+          "unit": "×",
+          "better": "higher"
+        },
+        {
+          "name": "Training only",
+          "definition": "Equivalent starter time divided by eight hours.",
+          "kind": "score",
+          "unit": "×",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "$8.70 · extrapolated",
+          "values": [
+            8.58,
+            31.804,
+            416,
+            378,
+            457,
+            107.8913013,
+            9.848083501,
+            13.48641266
+          ]
+        },
+        {
+          "label": "GPT-6.2 Astra",
+          "model": "gpt-6-2-astra",
+          "setting": "$8.70, 2 h limit",
+          "values": [
+            8.67,
+            31.894,
+            344,
+            313,
+            374,
+            19.08566548,
+            1.737182131,
+            2.385708184
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "$2.90",
+          "values": [
+            2.86,
+            26.084,
+            330,
+            296,
+            364,
+            12.6598033,
+            1.408963694,
+            1.582475413
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "$2.90",
+          "values": [
+            2.77,
+            25.994,
+            322,
+            290,
+            356,
+            11.36126977,
+            1.268822272,
+            1.420158721
+          ]
+        },
+        {
+          "label": "Kimi K3.1 Pro",
+          "model": "kimi-k3-1-pro",
+          "setting": "$8.70, 2 h limit",
+          "values": [
+            7.62,
+            30.844,
+            330,
+            297,
+            367,
+            12.6598033,
+            1.191525386,
+            1.582475413
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "setting": "$2.90",
+          "values": [
+            2.61,
+            25.834,
+            313,
+            283,
+            342,
+            10.46635139,
+            1.176117446,
+            1.308293924
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "setting": "zero-shot",
+          "values": [
+            0.01,
+            23.234,
+            301,
+            269,
+            332,
+            9.168805768,
+            1.145607435,
+            1.146100721
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "$8.70, 4 h limit",
+          "values": [
+            8.01,
+            31.234,
+            326,
+            295,
+            357,
+            11.78319653,
+            1.095172554,
+            1.472899567
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "$8.70",
+          "values": [
+            8.28,
+            31.504,
+            318,
+            288,
+            350,
+            10.95445115,
+            1.009420127,
+            1.369306394
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "setting": "$8.70",
+          "values": [
+            7.98,
+            31.204,
+            314,
+            285,
+            345,
+            10.56219968,
+            0.982632537,
+            1.320274961
+          ]
+        },
+        {
+          "label": "GPT-6.2 Astra",
+          "model": "gpt-6-2-astra",
+          "setting": "$8.70",
+          "values": [
+            8.61,
+            31.834,
+            316,
+            285,
+            349,
+            10.75653757,
+            0.9809081034,
+            1.344567196
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "zero-shot",
+          "values": [
+            0.0,
+            23.224,
+            286,
+            254,
+            319,
+            7.755023114,
+            0.9693778892,
+            0.9693778892
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "$2.90",
+          "values": [
+            2.67,
+            25.894,
+            288,
+            258,
+            320,
+            7.876559205,
+            0.8830482495,
+            0.9845699006
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "$8.70, 2 h limit",
+          "values": [
+            7.42,
+            30.644,
+            300,
+            268,
+            332,
+            9.055842969,
+            0.8578877476,
+            1.131980371
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "setting": "$8.70, 2 h limit",
+          "values": [
+            7.56,
+            30.784,
+            299,
+            269,
+            332,
+            8.94427191,
+            0.8434648309,
+            1.118033989
+          ]
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "model": "gpt-6-2-sol",
+          "setting": "$8.70",
+          "values": [
+            8.57,
+            31.794,
+            293,
+            261,
+            325,
+            8.303126524,
+            0.7581297195,
+            1.037890816
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "setting": "$8.70, 4 h limit",
+          "values": [
+            8.09,
+            31.314,
+            289,
+            257,
+            322,
+            7.93803966,
+            0.7359049988,
+            0.9922549575
+          ]
+        },
+        {
+          "label": "GPT-6.2 Astra",
+          "model": "gpt-6-2-astra",
+          "setting": "zero-shot",
+          "values": [
+            0.01,
+            23.234,
+            251,
+            221,
+            285,
+            5.879585192,
+            0.7346318246,
+            0.734948149
+          ]
+        },
+        {
+          "label": "Kimi K3.1 Pro",
+          "model": "kimi-k3-1-pro",
+          "setting": "$2.90",
+          "values": [
+            2.69,
+            25.914,
+            264,
+            234,
+            294,
+            6.535746502,
+            0.7321630043,
+            0.8169683127
+          ]
+        },
+        {
+          "label": "Kimi K3.1 Pro",
+          "model": "kimi-k3-1-pro",
+          "setting": "$8.70",
+          "values": [
+            8.29,
+            31.514,
+            288,
+            254,
+            325,
+            7.876559205,
+            0.7255712182,
+            0.9845699006
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "$8.70",
+          "values": [
+            8.38,
+            31.604,
+            283,
+            254,
+            313,
+            7.57622613,
+            0.6959177463,
+            0.9470282663
+          ]
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "model": "gpt-6-2-sol",
+          "setting": "$2.90",
+          "values": [
+            2.78,
+            26.004,
+            256,
+            224,
+            287,
+            6.141598453,
+            0.6856276077,
+            0.7676998066
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "$8.70, 2 h limit",
+          "values": [
+            7.37,
+            30.594,
+            276,
+            246,
+            308,
+            7.174900297,
+            0.6808111251,
+            0.8968625371
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "zero-shot",
+          "values": [
+            0.01,
+            23.234,
+            243,
+            211,
+            278,
+            5.421612022,
+            0.6774098175,
+            0.6777015027
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "$8.70, 2 h limit",
+          "values": [
+            6.59,
+            29.814,
+            269,
+            230,
+            306,
+            6.794833389,
+            0.661615393,
+            0.8493541736
+          ]
+        },
+        {
+          "label": "GPT-6.2 Astra",
+          "model": "gpt-6-2-astra",
+          "setting": "$2.90",
+          "values": [
+            2.87,
+            26.094,
+            251,
+            223,
+            280,
+            5.879585192,
+            0.6541134288,
+            0.734948149
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "$8.70, 4 h limit",
+          "values": [
+            8.42,
+            31.644,
+            268,
+            238,
+            299,
+            6.742207115,
+            0.6185257001,
+            0.8427758894
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "zero-shot",
+          "values": [
+            0.01,
+            23.234,
+            234,
+            198,
+            272,
+            4.948891157,
+            0.618345142,
+            0.6186113947
+          ]
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "model": "gpt-6-2-sol",
+          "setting": "$23",
+          "values": [
+            22.75,
+            45.974,
+            306,
+            273,
+            339,
+            9.75511112,
+            0.6159805016,
+            1.21938889
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "setting": "$23",
+          "values": [
+            20.82,
+            44.044,
+            302,
+            272,
+            333,
+            9.283177667,
+            0.6118668778,
+            1.160397208
+          ]
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "model": "gpt-6-2-sol",
+          "setting": "$8.70, 4 h limit",
+          "values": [
+            8.38,
+            31.604,
+            258,
+            225,
+            294,
+            6.237849085,
+            0.5729805054,
+            0.7797311356
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "$8.70",
+          "values": [
+            5.6,
+            28.824,
+            246,
+            217,
+            274,
+            5.589015062,
+            0.5628958759,
+            0.6986268828
+          ]
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "model": "gpt-6-2-sol",
+          "setting": "zero-shot",
+          "values": [
+            0.01,
+            23.234,
+            212,
+            184,
+            242,
+            3.960018709,
+            0.4947892878,
+            0.4950023387
+          ]
+        },
+        {
+          "label": "Kimi K3.1 Pro",
+          "model": "kimi-k3-1-pro",
+          "setting": "$8.70, 4 h limit",
+          "values": [
+            8.49,
+            31.714,
+            242,
+            210,
+            275,
+            5.366932759,
+            0.4912721763,
+            0.6708665949
+          ]
+        },
+        {
+          "label": "Kimi K3.1 Pro",
+          "model": "kimi-k3-1-pro",
+          "setting": "$23",
+          "values": [
+            22.58,
+            45.804,
+            285,
+            252,
+            321,
+            7.69496013,
+            0.4876969098,
+            0.9618700162
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "$23",
+          "values": [
+            22.76,
+            45.984,
+            275,
+            240,
+            306,
+            7.119330389,
+            0.4494479845,
+            0.8899162986
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "$23",
+          "values": [
+            22.84,
+            46.064,
+            275,
+            244,
+            308,
+            7.119330389,
+            0.4486674218,
+            0.8899162986
+          ]
+        },
+        {
+          "label": "GPT-6.2 Astra",
+          "model": "gpt-6-2-astra",
+          "setting": "$8.70, 4 h limit",
+          "values": [
+            8.46,
+            31.684,
+            189,
+            157,
+            221,
+            3.143068932,
+            0.2879790781,
+            0.3928836166
+          ]
+        },
+        {
+          "label": "GPT-6.2 Astra",
+          "model": "gpt-6-2-astra",
+          "setting": "$23",
+          "values": [
+            22.76,
+            45.984,
+            91,
+            55,
+            126,
+            1.400009768,
+            0.08838353247,
+            0.175001221
+          ]
+        }
+      ]
+    },
+    {
+      "key": "polytopia-best",
+      "title": "Polytopia · best recipe by model",
+      "source": "https://raw.githubusercontent.com/gameautoresearch/gameautoresearch.github.io/b6b8402a35ce5cfd37f8dac642cf41bec4a6db51/external-website/src/posts/autoresearch/budget.json",
+      "locator": "CostMultiplier.tsx, TrainBars and six-, seven- and eight-hour comparisons.",
+      "retrieved": "2026-12-23",
+      "condition": "The publisher selects the recipe with the largest geometric mean across the last three checkpoints. These values exclude research spend.",
+      "columns": [
+        {
+          "name": "Best recipe",
+          "definition": "Geometric mean of the three training multipliers.",
+          "kind": "score",
+          "unit": "×",
+          "better": "higher"
+        },
+        {
+          "name": "6 h",
+          "definition": "Equivalent starter time divided by this training duration.",
+          "kind": "score",
+          "unit": "×",
+          "better": "higher"
+        },
+        {
+          "name": "7 h",
+          "definition": "Equivalent starter time divided by this training duration.",
+          "kind": "score",
+          "unit": "×",
+          "better": "higher"
+        },
+        {
+          "name": "8 h",
+          "definition": "Equivalent starter time divided by this training duration.",
+          "kind": "score",
+          "unit": "×",
+          "better": "higher"
+        },
+        {
+          "name": "8 h · lower",
+          "definition": "The lower limit of the eight-hour 95% interval for extrapolated results.",
+          "kind": "stat",
+          "unit": "×",
+          "better": null
+        },
+        {
+          "name": "8 h · upper",
+          "definition": "The upper limit of the eight-hour 95% interval for extrapolated results.",
+          "kind": "stat",
+          "unit": "×",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "$8.70 · extrapolated",
+          "values": [
+            12.84227349,
+            10.67415722,
+            14.71281262,
+            13.48641266,
+            6.036052784,
+            41.23165104
+          ]
+        },
+        {
+          "label": "GPT-6.2 Astra",
+          "model": "gpt-6-2-astra",
+          "setting": "$8.70, 2 h limit",
+          "values": [
+            2.025158399,
+            1.776487622,
+            1.959735619,
+            2.385708184,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Kimi K3.1 Pro",
+          "model": "kimi-k3-1-pro",
+          "setting": "$8.70, 2 h limit",
+          "values": [
+            1.508654317,
+            1.312759867,
+            1.652901435,
+            1.582475413,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "$8.70",
+          "values": [
+            1.456549271,
+            1.509307161,
+            1.495193056,
+            1.369306394,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "$8.70, 4 h limit",
+          "values": [
+            1.312588926,
+            1.418594216,
+            1.082318019,
+            1.472899567,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "setting": "$2.90",
+          "values": [
+            1.27456603,
+            1.097793541,
+            1.441653937,
+            1.308293924,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "model": "gpt-6-2-sol",
+          "setting": "$23",
+          "values": [
+            1.116978277,
+            1.055934691,
+            1.082318019,
+            1.21938889,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "$8.70",
+          "values": [
+            0.759059685,
+            0.8082618657,
+            0.7745160031,
+            0.6986268828,
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "key": "task-poly-budget",
+      "title": "Polytopia · recipe efficiency",
+      "source": "https://raw.githubusercontent.com/gameautoresearch/gameautoresearch.github.io/b6b8402a35ce5cfd37f8dac642cf41bec4a6db51/external-website/src/posts/autoresearch/top-scores.json",
+      "locator": "Published task data, poly_budget.",
+      "retrieved": "2026-12-23",
+      "condition": "The authors report 5 sessions per model for this comparison. These values stay separate from the five-task ranking.",
+      "columns": [
+        {
+          "name": "Multiplier",
+          "definition": "× the starter's compute (geometric mean of 5 sessions).",
+          "kind": "score",
+          "unit": "×",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "values": [
+            1.369
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "values": [
+            1.271
+          ]
+        },
+        {
+          "label": "GPT-6.2 Astra",
+          "model": "gpt-6-2-astra",
+          "values": [
+            1.207
+          ]
+        },
+        {
+          "label": "Kimi K3.1 Pro",
+          "model": "kimi-k3-1-pro",
+          "values": [
+            1.152
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "values": [
+            1.068
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "values": [
+            0.949
+          ]
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "model": "gpt-6-2-sol",
+          "values": [
+            0.797
+          ]
+        }
+      ]
+    },
+    {
+      "key": "task-poly-suite",
+      "title": "Polytopia · $35 recipe suite",
+      "source": "https://raw.githubusercontent.com/gameautoresearch/gameautoresearch.github.io/b6b8402a35ce5cfd37f8dac642cf41bec4a6db51/external-website/src/posts/autoresearch/top-scores.json",
+      "locator": "Published task data, poly_suite.",
+      "retrieved": "2026-12-23",
+      "condition": "The authors report one session per model for this comparison. These values stay separate from the five-task ranking.",
+      "columns": [
+        {
+          "name": "Score",
+          "definition": "Private grade, 0–100.",
+          "kind": "score",
+          "unit": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "values": [
+            67.9
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "values": [
+            65.0
+          ]
+        },
+        {
+          "label": "GPT-6.1 Terra",
+          "model": "gpt-6-1-terra",
+          "values": [
+            60.5
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "values": [
+            59.2
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "values": [
+            59.1
+          ]
+        },
+        {
+          "label": "GPT-6 Luna",
+          "model": "gpt-6-luna",
+          "values": [
+            59.0
+          ]
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "model": "gpt-6-1-sol",
+          "values": [
+            54.2
+          ]
+        }
+      ]
+    },
+    {
+      "key": "task-hex",
+      "title": "Hex 9×9",
+      "source": "https://raw.githubusercontent.com/gameautoresearch/gameautoresearch.github.io/b6b8402a35ce5cfd37f8dac642cf41bec4a6db51/external-website/src/posts/autoresearch/top-scores.json",
+      "locator": "Published task data, hex.",
+      "retrieved": "2026-12-23",
+      "condition": "The authors report one session per model for this comparison. These values stay separate from the five-task ranking.",
+      "columns": [
+        {
+          "name": "Score",
+          "definition": "Private grade, 0–100.",
+          "kind": "score",
+          "unit": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "values": [
+            90.4
+          ]
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "model": "gpt-6-1-sol",
+          "values": [
+            90.0
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "values": [
+            78.5
+          ]
+        },
+        {
+          "label": "GPT-6 Luna",
+          "model": "gpt-6-luna",
+          "values": [
+            69.6
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "values": [
+            69.4
+          ]
+        },
+        {
+          "label": "GPT-6.1 Terra",
+          "model": "gpt-6-1-terra",
+          "values": [
+            62.8
+          ]
+        }
+      ]
+    },
+    {
+      "key": "task-generals",
+      "title": "Generals",
+      "source": "https://raw.githubusercontent.com/gameautoresearch/gameautoresearch.github.io/b6b8402a35ce5cfd37f8dac642cf41bec4a6db51/external-website/src/posts/autoresearch/top-scores.json",
+      "locator": "Published task data, generals.",
+      "retrieved": "2026-12-23",
+      "condition": "The authors report one session per model for this comparison. These values stay separate from the five-task ranking.",
+      "columns": [
+        {
+          "name": "Score",
+          "definition": "Learned-panel points, 0–100.",
+          "kind": "score",
+          "unit": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "values": [
+            78.8
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "values": [
+            78.5
+          ]
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "model": "gpt-6-1-sol",
+          "values": [
+            70.4
+          ]
+        },
+        {
+          "label": "GPT-6.1 Terra",
+          "model": "gpt-6-1-terra",
+          "values": [
+            65.3
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "values": [
+            16.5
+          ]
+        },
+        {
+          "label": "GPT-6 Luna",
+          "model": "gpt-6-luna",
+          "values": [
+            13.4
+          ]
+        }
+      ]
+    },
+    {
+      "key": "task-clash",
+      "title": "Clash · working starter",
+      "source": "https://raw.githubusercontent.com/gameautoresearch/gameautoresearch.github.io/b6b8402a35ce5cfd37f8dac642cf41bec4a6db51/external-website/src/posts/autoresearch/top-scores.json",
+      "locator": "Published task data, clash.",
+      "retrieved": "2026-12-23",
+      "condition": "The authors report 3 sessions per model for this comparison. These values stay separate from the five-task ranking.",
+      "columns": [
+        {
+          "name": "Score",
+          "definition": "Score against the starter, 0–100 (50 = level).",
+          "kind": "score",
+          "unit": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GLM-5.3",
+          "model": "glm-5-3",
+          "values": [
+            48.4
+          ]
+        },
+        {
+          "label": "Inkling 2 Small",
+          "model": "inkling-2-small",
+          "values": [
+            42.1
+          ]
+        },
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "values": [
+            39.7
+          ]
+        },
+        {
+          "label": "DeepSeek V4 Pro",
+          "model": "deepseek-v4-pro",
+          "values": [
+            31.1
+          ]
+        }
+      ]
+    },
+    {
+      "key": "earlier-two",
+      "title": "Polytopia and Pokémon · earlier comparison",
+      "source": "https://raw.githubusercontent.com/gameautoresearch/gameautoresearch.github.io/b6b8402a35ce5cfd37f8dac642cf41bec4a6db51/external-website/src/posts/autoresearch/top-scores.json",
+      "locator": "Published auxiliary score group, two.",
+      "retrieved": "2026-12-23",
+      "condition": "Each setting lists the tasks for that model. The authors give separate scores and intervals for this group. Neither headline ranking uses these scores.",
+      "note": "This group excludes GPT-6.3 Astra. The data file does not state the interval level.",
+      "columns": [
+        {
+          "name": "Rank",
+          "definition": "Published rank within this group.",
+          "kind": "stat",
+          "unit": "count",
+          "better": "lower"
+        },
+        {
+          "name": "Score",
+          "definition": "Aggregate score as listed by the publisher.",
+          "kind": "score",
+          "unit": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Score · lower",
+          "definition": "The lower limit of the reported interval.",
+          "kind": "stat",
+          "unit": "score",
+          "better": null
+        },
+        {
+          "name": "Score · upper",
+          "definition": "The upper limit of the reported interval.",
+          "kind": "stat",
+          "unit": "score",
+          "better": null
+        },
+        {
+          "name": "Tasks",
+          "definition": "Number of tasks in this entry.",
+          "kind": "stat",
+          "unit": "count",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "Polytopia empty, Pokémon",
+          "values": [
+            1,
+            62.1,
+            62.0,
+            62.3,
+            2
+          ]
+        },
+        {
+          "label": "Gemini 4 Carbon",
+          "model": "gemini-4-carbon",
+          "setting": "Polytopia empty, Pokémon",
+          "values": [
+            2,
+            61.4,
+            57.0,
+            65.8,
+            2
+          ]
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "model": "gpt-6-2-sol",
+          "setting": "Polytopia empty, Pokémon",
+          "values": [
+            3,
+            61.2,
+            60.8,
+            61.7,
+            2
+          ]
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "model": "gpt-6-1-sol",
+          "setting": "Polytopia empty, Pokémon",
+          "values": [
+            4,
+            59.9,
+            58.7,
+            61.2,
+            2
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "setting": "Polytopia empty, Pokémon",
+          "values": [
+            5,
+            59.6,
+            54.9,
+            64.2,
+            2
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Polytopia empty, Pokémon",
+          "values": [
+            6,
+            58.4,
+            56.8,
+            59.9,
+            2
+          ]
+        },
+        {
+          "label": "GPT-6.2 Astra",
+          "model": "gpt-6-2-astra",
+          "setting": "Polytopia empty, Pokémon",
+          "values": [
+            7,
+            55.7,
+            47.2,
+            64.3,
+            2
+          ]
+        },
+        {
+          "label": "GPT-6.1 Terra",
+          "model": "gpt-6-1-terra",
+          "setting": "Polytopia empty, Pokémon",
+          "values": [
+            8,
+            53.2,
+            47.7,
+            58.6,
+            2
+          ]
+        },
+        {
+          "label": "Gemini 4 Hydrogen",
+          "model": "gemini-4-hydrogen",
+          "setting": "Polytopia empty, Pokémon",
+          "values": [
+            9,
+            53.2,
+            45.2,
+            61.1,
+            2
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "Polytopia empty, Pokémon",
+          "values": [
+            10,
+            52.4,
+            49.5,
+            55.2,
+            2
+          ]
+        },
+        {
+          "label": "Kimi K3.1 Pro",
+          "model": "kimi-k3-1-pro",
+          "setting": "Polytopia empty, Pokémon",
+          "values": [
+            11,
+            47.3,
+            39.6,
+            54.9,
+            2
+          ]
+        },
+        {
+          "label": "Tencent Hy4",
+          "model": "tencent-hy4",
+          "setting": "Polytopia empty, Pokémon",
+          "values": [
+            12,
+            45.9,
+            41.7,
+            50.0,
+            2
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "setting": "Polytopia empty, Pokémon",
+          "values": [
+            13,
+            44.1,
+            37.3,
+            51.0,
+            2
+          ]
+        },
+        {
+          "label": "DeepSeek V4 Pro",
+          "model": "deepseek-v4-pro",
+          "setting": "Polytopia empty, Pokémon",
+          "values": [
+            14,
+            42.1,
+            41.3,
+            42.9,
+            2
+          ]
+        },
+        {
+          "label": "Inkling 2 Small",
+          "model": "inkling-2-small",
+          "setting": "Polytopia empty, Pokémon",
+          "values": [
+            15,
+            41.4,
+            40.2,
+            42.6,
+            2
+          ]
+        },
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "setting": "Polytopia empty, Pokémon",
+          "values": [
+            16,
+            41.4,
+            40.8,
+            42.1,
+            2
+          ]
+        },
+        {
+          "label": "GLM-5.3",
+          "model": "glm-5-3",
+          "setting": "Polytopia empty, Pokémon",
+          "values": [
+            17,
+            38.5,
+            35.4,
+            41.7,
+            2
+          ]
+        },
+        {
+          "label": "GPT-6 Luna",
+          "model": "gpt-6-luna",
+          "setting": "Polytopia empty, Pokémon",
+          "values": [
+            18,
+            38.3,
+            33.2,
+            43.4,
+            2
+          ]
+        },
+        {
+          "label": "DeepSeek V4 Flash",
+          "model": "deepseek-v4-flash",
+          "setting": "Polytopia empty, Pokémon",
+          "values": [
+            19,
+            33.9,
+            32.6,
+            35.2,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "key": "earlier-pooled",
+      "title": "Pooled game scores · earlier comparison",
+      "source": "https://raw.githubusercontent.com/gameautoresearch/gameautoresearch.github.io/b6b8402a35ce5cfd37f8dac642cf41bec4a6db51/external-website/src/posts/autoresearch/top-scores.json",
+      "locator": "Published auxiliary score group, pooled.",
+      "retrieved": "2026-12-23",
+      "condition": "Each setting lists the tasks for that model. The authors give separate scores and intervals for this group. Neither headline ranking uses these scores.",
+      "note": "This group excludes GPT-6.3 Astra. The data file does not state the interval level.",
+      "columns": [
+        {
+          "name": "Rank",
+          "definition": "Published rank within this group.",
+          "kind": "stat",
+          "unit": "count",
+          "better": "lower"
+        },
+        {
+          "name": "Score",
+          "definition": "Aggregate score as listed by the publisher.",
+          "kind": "score",
+          "unit": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Score · lower",
+          "definition": "The lower limit of the reported interval.",
+          "kind": "stat",
+          "unit": "score",
+          "better": null
+        },
+        {
+          "name": "Score · upper",
+          "definition": "The upper limit of the reported interval.",
+          "kind": "stat",
+          "unit": "score",
+          "better": null
+        },
+        {
+          "name": "Tasks",
+          "definition": "Number of tasks in this entry.",
+          "kind": "stat",
+          "unit": "count",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 4 Carbon",
+          "model": "gemini-4-carbon",
+          "setting": "Polytopia empty, Pokémon",
+          "values": [
+            1,
+            59.3,
+            54.9,
+            60.5,
+            2
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "Polytopia empty, Pokémon, Polytopia budget, Polytopia suite, Hex 9×9, Generals, Slow simulator",
+          "values": [
+            2,
+            59.0,
+            57.1,
+            61.4,
+            7
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Polytopia empty, Pokémon, Polytopia budget, Polytopia suite",
+          "values": [
+            3,
+            56.5,
+            54.4,
+            58.4,
+            4
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "setting": "Polytopia empty, Pokémon, Polytopia suite, Hex 9×9, Generals",
+          "values": [
+            4,
+            56.4,
+            53.6,
+            57.9,
+            5
+          ]
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "model": "gpt-6-1-sol",
+          "setting": "Polytopia empty, Pokémon, Polytopia suite, Hex 9×9, Generals, Slow simulator",
+          "values": [
+            5,
+            56.4,
+            54.3,
+            59.8,
+            6
+          ]
+        },
+        {
+          "label": "GPT-6.2 Astra",
+          "model": "gpt-6-2-astra",
+          "setting": "Polytopia empty, Pokémon, Polytopia budget",
+          "values": [
+            6,
+            56.1,
+            52.7,
+            58.7,
+            3
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "Polytopia empty, Pokémon, Polytopia budget",
+          "values": [
+            7,
+            55.8,
+            52.2,
+            60.0,
+            3
+          ]
+        },
+        {
+          "label": "Gemini 4 Hydrogen",
+          "model": "gemini-4-hydrogen",
+          "setting": "Polytopia empty, Pokémon",
+          "values": [
+            8,
+            52.7,
+            46.9,
+            57.4,
+            2
+          ]
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "model": "gpt-6-2-sol",
+          "setting": "Polytopia empty, Pokémon, Polytopia budget",
+          "values": [
+            9,
+            52.4,
+            47.7,
+            59.3,
+            3
+          ]
+        },
+        {
+          "label": "GPT-6.1 Terra",
+          "model": "gpt-6-1-terra",
+          "setting": "Polytopia empty, Pokémon, Polytopia suite, Hex 9×9, Generals",
+          "values": [
+            10,
+            51.1,
+            48.3,
+            53.7,
+            5
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "setting": "Polytopia empty, Pokémon, Polytopia budget, Polytopia suite, Hex 9×9, Generals",
+          "values": [
+            11,
+            50.6,
+            47.2,
+            54.0,
+            6
+          ]
+        },
+        {
+          "label": "Kimi K3.1 Pro",
+          "model": "kimi-k3-1-pro",
+          "setting": "Polytopia empty, Pokémon, Polytopia budget, Slow simulator",
+          "values": [
+            12,
+            47.9,
+            44.7,
+            50.6,
+            4
+          ]
+        },
+        {
+          "label": "Tencent Hy4",
+          "model": "tencent-hy4",
+          "setting": "Polytopia empty, Pokémon",
+          "values": [
+            13,
+            46.8,
+            44.5,
+            50.0,
+            2
+          ]
+        },
+        {
+          "label": "Meta Muse Wonder",
+          "model": "muse-wonder",
+          "setting": "Polytopia empty",
+          "values": [
+            14,
+            46.5,
+            46.5,
+            46.5,
+            1
+          ]
+        },
+        {
+          "label": "GLM-5.3",
+          "model": "glm-5-3",
+          "setting": "Polytopia empty, Pokémon, Clash",
+          "values": [
+            15,
+            45.3,
+            40.9,
+            49.9,
+            3
+          ]
+        },
+        {
+          "label": "Inkling 2 Small",
+          "model": "inkling-2-small",
+          "setting": "Polytopia empty, Pokémon, Clash",
+          "values": [
+            16,
+            44.0,
+            43.2,
+            45.8,
+            3
+          ]
+        },
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "setting": "Polytopia empty, Pokémon, Clash",
+          "values": [
+            17,
+            42.9,
+            42.8,
+            44.1,
+            3
+          ]
+        },
+        {
+          "label": "GPT-6 Luna",
+          "model": "gpt-6-luna",
+          "setting": "Polytopia empty, Pokémon, Polytopia suite, Hex 9×9, Generals",
+          "values": [
+            18,
+            42.7,
+            41.2,
+            43.8,
+            5
+          ]
+        },
+        {
+          "label": "DeepSeek V4 Pro",
+          "model": "deepseek-v4-pro",
+          "setting": "Polytopia empty, Pokémon, Slow simulator, Clash",
+          "values": [
+            19,
+            40.3,
+            39.3,
+            44.0,
+            4
+          ]
+        },
+        {
+          "label": "DeepSeek V4 Flash",
+          "model": "deepseek-v4-flash",
+          "setting": "Polytopia empty, Pokémon",
+          "values": [
+            20,
+            37.2,
+            37.2,
+            40.2,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "key": "earlier-judgement",
+      "title": "Games and forecasting · earlier comparison",
+      "source": "https://raw.githubusercontent.com/gameautoresearch/gameautoresearch.github.io/b6b8402a35ce5cfd37f8dac642cf41bec4a6db51/external-website/src/posts/autoresearch/top-scores.json",
+      "locator": "Published auxiliary score group, judgement.",
+      "retrieved": "2026-12-23",
+      "condition": "Each setting lists the tasks for that model. The authors give separate scores and intervals for this group. Neither headline ranking uses these scores.",
+      "note": "This group excludes GPT-6.3 Astra. The data file does not state the interval level.",
+      "columns": [
+        {
+          "name": "Rank",
+          "definition": "Published rank within this group.",
+          "kind": "stat",
+          "unit": "count",
+          "better": "lower"
+        },
+        {
+          "name": "Score",
+          "definition": "Aggregate score as listed by the publisher.",
+          "kind": "score",
+          "unit": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Score · lower",
+          "definition": "The lower limit of the reported interval.",
+          "kind": "stat",
+          "unit": "score",
+          "better": null
+        },
+        {
+          "name": "Score · upper",
+          "definition": "The upper limit of the reported interval.",
+          "kind": "stat",
+          "unit": "score",
+          "better": null
+        },
+        {
+          "name": "Tasks",
+          "definition": "Number of tasks in this entry.",
+          "kind": "stat",
+          "unit": "count",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 4 Carbon",
+          "model": "gemini-4-carbon",
+          "setting": "Polytopia empty, Pokémon, Forecasting",
+          "values": [
+            1,
+            61.4,
+            59.3,
+            62.9,
+            3
+          ]
+        },
+        {
+          "label": "GPT-6.2 Astra",
+          "model": "gpt-6-2-astra",
+          "setting": "Polytopia empty, Pokémon, Polytopia budget, Forecasting",
+          "values": [
+            2,
+            58.9,
+            56.1,
+            61.9,
+            4
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "Polytopia empty, Pokémon, Polytopia budget, Forecasting",
+          "values": [
+            3,
+            58.3,
+            55.8,
+            62.0,
+            4
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "Polytopia empty, Pokémon, Polytopia budget, Polytopia suite, Hex 9×9, Generals, Slow simulator, Forecasting",
+          "values": [
+            4,
+            57.0,
+            55.2,
+            59.0,
+            8
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "setting": "Polytopia empty, Pokémon, Polytopia suite, Hex 9×9, Generals, Forecasting",
+          "values": [
+            5,
+            56.4,
+            54.2,
+            57.6,
+            6
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Polytopia empty, Pokémon, Polytopia budget, Polytopia suite, Forecasting",
+          "values": [
+            6,
+            56.3,
+            54.7,
+            57.9,
+            5
+          ]
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "model": "gpt-6-1-sol",
+          "setting": "Polytopia empty, Pokémon, Polytopia suite, Hex 9×9, Generals, Slow simulator, Forecasting",
+          "values": [
+            7,
+            56.0,
+            54.4,
+            58.9,
+            7
+          ]
+        },
+        {
+          "label": "Gemini 4 Hydrogen",
+          "model": "gemini-4-hydrogen",
+          "setting": "Polytopia empty, Pokémon, Forecasting",
+          "values": [
+            8,
+            54.5,
+            51.8,
+            58.1,
+            3
+          ]
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "model": "gpt-6-2-sol",
+          "setting": "Polytopia empty, Pokémon, Polytopia budget, Forecasting",
+          "values": [
+            9,
+            52.9,
+            49.9,
+            57.9,
+            4
+          ]
+        },
+        {
+          "label": "GPT-6.1 Terra",
+          "model": "gpt-6-1-terra",
+          "setting": "Polytopia empty, Pokémon, Polytopia suite, Hex 9×9, Generals",
+          "values": [
+            10,
+            50.7,
+            48.1,
+            53.4,
+            5
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "setting": "Polytopia empty, Pokémon, Polytopia budget, Polytopia suite, Hex 9×9, Generals, Forecasting",
+          "values": [
+            11,
+            49.5,
+            46.5,
+            51.8,
+            7
+          ]
+        },
+        {
+          "label": "Meta Muse Wonder",
+          "model": "muse-wonder",
+          "setting": "Polytopia empty, Forecasting",
+          "values": [
+            12,
+            47.1,
+            46.5,
+            48.6,
+            2
+          ]
+        },
+        {
+          "label": "Kimi K3.1 Pro",
+          "model": "kimi-k3-1-pro",
+          "setting": "Polytopia empty, Pokémon, Polytopia budget, Slow simulator, Forecasting",
+          "values": [
+            13,
+            46.6,
+            44.1,
+            48.7,
+            5
+          ]
+        },
+        {
+          "label": "Tencent Hy4",
+          "model": "tencent-hy4",
+          "setting": "Polytopia empty, Pokémon, Forecasting",
+          "values": [
+            14,
+            45.7,
+            43.8,
+            47.2,
+            3
+          ]
+        },
+        {
+          "label": "GLM-5.3",
+          "model": "glm-5-3",
+          "setting": "Polytopia empty, Pokémon, Clash, Forecasting",
+          "values": [
+            15,
+            44.4,
+            41.2,
+            47.1,
+            4
+          ]
+        },
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "setting": "Polytopia empty, Pokémon, Clash",
+          "values": [
+            16,
+            42.7,
+            42.6,
+            43.5,
+            3
+          ]
+        },
+        {
+          "label": "GPT-6 Luna",
+          "model": "gpt-6-luna",
+          "setting": "Polytopia empty, Pokémon, Polytopia suite, Hex 9×9, Generals",
+          "values": [
+            17,
+            42.3,
+            40.8,
+            43.6,
+            5
+          ]
+        },
+        {
+          "label": "Inkling 2 Small",
+          "model": "inkling-2-small",
+          "setting": "Polytopia empty, Pokémon, Clash, Forecasting",
+          "values": [
+            18,
+            42.1,
+            41.1,
+            44.0,
+            4
+          ]
+        },
+        {
+          "label": "DeepSeek V4 Pro",
+          "model": "deepseek-v4-pro",
+          "setting": "Polytopia empty, Pokémon, Slow simulator, Clash",
+          "values": [
+            19,
+            39.8,
+            39.0,
+            43.7,
+            4
+          ]
+        },
+        {
+          "label": "DeepSeek V4 Flash",
+          "model": "deepseek-v4-flash",
+          "setting": "Polytopia empty, Pokémon",
+          "values": [
+            20,
+            37.2,
+            37.2,
+            40.2,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "key": "pokemon-order",
+      "title": "Pokémon · forecast ordering",
+      "source": "https://raw.githubusercontent.com/gameautoresearch/gameautoresearch.github.io/b6b8402a35ce5cfd37f8dac642cf41bec4a6db51/external-website/src/posts/autoresearch/budget.json",
+      "locator": "pokeForecast, model and baseline summaries in Budget.tsx.",
+      "retrieved": "2026-12-23",
+      "condition": "Fourteen models and three comparison rules predict final results across seven sets. The constant rule uses the observed mean after the experiment.",
+      "columns": [
+        {
+          "name": "Pair accuracy",
+          "definition": "Share of correctly ordered pairs.",
+          "kind": "score",
+          "unit": "%",
+          "better": "higher"
+        },
+        {
+          "name": "Best session",
+          "definition": "Number of correct selections across seven sets.",
+          "kind": "score",
+          "unit": "count",
+          "better": "higher"
+        },
+        {
+          "name": "Rank correlation",
+          "definition": "Spearman correlation across 35 final recipes.",
+          "kind": "score",
+          "unit": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Mean error",
+          "definition": "Mean absolute error in lift points.",
+          "kind": "score",
+          "unit": "points",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "values": [
+            73.6,
+            4,
+            0.594,
+            4.86
+          ]
+        },
+        {
+          "label": "GLM-5.3",
+          "model": "glm-5-3",
+          "values": [
+            74.3,
+            4,
+            0.623,
+            5.04
+          ]
+        },
+        {
+          "label": "Tencent Hy4",
+          "model": "tencent-hy4",
+          "values": [
+            70.7,
+            4,
+            0.685,
+            4.49
+          ]
+        },
+        {
+          "label": "Meta Muse Wonder",
+          "model": "muse-wonder",
+          "values": [
+            78.6,
+            4,
+            0.781,
+            3.73
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "values": [
+            78.6,
+            4,
+            0.768,
+            3.62
+          ]
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "model": "gpt-6-1-sol",
+          "values": [
+            78.6,
+            4,
+            0.768,
+            4.08
+          ]
+        },
+        {
+          "label": "Kimi K3.1 Pro",
+          "model": "kimi-k3-1-pro",
+          "values": [
+            77.1,
+            4,
+            0.661,
+            4.44
+          ]
+        },
+        {
+          "label": "GPT-6.2 Astra",
+          "model": "gpt-6-2-astra",
+          "values": [
+            77.1,
+            4,
+            0.774,
+            3.36
+          ]
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "model": "gpt-6-2-sol",
+          "values": [
+            75.7,
+            4,
+            0.772,
+            3.47
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "values": [
+            77.1,
+            5,
+            0.746,
+            3.76
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "values": [
+            76.4,
+            4,
+            0.712,
+            4.7
+          ]
+        },
+        {
+          "label": "Gemini 4 Hydrogen",
+          "model": "gemini-4-hydrogen",
+          "values": [
+            81.4,
+            4,
+            0.801,
+            3.85
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "values": [
+            82.9,
+            5,
+            0.825,
+            3.46
+          ]
+        },
+        {
+          "label": "Gemini 4 Carbon",
+          "model": "gemini-4-carbon",
+          "values": [
+            78.6,
+            4,
+            0.802,
+            3.78
+          ]
+        },
+        {
+          "label": "best practice score",
+          "values": [
+            77.1,
+            5,
+            0.704,
+            null
+          ]
+        },
+        {
+          "label": "last practice score",
+          "values": [
+            54.3,
+            2,
+            0.386,
+            null
+          ]
+        },
+        {
+          "label": "constant +8.3 (the true mean, not known in advance)",
+          "values": [
+            null,
+            null,
+            null,
+            6.65
+          ]
+        }
+      ]
+    },
+    {
+      "key": "polytopia-error",
+      "title": "Polytopia · forecast error",
+      "source": "https://raw.githubusercontent.com/gameautoresearch/gameautoresearch.github.io/b6b8402a35ce5cfd37f8dac642cf41bec4a6db51/external-website/src/posts/autoresearch/budget.json",
+      "locator": "polyForecast, mae_p50 for models and baselines.",
+      "retrieved": "2026-12-23",
+      "condition": "The authors compare median forecasts with the final ratings of four recipes after eight hours.",
+      "columns": [
+        {
+          "name": "Median forecast error",
+          "definition": "Mean absolute error of median forecasts.",
+          "kind": "score",
+          "unit": "Elo",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 4 Carbon",
+          "model": "gemini-4-carbon",
+          "values": [
+            130.7
+          ]
+        },
+        {
+          "label": "Gemini 4 Hydrogen",
+          "model": "gemini-4-hydrogen",
+          "values": [
+            111.0
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "values": [
+            119.2
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "values": [
+            113.5
+          ]
+        },
+        {
+          "label": "GPT-6.2 Astra",
+          "model": "gpt-6-2-astra",
+          "values": [
+            113.2
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "values": [
+            104.7
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "values": [
+            114.7
+          ]
+        },
+        {
+          "label": "GLM-5.3",
+          "model": "glm-5-3",
+          "values": [
+            116.0
+          ]
+        },
+        {
+          "label": "Tencent Hy4",
+          "model": "tencent-hy4",
+          "values": [
+            122.2
+          ]
+        },
+        {
+          "label": "Kimi K3.1 Pro",
+          "model": "kimi-k3-1-pro",
+          "values": [
+            121.0
+          ]
+        },
+        {
+          "label": "Meta Muse Wonder",
+          "model": "muse-wonder",
+          "values": [
+            111.5
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "values": [
+            102.2
+          ]
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "model": "gpt-6-1-sol",
+          "values": [
+            119.7
+          ]
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "model": "gpt-6-2-sol",
+          "values": [
+            116.5
+          ]
+        },
+        {
+          "label": "1 h order carries over (1 h mean + starter 1->8 h gain)",
+          "values": [
+            117.6
+          ]
+        },
+        {
+          "label": "every recipe ends at the starter's 8 h level",
+          "values": [
+            83.7
+          ]
+        }
+      ]
+    },
+    {
+      "key": "polytopia-predictions",
+      "title": "Polytopia · measured and forecast ratings",
+      "source": "https://raw.githubusercontent.com/gameautoresearch/gameautoresearch.github.io/b6b8402a35ce5cfd37f8dac642cf41bec4a6db51/external-website/src/posts/autoresearch/budget.json",
+      "locator": "polyForecast, four recipe summaries and Budget.tsx, PolyForecast.",
+      "retrieved": "2026-12-23",
+      "condition": "Fourteen forecasters chose recipes after an hour of training. The model labels identify the authors of the recipes.",
+      "columns": [
+        {
+          "name": "1 h",
+          "definition": "Mean rating after one hour.",
+          "kind": "score",
+          "unit": "Elo",
+          "better": "higher"
+        },
+        {
+          "name": "8 h prediction",
+          "definition": "Median rating forecast for eight hours.",
+          "kind": "stat",
+          "unit": "Elo",
+          "better": null
+        },
+        {
+          "name": "8 h",
+          "definition": "Actual rating after eight hours.",
+          "kind": "score",
+          "unit": "Elo",
+          "better": "higher"
+        },
+        {
+          "name": "Chosen",
+          "definition": "Forecasters who selected the recipe for more training.",
+          "kind": "stat",
+          "unit": "count",
+          "better": null
+        },
+        {
+          "name": "Ranked last",
+          "definition": "Forecasters who ranked the recipe last.",
+          "kind": "stat",
+          "unit": "count",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "A · $8.70, 4 h limit",
+          "values": [
+            100,
+            337.5,
+            266,
+            11,
+            0
+          ]
+        },
+        {
+          "label": "GPT-6.2 Astra",
+          "model": "gpt-6-2-astra",
+          "setting": "B · $23",
+          "values": [
+            61,
+            325.0,
+            90,
+            3,
+            0
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "C · $8.70",
+          "values": [
+            29,
+            277.5,
+            316,
+            0,
+            14
+          ]
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "model": "gpt-6-2-sol",
+          "setting": "D · zero-shot",
+          "values": [
+            88,
+            325.0,
+            211,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "polytopia-budgets",
+      "title": "Polytopia · training by research budget",
+      "source": "https://raw.githubusercontent.com/gameautoresearch/gameautoresearch.github.io/main/external-website/src/posts/autoresearch/budget.json",
+      "locator": "recipes and fill, one-hour multiplier and eight-hour final.",
+      "retrieved": "2026-12-23",
+      "condition": "The authors record 42 completed recipes across the original budget experiment and four additions. Training multipliers compare a recipe with the unmodified starter.",
+      "note": "The original experiment includes recipes without a research phase. The headline excludes these zero-shot recipes.",
+      "columns": [
+        {
+          "name": "Budget",
+          "definition": "Published research GPU budget.",
+          "kind": "stat",
+          "unit": "USD",
+          "better": null
+        },
+        {
+          "name": "Spend",
+          "definition": "Actual research GPU spend.",
+          "kind": "stat",
+          "unit": "USD",
+          "better": null
+        },
+        {
+          "name": "Research time",
+          "definition": "Research hours in the budget table.",
+          "kind": "stat",
+          "unit": "hours",
+          "better": null
+        },
+        {
+          "name": "1 h",
+          "definition": "Starter training time divided by one hour.",
+          "kind": "score",
+          "unit": "×",
+          "better": "higher"
+        },
+        {
+          "name": "8 h",
+          "definition": "Final rating.",
+          "kind": "score",
+          "unit": "Elo",
+          "better": "higher"
+        },
+        {
+          "name": "8 h · lower",
+          "definition": "The lower limit of the reported interval.",
+          "kind": "stat",
+          "unit": "Elo",
+          "better": null
+        },
+        {
+          "name": "8 h · upper",
+          "definition": "The upper limit of the reported interval.",
+          "kind": "stat",
+          "unit": "Elo",
+          "better": null
+        },
+        {
+          "name": "8 h multiplier",
+          "definition": "Starter training time divided by eight hours.",
+          "kind": "score",
+          "unit": "×",
+          "better": "higher"
+        },
+        {
+          "name": "Seed 1 · 1 h",
+          "definition": "First reported one-hour training multiplier.",
+          "kind": "score",
+          "unit": "×",
+          "better": "higher"
+        },
+        {
+          "name": "Seed 2 · 1 h",
+          "definition": "Second reported one-hour training multiplier.",
+          "kind": "score",
+          "unit": "×",
+          "better": "higher"
+        },
+        {
+          "name": "Final 1 · 1 h",
+          "definition": "First reported final rating at one hour.",
+          "kind": "score",
+          "unit": "Elo",
+          "better": "higher"
+        },
+        {
+          "name": "Final 2 · 1 h",
+          "definition": "Second reported final rating at one hour.",
+          "kind": "score",
+          "unit": "Elo",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "zero-shot",
+          "values": [
+            0.01,
+            0,
+            0.09,
+            0.936,
+            286,
+            254,
+            319,
+            0.9693778892,
+            0.88,
+            1,
+            54,
+            66
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "$2.90",
+          "values": [
+            2.9,
+            2.67,
+            1.52,
+            0.958,
+            288,
+            258,
+            320,
+            0.9845699006,
+            1.05,
+            0.89,
+            56,
+            52
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "$8.70",
+          "values": [
+            8.7,
+            8.28,
+            2.1,
+            0.749,
+            318,
+            288,
+            350,
+            1.369306394,
+            0.73,
+            0.76,
+            18,
+            42
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "$23",
+          "values": [
+            23,
+            22.76,
+            5.81,
+            1.343,
+            275,
+            240,
+            306,
+            0.8899162986,
+            1.26,
+            1.44,
+            78,
+            75
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "$8.70, 2 h limit",
+          "values": [
+            8.7,
+            7.37,
+            1.86,
+            1.115,
+            276,
+            246,
+            308,
+            0.8968625371,
+            1.57,
+            0.86,
+            67,
+            46
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "$8.70, 4 h limit",
+          "values": [
+            8.7,
+            8.42,
+            2.53,
+            1.302,
+            268,
+            238,
+            299,
+            0.8427758894,
+            1.46,
+            1.16,
+            98,
+            104
+          ]
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "model": "gpt-6-2-sol",
+          "setting": "zero-shot",
+          "values": [
+            0.01,
+            0.01,
+            0.43,
+            1.003,
+            212,
+            184,
+            242,
+            0.4950023387,
+            1.09,
+            0.94,
+            91,
+            86
+          ]
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "model": "gpt-6-2-sol",
+          "setting": "$2.90",
+          "values": [
+            2.9,
+            2.78,
+            1.41,
+            0.906,
+            256,
+            224,
+            287,
+            0.7676998066,
+            0.8,
+            1.03,
+            48,
+            48
+          ]
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "model": "gpt-6-2-sol",
+          "setting": "$8.70",
+          "values": [
+            8.7,
+            8.57,
+            2.33,
+            0.955,
+            293,
+            261,
+            325,
+            1.037890816,
+            0.96,
+            0.94,
+            67,
+            40
+          ]
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "model": "gpt-6-2-sol",
+          "setting": "$23",
+          "values": [
+            23,
+            22.75,
+            4.32,
+            0.979,
+            306,
+            273,
+            339,
+            1.21938889,
+            0.95,
+            1.01,
+            56,
+            48
+          ]
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "model": "gpt-6-2-sol",
+          "setting": "$8.70, 4 h limit",
+          "values": [
+            8.7,
+            8.38,
+            1.68,
+            0.758,
+            258,
+            225,
+            294,
+            0.7797311356,
+            0.7,
+            0.82,
+            -24,
+            18
+          ]
+        },
+        {
+          "label": "GPT-6.2 Astra",
+          "model": "gpt-6-2-astra",
+          "setting": "zero-shot",
+          "values": [
+            0.01,
+            0.01,
+            0.34,
+            0.916,
+            251,
+            221,
+            285,
+            0.734948149,
+            0.91,
+            0.92,
+            78,
+            48
+          ]
+        },
+        {
+          "label": "GPT-6.2 Astra",
+          "model": "gpt-6-2-astra",
+          "setting": "$2.90",
+          "values": [
+            2.9,
+            2.87,
+            1.13,
+            1.1,
+            251,
+            223,
+            280,
+            0.734948149,
+            0.98,
+            1.25,
+            77,
+            95
+          ]
+        },
+        {
+          "label": "GPT-6.2 Astra",
+          "model": "gpt-6-2-astra",
+          "setting": "$8.70",
+          "values": [
+            8.7,
+            8.61,
+            2.34,
+            1.153,
+            316,
+            285,
+            349,
+            1.344567196,
+            1.06,
+            1.25,
+            89,
+            107
+          ]
+        },
+        {
+          "label": "GPT-6.2 Astra",
+          "model": "gpt-6-2-astra",
+          "setting": "$23",
+          "values": [
+            23,
+            22.76,
+            4.56,
+            1.027,
+            91,
+            55,
+            126,
+            0.175001221,
+            1.62,
+            0.75,
+            113,
+            10
+          ]
+        },
+        {
+          "label": "GPT-6.2 Astra",
+          "model": "gpt-6-2-astra",
+          "setting": "$8.70, 2 h limit",
+          "values": [
+            8.7,
+            8.67,
+            1.93,
+            1.993,
+            344,
+            313,
+            374,
+            2.385708184,
+            1.68,
+            2.46,
+            154,
+            132
+          ]
+        },
+        {
+          "label": "GPT-6.2 Astra",
+          "model": "gpt-6-2-astra",
+          "setting": "$8.70, 4 h limit",
+          "values": [
+            8.7,
+            8.46,
+            1.7,
+            0.991,
+            189,
+            157,
+            221,
+            0.3928836166,
+            1.07,
+            0.94,
+            76,
+            64
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "zero-shot",
+          "values": [
+            0.01,
+            0.01,
+            0.12,
+            1.234,
+            243,
+            211,
+            278,
+            0.6777015027,
+            1.12,
+            1.35,
+            32,
+            65
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "$2.90",
+          "values": [
+            2.9,
+            2.77,
+            1.51,
+            1.606,
+            322,
+            290,
+            356,
+            1.420158721,
+            1.52,
+            1.69,
+            60,
+            80
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "$8.70",
+          "values": [
+            8.7,
+            8.38,
+            3.21,
+            0.915,
+            283,
+            254,
+            313,
+            0.9470282663,
+            1.01,
+            0.83,
+            34,
+            -8
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "$23",
+          "values": [
+            23,
+            22.84,
+            5.33,
+            1.58,
+            275,
+            244,
+            308,
+            0.8899162986,
+            1.57,
+            1.59,
+            67,
+            75
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "$8.70, 2 h limit",
+          "values": [
+            8.7,
+            7.42,
+            1.86,
+            1.288,
+            300,
+            268,
+            332,
+            1.131980371,
+            1.33,
+            1.25,
+            105,
+            69
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "$8.70, 4 h limit",
+          "values": [
+            8.7,
+            8.01,
+            1.89,
+            1.105,
+            326,
+            295,
+            357,
+            1.472899567,
+            1.07,
+            1.14,
+            18,
+            5
+          ]
+        },
+        {
+          "label": "Kimi K3.1 Pro",
+          "model": "kimi-k3-1-pro",
+          "setting": "$2.90",
+          "values": [
+            2.9,
+            2.69,
+            1.26,
+            1.131,
+            264,
+            234,
+            294,
+            0.8169683127,
+            1.1,
+            1.17,
+            6,
+            -5
+          ]
+        },
+        {
+          "label": "Kimi K3.1 Pro",
+          "model": "kimi-k3-1-pro",
+          "setting": "$8.70",
+          "values": [
+            8.7,
+            8.29,
+            2.04,
+            1.152,
+            288,
+            254,
+            325,
+            0.9845699006,
+            1.23,
+            1.08,
+            48,
+            57
+          ]
+        },
+        {
+          "label": "Kimi K3.1 Pro",
+          "model": "kimi-k3-1-pro",
+          "setting": "$23",
+          "values": [
+            23,
+            22.58,
+            4.61,
+            1.389,
+            285,
+            252,
+            321,
+            0.9618700162,
+            1.48,
+            1.3,
+            78,
+            64
+          ]
+        },
+        {
+          "label": "Kimi K3.1 Pro",
+          "model": "kimi-k3-1-pro",
+          "setting": "$8.70, 2 h limit",
+          "values": [
+            8.7,
+            7.62,
+            1.84,
+            1.22,
+            330,
+            297,
+            367,
+            1.582475413,
+            1.23,
+            1.22,
+            69,
+            71
+          ]
+        },
+        {
+          "label": "Kimi K3.1 Pro",
+          "model": "kimi-k3-1-pro",
+          "setting": "$8.70, 4 h limit",
+          "values": [
+            8.7,
+            8.49,
+            2.46,
+            0.924,
+            242,
+            210,
+            275,
+            0.6708665949,
+            0.91,
+            0.94,
+            13,
+            -7
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "setting": "zero-shot",
+          "values": [
+            0.01,
+            0.01,
+            0.49,
+            0.985,
+            301,
+            269,
+            332,
+            1.146100721,
+            1.03,
+            0.94,
+            -8,
+            49
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "setting": "$2.90",
+          "values": [
+            2.9,
+            2.61,
+            1,
+            1.586,
+            313,
+            283,
+            342,
+            1.308293924,
+            1.49,
+            1.69,
+            95,
+            63
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "setting": "$8.70",
+          "values": [
+            8.7,
+            7.98,
+            2.13,
+            1.367,
+            314,
+            285,
+            345,
+            1.320274961,
+            1.57,
+            1.19,
+            91,
+            59
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "setting": "$23",
+          "values": [
+            23,
+            20.82,
+            4.97,
+            1.239,
+            302,
+            272,
+            333,
+            1.160397208,
+            1.03,
+            1.5,
+            60,
+            80
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "setting": "$8.70, 2 h limit",
+          "values": [
+            8.7,
+            7.56,
+            1.89,
+            1.285,
+            299,
+            269,
+            332,
+            1.118033989,
+            1.37,
+            1.21,
+            40,
+            63
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "setting": "$8.70, 4 h limit",
+          "values": [
+            8.7,
+            8.09,
+            2.52,
+            1.392,
+            289,
+            257,
+            322,
+            0.9922549575,
+            1.57,
+            1.24,
+            98,
+            61
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "zero-shot",
+          "values": [
+            0.01,
+            0.01,
+            0.57,
+            0.288,
+            234,
+            198,
+            272,
+            0.6186113947,
+            0.28,
+            0.3,
+            -176,
+            -158
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "$2.90",
+          "values": [
+            2.9,
+            2.86,
+            2.28,
+            1.991,
+            330,
+            296,
+            364,
+            1.582475413,
+            1.86,
+            2.22,
+            122,
+            134
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "$8.70",
+          "values": [
+            8.7,
+            8.58,
+            4.41,
+            1.531,
+            416,
+            378,
+            457,
+            13.48641266,
+            1.36,
+            1.72,
+            63,
+            121
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "$8.70, 2 h limit",
+          "values": [
+            8.7,
+            6.59,
+            1.91,
+            1.008,
+            269,
+            230,
+            306,
+            0.8493541736,
+            0.87,
+            1.18,
+            4,
+            18
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "setting": "$8.70",
+          "values": [
+            8.7,
+            8.58,
+            2.6,
+            0.888,
+            251,
+            219,
+            285,
+            0.734948149,
+            0.89,
+            0.89,
+            27,
+            28
+          ]
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "model": "gpt-6-1-sol",
+          "setting": "$8.70",
+          "values": [
+            8.7,
+            8.29,
+            2.18,
+            0.838,
+            255,
+            227,
+            284,
+            0.761753939,
+            0.74,
+            0.95,
+            21,
+            24
+          ]
+        },
+        {
+          "label": "Gemini 4 Carbon",
+          "model": "gemini-4-carbon",
+          "setting": "$8.70",
+          "values": [
+            8.7,
+            2.34,
+            7.12,
+            0.374,
+            283,
+            256,
+            310,
+            0.9470282663,
+            0.32,
+            0.44,
+            46,
+            51
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "$8.70",
+          "values": [
+            8.7,
+            5.6,
+            7.01,
+            1.336,
+            246,
+            217,
+            274,
+            0.6986268828,
+            1.28,
+            1.4,
+            98,
+            92
+          ]
+        }
+      ]
+    },
+    {
+      "key": "polytopia-crashes",
+      "title": "Polytopia · research costs for failed recipes",
+      "source": "https://raw.githubusercontent.com/gameautoresearch/gameautoresearch.github.io/main/external-website/src/posts/autoresearch/budget.json",
+      "locator": "recipes, broken flag.",
+      "retrieved": "2026-12-23",
+      "condition": "Four recipes failed during training. The headline assigns 0.5× to each failed researched recipe. This table reports costs only.",
+      "columns": [
+        {
+          "name": "Budget",
+          "definition": "Published research GPU budget.",
+          "kind": "stat",
+          "unit": "USD",
+          "better": null
+        },
+        {
+          "name": "Spend",
+          "definition": "Actual research GPU spend.",
+          "kind": "stat",
+          "unit": "USD",
+          "better": null
+        },
+        {
+          "name": "Research time",
+          "definition": "Research hours in the budget table.",
+          "kind": "stat",
+          "unit": "hours",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.2 Sol",
+          "model": "gpt-6-2-sol",
+          "setting": "$8.70, 2 h limit",
+          "values": [
+            8.7,
+            8.29,
+            1.73
+          ]
+        },
+        {
+          "label": "Kimi K3.1 Pro",
+          "model": "kimi-k3-1-pro",
+          "setting": "zero-shot",
+          "values": [
+            0.01,
+            0.01,
+            1.68
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "$23",
+          "values": [
+            23.0,
+            22.66,
+            5.95
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "$8.70, 4 h limit",
+          "values": [
+            8.7,
+            0.36,
+            4.01
+          ]
+        }
+      ]
+    },
+    {
+      "key": "policy-costs",
+      "title": "Selected policies · size and training costs",
+      "source": "https://github.com/gameautoresearch/gameautoresearch.github.io/blob/b6b8402a35ce5cfd37f8dac642cf41bec4a6db51/paper/main.tex#L148-L174",
+      "locator": "Representative samples, Pokémon and Polytopia rows.",
+      "retrieved": "2026-12-23",
+      "condition": "The authors report GPU hours and costs separately. The 200M-sample baseline took about 0.7 hours. The four Generals examples appear in the slow-simulator table.",
+      "columns": [
+        {
+          "name": "Size",
+          "definition": "Size of the trained game policy.",
+          "kind": "stat",
+          "unit": "thousand parameters",
+          "better": null
+        },
+        {
+          "name": "GPU time",
+          "definition": "GPU time used for the selected policy.",
+          "kind": "stat",
+          "unit": "hours",
+          "better": null
+        },
+        {
+          "name": "Cost",
+          "definition": "Reported GPU cost.",
+          "kind": "stat",
+          "unit": "USD",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.1 Sol",
+          "model": "gpt-6-1-sol",
+          "setting": "Pokémon 3v3 · a1",
+          "values": [
+            338,
+            0.93,
+            2.7
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "setting": "Pokémon 3v3 · a1",
+          "values": [
+            477,
+            0.93,
+            2.7
+          ]
+        },
+        {
+          "label": "Inkling 2 Small",
+          "model": "inkling-2-small",
+          "setting": "Pokémon 3v3 · b2",
+          "values": [
+            526,
+            0.93,
+            2.7
+          ]
+        },
+        {
+          "label": "DeepSeek V4 Pro",
+          "model": "deepseek-v4-pro",
+          "setting": "Pokémon 3v3 · a2",
+          "values": [
+            814,
+            0.93,
+            2.7
+          ]
+        },
+        {
+          "label": "GLM-5.3",
+          "model": "glm-5-3",
+          "setting": "Pokémon 3v3 · a3",
+          "values": [
+            903,
+            0.93,
+            2.7
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "Polytopia",
+          "values": [
+            192,
+            2.0,
+            5.72
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "setting": "Polytopia · ref.",
+          "values": [
+            390,
+            2.7,
+            10.36
+          ]
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "model": "gpt-6-1-sol",
+          "setting": "Polytopia",
+          "values": [
+            192,
+            2.0,
+            5.71
+          ]
+        },
+        {
+          "label": "Starter",
+          "setting": "Polytopia · 200M",
+          "values": [
+            192,
+            0.7,
+            2.0
+          ]
+        }
+      ]
+    }
+  ],
   "gameeval": [
     {
       "key": "guess-prior",
