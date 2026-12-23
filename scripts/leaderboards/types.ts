@@ -146,6 +146,8 @@ export interface Leaderboard {
   static?: 'paper';
   /** Names on this board that the shared resolver cannot place: board name -> model id. */
   aliases?: Record<string, string>;
+  /** Match only reviewed whole names, without normalization or guessing a snapshot. */
+  aliasesOnly?: true;
   /** A chart the board draws from more than its headline score. */
   chart?: BoardChart;
   /**

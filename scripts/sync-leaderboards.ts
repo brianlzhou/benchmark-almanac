@@ -159,6 +159,13 @@ const aliasesOf = (board: Leaderboard) => ({ ...(boardAliases[board.benchmark] ?
 // Speech Bench supplies complete Hugging Face repository names. A fork may
 // share the filename of an original model. Retain the owner in both read paths.
 function resolverFor(board: Leaderboard): ReturnType<typeof makeResolver> {
+  if (board.aliasesOnly) {
+    const aliases = new Map(Object.entries(aliasesOf(board)));
+    return name => {
+      const id = aliases.get(name);
+      return id && released.has(id) ? { id } : null;
+    };
+  }
   if (board.benchmark !== 'hf-speech-bench') return makeResolver(aliasesOf(board));
   const repo = exact ?? exactModelResolver(models);
   return name => name.includes('/') ? repo(name) ?? null : null;
