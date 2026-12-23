@@ -59,6 +59,15 @@ test('WellLogBench joins models by context and keeps the two judges separate', (
   assert.equal(3 * rows.length + tables.welllogbench.flatMap(t => t.rows).flatMap(r => r.values).length, 84);
 });
 
+test('WellLogBench cross-checks the optional split summary and rejects unknown revisions', () => {
+  const summary = '| Splits | **public60**: 646 questions with reference answers · **private40**: 429 questions, reference answers held out for the leaderboard |';
+  assert.equal(parse(summary + '\n' + card).rows.length, 13);
+  for (const invalid of [summary.replace('646', '647'), summary.replace('429', '428'), summary + '\n' + summary]) {
+    assert.throws(() => parse(invalid + '\n' + card), /split summary/);
+  }
+  assert.throws(() => parse(card.replace('Version revised_5 (December 2026)', '')), /identity/);
+});
+
 test('WellLogBench stops on new partial runs, denominator changes and judge changes', () => {
   for (const [before, after] of [
     ['1,053', '1,075'], ['429 questions', '400 questions'], ['646 questions', '654 questions'],
