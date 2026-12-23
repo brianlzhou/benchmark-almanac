@@ -110,7 +110,7 @@ export const CHECKS: Record<string, { group: AuditGroup; label: string; rule: st
   'scores.models': { group: 'scores', public: true, label: 'Models scored', problem: 'fewer than five models', rule: 'Passes with five or more models, enough to rank them.' },
   'scores.recent': { group: 'scores', public: true, label: 'Newest score', problem: 'no new score in six months', rule: 'Passes when a model got a score in the last six months. A test that saturated or was replaced can go quiet.' },
   'scores.frontier': { group: 'scores', public: true, label: 'Frontier models', problem: 'few frontier models tested', rule: 'Passes when at least three of the ten strongest models on Epoch AI’s Capabilities Index have a score here. A retired test or an in-house eval doesn’t need them.' },
-  'scores.headroom': { group: 'scores', public: true, label: 'Headroom', problem: 'a saturated test', rule: 'Passes while the best score on a percent test is under 85%. Past that, we count it as saturated, which is a note, not a problem.' },
+  'scores.headroom': { group: 'scores', public: true, label: 'Headroom', problem: 'a saturated test', rule: `For percentages where higher is better, we mark a test as saturated when a score reaches or exceeds ${SATURATED}%. This is an informational note.` },
 
   'import.importer': { group: 'import', public: true, label: 'Importer', problem: 'a board we don’t read yet', rule: 'Passes when we read the official leaderboard ourselves. A test with no public leaderboard doesn’t need one.' },
   'import.read': { group: 'import', public: true, label: 'Last read', problem: 'a stale read', rule: 'Passes when we read the board in the week before the data’s date.' },
@@ -445,10 +445,10 @@ export function auditOf(id: string): BenchAudit {
       add('scores.frontier', 'info', `${inTop.length ? `${inTop.length} of the top 10 ${inTop.length === 1 ? 'has' : 'have'}` : 'None of the top 10 has'} a score, which is fine for ${inHouse ? 'an in-house eval' : 'a retired test'}. The strongest tested is ${lead}.`);
     else add('scores.frontier', 'info', `${inTop.length ? `Only ${inTop.length} of the top 10 ${inTop.length === 1 ? 'has' : 'have'}` : 'None of the top 10 has'} a score. The strongest tested is ${lead}.`);
   }
-  if (!pct || !higher) add('scores.headroom', 'info', pct ? 'Lower is better, so there’s no ceiling to reach.' : `Scored as ${UNIT_NAME[unit] ?? unit}, with no fixed ceiling.`);
+  if (!pct || !higher) add('scores.headroom', 'info', `The ${SATURATED}% threshold applies only to percentages where higher is better.`);
   else if (!best) add('scores.headroom', 'info', anyScore ? 'No overall score to compare.' : 'No scores yet.');
-  else if (saturated) add('scores.headroom', 'info', `Saturated. The best is ${fmt(best.value, unit)}, past 85% since ${longMonthYear(s.saturatedAt)}.`);
-  else add('scores.headroom', 'pass', `The best is ${fmt(best.value, unit)}, under ${SATURATED}%, so it still separates models.`);
+  else if (saturated) add('scores.headroom', 'info', `Saturated. The best score is ${fmt(best.value, unit)}. It first met the ${SATURATED}% threshold in ${longMonthYear(s.saturatedAt)}.`);
+  else add('scores.headroom', 'pass', `The best score is ${fmt(best.value, unit)}, below the ${SATURATED}% threshold.`);
 
   // -- leaderboard import
   if (board) {
@@ -512,7 +512,7 @@ export function auditOf(id: string): BenchAudit {
   // -- consistency
   const rows = x.rows.get(id) ?? [];
   if (!rows.length) add('consistency.range', 'info', 'No leaderboard or Epoch AI rows to check.');
-  else if (!pct) add('consistency.range', 'info', `Scored as ${UNIT_NAME[unit] ?? unit}, with no fixed range.`);
+  else if (!pct) add('consistency.range', 'info', 'The percentage range check does not apply to this unit.');
   else {
     // a return, a growth rate or a change in percent can be negative or pass 100: only an accuracy-like percent can't
     const signed = /\b(return|returns|growth|profit|bankroll|gain|change|lift|relative|improvement|speedup|below zero)\b/i.test(`${b.description ?? ''} ${b.note ?? ''}`);
