@@ -7,11 +7,16 @@
 // A model with thin evidence appears in the feed with no total, and a blank is never a zero, so those rows are left
 // out rather than scored. The edition guard below pins version 4.1.0 and its frozen basket.
 import type { Leaderboard, LeaderboardRow } from './types.ts';
+import priorErrors from '../lib/boards/ksr-4-1-errors.json' with { type: 'json' };
 import { fetchJson } from '../lib/util.ts';
 
-const site = 'https://dideass.github.io/ksr-leaderboard/';
-const feed = site + 'data/ranking.json';
-const manifestFeed = site + 'data/manifest.json';
+// The live page now publishes a different index. Both files must come
+// from the same revision of the authors' last 4.1.0 release.
+const revision = '0c63da4d4900ef67c6ee1685057fac03ec48abc5';
+const site = 'https://github.com/dideass/ksr-leaderboard/tree/' + revision + '/docs/';
+const files = 'https://raw.githubusercontent.com/dideass/ksr-leaderboard/' + revision + '/docs/';
+const feed = files + 'data/ranking.json';
+const manifestFeed = files + 'data/manifest.json';
 
 /** The edition this importer reads. KSR says scores across revisions are not directly comparable. */
 const EDITION = '4.1.0';
@@ -236,7 +241,7 @@ const board: Leaderboard = {
   url: site,
   feed,
   terms: `The MIT-licensed repository dideass/ksr-leaderboard publishes the site and its two JSON files. Credit KSR for the index. Scoring revision ${REVISION}.`,
-  headline: 'KSR fits a model’s results across ten boards and estimates its average win rate against a fixed set of twelve reference models. Each reference model skips its own comparison. The bars show 95% confidence intervals.',
+  headline: 'KSR 4.1.0 is the 12 December 2026 snapshot. KSR fits a model’s results across ten boards and estimates its average win rate against a fixed set of twelve reference models. Each reference model skips its own comparison. The bars show 95% confidence intervals. For 15 standard errors, the last digit comes from the public table read on 22 December.',
   stats: {
     publishedRank: { name: 'Published rank', unit: 'count', better: 'lower', note: 'KSR breaks exact ties by model ID. Adjacent ranks can have overlapping 95% confidence intervals.' },
     coverage: { name: 'Benchmark coverage', unit: '%', better: 'higher', note: 'The share of the frozen weight budget the model has a measured score on.' },
@@ -249,7 +254,19 @@ const board: Leaderboard = {
   exactMetrics: ['publishedRank', 'scoreSe', 'observedBenchmarks', 'observedDimensions', 'evidenceFamilies', 'anchorComparisons'],
   async fetch() {
     const [ranking, manifest] = await Promise.all([fetchJson<KsrRow[]>(feed), fetchJson<KsrManifest>(manifestFeed)]);
-    return ksrRows(ranking, manifest);
+    const rows = ksrRows(ranking, manifest);
+    // These 15 standard errors differ in the final stored digit between
+    // the public page read on 22 December and the authors' repository.
+    // Keep the previous values only for the exact model, rank and decimal.
+    for (const [id, entry] of Object.entries(priorErrors.rows)) {
+      const published = ranking.find(r => r.entity_id === id);
+      const row = rows[entry.rank - 1];
+      if (!row?.metrics || published?.rank !== entry.rank || published.standard_error !== entry.snapshot ||
+          published.display_name !== row.model || Math.abs(entry.previous - entry.snapshot) > 2e-14)
+        bad('review archived standard errors');
+      row.metrics!.scoreSe = entry.previous;
+    }
+    return rows;
   },
 };
 export default board;
