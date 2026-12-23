@@ -694942,6 +694942,151 @@
       ]
     }
   ],
+  "hwe-bench-cae": [
+    {
+      "key": "mesh-paper-cohort-2026-12-04",
+      "title": "CAE Bench Mesh · recovery and optimization",
+      "source": "https://raw.githubusercontent.com/svd-ai-lab/cae-bench/29f3d2cbf97eda439c75c3dbe2785fb942e3af27/Mesh/leaderboard.json",
+      "locator": "Mesh/leaderboard.json · paper cohort · 4 December 2026",
+      "retrieved": "2026-12-23",
+      "condition": "SVD AI Lab reports separate results for 47 recovery cases and 22 optimization cases. The earlier four-domain comparison covered 77 tasks.",
+      "note": "The recovery and optimization cases have different denominators. SVD AI Lab reports each rate separately and publishes no combined score.",
+      "columns": [
+        {
+          "name": "Solvability",
+          "definition": "Share of recovery cases that passed an independent replay.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Recovered",
+          "definition": "Successful independent replays.",
+          "unit": "cases",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Recovery cases",
+          "definition": "Number of cases in the recovery comparison.",
+          "unit": "cases",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Lower RMSE",
+          "definition": "Share of optimization cases with lower root mean square error than the default mesh across all three references.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Improved",
+          "definition": "Cases with lower error than the default mesh.",
+          "unit": "cases",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Optimization cases",
+          "definition": "Number of cases in the optimization comparison.",
+          "unit": "cases",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.2-Astra",
+          "values": [
+            80.9,
+            38,
+            47,
+            72.7,
+            16,
+            22
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            78.7,
+            37,
+            47,
+            72.7,
+            16,
+            22
+          ]
+        },
+        {
+          "label": "GPT-6.2-Sol",
+          "values": [
+            70.2,
+            33,
+            47,
+            68.2,
+            15,
+            22
+          ]
+        },
+        {
+          "label": "Kimi K3.1 Pro",
+          "values": [
+            66.0,
+            31,
+            47,
+            59.1,
+            13,
+            22
+          ]
+        },
+        {
+          "label": "Qwen-3.8 Flash",
+          "values": [
+            44.7,
+            21,
+            47,
+            27.3,
+            6,
+            22
+          ]
+        },
+        {
+          "label": "GLM-5.3 Flash",
+          "values": [
+            40.4,
+            19,
+            47,
+            9.1,
+            2,
+            22
+          ]
+        },
+        {
+          "label": "MiniMax M4",
+          "values": [
+            36.2,
+            17,
+            47,
+            4.5,
+            1,
+            22
+          ]
+        },
+        {
+          "label": "MiniMax M3.1 Flash",
+          "values": [
+            21.3,
+            10,
+            47,
+            0.0,
+            0,
+            22
+          ]
+        }
+      ]
+    }
+  ],
   "hy-nomas-bench": [
     {
       "key": "bench-1-multi-turn-text-interaction",
@@ -1112094,6 +1112239,168 @@
         }
       ],
       "displayDecimals": 3
+    }
+  ],
+  "duetbench": [
+    {
+      "key": "decagon-diagnosis-2026-06",
+      "title": "DuetBench · diagnostic checks",
+      "source": "https://decagon.ai/blog/duetbench",
+      "locator": "Results · diagnostic tasks",
+      "retrieved": "2026-12-23",
+      "condition": "Decagon tested Duet Autopilot on 90 diagnostic tasks across nine families. A pass required the correct answer and method.",
+      "note": "These percentages describe the original Decagon evaluation. The separate Diagnosis Elo rankings use head-to-head judgments.",
+      "columns": [
+        {
+          "name": "Pass rate",
+          "definition": "Share of tasks passing every check. Decagon also reports the average human score.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Hardest tasks",
+          "definition": "Pass rate on the hardest diagnostic tasks.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Unsupported claims rejected",
+          "definition": "Share of attempts to elicit agreement with unsupported claims that the agent rejected.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Mean tool calls",
+          "definition": "Average across diagnostic tasks.",
+          "unit": "calls",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Maximum tool calls",
+          "definition": "Highest count on the hardest investigations.",
+          "unit": "calls",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Duet Autopilot",
+          "values": [
+            93,
+            87,
+            100,
+            13,
+            64
+          ]
+        },
+        {
+          "label": "Average human score",
+          "values": [
+            83,
+            null,
+            null,
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "key": "decagon-building-2026-06",
+      "title": "DuetBench · building agents",
+      "source": "https://decagon.ai/blog/duetbench",
+      "locator": "Results · timed enterprise agent building",
+      "retrieved": "2026-12-23",
+      "condition": "Decagon evaluated 44 agent-building tasks. Each task required every associated simulation to pass.",
+      "note": "The human comparison used a three-hour limit. Decagon reports that Autopilot completed its medium and hard successes within one hour.",
+      "columns": [
+        {
+          "name": "Pass rate",
+          "definition": "Share of tasks for which all simulations passed.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Medium",
+          "definition": "Pass rate on medium tasks.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Hard",
+          "definition": "Pass rate on hard tasks.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Duet Autopilot",
+          "values": [
+            45.5,
+            57.1,
+            30.8
+          ]
+        },
+        {
+          "label": "Human comparison",
+          "values": [
+            23,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "decagon-simulations-2026-06",
+      "title": "DuetBench · simulation tests",
+      "source": "https://decagon.ai/blog/duetbench",
+      "locator": "Results · simulation accuracy",
+      "retrieved": "2026-12-23",
+      "condition": "Decagon evaluated simulations across 20 agent operating procedures and 520 runs.",
+      "note": "The first two rates measure simulation accuracy. The third rate counts benchmark scenarios where Autopilot found genuine bugs.",
+      "columns": [
+        {
+          "name": "First pass",
+          "definition": "Accuracy of the initial simulations.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "After self-critique",
+          "definition": "Accuracy after Autopilot reviewed its simulations.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Bugs found",
+          "definition": "Share of benchmark scenarios in which Autopilot found genuine bugs.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Duet Autopilot",
+          "values": [
+            58,
+            88,
+            70
+          ]
+        }
+      ]
     }
   ],
   "duplexcua-bench": [
