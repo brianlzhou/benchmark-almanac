@@ -468877,6 +468877,51 @@
         }
       }
     },
+    "medbench-opencompass-v6-atomic": {
+      "url": "https://medbench.opencompass.org.cn/leaderboard",
+      "feed": "https://medbench.opencompass.org.cn/api/v1/base/atomic/list/v6 (periodId=13, evaluationType=1, genre=4)",
+      "terms": "Public MedBench leaderboard, Shanghai AI Laboratory and OpenCompass. https://medbench.opencompass.org.cn/",
+      "headline": "MedBench reports the overall score across five agent capabilities. Completion token counts cover each full run.",
+      "retrieved": "2026-12-23",
+      "rows": 4,
+      "unmatched": [
+        "Doubao-Seed-2.1-pro-260915"
+      ],
+      "parts": {
+        "medLhabenchDim": {
+          "name": "MedLHAbench",
+          "group": "Dimension",
+          "note": "An agent judges long-horizon tasks."
+        },
+        "dataAgentDim": {
+          "name": "DataAgent",
+          "group": "Dimension",
+          "note": "MedBench reports accuracy."
+        },
+        "ragAgentDim": {
+          "name": "RAGAgent",
+          "group": "Dimension",
+          "note": "MedBench reports mean average precision and an agent judgment."
+        },
+        "deepResearchDim": {
+          "name": "DeepResearch",
+          "group": "Dimension",
+          "note": "MedBench reports SemRec and an agent judgment."
+        },
+        "safetyAgentDim": {
+          "name": "SafetyAgent",
+          "group": "Dimension",
+          "note": "MedBench reports the defense success rate."
+        }
+      },
+      "stats": {
+        "completionThousands": {
+          "name": "Completion tokens",
+          "unit": "thousands",
+          "note": "Reported run total in thousands."
+        }
+      }
+    },
     "medbench-opencompass-v6-llm": {
       "url": "https://medbench.opencompass.org.cn/leaderboard",
       "feed": "https://medbench.opencompass.org.cn/api/v1/base/evaluation/list/v6 (periodId=11, evaluationType=1, genre=1)",
@@ -469050,6 +469095,98 @@
         },
         "medEthicsDim": {
           "name": "MedEthics",
+          "group": "Evaluation set"
+        }
+      },
+      "stats": {
+        "completionThousands": {
+          "name": "Completion tokens",
+          "unit": "thousands",
+          "note": "Reported run total in thousands."
+        }
+      }
+    },
+    "medbench-opencompass-v6-omni": {
+      "url": "https://medbench.opencompass.org.cn/leaderboard",
+      "feed": "https://medbench.opencompass.org.cn/api/v1/base/evaluation/list/v6 (periodId=12, evaluationType=1, genre=3)",
+      "terms": "Public MedBench leaderboard, Shanghai AI Laboratory and OpenCompass. https://medbench.opencompass.org.cn/",
+      "headline": "MedBench reports an overall score across three dimensions. The self-test leaderboard reports separate evaluations.",
+      "retrieved": "2026-12-23",
+      "rows": 7,
+      "unmatched": [
+        "Doubao-Seed-2.1-pro-260915"
+      ],
+      "parts": {
+        "medVisualPerTxtDim": {
+          "name": "Medical Visual Perception and Text Extraction",
+          "group": "Dimension"
+        },
+        "medCrossSemanticUnderstandDim": {
+          "name": "Multimodal Semantic Reasoning",
+          "group": "Dimension"
+        },
+        "medClinicalSupportDim": {
+          "name": "Multimodal Clinical Decision Support",
+          "group": "Dimension"
+        },
+        "medDetectDim": {
+          "name": "MedDetect",
+          "note": "MedBench reports intersection over union and accuracy.",
+          "group": "Evaluation set"
+        },
+        "medClassDim": {
+          "name": "MedClass",
+          "note": "MedBench reports accuracy.",
+          "group": "Evaluation set"
+        },
+        "medOcrDim": {
+          "name": "MedOCR",
+          "note": "MedBench subtracts normalized edit distance from one.",
+          "group": "Evaluation set"
+        },
+        "medVqaDim": {
+          "name": "MedVQA",
+          "note": "MedBench reports macro recall and an agent judgment.",
+          "group": "Evaluation set"
+        },
+        "medGenDim": {
+          "name": "MedGen",
+          "note": "MedBench reports macro recall and an agent judgment.",
+          "group": "Evaluation set"
+        },
+        "medQcDim": {
+          "name": "MedQC",
+          "note": "MedBench reports micro F1.",
+          "group": "Evaluation set"
+        },
+        "medSeqImDim": {
+          "name": "MedSeqIm",
+          "note": "MedBench reports macro recall and an agent judgment.",
+          "group": "Evaluation set"
+        },
+        "med3dVqaDim": {
+          "name": "Med3DVQA",
+          "note": "MedBench reports accuracy.",
+          "group": "Evaluation set"
+        },
+        "medDiffDxDim": {
+          "name": "MedDiffDx",
+          "note": "MedBench reports macro recall and an agent judgment.",
+          "group": "Evaluation set"
+        },
+        "medTherapyDim": {
+          "name": "MedTherapy",
+          "note": "MedBench reports macro recall and an agent judgment.",
+          "group": "Evaluation set"
+        },
+        "medCourseDim": {
+          "name": "MedCourse",
+          "note": "MedBench reports macro recall and an agent judgment.",
+          "group": "Evaluation set"
+        },
+        "medRealMmDim": {
+          "name": "MedRealMM",
+          "note": "An agent judges the responses.",
           "group": "Evaluation set"
         }
       },
