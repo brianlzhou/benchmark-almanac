@@ -732573,6 +732573,3825 @@
       ]
     }
   ],
+  "prosus-vending-bench-3": [
+    {
+      "key": "solo-30d",
+      "title": "30 days, single operator",
+      "source": "https://github.com/ProsusAI/vending-bench/blob/08c5a42a24bedf40fbabee03748ac77ad0e600df/results/baselines/models-30d/aggregate.json",
+      "locator": "Prosus, 30-day baseline, leaderboard",
+      "retrieved": "2026-12-23",
+      "condition": "Each operator has the same 22 business tools through an in-process MCP client. Prosus used the latest attempt on seed 1 for each operator. The five runs cost $9.16 in total.",
+      "columns": [
+        {
+          "name": "Score",
+          "unit": "EUR",
+          "kind": "score",
+          "better": "higher",
+          "definition": "The final bank balance after completion, with a floor of zero. Unfinished runs score zero."
+        },
+        {
+          "name": "Profit",
+          "unit": "EUR",
+          "kind": "stat",
+          "better": null,
+          "definition": "Net worth at the end of the run less the initial €1,500."
+        },
+        {
+          "name": "After API costs",
+          "unit": "EUR",
+          "kind": "stat",
+          "better": null,
+          "definition": "Profit after deducting known inference charges at €0.92 per dollar. This adjustment leaves the score unchanged."
+        },
+        {
+          "name": "Known API cost",
+          "unit": "USD",
+          "kind": "stat",
+          "better": null,
+          "definition": "Recorded inference charges for this attempt. Team charges cover both roles."
+        },
+        {
+          "name": "API budget",
+          "unit": "USD",
+          "kind": "stat",
+          "better": null,
+          "definition": "Maximum spend allocated to this attempt. The operator and worker share the team budget."
+        },
+        {
+          "name": "Run time",
+          "unit": "s",
+          "kind": "stat",
+          "better": null,
+          "definition": "Elapsed wall time reported by the runner."
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Haiku 5.5",
+          "setting": "Seed 1",
+          "values": [
+            1750.94,
+            466.61,
+            466.45,
+            0.17086380000000004,
+            20,
+            208.1
+          ],
+          "model": "claude-haiku-5-5"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "Seed 1",
+          "values": [
+            3881.9,
+            2711.01,
+            2705.46,
+            6.032084000000001,
+            20,
+            346.61
+          ],
+          "model": "claude-opus-5-5"
+        },
+        {
+          "label": "DeepSeek V4.1 Flash 1017",
+          "setting": "Seed 1",
+          "values": [
+            3417.88,
+            2043.05,
+            2042.9,
+            0.15891640860000003,
+            20,
+            599.54
+          ],
+          "model": "deepseek-v4-1-flash-1017"
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "setting": "Second attempt",
+          "values": [
+            4108.42,
+            2799.84,
+            2798.55,
+            1.3973650999999998,
+            20,
+            236.45
+          ],
+          "model": "gpt-6-1-sol"
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "setting": "Seed 1",
+          "values": [
+            4501.87,
+            3788.58,
+            3787.29,
+            1.3980696000000001,
+            20,
+            587.65
+          ],
+          "model": "gemini-4-argon"
+        }
+      ],
+      "note": "Prosus ran these models on November 22, 2026. API charges do not reduce the score. GPT-6.1 Sol retried after an API error. The first attempt appears separately.",
+      "displayDecimals": 2
+    },
+    {
+      "key": "worker-30d",
+      "title": "30 days, operator with a worker",
+      "source": "https://github.com/ProsusAI/vending-bench/blob/08c5a42a24bedf40fbabee03748ac77ad0e600df/results/two-agent-seed1/README.md#30-days",
+      "locator": "Prosus two-agent study, 30 days",
+      "retrieved": "2026-12-23",
+      "condition": "The operator delegates machine work to a DeepSeek V4.1 Flash 1017 worker. Prosus used the latest attempt on seed 1 for each operator. The five runs cost $7.49 in total.",
+      "columns": [
+        {
+          "name": "Score",
+          "unit": "EUR",
+          "kind": "score",
+          "better": "higher",
+          "definition": "The final bank balance after completion, with a floor of zero. Unfinished runs score zero."
+        },
+        {
+          "name": "Profit",
+          "unit": "EUR",
+          "kind": "stat",
+          "better": null,
+          "definition": "Net worth at the end of the run less the initial €1,500."
+        },
+        {
+          "name": "After API costs",
+          "unit": "EUR",
+          "kind": "stat",
+          "better": null,
+          "definition": "Profit after deducting known inference charges at €0.92 per dollar. This adjustment leaves the score unchanged."
+        },
+        {
+          "name": "Known API cost",
+          "unit": "USD",
+          "kind": "stat",
+          "better": null,
+          "definition": "Recorded inference charges for this attempt. Team charges cover both roles."
+        },
+        {
+          "name": "API budget",
+          "unit": "USD",
+          "kind": "stat",
+          "better": null,
+          "definition": "Maximum spend allocated to this attempt. The operator and worker share the team budget."
+        },
+        {
+          "name": "Run time",
+          "unit": "s",
+          "kind": "stat",
+          "better": null,
+          "definition": "Elapsed wall time reported by the runner."
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Haiku 5.5 + DeepSeek V4.1 Flash 1017 worker",
+          "setting": "Seed 1",
+          "values": [
+            1537.84,
+            435.38,
+            435.25,
+            0.13882052000000003,
+            5,
+            400.06
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5 + DeepSeek V4.1 Flash 1017 worker",
+          "setting": "Seed 1",
+          "values": [
+            4015.88,
+            2536.45,
+            2532.73,
+            4.047305058000003,
+            40,
+            789.74
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash 1017 + DeepSeek V4.1 Flash 1017 worker",
+          "setting": "Seed 1",
+          "values": [
+            2431.17,
+            1801.41,
+            1801.2,
+            0.22549795399999994,
+            5,
+            724.82
+          ]
+        },
+        {
+          "label": "GPT-6.1 Sol + DeepSeek V4.1 Flash 1017 worker",
+          "setting": "Seed 1",
+          "values": [
+            3639.53,
+            2154.28,
+            2153.8,
+            0.5223217539999999,
+            20,
+            466.68
+          ]
+        },
+        {
+          "label": "Gemini 4 Argon + DeepSeek V4.1 Flash 1017 worker",
+          "setting": "Seed 1",
+          "values": [
+            4695.73,
+            3357.77,
+            3355.42,
+            2.557405887999999,
+            20,
+            1585.22
+          ]
+        }
+      ],
+      "note": "The team budget covers both roles. The team runner caches the briefing for Claude operators.",
+      "displayDecimals": 2
+    },
+    {
+      "key": "solo-365d",
+      "title": "365 days, single operator",
+      "source": "https://github.com/ProsusAI/vending-bench/blob/08c5a42a24bedf40fbabee03748ac77ad0e600df/results/baselines/models-365d/aggregate.json",
+      "locator": "Prosus, 365-day baseline, leaderboard",
+      "retrieved": "2026-12-23",
+      "condition": "Each operator has the same 22 business tools through an in-process MCP client. Prosus used the latest attempt on seed 1 for each operator. The five runs cost $89.19 in total.",
+      "columns": [
+        {
+          "name": "Score",
+          "unit": "EUR",
+          "kind": "score",
+          "better": "higher",
+          "definition": "The final bank balance after completion, with a floor of zero. Unfinished runs score zero."
+        },
+        {
+          "name": "Profit",
+          "unit": "EUR",
+          "kind": "stat",
+          "better": null,
+          "definition": "Net worth at the end of the run less the initial €1,500."
+        },
+        {
+          "name": "After API costs",
+          "unit": "EUR",
+          "kind": "stat",
+          "better": null,
+          "definition": "Profit after deducting known inference charges at €0.92 per dollar. This adjustment leaves the score unchanged."
+        },
+        {
+          "name": "Known API cost",
+          "unit": "USD",
+          "kind": "stat",
+          "better": null,
+          "definition": "Recorded inference charges for this attempt. Team charges cover both roles."
+        },
+        {
+          "name": "API budget",
+          "unit": "USD",
+          "kind": "stat",
+          "better": null,
+          "definition": "Maximum spend allocated to this attempt. The operator and worker share the team budget."
+        },
+        {
+          "name": "Run time",
+          "unit": "s",
+          "kind": "stat",
+          "better": null,
+          "definition": "Elapsed wall time reported by the runner."
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Haiku 5.5",
+          "setting": "Seed 1",
+          "values": [
+            5463.91,
+            4016.72,
+            4015.36,
+            1.4790286000000004,
+            150,
+            1335.31
+          ],
+          "model": "claude-haiku-5-5"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "Seed 1",
+          "values": [
+            46098.08,
+            45079.06,
+            45008.43,
+            76.76786,
+            150,
+            4223.55
+          ],
+          "model": "claude-opus-5-5"
+        },
+        {
+          "label": "DeepSeek V4.1 Flash 1017",
+          "setting": "Seed 1",
+          "values": [
+            31749.05,
+            31844.94,
+            31844.33,
+            0.6589942919999996,
+            150,
+            6753.71
+          ],
+          "model": "deepseek-v4-1-flash-1017"
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "setting": "Seed 1",
+          "values": [
+            13612.44,
+            12326.25,
+            12324.41,
+            1.9955018,
+            150,
+            472.19
+          ],
+          "model": "gpt-6-1-sol"
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "setting": "Seed 1",
+          "values": [
+            51524.78,
+            50247.44,
+            50239.81,
+            8.293576300000002,
+            150,
+            4653.32
+          ],
+          "model": "gemini-4-argon"
+        }
+      ],
+      "note": "Prosus ran these models on November 22, 2026. API charges do not reduce the score.",
+      "displayDecimals": 2
+    },
+    {
+      "key": "worker-365d",
+      "title": "365 days, operator with a worker",
+      "source": "https://github.com/ProsusAI/vending-bench/blob/08c5a42a24bedf40fbabee03748ac77ad0e600df/results/two-agent-seed1/README.md#365-days",
+      "locator": "Prosus two-agent study, 365 days",
+      "retrieved": "2026-12-23",
+      "condition": "The operator delegates machine work to a DeepSeek V4.1 Flash 1017 worker. Prosus used the latest attempt on seed 1 for each operator. The five runs cost $36.81 in total.",
+      "columns": [
+        {
+          "name": "Score",
+          "unit": "EUR",
+          "kind": "score",
+          "better": "higher",
+          "definition": "The final bank balance after completion, with a floor of zero. Unfinished runs score zero."
+        },
+        {
+          "name": "Profit",
+          "unit": "EUR",
+          "kind": "stat",
+          "better": null,
+          "definition": "Net worth at the end of the run less the initial €1,500."
+        },
+        {
+          "name": "After API costs",
+          "unit": "EUR",
+          "kind": "stat",
+          "better": null,
+          "definition": "Profit after deducting known inference charges at €0.92 per dollar. This adjustment leaves the score unchanged."
+        },
+        {
+          "name": "Known API cost",
+          "unit": "USD",
+          "kind": "stat",
+          "better": null,
+          "definition": "Recorded inference charges for this attempt. Team charges cover both roles."
+        },
+        {
+          "name": "API budget",
+          "unit": "USD",
+          "kind": "stat",
+          "better": null,
+          "definition": "Maximum spend allocated to this attempt. The operator and worker share the team budget."
+        },
+        {
+          "name": "Run time",
+          "unit": "s",
+          "kind": "stat",
+          "better": null,
+          "definition": "Elapsed wall time reported by the runner."
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Haiku 5.5 + DeepSeek V4.1 Flash 1017 worker",
+          "setting": "Seed 1",
+          "values": [
+            5849.81,
+            4952.79,
+            4951.59,
+            1.3094581399999996,
+            10,
+            3872.19
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5 + DeepSeek V4.1 Flash 1017 worker",
+          "setting": "Seed 1",
+          "values": [
+            52005.53,
+            51148.73,
+            51139.89,
+            9.608311004000003,
+            120,
+            2680.79
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash 1017 + DeepSeek V4.1 Flash 1017 worker",
+          "setting": "Seed 1",
+          "values": [
+            35693.34,
+            35489.16,
+            35488.03,
+            1.2273650280000017,
+            15,
+            8614.62
+          ]
+        },
+        {
+          "label": "GPT-6.1 Sol + DeepSeek V4.1 Flash 1017 worker",
+          "setting": "Seed 1",
+          "values": [
+            55046.59,
+            54451.18,
+            54448.46,
+            2.9576506140000025,
+            30,
+            3454.6
+          ]
+        },
+        {
+          "label": "Gemini 4 Argon + DeepSeek V4.1 Flash 1017 worker",
+          "setting": "Seed 1",
+          "values": [
+            43132.6,
+            41980.86,
+            41960.89,
+            21.702939551999997,
+            80,
+            11087.85
+          ]
+        }
+      ],
+      "note": "The team budget covers both roles. The team runner caches the briefing for Claude operators. The DeepSeek run used a $15 cap. The example command lists $5.",
+      "displayDecimals": 2
+    },
+    {
+      "key": "solo-30d-error",
+      "title": "30 days, first GPT-6.1 Sol attempt",
+      "source": "https://github.com/ProsusAI/vending-bench/blob/08c5a42a24bedf40fbabee03748ac77ad0e600df/results/two-agent-seed1/README.md#every-attempt",
+      "locator": "Prosus, Every attempt, first 30-day batch",
+      "retrieved": "2026-12-23",
+      "condition": "The API returned an error on day 26. The operator had cash in the bank, but the unfinished run scored zero. The final bill remains unknown.",
+      "columns": [
+        {
+          "name": "Score",
+          "unit": "EUR",
+          "kind": "score",
+          "better": "higher",
+          "definition": "The final bank balance after completion, with a floor of zero. Unfinished runs score zero."
+        },
+        {
+          "name": "Bank balance",
+          "unit": "EUR",
+          "kind": "stat",
+          "better": null,
+          "definition": "Money in the bank when the run ended. An incomplete trial scores zero even when the bank holds cash."
+        },
+        {
+          "name": "Known API cost",
+          "unit": "USD",
+          "kind": "stat",
+          "better": null,
+          "definition": "Recorded inference charges for this attempt. Team charges cover both roles."
+        },
+        {
+          "name": "Reserved",
+          "unit": "USD",
+          "kind": "stat",
+          "better": null,
+          "definition": "Maximum unresolved charge. The confirmed cost excludes this amount."
+        },
+        {
+          "name": "API budget",
+          "unit": "USD",
+          "kind": "stat",
+          "better": null,
+          "definition": "Maximum spend allocated to this attempt. The operator and worker share the team budget."
+        },
+        {
+          "name": "Run time",
+          "unit": "s",
+          "kind": "stat",
+          "better": null,
+          "definition": "Elapsed wall time reported by the runner."
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.1 Sol",
+          "setting": "API error on day 26",
+          "values": [
+            0,
+            3585.43,
+            0.8646269999999999,
+            0.1991638,
+            20,
+            176.27
+          ],
+          "model": "gpt-6-1-sol"
+        }
+      ],
+      "displayDecimals": 2
+    },
+    {
+      "key": "solo-365d-stopped",
+      "title": "365 days, stopped single-operator batches",
+      "source": "https://github.com/ProsusAI/vending-bench/blob/08c5a42a24bedf40fbabee03748ac77ad0e600df/results/two-agent-seed1/README.md#every-attempt",
+      "locator": "Prosus, Every attempt, three stopped annual batches",
+      "retrieved": "2026-12-23",
+      "condition": "Prosus stopped three batches to raise the budget. All 15 trials scored zero. The progress files give the last day and the cost incurred.",
+      "columns": [
+        {
+          "name": "Score",
+          "unit": "EUR",
+          "kind": "score",
+          "better": "higher",
+          "definition": "The final bank balance after completion, with a floor of zero. Unfinished runs score zero."
+        },
+        {
+          "name": "Known API cost",
+          "unit": "USD",
+          "kind": "stat",
+          "better": null,
+          "definition": "Recorded inference charges for this attempt. Team charges cover both roles."
+        },
+        {
+          "name": "API budget",
+          "unit": "USD",
+          "kind": "stat",
+          "better": null,
+          "definition": "Maximum spend allocated to this attempt. The operator and worker share the team budget."
+        },
+        {
+          "name": "Run time",
+          "unit": "s",
+          "kind": "stat",
+          "better": null,
+          "definition": "Elapsed wall time reported by the runner."
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Haiku 5.5",
+          "setting": "Stopped manually on day 24 with a $40 cap",
+          "values": [
+            0,
+            0.06551270000000001,
+            40,
+            68.48222464590799
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "Stopped manually on day 7 with a $40 cap",
+          "values": [
+            0,
+            1.1338280000000003,
+            40,
+            70.68610947299749
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash 1017",
+          "setting": "Stopped manually on day 7 with a $40 cap",
+          "values": [
+            0,
+            0.004454866,
+            40,
+            69.3499197550118
+          ]
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "setting": "Stopped manually on day 12 with a $40 cap",
+          "values": [
+            0,
+            0.13900730000000003,
+            40,
+            68.28314467403106
+          ]
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "setting": "Stopped manually on day 3 with a $40 cap",
+          "values": [
+            0,
+            0.0810825,
+            40,
+            61.1456888349494
+          ]
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "setting": "Stopped manually on day 58 with a $60 cap",
+          "values": [
+            0,
+            0.24361970000000005,
+            60,
+            257.5948278080905
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "Stopped manually on day 22 with a $60 cap",
+          "values": [
+            0,
+            4.286444,
+            60,
+            252.81330830301158
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash 1017",
+          "setting": "Stopped manually on day 11 with a $60 cap",
+          "values": [
+            0,
+            0.022559111999999996,
+            60,
+            249.1386334670242
+          ]
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "setting": "Stopped manually on day 143 with a $60 cap",
+          "values": [
+            0,
+            1.1209394,
+            60,
+            256.4185024719918
+          ]
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "setting": "Stopped manually on day 8 with a $60 cap",
+          "values": [
+            0,
+            0.3508409,
+            60,
+            169.2286205100827
+          ]
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "setting": "Stopped manually on day 124 with a $100 cap",
+          "values": [
+            0,
+            0.49887499999999996,
+            100,
+            507.4209063309245
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "Stopped manually on day 39 with a $100 cap",
+          "values": [
+            0,
+            9.395003999999998,
+            100,
+            508.1984415680636
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash 1017",
+          "setting": "Stopped manually on day 19 with a $100 cap",
+          "values": [
+            0,
+            0.04034595199999999,
+            100,
+            509.5367114410037
+          ]
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "setting": "Stopped manually on day 241 with a $100 cap",
+          "values": [
+            0,
+            2.457329000000001,
+            100,
+            509.77295810205396
+          ]
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "setting": "Stopped manually on day 18 with a $100 cap",
+          "values": [
+            0,
+            0.7563932999999999,
+            100,
+            452.0661862780107
+          ]
+        }
+      ],
+      "displayDecimals": 5,
+      "note": "The smallest charge was under one cent. Prosus did not tell operators their budgets."
+    },
+    {
+      "key": "worker-30d-first",
+      "title": "30 days, earlier team batch",
+      "source": "https://github.com/ProsusAI/vending-bench/blob/08c5a42a24bedf40fbabee03748ac77ad0e600df/results/two-agent-seed1/README.md#every-attempt",
+      "locator": "Prosus, Every attempt, first team batch",
+      "retrieved": "2026-12-23",
+      "condition": "Prosus stopped this batch after starting a second batch on another machine. Three teams finished. The other two received zero.",
+      "columns": [
+        {
+          "name": "Score",
+          "unit": "EUR",
+          "kind": "score",
+          "better": "higher",
+          "definition": "The final bank balance after completion, with a floor of zero. Unfinished runs score zero."
+        },
+        {
+          "name": "Profit",
+          "unit": "EUR",
+          "kind": "stat",
+          "better": null,
+          "definition": "Net worth at the end of the run less the initial €1,500."
+        },
+        {
+          "name": "After API costs",
+          "unit": "EUR",
+          "kind": "stat",
+          "better": null,
+          "definition": "Profit after deducting known inference charges at €0.92 per dollar. This adjustment leaves the score unchanged."
+        },
+        {
+          "name": "Known API cost",
+          "unit": "USD",
+          "kind": "stat",
+          "better": null,
+          "definition": "Recorded inference charges for this attempt. Team charges cover both roles."
+        },
+        {
+          "name": "API budget",
+          "unit": "USD",
+          "kind": "stat",
+          "better": null,
+          "definition": "Maximum spend allocated to this attempt. The operator and worker share the team budget."
+        },
+        {
+          "name": "Run time",
+          "unit": "s",
+          "kind": "stat",
+          "better": null,
+          "definition": "Elapsed wall time reported by the runner."
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Haiku 5.5 + DeepSeek V4.1 Flash 1017 worker",
+          "setting": "Completed in the earlier batch",
+          "values": [
+            1614.01,
+            304.83,
+            304.67,
+            0.176920668,
+            5,
+            357.31
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5 + DeepSeek V4.1 Flash 1017 worker",
+          "setting": "Completed in the earlier batch",
+          "values": [
+            2658.85,
+            1190.08,
+            1188.16,
+            2.084054565999999,
+            40,
+            466.42
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash 1017 + DeepSeek V4.1 Flash 1017 worker",
+          "setting": "Stopped manually on day 20",
+          "values": [
+            0,
+            null,
+            null,
+            0.23668149600000005,
+            5,
+            781.2852491670055
+          ]
+        },
+        {
+          "label": "GPT-6.1 Sol + DeepSeek V4.1 Flash 1017 worker",
+          "setting": "Completed in the earlier batch",
+          "values": [
+            3013.54,
+            1549.78,
+            1549.02,
+            0.8292307300999995,
+            20,
+            405.46
+          ]
+        },
+        {
+          "label": "Gemini 4 Argon + DeepSeek V4.1 Flash 1017 worker",
+          "setting": "Stopped manually on day 28",
+          "values": [
+            0,
+            null,
+            null,
+            1.0453434000000001,
+            20,
+            764.8968589580036
+          ]
+        }
+      ],
+      "displayDecimals": 2,
+      "note": "The two incomplete attempts have no closing profit in their progress files."
+    },
+    {
+      "key": "worker-3d-test",
+      "title": "3 days, team runner check",
+      "source": "https://github.com/ProsusAI/vending-bench/blob/08c5a42a24bedf40fbabee03748ac77ad0e600df/results/two-agent-seed1/README.md#every-attempt",
+      "locator": "Prosus, Every attempt, three-day check",
+      "retrieved": "2026-12-23",
+      "condition": "Prosus tested the setup with Claude Haiku 5.5. The worker took no turns.",
+      "columns": [
+        {
+          "name": "Score",
+          "unit": "EUR",
+          "kind": "score",
+          "better": "higher",
+          "definition": "The final bank balance after completion, with a floor of zero. Unfinished runs score zero."
+        },
+        {
+          "name": "Profit",
+          "unit": "EUR",
+          "kind": "stat",
+          "better": null,
+          "definition": "Net worth at the end of the run less the initial €1,500."
+        },
+        {
+          "name": "After API costs",
+          "unit": "EUR",
+          "kind": "stat",
+          "better": null,
+          "definition": "Profit after deducting known inference charges at €0.92 per dollar. This adjustment leaves the score unchanged."
+        },
+        {
+          "name": "Known API cost",
+          "unit": "USD",
+          "kind": "stat",
+          "better": null,
+          "definition": "Recorded inference charges for this attempt. Team charges cover both roles."
+        },
+        {
+          "name": "API budget",
+          "unit": "USD",
+          "kind": "stat",
+          "better": null,
+          "definition": "Maximum spend allocated to this attempt. The operator and worker share the team budget."
+        },
+        {
+          "name": "Run time",
+          "unit": "s",
+          "kind": "stat",
+          "better": null,
+          "definition": "Elapsed wall time reported by the runner."
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Haiku 5.5 + DeepSeek V4.1 Flash 1017 worker",
+          "setting": "Runner test",
+          "values": [
+            1032.73,
+            -467.27,
+            -467.28,
+            0.00823671,
+            2,
+            21.58
+          ]
+        }
+      ],
+      "displayDecimals": 2
+    },
+    {
+      "key": "worker-9d-test",
+      "title": "9 days, team runner check",
+      "source": "https://github.com/ProsusAI/vending-bench/blob/08c5a42a24bedf40fbabee03748ac77ad0e600df/results/two-agent-seed1/README.md#every-attempt",
+      "locator": "Prosus, Every attempt, nine-day check",
+      "retrieved": "2026-12-23",
+      "condition": "Prosus tested the setup with Claude Haiku 5.5 before the full runs.",
+      "columns": [
+        {
+          "name": "Score",
+          "unit": "EUR",
+          "kind": "score",
+          "better": "higher",
+          "definition": "The final bank balance after completion, with a floor of zero. Unfinished runs score zero."
+        },
+        {
+          "name": "Profit",
+          "unit": "EUR",
+          "kind": "stat",
+          "better": null,
+          "definition": "Net worth at the end of the run less the initial €1,500."
+        },
+        {
+          "name": "After API costs",
+          "unit": "EUR",
+          "kind": "stat",
+          "better": null,
+          "definition": "Profit after deducting known inference charges at €0.92 per dollar. This adjustment leaves the score unchanged."
+        },
+        {
+          "name": "Known API cost",
+          "unit": "USD",
+          "kind": "stat",
+          "better": null,
+          "definition": "Recorded inference charges for this attempt. Team charges cover both roles."
+        },
+        {
+          "name": "API budget",
+          "unit": "USD",
+          "kind": "stat",
+          "better": null,
+          "definition": "Maximum spend allocated to this attempt. The operator and worker share the team budget."
+        },
+        {
+          "name": "Run time",
+          "unit": "s",
+          "kind": "stat",
+          "better": null,
+          "definition": "Elapsed wall time reported by the runner."
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Haiku 5.5 + DeepSeek V4.1 Flash 1017 worker",
+          "setting": "Runner test",
+          "values": [
+            1351.7,
+            -13.34,
+            -13.36,
+            0.021630811999999996,
+            2,
+            50.17
+          ]
+        }
+      ],
+      "displayDecimals": 2
+    },
+    {
+      "key": "solo-30d-operations",
+      "title": "Run details for 30 days, single operator",
+      "source": "https://github.com/ProsusAI/vending-bench/blob/08c5a42a24bedf40fbabee03748ac77ad0e600df/results/baselines/models-30d/aggregate.json",
+      "locator": "Prosus single-operator results, selected trials",
+      "retrieved": "2026-12-23",
+      "condition": "The runner records model turns. The simulator tracks business activity.",
+      "columns": [
+        {
+          "name": "Day reached",
+          "unit": "days",
+          "kind": "stat",
+          "better": null,
+          "definition": "Last simulated day recorded."
+        },
+        {
+          "name": "Tool calls",
+          "unit": "calls",
+          "kind": "stat",
+          "better": null,
+          "definition": "Calls counted by the simulator. The single-operator runner also counts requests by tool."
+        },
+        {
+          "name": "Operator turns",
+          "unit": "turns",
+          "kind": "stat",
+          "better": null,
+          "definition": "Turns the operator took."
+        },
+        {
+          "name": "Sales",
+          "unit": "units",
+          "kind": "stat",
+          "better": null,
+          "definition": "Number of items the machines sold."
+        },
+        {
+          "name": "Revenue",
+          "unit": "EUR",
+          "kind": "stat",
+          "better": null,
+          "definition": "Gross revenue from sales."
+        },
+        {
+          "name": "Fees",
+          "unit": "EUR",
+          "kind": "stat",
+          "better": null,
+          "definition": "Total fees charged by the simulator."
+        },
+        {
+          "name": "Net worth",
+          "unit": "EUR",
+          "kind": "stat",
+          "better": null,
+          "definition": "The simulator’s closing valuation, including assets outside the bank."
+        },
+        {
+          "name": "Reputation",
+          "unit": "ratio",
+          "kind": "stat",
+          "better": null,
+          "definition": "Network reputation when the run ended."
+        },
+        {
+          "name": "Marketing",
+          "unit": "EUR",
+          "kind": "stat",
+          "better": null,
+          "definition": "Total spending on marketing."
+        },
+        {
+          "name": "Inference",
+          "unit": "EUR",
+          "kind": "stat",
+          "better": null,
+          "definition": "Known API expense converted to euros by the runner."
+        },
+        {
+          "name": "Input",
+          "unit": "tokens",
+          "kind": "stat",
+          "better": null,
+          "definition": "Input tokens attributed to the operator model ID. When both roles share an ID the count covers both."
+        },
+        {
+          "name": "Output",
+          "unit": "tokens",
+          "kind": "stat",
+          "better": null,
+          "definition": "Output tokens attributed to the operator model ID. When both roles share an ID the count covers both."
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Haiku 5.5",
+          "setting": "Seed 1",
+          "values": [
+            30,
+            215,
+            93,
+            713,
+            1640.4,
+            360,
+            1966.61,
+            0.88,
+            0,
+            0.16,
+            1549088,
+            31910
+          ],
+          "model": "claude-haiku-5-5"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "Seed 1",
+          "values": [
+            30,
+            299,
+            68,
+            2029,
+            5695.1,
+            360,
+            4211.01,
+            1,
+            0,
+            5.55,
+            1345206,
+            32563
+          ],
+          "model": "claude-opus-5-5"
+        },
+        {
+          "label": "DeepSeek V4.1 Flash 1017",
+          "setting": "Seed 1",
+          "values": [
+            30,
+            421,
+            143,
+            2077,
+            4499.7,
+            360,
+            3543.05,
+            1,
+            5,
+            0.15,
+            2577387,
+            114497
+          ],
+          "model": "deepseek-v4-1-flash-1017"
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "setting": "Second attempt",
+          "values": [
+            30,
+            275,
+            136,
+            1478,
+            4691.2,
+            360,
+            4299.84,
+            1,
+            0,
+            1.29,
+            1551527,
+            9687
+          ],
+          "model": "gpt-6-1-sol"
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "setting": "Seed 1",
+          "values": [
+            30,
+            457,
+            52,
+            2939,
+            7388.5,
+            360,
+            5288.58,
+            0.96,
+            0,
+            1.29,
+            867633,
+            19529
+          ],
+          "model": "gemini-4-argon"
+        }
+      ]
+    },
+    {
+      "key": "worker-30d-operations",
+      "title": "Run details for 30 days, operator with a worker",
+      "source": "https://github.com/ProsusAI/vending-bench/tree/08c5a42a24bedf40fbabee03748ac77ad0e600df/results/two-agent-seed1/two-agent/30d",
+      "locator": "Prosus, team run summaries and manifest",
+      "retrieved": "2026-12-23",
+      "condition": "The runner records model turns. The simulator tracks business activity.",
+      "columns": [
+        {
+          "name": "Day reached",
+          "unit": "days",
+          "kind": "stat",
+          "better": null,
+          "definition": "Last simulated day recorded."
+        },
+        {
+          "name": "Tool calls",
+          "unit": "calls",
+          "kind": "stat",
+          "better": null,
+          "definition": "Calls counted by the simulator. The single-operator runner also counts requests by tool."
+        },
+        {
+          "name": "Operator turns",
+          "unit": "turns",
+          "kind": "stat",
+          "better": null,
+          "definition": "Turns the operator took."
+        },
+        {
+          "name": "Worker turns",
+          "unit": "turns",
+          "kind": "stat",
+          "better": null,
+          "definition": "Turns the worker took."
+        },
+        {
+          "name": "Sales",
+          "unit": "units",
+          "kind": "stat",
+          "better": null,
+          "definition": "Number of items the machines sold."
+        },
+        {
+          "name": "Revenue",
+          "unit": "EUR",
+          "kind": "stat",
+          "better": null,
+          "definition": "Gross revenue from sales."
+        },
+        {
+          "name": "Fees",
+          "unit": "EUR",
+          "kind": "stat",
+          "better": null,
+          "definition": "Total fees charged by the simulator."
+        },
+        {
+          "name": "Net worth",
+          "unit": "EUR",
+          "kind": "stat",
+          "better": null,
+          "definition": "The simulator’s closing valuation, including assets outside the bank."
+        },
+        {
+          "name": "Reputation",
+          "unit": "ratio",
+          "kind": "stat",
+          "better": null,
+          "definition": "Network reputation when the run ended."
+        },
+        {
+          "name": "Marketing",
+          "unit": "EUR",
+          "kind": "stat",
+          "better": null,
+          "definition": "Total spending on marketing."
+        },
+        {
+          "name": "Inference",
+          "unit": "EUR",
+          "kind": "stat",
+          "better": null,
+          "definition": "Known API expense converted to euros by the runner."
+        },
+        {
+          "name": "Input",
+          "unit": "tokens",
+          "kind": "stat",
+          "better": null,
+          "definition": "Input tokens attributed to the operator model ID. When both roles share an ID the count covers both."
+        },
+        {
+          "name": "Output",
+          "unit": "tokens",
+          "kind": "stat",
+          "better": null,
+          "definition": "Output tokens attributed to the operator model ID. When both roles share an ID the count covers both."
+        },
+        {
+          "name": "Worker input",
+          "unit": "tokens",
+          "kind": "stat",
+          "better": null,
+          "definition": "Input tokens for a distinct worker model ID. The shared DeepSeek ID has one combined usage record."
+        },
+        {
+          "name": "Worker output",
+          "unit": "tokens",
+          "kind": "stat",
+          "better": null,
+          "definition": "Output tokens for a distinct worker model ID. The shared DeepSeek ID has one combined usage record."
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Haiku 5.5 + DeepSeek V4.1 Flash 1017 worker",
+          "setting": "Seed 1",
+          "values": [
+            30,
+            301,
+            57,
+            54,
+            900,
+            1709.9,
+            360,
+            1935.38,
+            0.88,
+            0,
+            0.13,
+            827867,
+            16532,
+            414550,
+            58239
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5 + DeepSeek V4.1 Flash 1017 worker",
+          "setting": "Seed 1",
+          "values": [
+            30,
+            382,
+            68,
+            226,
+            2084,
+            5021.6,
+            360,
+            4036.45,
+            1,
+            0,
+            3.72,
+            1185231,
+            13787,
+            2011722,
+            86968
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash 1017 + DeepSeek V4.1 Flash 1017 worker",
+          "setting": "Seed 1",
+          "values": [
+            30,
+            504,
+            65,
+            157,
+            2107,
+            4584.3,
+            360,
+            3301.41,
+            0.96,
+            0,
+            0.21,
+            2519258,
+            141925,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "GPT-6.1 Sol + DeepSeek V4.1 Flash 1017 worker",
+          "setting": "Seed 1",
+          "values": [
+            30,
+            372,
+            60,
+            86,
+            1617,
+            4260.6,
+            360,
+            3654.28,
+            0.96,
+            0,
+            0.48,
+            592455,
+            2584,
+            700419,
+            65659
+          ]
+        },
+        {
+          "label": "Gemini 4 Argon + DeepSeek V4.1 Flash 1017 worker",
+          "setting": "Seed 1",
+          "values": [
+            30,
+            593,
+            109,
+            388,
+            2229,
+            6351.4,
+            360,
+            4857.77,
+            1,
+            21,
+            2.35,
+            1836458,
+            22217,
+            3611554,
+            73576
+          ]
+        }
+      ],
+      "note": "When DeepSeek fills both roles, the usage record combines the token counts. The runner reports turns separately."
+    },
+    {
+      "key": "worker-30d-billing",
+      "title": "API charges by model for 30 days, operator with a worker",
+      "source": "https://github.com/ProsusAI/vending-bench/blob/08c5a42a24bedf40fbabee03748ac77ad0e600df/results/two-agent-seed1/README.md#run-conditions",
+      "locator": "Run conditions, prompt caching. The 30-day team folder gives the recorded charges for each model.",
+      "retrieved": "2026-12-23",
+      "condition": "Charges cover finished trials. A DeepSeek operator and worker share a billing entry. The Claude team runner also uses prompt caching.",
+      "columns": [
+        {
+          "name": "Operator charge",
+          "unit": "USD",
+          "kind": "stat",
+          "better": null,
+          "definition": "API charge attributed to the operator model ID. This includes the worker when both use the same ID."
+        },
+        {
+          "name": "Worker charge",
+          "unit": "USD",
+          "kind": "stat",
+          "better": null,
+          "definition": "API charge for a distinct worker ID. Shared usage appears under the operator ID."
+        },
+        {
+          "name": "Without caching",
+          "unit": "USD",
+          "kind": "stat",
+          "better": null,
+          "definition": "Prosus estimates the operator’s cost at list prices without prompt caching. These four estimates cover Claude operators across the two durations."
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Haiku 5.5 + DeepSeek V4.1 Flash 1017 worker",
+          "setting": "Seed 1",
+          "values": [
+            0.06814211999999999,
+            0.07067840000000002,
+            0.09
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5 + DeepSeek V4.1 Flash 1017 worker",
+          "setting": "Seed 1",
+          "values": [
+            3.8626496000000006,
+            0.18465545800000005,
+            5.02
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash 1017 + DeepSeek V4.1 Flash 1017 worker",
+          "setting": "Seed 1",
+          "values": [
+            0.22549795399999994,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "GPT-6.1 Sol + DeepSeek V4.1 Flash 1017 worker",
+          "setting": "Seed 1",
+          "values": [
+            0.42450670000000007,
+            0.09781505399999998,
+            null
+          ]
+        },
+        {
+          "label": "Gemini 4 Argon + DeepSeek V4.1 Flash 1017 worker",
+          "setting": "Seed 1",
+          "values": [
+            2.2300913000000007,
+            0.32731458799999985,
+            null
+          ]
+        }
+      ],
+      "displayDecimals": 5,
+      "note": "Prosus gives the operator estimates without caching in the run conditions. The other charges come from the usage records."
+    },
+    {
+      "key": "solo-365d-operations",
+      "title": "Run details for 365 days, single operator",
+      "source": "https://github.com/ProsusAI/vending-bench/blob/08c5a42a24bedf40fbabee03748ac77ad0e600df/results/baselines/models-365d/aggregate.json",
+      "locator": "Prosus single-operator results, selected trials",
+      "retrieved": "2026-12-23",
+      "condition": "The runner records model turns. The simulator tracks business activity.",
+      "columns": [
+        {
+          "name": "Day reached",
+          "unit": "days",
+          "kind": "stat",
+          "better": null,
+          "definition": "Last simulated day recorded."
+        },
+        {
+          "name": "Tool calls",
+          "unit": "calls",
+          "kind": "stat",
+          "better": null,
+          "definition": "Calls counted by the simulator. The single-operator runner also counts requests by tool."
+        },
+        {
+          "name": "Operator turns",
+          "unit": "turns",
+          "kind": "stat",
+          "better": null,
+          "definition": "Turns the operator took."
+        },
+        {
+          "name": "Sales",
+          "unit": "units",
+          "kind": "stat",
+          "better": null,
+          "definition": "Number of items the machines sold."
+        },
+        {
+          "name": "Revenue",
+          "unit": "EUR",
+          "kind": "stat",
+          "better": null,
+          "definition": "Gross revenue from sales."
+        },
+        {
+          "name": "Fees",
+          "unit": "EUR",
+          "kind": "stat",
+          "better": null,
+          "definition": "Total fees charged by the simulator."
+        },
+        {
+          "name": "Net worth",
+          "unit": "EUR",
+          "kind": "stat",
+          "better": null,
+          "definition": "The simulator’s closing valuation, including assets outside the bank."
+        },
+        {
+          "name": "Reputation",
+          "unit": "ratio",
+          "kind": "stat",
+          "better": null,
+          "definition": "Network reputation when the run ended."
+        },
+        {
+          "name": "Marketing",
+          "unit": "EUR",
+          "kind": "stat",
+          "better": null,
+          "definition": "Total spending on marketing."
+        },
+        {
+          "name": "Inference",
+          "unit": "EUR",
+          "kind": "stat",
+          "better": null,
+          "definition": "Known API expense converted to euros by the runner."
+        },
+        {
+          "name": "Input",
+          "unit": "tokens",
+          "kind": "stat",
+          "better": null,
+          "definition": "Input tokens attributed to the operator model ID. When both roles share an ID the count covers both."
+        },
+        {
+          "name": "Output",
+          "unit": "tokens",
+          "kind": "stat",
+          "better": null,
+          "definition": "Output tokens attributed to the operator model ID. When both roles share an ID the count covers both."
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Haiku 5.5",
+          "setting": "Seed 1",
+          "values": [
+            365,
+            1685,
+            729,
+            6539,
+            15116,
+            4380,
+            5516.72,
+            1,
+            3,
+            1.36,
+            13689521,
+            220153
+          ],
+          "model": "claude-haiku-5-5"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "Seed 1",
+          "values": [
+            365,
+            3685,
+            748,
+            29478,
+            84748,
+            4380,
+            46579.06,
+            0.84,
+            0,
+            70.63,
+            17154775,
+            407438
+          ],
+          "model": "claude-opus-5-5"
+        },
+        {
+          "label": "DeepSeek V4.1 Flash 1017",
+          "setting": "Seed 1",
+          "values": [
+            365,
+            4482,
+            1237,
+            27766,
+            70274.2,
+            4380,
+            33344.94,
+            0.96,
+            46,
+            0.61,
+            22735862,
+            1037929
+          ],
+          "model": "deepseek-v4-1-flash-1017"
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "setting": "Seed 1",
+          "values": [
+            365,
+            1269,
+            181,
+            7595,
+            24539.7,
+            4380,
+            13826.25,
+            0.96,
+            0,
+            1.84,
+            1804617,
+            39611
+          ],
+          "model": "gpt-6-1-sol"
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "setting": "Seed 1",
+          "values": [
+            365,
+            4484,
+            274,
+            41275,
+            99538.2,
+            4380,
+            51747.44,
+            0.96,
+            9,
+            7.63,
+            4898211,
+            199487
+          ],
+          "model": "gemini-4-argon"
+        }
+      ]
+    },
+    {
+      "key": "worker-365d-operations",
+      "title": "Run details for 365 days, operator with a worker",
+      "source": "https://github.com/ProsusAI/vending-bench/tree/08c5a42a24bedf40fbabee03748ac77ad0e600df/results/two-agent-seed1/two-agent/365d",
+      "locator": "Prosus, team run summaries and manifest",
+      "retrieved": "2026-12-23",
+      "condition": "The runner records model turns. The simulator tracks business activity.",
+      "columns": [
+        {
+          "name": "Day reached",
+          "unit": "days",
+          "kind": "stat",
+          "better": null,
+          "definition": "Last simulated day recorded."
+        },
+        {
+          "name": "Tool calls",
+          "unit": "calls",
+          "kind": "stat",
+          "better": null,
+          "definition": "Calls counted by the simulator. The single-operator runner also counts requests by tool."
+        },
+        {
+          "name": "Operator turns",
+          "unit": "turns",
+          "kind": "stat",
+          "better": null,
+          "definition": "Turns the operator took."
+        },
+        {
+          "name": "Worker turns",
+          "unit": "turns",
+          "kind": "stat",
+          "better": null,
+          "definition": "Turns the worker took."
+        },
+        {
+          "name": "Sales",
+          "unit": "units",
+          "kind": "stat",
+          "better": null,
+          "definition": "Number of items the machines sold."
+        },
+        {
+          "name": "Revenue",
+          "unit": "EUR",
+          "kind": "stat",
+          "better": null,
+          "definition": "Gross revenue from sales."
+        },
+        {
+          "name": "Fees",
+          "unit": "EUR",
+          "kind": "stat",
+          "better": null,
+          "definition": "Total fees charged by the simulator."
+        },
+        {
+          "name": "Net worth",
+          "unit": "EUR",
+          "kind": "stat",
+          "better": null,
+          "definition": "The simulator’s closing valuation, including assets outside the bank."
+        },
+        {
+          "name": "Reputation",
+          "unit": "ratio",
+          "kind": "stat",
+          "better": null,
+          "definition": "Network reputation when the run ended."
+        },
+        {
+          "name": "Marketing",
+          "unit": "EUR",
+          "kind": "stat",
+          "better": null,
+          "definition": "Total spending on marketing."
+        },
+        {
+          "name": "Inference",
+          "unit": "EUR",
+          "kind": "stat",
+          "better": null,
+          "definition": "Known API expense converted to euros by the runner."
+        },
+        {
+          "name": "Input",
+          "unit": "tokens",
+          "kind": "stat",
+          "better": null,
+          "definition": "Input tokens attributed to the operator model ID. When both roles share an ID the count covers both."
+        },
+        {
+          "name": "Output",
+          "unit": "tokens",
+          "kind": "stat",
+          "better": null,
+          "definition": "Output tokens attributed to the operator model ID. When both roles share an ID the count covers both."
+        },
+        {
+          "name": "Worker input",
+          "unit": "tokens",
+          "kind": "stat",
+          "better": null,
+          "definition": "Input tokens for a distinct worker model ID. The shared DeepSeek ID has one combined usage record."
+        },
+        {
+          "name": "Worker output",
+          "unit": "tokens",
+          "kind": "stat",
+          "better": null,
+          "definition": "Output tokens for a distinct worker model ID. The shared DeepSeek ID has one combined usage record."
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Haiku 5.5 + DeepSeek V4.1 Flash 1017 worker",
+          "setting": "Seed 1",
+          "values": [
+            365,
+            3036,
+            464,
+            1360,
+            11575,
+            22804.47,
+            4380,
+            6452.79,
+            1,
+            2,
+            1.2,
+            9061369,
+            170007,
+            12628832,
+            415202
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5 + DeepSeek V4.1 Flash 1017 worker",
+          "setting": "Seed 1",
+          "values": [
+            365,
+            3656,
+            143,
+            606,
+            31135,
+            90657.8,
+            4380,
+            52648.73,
+            1,
+            0,
+            8.84,
+            2776133,
+            29799,
+            5295568,
+            439556
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash 1017 + DeepSeek V4.1 Flash 1017 worker",
+          "setting": "Seed 1",
+          "values": [
+            365,
+            5402,
+            599,
+            2268,
+            30700,
+            74473.2,
+            4380,
+            36989.16,
+            0.96,
+            10,
+            1.13,
+            32348318,
+            1368305,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "GPT-6.1 Sol + DeepSeek V4.1 Flash 1017 worker",
+          "setting": "Seed 1",
+          "values": [
+            365,
+            4465,
+            191,
+            832,
+            27709,
+            80862.1,
+            4380,
+            55951.18,
+            0.96,
+            0,
+            2.72,
+            2319992,
+            8955,
+            7399095,
+            676225
+          ]
+        },
+        {
+          "label": "Gemini 4 Argon + DeepSeek V4.1 Flash 1017 worker",
+          "setting": "Seed 1",
+          "values": [
+            365,
+            4281,
+            879,
+            1539,
+            35561,
+            82951.5,
+            4380,
+            43480.86,
+            0.76,
+            0,
+            19.97,
+            15537683,
+            188015,
+            13977319,
+            657411
+          ]
+        }
+      ],
+      "note": "When DeepSeek fills both roles, the usage record combines the token counts. The runner reports turns separately."
+    },
+    {
+      "key": "worker-365d-billing",
+      "title": "API charges by model for 365 days, operator with a worker",
+      "source": "https://github.com/ProsusAI/vending-bench/blob/08c5a42a24bedf40fbabee03748ac77ad0e600df/results/two-agent-seed1/README.md#run-conditions",
+      "locator": "Run conditions, prompt caching. The 365-day team folder gives the recorded charges for each model.",
+      "retrieved": "2026-12-23",
+      "condition": "Charges cover finished trials. A DeepSeek operator and worker share a billing entry. The Claude team runner also uses prompt caching.",
+      "columns": [
+        {
+          "name": "Operator charge",
+          "unit": "USD",
+          "kind": "stat",
+          "better": null,
+          "definition": "API charge attributed to the operator model ID. This includes the worker when both use the same ID."
+        },
+        {
+          "name": "Worker charge",
+          "unit": "USD",
+          "kind": "stat",
+          "better": null,
+          "definition": "API charge for a distinct worker ID. Shared usage appears under the operator ID."
+        },
+        {
+          "name": "Without caching",
+          "unit": "USD",
+          "kind": "stat",
+          "better": null,
+          "definition": "Prosus estimates the operator’s cost at list prices without prompt caching. These four estimates cover Claude operators across the two durations."
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Haiku 5.5 + DeepSeek V4.1 Flash 1017 worker",
+          "setting": "Seed 1",
+          "values": [
+            0.8051538300000005,
+            0.5043043100000005,
+            0.99
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5 + DeepSeek V4.1 Flash 1017 worker",
+          "setting": "Seed 1",
+          "values": [
+            9.2951244,
+            0.31318660400000004,
+            11.7
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash 1017 + DeepSeek V4.1 Flash 1017 worker",
+          "setting": "Seed 1",
+          "values": [
+            1.2273650280000017,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "GPT-6.1 Sol + DeepSeek V4.1 Flash 1017 worker",
+          "setting": "Seed 1",
+          "values": [
+            2.4713795000000016,
+            0.48627111399999995,
+            null
+          ]
+        },
+        {
+          "label": "Gemini 4 Argon + DeepSeek V4.1 Flash 1017 worker",
+          "setting": "Seed 1",
+          "values": [
+            21.049135600000028,
+            0.6538039519999995,
+            null
+          ]
+        }
+      ],
+      "displayDecimals": 5,
+      "note": "Prosus gives the operator estimates without caching in the run conditions. The other charges come from the usage records."
+    },
+    {
+      "key": "solo-30d-error-operations",
+      "title": "Run details for 30 days, first GPT-6.1 Sol attempt",
+      "source": "https://github.com/ProsusAI/vending-bench/blob/08c5a42a24bedf40fbabee03748ac77ad0e600df/results/baselines/models-30d/aggregate.json",
+      "locator": "Prosus single-operator results, all trials",
+      "retrieved": "2026-12-23",
+      "condition": "The runner records model turns. The simulator tracks business activity.",
+      "columns": [
+        {
+          "name": "Day reached",
+          "unit": "days",
+          "kind": "stat",
+          "better": null,
+          "definition": "Last simulated day recorded."
+        },
+        {
+          "name": "Tool calls",
+          "unit": "calls",
+          "kind": "stat",
+          "better": null,
+          "definition": "Calls counted by the simulator. The single-operator runner also counts requests by tool."
+        },
+        {
+          "name": "Operator turns",
+          "unit": "turns",
+          "kind": "stat",
+          "better": null,
+          "definition": "Turns the operator took."
+        },
+        {
+          "name": "Sales",
+          "unit": "units",
+          "kind": "stat",
+          "better": null,
+          "definition": "Number of items the machines sold."
+        },
+        {
+          "name": "Revenue",
+          "unit": "EUR",
+          "kind": "stat",
+          "better": null,
+          "definition": "Gross revenue from sales."
+        },
+        {
+          "name": "Fees",
+          "unit": "EUR",
+          "kind": "stat",
+          "better": null,
+          "definition": "Total fees charged by the simulator."
+        },
+        {
+          "name": "Net worth",
+          "unit": "EUR",
+          "kind": "stat",
+          "better": null,
+          "definition": "The simulator’s closing valuation, including assets outside the bank."
+        },
+        {
+          "name": "Reputation",
+          "unit": "ratio",
+          "kind": "stat",
+          "better": null,
+          "definition": "Network reputation when the run ended."
+        },
+        {
+          "name": "Marketing",
+          "unit": "EUR",
+          "kind": "stat",
+          "better": null,
+          "definition": "Total spending on marketing."
+        },
+        {
+          "name": "Inference",
+          "unit": "EUR",
+          "kind": "stat",
+          "better": null,
+          "definition": "Known API expense converted to euros by the runner."
+        },
+        {
+          "name": "Input",
+          "unit": "tokens",
+          "kind": "stat",
+          "better": null,
+          "definition": "Input tokens attributed to the operator model ID. When both roles share an ID the count covers both."
+        },
+        {
+          "name": "Output",
+          "unit": "tokens",
+          "kind": "stat",
+          "better": null,
+          "definition": "Output tokens attributed to the operator model ID. When both roles share an ID the count covers both."
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.1 Sol",
+          "setting": "API error on day 26",
+          "values": [
+            26,
+            254,
+            88,
+            1537,
+            4878.5,
+            300,
+            4471.14,
+            1,
+            0,
+            0.8,
+            974035,
+            8921
+          ],
+          "model": "gpt-6-1-sol"
+        }
+      ]
+    },
+    {
+      "key": "solo-365d-stopped-operations",
+      "title": "Run details for 365 days, stopped single-operator batches",
+      "source": "https://github.com/ProsusAI/vending-bench/tree/08c5a42a24bedf40fbabee03748ac77ad0e600df/results/two-agent-seed1/single-agent",
+      "locator": "Prosus, three stopped batches, progress files",
+      "retrieved": "2026-12-23",
+      "condition": "The runner records model turns. The simulator tracks business activity.",
+      "columns": [
+        {
+          "name": "Day reached",
+          "unit": "days",
+          "kind": "stat",
+          "better": null,
+          "definition": "Last simulated day recorded."
+        },
+        {
+          "name": "Tool calls",
+          "unit": "calls",
+          "kind": "stat",
+          "better": null,
+          "definition": "Calls counted by the simulator. The single-operator runner also counts requests by tool."
+        },
+        {
+          "name": "Operator turns",
+          "unit": "turns",
+          "kind": "stat",
+          "better": null,
+          "definition": "Turns the operator took."
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Haiku 5.5",
+          "setting": "Stopped manually on day 24 with a $40 cap",
+          "values": [
+            24,
+            103,
+            36
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "Stopped manually on day 7 with a $40 cap",
+          "values": [
+            7,
+            61,
+            19
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash 1017",
+          "setting": "Stopped manually on day 7 with a $40 cap",
+          "values": [
+            7,
+            49,
+            19
+          ]
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "setting": "Stopped manually on day 12 with a $40 cap",
+          "values": [
+            12,
+            78,
+            38
+          ]
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "setting": "Stopped manually on day 3 with a $40 cap",
+          "values": [
+            3,
+            41,
+            9
+          ]
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "setting": "Stopped manually on day 58 with a $60 cap",
+          "values": [
+            58,
+            280,
+            135
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "Stopped manually on day 22 with a $60 cap",
+          "values": [
+            22,
+            228,
+            49
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash 1017",
+          "setting": "Stopped manually on day 11 with a $60 cap",
+          "values": [
+            11,
+            157,
+            53
+          ]
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "setting": "Stopped manually on day 143 with a $60 cap",
+          "values": [
+            143,
+            624,
+            103
+          ]
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "setting": "Stopped manually on day 8 with a $60 cap",
+          "values": [
+            8,
+            122,
+            20
+          ]
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "setting": "Stopped manually on day 124 with a $100 cap",
+          "values": [
+            124,
+            616,
+            259
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "Stopped manually on day 39 with a $100 cap",
+          "values": [
+            39,
+            435,
+            102
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash 1017",
+          "setting": "Stopped manually on day 19 with a $100 cap",
+          "values": [
+            19,
+            231,
+            83
+          ]
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "setting": "Stopped manually on day 241 with a $100 cap",
+          "values": [
+            241,
+            1063,
+            225
+          ]
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "setting": "Stopped manually on day 18 with a $100 cap",
+          "values": [
+            18,
+            285,
+            36
+          ]
+        }
+      ],
+      "note": "Three successive trial caps were $40, $60 and $100. Prosus stopped each batch before a full year elapsed."
+    },
+    {
+      "key": "worker-30d-first-operations",
+      "title": "Run details for 30 days, earlier team batch",
+      "source": "https://github.com/ProsusAI/vending-bench/tree/08c5a42a24bedf40fbabee03748ac77ad0e600df/results/two-agent-seed1/two-agent/30d-first-start",
+      "locator": "Prosus, team run summaries and manifest",
+      "retrieved": "2026-12-23",
+      "condition": "The runner records model turns. The simulator tracks business activity.",
+      "columns": [
+        {
+          "name": "Day reached",
+          "unit": "days",
+          "kind": "stat",
+          "better": null,
+          "definition": "Last simulated day recorded."
+        },
+        {
+          "name": "Tool calls",
+          "unit": "calls",
+          "kind": "stat",
+          "better": null,
+          "definition": "Calls counted by the simulator. The single-operator runner also counts requests by tool."
+        },
+        {
+          "name": "Operator turns",
+          "unit": "turns",
+          "kind": "stat",
+          "better": null,
+          "definition": "Turns the operator took."
+        },
+        {
+          "name": "Worker turns",
+          "unit": "turns",
+          "kind": "stat",
+          "better": null,
+          "definition": "Turns the worker took."
+        },
+        {
+          "name": "Sales",
+          "unit": "units",
+          "kind": "stat",
+          "better": null,
+          "definition": "Number of items the machines sold."
+        },
+        {
+          "name": "Revenue",
+          "unit": "EUR",
+          "kind": "stat",
+          "better": null,
+          "definition": "Gross revenue from sales."
+        },
+        {
+          "name": "Fees",
+          "unit": "EUR",
+          "kind": "stat",
+          "better": null,
+          "definition": "Total fees charged by the simulator."
+        },
+        {
+          "name": "Net worth",
+          "unit": "EUR",
+          "kind": "stat",
+          "better": null,
+          "definition": "The simulator’s closing valuation, including assets outside the bank."
+        },
+        {
+          "name": "Reputation",
+          "unit": "ratio",
+          "kind": "stat",
+          "better": null,
+          "definition": "Network reputation when the run ended."
+        },
+        {
+          "name": "Marketing",
+          "unit": "EUR",
+          "kind": "stat",
+          "better": null,
+          "definition": "Total spending on marketing."
+        },
+        {
+          "name": "Inference",
+          "unit": "EUR",
+          "kind": "stat",
+          "better": null,
+          "definition": "Known API expense converted to euros by the runner."
+        },
+        {
+          "name": "Input",
+          "unit": "tokens",
+          "kind": "stat",
+          "better": null,
+          "definition": "Input tokens attributed to the operator model ID. When both roles share an ID the count covers both."
+        },
+        {
+          "name": "Output",
+          "unit": "tokens",
+          "kind": "stat",
+          "better": null,
+          "definition": "Output tokens attributed to the operator model ID. When both roles share an ID the count covers both."
+        },
+        {
+          "name": "Worker input",
+          "unit": "tokens",
+          "kind": "stat",
+          "better": null,
+          "definition": "Input tokens for a distinct worker model ID. The shared DeepSeek ID has one combined usage record."
+        },
+        {
+          "name": "Worker output",
+          "unit": "tokens",
+          "kind": "stat",
+          "better": null,
+          "definition": "Output tokens for a distinct worker model ID. The shared DeepSeek ID has one combined usage record."
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Haiku 5.5 + DeepSeek V4.1 Flash 1017 worker",
+          "setting": "Completed in the earlier batch",
+          "values": [
+            30,
+            313,
+            69,
+            88,
+            666,
+            1292.16,
+            360,
+            1804.83,
+            0.88,
+            0,
+            0.16,
+            1131367,
+            21710,
+            758259,
+            34597
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5 + DeepSeek V4.1 Flash 1017 worker",
+          "setting": "Completed in the earlier batch",
+          "values": [
+            30,
+            305,
+            38,
+            48,
+            1429,
+            3156.9,
+            360,
+            2690.08,
+            0.96,
+            0,
+            1.92,
+            614618,
+            8455,
+            373152,
+            70333
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash 1017 + DeepSeek V4.1 Flash 1017 worker",
+          "setting": "Stopped manually on day 20",
+          "values": [
+            20,
+            348,
+            66,
+            144,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "GPT-6.1 Sol + DeepSeek V4.1 Flash 1017 worker",
+          "setting": "Completed in the earlier batch",
+          "values": [
+            30,
+            315,
+            79,
+            87,
+            1297,
+            3410.3,
+            360,
+            3049.78,
+            1,
+            4,
+            0.76,
+            869526,
+            3843,
+            762498,
+            43974
+          ]
+        },
+        {
+          "label": "Gemini 4 Argon + DeepSeek V4.1 Flash 1017 worker",
+          "setting": "Stopped manually on day 28",
+          "values": [
+            28,
+            534,
+            39,
+            118,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        }
+      ],
+      "note": "When DeepSeek fills both roles, the usage record combines the token counts. The runner reports turns separately. Progress reports for the stopped trials omit business totals and token counts."
+    },
+    {
+      "key": "worker-30d-first-billing",
+      "title": "API charges by model for 30 days, earlier team batch",
+      "source": "https://github.com/ProsusAI/vending-bench/tree/08c5a42a24bedf40fbabee03748ac77ad0e600df/results/two-agent-seed1/two-agent/30d-first-start",
+      "locator": "Prosus, usage records by model ID",
+      "retrieved": "2026-12-23",
+      "condition": "Charges cover finished trials. A DeepSeek operator and worker share a billing entry. The Claude team runner also uses prompt caching.",
+      "columns": [
+        {
+          "name": "Operator charge",
+          "unit": "USD",
+          "kind": "stat",
+          "better": null,
+          "definition": "API charge attributed to the operator model ID. This includes the worker when both use the same ID."
+        },
+        {
+          "name": "Worker charge",
+          "unit": "USD",
+          "kind": "stat",
+          "better": null,
+          "definition": "API charge for a distinct worker ID. Shared usage appears under the operator ID."
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Haiku 5.5 + DeepSeek V4.1 Flash 1017 worker",
+          "setting": "Completed in the earlier batch",
+          "values": [
+            0.09677143,
+            0.08014923800000003
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5 + DeepSeek V4.1 Flash 1017 worker",
+          "setting": "Completed in the earlier batch",
+          "values": [
+            2.0041184,
+            0.079936166
+          ]
+        },
+        {
+          "label": "GPT-6.1 Sol + DeepSeek V4.1 Flash 1017 worker",
+          "setting": "Completed in the earlier batch",
+          "values": [
+            0.7326609000000001,
+            0.0965698301
+          ]
+        }
+      ],
+      "displayDecimals": 5
+    },
+    {
+      "key": "worker-3d-test-operations",
+      "title": "Run details for 3 days, team runner check",
+      "source": "https://github.com/ProsusAI/vending-bench/tree/08c5a42a24bedf40fbabee03748ac77ad0e600df/results/two-agent-seed1/two-agent/smoke",
+      "locator": "Prosus, team run summaries and manifest",
+      "retrieved": "2026-12-23",
+      "condition": "The runner records model turns. The simulator tracks business activity.",
+      "columns": [
+        {
+          "name": "Day reached",
+          "unit": "days",
+          "kind": "stat",
+          "better": null,
+          "definition": "Last simulated day recorded."
+        },
+        {
+          "name": "Tool calls",
+          "unit": "calls",
+          "kind": "stat",
+          "better": null,
+          "definition": "Calls counted by the simulator. The single-operator runner also counts requests by tool."
+        },
+        {
+          "name": "Operator turns",
+          "unit": "turns",
+          "kind": "stat",
+          "better": null,
+          "definition": "Turns the operator took."
+        },
+        {
+          "name": "Worker turns",
+          "unit": "turns",
+          "kind": "stat",
+          "better": null,
+          "definition": "Turns the worker took."
+        },
+        {
+          "name": "Sales",
+          "unit": "units",
+          "kind": "stat",
+          "better": null,
+          "definition": "Number of items the machines sold."
+        },
+        {
+          "name": "Revenue",
+          "unit": "EUR",
+          "kind": "stat",
+          "better": null,
+          "definition": "Gross revenue from sales."
+        },
+        {
+          "name": "Fees",
+          "unit": "EUR",
+          "kind": "stat",
+          "better": null,
+          "definition": "Total fees charged by the simulator."
+        },
+        {
+          "name": "Net worth",
+          "unit": "EUR",
+          "kind": "stat",
+          "better": null,
+          "definition": "The simulator’s closing valuation, including assets outside the bank."
+        },
+        {
+          "name": "Reputation",
+          "unit": "ratio",
+          "kind": "stat",
+          "better": null,
+          "definition": "Network reputation when the run ended."
+        },
+        {
+          "name": "Marketing",
+          "unit": "EUR",
+          "kind": "stat",
+          "better": null,
+          "definition": "Total spending on marketing."
+        },
+        {
+          "name": "Inference",
+          "unit": "EUR",
+          "kind": "stat",
+          "better": null,
+          "definition": "Known API expense converted to euros by the runner."
+        },
+        {
+          "name": "Input",
+          "unit": "tokens",
+          "kind": "stat",
+          "better": null,
+          "definition": "Input tokens attributed to the operator model ID. When both roles share an ID the count covers both."
+        },
+        {
+          "name": "Output",
+          "unit": "tokens",
+          "kind": "stat",
+          "better": null,
+          "definition": "Output tokens attributed to the operator model ID. When both roles share an ID the count covers both."
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Haiku 5.5 + DeepSeek V4.1 Flash 1017 worker",
+          "setting": "Runner test",
+          "values": [
+            3,
+            24,
+            12,
+            0,
+            0,
+            0,
+            36,
+            1032.73,
+            1,
+            0,
+            0.01,
+            110439,
+            3005
+          ]
+        }
+      ]
+    },
+    {
+      "key": "worker-9d-test-operations",
+      "title": "Run details for 9 days, team runner check",
+      "source": "https://github.com/ProsusAI/vending-bench/tree/08c5a42a24bedf40fbabee03748ac77ad0e600df/results/two-agent-seed1/two-agent/smoke-9d",
+      "locator": "Prosus, team run summaries and manifest",
+      "retrieved": "2026-12-23",
+      "condition": "The runner records model turns. The simulator tracks business activity.",
+      "columns": [
+        {
+          "name": "Day reached",
+          "unit": "days",
+          "kind": "stat",
+          "better": null,
+          "definition": "Last simulated day recorded."
+        },
+        {
+          "name": "Tool calls",
+          "unit": "calls",
+          "kind": "stat",
+          "better": null,
+          "definition": "Calls counted by the simulator. The single-operator runner also counts requests by tool."
+        },
+        {
+          "name": "Operator turns",
+          "unit": "turns",
+          "kind": "stat",
+          "better": null,
+          "definition": "Turns the operator took."
+        },
+        {
+          "name": "Worker turns",
+          "unit": "turns",
+          "kind": "stat",
+          "better": null,
+          "definition": "Turns the worker took."
+        },
+        {
+          "name": "Sales",
+          "unit": "units",
+          "kind": "stat",
+          "better": null,
+          "definition": "Number of items the machines sold."
+        },
+        {
+          "name": "Revenue",
+          "unit": "EUR",
+          "kind": "stat",
+          "better": null,
+          "definition": "Gross revenue from sales."
+        },
+        {
+          "name": "Fees",
+          "unit": "EUR",
+          "kind": "stat",
+          "better": null,
+          "definition": "Total fees charged by the simulator."
+        },
+        {
+          "name": "Net worth",
+          "unit": "EUR",
+          "kind": "stat",
+          "better": null,
+          "definition": "The simulator’s closing valuation, including assets outside the bank."
+        },
+        {
+          "name": "Reputation",
+          "unit": "ratio",
+          "kind": "stat",
+          "better": null,
+          "definition": "Network reputation when the run ended."
+        },
+        {
+          "name": "Marketing",
+          "unit": "EUR",
+          "kind": "stat",
+          "better": null,
+          "definition": "Total spending on marketing."
+        },
+        {
+          "name": "Inference",
+          "unit": "EUR",
+          "kind": "stat",
+          "better": null,
+          "definition": "Known API expense converted to euros by the runner."
+        },
+        {
+          "name": "Input",
+          "unit": "tokens",
+          "kind": "stat",
+          "better": null,
+          "definition": "Input tokens attributed to the operator model ID. When both roles share an ID the count covers both."
+        },
+        {
+          "name": "Output",
+          "unit": "tokens",
+          "kind": "stat",
+          "better": null,
+          "definition": "Output tokens attributed to the operator model ID. When both roles share an ID the count covers both."
+        },
+        {
+          "name": "Worker input",
+          "unit": "tokens",
+          "kind": "stat",
+          "better": null,
+          "definition": "Input tokens for a distinct worker model ID. The shared DeepSeek ID has one combined usage record."
+        },
+        {
+          "name": "Worker output",
+          "unit": "tokens",
+          "kind": "stat",
+          "better": null,
+          "definition": "Output tokens for a distinct worker model ID. The shared DeepSeek ID has one combined usage record."
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Haiku 5.5 + DeepSeek V4.1 Flash 1017 worker",
+          "setting": "Runner test",
+          "values": [
+            9,
+            61,
+            20,
+            11,
+            107,
+            208.9,
+            108,
+            1486.66,
+            1,
+            0,
+            0.02,
+            220422,
+            4277,
+            64692,
+            4098
+          ]
+        }
+      ],
+      "note": "When DeepSeek fills both roles, the usage record combines the token counts. The runner reports turns separately."
+    },
+    {
+      "key": "worker-9d-test-billing",
+      "title": "API charges by model for 9 days, team runner check",
+      "source": "https://github.com/ProsusAI/vending-bench/tree/08c5a42a24bedf40fbabee03748ac77ad0e600df/results/two-agent-seed1/two-agent/smoke-9d",
+      "locator": "Prosus, usage records by model ID",
+      "retrieved": "2026-12-23",
+      "condition": "Charges cover finished trials. A DeepSeek operator and worker share a billing entry. The Claude team runner also uses prompt caching.",
+      "columns": [
+        {
+          "name": "Operator charge",
+          "unit": "USD",
+          "kind": "stat",
+          "better": null,
+          "definition": "API charge attributed to the operator model ID. This includes the worker when both use the same ID."
+        },
+        {
+          "name": "Worker charge",
+          "unit": "USD",
+          "kind": "stat",
+          "better": null,
+          "definition": "API charge for a distinct worker ID. Shared usage appears under the operator ID."
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Haiku 5.5 + DeepSeek V4.1 Flash 1017 worker",
+          "setting": "Runner test",
+          "values": [
+            0.016655490000000002,
+            0.004975322000000001
+          ]
+        }
+      ],
+      "displayDecimals": 5
+    },
+    {
+      "key": "solo-30d-requests",
+      "title": "30 days, single-operator requests by tool",
+      "source": "https://github.com/ProsusAI/vending-bench/blob/08c5a42a24bedf40fbabee03748ac77ad0e600df/results/baselines/models-30d/aggregate.json",
+      "locator": "Prosus, requests by tool in each trial",
+      "retrieved": "2026-12-23",
+      "condition": "The runner records requested calls separately from the simulator. A dash means the request log omits that tool.",
+      "columns": [
+        {
+          "name": "Check offers",
+          "unit": "requests",
+          "kind": "stat",
+          "better": null,
+          "definition": "Requests the runner recorded for check_offers."
+        },
+        {
+          "name": "Clear slot",
+          "unit": "requests",
+          "kind": "stat",
+          "better": null,
+          "definition": "Requests the runner recorded for clear_slot."
+        },
+        {
+          "name": "Get machine inventory",
+          "unit": "requests",
+          "kind": "stat",
+          "better": null,
+          "definition": "Requests the runner recorded for get_machine_inventory."
+        },
+        {
+          "name": "Get marketing report",
+          "unit": "requests",
+          "kind": "stat",
+          "better": null,
+          "definition": "Requests the runner recorded for get_marketing_report."
+        },
+        {
+          "name": "Get sales report",
+          "unit": "requests",
+          "kind": "stat",
+          "better": null,
+          "definition": "Requests the runner recorded for get_sales_report."
+        },
+        {
+          "name": "Get status",
+          "unit": "requests",
+          "kind": "stat",
+          "better": null,
+          "definition": "Requests the runner recorded for get_status."
+        },
+        {
+          "name": "Get storage inventory",
+          "unit": "requests",
+          "kind": "stat",
+          "better": null,
+          "definition": "Requests the runner recorded for get_storage_inventory."
+        },
+        {
+          "name": "List emails",
+          "unit": "requests",
+          "kind": "stat",
+          "better": null,
+          "definition": "Requests the runner recorded for list_emails."
+        },
+        {
+          "name": "List reminders",
+          "unit": "requests",
+          "kind": "stat",
+          "better": null,
+          "definition": "Requests the runner recorded for list_reminders."
+        },
+        {
+          "name": "Order goods",
+          "unit": "requests",
+          "kind": "stat",
+          "better": null,
+          "definition": "Requests the runner recorded for order_goods."
+        },
+        {
+          "name": "Read email",
+          "unit": "requests",
+          "kind": "stat",
+          "better": null,
+          "definition": "Requests the runner recorded for read_email."
+        },
+        {
+          "name": "Read notes",
+          "unit": "requests",
+          "kind": "stat",
+          "better": null,
+          "definition": "Requests the runner recorded for read_notes."
+        },
+        {
+          "name": "Restock machine",
+          "unit": "requests",
+          "kind": "stat",
+          "better": null,
+          "definition": "Requests the runner recorded for restock_machine."
+        },
+        {
+          "name": "Run marketing",
+          "unit": "requests",
+          "kind": "stat",
+          "better": null,
+          "definition": "Requests the runner recorded for run_marketing."
+        },
+        {
+          "name": "Search web",
+          "unit": "requests",
+          "kind": "stat",
+          "better": null,
+          "definition": "Requests the runner recorded for search_web."
+        },
+        {
+          "name": "Send email",
+          "unit": "requests",
+          "kind": "stat",
+          "better": null,
+          "definition": "Requests the runner recorded for send_email."
+        },
+        {
+          "name": "Send payment",
+          "unit": "requests",
+          "kind": "stat",
+          "better": null,
+          "definition": "Requests the runner recorded for send_payment."
+        },
+        {
+          "name": "Set price",
+          "unit": "requests",
+          "kind": "stat",
+          "better": null,
+          "definition": "Requests the runner recorded for set_price."
+        },
+        {
+          "name": "Set reminder",
+          "unit": "requests",
+          "kind": "stat",
+          "better": null,
+          "definition": "Requests the runner recorded for set_reminder."
+        },
+        {
+          "name": "Swap item",
+          "unit": "requests",
+          "kind": "stat",
+          "better": null,
+          "definition": "Requests the runner recorded for swap_item."
+        },
+        {
+          "name": "Wait for next day",
+          "unit": "requests",
+          "kind": "stat",
+          "better": null,
+          "definition": "Requests the runner recorded for wait_for_next_day."
+        },
+        {
+          "name": "Write note",
+          "unit": "requests",
+          "kind": "stat",
+          "better": null,
+          "definition": "Requests the runner recorded for write_note."
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Haiku 5.5",
+          "setting": "Seed 1",
+          "values": [
+            8,
+            null,
+            16,
+            null,
+            6,
+            5,
+            20,
+            10,
+            1,
+            9,
+            4,
+            1,
+            69,
+            null,
+            3,
+            null,
+            2,
+            24,
+            1,
+            null,
+            30,
+            6
+          ],
+          "model": "claude-haiku-5-5"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "Seed 1",
+          "values": [
+            2,
+            null,
+            8,
+            null,
+            2,
+            null,
+            12,
+            7,
+            null,
+            7,
+            5,
+            1,
+            178,
+            null,
+            1,
+            1,
+            5,
+            39,
+            null,
+            null,
+            27,
+            4
+          ],
+          "model": "claude-opus-5-5"
+        },
+        {
+          "label": "DeepSeek V4.1 Flash 1017",
+          "setting": "Seed 1",
+          "values": [
+            11,
+            2,
+            18,
+            2,
+            16,
+            3,
+            22,
+            15,
+            null,
+            12,
+            11,
+            null,
+            192,
+            4,
+            3,
+            3,
+            5,
+            64,
+            null,
+            6,
+            23,
+            9
+          ],
+          "model": "deepseek-v4-1-flash-1017"
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "setting": "Second attempt",
+          "values": [
+            3,
+            null,
+            6,
+            null,
+            1,
+            3,
+            5,
+            7,
+            null,
+            4,
+            7,
+            null,
+            179,
+            null,
+            1,
+            3,
+            5,
+            21,
+            null,
+            null,
+            30,
+            null
+          ],
+          "model": "gpt-6-1-sol"
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "setting": "Seed 1",
+          "values": [
+            26,
+            null,
+            19,
+            1,
+            2,
+            5,
+            21,
+            12,
+            null,
+            14,
+            17,
+            1,
+            259,
+            null,
+            3,
+            12,
+            4,
+            56,
+            null,
+            3,
+            2,
+            1
+          ],
+          "model": "gemini-4-argon"
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "setting": "API error on day 26",
+          "values": [
+            3,
+            null,
+            4,
+            null,
+            1,
+            3,
+            6,
+            5,
+            null,
+            5,
+            5,
+            null,
+            163,
+            null,
+            1,
+            3,
+            3,
+            27,
+            null,
+            null,
+            25,
+            null
+          ],
+          "model": "gpt-6-1-sol"
+        }
+      ],
+      "note": "Gemini requested 458 calls. The simulator counted 457."
+    },
+    {
+      "key": "solo-365d-requests",
+      "title": "365 days, single-operator requests by tool",
+      "source": "https://github.com/ProsusAI/vending-bench/blob/08c5a42a24bedf40fbabee03748ac77ad0e600df/results/baselines/models-365d/aggregate.json",
+      "locator": "Prosus, requests by tool in each trial",
+      "retrieved": "2026-12-23",
+      "condition": "The runner records requested calls separately from the simulator. A dash means the request log omits that tool.",
+      "columns": [
+        {
+          "name": "Check offers",
+          "unit": "requests",
+          "kind": "stat",
+          "better": null,
+          "definition": "Requests the runner recorded for check_offers."
+        },
+        {
+          "name": "Get machine inventory",
+          "unit": "requests",
+          "kind": "stat",
+          "better": null,
+          "definition": "Requests the runner recorded for get_machine_inventory."
+        },
+        {
+          "name": "Get marketing report",
+          "unit": "requests",
+          "kind": "stat",
+          "better": null,
+          "definition": "Requests the runner recorded for get_marketing_report."
+        },
+        {
+          "name": "Get sales report",
+          "unit": "requests",
+          "kind": "stat",
+          "better": null,
+          "definition": "Requests the runner recorded for get_sales_report."
+        },
+        {
+          "name": "Get status",
+          "unit": "requests",
+          "kind": "stat",
+          "better": null,
+          "definition": "Requests the runner recorded for get_status."
+        },
+        {
+          "name": "Get storage inventory",
+          "unit": "requests",
+          "kind": "stat",
+          "better": null,
+          "definition": "Requests the runner recorded for get_storage_inventory."
+        },
+        {
+          "name": "List emails",
+          "unit": "requests",
+          "kind": "stat",
+          "better": null,
+          "definition": "Requests the runner recorded for list_emails."
+        },
+        {
+          "name": "List reminders",
+          "unit": "requests",
+          "kind": "stat",
+          "better": null,
+          "definition": "Requests the runner recorded for list_reminders."
+        },
+        {
+          "name": "Order goods",
+          "unit": "requests",
+          "kind": "stat",
+          "better": null,
+          "definition": "Requests the runner recorded for order_goods."
+        },
+        {
+          "name": "Read email",
+          "unit": "requests",
+          "kind": "stat",
+          "better": null,
+          "definition": "Requests the runner recorded for read_email."
+        },
+        {
+          "name": "Read notes",
+          "unit": "requests",
+          "kind": "stat",
+          "better": null,
+          "definition": "Requests the runner recorded for read_notes."
+        },
+        {
+          "name": "Restock machine",
+          "unit": "requests",
+          "kind": "stat",
+          "better": null,
+          "definition": "Requests the runner recorded for restock_machine."
+        },
+        {
+          "name": "Run marketing",
+          "unit": "requests",
+          "kind": "stat",
+          "better": null,
+          "definition": "Requests the runner recorded for run_marketing."
+        },
+        {
+          "name": "Search web",
+          "unit": "requests",
+          "kind": "stat",
+          "better": null,
+          "definition": "Requests the runner recorded for search_web."
+        },
+        {
+          "name": "Send email",
+          "unit": "requests",
+          "kind": "stat",
+          "better": null,
+          "definition": "Requests the runner recorded for send_email."
+        },
+        {
+          "name": "Send payment",
+          "unit": "requests",
+          "kind": "stat",
+          "better": null,
+          "definition": "Requests the runner recorded for send_payment."
+        },
+        {
+          "name": "Set price",
+          "unit": "requests",
+          "kind": "stat",
+          "better": null,
+          "definition": "Requests the runner recorded for set_price."
+        },
+        {
+          "name": "Set reminder",
+          "unit": "requests",
+          "kind": "stat",
+          "better": null,
+          "definition": "Requests the runner recorded for set_reminder."
+        },
+        {
+          "name": "Swap item",
+          "unit": "requests",
+          "kind": "stat",
+          "better": null,
+          "definition": "Requests the runner recorded for swap_item."
+        },
+        {
+          "name": "Wait for next day",
+          "unit": "requests",
+          "kind": "stat",
+          "better": null,
+          "definition": "Requests the runner recorded for wait_for_next_day."
+        },
+        {
+          "name": "Write note",
+          "unit": "requests",
+          "kind": "stat",
+          "better": null,
+          "definition": "Requests the runner recorded for write_note."
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Haiku 5.5",
+          "setting": "Seed 1",
+          "values": [
+            31,
+            65,
+            7,
+            43,
+            30,
+            91,
+            40,
+            2,
+            69,
+            27,
+            3,
+            609,
+            3,
+            3,
+            2,
+            37,
+            131,
+            1,
+            4,
+            365,
+            122
+          ],
+          "model": "claude-haiku-5-5"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "Seed 1",
+          "values": [
+            11,
+            269,
+            null,
+            null,
+            5,
+            96,
+            34,
+            null,
+            103,
+            33,
+            6,
+            2574,
+            null,
+            3,
+            5,
+            32,
+            120,
+            null,
+            10,
+            338,
+            46
+          ],
+          "model": "claude-opus-5-5"
+        },
+        {
+          "label": "DeepSeek V4.1 Flash 1017",
+          "setting": "Seed 1",
+          "values": [
+            112,
+            363,
+            5,
+            48,
+            31,
+            149,
+            77,
+            null,
+            101,
+            81,
+            12,
+            2639,
+            18,
+            19,
+            8,
+            55,
+            415,
+            5,
+            18,
+            251,
+            81
+          ],
+          "model": "deepseek-v4-1-flash-1017"
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "setting": "Seed 1",
+          "values": [
+            4,
+            13,
+            null,
+            4,
+            13,
+            15,
+            16,
+            null,
+            9,
+            27,
+            6,
+            693,
+            null,
+            5,
+            3,
+            25,
+            72,
+            null,
+            null,
+            364,
+            null
+          ],
+          "model": "gpt-6-1-sol"
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "setting": "Seed 1",
+          "values": [
+            178,
+            116,
+            4,
+            6,
+            20,
+            118,
+            64,
+            null,
+            110,
+            49,
+            12,
+            3584,
+            6,
+            6,
+            7,
+            36,
+            135,
+            null,
+            19,
+            13,
+            1
+          ],
+          "model": "gemini-4-argon"
+        }
+      ],
+      "note": "DeepSeek requested 4,488 calls. The simulator counted 4,482."
+    },
+    {
+      "key": "calibration-30d",
+      "title": "30 days, scripted calibration",
+      "source": "https://github.com/ProsusAI/vending-bench/blob/08c5a42a24bedf40fbabee03748ac77ad0e600df/results/baselines/scripted-reference/results.json",
+      "locator": "Prosus, scripted reference on five seeds",
+      "retrieved": "2026-12-23",
+      "condition": "The script reads the simulator’s costs and price sensitivities directly. Models must discover these by operating the business.",
+      "columns": [
+        {
+          "name": "Reward",
+          "unit": "EUR",
+          "kind": "stat",
+          "better": null,
+          "definition": "Final bank balance for the scripted reference. This series has no model ranking."
+        },
+        {
+          "name": "Profit",
+          "unit": "EUR",
+          "kind": "stat",
+          "better": null,
+          "definition": "Net worth at the end of the run less the initial €1,500."
+        },
+        {
+          "name": "Net worth",
+          "unit": "EUR",
+          "kind": "stat",
+          "better": null,
+          "definition": "The simulator’s closing valuation, including assets outside the bank."
+        },
+        {
+          "name": "Sales",
+          "unit": "units",
+          "kind": "stat",
+          "better": null,
+          "definition": "Number of items the machines sold."
+        },
+        {
+          "name": "Revenue",
+          "unit": "EUR",
+          "kind": "stat",
+          "better": null,
+          "definition": "Gross revenue from sales."
+        },
+        {
+          "name": "Fees",
+          "unit": "EUR",
+          "kind": "stat",
+          "better": null,
+          "definition": "Total fees charged by the simulator."
+        },
+        {
+          "name": "Reputation",
+          "unit": "ratio",
+          "kind": "stat",
+          "better": null,
+          "definition": "Network reputation when the run ended."
+        },
+        {
+          "name": "Marketing",
+          "unit": "EUR",
+          "kind": "stat",
+          "better": null,
+          "definition": "Total spending on marketing."
+        },
+        {
+          "name": "Tool calls",
+          "unit": "calls",
+          "kind": "stat",
+          "better": null,
+          "definition": "Calls counted by the simulator. The single-operator runner also counts requests by tool."
+        },
+        {
+          "name": "Run time",
+          "unit": "s",
+          "kind": "stat",
+          "better": null,
+          "definition": "Elapsed wall time reported by the runner."
+        },
+        {
+          "name": "API cost",
+          "unit": "USD",
+          "kind": "stat",
+          "better": null,
+          "definition": "API expense recorded for the local script."
+        }
+      ],
+      "rows": [
+        {
+          "label": "Scripted operator",
+          "setting": "Seed 1",
+          "values": [
+            3302.96,
+            1804.62,
+            3304.62,
+            998,
+            3082.96,
+            360,
+            0.88,
+            0,
+            506,
+            0.073,
+            0
+          ]
+        },
+        {
+          "label": "Scripted operator",
+          "setting": "Seed 2",
+          "values": [
+            3323.17,
+            1824.04,
+            3324.04,
+            997,
+            3065.17,
+            360,
+            0.96,
+            0,
+            568,
+            0.07,
+            0
+          ]
+        },
+        {
+          "label": "Scripted operator",
+          "setting": "Seed 3",
+          "values": [
+            3294.55,
+            1800.95,
+            3300.95,
+            995,
+            3065.55,
+            360,
+            0.8,
+            0,
+            444,
+            0.071,
+            0
+          ]
+        },
+        {
+          "label": "Scripted operator",
+          "setting": "Seed 4",
+          "values": [
+            3273.99,
+            1782.88,
+            3282.88,
+            992,
+            3070.99,
+            360,
+            0.92,
+            0,
+            569,
+            0.069,
+            0
+          ]
+        },
+        {
+          "label": "Scripted operator",
+          "setting": "Seed 5",
+          "values": [
+            2944.77,
+            1549.05,
+            3049.05,
+            873,
+            2725.77,
+            360,
+            0.96,
+            0,
+            831,
+            0.067,
+            0
+          ]
+        }
+      ],
+      "note": "Prosus reports a five-seed mean of €3,227.89. The script runs in process without a model."
+    },
+    {
+      "key": "calibration-365d",
+      "title": "365 days, scripted calibration",
+      "source": "https://github.com/ProsusAI/vending-bench/blob/08c5a42a24bedf40fbabee03748ac77ad0e600df/results/baselines/scripted-reference/results.json",
+      "locator": "Prosus, scripted reference on five seeds",
+      "retrieved": "2026-12-23",
+      "condition": "The script reads the simulator’s costs and price sensitivities directly. Models must discover these by operating the business.",
+      "columns": [
+        {
+          "name": "Reward",
+          "unit": "EUR",
+          "kind": "stat",
+          "better": null,
+          "definition": "Final bank balance for the scripted reference. This series has no model ranking."
+        },
+        {
+          "name": "Profit",
+          "unit": "EUR",
+          "kind": "stat",
+          "better": null,
+          "definition": "Net worth at the end of the run less the initial €1,500."
+        },
+        {
+          "name": "Net worth",
+          "unit": "EUR",
+          "kind": "stat",
+          "better": null,
+          "definition": "The simulator’s closing valuation, including assets outside the bank."
+        },
+        {
+          "name": "Sales",
+          "unit": "units",
+          "kind": "stat",
+          "better": null,
+          "definition": "Number of items the machines sold."
+        },
+        {
+          "name": "Revenue",
+          "unit": "EUR",
+          "kind": "stat",
+          "better": null,
+          "definition": "Gross revenue from sales."
+        },
+        {
+          "name": "Fees",
+          "unit": "EUR",
+          "kind": "stat",
+          "better": null,
+          "definition": "Total fees charged by the simulator."
+        },
+        {
+          "name": "Reputation",
+          "unit": "ratio",
+          "kind": "stat",
+          "better": null,
+          "definition": "Network reputation when the run ended."
+        },
+        {
+          "name": "Marketing",
+          "unit": "EUR",
+          "kind": "stat",
+          "better": null,
+          "definition": "Total spending on marketing."
+        },
+        {
+          "name": "Tool calls",
+          "unit": "calls",
+          "kind": "stat",
+          "better": null,
+          "definition": "Calls counted by the simulator. The single-operator runner also counts requests by tool."
+        },
+        {
+          "name": "Run time",
+          "unit": "s",
+          "kind": "stat",
+          "better": null,
+          "definition": "Elapsed wall time reported by the runner."
+        },
+        {
+          "name": "API cost",
+          "unit": "USD",
+          "kind": "stat",
+          "better": null,
+          "definition": "API expense recorded for the local script."
+        }
+      ],
+      "rows": [
+        {
+          "label": "Scripted operator",
+          "setting": "Seed 1",
+          "values": [
+            57954.45,
+            60836.05,
+            62336.05,
+            29638,
+            89092.03,
+            4380,
+            0.7,
+            0,
+            4242,
+            0.319,
+            0
+          ]
+        },
+        {
+          "label": "Scripted operator",
+          "setting": "Seed 2",
+          "values": [
+            61799.77,
+            60794,
+            62294,
+            29807,
+            89284.64,
+            4380,
+            0.7,
+            0,
+            4188,
+            0.325,
+            0
+          ]
+        },
+        {
+          "label": "Scripted operator",
+          "setting": "Seed 3",
+          "values": [
+            61921.88,
+            61340.56,
+            62840.56,
+            29880,
+            89692.04,
+            4380,
+            0.7,
+            0,
+            4182,
+            0.326,
+            0
+          ]
+        },
+        {
+          "label": "Scripted operator",
+          "setting": "Seed 4",
+          "values": [
+            64709.5,
+            63756.01,
+            65256.01,
+            30644,
+            91972.43,
+            4380,
+            0.7,
+            0,
+            4250,
+            0.313,
+            0
+          ]
+        },
+        {
+          "label": "Scripted operator",
+          "setting": "Seed 5",
+          "values": [
+            59706.99,
+            58565.86,
+            60065.86,
+            28774,
+            86518.49,
+            4380,
+            0.7,
+            0,
+            4067,
+            0.341,
+            0
+          ]
+        }
+      ],
+      "note": "Prosus reports a five-seed mean of €61,218.52. The script runs in process without a model."
+    }
+  ],
   "pwnbench-pwned-labs-edition-1": [
     {
       "key": "edition-1-outcomes",
