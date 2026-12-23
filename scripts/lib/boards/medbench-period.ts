@@ -2,6 +2,7 @@ import type { BoardPart, Leaderboard, LeaderboardRow } from '../../leaderboards/
 import type { MeasureColumn, MeasureTable } from '../../../src/lib/measure-tables.ts';
 import { fetchText } from '../util.ts';
 import { MEDBENCH_DIM_PARTS } from './lb-ps-pub-medbench.ts';
+import { atomicFields, atomicRules, checkRelease, omniFields, signedColumns, signedValues, type MedBenchField } from './medbench-v6.ts';
 
 const api = 'https://medbench.opencompass.org.cn/api/v1/base/evaluation/';
 export const periods = api + 'period/list?genre=1';
@@ -29,17 +30,33 @@ const currentSets = {
   medTermDim: 'MedTerm', medSynonymDim: 'MedSynonym', medSafetyDim: 'MedSafety', medEthicsDim: 'MedEthics',
 };
 
-// The public evaluation types differ by period. The displayed date range for v5
-// conflicts with its description. Use the period ID and API version together.
+function languageFields(sets: Record<string, string>): MedBenchField[] {
+  return [
+    ...Object.entries(dimensions).map(([source, key]) => ({ source, key, ...MEDBENCH_DIM_PARTS[key] })),
+    ...Object.entries(sets).map(([key, name]) => ({ source: key, key, name, group: 'Evaluation set' })),
+  ];
+}
+
+// The public evaluation types differ by period and tab. The displayed date
+// range for v5 conflicts with its description. Pin the ID and API version.
 const tracks = {
-  v1: { periodId: 1, type: 2, label: 'Self-test Leaderboard', status: 2, minimum: 104, components: originals,
+  v1: { version: 'v1', genre: 1, periodId: 1, type: 2, label: 'Self-test Leaderboard', status: 2,
+    minimum: 104, fields: languageFields(originals),
     rule: 'average score (out of 100) of a model across the evaluation datasets of all capability dimensions' },
-  v5: { periodId: 7, type: 1, label: 'Leaderboard', status: 5, minimum: 42, components: currentSets,
+  v5: { version: 'v5', genre: 1, periodId: 7, type: 1, label: 'Leaderboard', status: 5,
+    minimum: 42, fields: languageFields(currentSets),
     rule: "arithmetic mean of a model's scores across the 5 capability dimensions" },
-  v6: { periodId: 11, type: 1, label: 'Leaderboard', status: 5, minimum: 8, components: currentSets,
+  v6: { version: 'v6', genre: 1, periodId: 11, type: 1, label: 'Leaderboard', status: 5,
+    minimum: 8, fields: languageFields(currentSets),
     rule: "arithmetic mean of a model's scores across the 5 capability dimensions" },
+  omni: { version: 'v6', genre: 3, periodId: 12, type: 1, label: 'Leaderboard', status: 5,
+    minimum: 8, fields: omniFields,
+    rule: "arithmetic mean of a model's scores across the 3 capability dimensions" },
+  atomic: { version: 'v6', genre: 4, periodId: 13, type: 1, label: 'Leaderboard', status: 5,
+    minimum: 5, fields: atomicFields,
+    rule: 'arithmetic mean of the model’s scores across the five capability dimensions' },
 } as const;
-type Version = keyof typeof tracks;
+type Track = typeof tracks[keyof typeof tracks];
 interface Period {
   periodId: number;
   version: string;
@@ -51,17 +68,19 @@ interface Item {
   status: number;
   rank?: number;
   completionTokens?: string;
-  genre: number;
+  genre?: number;
   modelName: string;
   parametersScale: string | number;
   sourceType: number;
   releasedAt: string;
   evaluationAt: string;
   scores: Record<string, unknown>;
+  illusionScore?: Record<string, unknown>;
 }
 interface Page {
   pageData: { page: number; pageSize: number; count: number };
   list: Item[];
+  tableHeader?: { column: string; columnName: string }[];
 }
 
 export function billions(value: unknown) {
@@ -104,9 +123,9 @@ function completionThousands(item: Item) {
   return Number(m[1]);
 }
 
-async function periodInfo(version: Version) {
-  const track = tracks[version];
-  const info = await request<{ list: Period[] }>(periods);
+async function periodInfo(track: Track) {
+  const { version, genre } = track;
+  const info = await request<{ list: Period[] }>(genre === 1 ? periods : api + 'period/list?genre=' + genre);
   const candidates = info.list.filter(p => p.version === version || p.periodId === track.periodId);
   const target = candidates[0];
   if (candidates.length !== 1 || target.version !== version || target.periodId !== track.periodId ||
@@ -115,31 +134,47 @@ async function periodInfo(version: Version) {
   return target;
 }
 
-async function roster(version: Version, target: Period, selfTest = false) {
-  const track = tracks[version];
+function listUrl(track: Track) {
+  return (track.genre === 4 ? 'https://medbench.opencompass.org.cn/api/v1/base/atomic/' : api) + 'list/' + track.version;
+}
+
+function checkHeaders(track: Track, headers: Page['tableHeader']) {
+  if (!Array.isArray(headers)) throw new Error('Missing MedBench headers');
+  const names = headers.filter(h => h.column.endsWith('Dim') || ['overallScore', 'completionTokens'].includes(h.column));
+  const fields = track.fields.filter(f => f.group === 'Dimension');
+  const expected = ['Completion Tokens', 'Overall Score', ...fields.map(f =>
+    track.genre === 4 ? f.name + '\n（' + atomicRules[f.source] + '）' : f.name)];
+  const keys = ['completionTokens', 'overallScore', ...fields.map(f => f.source)];
+  if (names.length !== keys.length || names.some((h, i) =>
+    h.column !== keys[i] || h.columnName !== expected[i])) throw new Error('MedBench headers changed');
+}
+
+async function roster(track: Track, target: Period, selfTest = false) {
+  const { version, genre } = track;
   const type = selfTest ? 2 : track.type;
   const label = selfTest ? 'Self-test Leaderboard' : track.label;
   const minimum = selfTest && version === 'v5' ? 71 : track.minimum;
   if (target.evaluationType.filter(t => t.value === type).length !== 1 ||
       !target.evaluationType.some(t => t.value === type && t.label === label))
     throw new Error('MedBench leaderboard type changed');
-  const keys = ['overallScore', ...Object.keys(dimensions), ...Object.keys(track.components)];
+  const keys = ['overallScore', ...track.fields.map(f => f.source)];
   const items: Item[] = [];
   const seen = new Set<string>();
   let total: number | undefined;
   const pageSize = 100;
   for (let page = 1; page <= 20; page++) {
-    const { pageData: meta, list } = await request<Page>(api + 'list/' + version, {
-      page, pageSize, evaluationType: type, dimensionId: 0, genre: 1,
-      sourceType: 0, sortField: '', sort: '', periodId: track.periodId,
-    });
+    const base = { page, pageSize, sourceType: 0, sortField: '', sort: '' };
+    // The atomic tab posts only pagination, source and sort options.
+    const body = genre === 4 ? base : { ...base, evaluationType: type, dimensionId: 0, genre, periodId: track.periodId };
+    const { pageData: meta, list, tableHeader } = await request<Page>(listUrl(track), body);
+    if (genre !== 1) checkHeaders(track, tableHeader);
     if (!meta || meta.page !== page || meta.pageSize !== pageSize || !Number.isSafeInteger(meta.count) ||
         meta.count < minimum || meta.count > 20 * pageSize || (total !== undefined && total !== meta.count) ||
         list.length !== Math.min(pageSize, meta.count - items.length))
       throw new Error('MedBench page count or coverage changed');
     total = meta.count;
     for (const item of list) {
-      if (item.genre !== 1 || item.isPublic !== 1 || item.status !== track.status)
+      if (item.genre !== (genre === 4 ? undefined : genre) || item.isPublic !== 1 || item.status !== track.status)
         throw new Error('MedBench public roster changed');
       const model = item.modelName;
       if (typeof model !== 'string' || !model || model !== model.trim().replace(/\s+/g, ' ') ||
@@ -147,13 +182,27 @@ async function roster(version: Version, target: Period, selfTest = false) {
       if (Object.keys(item.scores).length !== keys.length || !keys.every(key => Object.hasOwn(item.scores, key)))
         throw new Error('MedBench evaluation sets changed');
       for (const key of keys) score(item.scores[key]);
-      // v6 has no rank field. Validate the order without inventing a rank.
-      if ((item.rank === undefined ? version !== 'v6' : item.rank !== items.length + 1) ||
+      // The v6 omni and language lists omit rank. The atomic tab supplies it.
+      const rankOK = item.rank === undefined ? version === 'v6' && genre !== 4 : item.rank === items.length + 1;
+      if (!rankOK ||
           (items.length && score(items[items.length - 1].scores.overallScore) < score(item.scores.overallScore)))
         throw new Error('MedBench rank changed');
-      if (version === 'v6') completionThousands(item);
+      if (version === 'v6') {
+        completionThousands(item);
+        signedValues(genre, item.illusionScore);
+      }
       date(item.evaluationAt);
-      date(item.releasedAt);
+      const release = date(item.releasedAt);
+      if (version === 'v6') checkRelease(model, release);
+      if (genre !== 1) {
+        billions(item.parametersScale);
+        // Overall scores and dimensions round independently to one decimal.
+        // Check consistency, while storing the publisher's own overall score.
+        const fields = track.fields.filter(f => f.group === 'Dimension');
+        const mean = fields.reduce((sum, f) => sum + score(item.scores[f.source]), 0) / fields.length;
+        if (Math.abs(mean - score(item.scores.overallScore)) > 0.100001)
+          throw new Error('MedBench overall disagrees with the dimensions');
+      }
       const id = JSON.stringify([model, type === 2 ? item.evaluationAt : null]);
       if (seen.has(id)) throw new Error('Duplicate MedBench submission');
       seen.add(id);
@@ -165,11 +214,11 @@ async function roster(version: Version, target: Period, selfTest = false) {
   return items;
 }
 
-function rankedRows(version: Version, items: Item[]): LeaderboardRow[] {
+function rankedRows(track: Track, items: Item[]): LeaderboardRow[] {
+  const { version } = track;
   return items.map(item => {
     const metrics: Record<string, number> = {};
-    for (const [field, key] of Object.entries(dimensions)) metrics[key] = score(item.scores[field]);
-    for (const field of Object.keys(tracks[version].components)) metrics[field] = score(item.scores[field]);
+    for (const { source, key } of track.fields) metrics[key] = score(item.scores[source]);
     if (version === 'v6') metrics.completionThousands = completionThousands(item);
     const params = billions(item.parametersScale);
     // The 2024 self-test list has repeated names, even at the same size.
@@ -180,12 +229,10 @@ function rankedRows(version: Version, items: Item[]): LeaderboardRow[] {
   });
 }
 
-function selfTests(version: 'v5' | 'v6', items: Item[], retrieved: string, resolve: (name: string) => string | undefined): MeasureTable {
-  const fields = [
-    ['overallScore', 'Overall score'],
-    ...Object.entries(dimensions).map(([field, key]) => [field, MEDBENCH_DIM_PARTS[key].name]),
-    ...Object.entries(currentSets),
-  ];
+function selfTests(track: Track, items: Item[], retrieved: string, resolve: (name: string) => string | undefined): MeasureTable {
+  const { version } = track;
+  const title = track.genre === 3 ? 'Omni-modal models' : 'Language models';
+  const fields = [['overallScore', 'Overall score'], ...track.fields.map(f => [f.source, f.name])];
   const columns: MeasureColumn[] = fields.map(([, name]) => ({
     name, definition: name + ' on the MedBench ' + version + ' self-test leaderboard.', unit: 'score', better: 'higher', kind: 'score',
   }));
@@ -193,7 +240,7 @@ function selfTests(version: 'v5' | 'v6', items: Item[], retrieved: string, resol
     unit: 'thousands', better: null, kind: 'stat' });
   return {
     key: 'self-test-' + version, title: 'Self-test submissions (' + version + ')', source: boardURL, retrieved,
-    locator: 'Language models · period ' + tracks[version].periodId + ' · Self-test Leaderboard',
+    locator: title + ' · period ' + track.periodId + ' · Self-test Leaderboard',
     condition: 'These submissions use the self-test track. The main leaderboard reports separate evaluations.',
     note: 'The submission timestamp distinguishes repeated names. Parameter sizes appear as submitted.',
     columns,
@@ -211,29 +258,60 @@ function selfTests(version: 'v5' | 'v6', items: Item[], retrieved: string, resol
   };
 }
 
-export function periodBoard(version: Version, benchmark: string, headline: string, aliases: Record<string, string> = {}): Leaderboard {
-  const track = tracks[version];
-  const parts: Record<string, BoardPart> = { ...MEDBENCH_DIM_PARTS };
-  for (const [key, name] of Object.entries(track.components)) parts[key] = { name, group: 'Evaluation set' };
+function supportingTable(track: Track, items: Item[], retrieved: string, resolve: (name: string) => string | undefined,
+  self = false): MeasureTable {
+  const tab = track.genre === 1 ? 'Language models' : track.genre === 3 ? 'Omni-modal models' : 'Medical agents';
+  const label = self ? 'Self-test Leaderboard' : 'Leaderboard';
+  return {
+    key: (self ? 'self-test' : 'leaderboard') + '-signed-v6',
+    title: 'Signed values on the ' + (self ? 'self-test leaderboard' : 'main leaderboard') + ' (v6)',
+    locator: tab + ' · period ' + track.periodId + ' · ' + label + ' · illusionScore',
+    source: boardURL, retrieved, displayDecimals: 2,
+    condition: 'MedBench prints these values next to individual scores. The source calls the field illusionScore.',
+    note: 'MedBench gives no separate formula for this field. We keep the published score and show the signed value separately.',
+    columns: signedColumns(track.genre, track.fields),
+    ...(track.genre === 4 ? { descriptive: true } : {}),
+    rows: items.map(item => {
+      const model = resolve(item.modelName);
+      const size = item.parametersScale;
+      return { label: item.modelName, ...(model ? { model } : {}),
+        setting: (size === 'N/A' ? '' : size + ' · ') + item.evaluationAt,
+        values: signedValues(track.genre, item.illusionScore) };
+    }),
+  };
+}
+
+export function periodBoard(key: keyof typeof tracks, benchmark: string, headline: string, aliases: Record<string, string> = {}): Leaderboard {
+  const track = tracks[key];
+  const { version, genre } = track;
+  const parts: Record<string, BoardPart> = {};
+  for (const { key, source: _source, ...part } of track.fields) parts[key] = part;
   const board: Leaderboard = {
     benchmark, url: boardURL,
-    feed: api + 'list/' + version + ' (periodId=' + track.periodId + ', evaluationType=' + track.type + ', genre=1)',
+    feed: listUrl(track) + ' (periodId=' + track.periodId + ', evaluationType=' + track.type + ', genre=' + genre + ')',
     terms: 'Public MedBench leaderboard, Shanghai AI Laboratory and OpenCompass. https://medbench.opencompass.org.cn/',
     retainDatedRuns: true, headlineFromFeed: true, partsFromFeed: true,
     headline, parts, aliases, aliasesOnly: true,
-    async fetch() { return rankedRows(version, await roster(version, await periodInfo(version))); },
+    async fetch() { return rankedRows(track, await roster(track, await periodInfo(track))); },
   };
   if (version === 'v6') board.stats = {
     completionThousands: { name: 'Completion tokens', unit: 'thousands', note: 'Reported run total in thousands.' },
   };
   if (version !== 'v1') board.fetchWithTables = async (resolve, retrieved) => {
-    const target = await periodInfo(version);
-    const main = await roster(version, target);
-    const self = await roster(version, target, true);
-    const runs = new Set(main.map(r => JSON.stringify([r.modelName, r.evaluationAt, r.scores.overallScore])));
-    if (self.some(r => runs.has(JSON.stringify([r.modelName, r.evaluationAt, r.scores.overallScore]))))
+    const target = await periodInfo(track);
+    const main = await roster(track, target);
+    if (genre === 4) return { rows: rankedRows(track, main),
+      tables: { [benchmark]: [supportingTable(track, main, retrieved, resolve)] } };
+    const self = await roster(track, target, true);
+    const runs = new Set(main.map(r => JSON.stringify([r.modelName, r.evaluationAt, score(r.scores.overallScore)])));
+    if (self.some(r => runs.has(JSON.stringify([r.modelName, r.evaluationAt, score(r.scores.overallScore)]))))
       throw new Error('MedBench returned the same run in both tracks');
-    return { rows: rankedRows(version, main), tables: { [benchmark]: [selfTests(version, self, retrieved, resolve)] } };
+    const tables = [selfTests(track, self, retrieved, resolve)];
+    if (version === 'v6') tables.push(
+      supportingTable(track, main, retrieved, resolve),
+      supportingTable(track, self, retrieved, resolve, true),
+    );
+    return { rows: rankedRows(track, main), tables: { [benchmark]: tables } };
   };
   return board;
 }

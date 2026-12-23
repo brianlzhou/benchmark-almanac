@@ -77,6 +77,7 @@ test('MedBench v6 keeps the self-test track and run totals separate', async t =>
   const sample = (day: number, top: number) => Array.from({ length: 8 }, (_, i) => ({
     modelName: 'Entry ' + i, status: 5, genre: 1, isPublic: 1, sourceType: 2, parametersScale: 'N/A',
     evaluationAt: '2026-12-' + day + ' 11:00:00', releasedAt: '2026-09-06 00:00:00', completionTokens: day + 'k',
+    illusionScore: { medHcDim: '-3.21' },
     scores: { overallScore: top - i, ...Object.fromEntries(Object.keys(sixth.parts!).map(k => [k.endsWith('Dim') ? k : k + 'Dim', '11.2'])) },
   }));
   const main = sample(17, 78.5), self = sample(16, 76.2);
@@ -98,6 +99,16 @@ test('MedBench v6 keeps the self-test track and run totals separate', async t =>
   assert.equal(table.rows[0].values.at(-1), 16);
   assert.equal(table.columns.at(-1)?.better, null);
   assert.equal(table.rows[0].model, undefined);
+  const [, rankedDetails, selfDetails] = tables[sixth.benchmark];
+  for (const details of [rankedDetails, selfDetails]) {
+    assert.equal(details.columns.length, 29);
+    assert.equal(details.columns[0].kind, 'stat');
+    assert.equal(details.rows[0].values[0], -3.21);
+    assert.equal(details.rows[0].values[1], null);
+  }
+  main[0].modelName = 'Claude Fable 5.2';
+  await assert.rejects(read(), /model release changed/);
+  main[0].modelName = 'Entry 0';
   main[0].completionTokens = '17M';
   await assert.rejects(read(), /token unit/);
   main[0].completionTokens = '17k';
