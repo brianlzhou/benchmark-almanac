@@ -1,12 +1,15 @@
 // Main Leaderboard, 30 circuits and 270 runs, All-30 Stress-Win.
-// Reviewed README SHA-256 cd0ccbbd6714b5d85a8254035a58b0e9bf01e5c17d270247126a982e8cb25132.
+// The two reviewed READMEs have the same table and scoring footnote.
 import { createHash } from 'node:crypto';
 import { fetchBytes } from '../lib/util.ts';
 import type { Leaderboard, LeaderboardRow } from './types.ts';
 
 const feed = "https://raw.githubusercontent.com/LiixTT/BeyondDRC/HEAD/README.md";
-const expected = "cd0ccbbd6714b5d85a8254035a58b0e9bf01e5c17d270247126a982e8cb25132";
-const positions = [49, 50, 51, 52, 53, 54, 55, 56, 57];
+// Map each complete README digest to its first model row. Exclude the human reference immediately above it.
+const firstModelRow = new Map([
+  ['cd0ccbbd6714b5d85a8254035a58b0e9bf01e5c17d270247126a982e8cb25132', 49],
+  ['6c4e032655a171592fd3e444a75166b2f68a831079c9dd59bc402f88358145b1', 50],
+]);
 // The paper gives exact checkpoints, effort and output caps in Table 3.
 const configs = [
     {
@@ -50,15 +53,16 @@ const configs = [
 async function read(): Promise<LeaderboardRow[]> {
   const bytes = await fetchBytes(feed, { redirect: 'error' }, 1);
   // Changes to labels, scope or supporting columns need review before we replace a score.
-  if (createHash('sha256').update(new Uint8Array(bytes)).digest('hex') !== expected) {
+  const first = firstModelRow.get(createHash('sha256').update(new Uint8Array(bytes)).digest('hex'));
+  if (first === undefined) {
     throw new Error('Review changed project table before refreshing scores');
   }
   const lines = new TextDecoder('utf-8', { fatal: true }).decode(bytes).split(/\r?\n/);
-  return positions.map((n, index) => {
-    const cells = lines[n - 1].trim().split('|').slice(1, -1).map(v => v.replaceAll('**', '').trim());
+  return configs.map((config, index) => {
+    const cells = lines[first - 1 + index].trim().split('|').slice(1, -1).map(v => v.replaceAll('**', '').trim());
     const score = Number(cells[2].replace(/%$/, ''));
     if (cells.length !== 5 || !cells[2].endsWith('%') || !Number.isFinite(score)) throw new Error('Invalid All-30 score');
-    return { ...configs[index], score, harness: 'Harbor + Claude Code 2.1.299', preserveSourceNumbers: true };
+    return { ...config, score, harness: 'Harbor + Claude Code 2.1.299', preserveSourceNumbers: true };
   });
 }
 

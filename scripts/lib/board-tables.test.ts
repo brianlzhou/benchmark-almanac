@@ -43,6 +43,24 @@ test('CAIS isolates dashboard configurations, omissions, and fallback protocols 
   assert.equal(d.rows.find(r => !r.model)?.label, 'Fable 5 (fallback unspecified)');
 });
 
+test('CAIS keeps Opus 5.6 fallback credit on Diamond separate from the original exam', () => {
+  const note = 'Claude Opus 5.6 refuses ~7% of HLE-Diamond. Refused questions fall back to Opus 5.5 or Opus 5.';
+  const opus: CaisModel = {
+    name: 'Opus 5.6', id: 'claude-opus-5-6-high', provider: 'Anthropic',
+    scores: { hle: 12.5, hle_diamond: 74.1 }, scoreNotes: { hle_diamond: note },
+  };
+  const tables = read([...sample(), opus]);
+  const [diamond] = tables['hle-diamond'];
+  assert.deepEqual(diamond.rows.find(r => r.setting === opus.id), {
+    label: 'Opus 5.6 (fallback to Opus 5.5 or Opus 5)', setting: opus.id, values: [74.1],
+  });
+  assert.match(diamond.note!, /about 7% of HLE-Diamond/);
+  assert.equal(tables['humanitys-last-exam'][0].rows.find(r => r.setting === opus.id)?.model, 'registered');
+  for (const changed of ['', note.replace('7%', '8%'), note.replace('Opus 5.5 or ', '')]) {
+    assert.throws(() => read([...sample(), { ...opus, scoreNotes: { hle_diamond: changed } }]), /CAIS note/);
+  }
+});
+
 test('CAIS refuses a lost fallback, changed protocol, partial response, invalid score or overlapping settings', () => {
   const note = story.scoreNotes!.hle;
   for (const hle of [undefined, '', note.replace('Opus-5','Other'), note.replace('17.5','102'),

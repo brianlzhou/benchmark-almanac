@@ -15,6 +15,12 @@ const sets = [
 ] as const;
 const urls = sets.map(([id], i) => site + (i ? 'dataset-' + id + '.html' : 'results.html'));
 const harnesses = new Map([['Claude Code', 'claude-code'], ['Codex', 'codex'], ['Muse Code', 'muse-code']]);
+// CMU lists FlashCUA as a separate stack on the 50-task main track.
+const flashRuns = new Map([
+  [190, ['Qwen4-35B-A3B', 'flashcua-qwen4-35b-a3b-low']],
+  [191, ['Meta Muse Glimmer 30B', 'flashcua-muse-glimmer-30b-low']],
+  [192, ['DeepSeek-V4.1-Flash-1214', 'flashcua-deepseek-v4.1-flash-1214-low']],
+]);
 const costs = ['Logged estimate', 'API estimate · logged usage', 'Recorded usage', 'Usage not logged',
   'API estimate · no cache', 'Standard-price proxy · no cache'];
 
@@ -50,11 +56,15 @@ export function speedrunPage(html: string, index: number): Result[] {
     const [, id, attrs, cells] = shown[i];
     const key = JSON.stringify([r.series, r.effort]);
     const product = r.model === 'Skydive';
+    const reviewed = flashRuns.get(r.entry_id);
+    const flash = r.variant === 'FlashCUA';
+    if (reviewed || flash) check(!index && flash && reviewed?.[0] === r.model && reviewed?.[1] === r.run_id &&
+      r.effort === 'low' && r.model_type === 'open', 'cua-speedrun FlashCUA configuration ' + id);
     const single = r.variant === 'Single tool call' || r.variant === 'Single action';
     check(Number.isSafeInteger(r.entry_id) && r.entry_id > 0 && !ids.has(r.entry_id) && name(r.run_id) &&
       !runs.has(r.run_id) && !configs.has(key) && name(r.model) && name(r.effort) &&
       r.series === (r.variant ? r.model + ' · ' + r.variant : r.model) &&
-      (r.variant === '' || single || harnesses.has(r.variant) || ['Direct API', 'Fast I/O', 'ChatGPT for Mac'].includes(r.variant)) &&
+      (r.variant === '' || single || flash || harnesses.has(r.variant) || ['Direct API', 'Fast I/O', 'ChatGPT for Mac'].includes(r.variant)) &&
       product === (r.variant === 'ChatGPT for Mac') && r.provisional === false && r.reference === false &&
       r.ablation === single && !(index && (single || product)) &&
       (r.row_type === 'evaluation' || (!index && r.row_type === 'published_subset' && r.variant === 'Single tool call' && r.model === 'Kimi K3' && r.effort === 'max') ||
@@ -89,7 +99,7 @@ export function speedrunPage(html: string, index: number): Result[] {
 }
 
 function mainRow(r: Result): LeaderboardRow {
-  const harness = harnesses.has(r.variant) ? r.variant : undefined;
+  const harness = harnesses.has(r.variant) || r.variant === 'FlashCUA' ? r.variant : undefined;
   const metrics: Record<string, number> = {
     meanTime: r.average_time_per_task_sec, medianTime: r.median_time_per_task_sec, steps: r.steps_per_task,
   };

@@ -53,6 +53,32 @@ test('Vending-Bench 3 keeps all rows and includes zero final balances in the six
   assert.deepEqual(rows[18].metrics, { stderr: 97, peakStores: 2, scriptsPerDay: 1.11, taskShare: 90.2 });
 });
 
+test('Vending-Bench 3 retains financial results without inventing activity for a later team', () => {
+  const first = vendingFixture();
+  const runs = Array.from({ length: 6 }, (_, seed) => ({
+    seed, days: 366, bankrupt: false, dailyValues: Array(366).fill(220), cost: 2.5,
+  }));
+  const extra = JSON.stringify([{ name: 'Claude Opus 5.6', lab: 'Anthropic', runs }]);
+  const html = first.html.replace('Show 9 more', 'Show 10 more') + ' Dec 23, 2026: Added Claude Opus 5.6';
+  const script = 'var Ne=' + first.script
+    .replace(',Pe={', ',Pe=JSON.parse(\x60' + extra + '\x60),Fe={"Claude Opus 5.6":\x60max\x60,')
+    .replace('effort:Pe', 'effort:Fe').replace('map(Ie)', 'map(Le)').replaceAll('Et', 'At')
+    .replace('Math.sqrt(', 'Le=e=>{let t=Q(e);return Math.sqrt(')
+    .replace('e.every(', 'Re=e=>e.every(').replace('cost:Le', 'cost:Re') +
+    'Ve=Ne.map(e=>ze(e)).sort(Be),$=[...Ve,...Pe.map(e=>ze(e))].sort(Be);Ve.map(e=>';
+  const rows = vendingRows(html, script);
+  assert.deepEqual(rows.slice(0, 19), vendingRows(first.html, first.script));
+  assert.equal(rows.length, 20);
+  assert.equal(rows[19].model, 'Claude Opus 5.6');
+  assert.equal(rows[19].score, 220);
+  assert.equal(rows[19].cost, 2.5);
+  assert.deepEqual(rows[19].metrics, { stderr: 0 });
+  for (const altered of [extra.replace('Anthropic', 'Other'), extra.replace('"cost":2.5', '"cost":2.5,"peakStores":0')]) {
+    assert.throws(() => vendingRows(html, script.replace(extra, altered)), /Review leaderboard/);
+  }
+  assert.throws(() => vendingRows(first.html, script), /Review leaderboard/);
+});
+
 test('Vending-Bench 3 rejects ambiguous modules, formulas, labels and missing table rows', () => {
   const { html, script } = vendingFixture();
   for (const [a, b] of [['28.a_1-b.js', '../28.js'], ['six runs', 'two runs'], ['9 more', '8 more'],

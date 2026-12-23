@@ -6,9 +6,10 @@ import { createHash } from 'node:crypto';
 import { fetchText } from '../lib/util.ts';
 import type { BoardStat, Leaderboard, LeaderboardRow } from './types.ts';
 
-const feed = 'https://huggingface.co/datasets/memroi/memroi-benchmark/raw/main/leaderboard/leaderboard.json';
-const simulation = 'https://huggingface.co/spaces/memroi/memroi-leaderboard/raw/main/data/cost-simulated.json';
-const outcomes = 'https://huggingface.co/spaces/memroi/memroi-leaderboard/raw/main/data/field-outcomes.json';
+// The main branch added arms and dropped the recorded cost columns. These revisions preserve all three reviewed files.
+const feed = 'https://huggingface.co/datasets/memroi/memroi-benchmark/raw/294697862186419b3f942bff8e9b0f52c49f5f65/leaderboard/leaderboard.json';
+const simulation = 'https://huggingface.co/spaces/memroi/memroi-leaderboard/raw/e80b05327b53448c08648c2a5681f7aa91d25f14/data/cost-simulated.json';
+const outcomes = 'https://huggingface.co/spaces/memroi/memroi-leaderboard/raw/e80b05327b53448c08648c2a5681f7aa91d25f14/data/field-outcomes.json';
 const outcomeDigest = 'c474fef9c9f777dfc5d07def19cbf65fdc8bda6c35245bbde140d5d3a3fa0302';
 const recordedDigest = '85c3786f64f03f712638464b849d1281d3be57ebdc390dc59eb552da263b0caa';
 const simulatedDigest = '2084795e5b3004d941154f2a8894c20447d9a2a3c55c4a12cabad9e5d53ebc5d';
