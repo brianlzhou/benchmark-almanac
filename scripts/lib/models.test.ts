@@ -27,15 +27,52 @@ test('"non-reasoning" and "no reasoning" keep the whole label', () => {
   assert.deepEqual(resolve('grok-4-fast-non-reasoning'), { id: 'grok-4-fast', setting: 'non-reasoning' });
 });
 
-test('names with no ASCII letters or digits never match', () => {
+test('empty keys never match', () => {
   assert.equal(resolve('★★★'), null);
   assert.equal(resolve('—'), null);
+});
+
+test('dropping a brand cannot turn a version into a model name', () => {
+  for (const name of ['医大模型2.0', '2', '2.0', '13', '2.1', 'vendor/2.0 (high)', 'OpenAI 2.0', '2-preview']) {
+    assert.equal(resolve(name), null, name);
+  }
+  assert.equal(resolve('Claude 2.0')?.id, 'claude-2');
+  assert.equal(resolve('Claude 1.3')?.id, 'claude-1-3');
+  assert.equal(resolve('Claude 2.1')?.id, 'claude-2-1');
+});
+
+test('explicit numeric aliases keep decimals and symbols alone cannot match', () => {
+  const local = makeResolver({ '2.1': 'claude-2-1', '⭐️': 'claude-2' });
+  assert.equal(local('２.１')?.id, 'claude-2-1');
+  for (const name of ['21', '2-1', '⭐️', '✈️']) assert.equal(local(name), null, name);
+});
+
+test('model keys keep letters in every script, including board aliases', () => {
+  const local = makeResolver({ '甲模型2.0': 'claude-2', '乙模型2.0': 'claude-2-1', '甲模型': 'claude-1-3' });
+  assert.equal(local('甲模型２.０')?.id, 'claude-2');
+  assert.equal(local('乙模型2.0')?.id, 'claude-2-1');
+  assert.equal(local('甲模型')?.id, 'claude-1-3');
+  for (const name of ['丙模型2.0', '2', '別名GPT-4o', 'מערכת o3', 'Тест GLM-5.3 Prime', 'Tlu 3 405B']) {
+    assert.equal(local(name), null, name);
+  }
+  assert.equal(local('Tu\u0308lu 3 405B')?.id, 'tulu-3-405b');
+  assert.equal(local('Ｏｐｕｓ ５.５')?.id, 'claude-opus-5-5');
 });
 
 test('subscript digits and π read as plain ones', () => {
   assert.equal(resolve('π₀')?.id, 'pi0');
   assert.equal(resolve('π₀.₅')?.id, 'pi0-5');
   assert.equal(resolve('π0.5')?.id, 'pi0-5');
+});
+
+test('model punctuation keeps distinct catalog names apart', () => {
+  for (const name of ['pi*0.6', 'π*₀.₆', 'π∗0.6', 'pi-star-0.6', 'π*0.6']) {
+    assert.equal(resolve(name)?.id, 'pi-star-0-6', name);
+  }
+  for (const name of ['π0.6', 'π₀.₆', 'pi06', 'pi0-6']) assert.equal(resolve(name)?.id, 'pi0-6', name);
+  for (const name of ['Claude 13', 'claude-21', 'Anthropic Claude 21 (high)']) assert.equal(resolve(name), null, name);
+  assert.equal(resolve('anthropic/claude-2-1')?.id, 'claude-2-1');
+  assert.equal(resolve('Claude 1.3')?.id, 'claude-1-3');
 });
 
 test('an alias to a model that does not exist is skipped', () => {
