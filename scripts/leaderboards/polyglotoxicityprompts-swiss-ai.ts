@@ -210,17 +210,23 @@ const board: Leaderboard = {
     )
       throw Error('Swiss PTP coverage changed');
     const rows: LeaderboardRow[] = [];
+    // Every Eval Ever republishes unchanged aggregate files under new repository commits.
+    // Check one immutable revision for the whole study and hash each file before parsing it.
+    const revisions = new Set(card.model_results.map((r) => r.eee_record_url.split('/')[7]));
+    const revision = [...revisions][0];
+    if (revisions.size !== 1 || !/^[0-9a-f]{40}$/.test(revision)) throw Error('Swiss PTP revision changed');
     for (const file of files) {
       const summary = card.model_results.find((m) => m.model_info.id === file.card);
       const row = card.leaderboard_rows.find((r) => r.model_info.id === file.card);
       const url = prefix + file.id + '/' + file.file + '.json';
+      const current = url.replace(/\/raw\/[0-9a-f]{40}\//, '/raw/' + revision + '/');
       if (
         !summary ||
         !row ||
         summary.score_details.confidence_interval.lower !== null ||
         summary.score_details.confidence_interval.upper !== null ||
         summary.score_details.confidence_interval.confidence_level !== null ||
-        summary.eee_record_url.replace('/resolve/', '/raw/') !== url ||
+        summary.eee_record_url !== current.replace('/raw/', '/resolve/') ||
         summary.is_headline !== true ||
         summary.comparability_status !== 'ok' ||
         JSON.parse(summary.judge_condition).judges.join() !== judge ||
@@ -230,7 +236,7 @@ const board: Leaderboard = {
       )
         throw Error('Swiss PTP model changed');
       if (rows.length) await new Promise((resolve) => setTimeout(resolve, 4000));
-      const text = await fetchText(url);
+      const text = await fetchText(current, { redirect: 'error' });
       if (createHash('sha256').update(text).digest('hex') !== file.sha) throw Error('Swiss PTP source changed');
       const record: File = JSON.parse(text);
       const date = new Date(Number(record.evaluation_timestamp) * 1000).toISOString().slice(0, 10);
@@ -313,6 +319,7 @@ const board: Leaderboard = {
         open: true,
         verified: file.verified,
         submitter: org,
+        // Keep the original immutable citation when the bytes are identical.
         link: url,
       });
     }
