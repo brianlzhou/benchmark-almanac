@@ -7,7 +7,9 @@ import { lumenfallTable } from './lumenfall-arena.ts';
 const day = '2026-12-19';
 const series = (n: number, render: (i: number) => string) => Array.from({ length: n }, (_, i) => render(i + 1)).join('');
 const policy = 'Bradley–Terry. Ties count as ½ win. 95% posterior credible intervals. Battle-adjusted cost and time. ' +
-  'We report the median and arithmetic mean in dollars or minutes.';
+  'Developer-cluster bootstrap with 1,000 replicates. Cost and time per task default to Typical. ' +
+  'We fit by smooth Huber regression. Only completed pairs with positive values and no early vote or stop. ' +
+  'At least 20 paired battles each for the model and reference. Median and Mean use least-squares adjustments for task difficulty.';
 const model = (i: number) => 'Model ' + i;
 const url = (i: number) => '/leaderboard/models/provider/m-' + i;
 const anchor = (i: number) => '<a class="model-link" href="' + url(i) + '">' + model(i) + '</a>';
@@ -18,26 +20,38 @@ const board = '<h1>Agent Duel Leaderboard</h1><p class="generated-at">Generated 
   series(15, i => '<div class="rating" role="row">' + i + anchor(i) + '<span class="org">Provider</span>' +
     (1000 - i) + ' +2/−2 95% interval ' + range(i) + ' $1.20 5.0 min</div>') +
   '<div class="rating" role="row">– ' + anchor(16) + '<span class="org">Provider</span><span class="rating-pending">Not enough votes</span> — —</div></div>' +
-  series(15, () => '<div class="compact-metrics" role="group" aria-label="Median cost and time per task">$1.20 · 5.0min</div>') + '</figure>';
+  series(15, () => '<div class="compact-metrics" role="group" aria-label="Typical cost and time per task">$1.20 · 5.0min</div>') + '</figure>';
 const chances = '<section aria-labelledby="first-heading">Based on 1k bootstrap resamples ' +
   '<div aria-label="Bootstrap Elo distributions for each of the 15 ranked models."></div>' +
   series(15, i => '<div class="ridge-layer"><div class="tip-title">' + model(i) + '</div><div class="tip-line">Elo ' +
     (1000 - i) + ' +2/−2 · rank ' + i + '</div><div class="tip-note">Rank range 1–15 · approximate</div></div>') +
   series(15, i => '<div class="ridge-strip-head">' + anchor(i) + ' ~' + (i === 1 ? '100' : '0') + '% chance of ranking first</div>') + '</section>';
-const comparison = '<figure class="pareto"><h2>Pareto frontier</h2>' + [['median cost', '$1.20'], ['mean cost', '$2.40'],
-  ['median time', '5.0 min'], ['mean time', '7.1 min']].map(([measure, value]) =>
+const comparison = '<figure class="pareto"><h2>Pareto frontier</h2>' + [['median cost', '$1.70'], ['mean cost', '$2.40'],
+  ['median time', '5.8 min'], ['mean time', '7.1 min'], ['typical cost', '$1.20'], ['typical time', '5.0 min']].map(([measure, value]) =>
   '<div class="plot" role="group" aria-label="Elo against ' + measure + ' per task for 15 ranked models, 1 of them Pareto-optimal">' +
   series(15, i => '<a class="dot' + (i === 1 ? ' optimal' : '') + '" href="' + url(i) + '" aria-label="' + model(i) +
     ', rank ' + i + ': Elo ' + (1000 - i) + ', 95% interval ' + range(i) + ', ' + value + ' per task' +
     (i === 1 ? ', Pareto-optimal' : '') + '"></a>') + '</div>').join('') + '</figure>';
 const duel = board + chances + comparison;
-test('Agent Duel separates posterior bounds, bootstrap ranks and mean cost from the median', () => {
+test('Agent Duel separates posterior bounds, bootstrap ranks, typical estimates, means and medians', () => {
   const { rows, tables } = readAgentDuel(duel, policy, day);
   assert.equal(rows.length, 15);
   assert.equal(rows[0].cost, 2.4);
-  assert.equal(rows[0].metrics?.medianCost, 1.2);
+  assert.equal(rows[0].metrics?.medianCost, 1.7);
+  assert.equal(rows[0].metrics?.typicalCost, 1.2);
+  assert.equal(rows[0].metrics?.typicalTime, 5);
   assert.equal(rows[1].metrics?.firstPct, 0);
-  assert.deepEqual(tables['agent-duel'][0].rows[0].values, [999, 997, 1001, 1.2, 5, 2.4, 7.1, 1, 100, 1, 15, 2, 2]);
+  assert.deepEqual(tables['agent-duel'][0].rows[0].values, [999, 997, 1001, 1.7, 5.8, 2.4, 7.1, 1, 100, 1, 15, 2, 2, 1.2, 5]);
+});
+test('Agent Duel rejects a stale or ambiguous definition of typical cost', () => {
+  for (const method of [policy.replace('Huber', 'linear'), policy.replace('1,000', '100'),
+    policy.replace('20 paired', '10 paired'), policy.replace('to Typical', 'to Median'),
+    policy.replace('smooth Huber regression', '<script>smooth Huber regression</script>')]) {
+    assert.throws(() => readAgentDuel(duel, method, day), /methodology/);
+  }
+  for (const page of [duel.replace('Typical cost', 'Median cost'), duel.replace('typical time', 'median time'),
+    duel.replace('$1.20 per task', '$1.70 per task'), duel.replace('5.0 min per task', '5.8 min per task')])
+    assert.throws(() => readAgentDuel(page, policy, day), /Agent Duel/);
 });
 test('Agent Duel rejects filter changes, missing plots, incomplete rows and conflicting evidence', () => {
   for (const page of [duel.replace(', off', ', on'), duel.replace('997–1001', '999–1001'),
