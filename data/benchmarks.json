@@ -16958,6 +16958,37 @@
     "added": "2026-12-10"
   },
   {
+    "id": "ambiguity-in-nl2ltl",
+    "name": "Ambiguity-in-NL2LTL",
+    "category": "math",
+    "subcategory": "math-formal",
+    "level": "university",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Models translate English requirements into linear temporal logic, list valid interpretations and judge traces. The benchmark pairs 97 ambiguous requirements with 294 clear controls.",
+    "org": "Lawrence Liu and Zhiyu Ni",
+    "released": "2026-12-22",
+    "links": {
+      "dataset": "https://huggingface.co/datasets/zyni2001/ambiguity-in-nl2ltl",
+      "repo": "https://github.com/murpyl/ambiguity-in-nl2tl",
+      "paper": "https://huggingface.co/papers/2612.36541",
+      "leaderboard": "https://github.com/murpyl/ambiguity-in-nl2tl/blob/main/hard_benchmark/results.md"
+    },
+    "access": "public",
+    "note": "Version 2 contains 878 questions. The authors exclude items each model wrote. Finding every valid interpretation allows extra predictions. Exact matches allow none.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Exact match on the set of interpretations",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/api/datasets/zyni2001/ambiguity-in-nl2ltl",
+      "https://huggingface.co/datasets/zyni2001/ambiguity-in-nl2ltl/raw/main/README.md",
+      "https://raw.githubusercontent.com/murpyl/ambiguity-in-nl2tl/b265bd3a7ee810e60b3abb8e824d1a5ea069dcc3/hard_benchmark/results.md",
+      "https://huggingface.co/api/papers/2612.36541"
+    ],
+    "added": "2026-12-23"
+  },
+  {
     "id": "ambiguous-context-evaluations-anthropic",
     "name": "Ambiguous context evaluations (Anthropic)",
     "category": "safety-alignment",
@@ -69609,6 +69640,36 @@
     "added": "2026-12-10"
   },
   {
+    "id": "comebench",
+    "name": "CoMeBench",
+    "category": "robotics-embodied",
+    "subcategory": "robotics-real",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Humanoid robots move and manipulate objects in 20 tasks. Some tasks require a robot to act on a cue after it leaves view.",
+    "org": "Tianjiao Liang, Yu Huang and colleagues",
+    "released": "2026-12",
+    "links": {
+      "site": "https://ltjcherry.github.io/comebench/",
+      "leaderboard": "https://ltjcherry.github.io/comebench/#leaderboard",
+      "repo": "https://github.com/ltjcherry/comebench",
+      "dataset": "https://huggingface.co/datasets/swayconscience/CoMeBench-eval-tasks"
+    },
+    "access": "public",
+    "note": "Each policy runs ten times on each task. The authors report task success and progress separately. The memory breakdown covers six policies.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Task success across 200 real-robot trials",
+    "confidence": "verified",
+    "evidence": [
+      "https://ltjcherry.github.io/comebench/content.json",
+      "https://raw.githubusercontent.com/ltjcherry/comebench/main/content.json",
+      "https://huggingface.co/api/datasets/swayconscience/CoMeBench-eval-tasks"
+    ],
+    "added": "2026-12-23"
+  },
+  {
     "id": "comfair",
     "name": "ComFair",
     "category": "safety-alignment",
@@ -81503,6 +81564,33 @@
     "added": "2026-12-23"
   },
   {
+    "id": "finops-bench",
+    "name": "FinOps-bench",
+    "category": "economic-work",
+    "subcategory": "work-business",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Models calculate cloud bills, classify price entries, query synthetic cost records and detect anomalies. Code checks answers against AWS prices and synthetic records.",
+    "org": "Jerimiah Guillot (costpulse.io)",
+    "released": "2026-12-23",
+    "links": {
+      "dataset": "https://huggingface.co/datasets/jerimiah-guillot/finops-bench",
+      "leaderboard": "https://huggingface.co/datasets/jerimiah-guillot/finops-bench#baseline-scores"
+    },
+    "access": "public+private-holdout",
+    "note": "The public test contains 150 items across four equally weighted tasks. The author also releases 200 training items and keeps a separate private check.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Mean task pass rate on a zero to one scale",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/datasets/jerimiah-guillot/finops-bench/raw/bf71edbdc6e17b2dacb89115dfaa1b6186541a4f/README.md",
+      "https://huggingface.co/api/datasets/jerimiah-guillot/finops-bench"
+    ],
+    "added": "2026-12-23"
+  },
+  {
     "id": "frontier3d-million",
     "name": "Frontier3D (Million)",
     "category": "coding",
@@ -81635,6 +81723,35 @@
     "evidence": [
       "https://arxiv.org/abs/2612.34938",
       "https://arxiv.org/pdf/2612.34938"
+    ],
+    "added": "2026-12-23"
+  },
+  {
+    "id": "historical-hebrew-print-ocr",
+    "name": "Historical Hebrew Print OCR Benchmark",
+    "category": "multimodal-vision",
+    "subcategory": "vision-documents",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Models transcribe 31 Hebrew pages from 16 books printed between 1794 and 1935. The scorer counts errors in Hebrew letters across the full sample.",
+    "org": "Moshe Kraft",
+    "released": "2026-12-22",
+    "links": {
+      "dataset": "https://huggingface.co/datasets/moshe-kraft/historical-hebrew-print-ocr",
+      "leaderboard": "https://huggingface.co/spaces/moshe-kraft/historical-hebrew-print-ocr",
+      "repo": "https://github.com/moshe-kraft/historical-hebrew-print-ocr"
+    },
+    "access": "public",
+    "note": "The author flags likely training overlap for DictaRashi. Repeated text can push errors above 100 per 100 letters. Scans have separate noncommercial terms.",
+    "unit": "score",
+    "better": "lower",
+    "metric": "Character errors per 100 reference letters",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/datasets/moshe-kraft/historical-hebrew-print-ocr/raw/8cf3dc77441013af0e10cf885889ce25fc913d8a/README.md",
+      "https://huggingface.co/api/datasets/moshe-kraft/historical-hebrew-print-ocr",
+      "https://huggingface.co/datasets/moshe-kraft/historical-hebrew-print-ocr/raw/main/LICENSE.md"
     ],
     "added": "2026-12-23"
   },
@@ -305618,6 +305735,34 @@
     "gymScope": "built-on"
   },
   {
+    "id": "roambench-zyt",
+    "name": "RoamBench (ZYT AI)",
+    "category": "robotics-embodied",
+    "subcategory": "robotics-simulation",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Vision-language agents navigate reconstructions of real places. They must follow directions, search for destinations and produce usable routes and maps.",
+    "org": "ZYT AI Team",
+    "released": "2026-12",
+    "links": {
+      "site": "https://zyt-aim.github.io/ZYT-RoamBench/",
+      "repo": "https://github.com/ZYT-AIM/ZYT-RoamBench",
+      "leaderboard": "https://zyt-aim.github.io/ZYT-RoamBench/#experiments"
+    },
+    "access": "unknown",
+    "note": "The benchmark covers 12 tasks in 90 scenes. The study reports 1,755 runs in 26 scenes. Seven models share a comparison protocol.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Task success or coverage by task",
+    "confidence": "verified",
+    "evidence": [
+      "https://zyt-aim.github.io/ZYT-RoamBench/",
+      "https://raw.githubusercontent.com/ZYT-AIM/ZYT-RoamBench/783a784eaf7dbc2c29728f399c0cb4482cc49647/README.md"
+    ],
+    "added": "2026-12-23"
+  },
+  {
     "id": "roark-live-bench-1-3",
     "name": "Roark Live Bench v1.3",
     "aliases": [
@@ -311295,6 +311440,41 @@
       "https://arxiv.org/abs/2401.12915",
       "https://arxiv.org/abs/2404.14219v4"
     ]
+  },
+  {
+    "id": "rua-arena",
+    "name": "RUA-Arena",
+    "category": "robotics-embodied",
+    "subcategory": "robotics-simulation",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Robot agents practice on simulated manipulation tasks. The evaluator freezes their software and tests six changes to the task or environment across four robots.",
+    "org": "Xingwu Zhang and colleagues",
+    "released": "2026-12-22",
+    "links": {
+      "site": "https://xwzhang221.github.io/RUA-Arena/",
+      "leaderboard": "https://xwzhang221.github.io/RUA-Arena/#leaderboard",
+      "repo": "https://github.com/xwzhang221/RUA-Arena",
+      "paper": "https://huggingface.co/papers/2612.37516"
+    },
+    "access": "public",
+    "note": "The study pairs seven harnesses with three base models in 4,410 episodes. Separate controls test changes to the harness. Isaac Sim and external assets are required.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Mean success rate across six transfer splits",
+    "confidence": "verified",
+    "evidence": [
+      "https://raw.githubusercontent.com/xwzhang221/RUA-Arena/main/README.md",
+      "https://raw.githubusercontent.com/xwzhang221/RUA-Arena/672fa2498804def6e803787fcb345eacdd474b5c/docs/protocol_and_metrics.md",
+      "https://raw.githubusercontent.com/xwzhang221/RUA-Arena/672fa2498804def6e803787fcb345eacdd474b5c/results/README.md",
+      "https://raw.githubusercontent.com/xwzhang221/RUA-Arena/672fa2498804def6e803787fcb345eacdd474b5c/results/leaderboard_v593.json",
+      "https://raw.githubusercontent.com/xwzhang221/RUA-Arena/672fa2498804def6e803787fcb345eacdd474b5c/results/ablations_table5.json"
+    ],
+    "added": "2026-12-23",
+    "harnessScope": "agent-harness",
+    "envId": "isaac-sim",
+    "gymScope": "built-on"
   },
   {
     "id": "ruabench",
@@ -360327,6 +360507,37 @@
     "added": "2026-11-01"
   },
   {
+    "id": "thaiocrbench",
+    "name": "ThaiOCRBench",
+    "category": "multimodal-vision",
+    "subcategory": "vision-documents",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Models read Thai text in images and documents. The authors evaluate 2,808 annotated examples across 13 tasks, including chart parsing and visual question answering.",
+    "org": "SCB 10X",
+    "released": "2025-10",
+    "links": {
+      "site": "https://opentyphoon.ai/blog/en/thaiocrbench",
+      "paper": "https://aclanthology.org/2025.ijcnlp-long.89/",
+      "dataset": "https://huggingface.co/datasets/typhoon-ai/ThaiOCRBench",
+      "repo": "https://github.com/scbdatax/ThaiOCRBench"
+    },
+    "access": "public",
+    "note": "The paper reports a zero-shot average for models with all 13 task scores. The two OCR baselines cover only three tasks.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Average score on a zero to one scale",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/api/datasets/typhoon-ai/ThaiOCRBench",
+      "https://huggingface.co/datasets/typhoon-ai/ThaiOCRBench/raw/main/README.md",
+      "https://raw.githubusercontent.com/scbdatax/ThaiOCRBench/main/README.md",
+      "https://aclanthology.org/2025.ijcnlp-long.89.pdf"
+    ],
+    "added": "2026-12-23"
+  },
+  {
     "id": "thaipalibench",
     "name": "ThaiPaliBench",
     "category": "multilingual",
@@ -369984,6 +370195,37 @@
     ]
   },
   {
+    "id": "turkishocr-bench",
+    "name": "TurkishOCR-Bench",
+    "category": "multimodal-vision",
+    "subcategory": "vision-documents",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Models transcribe 488 difficult Turkish pages from 368 documents. The scorer checks text, tables and formulas while accepting equivalent formatting.",
+    "org": "Mogan AI",
+    "released": "2026-11-11",
+    "links": {
+      "site": "https://moganai.com/en/benchmark/turkish-ocr",
+      "leaderboard": "https://moganai.com/en/benchmark/turkish-ocr",
+      "repo": "https://github.com/moganai/TurkishOCR-Bench",
+      "dataset": "https://huggingface.co/datasets/moganai/TurkishOCR-Bench"
+    },
+    "access": "public",
+    "note": "The authors selected pages that models found difficult. The three components carry equal weight. Each source sets its own page license.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "TOB score out of 100",
+    "confidence": "verified",
+    "evidence": [
+      "https://moganai.com/en/benchmark/turkish-ocr",
+      "https://raw.githubusercontent.com/moganai/TurkishOCR-Bench/main/README.md",
+      "https://huggingface.co/datasets/moganai/TurkishOCR-Bench/raw/main/README.md",
+      "https://huggingface.co/api/datasets/moganai/TurkishOCR-Bench"
+    ],
+    "added": "2026-12-23"
+  },
+  {
     "id": "turku-ner-corpus",
     "name": "Turku NER Corpus",
     "aliases": [
@@ -377904,6 +378146,37 @@
     "added": "2026-11-20"
   },
   {
+    "id": "vagentx",
+    "name": "VAgentX",
+    "category": "audio-video",
+    "subcategory": "video-generation",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Video agents plan and produce short films, handle tool failures and repair defects. A vision-language judge checks evidence for each requirement.",
+    "org": "National University of Singapore, ByteDance and Tencent",
+    "released": "2026-12",
+    "links": {
+      "site": "https://yeyinglab.github.io/VAgentX-Bench/",
+      "paper": "https://huggingface.co/papers/2612.37373",
+      "repo": "https://github.com/YeyingLab/VAgentX-Bench"
+    },
+    "access": "public+private-holdout",
+    "note": "The authors report results on 135 development specifications and keep 15 sealed. They test repair separately on 30 films with 58 injected defects.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Coverage times judged score for each dimension",
+    "confidence": "verified",
+    "evidence": [
+      "https://yeyinglab.github.io/VAgentX-Bench/",
+      "https://raw.githubusercontent.com/YeyingLab/VAgentX-Bench/main/README.md",
+      "https://raw.githubusercontent.com/YeyingLab/VAgentX-Bench/main/benchmark/README.md",
+      "https://huggingface.co/api/papers/2612.37373"
+    ],
+    "added": "2026-12-23",
+    "harnessScope": "agent-harness"
+  },
+  {
     "id": "vagu-bench",
     "name": "VAGU",
     "category": "audio-video",
@@ -385373,6 +385646,35 @@
       "https://zhangyuanhan-ai.github.io/video-tt"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "video2commentary-bench",
+    "name": "Video2Commentary-Bench",
+    "category": "audio-video",
+    "subcategory": "video-captioning",
+    "level": "expert",
+    "format": "open-ended",
+    "description": "Models decide when to comment on streaming sports footage and what to say. The benchmark identifies visual evidence for 2,680 commentary segments across nine sports.",
+    "org": "Nanjing University and NVIDIA",
+    "released": "2026-12",
+    "links": {
+      "site": "https://video2commentary-bench.github.io/",
+      "leaderboard": "https://video2commentary-bench.github.io/#leaderboard",
+      "repo": "https://github.com/LidongZou/Video2Commentary-Bench",
+      "dataset": "https://huggingface.co/datasets/LidongZou/Video2Commentary-Bench"
+    },
+    "access": "public",
+    "note": "The authors report timing and content together for streaming commentary. Separate diagnostic tasks test evidence localization and commentary with supplied evidence.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Causal-weighted F1",
+    "confidence": "verified",
+    "evidence": [
+      "https://video2commentary-bench.github.io/",
+      "https://raw.githubusercontent.com/Video2Commentary-Bench/Video2Commentary-Bench.github.io/b8d9457da044642236d380e3d139547e71bc1e25/index.html",
+      "https://huggingface.co/api/datasets/LidongZou/Video2Commentary-Bench"
+    ],
+    "added": "2026-12-23"
   },
   {
     "id": "video2reportbench",
