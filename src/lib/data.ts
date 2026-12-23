@@ -112,6 +112,7 @@ type Board = {
   reference?: string[];
   /** 'system': other harness names on the board are agents built around the model, shown as their own entries. */
   harnesses?: 'system';
+  showUnlistedHarness?: true;
   /** What the board's verified mark means. */
   verified?: string;
   /** The parts of the benchmark the board scores on their own, by metric key (scripts/leaderboards/types.ts). */
@@ -342,7 +343,7 @@ export function entryLabel(s: Pick<Score, 'model' | 'name' | 'system' | 'info'>)
 const { ranked: unlistedScores, parts: namedParts } = eligibleRuns((lb.others ?? []).map(([benchmark, name, setting, harness, value, date, cost, tokens, metrics, rowInfo]) => {
   const info = withInterval(value, metrics, rowInfo);
   const board = lb.boards[benchmark];
-  const system = dedicatedHarnessSystem(benchById.get(benchmark), harness, [name]);
+  const system = dedicatedHarnessSystem(benchById.get(benchmark), harness, [name], board?.showUnlistedHarness);
   const prod = productForRow(productIndex, { benchmark, model: '', name, harness }, board);
   const prodObs = prod ? observedProductDate({ model: '', date, info }, board) : undefined;
   return {
