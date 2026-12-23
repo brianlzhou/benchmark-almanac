@@ -234506,10 +234506,10 @@
     },
     "embodied-first-exam": {
       "url": "https://www.embodied-first-exam.ai/",
-      "feed": "https://www.embodied-first-exam.ai/data/exam.json (leaderboard.shared.views.standard; default view)",
+      "feed": "https://www.embodied-first-exam.ai/data/exam.json (leaderboard.shared.views.standard, default runs and full alternate harnesses)",
       "terms": "Static JSON the site itself loads; robots.txt allows all paths and the site states no other terms.",
       "retrieved": "2026-12-23",
-      "rows": 12,
+      "rows": 13,
       "unmatched": [],
       "harnesses": "system",
       "stats": {
@@ -234536,6 +234536,34 @@
           "name": "Minutes per attempt",
           "unit": "minutes",
           "better": "lower"
+        },
+        "standardTrials": {
+          "name": "Standard trials with usage",
+          "unit": "count"
+        },
+        "standardInputTokens": {
+          "name": "Standard input tokens",
+          "unit": "tokens",
+          "note": "The total includes cached input."
+        },
+        "standardOutputTokens": {
+          "name": "Standard output tokens",
+          "unit": "tokens",
+          "note": "The total includes reasoning."
+        },
+        "standardSeconds": {
+          "name": "Standard trial time",
+          "unit": "seconds",
+          "note": "Total time across the Standard trials with usage."
+        },
+        "standardCost": {
+          "name": "Standard estimated cost",
+          "unit": "usd",
+          "note": "The total covers only Standard trials with itemized costs."
+        },
+        "standardPricedTrials": {
+          "name": "Standard trials with itemized costs",
+          "unit": "count"
         }
       }
     },
@@ -348848,6 +348876,7 @@
       "unmatched": [
         "Bielik 11B v3.1 Instruct"
       ],
+      "costPer": "run",
       "parts": {
         "knowledge": {
           "name": "Knowledge",
@@ -348911,6 +348940,22 @@
         }
       },
       "stats": {
+        "cost": {
+          "name": "Total evaluation cost",
+          "unit": "usd",
+          "better": "lower",
+          "note": "Miðeind estimates the full evaluation cost using developer list prices."
+        },
+        "priceIn": {
+          "name": "Input list price",
+          "unit": "usd-per-mtok",
+          "note": "Miðeind shows the price date in the cost chart."
+        },
+        "priceOut": {
+          "name": "Output list price",
+          "unit": "usd-per-mtok",
+          "note": "Miðeind shows the price date in the cost chart."
+        },
         "outputTokens": {
           "name": "Total output tokens",
           "unit": "tokens"
