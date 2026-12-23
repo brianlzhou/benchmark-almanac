@@ -10,6 +10,8 @@ export interface MeasureColumn {
 }
 export interface MeasureRow {
   label: string;
+  /** Old link to the same observation before the publisher expanded or split the table. */
+  previousAnchor?: string;
   model?: string;
   /** The source explicitly identifies this row's harness or hosted product.
    * These links are independent of model identity and never create a leaderboard entry. */
@@ -22,6 +24,7 @@ export interface MeasureRow {
 }
 export interface MeasureTable {
   key: string;
+  previousAnchor?: string;
   title: string;
   source: string;
   locator: string;
@@ -107,11 +110,22 @@ export function checkMeasureTables(
     if (!benchmarks.has(id)) throw new Error('unknown benchmark ' + id);
     if (!Array.isArray(tables) || !tables.length) throw new Error(id + ' has no tables');
     const keys = new Set<string>();
+    const anchors = new Set<string>();
+    function reserve(anchor: unknown, pattern: RegExp) {
+      if (!text(anchor) || !pattern.test(anchor) || anchors.has(anchor)) {
+        throw new Error(id + ' has an invalid or duplicate measure anchor');
+      }
+      anchors.add(anchor);
+    }
+    const study = /^study-[a-z0-9][a-z0-9-]*$/;
+    const measure = /^measure-[a-z0-9][a-z0-9-]*-row-[1-9]\d*$/;
     let hasScore = false;
     let descriptive = 0;
     for (const t of tables) {
       if (!object(t) || !text(t.key) || !/^[a-z0-9][a-z0-9-]*$/.test(t.key) || keys.has(t.key)) throw new Error(id + ' has a bad or duplicate table key');
       keys.add(t.key);
+      reserve('study-' + t.key, study);
+      if (t.previousAnchor !== undefined) reserve(t.previousAnchor, study);
       const at = id + '/' + t.key + ' ';
       if (t.displayDecimals !== undefined && (typeof t.displayDecimals !== 'number' || !Number.isInteger(t.displayDecimals) ||
           t.displayDecimals < 0 || t.displayDecimals > 15)) throw new Error(at + 'has invalid display precision');
@@ -137,8 +151,10 @@ export function checkMeasureTables(
         descriptive++;
       }
       const seen = new Set<string>();
-      for (const r of t.rows) {
+      for (const [i, r] of t.rows.entries()) {
         if (!object(r) || !text(r.label) || (r.setting !== undefined && !text(r.setting))) throw new Error(at + 'has a missing system or setting');
+        reserve(measureRowAnchor(t.key, i), measure);
+        if (r.previousAnchor !== undefined) reserve(r.previousAnchor, measure);
         if (r.model !== undefined && (!text(r.model) || !models.has(r.model))) throw new Error(at + 'has an unknown model');
         // Importers can validate a standalone table before the full registry check in check-data.
         for (const field of ['harnessId', 'productId'] as const) {
