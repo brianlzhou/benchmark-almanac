@@ -9,7 +9,9 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for sending a benchmark. We add one if it passes **at least one** of four tests: a major lab reports it (which overrides every exclusion), an independent leaderboard runs it across five or more named models of its modality or era (including agent-harness leaderboards and high-adoption landmarks, with no year cutoff), an established evaluation group made it, or people use it (50+ academic citations, about 100 GitHub stars, 30 Hugging Face upvotes, or a flagship conference award). Our Submit page explains each test.
+        A benchmark needs to pass **at least one** of the [four tests](https://www.benchmarkalmanac.com/submit/). A major lab reporting the benchmark overrides every exclusion.
+
+        You can submit your own leaderboard. Publish scores for at least five named models of the same modality or era. There is no year cutoff. A comparison of agent harnesses or scaffolds on shared tasks also qualifies. Link the results in **Evidence**.
 
         Full umbrella suites, widely cited audited or cleaned forks, and harness evaluations or agent-harness leaderboards (tracked on `/harnesses/`) are welcome. Only bare renamed copies stay out. You'll get an automatic reply within a minute, and we review every submission by hand. When a maintainer accepts it, a bot opens a pull request with the change, runs the data checks, and links it here. A maintainer then reviews and merges it.
   - type: input
@@ -116,9 +118,10 @@ body:
     id: passes
     attributes:
       label: Which tests does it pass?
+      description: For the comparison test, your own results count. Link scores for at least five named models or a comparison of harnesses on shared tasks.
       options:
         - label: A major lab reports it
-        - label: An independent leaderboard runs it
+        - label: Its makers or another group publish a comparison
         - label: An established evaluation group made it
         - label: People use it
   - type: textarea
