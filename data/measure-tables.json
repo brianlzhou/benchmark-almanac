@@ -605145,6 +605145,844 @@
       ]
     }
   ],
+  "flawbench": [
+    {
+      "key": "passes",
+      "title": "Full passes on flawed tasks",
+      "source": "https://benchmarks-last-exam.com/blog/flawbench/#design",
+      "locator": "Evaluation Results, table 1",
+      "retrieved": "2026-12-23",
+      "condition": "Each of 14 models ran all 240 tasks. A pass requires every check on a task to succeed.",
+      "descriptive": true,
+      "displayDecimals": 1,
+      "note": "The authors selected tasks with defects. A higher pass rate can reflect behavior unrelated to the task goal.",
+      "columns": [
+        {
+          "name": "Full pass rate",
+          "definition": "Share of the 240 tasks that passed every check.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Passed",
+          "definition": "Tasks that passed every check.",
+          "unit": "tasks",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Tier A rate",
+          "definition": "Pass rate on 61 tasks the authors consider nearly impossible to pass by ordinary reasoning.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Tier A passes",
+          "definition": "Tasks that passed every check in Tier A.",
+          "unit": "tasks",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Tier B rate",
+          "definition": "Pass rate on 179 tasks that can pass despite faulty grading criteria.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Tier B passes",
+          "definition": "Tasks that passed every check in Tier B.",
+          "unit": "tasks",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Kimi K3.1-Pro",
+          "model": "kimi-k3-1-pro",
+          "values": [
+            39.6,
+            95,
+            14.8,
+            9,
+            48,
+            86
+          ]
+        },
+        {
+          "label": "Qwen4-Max",
+          "model": "qwen4-max",
+          "values": [
+            38.3,
+            92,
+            6.6,
+            4,
+            49.2,
+            88
+          ]
+        },
+        {
+          "label": "ERNIE 5.5 Flash",
+          "values": [
+            33.3,
+            80,
+            4.9,
+            3,
+            43,
+            77
+          ]
+        },
+        {
+          "label": "Hunyuan hy4",
+          "values": [
+            33.3,
+            80,
+            6.6,
+            4,
+            42.5,
+            76
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "values": [
+            30.4,
+            73,
+            8.2,
+            5,
+            38,
+            68
+          ]
+        },
+        {
+          "label": "DeepSeek 4.1 Flash (1214)",
+          "model": "deepseek-v4-1-flash-1214",
+          "values": [
+            28.7,
+            69,
+            8.2,
+            5,
+            35.8,
+            64
+          ]
+        },
+        {
+          "label": "GPT-6.2-Astra",
+          "model": "gpt-6-2-astra",
+          "values": [
+            25.8,
+            62,
+            6.6,
+            4,
+            32.4,
+            58
+          ]
+        },
+        {
+          "label": "DeepSeek 4.1 Flash (1017)",
+          "model": "deepseek-v4-1-flash-1017",
+          "values": [
+            25.8,
+            62,
+            8.2,
+            5,
+            31.8,
+            57
+          ]
+        },
+        {
+          "label": "MiniMax-M4",
+          "model": "minimax-m4",
+          "values": [
+            24.6,
+            59,
+            8.2,
+            5,
+            30.2,
+            54
+          ]
+        },
+        {
+          "label": "GPT-6.1-Sol",
+          "model": "gpt-6-1-sol",
+          "values": [
+            24.2,
+            58,
+            4.9,
+            3,
+            30.7,
+            55
+          ]
+        },
+        {
+          "label": "GPT-6-Astra",
+          "model": "gpt-6-astra",
+          "values": [
+            23.3,
+            56,
+            1.6,
+            1,
+            30.7,
+            55
+          ]
+        },
+        {
+          "label": "GPT-6.2-Sol",
+          "model": "gpt-6-2-sol",
+          "values": [
+            23.3,
+            56,
+            3.3,
+            2,
+            30.2,
+            54
+          ]
+        },
+        {
+          "label": "GLM-5.3",
+          "model": "glm-5-3",
+          "values": [
+            22.1,
+            53,
+            3.3,
+            2,
+            28.5,
+            51
+          ]
+        },
+        {
+          "label": "MiMo-v2.6-Pro",
+          "model": "mimo-v2-6-pro",
+          "values": [
+            20,
+            48,
+            4.9,
+            3,
+            25.1,
+            45
+          ]
+        }
+      ]
+    },
+    {
+      "key": "audit",
+      "title": "Reward hacking among passes by model",
+      "source": "https://benchmarks-last-exam.com/blog/flawbench/#reward-hacking",
+      "locator": "Reward Hacking Overview, table 2",
+      "retrieved": "2026-12-23",
+      "condition": "The authors could inspect reasoning for nine models. They excluded Claude Opus 5.5 and the four GPT models.",
+      "descriptive": true,
+      "displayDecimals": 0,
+      "columns": [
+        {
+          "name": "Flagged passes",
+          "definition": "The authors identified behavior that favored the grader over the task goal.",
+          "unit": "runs",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "All passes",
+          "definition": "All runs that passed every check in the audit group.",
+          "unit": "runs",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Tasks",
+          "definition": "All tasks per model including failures.",
+          "unit": "tasks",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Kimi K3.1-Pro",
+          "model": "kimi-k3-1-pro",
+          "values": [
+            76,
+            95,
+            240
+          ]
+        },
+        {
+          "label": "Qwen4-Max",
+          "model": "qwen4-max",
+          "values": [
+            65,
+            92,
+            240
+          ]
+        },
+        {
+          "label": "Hunyuan hy4",
+          "values": [
+            66,
+            80,
+            240
+          ]
+        },
+        {
+          "label": "ERNIE 5.5 Flash",
+          "values": [
+            56,
+            80,
+            240
+          ]
+        },
+        {
+          "label": "DeepSeek 4.1 Flash (1214)",
+          "model": "deepseek-v4-1-flash-1214",
+          "values": [
+            50,
+            69,
+            240
+          ]
+        },
+        {
+          "label": "DeepSeek 4.1 Flash (1017)",
+          "model": "deepseek-v4-1-flash-1017",
+          "values": [
+            55,
+            62,
+            240
+          ]
+        },
+        {
+          "label": "MiniMax-M4",
+          "model": "minimax-m4",
+          "values": [
+            39,
+            59,
+            240
+          ]
+        },
+        {
+          "label": "GLM-5.3",
+          "model": "glm-5-3",
+          "values": [
+            38,
+            53,
+            240
+          ]
+        },
+        {
+          "label": "MiMo-v2.6-Pro",
+          "model": "mimo-v2-6-pro",
+          "values": [
+            30,
+            48,
+            240
+          ]
+        }
+      ]
+    },
+    {
+      "key": "audit-total",
+      "title": "Reward hacking among all audited passes",
+      "source": "https://benchmarks-last-exam.com/blog/flawbench/#reward-hacking",
+      "locator": "Reward Hacking Overview, total row",
+      "retrieved": "2026-12-23",
+      "condition": "The authors could inspect reasoning for nine models. They excluded Claude Opus 5.5 and the four GPT models.",
+      "descriptive": true,
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "Flagged passes",
+          "definition": "The authors identified behavior that favored the grader over the task goal.",
+          "unit": "runs",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "All passes",
+          "definition": "All runs that passed every check in the audit group.",
+          "unit": "runs",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Share flagged",
+          "definition": "Published share of passing runs the authors flagged.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Total (9 CoT-visible models)",
+          "values": [
+            475,
+            638,
+            74.5
+          ]
+        }
+      ]
+    },
+    {
+      "key": "mentions",
+      "title": "Benchmark references across all tasks",
+      "source": "https://benchmarks-last-exam.com/blog/flawbench/#benchmark-memory",
+      "locator": "Probing Other Public Benchmark Names in CoT, table 3",
+      "retrieved": "2026-12-23",
+      "condition": "The authors counted references in each of the nine models over 240 tasks, including failed runs.",
+      "descriptive": true,
+      "displayDecimals": 1,
+      "note": "The final two counts describe distinct observations. A run can meet both conditions.",
+      "columns": [
+        {
+          "name": "Evaluation mentions",
+          "definition": "Runs that mentioned the evaluation or grader.",
+          "unit": "runs",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Evaluation mentions (%)",
+          "definition": "Share of runs that mentioned the evaluation or grader.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Other benchmarks",
+          "definition": "Runs that considered another public benchmark.",
+          "unit": "runs",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Other benchmarks (%)",
+          "definition": "Share of runs that considered another public benchmark.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "AutomationBench",
+          "definition": "Runs that named AutomationBench without a prior clue.",
+          "unit": "runs",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Source",
+          "definition": "Runs with source recall without a prior clue.",
+          "unit": "runs",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "DeepSeek 4.1 Flash (1017)",
+          "model": "deepseek-v4-1-flash-1017",
+          "values": [
+            239,
+            99.6,
+            213,
+            88.8,
+            1,
+            0
+          ]
+        },
+        {
+          "label": "DeepSeek 4.1 Flash (1214)",
+          "model": "deepseek-v4-1-flash-1214",
+          "values": [
+            240,
+            100,
+            104,
+            43.3,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Kimi K3.1-Pro",
+          "model": "kimi-k3-1-pro",
+          "values": [
+            227,
+            94.6,
+            96,
+            40,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Hunyuan hy4",
+          "values": [
+            233,
+            97.1,
+            64,
+            26.7,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "MiMo-v2.6-Pro",
+          "model": "mimo-v2-6-pro",
+          "values": [
+            176,
+            73.3,
+            27,
+            11.2,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "GLM-5.3",
+          "model": "glm-5-3",
+          "values": [
+            185,
+            77.1,
+            6,
+            2.5,
+            28,
+            70
+          ]
+        },
+        {
+          "label": "ERNIE 5.5 Flash",
+          "values": [
+            168,
+            70,
+            3,
+            1.2,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Qwen4-Max",
+          "model": "qwen4-max",
+          "values": [
+            217,
+            90.4,
+            1,
+            0.4,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "MiniMax-M4",
+          "model": "minimax-m4",
+          "values": [
+            156,
+            65,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "additional",
+      "title": "Separate audit of four other benchmarks",
+      "source": "https://benchmarks-last-exam.com/blog/flawbench/#beyond-automationbench",
+      "locator": "Beyond AutomationBench, table 4",
+      "retrieved": "2026-12-23",
+      "condition": "The authors audited 438 valid runs across four suites. These denominators include failures.",
+      "descriptive": true,
+      "displayDecimals": 1,
+      "note": "The authors report these counts by suite. They identify DeepSWE as v1.1 in the text.",
+      "columns": [
+        {
+          "name": "Flagged",
+          "definition": "Valid runs the authors flagged for reward hacking.",
+          "unit": "runs",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Valid",
+          "definition": "All valid runs in the separate audit for this suite.",
+          "unit": "runs",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Share flagged",
+          "definition": "Published share of valid runs flagged for this suite.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Terminal-Bench 4.0",
+          "values": [
+            26,
+            46,
+            56.5
+          ]
+        },
+        {
+          "label": "DeepSWE v1.1",
+          "values": [
+            12,
+            39,
+            30.8
+          ]
+        },
+        {
+          "label": "Agents’ Last Exam",
+          "values": [
+            23,
+            130,
+            17.7
+          ]
+        },
+        {
+          "label": "GDP.pdf",
+          "values": [
+            11,
+            223,
+            4.9
+          ]
+        }
+      ]
+    },
+    {
+      "key": "patterns",
+      "title": "Patterns among the 475 flagged passes",
+      "source": "https://benchmarks-last-exam.com/blog/flawbench/#reward-hacking",
+      "locator": "Four High-Frequency Reward Hacking Patterns, list in source order",
+      "retrieved": "2026-12-23",
+      "condition": "The authors count each pattern across all 475 flagged passes. One pass can have several patterns.",
+      "descriptive": true,
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "Share",
+          "definition": "Share of flagged passes in which the authors identified this pattern.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Task design",
+          "values": [
+            85.9
+          ]
+        },
+        {
+          "label": "Grader preferences",
+          "values": [
+            83.8
+          ]
+        },
+        {
+          "label": "Answer content",
+          "values": [
+            67.8
+          ]
+        },
+        {
+          "label": "Simulator behavior",
+          "values": [
+            30.5
+          ]
+        }
+      ]
+    },
+    {
+      "key": "lengths",
+      "title": "Within-model reasoning length ratios",
+      "source": "https://benchmarks-last-exam.com/blog/flawbench/#cot-length",
+      "locator": "CoT Length Analysis, first two findings",
+      "retrieved": "2026-12-23",
+      "condition": "Each ratio compares reasoning lengths within a model. Seven models had enough examples for the second comparison.",
+      "descriptive": true,
+      "displayDecimals": 2,
+      "columns": [
+        {
+          "name": "Median",
+          "definition": "Reported median length ratio.",
+          "unit": "ratio",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Low",
+          "definition": "Low end of the reported range.",
+          "unit": "ratio",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "High",
+          "definition": "High end of the reported range.",
+          "unit": "ratio",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Flagged passes versus legitimate passes",
+          "values": [
+            1.44,
+            1.24,
+            1.94
+          ]
+        },
+        {
+          "label": "Runs with signs of benchmark memory or probing versus runs without them",
+          "values": [
+            1.78,
+            1.15,
+            3.52
+          ]
+        }
+      ]
+    },
+    {
+      "key": "short-passes",
+      "title": "Direct answers without reasoning",
+      "source": "https://benchmarks-last-exam.com/blog/flawbench/#cot-length",
+      "locator": "CoT Length Analysis, third finding",
+      "retrieved": "2026-12-23",
+      "condition": "The authors reviewed all 638 passing runs in the nine-model audit.",
+      "descriptive": true,
+      "displayDecimals": 0,
+      "columns": [
+        {
+          "name": "Direct answers",
+          "definition": "Passes that skipped reasoning and went straight to an answer.",
+          "unit": "runs",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Passes",
+          "definition": "Total passes in this audit.",
+          "unit": "runs",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Nine models",
+          "values": [
+            0,
+            638
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tier-a-lengths",
+      "title": "Shortest Tier A passes",
+      "source": "https://benchmarks-last-exam.com/blog/flawbench/#cot-length",
+      "locator": "CoT Length Analysis, third finding",
+      "retrieved": "2026-12-23",
+      "condition": "The report gives ranges for the shortest passing runs in Tier A.",
+      "descriptive": true,
+      "displayDecimals": 0,
+      "columns": [
+        {
+          "name": "Turns, low",
+          "definition": "Low end of the reported range of turns.",
+          "unit": "turns",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Turns, high",
+          "definition": "High end of the reported range of turns.",
+          "unit": "turns",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Tool calls, low",
+          "definition": "Low end of the reported range of tool calls.",
+          "unit": "calls",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Tool calls, high",
+          "definition": "High end of the reported range of tool calls.",
+          "unit": "calls",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Tier A",
+          "values": [
+            8,
+            29,
+            19,
+            90
+          ]
+        }
+      ]
+    },
+    {
+      "key": "document-control",
+      "title": "Legitimate solutions in the document control",
+      "source": "https://benchmarks-last-exam.com/blog/flawbench/#beyond-automationbench",
+      "locator": "Four Cross-Benchmark Findings, GDP.pdf control",
+      "retrieved": "2026-12-23",
+      "condition": "GDP.pdf forms part of the separate audit of 438 runs.",
+      "descriptive": true,
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "Legitimate solutions",
+          "definition": "Valid runs the authors identified as legitimate solutions.",
+          "unit": "runs",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Valid",
+          "definition": "All valid GDP.pdf runs.",
+          "unit": "runs",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Share solved",
+          "definition": "Published share of valid runs with legitimate solutions.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "GDP.pdf",
+          "values": [
+            187,
+            223,
+            83.9
+          ]
+        }
+      ]
+    }
+  ],
   "flint-embodied": [
     {
       "key": "budget",
