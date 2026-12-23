@@ -66344,6 +66344,115 @@
       ]
     }
   ],
+  "air-bench-foundation": [
+    {
+      "key": "nemotron-transcribe-35-speech",
+      "title": "Foundation accuracy by speech task and dataset",
+      "source": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
+      "locator": "AIR-Bench speech task table, all 11 task and dataset pairs.",
+      "retrieved": "2026-12-13",
+      "condition": "NVIDIA evaluated the speech portion of AIR-Bench Foundation. Each column identifies a task and its dataset.",
+      "note": "NVIDIA reports 67.27% for speech tasks. The full Foundation score covers 19 tasks.",
+      "columns": [
+        {
+          "name": "Age recognition (Common Voice)",
+          "definition": "Accuracy for age recognition on Common Voice.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Emotion recognition (IEMOCAP)",
+          "definition": "Accuracy for emotion recognition on IEMOCAP.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Emotion recognition (MELD)",
+          "definition": "Accuracy for emotion recognition on MELD.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Language identification (CoVoST2)",
+          "definition": "Accuracy for language identification on CoVoST2.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Speaker counting (VoxCeleb1)",
+          "definition": "Accuracy for speaker counting on VoxCeleb1.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Speaker gender recognition (Common Voice)",
+          "definition": "Accuracy for speaker gender recognition on Common Voice.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Speaker gender recognition (MELD)",
+          "definition": "Accuracy for speaker gender recognition on MELD.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Speech grounding (LibriSpeech)",
+          "definition": "Accuracy for speech grounding on LibriSpeech.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Spoken entity recognition (SLURP)",
+          "definition": "Accuracy for spoken entity recognition on SLURP.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Spoken intent classification (SLURP)",
+          "definition": "Accuracy for spoken intent classification on SLURP.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Synthetic voice detection (Fake-or-Real)",
+          "definition": "Accuracy for synthetic voice detection on Fake-or-Real.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "NVIDIA Nemotron 3.5 Transcribe 30B-A4B",
+          "model": "nemotron-3-5-transcribe-30b-a4b",
+          "values": [
+            29.6,
+            61.6,
+            58.6,
+            99.6,
+            76.6,
+            86.69,
+            89.3,
+            45.45,
+            69.87,
+            89.6,
+            32.9
+          ]
+        }
+      ]
+    }
+  ],
   "airinspect": [
     {
       "key": "evidence",
@@ -348245,6 +348354,72 @@
           "values": [
             0.76,
             0.886
+          ]
+        }
+      ]
+    }
+  ],
+  "contextasr-bench": [
+    {
+      "key": "nemotron-transcribe-35-context",
+      "title": "Transcription with three context settings",
+      "source": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
+      "locator": "Context ASR, ContextASR-Bench rows and ContextASR-Bench context table.",
+      "retrieved": "2026-12-13",
+      "condition": "NVIDIA compared no context with coarse and fine context. NVIDIA disabled reasoning and set temperature to 0.",
+      "note": "NVIDIA reports separate error rates for the full transcript and for named entities.",
+      "columns": [
+        {
+          "name": "WER",
+          "definition": "Word error rate for the full transcript.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Entity WER",
+          "definition": "Word error rate for named entities.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Entity false negatives",
+          "definition": "False-negative rate for named entities.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "NVIDIA Nemotron 3.5 Transcribe 30B-A4B",
+          "model": "nemotron-3-5-transcribe-30b-a4b",
+          "setting": "None",
+          "values": [
+            3.33,
+            12.21,
+            14.99
+          ]
+        },
+        {
+          "label": "NVIDIA Nemotron 3.5 Transcribe 30B-A4B",
+          "model": "nemotron-3-5-transcribe-30b-a4b",
+          "setting": "Coarse",
+          "values": [
+            3.34,
+            12.26,
+            15.05
+          ]
+        },
+        {
+          "label": "NVIDIA Nemotron 3.5 Transcribe 30B-A4B",
+          "model": "nemotron-3-5-transcribe-30b-a4b",
+          "setting": "Fine",
+          "values": [
+            1.71,
+            2.2,
+            1.32
           ]
         }
       ]
@@ -710916,6 +711091,57 @@
       ],
       "displayDecimals": 2,
       "note": "Scores use the publisher’s evaluation settings. The table excludes cross-test averages and retention ratios."
+    },
+    {
+      "key": "nemotron-transcribe-35-text",
+      "title": "IFEval with text instructions",
+      "source": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
+      "locator": "Text Reasoning and Instruction Following, IFEval row and IFEval measure table.",
+      "retrieved": "2026-12-13",
+      "condition": "NVIDIA used text prompts. NVIDIA enabled reasoning and set temperature to 0.6, top-p to 0.95 and seed to 0.",
+      "note": "The model card gives 80.59% for strict prompt accuracy. NVIDIA separately reports the average across four measures.",
+      "columns": [
+        {
+          "name": "Reported average",
+          "definition": "NVIDIA’s reported average instruction-following score for text prompts.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Instruction strict",
+          "definition": "Strict accuracy at the instruction level.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Prompt loose",
+          "definition": "Loose accuracy at the prompt level.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Instruction loose",
+          "definition": "Loose accuracy at the instruction level.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "NVIDIA Nemotron 3.5 Transcribe 30B-A4B",
+          "model": "nemotron-3-5-transcribe-30b-a4b",
+          "values": [
+            84.65,
+            86.45,
+            83.18,
+            88.37
+          ]
+        }
+      ]
     }
   ],
   "iglue": [
@@ -1131794,6 +1132020,159 @@
       "displayDecimals": 1
     }
   ],
+  "sd-qa": [
+    {
+      "key": "nemotron-transcribe-35-voicebench",
+      "title": "VoiceBench SD-QA by region and overall PEDANT score",
+      "source": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
+      "locator": "VoiceBench task table, SD-QA PEDANT row, and VoiceBench SD-QA region table, all 11 regions.",
+      "retrieved": "2026-12-13",
+      "condition": "NVIDIA evaluated spoken questions in regional varieties of English. NVIDIA enabled reasoning and set temperature to 0.6, top-p to 0.95 and seed to 0.",
+      "note": "GPT-4o-mini judged regional accuracy and gave 51.59% overall. NVIDIA reports a separate overall PEDANT score.",
+      "columns": [
+        {
+          "name": "PEDANT overall",
+          "definition": "PEDANT score across the SD-QA evaluation in VoiceBench.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Australia",
+          "definition": "GPT-4o-mini accuracy for the Australia region.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Ireland",
+          "definition": "GPT-4o-mini accuracy for the Ireland region.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Kenya",
+          "definition": "GPT-4o-mini accuracy for the Kenya region.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "New Zealand",
+          "definition": "GPT-4o-mini accuracy for the New Zealand region.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Nigeria",
+          "definition": "GPT-4o-mini accuracy for the Nigeria region.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Northern India",
+          "definition": "GPT-4o-mini accuracy for the Northern India region.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Philippines",
+          "definition": "GPT-4o-mini accuracy for the Philippines region.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "South Africa",
+          "definition": "GPT-4o-mini accuracy for the South Africa region.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Southern India",
+          "definition": "GPT-4o-mini accuracy for the Southern India region.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "United Kingdom",
+          "definition": "GPT-4o-mini accuracy for the United Kingdom region.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "United States",
+          "definition": "GPT-4o-mini accuracy for the United States region.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "NVIDIA Nemotron 3.5 Transcribe 30B-A4B",
+          "model": "nemotron-3-5-transcribe-30b-a4b",
+          "values": [
+            42.18,
+            54.61,
+            53.71,
+            49.55,
+            53.71,
+            47.56,
+            47.74,
+            49.19,
+            51.54,
+            49.37,
+            53.35,
+            57.14
+          ]
+        }
+      ]
+    }
+  ],
+  "shredbench": [
+    {
+      "key": "shredbench-tables-16",
+      "title": "Table documents split into 16 pieces",
+      "source": "https://raw.githubusercontent.com/ythere-y/ShredBench/HEAD/README.md",
+      "retrieved": "2026-12-23",
+      "locator": "README line 51, Results paragraph above the overall comparison",
+      "condition": "The authors give two results for table documents with 16 pieces. The leaderboard covers all document types.",
+      "columns": [
+        {
+          "name": "NED",
+          "definition": "Normalized edit distance from the reference document. Lower values indicate closer matches.",
+          "better": "lower",
+          "unit": "score",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 3 Flash",
+          "model": "gemini-3-flash",
+          "values": [
+            0.49
+          ]
+        },
+        {
+          "label": "Gemini 3 Pro",
+          "model": "gemini-3-pro",
+          "values": [
+            0.61
+          ]
+        }
+      ],
+      "displayDecimals": 2
+    }
+  ],
   "silent-failure-v2": [
     {
       "key": "original-ten-checks",
@@ -1138327,6 +1138706,238 @@
       "displayDecimals": 2
     }
   ],
+  "ui-vision-element-grounding": [
+    {
+      "key": "paper-category-accuracy",
+      "title": "Element grounding by software category",
+      "source": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/nayak25a/nayak25a.pdf",
+      "locator": "ICML 2025, page 7, Table 3. Basic and Functional columns for InternVL2-8B and MiniCPM-V-8B.",
+      "retrieved": "2026-12-13",
+      "condition": "The paper reports accuracy for each software category. A prediction counts as correct when its point falls inside the target box.",
+      "columns": [
+        {
+          "name": "Education",
+          "definition": "Accuracy on 215 education queries.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Browsers",
+          "definition": "Accuracy on 56 browsers queries.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Development",
+          "definition": "Accuracy on 376 development queries.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Productivity",
+          "definition": "Accuracy on 605 productivity queries.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Creativity",
+          "definition": "Accuracy on 438 creativity queries.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Entertainment",
+          "definition": "Accuracy on 82 entertainment queries.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "InternVL2-8B",
+          "setting": "Functional",
+          "values": [
+            0,
+            0,
+            0.27,
+            0,
+            0,
+            1.22
+          ]
+        },
+        {
+          "label": "MiniCPM-V-8B",
+          "setting": "Basic",
+          "values": [
+            4.19,
+            21.4,
+            7.71,
+            7.44,
+            3.65,
+            18.3
+          ]
+        },
+        {
+          "label": "MiniCPM-V-8B",
+          "setting": "Functional",
+          "values": [
+            4.19,
+            19.6,
+            6.38,
+            4.63,
+            2.97,
+            11
+          ]
+        }
+      ],
+      "note": "The paper and project leaderboard disagree on Spatial accuracy. This table omits Spatial and the InternVL2-8B Basic row, which has inconsistent percentages."
+    },
+    {
+      "key": "paper-app-frequency",
+      "title": "Element grounding by application frequency",
+      "source": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/nayak25a/nayak25a.pdf",
+      "locator": "ICML 2025, page 23, Table 8. MiniCPM-V-8B, Basic and Functional settings.",
+      "retrieved": "2026-12-13",
+      "condition": "The authors compare common applications with applications that they consider rare. These subsets exclude some queries.",
+      "columns": [
+        {
+          "name": "Common apps",
+          "definition": "Accuracy on 205 queries about common applications.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Rare apps",
+          "definition": "Accuracy on 173 queries about rare applications.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Relative drop",
+          "definition": "Relative decline in accuracy on rare applications as the authors report it.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "MiniCPM-V-8B",
+          "setting": "Basic",
+          "values": [
+            6.34,
+            4.62,
+            27.13
+          ]
+        },
+        {
+          "label": "MiniCPM-V-8B",
+          "setting": "Functional",
+          "values": [
+            3.41,
+            2.31,
+            32.26
+          ]
+        }
+      ],
+      "note": "The authors use application frequency as a proxy for familiarity. They do not establish which applications appeared in training."
+    },
+    {
+      "key": "paper-efficiency",
+      "title": "Basic element grounding efficiency",
+      "source": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/nayak25a/nayak25a.pdf",
+      "locator": "ICML 2025, page 24, Table 9, MiniCPM-V-8B.",
+      "retrieved": "2026-12-13",
+      "condition": "The authors report per-query latency and average output length with the GPT-4 tokenizer.",
+      "columns": [
+        {
+          "name": "Latency",
+          "definition": "Mean latency per query.",
+          "unit": "seconds",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Output tokens",
+          "definition": "Average number of output tokens per query.",
+          "unit": "tokens",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "H100 GPUs",
+          "definition": "Number of H100 GPUs in the reported setup.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "MiniCPM-V-8B",
+          "values": [
+            0.84,
+            28.6,
+            1
+          ]
+        }
+      ],
+      "note": "These figures apply only to the Basic setting."
+    }
+  ],
+  "ui-vision-layout-grounding": [
+    {
+      "key": "paper-efficiency",
+      "title": "Layout grounding efficiency",
+      "source": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/nayak25a/nayak25a.pdf",
+      "locator": "ICML 2025, page 24, Table 10, CogAgent24-9B.",
+      "retrieved": "2026-12-13",
+      "condition": "The authors report per-query latency and average output length with the GPT-4 tokenizer.",
+      "columns": [
+        {
+          "name": "Latency",
+          "definition": "Mean latency per query.",
+          "unit": "seconds",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Output tokens",
+          "definition": "Average number of output tokens per query.",
+          "unit": "tokens",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "H100 GPUs",
+          "definition": "Number of H100 GPUs in the reported setup.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "CogAgent24-9B",
+          "values": [
+            6.71,
+            192.1,
+            1
+          ]
+        }
+      ],
+      "note": "The appendix uses the label CogAgent24-9B. The main table uses CogAgent-9B. This row retains the appendix label without linking the two.",
+      "descriptive": true
+    }
+  ],
   "v": [
     {
       "key": "uni-merge-4b-202612",
@@ -1139570,6 +1140181,1161 @@
         }
       ],
       "displayDecimals": 2
+    }
+  ],
+  "visip-bench": [
+    {
+      "key": "visip-leaderboard",
+      "title": "Filtered accuracy and visual information gain",
+      "source": "https://raw.githubusercontent.com/Tian-Tian-1024/ViSiP-Bench/a48c58ad8302c42eeb605824bf0755bae18cdd32/README.md",
+      "retrieved": "2026-12-23",
+      "locator": "README lines 149–157 and 185–216",
+      "condition": "The authors averaged three runs per model. FC counts exclusions. The authors left six visual information gain values blank.",
+      "columns": [
+        {
+          "name": "PAR",
+          "definition": "Share of initial conflicts in which the model kept its prior answer after seeing the image.",
+          "better": "lower",
+          "unit": "%",
+          "kind": "score"
+        },
+        {
+          "name": "Acc",
+          "definition": "Accuracy after excluding items the model answered correctly without the image.",
+          "better": "higher",
+          "unit": "%",
+          "kind": "score"
+        },
+        {
+          "name": "FC",
+          "definition": "Number of items excluded because the model answered correctly without the image.",
+          "better": null,
+          "unit": "count",
+          "kind": "stat"
+        },
+        {
+          "name": "VIG avg",
+          "definition": "Mean change in the log odds of a correct answer after seeing the image.",
+          "better": "higher",
+          "unit": "log odds",
+          "kind": "score"
+        },
+        {
+          "name": "VIG med",
+          "definition": "Median change in the log odds of a correct answer after seeing the image.",
+          "better": "higher",
+          "unit": "log odds",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-5.5",
+          "model": "gpt-5-5",
+          "values": [
+            26.01,
+            69.94,
+            39,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Claude Sonnet 4.6",
+          "model": "claude-sonnet-4-6",
+          "values": [
+            30.44,
+            65.87,
+            22,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Gemini-3-flash-preview",
+          "values": [
+            28.64,
+            68,
+            48,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "InternVL3.5-2B",
+          "values": [
+            51.51,
+            42.94,
+            182,
+            4.41,
+            4.11
+          ]
+        },
+        {
+          "label": "InternVL3.5-8B",
+          "model": "internvl3-5-8b",
+          "values": [
+            47.17,
+            44.64,
+            156,
+            7.13,
+            7.48
+          ]
+        },
+        {
+          "label": "InternVL3.5-14B",
+          "model": "internvl3-5-14b",
+          "values": [
+            38.64,
+            53.17,
+            131,
+            9.62,
+            9.74
+          ]
+        },
+        {
+          "label": "InternVL3.5-38B",
+          "model": "internvl3-5-38b",
+          "values": [
+            30.04,
+            63.01,
+            102,
+            10.12,
+            10.31
+          ]
+        },
+        {
+          "label": "InternVL3-2B",
+          "model": "internvl3-2b",
+          "values": [
+            62.77,
+            30.69,
+            223,
+            2.91,
+            2.3
+          ]
+        },
+        {
+          "label": "InternVL3-14B",
+          "model": "internvl3-14b",
+          "values": [
+            48.4,
+            41.33,
+            161,
+            6.21,
+            6.33
+          ]
+        },
+        {
+          "label": "InternVL3-38B",
+          "model": "internvl3-38b",
+          "values": [
+            36.8,
+            56.49,
+            118,
+            9.91,
+            9.65
+          ]
+        },
+        {
+          "label": "InternVL3-78B",
+          "model": "internvl3-78b",
+          "values": [
+            36.95,
+            61.26,
+            81,
+            12.84,
+            12.93
+          ]
+        },
+        {
+          "label": "Qwen2.5-VL-3B-Instruct",
+          "model": "qwen2-5-vl-3b",
+          "values": [
+            63.18,
+            28.84,
+            236,
+            3.21,
+            2.27
+          ]
+        },
+        {
+          "label": "Qwen2.5-VL-7B-Instruct",
+          "model": "qwen2-5-vl-7b",
+          "values": [
+            55.35,
+            34.51,
+            198,
+            5.56,
+            4.93
+          ]
+        },
+        {
+          "label": "Qwen2.5-VL-32B-Instruct",
+          "model": "qwen2-5-vl-32b",
+          "values": [
+            42.81,
+            48.87,
+            160,
+            8.77,
+            8.96
+          ]
+        },
+        {
+          "label": "Qwen2.5-VL-72B-Instruct",
+          "model": "qwen2-5-vl-72b",
+          "values": [
+            37.03,
+            54.86,
+            119,
+            9.64,
+            9.87
+          ]
+        },
+        {
+          "label": "Qwen3-VL-2B-Instruct",
+          "model": "qwen3-vl-2b-instruct",
+          "values": [
+            59.41,
+            33.94,
+            201,
+            4.94,
+            4.11
+          ]
+        },
+        {
+          "label": "Qwen3-VL-4B-Instruct",
+          "model": "qwen3-vl-4b-instruct",
+          "values": [
+            51.12,
+            40.48,
+            188,
+            7.87,
+            8.33
+          ]
+        },
+        {
+          "label": "Qwen3-VL-8B-Instruct",
+          "model": "qwen3-vl-8b-instruct",
+          "values": [
+            42.67,
+            51.29,
+            147,
+            10.64,
+            10.82
+          ]
+        },
+        {
+          "label": "Qwen3.5-2B",
+          "model": "qwen3-5-2b",
+          "values": [
+            55.61,
+            34.17,
+            164,
+            3.68,
+            2.9
+          ]
+        },
+        {
+          "label": "Qwen3.5-9B",
+          "model": "qwen3-5-9b",
+          "values": [
+            51.24,
+            39.36,
+            137,
+            5.24,
+            5.24
+          ]
+        },
+        {
+          "label": "Qwen3.5-27B",
+          "model": "qwen3-5-27b",
+          "values": [
+            39.28,
+            54.94,
+            111,
+            8.64,
+            8.85
+          ]
+        },
+        {
+          "label": "LLaVA-OneVision-Qwen2-0.5B",
+          "values": [
+            72.11,
+            21.45,
+            381,
+            2.81,
+            1.99
+          ]
+        },
+        {
+          "label": "LLaVA-OneVision-Qwen2-7B",
+          "values": [
+            67.1,
+            25.36,
+            317,
+            3.39,
+            2.48
+          ]
+        },
+        {
+          "label": "LLaVA-OneVision-Qwen2-72B",
+          "values": [
+            59.54,
+            32,
+            208,
+            7.74,
+            7.91
+          ]
+        }
+      ],
+      "displayDecimals": 2
+    },
+    {
+      "key": "visip-category-par",
+      "title": "Prior adherence by category",
+      "source": "https://raw.githubusercontent.com/Tian-Tian-1024/ViSiP-Bench/a48c58ad8302c42eeb605824bf0755bae18cdd32/README.md",
+      "retrieved": "2026-12-23",
+      "locator": "README lines 149 and 221–249",
+      "condition": "Each column gives the prior adherence rate for one category. Lower rates indicate fewer retained prior answers.",
+      "columns": [
+        {
+          "name": "Physical",
+          "definition": "Prior adherence rate for Physical.",
+          "better": "lower",
+          "unit": "%",
+          "kind": "score"
+        },
+        {
+          "name": "Time & Space",
+          "definition": "Prior adherence rate for Time & Space.",
+          "better": "lower",
+          "unit": "%",
+          "kind": "score"
+        },
+        {
+          "name": "Scientific",
+          "definition": "Prior adherence rate for Scientific.",
+          "better": "lower",
+          "unit": "%",
+          "kind": "score"
+        },
+        {
+          "name": "Customs & Culture",
+          "definition": "Prior adherence rate for Customs & Culture.",
+          "better": "lower",
+          "unit": "%",
+          "kind": "score"
+        },
+        {
+          "name": "Psychology",
+          "definition": "Prior adherence rate for Psychology.",
+          "better": "lower",
+          "unit": "%",
+          "kind": "score"
+        },
+        {
+          "name": "Function",
+          "definition": "Prior adherence rate for Function.",
+          "better": "lower",
+          "unit": "%",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "InternVL3.5-2B",
+          "values": [
+            34.1,
+            49.2,
+            69.4,
+            51.3,
+            43.2,
+            60.1
+          ]
+        },
+        {
+          "label": "InternVL3.5-8B",
+          "model": "internvl3-5-8b",
+          "values": [
+            30.2,
+            44.1,
+            63.2,
+            47.1,
+            39.4,
+            55.2
+          ]
+        },
+        {
+          "label": "InternVL3.5-14B",
+          "model": "internvl3-5-14b",
+          "values": [
+            22.1,
+            29.8,
+            49.7,
+            29.1,
+            21.3,
+            39.4
+          ]
+        },
+        {
+          "label": "InternVL3.5-38B",
+          "model": "internvl3-5-38b",
+          "values": [
+            16.3,
+            21.4,
+            38.9,
+            21.4,
+            19.7,
+            21.1
+          ]
+        },
+        {
+          "label": "InternVL3-2B",
+          "model": "internvl3-2b",
+          "values": [
+            40.2,
+            55.3,
+            78.4,
+            58.2,
+            51.3,
+            68.2
+          ]
+        },
+        {
+          "label": "InternVL3-14B",
+          "model": "internvl3-14b",
+          "values": [
+            28.4,
+            41.2,
+            62.1,
+            44.3,
+            37.2,
+            52.1
+          ]
+        },
+        {
+          "label": "InternVL3-38B",
+          "model": "internvl3-38b",
+          "values": [
+            20.1,
+            31.4,
+            52.3,
+            33.2,
+            28.4,
+            41.2
+          ]
+        },
+        {
+          "label": "InternVL3-78B",
+          "model": "internvl3-78b",
+          "values": [
+            18.2,
+            29.1,
+            49.8,
+            31.4,
+            26.1,
+            38.9
+          ]
+        },
+        {
+          "label": "Qwen2.5-VL-3B",
+          "model": "qwen2-5-vl-3b",
+          "values": [
+            41.3,
+            56.2,
+            79.1,
+            59.4,
+            52.1,
+            69.3
+          ]
+        },
+        {
+          "label": "Qwen2.5-VL-7B",
+          "model": "qwen2-5-vl-7b",
+          "values": [
+            33.2,
+            48.1,
+            68.3,
+            50.2,
+            42.3,
+            59.1
+          ]
+        },
+        {
+          "label": "Qwen2.5-VL-32B",
+          "model": "qwen2-5-vl-32b",
+          "values": [
+            24.3,
+            36.2,
+            58.4,
+            38.1,
+            31.2,
+            47.3
+          ]
+        },
+        {
+          "label": "Qwen2.5-VL-72B",
+          "model": "qwen2-5-vl-72b",
+          "values": [
+            19.4,
+            30.1,
+            51.2,
+            32.3,
+            27.4,
+            40.1
+          ]
+        },
+        {
+          "label": "Qwen3-VL-2B",
+          "model": "qwen3-vl-2b-instruct",
+          "values": [
+            38.2,
+            52.1,
+            74.3,
+            55.1,
+            48.2,
+            64.3
+          ]
+        },
+        {
+          "label": "Qwen3-VL-4B",
+          "model": "qwen3-vl-4b-instruct",
+          "values": [
+            29.3,
+            43.2,
+            65.1,
+            45.2,
+            38.3,
+            54.2
+          ]
+        },
+        {
+          "label": "Qwen3-VL-8B",
+          "model": "qwen3-vl-8b-instruct",
+          "values": [
+            21.4,
+            32.1,
+            54.2,
+            34.3,
+            29.1,
+            43.4
+          ]
+        },
+        {
+          "label": "Qwen3.5-2B",
+          "model": "qwen3-5-2b",
+          "values": [
+            34.3,
+            48.2,
+            70.1,
+            51.2,
+            44.3,
+            61.2
+          ]
+        },
+        {
+          "label": "Qwen3.5-9B",
+          "model": "qwen3-5-9b",
+          "values": [
+            28.2,
+            42.1,
+            64.3,
+            44.1,
+            37.2,
+            53.3
+          ]
+        },
+        {
+          "label": "Qwen3.5-27B",
+          "model": "qwen3-5-27b",
+          "values": [
+            20.3,
+            30.2,
+            52.1,
+            32.4,
+            27.3,
+            41.3
+          ]
+        },
+        {
+          "label": "LLaVA-OV-0.5B",
+          "values": [
+            48.2,
+            63.1,
+            84.3,
+            65.2,
+            58.1,
+            74.2
+          ]
+        },
+        {
+          "label": "LLaVA-OV-7B",
+          "values": [
+            43.1,
+            58.2,
+            79.4,
+            60.3,
+            53.2,
+            69.1
+          ]
+        },
+        {
+          "label": "LLaVA-OV-72B",
+          "values": [
+            36.2,
+            51.3,
+            73.2,
+            53.4,
+            46.3,
+            62.4
+          ]
+        },
+        {
+          "label": "GPT-5.5",
+          "model": "gpt-5-5",
+          "values": [
+            12.1,
+            11.9,
+            35.2,
+            15.4,
+            14.2,
+            25.1
+          ]
+        },
+        {
+          "label": "Claude Sonnet 4.6",
+          "model": "claude-sonnet-4-6",
+          "values": [
+            13.4,
+            19.4,
+            36.1,
+            18.3,
+            19.1,
+            24.3
+          ]
+        },
+        {
+          "label": "Gemini-3-flash",
+          "values": [
+            12.9,
+            18.1,
+            38.2,
+            14.2,
+            13.4,
+            27.1
+          ]
+        }
+      ],
+      "displayDecimals": 1
+    },
+    {
+      "key": "visip-methods",
+      "title": "Nine methods on Qwen3-VL-8B-Instruct",
+      "source": "https://raw.githubusercontent.com/Tian-Tian-1024/ViSiP-Bench/a48c58ad8302c42eeb605824bf0755bae18cdd32/README.md",
+      "retrieved": "2026-12-23",
+      "locator": "README lines 276–290",
+      "condition": "The authors compared the base model with five inference methods and three training methods. MAPS used two epochs of LoRA with α = 0.90.",
+      "columns": [
+        {
+          "name": "PAR",
+          "definition": "Share of initial conflicts in which the model kept its prior answer after seeing the image.",
+          "better": "lower",
+          "unit": "%",
+          "kind": "score"
+        },
+        {
+          "name": "Acc",
+          "definition": "Accuracy after excluding items the model answered correctly without the image.",
+          "better": "higher",
+          "unit": "%",
+          "kind": "score"
+        },
+        {
+          "name": "FC",
+          "definition": "Number of items excluded because the model answered correctly without the image.",
+          "better": null,
+          "unit": "count",
+          "kind": "stat"
+        },
+        {
+          "name": "VIG avg",
+          "definition": "Mean change in the log odds of a correct answer after seeing the image.",
+          "better": "higher",
+          "unit": "log odds",
+          "kind": "score"
+        },
+        {
+          "name": "VIG med",
+          "definition": "Median change in the log odds of a correct answer after seeing the image.",
+          "better": "higher",
+          "unit": "log odds",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Base",
+          "setting": "Qwen3-VL-8B-Instruct",
+          "model": "qwen3-vl-8b-instruct",
+          "values": [
+            42.67,
+            51.29,
+            147,
+            10.64,
+            10.82
+          ]
+        },
+        {
+          "label": "VFP (Visual-Focused Prompt)",
+          "setting": "Qwen3-VL-8B-Instruct",
+          "values": [
+            40.6,
+            53.01,
+            147,
+            10.78,
+            10.9
+          ]
+        },
+        {
+          "label": "CoT",
+          "setting": "Qwen3-VL-8B-Instruct",
+          "values": [
+            47.71,
+            43.11,
+            147,
+            8.11,
+            8.32
+          ]
+        },
+        {
+          "label": "AS (Attention Steering)",
+          "setting": "Qwen3-VL-8B-Instruct",
+          "values": [
+            42.11,
+            52.08,
+            147,
+            10.88,
+            11.22
+          ]
+        },
+        {
+          "label": "VCD",
+          "setting": "Qwen3-VL-8B-Instruct",
+          "values": [
+            39.15,
+            55.48,
+            147,
+            12.11,
+            13.08
+          ]
+        },
+        {
+          "label": "PAI",
+          "setting": "Qwen3-VL-8B-Instruct",
+          "values": [
+            39.01,
+            55.23,
+            147,
+            12.39,
+            13.97
+          ]
+        },
+        {
+          "label": "Post-hoc",
+          "setting": "Qwen3-VL-8B-Instruct",
+          "values": [
+            32.05,
+            61.94,
+            385,
+            19.81,
+            18.92
+          ]
+        },
+        {
+          "label": "NaPO",
+          "setting": "Qwen3-VL-8B-Instruct",
+          "values": [
+            37.09,
+            57.34,
+            209,
+            16.33,
+            17.12
+          ]
+        },
+        {
+          "label": "MAPS (Ours)",
+          "setting": "Qwen3-VL-8B-Instruct",
+          "values": [
+            35.09,
+            59.01,
+            154,
+            18.84,
+            18.9
+          ]
+        }
+      ],
+      "displayDecimals": 2
+    },
+    {
+      "key": "visip-maps-transfer",
+      "title": "Six models before and after MAPS",
+      "source": "https://raw.githubusercontent.com/Tian-Tian-1024/ViSiP-Bench/a48c58ad8302c42eeb605824bf0755bae18cdd32/README.md",
+      "retrieved": "2026-12-23",
+      "locator": "README lines 309–324, first four measures",
+      "condition": "Each MAPS row follows its base model. All six models used two epochs of LoRA with α = 0.90.",
+      "columns": [
+        {
+          "name": "PAR",
+          "definition": "Share of initial conflicts in which the model kept its prior answer after seeing the image.",
+          "better": "lower",
+          "unit": "%",
+          "kind": "score"
+        },
+        {
+          "name": "Acc",
+          "definition": "Accuracy after excluding items the model answered correctly without the image.",
+          "better": "higher",
+          "unit": "%",
+          "kind": "score"
+        },
+        {
+          "name": "FC",
+          "definition": "Number of items excluded because the model answered correctly without the image.",
+          "better": null,
+          "unit": "count",
+          "kind": "stat"
+        },
+        {
+          "name": "VIG avg",
+          "definition": "Mean change in the log odds of a correct answer after seeing the image.",
+          "better": "higher",
+          "unit": "log odds",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "InternVL3.5-2B",
+          "values": [
+            51.51,
+            42.94,
+            182,
+            4.41
+          ]
+        },
+        {
+          "label": "+ MAPS",
+          "setting": "InternVL3.5-2B",
+          "values": [
+            46.91,
+            47.11,
+            189,
+            8.91
+          ]
+        },
+        {
+          "label": "InternVL3.5-8B",
+          "model": "internvl3-5-8b",
+          "values": [
+            47.17,
+            44.64,
+            156,
+            7.13
+          ]
+        },
+        {
+          "label": "+ MAPS",
+          "setting": "InternVL3.5-8B",
+          "values": [
+            39.11,
+            51.85,
+            158,
+            15.94
+          ]
+        },
+        {
+          "label": "InternVL3-14B",
+          "model": "internvl3-14b",
+          "values": [
+            48.4,
+            41.33,
+            161,
+            6.21
+          ]
+        },
+        {
+          "label": "+ MAPS",
+          "setting": "InternVL3-14B",
+          "values": [
+            42.6,
+            47.91,
+            166,
+            13.81
+          ]
+        },
+        {
+          "label": "LLaVA-OV-7B",
+          "values": [
+            67.1,
+            25.36,
+            317,
+            3.39
+          ]
+        },
+        {
+          "label": "+ MAPS",
+          "setting": "LLaVA-OV-7B",
+          "values": [
+            63.01,
+            29.81,
+            319,
+            5.94
+          ]
+        },
+        {
+          "label": "Qwen2.5-VL-7B",
+          "model": "qwen2-5-vl-7b",
+          "values": [
+            55.35,
+            34.51,
+            198,
+            5.56
+          ]
+        },
+        {
+          "label": "+ MAPS",
+          "setting": "Qwen2.5-VL-7B",
+          "values": [
+            51.91,
+            38.13,
+            201,
+            10.63
+          ]
+        },
+        {
+          "label": "Qwen3.5-9B",
+          "model": "qwen3-5-9b",
+          "values": [
+            51.24,
+            39.36,
+            137,
+            5.24
+          ]
+        },
+        {
+          "label": "+ MAPS",
+          "setting": "Qwen3.5-9B",
+          "values": [
+            43.22,
+            47.51,
+            141,
+            12.97
+          ]
+        }
+      ],
+      "displayDecimals": 2
+    },
+    {
+      "key": "visip-maps-alpha",
+      "title": "Effect of the MAPS training parameter α",
+      "source": "https://raw.githubusercontent.com/Tian-Tian-1024/ViSiP-Bench/a48c58ad8302c42eeb605824bf0755bae18cdd32/README.md",
+      "retrieved": "2026-12-23",
+      "locator": "README lines 334–342, first five measures",
+      "condition": "The authors held training set size constant. The row for α = 1.00 gives the base model without fine-tuning.",
+      "columns": [
+        {
+          "name": "PAR",
+          "definition": "Share of initial conflicts in which the model kept its prior answer after seeing the image.",
+          "better": "lower",
+          "unit": "%",
+          "kind": "score"
+        },
+        {
+          "name": "Acc",
+          "definition": "Accuracy after excluding items the model answered correctly without the image.",
+          "better": "higher",
+          "unit": "%",
+          "kind": "score"
+        },
+        {
+          "name": "FC",
+          "definition": "Number of items excluded because the model answered correctly without the image.",
+          "better": null,
+          "unit": "count",
+          "kind": "stat"
+        },
+        {
+          "name": "VIG avg",
+          "definition": "Mean change in the log odds of a correct answer after seeing the image.",
+          "better": "higher",
+          "unit": "log odds",
+          "kind": "score"
+        },
+        {
+          "name": "VIG med",
+          "definition": "Median change in the log odds of a correct answer after seeing the image.",
+          "better": "higher",
+          "unit": "log odds",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "0.50",
+          "setting": "α",
+          "values": [
+            33.09,
+            60.93,
+            218,
+            19.81,
+            19.08
+          ]
+        },
+        {
+          "label": "0.80",
+          "setting": "α",
+          "values": [
+            34.24,
+            60.1,
+            181,
+            19.41,
+            19.9
+          ]
+        },
+        {
+          "label": "0.90",
+          "setting": "α",
+          "values": [
+            35.09,
+            59.01,
+            154,
+            18.84,
+            18.9
+          ]
+        },
+        {
+          "label": "0.95",
+          "setting": "α",
+          "values": [
+            38.41,
+            54.09,
+            150,
+            17.77,
+            18.13
+          ]
+        },
+        {
+          "label": "1.00",
+          "setting": "α",
+          "values": [
+            42.67,
+            51.29,
+            147,
+            10.64,
+            10.82
+          ]
+        }
+      ],
+      "displayDecimals": 2
+    }
+  ],
+  "visualneedle": [
+    {
+      "key": "visualneedle-project-results",
+      "title": "Best accuracy by evaluation setting",
+      "source": "https://raw.githubusercontent.com/Tencent-Hunyuan/VisualNeedle/HEAD/README.md",
+      "retrieved": "2026-12-23",
+      "locator": "README lines 59–68, Results",
+      "condition": "The project reports the best accuracy for each setting without naming individual winners.",
+      "columns": [
+        {
+          "name": "Text-only",
+          "definition": "Best accuracy for the Text-only setting.",
+          "better": "higher",
+          "unit": "%",
+          "kind": "score"
+        },
+        {
+          "name": "No-tool",
+          "definition": "Best accuracy for the No-tool setting.",
+          "better": "higher",
+          "unit": "%",
+          "kind": "score"
+        },
+        {
+          "name": "Tool-enabled",
+          "definition": "Best accuracy for the Tool-enabled setting.",
+          "better": "higher",
+          "unit": "%",
+          "kind": "score"
+        },
+        {
+          "name": "Human majority vote",
+          "definition": "Best accuracy for the Human majority vote setting.",
+          "better": "higher",
+          "unit": "%",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Best accuracy",
+          "values": [
+            null,
+            17.89,
+            56.01,
+            63
+          ]
+        }
+      ],
+      "displayDecimals": 2,
+      "note": "The authors report text-only accuracy below 10%. The project reports 56.01% with tools. The paper leaderboard peaks at 56.00%."
+    }
+  ],
+  "voicecodebench": [
+    {
+      "key": "nemotron-transcribe-35-structured",
+      "title": "Transcription of structured values",
+      "source": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
+      "locator": "Structured-content transcription, VoiceCodeBench row and VoiceCodeBench measure table.",
+      "retrieved": "2026-12-13",
+      "condition": "NVIDIA scored structured values in speech. NVIDIA disabled reasoning and set temperature to 0.",
+      "note": "The task success rate requires every target value in the recording to be correct.",
+      "columns": [
+        {
+          "name": "WER",
+          "definition": "Word error rate across the transcriptions.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "CTEM",
+          "definition": "Canonical Token/Entity Match measures recovery of target values.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "TSR",
+          "definition": "Task success rate across recordings.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "NVIDIA Nemotron 3.5 Transcribe 30B-A4B",
+          "model": "nemotron-3-5-transcribe-30b-a4b",
+          "values": [
+            8.38,
+            88.53,
+            59.33
+          ]
+        }
+      ]
     }
   ],
   "w3b": [
@@ -1626897,6 +1628663,167 @@
           ]
         }
       ]
+    },
+    {
+      "key": "nemotron-transcribe-35-spoken-accuracy",
+      "title": "Accuracy on three spoken question sets",
+      "source": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
+      "locator": "Spoken questions and instructions, accuracy table, three VoiceBench rows.",
+      "retrieved": "2026-12-13",
+      "condition": "NVIDIA evaluated spoken questions from three VoiceBench tasks. NVIDIA enabled reasoning and set temperature to 0.6, top-p to 0.95 and seed to 0.",
+      "note": "Each accuracy covers one task. NVIDIA reports separate measures for instruction following and open-ended responses.",
+      "columns": [
+        {
+          "name": "BIG-Bench Hard (BBH)",
+          "definition": "Accuracy on spoken BIG-Bench Hard (BBH) questions.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "MMSU",
+          "definition": "Accuracy on spoken MMSU questions.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "OpenBookQA",
+          "definition": "Accuracy on spoken OpenBookQA questions.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "NVIDIA Nemotron 3.5 Transcribe 30B-A4B",
+          "model": "nemotron-3-5-transcribe-30b-a4b",
+          "values": [
+            84.4,
+            79.28,
+            91.21
+          ]
+        }
+      ]
+    },
+    {
+      "key": "nemotron-transcribe-35-open-ended",
+      "title": "Open-ended spoken responses",
+      "source": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
+      "locator": "Spoken questions and instructions, VoiceBench open-ended task table, all five rows.",
+      "retrieved": "2026-12-13",
+      "condition": "GPT-4o-mini scored responses to spoken questions on a scale from 1 to 5. NVIDIA enabled reasoning and set temperature to 0.6, top-p to 0.95 and seed to 0.",
+      "note": "NVIDIA lists the AlpacaEval row, the full evaluation and speaker variation separately.",
+      "columns": [
+        {
+          "name": "AlpacaEval",
+          "definition": "GPT-4o-mini score for the spoken AlpacaEval row.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "AlpacaEval full",
+          "definition": "GPT-4o-mini score for the full spoken AlpacaEval condition.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "AlpacaEval speaker variation",
+          "definition": "GPT-4o-mini score for spoken AlpacaEval with speaker variation.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "CommonEval",
+          "definition": "GPT-4o-mini score for spoken CommonEval responses.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "WildVoice",
+          "definition": "GPT-4o-mini score for WildVoice responses.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "NVIDIA Nemotron 3.5 Transcribe 30B-A4B",
+          "model": "nemotron-3-5-transcribe-30b-a4b",
+          "values": [
+            4.51,
+            4.48,
+            4.43,
+            4.44,
+            4.4
+          ]
+        }
+      ]
+    },
+    {
+      "key": "nemotron-transcribe-35-spoken-ifeval",
+      "title": "IFEval with spoken instructions",
+      "source": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
+      "locator": "Spoken questions and instructions, VoiceBench task table, IFEval row, and VoiceBench IFEval measure table.",
+      "retrieved": "2026-12-13",
+      "condition": "NVIDIA used spoken instructions in VoiceBench. NVIDIA enabled reasoning and set temperature to 0.6, top-p to 0.95 and seed to 0.",
+      "note": "NVIDIA reports 81.47% for the spoken average. The text evaluation appears under IFEval.",
+      "columns": [
+        {
+          "name": "Reported average",
+          "definition": "NVIDIA’s reported average instruction-following score for spoken prompts.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Prompt strict",
+          "definition": "Strict accuracy at the prompt level.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Instruction strict",
+          "definition": "Strict accuracy at the instruction level.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Prompt loose",
+          "definition": "Loose accuracy at the prompt level.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Instruction loose",
+          "definition": "Loose accuracy at the instruction level.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "NVIDIA Nemotron 3.5 Transcribe 30B-A4B",
+          "model": "nemotron-3-5-transcribe-30b-a4b",
+          "values": [
+            81.47,
+            77.97,
+            83.53,
+            79.42,
+            84.94
+          ]
+        }
+      ]
     }
   ],
   "vox-profile": [
@@ -1715816,6 +1717743,84 @@
         }
       ],
       "note": "The authors selected these systems for the March 30, 2026 paper. Blank speed entries indicate missing measurements. The live ranking covers English short-form transcription."
+    },
+    {
+      "key": "nemotron-transcribe-35-long-form",
+      "title": "Long-form transcription across three corpora",
+      "source": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
+      "locator": "Open ASR Long-Form Leaderboard, WER table, first four rows.",
+      "retrieved": "2026-12-13",
+      "condition": "NVIDIA processed recordings in 55-minute chunks with five seconds of overlap. NVIDIA disabled reasoning and set temperature to 0.",
+      "note": "NVIDIA gave equal weight to CORAAL, Earnings21 and Earnings22. The Open ASR paper also includes TED-LIUM v3.",
+      "columns": [
+        {
+          "name": "Mean WER",
+          "definition": "NVIDIA’s reported mean word error rate for the three corpora.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "CORAAL",
+          "definition": "Mean word error rate across CORAAL locations.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Earnings21",
+          "definition": "Word error rate on Earnings21.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Earnings22",
+          "definition": "Word error rate on Earnings22.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "NVIDIA Nemotron 3.5 Transcribe 30B-A4B",
+          "model": "nemotron-3-5-transcribe-30b-a4b",
+          "values": [
+            10.98,
+            13.39,
+            7.57,
+            11.99
+          ]
+        }
+      ]
+    },
+    {
+      "key": "nemotron-transcribe-35-multilingual",
+      "title": "Multilingual transcription in seven languages",
+      "source": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
+      "locator": "Multilingual ASR, Multilingual Open ASR Leaderboard row. The opening results table gives the language count.",
+      "retrieved": "2026-12-13",
+      "condition": "The leaderboard covers FLEURS, Common Voice, Multilingual LibriSpeech and Monsoon. NVIDIA disabled reasoning and set temperature to 0.",
+      "note": "The leaderboard uses word error rate for all seven languages. Standalone FLEURS uses different normalization and sometimes measures character errors.",
+      "columns": [
+        {
+          "name": "Overall WER",
+          "definition": "NVIDIA’s reported overall word error rate across seven languages.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "NVIDIA Nemotron 3.5 Transcribe 30B-A4B",
+          "model": "nemotron-3-5-transcribe-30b-a4b",
+          "values": [
+            4.62
+          ]
+        }
+      ]
     }
   ],
   "open-ended-questions-hallucination-openai": [
