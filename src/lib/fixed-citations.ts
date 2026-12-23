@@ -40,6 +40,7 @@ export const reportSources = new Map<string, string>([
   ['blind-spot', 'https://carlostoledo.co/instruments/blind-spot/'],
   ['brennan-election-image-identification', 'https://www.brennancenter.org/our-work/research-reports/appendix-does-ai-fight-or-fuel-election-disinformation#position-35848'],
   ['brevity-benchmark-nvidia', 'https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB-Technical-Report.pdf'],
+  ['business-bench-104', 'https://businessbench.org/completion/104'],
   ['business-operation-moonshot', 'https://www.kimi.com/en/blog/kimi-k3-1-pro'],
   ['cabreu', 'https://huggingface.co/gplsi/Aitana-2B-S-Instruct'],
   ['callhome-american-english-speech', 'https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3.5-Transcribe-Technical-Report.pdf'],
