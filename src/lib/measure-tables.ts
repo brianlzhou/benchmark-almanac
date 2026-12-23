@@ -27,6 +27,8 @@ export interface MeasureTable {
   locator: string;
   retrieved: string;
   condition: string;
+  /** Match the publisher's visible precision. The archive and export keep the original values. */
+  displayDecimals?: number;
   // All tables in this collection describe observations without a performance scale.
   descriptive?: true;
   note?: string;
@@ -111,6 +113,8 @@ export function checkMeasureTables(
       if (!object(t) || !text(t.key) || !/^[a-z0-9][a-z0-9-]*$/.test(t.key) || keys.has(t.key)) throw new Error(id + ' has a bad or duplicate table key');
       keys.add(t.key);
       const at = id + '/' + t.key + ' ';
+      if (t.displayDecimals !== undefined && (typeof t.displayDecimals !== 'number' || !Number.isInteger(t.displayDecimals) ||
+          t.displayDecimals < 0 || t.displayDecimals > 15)) throw new Error(at + 'has invalid display precision');
       if (![t.title, t.condition, t.locator, t.source, t.retrieved].every(text) || (t.note !== undefined && !text(t.note))) throw new Error(at + 'needs a title, scope and source');
       if (!sourceUrl(String(t.source)) || !date(String(t.retrieved))) throw new Error(at + 'has an invalid source or date');
       if (!Array.isArray(t.columns) || !t.columns.length || !Array.isArray(t.rows) || !t.rows.length) throw new Error(at + 'has no columns or rows');

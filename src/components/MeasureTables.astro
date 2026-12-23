@@ -68,8 +68,9 @@ const scored = tables.some(isScoredTable);
                     )}
                   </th>
                   {r.values.map((value, j) => (
-                    <td class="r num">
-                      {value === null ? <span class="muted" aria-label="No value">—</span> : String(value) + (table.columns[j].unit === '%' ? '%' : '')}
+                    <td class="r num" title={value !== null && table.displayDecimals !== undefined ? String(value) + (table.columns[j].unit === '%' ? '%' : '') : undefined}>
+                      {value === null ? <span class="muted" aria-label="No value">—</span> :
+                        (table.displayDecimals === undefined ? String(value) : value.toFixed(table.displayDecimals)) + (table.columns[j].unit === '%' ? '%' : '')}
                     </td>
                   ))}
                 </tr>
