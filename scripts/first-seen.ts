@@ -995,6 +995,32 @@ function procurementExpansion(prev: Snapshot, cur: Snapshot, added: string[]) {
       .every(model => added.includes(key(model)) && cur.entries.get(key(model)));
 }
 
+// These Kaggle boards changed the task version or denominator under benchmark
+// version 1. The dated tables retain the previous protocol. Only the complete
+// transition to the reviewed settings is a new set of posts, not a parser rename.
+function revisedKagglePosts(prev: Snapshot, cur: Snapshot, id: string, added: string[]) {
+  const target = id === 'efm-formal-math-v0-1'
+    ? { path: 'michaelspletstoser/efm-formal-math-v0-1', setting: 'Five-tier task v4', before: 9, after: 17, since: '2026-12-16' }
+    : id === 'silent-failure-v2'
+      ? { path: 'mohammedchakir/silent-failure-benchmark-v2', setting: '18 checks', before: 10, after: 10, since: '2026-12-17' }
+      : undefined;
+  if (!target) return false;
+  const url = 'https://www.kaggle.com/benchmarks/' + target.path;
+  const api = 'https://www.kaggle.com/api/v1/benchmarks/' + target.path;
+  if (prev.boards[id]?.url !== url || cur.boards[id]?.url !== url ||
+      prev.boards[id].feed !== api + '/leaderboard' || cur.boards[id].feed !== api + '/versions/1/leaderboard' ||
+      prev.perBoard.get(id) !== target.before || cur.perBoard.get(id) !== target.after || added.length !== target.after) return false;
+  let earlier = 0;
+  for (const key of added) {
+    const [, model, setting, harness] = key.split('\t');
+    const run = cur.entries.get(key)?.run;
+    if (model.startsWith('~') || setting !== target.setting || harness || !run || run < target.since) return false;
+    const old = prev.entries.get(rowKey(id, model, null, null));
+    if (old?.run && old.run < target.since) earlier++;
+  }
+  return earlier === target.before;
+}
+
 /**
  * The rows new in `cur` against `prev`, as posts we can date: on a board we already read, for a model already in the
  * catalog, and not part of a board-wide change of keys. Also returns the boards read for the first time.
@@ -1023,7 +1049,7 @@ export function newPosts(prev: Snapshot, cur: Snapshot, known: Pick<Set<string>,
   for (const [b, ks] of byBoard) {
     const before = prev.perBoard.get(b) ?? 0;
     if (ks.length >= MASS && ks.length > before / 2 &&
-        !(b === 'procurement-bench-v1' && procurementExpansion(prev, cur, ks))) mass.push(`${b} (${ks.length} of ${before})`);
+        !(b === 'procurement-bench-v1' && procurementExpansion(prev, cur, ks)) && !revisedKagglePosts(prev, cur, b, ks)) mass.push(`${b} (${ks.length} of ${before})`);
     else rows.push(...ks);
   }
   return { rows, boards, mass };

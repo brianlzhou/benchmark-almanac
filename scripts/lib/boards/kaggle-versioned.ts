@@ -1,5 +1,6 @@
 // These community boards mix scoreless entries, Boolean grades and numeric task scores.
 // Only compare the same published task versions with complete coverage and the same units.
+import { isDeepStrictEqual } from 'node:util';
 import { createHash } from 'node:crypto';
 import type { Leaderboard, LeaderboardRow } from '../../leaderboards/types.ts';
 import { KAGGLE_TERMS, kaggleFeed } from '../../leaderboards/kaggle-game-arena.ts';
@@ -11,9 +12,13 @@ interface Value {
   hasConfidenceInterval: boolean;
   confidenceInterval: number;
   hasUnevenConfidenceInterval: boolean;
+  hasStandardDeviation?: boolean;
 }
 interface Result {
   resultCase: string;
+  hasNumericResultPrivate?: boolean;
+  hasNumericResultPublic?: boolean;
+  customAdditionalResults?: unknown[];
   hasNumericResult: boolean;
   numericResult?: Value;
   numericResultNullable?: Value;
@@ -26,6 +31,8 @@ interface Result {
 interface Cell {
   benchmarkTaskName: string;
   benchmarkTaskSlug: string;
+  sortOrder?: string;
+  sortRole?: string;
   hasTaskVersion: boolean;
   taskVersion: number;
   taskVersionNullable: number;
@@ -54,9 +61,12 @@ type Spec = {
   owner: string;
   slug: string;
   headline?: string;
+  // Kaggle can change tasks within a single published benchmark version.
+  revision?: { version: number; setting: string; since: string; minimum: number };
 } & (
   | { kind: 'fraction'; tasks: Task[]; preserveScorePrecision?: true }
-  | { kind: 'percentage-points' | 'ladder'; tasks: Task[] }
+  | { kind: 'percentage-points'; tasks: Task[] }
+  | { kind: 'ladder'; tasks: Task[]; binaryRuns: readonly [string, string, string, boolean][] }
   | { kind: 'pass-rate'; count: number; taskDigest: string; grades?: Record<string, string> }
 );
 
@@ -94,7 +104,9 @@ function score(spec: Spec, cells: Cell[]): Omit<LeaderboardRow, 'model'> | undef
   const overall = map.get('');
   requireValue(map.size === cells.length && overall?.benchmarkTaskName === '(Overall)' &&
     overall.taskVersion === 1 && overall.displayType === 'rawValues', 'unexpected overall or duplicate task');
-  if (spec.kind === 'pass-rate' && spec.grades) checkKaggleRun(cells, overall);
+  // The revised board reuses earlier grades. checkRevision verifies each
+  // timestamp against the latest grade instead of requiring a single day.
+  if (spec.kind === 'pass-rate' && spec.grades && !spec.revision) checkKaggleRun(cells, overall);
   map.delete('');
   const total = read(overall);
   requireValue(total === undefined || typeof total === 'number', 'invalid overall');
@@ -114,7 +126,8 @@ function score(spec: Spec, cells: Cell[]): Omit<LeaderboardRow, 'model'> | undef
       requireValue(Object.keys(spec.grades).length === map.size, 'grade list changed');
       const metrics: Record<string, number> = {};
       for (const key of Object.keys(spec.grades)) {
-        const cell = map.get('/benchmarks/tasks/' + spec.owner + '/' + key);
+        const slug = spec.revision ? key.replaceAll('_', '-') : key;
+        const cell = map.get('/benchmarks/tasks/' + spec.owner + '/' + slug);
         requireValue(cell?.benchmarkTaskName === key, 'review label changed');
         metrics[key] = cell.result.booleanResult ? 100 : 0;
       }
@@ -162,8 +175,62 @@ function score(spec: Spec, cells: Cell[]): Omit<LeaderboardRow, 'model'> | undef
   return row;
 }
 
+// Validate a revised board before replacing previous results. A pass-rate board may
+// reuse older Boolean grades, but its overall must be dated to the most recent grade.
+function checkRevision(spec: Spec, entry: Entry, score: number | undefined, day: string | undefined) {
+  const revision = spec.revision!;
+  requireValue(!entry.modelVersionConfigName && !entry.modelVersionConfigSlug &&
+    !entry.hasModelVersionConfigName && !entry.hasModelVersionConfigSlug, 'unexpected model configuration');
+  const overall = entry.taskResults.find(c => !c.benchmarkTaskSlug)!.result;
+  const tasks = entry.taskResults.filter(c => c.benchmarkTaskSlug);
+  for (const cell of entry.taskResults) {
+    const r = cell.result;
+    requireValue(cell.sortOrder === 'descending' && cell.sortRole === (r === overall ? 'primary' : 'unspecified'),
+      'task ordering or role changed');
+    requireValue(!r.hasNumericResultPrivate && !r.hasNumericResultPublic && !r.customAdditionalResults?.length, 'additional result');
+    if (r.resultCase === 'none') {
+      requireValue(r === overall && !r.hasEvaluationDate && !r.evaluationDate && !r.numericResult && !r.booleanResult, 'partial result');
+      continue;
+    }
+    const stamp = r.evaluationDate;
+    requireValue(stamp && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,9})?Z$/.test(stamp) &&
+      new Date(stamp).toISOString().slice(0, 19) === stamp.slice(0, 19), 'invalid UTC run date');
+    if (r.resultCase === 'numericResult') {
+      requireValue(isDeepStrictEqual(r.numericResult, r.numericResultNullable) && !r.booleanResult &&
+        r.booleanResultNullable == null && !r.numericResult?.hasConfidenceInterval &&
+        !r.numericResult?.hasUnevenConfidenceInterval && !r.numericResult?.hasStandardDeviation, 'unexpected score metadata');
+    } else requireValue(!r.numericResult, 'conflicting grade');
+  }
+  if (spec.kind === 'ladder') {
+    const task = tasks[0].result;
+    // The only published tier scores are numeric task results. A Boolean does
+    // not establish a tier, even when its separate pass/fail overall is zero.
+    if (task.resultCase === 'booleanResult') {
+      requireValue(score === undefined && overall.evaluationDate === task.evaluationDate &&
+        overall.numericResult?.value === (task.booleanResult ? 1 : 0), 'ambiguous pass/fail result');
+      requireValue(spec.binaryRuns.some(([name, slug, date, passed]) =>
+        name === entry.modelVersionName && slug === entry.modelVersionSlug &&
+        date === task.evaluationDate && passed === task.booleanResult), 'review new pass/fail result');
+      return;
+    }
+    requireValue(overall.resultCase === 'none' && task.resultCase === 'numericResult' &&
+      Number.isInteger(task.numericResult!.value * 5), 'unexpected tier result');
+  } else {
+    // Kaggle timestamps include microseconds. Date.parse would hide later grades
+    // within the same millisecond.
+    const instant = (stamp: string) => {
+      const [time, part = ''] = stamp.slice(0, -1).split('.');
+      return time + '.' + part.padEnd(9, '0');
+    };
+    requireValue(overall.evaluationDate && tasks.every(t => t.result.evaluationDate) &&
+      tasks.map(t => instant(t.result.evaluationDate!)).sort().at(-1) === instant(overall.evaluationDate), 'stale overall');
+  }
+  requireValue(score !== undefined && day && day >= revision.since, 'incomplete or stale revised score');
+}
+
 export function kaggleVersioned(spec: Spec): Leaderboard {
-  const feed = kaggleFeed(spec.owner, spec.slug);
+  const base = kaggleFeed(spec.owner, spec.slug);
+  const feed = spec.revision ? base.replace('/leaderboard', '/versions/' + spec.revision.version + '/leaderboard') : base;
   const parts = spec.kind === 'pass-rate' ? spec.grades : spec.tasks.length > 1
     ? Object.fromEntries(spec.tasks.map(t => [t.key!, { name: t.label!, group: 'Task' }]))
     : undefined;
@@ -172,16 +239,28 @@ export function kaggleVersioned(spec: Spec): Leaderboard {
     url: 'https://www.kaggle.com/benchmarks/' + spec.owner + '/' + spec.slug,
     feed,
     terms: KAGGLE_TERMS,
+    retainDatedRuns: spec.revision ? true : undefined,
     headline: spec.headline,
     parts,
     async fetch() {
-      const { rows, nextPageToken } = await fetchJson<{ rows: Entry[]; nextPageToken?: string }>(feed);
+      const data = await fetchJson<{ rows: Entry[]; nextPageToken?: string }>(feed, spec.revision ? { redirect: 'error' } : undefined);
+      const { rows, nextPageToken } = data;
+      if (spec.revision) requireValue(Object.keys(data).every(k => k === 'rows' || k === 'nextPageToken'), 'unexpected leaderboard metadata');
       requireValue(!nextPageToken && Array.isArray(rows), 'missing rows or unexpected pagination');
       const out: LeaderboardRow[] = [];
       const byName = new Map<string, string>(), bySlug = new Map<string, string>();
       const seen = new Set<string>(), seenSlugs = new Set<string>();
+      const revisedNames = new Set<string>(), revisedSlugs = new Set<string>();
       for (const r of rows) {
         const model = r.modelVersionName.trim(), slug = r.modelVersionSlug.trim();
+        if (spec.revision) {
+          requireValue(model === r.modelVersionName && slug === r.modelVersionSlug && !Object.entries(r).some(([field, v]) =>
+            /agent|harness|config/i.test(field) && v !== false && v !== '' && v != null), 'unexpected candidate identity');
+          // Include Boolean-only participants when checking mixed-result boards.
+          requireValue(!revisedNames.has(model.toLowerCase()) && !revisedSlugs.has(slug), 'duplicate revised participant');
+          revisedNames.add(model.toLowerCase());
+          revisedSlugs.add(slug);
+        }
         requireValue(model && slug && r.candidateClass === 'modelVersion' && !r.agentName && !r.agentSlug &&
           !r.harnessName && !r.harnessSlug, 'unexpected candidate type');
         if (spec.kind === 'pass-rate' && spec.grades) {
@@ -190,6 +269,7 @@ export function kaggleVersioned(spec: Spec): Leaderboard {
             coded === (r.hasModelVersionConfigSlug ?? false), 'partial model configuration');
         }
         const v = score(spec, r.taskResults);
+        if (spec.revision) checkRevision(spec, r, v?.score, v?.date);
         if (!v) continue;
         const name = model.toLowerCase();
         requireValue((byName.get(name) ?? slug) === slug && (bySlug.get(slug) ?? name) === name, 'ambiguous model version');
@@ -201,9 +281,10 @@ export function kaggleVersioned(spec: Spec): Leaderboard {
         requireValue(!seen.has(key) && !seenSlugs.has(slugKey), 'duplicate model configuration');
         seen.add(key);
         seenSlugs.add(slugKey);
-        out.push({ model, ...v, ...(setting ? { setting } : {}) });
+        out.push({ model, ...v, ...(spec.revision ? { setting: spec.revision.setting, preserveSourceNumbers: true } : setting ? { setting } : {}) });
       }
       requireValue(byName.size >= 5, 'fewer than five scored model versions');
+      if (spec.revision) requireValue(byName.size >= spec.revision.minimum, 'lost revised results');
       return out;
     },
   };
