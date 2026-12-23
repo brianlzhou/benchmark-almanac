@@ -16449,15 +16449,18 @@
     "level": "everyday",
     "scoring": "model-judged",
     "format": "short-answer",
-    "description": "Reasoning-versus-memorization benchmark of 300 classic riddles paired with minimally altered variants whose logical answers differ from memorized canonical solutions.",
+    "description": "A small change to a familiar riddle makes the original answer wrong. The test checks whether a model still gives that answer.",
     "org": "marcodsn",
     "released": "2025-05-03",
     "links": {
+      "site": "https://marcodsn.me/altered-riddles",
+      "repo": "https://github.com/marcodsn/altered-riddles",
       "dataset": "https://huggingface.co/datasets/marcodsn/altered-riddles",
       "leaderboard": "https://marcodsn.me/altered-riddles"
     },
     "access": "public",
-    "note": "Live leaderboard tracks 23 current models on altered-riddle accuracy and pattern-override rates. For v1, the authors generated new variants of existing riddles. They use 300 fixed items for the ranking.",
+    "note": "The authors use 300 fixed items for the ranking. The override rate counts how often a model repeats the old answer on riddles it solves reliably in their original form. Altered accuracy covers all modified riddles.",
+    "metric": "Conditioned Override Rate",
     "unit": "%",
     "better": "lower",
     "confidence": "verified",
@@ -43302,7 +43305,7 @@
     "org": "NeTS Lab, IUSS Pavia",
     "released": "2025-09",
     "description": "Models choose the grammatical sentence in an Italian pair. A small change in agreement, word order or another grammatical feature makes the other sentence unacceptable.",
-    "note": "The authors have released 69 of 78 planned tests in four groups. EleutherAI compares sentence probabilities without examples and gives each test equal weight. On December 23, 2026, Hugging Face counted 3,241 test pairs across the 69 configurations.",
+    "note": "The authors have released 69 of 78 planned tests. On December 23, 2026, Hugging Face listed 3,241 sentence pairs, with 4 to 344 per test. EleutherAI compares sentence probabilities without examples. The dataset card gives each test equal weight. EleutherAI enables weighting by test size within each of the four groups and disables it for the overall mean.",
     "links": {
       "site": "https://nets-lab.github.io/blimpit-generation/",
       "paper": "https://aclanthology.org/2025.clicit-1.8/",
@@ -43321,7 +43324,12 @@
       "https://api.github.com/repos/EleutherAI/lm-evaluation-harness/commits?path=lm_eval%2Ftasks%2Fblimp_it&per_page=5",
       "https://aclanthology.org/2025.clicit-1.8/",
       "https://nets-lab.github.io/blimpit-generation/",
-      "https://datasets-server.huggingface.co/size?dataset=NeTSlab%2FBLiMP-IT"
+      "https://datasets-server.huggingface.co/size?dataset=NeTSlab%2FBLiMP-IT",
+      "https://raw.githubusercontent.com/EleutherAI/lm-evaluation-harness/96d652fd783d4c04c892ff5b4710ff1fc8782e1f/lm_eval/tasks/blimp_it/_blimp_it.yaml",
+      "https://raw.githubusercontent.com/EleutherAI/lm-evaluation-harness/96d652fd783d4c04c892ff5b4710ff1fc8782e1f/lm_eval/tasks/blimp_it/_blimp_it_agreement_and_inflection.yaml",
+      "https://raw.githubusercontent.com/EleutherAI/lm-evaluation-harness/96d652fd783d4c04c892ff5b4710ff1fc8782e1f/lm_eval/tasks/blimp_it/_blimp_it_argument_structure.yaml",
+      "https://raw.githubusercontent.com/EleutherAI/lm-evaluation-harness/96d652fd783d4c04c892ff5b4710ff1fc8782e1f/lm_eval/tasks/blimp_it/_blimp_it_pronouns.yaml",
+      "https://raw.githubusercontent.com/EleutherAI/lm-evaluation-harness/96d652fd783d4c04c892ff5b4710ff1fc8782e1f/lm_eval/tasks/blimp_it/_blimp_it_non_local_dependencies.yaml"
     ],
     "added": "2026-12-21",
     "confidence": "verified"
@@ -61304,6 +61312,7 @@
     "org": "Charles University and collaborators",
     "released": "2019-06",
     "links": {
+      "paper": "https://aclanthology.org/W19-8652/",
       "repo": "https://github.com/tuetschek/e2e-cleaning",
       "dataset": "https://huggingface.co/datasets/GEM/e2e_nlg"
     },
@@ -82406,7 +82415,7 @@
       "dataset": "https://huggingface.co/datasets/AIStudioDelta/ObviousQA-nl"
     },
     "access": "public",
-    "note": "EuroEval uses the full Dutch test split. Pair accuracy requires both answers in a matched pair to be correct. A reviewer checked 200 translated test samples.",
+    "note": "EuroEval lists ObviousQA-nl as an unofficial dataset. Its setup for generative models uses five examples and all 800 test questions. Pair accuracy requires both answers in a matched pair to be correct. A reviewer checked 200 translated test samples.",
     "unit": "%",
     "better": "higher",
     "metric": "Item accuracy",
@@ -82415,6 +82424,7 @@
       "https://huggingface.co/datasets/AIStudioDelta/ObviousQA-nl",
       "https://huggingface.co/datasets/AIStudioDelta/ObviousQA-nl/raw/main/README.md",
       "https://raw.githubusercontent.com/EuroEval/EuroEval/HEAD/src/frontend/md/datasets/dutch.md",
+      "https://raw.githubusercontent.com/EuroEval/EuroEval/8f2e7496cfe6a8897c0b2df284f619bf1192894d/src/frontend/md/datasets/dutch.md",
       "https://huggingface.co/datasets/Heronetic/ObviousQA"
     ],
     "added": "2026-12-23",
@@ -136733,7 +136743,12 @@
       "https://artificialanalysis.ai/evaluations/frontierphysics"
     ],
     "added": "2026-12-21",
-    "note": "A run earns zero if it fails verification or a required rubric check. Otherwise, three model reviewers grade its quality. Artificial Analysis reports the mean across runs."
+    "note": "Artificial Analysis runs each task three times with up to 750 turns per run. At least two of three GPT-6 Luna reviewers at xhigh effort must approve each required criterion. Runs that pass verification and meet every required criterion earn the reviewers’ mean quality rating. Other runs score zero. Pass@1 measures the share of runs that meet both conditions.",
+    "metric": "Mean quality score across runs",
+    "referenceHarness": {
+      "id": "stirrup",
+      "source": "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
+    }
   },
   {
     "id": "frontierphysics-praxis",
@@ -178553,6 +178568,7 @@
     "description": "Models answer 3,000 short factual questions in Japanese. Each question has one answer that should remain stable over time.",
     "org": "Preferred Networks",
     "links": {
+      "paper": "https://ipsj.ixsq.nii.ac.jp/records/2006071",
       "repo": "https://github.com/pfnet-research/japanese-simpleqa"
     },
     "access": "public",
@@ -323304,6 +323320,8 @@
     "org": "University of Illinois Urbana-Champaign and Intel Labs",
     "released": "2018-05",
     "links": {
+      "paper": "https://openaccess.thecvf.com/content_cvpr_2018/html/Chen_Learning_to_See_CVPR_2018_paper.html",
+      "site": "https://cchen156.github.io/SID.html",
       "repo": "https://github.com/cchen156/Learning-to-See-in-the-Dark"
     },
     "access": "public",

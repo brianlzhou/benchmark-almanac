@@ -415,6 +415,9 @@ const siblings = siblingsAll
   .sort((x, y) => (STATUS_ORDER[x.status] ?? 9) - (STATUS_ORDER[y.status] ?? 9) || y.cites.length - x.cites.length || y.nScores - x.nScores || x.b.name.localeCompare(y.b.name))
   .slice(0, 6);
 type LinkKind = 'github' | 'code' | 'paper' | 'dataset' | 'leaderboard' | 'site';
+// A project homepage can also host its leaderboard. Keep the more specific link label.
+const site = b.links?.site;
+const separateSite = site && ![b.links?.repo, b.links?.paper, b.links?.dataset, b.links?.leaderboard, b.links?.kaggle].includes(site);
 const links = [
   b.links?.repo && {
     kind: /github\.com/.test(b.links.repo) ? 'github' : 'code',
@@ -434,7 +437,7 @@ const links = [
     note: hostname(b.links.leaderboard),
   },
   b.links?.kaggle && b.links.kaggle !== b.links.leaderboard && { kind: 'leaderboard', href: b.links.kaggle, label: 'Kaggle leaderboard', note: 'kaggle.com' },
-  b.links?.site && { kind: 'site', href: b.links.site, label: hostname(b.links.site) },
+  separateSite && { kind: 'site', href: site, label: hostname(site) },
 ].filter(Boolean) as { kind: LinkKind; href: string; label: string; note?: string; volatile?: boolean }[];
 // The strongest model with any score here, by its rank on the capability index (ECI). A benchmark that
 // frontier models stopped running shows an older model here, well down the index.
@@ -486,7 +489,7 @@ const dataset = {
   ...(b.links?.paper ? { citation: b.links.paper } : {}),
   ...(() => {
     const same = [b.links?.site, b.links?.repo, b.links?.dataset, b.links?.leaderboard].filter((u): u is string => !!u);
-    return same.length ? { sameAs: same } : {};
+    return same.length ? { sameAs: [...new Set(same)] } : {};
   })(),
   keywords: [...new Set(['AI benchmark', area.name, catName])],
   variableMeasured: taskTables.length && !s.shown.length
