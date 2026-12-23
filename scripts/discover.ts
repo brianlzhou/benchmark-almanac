@@ -14,7 +14,7 @@
 // usage: node scripts/discover.ts [--days 3] [--only <source id[,id...]>] [--dry]
 //   --only runs one or more readers, even for sources not yet marked automated. --dry writes nothing and lists the finds.
 import { readJson, writeJson, dataPath, daysAgo, githubHeaders } from './lib/util.ts';
-import { FROM, TODAY, knownFind, byKey, touched, seen, storePath, stageB, makeReader, papersForCatalog, type Candidate, type Reader, type Store, type Tally } from './lib/discover/core.ts';
+import { FROM, TODAY, knownOnRecheck, byKey, touched, seen, storePath, stageB, makeReader, papersForCatalog, type Candidate, type Reader, type Store, type Tally } from './lib/discover/core.ts';
 import { hfDailyPapers, arxiv, openreview, neuripsVirtual, icmlVirtual, iclrVirtual, cvprVirtual, aclAnthology, alphaxiv } from './lib/discover/papers.ts';
 import { ainews, zvi, importAi, epochSubstack, interconnects, semianalysis, dwarkesh, primeBlog, aheadOfAi, lastWeekInAi, alphasignal, simonWillison, metrBlog, mlcommons, redwoodResearch, palisadeResearch, lesswrongEvals } from './lib/discover/newsletters.ts';
 import { saveAudits } from './lib/discover/audits.ts';
@@ -177,9 +177,7 @@ const items = all
     return c;
   })
   // watch items leave after 14 quiet days, catalog items after 60 or once they join the registry
-  // a find once marked as a namesake of a record is checked again, so a later rule that links it to the record removes
-  // it. Only a find that introduced its benchmark is ever marked, and the queue does not store that flag, so it is set.
-  .filter((c) => c.score >= 5 && !knownFind(c.sameNameAs ? { ...c, sameNameAs: undefined, introduced: true } : c) && c.last >= daysAgo(c.decision === 'catalog' ? 60 : 14))
+  .filter((c) => c.score >= 5 && !knownOnRecheck(c) && c.last >= daysAgo(c.decision === 'catalog' ? 60 : 14))
   .sort((a, b) => Number(b.decision === 'catalog') - Number(a.decision === 'catalog') || b.score - a.score || b.last.localeCompare(a.last));
 
 const papers = papersForCatalog();

@@ -8,6 +8,7 @@
 import { pausedBoard, pausedURL } from './source-pauses.ts';
 import { REPO } from './criteria.ts';
 import { spaceLookup } from './hf-spaces.ts';
+import { reviewedDiscoveryLookup } from './reviewed-discoveries.ts';
 import { reviewedLinkLookup } from './discovery-links.ts';
 import { TASK_ACCESS, type Benchmark, type Model } from './types.ts';
 
@@ -158,11 +159,12 @@ export function discoveryQueue<T extends Find>(finds: T[], benchmarks: Benchmark
   const left = new Set(reviews.map((r) => nameKey(r.name)));
   const knownSpace = spaceLookup(benchmarks, reviews);
   const knownLink = reviewedLinkLookup(benchmarks, reviews);
+  const reviewed = reviewedDiscoveryLookup(benchmarks, reviews);
   const open = finds.filter((f) => {
     const key = nameKey(f.name);
     if (left.has(key) || (f.arxiv && papers.has(f.arxiv))) return false;
     if (ids.get(key)?.some((id) => id !== f.sameNameAs)) return false;
-    return !knownSpace(f) && !knownLink(f);
+    return !knownSpace(f) && !knownLink(f) && !reviewed(f);
   });
   return { ready: open.filter((f) => f.decision === 'catalog'), watch: open.filter((f) => f.decision === 'watch') };
 }
