@@ -5,6 +5,8 @@ import type { Find } from './tasks.ts';
 // These hashes pin the complete catalog records as reviewed, including versions, successors and measures.
 // A changed record needs a new source check. Object key order and whitespace do not affect the hash.
 const targets = {
+  'humaneval': 'fae2ebf0122b7e9e916abee85e54b34eee302a4e6553533babff88f12e47b82c',
+  'internal-spreadsheet-benchmark-mistral': 'ea87e07ff5904c01d8c0e437cde207e7d4a7401417773350531acfcdad250d40',
   'ebr-bench': '01cece5f076e93d43f26b2c8379aa4cbcd2ab1e1860e1543abf26fa9a67959f9',
   'plotpoints-round-4': '98a16f20f1a11fb4c54d67fe0ecf46519722a5dfb12bf84376c15d82e7e464b0',
   'parallel-search-capability-leaderboard': 'b0ce6a9e6bce258661110a8ff6eabdb5faeebb229d1d7d72395dddeedf1dfca4',
@@ -46,6 +48,22 @@ type Review = {
 } & ({ feeds: string[] } | { curated: string } | { registry: string; from?: string });
 
 const reviews: Review[] = [
+  // Deepgram explains the original 164-problem test and pass@k. It did not release a namesake.
+  {
+    id: 'humaneval', key: 'humaneval', name: 'HumanEval',
+    title: 'HumanEval: LLM benchmark for code generation',
+    url: 'https://deepgram.com/blog/humaneval-llm-benchmark',
+    org: 'Deepgram', curated: 'Deepgram site', sameNameAs: 'humaneval',
+    related: ['https://github.com/openai/human-eval'],
+    owners: '127d31b89f8c3d52e1f82cb31cd59ff77ec7e87ba94352734591c0bdecbc0de5',
+  },
+  // The preceding chart ends with a Download SVG button. Pin all five owners of this release URL.
+  {
+    id: 'internal-spreadsheet-benchmark-mistral', key: 'svginternalspreadsheet', name: 'SVG Internal Spreadsheet Benchmark',
+    url: 'https://mistral.ai/news/mistral-5/', curated: 'Mistral AI',
+    related: [],
+    owners: '7e9e17013f6ccbe2b1d782e6ceeec870c064b9e58b8e3656a5e27f16b7547838',
+  },
   // The Epoch registry publishes this exact condition separately. Its 30 runs are in the epoch-before-practice table.
   {
     id: 'ebr-bench', key: 'ebrbenchbeforepractice', name: 'EBR-bench (before practice)',
@@ -106,6 +124,11 @@ const reviews: Review[] = [
     id: 'vals-harness-benchmark', key: 'harness', name: 'Harness Benchmark',
     url: 'https://www.vals.ai/benchmarks/harness-benchmark',
     org: 'Vals AI', registry: 'Vals AI', from: 'https://www.vals.ai/research/hand-built-language-model',
+  },
+  {
+    id: 'vals-harness-benchmark', key: 'harness', name: 'Harness Benchmark',
+    url: 'https://www.vals.ai/benchmarks/harness-benchmark',
+    org: 'Vals AI', registry: 'Vals AI', from: 'https://www.vals.ai/research/claude-opus-sonnet-5-6-evaluation',
   },
   // Kaggle reports one specific CLI split and three different ProgramBench measures.
   {
@@ -200,6 +223,16 @@ const reviews: Review[] = [
     org: 'TraceLite AI', feeds: ['arxiv', 'hf'], sameNameAs: 'twinenv-bench',
     repo: 'https://github.com/TraceLite-AI/TwinEnv-Bench', arxiv: '2612.28863',
   },
+  // Hugging Face lists the same Open-93 paper and repository. Keep the separate two-feed review above.
+  {
+    id: 'twinenv-bench', key: '2612.28863', name: 'TwinEnv-Bench',
+    title: 'TwinEnv-Bench: Beyond Greenhouse Sandboxes via Counterfactual Evaluation of Reactive and Proactive Environment Adaptation in Software Agents',
+    url: 'https://huggingface.co/papers/2612.28863',
+    org: 'TraceLite AI', feeds: ['hf'], sameNameAs: 'twinenv-bench',
+    repo: 'https://github.com/TraceLite-AI/TwinEnv-Bench', arxiv: '2612.28863',
+    related: ['https://tracelite.ai/twinenv-bench.html'],
+    owners: 'b2052eacb5f137524361f2a406215b1cbbde7cd1fe33dbc675bed33df9562204',
+  },
   {
     id: 'civbench-civilization-vi', key: 'civbench', name: 'CivBench',
     title: 'CivBench: A Long-Horizon Benchmark for Tool-Mediated Agents in Civilization VI',
@@ -292,6 +325,8 @@ export function reviewedDiscoveryLookup(benchmarks: CatalogRecord[], rejected: R
   }
   for (const r of rejected) if (r.url) claim(r.url, r);
 
+  // Several registry pages can point to the same reviewed board. Each attribution has its own conflict checks.
+  const matchKey = (url: string, registry?: string) => registry ? JSON.stringify([url, registry]) : url;
   const matches = new Map<string, { id: string; twin?: string; identity: string; observed?: string }>();
   for (const r of reviews) {
     const b = records.get(r.id);
@@ -314,7 +349,7 @@ export function reviewedDiscoveryLookup(benchmarks: CatalogRecord[], rejected: R
     const feeds = 'feeds' in r ? r.feeds : [];
     const curated = 'curated' in r ? [{ source: r.curated, url }] : [];
     const registries = 'registry' in r ? [{ source: r.registry, url: r.from ?? url }] : [];
-    matches.set(url, { id, twin: sameNameAs, observed: r.observed, identity: canonical({ key, name, title, url, org, repo, arxiv, feeds, curated, registries }) });
+    matches.set(matchKey(url, registries[0]?.url), { id, twin: sameNameAs, observed: r.observed, identity: canonical({ key, name, title, url, org, repo, arxiv, feeds, curated, registries }) });
   }
   for (const { project, url } of reports) {
     const owner = owners.get(conflictKey(url));
@@ -329,7 +364,7 @@ export function reviewedDiscoveryLookup(benchmarks: CatalogRecord[], rejected: R
   }
 
   return (c: Incoming, source?: Attribution): string | undefined => {
-    const match = c.url && matches.get(c.url);
+    const match = c.url && matches.get(matchKey(c.url, source?.registry?.url ?? c.registries?.[0]?.url));
     if (!match) return;
     if (match.observed && (source || c.first !== match.observed || c.last !== match.observed)) return;
     // Ignore routine timing, ranking and popularity. A new source field or a change of edition needs review.
