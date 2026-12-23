@@ -1,13 +1,93 @@
-// Check the full source for additional cells outside the standard table layout.
+// ACL Anthology, BioNLP 2024, tables 4 and 5 (PDF pages 6 and 7).
 import { createHash } from 'node:crypto';
 import type { Leaderboard, LeaderboardRow } from './types.ts';
-import { paperHtml } from '../lib/boards/arxiv-throttled.ts';
-import { publishedArxiv, publishedRows } from '../lib/boards/published-arxiv.ts';
-const spec: Parameters<typeof publishedArxiv>[0] = {
+import { pdfTextFromBytes } from '../lib/boards/pdf-text.ts';
+import { fetchBytes } from '../lib/util.ts';
+
+const feed = 'https://aclanthology.org/2024.bionlp-1.14.pdf';
+const sha256 = '8d490bceb306f5812a1ee5b61f3c59eefa085b3016e3cf7b6954fa3209b55c0a';
+// Model, size and row label in Table 4, in Table 5 order. Distinct sizes use separate rows.
+const identities = [
+  ['Medinote', '13', 'Medinote-13B', 'Medinote-13B'],
+  ['Llama2', '7', 'Llama2-7B', 'Llama2-7B'],
+  ['Asclepius', '13', 'Asclepius-13B', 'Asclepius-13B'],
+  ['Asclepius', '7', 'Asclepius-7B', 'Asclepius-7B'],
+  ['Phi-2', '2.7', 'Phi-2', 'Phi-2'],
+  ['Medinote', '7', 'Medinote-7B', 'Medinote-7B'],
+  ['Meditron', '7', 'Meditron-7B', 'Meditron-7B'],
+  ['Llama2', '13', 'Llama2-13B', 'Llama2-13B'],
+  ['Llama2', '70', 'Llama2-70B', 'Llama2-70B'],
+  ['Meditron', '70', 'Meditron-70B', 'Meditron-70B'],
+  ['InternLM2', '7', 'InternLM2', 'InternLM2-7B'],
+  ['AlpaCare', '13', 'AlpaCare-13B', 'AlpaCare-13B'],
+  ['Yi', '6', 'Yi', 'Yi-6B'],
+  ['Med42', '70', 'Med42', 'Med42-70B'],
+  ['AlpaCare', '7', 'AlpaCare-7B', 'AlpaCare-7B'],
+  ['Mistral', '7', 'Mistral', 'Mistral-7B-v0.1'],
+  ['ClinicalCamel', '70', 'ClinicalCamel', 'ClinicalCamel-70B'],
+  ['MedPhi-2', '2.7', 'MedPhi-2', 'MedPhi-2'],
+  ['SOLAR', '10.7', 'SOLAR', 'SOLAR-10.7B-v1.0'],
+  ['GPT3.5_1106', '-', 'GPT3.5_1106', 'GPT3.5_1106'],
+  ['GPT4_1106', '-', 'GPT4_1106', 'GPT4_1106'],
+  ['GPT4_0125', '-', 'GPT4_0125', 'GPT4_0125'],
+] as const;
+
+function table(page: string, header: string, caption: string) {
+  const lines = page.split('\n').map((v) => v.trim().replace(/\s+/g, ' ')).filter(Boolean);
+  if (lines[0] !== header || !lines[identities.length + 1]?.startsWith(caption))
+    throw new Error('MedExQA table layout changed');
+  return lines.slice(1, identities.length + 1);
+}
+
+function numeric(s: string) {
+  if (!/^-?\d+(?:\.\d+)?$/.test(s) || !Number.isFinite(Number(s))) throw new Error('Invalid MedExQA number');
+  return Number(s);
+}
+
+export function medExQARows(text: string): LeaderboardRow[] {
+  const pages = text.split('\f');
+  const accuracy = table(pages[5], 'Model BE CP SLP OT CLS MAvg', 'Table 4: MCQ accuracy');
+  const scores = table(pages[6], 'Model Size (B) ROUGE-L METEOR BLEU BERTScore AVG', 'Table 5: Explanation Generation');
+  const mcq = new Map(accuracy.map((s) => [s.split(' ')[0], s]));
+  if (mcq.size !== identities.length) throw new Error('Duplicate MedExQA model');
+  return identities.map(([label, size, source, model], index) => {
+    const [name, params, ...values] = scores[index].split(' ');
+    const raw = mcq.get(source);
+    if (name !== label || params !== size || values.length !== 5 || !raw)
+      throw new Error('MedExQA model or size changed');
+    mcq.delete(source);
+    const [rOUGEL, mETEOR, bLEU, bERTScore, score] = values.map(numeric);
+    const metrics: Record<string, number> = { rOUGEL, mETEOR, bLEU, bERTScore };
+    const open = size !== '-';
+    let cells = raw.slice(source.length + 1);
+    if (open) {
+      // Table 4 omits one closing parenthesis in the Llama2 OT cell.
+      // The Med42 BE delta ends with a decimal point. Limit both repairs to the printed strings.
+      if (source === 'Llama2-7B') cells = cells.replace('40.2 (-12.7 47.6', '40.2 (-12.7) 47.6');
+      if (source === 'Med42') cells = cells.replace('83.2 (-14.)', '83.2 (-14)');
+      const pairs = [...cells.matchAll(/(\d+(?:\.\d+)?)\s*\((-?\d+(?:\.\d+)?)\)/g)];
+      if (pairs.length !== 6 || pairs.map((m) => m[0]).join(' ') !== cells)
+        throw new Error('Incomplete MedExQA logit scores');
+      pairs.forEach((pair, i) => {
+        metrics['mc' + (i + 1)] = numeric(pair[1]);
+        metrics['delta' + (i + 1)] = numeric(pair[2]);
+      });
+    } else {
+      const chat = cells.split(' ');
+      if (chat.length !== 6) throw new Error('Incomplete MedExQA chat scores');
+      chat.forEach((v, i) => { metrics['mc' + (i + 1) + 'Chat'] = numeric(v); });
+    }
+    return { model, score, setting: 'Zero-shot, temperature 0, batch size 1', open,
+      ...(open ? { params: numeric(size) } : {}), metrics };
+  });
+}
+
+const board: Leaderboard = {
   benchmark: 'medexqa',
-  paper: '2406.06331',
-  terms:
-    'Results from Table 5, Table 4 of arXiv:2406.06331. The paper lists CC BY-NC-SA 4.0. Additional values come from Table 4 (OT cell).',
+  static: 'paper',
+  url: 'https://aclanthology.org/2024.bionlp-1.14/',
+  feed,
+  terms: 'Kim et al., MedExQA, BioNLP 2024, Tables 4 and 5. The ACL Anthology publishes this paper under CC BY 4.0.',
   headline:
     'Table 5 averages four explanation measures across all five specialties. Incorrect answers receive zero credit. Table 4 reports multiple-choice accuracy and the change with chat generation.',
   aliases: { 'GPT3.5_1106': 'gpt-3-5-turbo-nov-2023', GPT4_1106: 'gpt-4-turbo-nov-2023', GPT4_0125: 'gpt-4-turbo-jan-2024' },
@@ -35,800 +115,11 @@ const spec: Parameters<typeof publishedArxiv>[0] = {
     mc5Chat: { name: 'Chat MCQ · Clinical laboratory science', unit: '%', better: 'higher' },
     mc6Chat: { name: 'Chat MCQ · Macro average', unit: '%', better: 'higher' },
   },
-  blocks: [
-    {
-      anchor: 'S5.T5',
-      digest: 'f7b4fa322d39ccc133b5',
-      rows: [1],
-      model: 0,
-      score: 6,
-      figureDigest: '5c6fd5929a1b95a7e346',
-      names: { '1': 'Medinote-13B' },
-      setting: 'Zero-shot, temperature 0, batch size 1',
-      params: 1,
-      openWeights: true,
-      metrics: { rOUGEL: 2, mETEOR: 3, bLEU: 4, bERTScore: 5 },
-      supplements: [
-        {
-          anchor: 'S5.T4',
-          digest: '240e9425fd219d656961',
-          rows: [5],
-          model: 0,
-          metrics: {
-            mc1: 1,
-            delta1: [1, 1, 'parentheses'],
-            mc2: 2,
-            delta2: [2, 1, 'parentheses'],
-            mc3: 3,
-            delta3: [3, 1, 'parentheses'],
-            mc4: 4,
-            delta4: [4, 1, 'parentheses'],
-            mc5: 5,
-            delta5: [5, 1, 'parentheses'],
-            mc6: 6,
-            delta6: [6, 1, 'parentheses'],
-          },
-          labels: { Medinote: 'Medinote-13B' },
-          figureDigest: '5c4bb772c5323cfd7710',
-        },
-      ],
-    },
-    {
-      anchor: 'S5.T5',
-      digest: 'f7b4fa322d39ccc133b5',
-      rows: [2],
-      model: 0,
-      score: 6,
-      figureDigest: '5c6fd5929a1b95a7e346',
-      names: { '2': 'Llama2-7B' },
-      setting: 'Zero-shot, temperature 0, batch size 1',
-      params: 1,
-      openWeights: true,
-      metrics: { rOUGEL: 2, mETEOR: 3, bLEU: 4, bERTScore: 5 },
-      supplements: [
-        {
-          anchor: 'S5.T4',
-          digest: '240e9425fd219d656961',
-          rows: [3],
-          model: 0,
-          metrics: {
-            mc1: 1,
-            delta1: [1, 1, 'parentheses'],
-            mc2: 2,
-            delta2: [2, 1, 'parentheses'],
-            mc3: 3,
-            delta3: [3, 1, 'parentheses'],
-            mc5: 5,
-            delta5: [5, 1, 'parentheses'],
-            mc6: 6,
-            delta6: [6, 1, 'parentheses'],
-          },
-          labels: { Llama2: 'Llama2-7B' },
-          figureDigest: '5c4bb772c5323cfd7710',
-        },
-      ],
-    },
-    {
-      anchor: 'S5.T5',
-      digest: 'f7b4fa322d39ccc133b5',
-      rows: [3],
-      model: 0,
-      score: 6,
-      figureDigest: '5c6fd5929a1b95a7e346',
-      names: { '3': 'Asclepius-13B' },
-      setting: 'Zero-shot, temperature 0, batch size 1',
-      params: 1,
-      openWeights: true,
-      metrics: { rOUGEL: 2, mETEOR: 3, bLEU: 4, bERTScore: 5 },
-      supplements: [
-        {
-          anchor: 'S5.T4',
-          digest: '240e9425fd219d656961',
-          rows: [7],
-          model: 0,
-          metrics: {
-            mc1: 1,
-            delta1: [1, 1, 'parentheses'],
-            mc2: 2,
-            delta2: [2, 1, 'parentheses'],
-            mc3: 3,
-            delta3: [3, 1, 'parentheses'],
-            mc4: 4,
-            delta4: [4, 1, 'parentheses'],
-            mc5: 5,
-            delta5: [5, 1, 'parentheses'],
-            mc6: 6,
-            delta6: [6, 1, 'parentheses'],
-          },
-          labels: { Asclepius: 'Asclepius-13B' },
-          figureDigest: '5c4bb772c5323cfd7710',
-        },
-      ],
-    },
-    {
-      anchor: 'S5.T5',
-      digest: 'f7b4fa322d39ccc133b5',
-      rows: [4],
-      model: 0,
-      score: 6,
-      figureDigest: '5c6fd5929a1b95a7e346',
-      names: { '4': 'Asclepius-7B' },
-      setting: 'Zero-shot, temperature 0, batch size 1',
-      params: 1,
-      openWeights: true,
-      metrics: { rOUGEL: 2, mETEOR: 3, bLEU: 4, bERTScore: 5 },
-      supplements: [
-        {
-          anchor: 'S5.T4',
-          digest: '240e9425fd219d656961',
-          rows: [4],
-          model: 0,
-          metrics: {
-            mc1: 1,
-            delta1: [1, 1, 'parentheses'],
-            mc2: 2,
-            delta2: [2, 1, 'parentheses'],
-            mc3: 3,
-            delta3: [3, 1, 'parentheses'],
-            mc4: 4,
-            delta4: [4, 1, 'parentheses'],
-            mc5: 5,
-            delta5: [5, 1, 'parentheses'],
-            mc6: 6,
-            delta6: [6, 1, 'parentheses'],
-          },
-          labels: { Asclepius: 'Asclepius-7B' },
-          figureDigest: '5c4bb772c5323cfd7710',
-        },
-      ],
-    },
-    {
-      anchor: 'S5.T5',
-      digest: 'f7b4fa322d39ccc133b5',
-      rows: [5],
-      model: 0,
-      score: 6,
-      figureDigest: '5c6fd5929a1b95a7e346',
-      names: { '5': 'Phi-2' },
-      setting: 'Zero-shot, temperature 0, batch size 1',
-      params: 1,
-      openWeights: true,
-      metrics: { rOUGEL: 2, mETEOR: 3, bLEU: 4, bERTScore: 5 },
-      supplements: [
-        {
-          anchor: 'S5.T4',
-          digest: '240e9425fd219d656961',
-          rows: [8],
-          model: 0,
-          metrics: {
-            mc1: 1,
-            delta1: [1, 1, 'parentheses'],
-            mc2: 2,
-            delta2: [2, 1, 'parentheses'],
-            mc3: 3,
-            delta3: [3, 1, 'parentheses'],
-            mc4: 4,
-            delta4: [4, 1, 'parentheses'],
-            mc5: 5,
-            delta5: [5, 1, 'parentheses'],
-            mc6: 6,
-            delta6: [6, 1, 'parentheses'],
-          },
-          labels: { 'Phi-2': 'Phi-2' },
-          figureDigest: '5c4bb772c5323cfd7710',
-        },
-      ],
-    },
-    {
-      anchor: 'S5.T5',
-      digest: 'f7b4fa322d39ccc133b5',
-      rows: [6],
-      model: 0,
-      score: 6,
-      figureDigest: '5c6fd5929a1b95a7e346',
-      names: { '6': 'Medinote-7B' },
-      setting: 'Zero-shot, temperature 0, batch size 1',
-      params: 1,
-      openWeights: true,
-      metrics: { rOUGEL: 2, mETEOR: 3, bLEU: 4, bERTScore: 5 },
-      supplements: [
-        {
-          anchor: 'S5.T4',
-          digest: '240e9425fd219d656961',
-          rows: [1],
-          model: 0,
-          metrics: {
-            mc1: 1,
-            delta1: [1, 1, 'parentheses'],
-            mc2: 2,
-            delta2: [2, 1, 'parentheses'],
-            mc3: 3,
-            delta3: [3, 1, 'parentheses'],
-            mc4: 4,
-            delta4: [4, 1, 'parentheses'],
-            mc5: 5,
-            delta5: [5, 1, 'parentheses'],
-            mc6: 6,
-            delta6: [6, 1, 'parentheses'],
-          },
-          labels: { Medinote: 'Medinote-7B' },
-          figureDigest: '5c4bb772c5323cfd7710',
-        },
-      ],
-    },
-    {
-      anchor: 'S5.T5',
-      digest: 'f7b4fa322d39ccc133b5',
-      rows: [7],
-      model: 0,
-      score: 6,
-      figureDigest: '5c6fd5929a1b95a7e346',
-      names: { '7': 'Meditron-7B' },
-      setting: 'Zero-shot, temperature 0, batch size 1',
-      params: 1,
-      openWeights: true,
-      metrics: { rOUGEL: 2, mETEOR: 3, bLEU: 4, bERTScore: 5 },
-      supplements: [
-        {
-          anchor: 'S5.T4',
-          digest: '240e9425fd219d656961',
-          rows: [2],
-          model: 0,
-          metrics: {
-            mc1: 1,
-            delta1: [1, 1, 'parentheses'],
-            mc2: 2,
-            delta2: [2, 1, 'parentheses'],
-            mc3: 3,
-            delta3: [3, 1, 'parentheses'],
-            mc4: 4,
-            delta4: [4, 1, 'parentheses'],
-            mc5: 5,
-            delta5: [5, 1, 'parentheses'],
-            mc6: 6,
-            delta6: [6, 1, 'parentheses'],
-          },
-          labels: { Meditron: 'Meditron-7B' },
-          figureDigest: '5c4bb772c5323cfd7710',
-        },
-      ],
-    },
-    {
-      anchor: 'S5.T5',
-      digest: 'f7b4fa322d39ccc133b5',
-      rows: [8],
-      model: 0,
-      score: 6,
-      figureDigest: '5c6fd5929a1b95a7e346',
-      names: { '8': 'Llama2-13B' },
-      setting: 'Zero-shot, temperature 0, batch size 1',
-      params: 1,
-      openWeights: true,
-      metrics: { rOUGEL: 2, mETEOR: 3, bLEU: 4, bERTScore: 5 },
-      supplements: [
-        {
-          anchor: 'S5.T4',
-          digest: '240e9425fd219d656961',
-          rows: [9],
-          model: 0,
-          metrics: {
-            mc1: 1,
-            delta1: [1, 1, 'parentheses'],
-            mc2: 2,
-            delta2: [2, 1, 'parentheses'],
-            mc3: 3,
-            delta3: [3, 1, 'parentheses'],
-            mc4: 4,
-            delta4: [4, 1, 'parentheses'],
-            mc5: 5,
-            delta5: [5, 1, 'parentheses'],
-            mc6: 6,
-            delta6: [6, 1, 'parentheses'],
-          },
-          labels: { Llama2: 'Llama2-13B' },
-          figureDigest: '5c4bb772c5323cfd7710',
-        },
-      ],
-    },
-    {
-      anchor: 'S5.T5',
-      digest: 'f7b4fa322d39ccc133b5',
-      rows: [9],
-      model: 0,
-      score: 6,
-      figureDigest: '5c6fd5929a1b95a7e346',
-      names: { '9': 'Llama2-70B' },
-      setting: 'Zero-shot, temperature 0, batch size 1',
-      params: 1,
-      openWeights: true,
-      metrics: { rOUGEL: 2, mETEOR: 3, bLEU: 4, bERTScore: 5 },
-      supplements: [
-        {
-          anchor: 'S5.T4',
-          digest: '240e9425fd219d656961',
-          rows: [18],
-          model: 0,
-          metrics: {
-            mc1: 1,
-            delta1: [1, 1, 'parentheses'],
-            mc2: 2,
-            delta2: [2, 1, 'parentheses'],
-            mc3: 3,
-            delta3: [3, 1, 'parentheses'],
-            mc4: 4,
-            delta4: [4, 1, 'parentheses'],
-            mc5: 5,
-            delta5: [5, 1, 'parentheses'],
-            mc6: 6,
-            delta6: [6, 1, 'parentheses'],
-          },
-          labels: { Llama2: 'Llama2-70B' },
-          figureDigest: '5c4bb772c5323cfd7710',
-        },
-      ],
-    },
-    {
-      anchor: 'S5.T5',
-      digest: 'f7b4fa322d39ccc133b5',
-      rows: [10],
-      model: 0,
-      score: 6,
-      figureDigest: '5c6fd5929a1b95a7e346',
-      names: { '10': 'Meditron-70B' },
-      setting: 'Zero-shot, temperature 0, batch size 1',
-      params: 1,
-      openWeights: true,
-      metrics: { rOUGEL: 2, mETEOR: 3, bLEU: 4, bERTScore: 5 },
-      supplements: [
-        {
-          anchor: 'S5.T4',
-          digest: '240e9425fd219d656961',
-          rows: [13],
-          model: 0,
-          metrics: {
-            mc1: 1,
-            delta1: [1, 1, 'parentheses'],
-            mc2: 2,
-            delta2: [2, 1, 'parentheses'],
-            mc3: 3,
-            delta3: [3, 1, 'parentheses'],
-            mc4: 4,
-            delta4: [4, 1, 'parentheses'],
-            mc5: 5,
-            delta5: [5, 1, 'parentheses'],
-            mc6: 6,
-            delta6: [6, 1, 'parentheses'],
-          },
-          labels: { Meditron: 'Meditron-70B' },
-          figureDigest: '5c4bb772c5323cfd7710',
-        },
-      ],
-    },
-    {
-      anchor: 'S5.T5',
-      digest: 'f7b4fa322d39ccc133b5',
-      rows: [11],
-      model: 0,
-      score: 6,
-      figureDigest: '5c6fd5929a1b95a7e346',
-      names: { '11': 'InternLM2-7B' },
-      setting: 'Zero-shot, temperature 0, batch size 1',
-      params: 1,
-      openWeights: true,
-      metrics: { rOUGEL: 2, mETEOR: 3, bLEU: 4, bERTScore: 5 },
-      supplements: [
-        {
-          anchor: 'S5.T4',
-          digest: '240e9425fd219d656961',
-          rows: [16],
-          model: 0,
-          metrics: {
-            mc1: 1,
-            delta1: [1, 1, 'parentheses'],
-            mc2: 2,
-            delta2: [2, 1, 'parentheses'],
-            mc3: 3,
-            delta3: [3, 1, 'parentheses'],
-            mc4: 4,
-            delta4: [4, 1, 'parentheses'],
-            mc5: 5,
-            delta5: [5, 1, 'parentheses'],
-            mc6: 6,
-            delta6: [6, 1, 'parentheses'],
-          },
-          labels: { InternLM2: 'InternLM2' },
-          figureDigest: '5c4bb772c5323cfd7710',
-        },
-      ],
-    },
-    {
-      anchor: 'S5.T5',
-      digest: 'f7b4fa322d39ccc133b5',
-      rows: [12],
-      model: 0,
-      score: 6,
-      figureDigest: '5c6fd5929a1b95a7e346',
-      names: { '12': 'AlpaCare-13B' },
-      setting: 'Zero-shot, temperature 0, batch size 1',
-      params: 1,
-      openWeights: true,
-      metrics: { rOUGEL: 2, mETEOR: 3, bLEU: 4, bERTScore: 5 },
-      supplements: [
-        {
-          anchor: 'S5.T4',
-          digest: '240e9425fd219d656961',
-          rows: [11],
-          model: 0,
-          metrics: {
-            mc1: 1,
-            delta1: [1, 1, 'parentheses'],
-            mc2: 2,
-            delta2: [2, 1, 'parentheses'],
-            mc3: 3,
-            delta3: [3, 1, 'parentheses'],
-            mc4: 4,
-            delta4: [4, 1, 'parentheses'],
-            mc5: 5,
-            delta5: [5, 1, 'parentheses'],
-            mc6: 6,
-            delta6: [6, 1, 'parentheses'],
-          },
-          labels: { AlpaCare: 'AlpaCare-13B' },
-          figureDigest: '5c4bb772c5323cfd7710',
-        },
-      ],
-    },
-    {
-      anchor: 'S5.T5',
-      digest: 'f7b4fa322d39ccc133b5',
-      rows: [13],
-      model: 0,
-      score: 6,
-      figureDigest: '5c6fd5929a1b95a7e346',
-      names: { '13': 'Yi-6B' },
-      setting: 'Zero-shot, temperature 0, batch size 1',
-      params: 1,
-      openWeights: true,
-      metrics: { rOUGEL: 2, mETEOR: 3, bLEU: 4, bERTScore: 5 },
-      supplements: [
-        {
-          anchor: 'S5.T4',
-          digest: '240e9425fd219d656961',
-          rows: [14],
-          model: 0,
-          metrics: {
-            mc1: 1,
-            delta1: [1, 1, 'parentheses'],
-            mc2: 2,
-            delta2: [2, 1, 'parentheses'],
-            mc3: 3,
-            delta3: [3, 1, 'parentheses'],
-            mc4: 4,
-            delta4: [4, 1, 'parentheses'],
-            mc5: 5,
-            delta5: [5, 1, 'parentheses'],
-            mc6: 6,
-            delta6: [6, 1, 'parentheses'],
-          },
-          labels: { Yi: 'Yi' },
-          figureDigest: '5c4bb772c5323cfd7710',
-        },
-      ],
-    },
-    {
-      anchor: 'S5.T5',
-      digest: 'f7b4fa322d39ccc133b5',
-      rows: [14],
-      model: 0,
-      score: 6,
-      figureDigest: '5c6fd5929a1b95a7e346',
-      names: { '14': 'Med42-70B' },
-      setting: 'Zero-shot, temperature 0, batch size 1',
-      params: 1,
-      openWeights: true,
-      metrics: { rOUGEL: 2, mETEOR: 3, bLEU: 4, bERTScore: 5 },
-      supplements: [
-        {
-          anchor: 'S5.T4',
-          digest: '240e9425fd219d656961',
-          rows: [19],
-          model: 0,
-          metrics: {
-            mc1: 1,
-            delta1: [1, 1, 'parentheses'],
-            mc2: 2,
-            delta2: [2, 1, 'parentheses'],
-            mc3: 3,
-            delta3: [3, 1, 'parentheses'],
-            mc4: 4,
-            delta4: [4, 1, 'parentheses'],
-            mc5: 5,
-            delta5: [5, 1, 'parentheses'],
-            mc6: 6,
-            delta6: [6, 1, 'parentheses'],
-          },
-          labels: { Med42: 'Med42' },
-          figureDigest: '5c4bb772c5323cfd7710',
-        },
-      ],
-    },
-    {
-      anchor: 'S5.T5',
-      digest: 'f7b4fa322d39ccc133b5',
-      rows: [15],
-      model: 0,
-      score: 6,
-      figureDigest: '5c6fd5929a1b95a7e346',
-      names: { '15': 'AlpaCare-7B' },
-      setting: 'Zero-shot, temperature 0, batch size 1',
-      params: 1,
-      openWeights: true,
-      metrics: { rOUGEL: 2, mETEOR: 3, bLEU: 4, bERTScore: 5 },
-      supplements: [
-        {
-          anchor: 'S5.T4',
-          digest: '240e9425fd219d656961',
-          rows: [6],
-          model: 0,
-          metrics: {
-            mc1: 1,
-            delta1: [1, 1, 'parentheses'],
-            mc2: 2,
-            delta2: [2, 1, 'parentheses'],
-            mc3: 3,
-            delta3: [3, 1, 'parentheses'],
-            mc4: 4,
-            delta4: [4, 1, 'parentheses'],
-            mc5: 5,
-            delta5: [5, 1, 'parentheses'],
-            mc6: 6,
-            delta6: [6, 1, 'parentheses'],
-          },
-          labels: { AlpaCare: 'AlpaCare-7B' },
-          figureDigest: '5c4bb772c5323cfd7710',
-        },
-      ],
-    },
-    {
-      anchor: 'S5.T5',
-      digest: 'f7b4fa322d39ccc133b5',
-      rows: [16],
-      model: 0,
-      score: 6,
-      figureDigest: '5c6fd5929a1b95a7e346',
-      names: { '16': 'Mistral-7B-v0.1' },
-      setting: 'Zero-shot, temperature 0, batch size 1',
-      params: 1,
-      openWeights: true,
-      metrics: { rOUGEL: 2, mETEOR: 3, bLEU: 4, bERTScore: 5 },
-      supplements: [
-        {
-          anchor: 'S5.T4',
-          digest: '240e9425fd219d656961',
-          rows: [12],
-          model: 0,
-          metrics: {
-            mc1: 1,
-            delta1: [1, 1, 'parentheses'],
-            mc2: 2,
-            delta2: [2, 1, 'parentheses'],
-            mc3: 3,
-            delta3: [3, 1, 'parentheses'],
-            mc4: 4,
-            delta4: [4, 1, 'parentheses'],
-            mc5: 5,
-            delta5: [5, 1, 'parentheses'],
-            mc6: 6,
-            delta6: [6, 1, 'parentheses'],
-          },
-          labels: { Mistral: 'Mistral' },
-          figureDigest: '5c4bb772c5323cfd7710',
-        },
-      ],
-    },
-    {
-      anchor: 'S5.T5',
-      digest: 'f7b4fa322d39ccc133b5',
-      rows: [17],
-      model: 0,
-      score: 6,
-      figureDigest: '5c6fd5929a1b95a7e346',
-      names: { '17': 'ClinicalCamel-70B' },
-      setting: 'Zero-shot, temperature 0, batch size 1',
-      params: 1,
-      openWeights: true,
-      metrics: { rOUGEL: 2, mETEOR: 3, bLEU: 4, bERTScore: 5 },
-      supplements: [
-        {
-          anchor: 'S5.T4',
-          digest: '240e9425fd219d656961',
-          rows: [17],
-          model: 0,
-          metrics: {
-            mc1: 1,
-            delta1: [1, 1, 'parentheses'],
-            mc2: 2,
-            delta2: [2, 1, 'parentheses'],
-            mc3: 3,
-            delta3: [3, 1, 'parentheses'],
-            mc4: 4,
-            delta4: [4, 1, 'parentheses'],
-            mc5: 5,
-            delta5: [5, 1, 'parentheses'],
-            mc6: 6,
-            delta6: [6, 1, 'parentheses'],
-          },
-          labels: { ClinicalCamel: 'ClinicalCamel' },
-          figureDigest: '5c4bb772c5323cfd7710',
-        },
-      ],
-    },
-    {
-      anchor: 'S5.T5',
-      digest: 'f7b4fa322d39ccc133b5',
-      rows: [18],
-      model: 0,
-      score: 6,
-      figureDigest: '5c6fd5929a1b95a7e346',
-      names: { '18': 'MedPhi-2' },
-      setting: 'Zero-shot, temperature 0, batch size 1',
-      params: 1,
-      openWeights: true,
-      metrics: { rOUGEL: 2, mETEOR: 3, bLEU: 4, bERTScore: 5 },
-      supplements: [
-        {
-          anchor: 'S5.T4',
-          digest: '240e9425fd219d656961',
-          rows: [10],
-          model: 0,
-          metrics: {
-            mc1: 1,
-            delta1: [1, 1, 'parentheses'],
-            mc2: 2,
-            delta2: [2, 1, 'parentheses'],
-            mc3: 3,
-            delta3: [3, 1, 'parentheses'],
-            mc4: 4,
-            delta4: [4, 1, 'parentheses'],
-            mc5: 5,
-            delta5: [5, 1, 'parentheses'],
-            mc6: 6,
-            delta6: [6, 1, 'parentheses'],
-          },
-          labels: { 'MedPhi-2': 'MedPhi-2' },
-          figureDigest: '5c4bb772c5323cfd7710',
-        },
-      ],
-    },
-    {
-      anchor: 'S5.T5',
-      digest: 'f7b4fa322d39ccc133b5',
-      rows: [19],
-      model: 0,
-      score: 6,
-      figureDigest: '5c6fd5929a1b95a7e346',
-      names: { '19': 'SOLAR-10.7B-v1.0' },
-      setting: 'Zero-shot, temperature 0, batch size 1',
-      params: 1,
-      openWeights: true,
-      metrics: { rOUGEL: 2, mETEOR: 3, bLEU: 4, bERTScore: 5 },
-      supplements: [
-        {
-          anchor: 'S5.T4',
-          digest: '240e9425fd219d656961',
-          rows: [15],
-          model: 0,
-          metrics: {
-            mc1: 1,
-            delta1: [1, 1, 'parentheses'],
-            mc2: 2,
-            delta2: [2, 1, 'parentheses'],
-            mc3: 3,
-            delta3: [3, 1, 'parentheses'],
-            mc4: 4,
-            delta4: [4, 1, 'parentheses'],
-            mc5: 5,
-            delta5: [5, 1, 'parentheses'],
-            mc6: 6,
-            delta6: [6, 1, 'parentheses'],
-          },
-          labels: { SOLAR: 'SOLAR' },
-          figureDigest: '5c4bb772c5323cfd7710',
-        },
-      ],
-    },
-    {
-      anchor: 'S5.T5',
-      digest: 'f7b4fa322d39ccc133b5',
-      rows: [20],
-      model: 0,
-      score: 6,
-      figureDigest: '5c6fd5929a1b95a7e346',
-      names: { '20': 'GPT3.5_1106' },
-      setting: 'Zero-shot, temperature 0, batch size 1',
-      openWeights: false,
-      metrics: { rOUGEL: 2, mETEOR: 3, bLEU: 4, bERTScore: 5 },
-      supplements: [
-        {
-          anchor: 'S5.T4',
-          digest: '240e9425fd219d656961',
-          rows: [20],
-          model: 0,
-          metrics: { mc1Chat: 1, mc2Chat: 2, mc3Chat: 3, mc4Chat: 4, mc5Chat: 5, mc6Chat: 6 },
-          labels: { 'GPT3.5_1106': 'GPT3.5_1106' },
-          figureDigest: '5c4bb772c5323cfd7710',
-        },
-      ],
-    },
-    {
-      anchor: 'S5.T5',
-      digest: 'f7b4fa322d39ccc133b5',
-      rows: [21],
-      model: 0,
-      score: 6,
-      figureDigest: '5c6fd5929a1b95a7e346',
-      names: { '21': 'GPT4_1106' },
-      setting: 'Zero-shot, temperature 0, batch size 1',
-      openWeights: false,
-      metrics: { rOUGEL: 2, mETEOR: 3, bLEU: 4, bERTScore: 5 },
-      supplements: [
-        {
-          anchor: 'S5.T4',
-          digest: '240e9425fd219d656961',
-          rows: [21],
-          model: 0,
-          metrics: { mc1Chat: 1, mc2Chat: 2, mc3Chat: 3, mc4Chat: 4, mc5Chat: 5, mc6Chat: 6 },
-          labels: { GPT4_1106: 'GPT4_1106' },
-          figureDigest: '5c4bb772c5323cfd7710',
-        },
-      ],
-    },
-    {
-      anchor: 'S5.T5',
-      digest: 'f7b4fa322d39ccc133b5',
-      rows: [22],
-      model: 0,
-      score: 6,
-      figureDigest: '5c6fd5929a1b95a7e346',
-      names: { '22': 'GPT4_0125' },
-      setting: 'Zero-shot, temperature 0, batch size 1',
-      openWeights: false,
-      metrics: { rOUGEL: 2, mETEOR: 3, bLEU: 4, bERTScore: 5 },
-      supplements: [
-        {
-          anchor: 'S5.T4',
-          digest: '240e9425fd219d656961',
-          rows: [22],
-          model: 0,
-          metrics: { mc1Chat: 1, mc2Chat: 2, mc3Chat: 3, mc4Chat: 4, mc5Chat: 5, mc6Chat: 6 },
-          labels: { GPT4_0125: 'GPT4_0125' },
-          figureDigest: '5c4bb772c5323cfd7710',
-        },
-      ],
-    },
-  ],
-};
-const additions: (Pick<LeaderboardRow, 'model' | 'low' | 'high' | 'metrics'> & { index: number })[] = [
-  { index: 1, model: 'Llama2-7B', metrics: { mc4: 40.2, delta4: -12.7 } },
-];
-const board: Leaderboard = {
-  ...publishedArxiv(spec),
   async fetch() {
-    const html = await paperHtml(board.feed);
-    if (
-      createHash('sha256').update(html).digest('hex') !== 'a8dec692cb26a8d169bd55de515a6659580a6d8fbfa54b0f0c6adc85faec6c92'
-    )
-      throw Error('Paper changed. Recheck the extra cells.');
-    const rows = publishedRows(html, spec.blocks);
-    for (const { index, model, metrics, ...bounds } of additions) {
-      const row = rows[index];
-      if (!row || row.model !== model) throw Error('Mismatched supplemental row');
-      for (const k of Object.keys(metrics ?? {}))
-        if (row.metrics?.[k] !== undefined) throw Error('Duplicate supplemental field');
-      Object.assign(row, bounds);
-      if (metrics) row.metrics = { ...row.metrics, ...metrics };
-    }
-    return rows.concat([]);
+    const bytes = await fetchBytes(feed, { redirect: 'error' }, 1);
+    if (createHash('sha256').update(Buffer.from(bytes)).digest('hex') !== sha256)
+      throw new Error('MedExQA publication changed. Recheck tables 4 and 5.');
+    return medExQARows(pdfTextFromBytes(bytes));
   },
 };
 export default board;

@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import type { BoardPart, Leaderboard, LeaderboardRow } from './types.ts';
 import { fetchText } from '../lib/util.ts';
 import { markdownTables } from '../lib/boards/github-markdown.ts';
@@ -64,7 +65,14 @@ function addTasks(metrics: Record<string, number>, values: string[]) {
 
 export function sightResults(markdown: string, html: string): LeaderboardRow[] {
   const main = markdownTables(markdown).filter(t => t[0].join('|') === header.join('|'));
-  if (main.length !== 1 || !markdown.includes('SIGHT-Bench Leaderboard')) throw new Error('Missing SIGHT-Bench leaderboard');
+  // The authors renamed the section to Results. Match the reviewed section, including
+  // its link to the main table. Keep the checks against all nine paper tables below.
+  const results = markdown.split(/^## /m).slice(1).filter(section => section.startsWith('Results\n'));
+  const reviewed = results.length === 1 && createHash('sha256').update('## ' + results[0].trimEnd()).digest('hex') ===
+    '06a5ebb55c5360c89a0fc653df50fd2dd92cd8ce10e500455b41775d88b49e1e';
+  if (main.length !== 1 || (results.length ? !reviewed : !markdown.includes('SIGHT-Bench Leaderboard'))) {
+    throw new Error('Missing SIGHT-Bench leaderboard');
+  }
   const live = records(main[0], header);
   const grids = publishedTables(html);
   function grid(anchor: string, digest: string) {
@@ -140,7 +148,7 @@ export function sightResults(markdown: string, html: string): LeaderboardRow[] {
 
 const source = { feed: paper, terms: PAPER_TERMS, published: '2026-12-15' };
 const board: Leaderboard = {
-  benchmark: 'sight-bench', url: 'https://github.com/ICCOLab/SIGHT-Bench#-sight-bench-leaderboard', feed,
+  benchmark: 'sight-bench', url: 'https://github.com/ICCOLab/SIGHT-Bench#results', feed,
   terms: 'The authors publish their main results on GitHub and the remaining results and intervals on arXiv.',
   headline: 'Accuracy on 1,000 questions. The paper gives 95% Wilson intervals for 38 direct runs. The Qwen3.8-Flash-Next interval relies on summary counts.',
   sources: {

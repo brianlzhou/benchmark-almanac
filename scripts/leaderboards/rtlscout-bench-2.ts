@@ -1,12 +1,13 @@
 // RTLScout ranks complete suite-v2 configurations by mean rank across five circuit designs.
 // Read the overall dataset in the page's data.js without executing the downloaded script.
+import { createHash } from 'node:crypto';
 import type { Leaderboard } from './types.ts';
 import { jsonAfter } from '../lib/html.ts';
 import { fetchText } from '../lib/util.ts';
 
 const url = "https://plex1.github.io/rtlscout-bench/";
 const feed = "https://plex1.github.io/rtlscout-bench/data.js";
-type Run = { complete: boolean, name: string, label: string, reasoning_effort: string, mean_rank: number,
+type Run = { suite?: string, suites?: string[], complete: boolean, name: string, label: string, reasoning_effort: string, mean_rank: number,
   open_weights: boolean, reduction_pct: number, score: number, frozen_score: number, usd_total: number, runtime_total: number,
   cells: Record<string, {rank: number, pct: number, n: number}> };
 const board: Leaderboard = {
@@ -37,7 +38,31 @@ const board: Leaderboard = {
     const d = jsonAfter<{suite: string, overall: {tasks: {task: string, title: string}[], rows: Run[], n_complete: number}}>(await fetchText(feed), 'window.RTLSCOUT_DATA =');
     const { tasks, rows, n_complete } = d.overall;
     const complete = rows.filter(r => r.complete);
-    if (d.suite !== 'suite-v2' || tasks.length !== 5 || complete.length !== n_complete || n_complete < 12) throw new Error('Incomplete RTLScout suite');
+    const designs = ['tpu-adp', 'jpeg-adp', 'pdpu-adp', 'fpmul-adp', 'alu-adp'];
+    if (tasks.length !== 5 || tasks.some(({task}, i) => task !== designs[i]) ||
+        complete.length !== n_complete || n_complete < 17 || rows.some(r => typeof r.complete !== 'boolean'))
+      throw new Error('Incomplete RTLScout suite');
+    if (d.suite !== 'suite-v2' && d.suite !== 'suite-v3') throw new Error('Unknown RTLScout suite');
+    for (const r of complete) {
+      if ((d.suite === 'suite-v3' || r.suite !== undefined) && r.suite !== 'suite-v2')
+        throw new Error('RTLScout complete run is not suite-v2');
+      if ((d.suite === 'suite-v3' || r.suites !== undefined) &&
+          (!Array.isArray(r.suites) || r.suites.length !== 1 || r.suites[0] !== 'suite-v2'))
+        throw new Error('RTLScout has mixed or missing editions');
+      if (Object.keys(r.cells).length !== 5 || !designs.every(id => Number.isFinite(r.cells[id]?.rank) &&
+          Number.isFinite(r.cells[id]?.pct) && Number.isSafeInteger(r.cells[id]?.n) && r.cells[id].n > 0) ||
+          ![r.reduction_pct, r.score, r.frozen_score, r.usd_total, r.runtime_total].every(Number.isFinite))
+        throw new Error('RTLScout measurements changed');
+    }
+    // The 2026-12-23 site labels its 17 complete runs as earlier suite-v2 results.
+    // Reruns can change ranks, so verify the entire reviewed comparison before accepting a v3 page.
+    if (d.suite === 'suite-v3') {
+      const payload = complete.map(r => [r.name, r.label, r.reasoning_effort, r.open_weights, r.mean_rank,
+        r.reduction_pct, r.score, r.frozen_score, r.usd_total, r.runtime_total,
+        ...tasks.map(({task}) => [task, r.cells[task].rank, r.cells[task].pct, r.cells[task].n])]);
+      if (createHash('sha256').update(JSON.stringify(payload)).digest('hex') !== 'af43488b0f02680a11613da6ac4d05c0247de8cf8f072e63765bd0bb338a5dad')
+        throw new Error('RTLScout suite-v2 comparison changed on the v3 page');
+    }
     return complete.map(r => {
       if (!r.name || !Number.isFinite(r.mean_rank)) throw new Error('Invalid RTLScout entry');
       const metrics: Record<string, number> = { reduction: r.reduction_pct, headroom: r.score * 100,
