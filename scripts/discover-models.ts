@@ -9,10 +9,12 @@
 // mention, or when its name key is in the store's `dismissed` list (add one there to drop a find for good).
 //
 // usage: node scripts/discover-models.ts [--days 3] [--only <reader>] [--dry]
+// Inspect recent model versions seen on just one board with node scripts/review-single-board-models.ts.
 import { existsSync } from 'node:fs';
 import { readJson, writeJson, dataPath, daysAgo } from './lib/util.ts';
 import { readScores } from './lib/scores.ts';
 import { FROM, TODAY, makeReader } from './lib/discover/core.ts';
+import { checkDiscoveryWrite, checkQueue, finiteScore } from './lib/discover/queue.ts';
 import { HF_ORGS } from './lib/discover/labs.ts';
 import { makeResolver } from './lib/models.ts';
 import { hfLabs, hfTrending, ainewsModels, blueskyModels, labSites, boardNames, modelKey, modelScore, newsLabelOnly, type ModelFind, type ModelReader, type Found, type ModelSource } from './lib/discover/models.ts';
@@ -30,6 +32,7 @@ const ONLY = arg('--only');
 const DRY = process.argv.includes('--dry');
 const path = dataPath('discovered-models.json');
 const store: Store = existsSync(path) ? readJson<Store>(path) : { updated: null, items: [], seen: {}, dismissed: [] };
+if (!DRY && !ONLY && existsSync(path)) checkQueue('models', store, TODAY, true);
 store.seen ??= {};
 store.dismissed ??= [];
 
@@ -97,6 +100,7 @@ if (ONLY !== undefined && !READERS[ONLY]) throw new Error(`no reader "${ONLY}". 
 
 log(`Discovering models from ${FROM} to ${TODAY}${DRY ? ' (dry run: nothing is written)' : ''}`);
 const rows: string[] = [];
+let successful = 0;
 for (const [id, spec] of Object.entries(READERS)) {
   if (ONLY && id !== ONLY) continue;
   const ctrl = new AbortController();
@@ -116,23 +120,31 @@ for (const [id, spec] of Object.entries(READERS)) {
     ]);
     store.seen = seen;
   } catch (e) {
-    status = `failed: ${(e as Error).message}`.slice(0, 160);
+    status = `failed: ${e instanceof Error ? e.message : String(e)}`.slice(0, 160);
   } finally {
     clearTimeout(timer);
     r.close(status === 'ok');
   }
+  if (status === 'ok') successful++;
   const notes = r.tally.notes.length ? ` (${[...new Set(r.tally.notes)].slice(0, 4).join('; ')})` : '';
   rows.push(`${id.padEnd(14)}${String(r.tally.read).padStart(6)}${String(touched.size - before).padStart(7)}${((Date.now() - t0) / 1000).toFixed(1).padStart(7)}  ${status}${notes}`);
 }
 
 const items = [...finds.values()]
   .filter((f) => !dismissed.has(f.key) && !newsLabelOnly(f, known) && !known(f.name) && f.last >= daysAgo(21))
-  .map((f) => ((f.score = modelScore(f)), f))
+  .map((f) => ((f.score = finiteScore('models', modelScore(f))), f))
   .filter((f) => f.score >= 3)
   .sort((a, b) => b.score - a.score || b.last.localeCompare(a.last) || a.name.localeCompare(b.name));
 
 if (DRY) for (const f of items.filter((f) => touched.has(f.key))) log(`  ${String(f.score).padStart(2)}  ${f.name}${f.org ? ` (${f.org})` : ''}  [${f.sources.map((s) => s.source).join('; ')}]  ${f.url}`);
-else writeJson(path, { updated: TODAY, items, seen: store.seen, dismissed: store.dismissed } satisfies Store);
 log(`\n${'Reader'.padEnd(14)}${'Read'.padStart(6)}${'Finds'.padStart(7)}${'Secs'.padStart(7)}  Status`);
 for (const row of rows) log(row);
+if (!DRY) {
+  const out = { updated: TODAY, items, seen: store.seen, dismissed: store.dismissed } satisfies Store;
+  checkDiscoveryWrite(TODAY, !!ONLY, successful, ['models', out]);
+  writeJson(path, out);
+}
 log(`\n${DRY ? 'Would write' : 'Wrote'} ${items.length} models to review (${items.filter((f) => f.score >= 6).length} with a score of 6 or more).`);
+if (!DRY && store.seen['boards:pending']?.length) {
+  log('Review possible new versions seen on one leaderboard with node scripts/review-single-board-models.ts');
+}

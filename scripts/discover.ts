@@ -13,11 +13,13 @@
 //
 // usage: node scripts/discover.ts [--days 3] [--only <source id[,id...]>] [--dry]
 //   --only runs one or more readers, even for sources not yet marked automated. --dry writes nothing and lists the finds.
+import { existsSync } from 'node:fs';
 import { readJson, writeJson, dataPath, daysAgo, githubHeaders } from './lib/util.ts';
 import { FROM, TODAY, knownOnRecheck, byKey, touched, seen, storePath, stageB, makeReader, papersForCatalog, type Candidate, type Reader, type Store, type Tally } from './lib/discover/core.ts';
 import { hfDailyPapers, arxiv, openreview, neuripsVirtual, icmlVirtual, iclrVirtual, cvprVirtual, aclAnthology, alphaxiv } from './lib/discover/papers.ts';
 import { ainews, zvi, importAi, epochSubstack, interconnects, semianalysis, dwarkesh, primeBlog, aheadOfAi, lastWeekInAi, alphasignal, simonWillison, metrBlog, mlcommons, redwoodResearch, palisadeResearch, lesswrongEvals } from './lib/discover/newsletters.ts';
-import { saveAudits } from './lib/discover/audits.ts';
+import { auditPath, auditQueue } from './lib/discover/audits.ts';
+import { checkDiscoveryWrite, checkQueue, finiteScore } from './lib/discover/queue.ts';
 import { bluesky } from './lib/discover/social.ts';
 import { xGrok, X_SECONDS } from './lib/discover/x.ts';
 import { epochHub, epochFragment, inspectEvals, evalscope, opencompass, hfOfficial, harbor, harborRegistry, primeHub, everyEvalEver, vlmevalkit, awesomeAiLeaderboard, awesomeCua, benchmarkList, hfBenchmarkResults, hfSpaces, lmEvalHarness, lmmsEval, lighteval, stanfordHelm, olmes, openbench, euroeval, hfCollections, awesomeAiBenchmarks } from './lib/discover/registries.ts';
@@ -110,7 +112,7 @@ interface Result {
   id: string;
   name: string;
   status: string;
-  seconds: number;
+  seconds: number | null;
   tally: Tally;
 }
 
@@ -133,7 +135,7 @@ async function runReader(id: string, name: string): Promise<Result> {
       }),
     ]);
   } catch (e) {
-    status = `failed: ${(e as Error).message ?? e}`.slice(0, 160);
+    status = `failed: ${e instanceof Error ? e.message : String(e)}`.slice(0, 160);
   } finally {
     clearTimeout(timer);
     r.close(status === 'ok');
@@ -161,18 +163,28 @@ async function githubStars(cands: Candidate[], budgetMs = 60_000) {
 }
 
 // ---- run -------------------------------------------------------------------------------------------
+if (!DRY && !ONLY?.length) {
+  if (existsSync(storePath)) checkQueue('benchmarks', readJson(storePath), TODAY, true);
+  if (existsSync(auditPath)) checkQueue('audits', readJson(auditPath), TODAY, true);
+}
 const started = Date.now();
 log(`Discovering benchmarks from ${FROM} to ${TODAY}${DRY ? ' (dry run: nothing is written)' : ''}`);
 const before = new Map([...new Set(byKey.values())].map((c) => [c, JSON.stringify(c)]));
 const settled = await Promise.allSettled(toRun.map((s) => runReader(s.id, s.name)));
-const results = settled.flatMap((s) => (s.status === 'fulfilled' ? [s.value] : []));
+const results: Result[] = settled.map((s, i) => {
+  if (s.status === 'fulfilled') return s.value;
+  const { id, name } = toRun[i];
+  // A reader can reject outside its normal error handler. Keep arbitrary payloads out of the job log.
+  return { id, name, status: `failed: reader ${id} rejected`, seconds: null,
+    tally: { read: 0, candidates: 0, known: 0, notes: [] } };
+});
 
 const all = [...new Set(byKey.values())];
 if (!DRY) await githubStars(all.filter((c) => c.last === TODAY && !c.stars));
 const items = all
   .filter((c) => !epochFragment(c))
   .map((c) => {
-    c.score = stageB(c);
+    c.score = finiteScore('benchmarks', stageB(c));
     c.decision = c.score >= 8 ? 'catalog' : 'watch';
     return c;
   })
@@ -189,7 +201,7 @@ if (DRY) {
   for (const c of found)
     log(`  ${c.decision === 'catalog' ? '*' : ' '} ${String(c.score).padStart(2)}  ${c.name}  [${[...c.curated.map((s) => s.source), ...c.registries.map((s) => s.source), ...c.feeds].join(', ')}]  ${c.url}${before.get(c) === JSON.stringify(c) ? '  (unchanged)' : ''}`);
   log(`\n${found.length} finds in this run, ${found.filter((c) => c.decision === 'catalog').length} of them to catalog.`);
-} else writeJson(storePath, out);
+}
 
 // one line per source: items read, finds that are new to the almanac, and finds already cataloged
 const pad = (s: string | number, n: number) => String(s).padEnd(n);
@@ -197,10 +209,16 @@ const padL = (s: string | number, n: number) => String(s).padStart(n);
 log(`\n${pad('Source', 42)}${padL('Read', 6)}${padL('Finds', 7)}${padL('Known', 7)}${padL('Secs', 7)}  Status`);
 for (const r of results.sort((a, b) => b.tally.candidates - a.tally.candidates || a.name.localeCompare(b.name))) {
   const notes = r.tally.notes.length ? ` (${[...new Set(r.tally.notes)].join('; ')})` : '';
-  log(`${pad(r.name.slice(0, 40), 42)}${padL(r.tally.read, 6)}${padL(r.tally.candidates, 7)}${padL(r.tally.known, 7)}${padL(r.seconds.toFixed(1), 7)}  ${r.status}${notes}`);
+  log(`${pad(r.name.slice(0, 40), 42)}${padL(r.tally.read, 6)}${padL(r.tally.candidates, 7)}${padL(r.tally.known, 7)}${padL(r.seconds?.toFixed(1) ?? '-', 7)}  ${r.status}${notes}`);
 }
 // possible audits of cataloged benchmarks, which the readers noted along the way (scripts/lib/discover/audits.ts)
-const audits = saveAudits(DRY);
+const { queue, audits } = auditQueue();
+if (!DRY) {
+  const successful = results.filter((r) => r.status === 'ok').length;
+  checkDiscoveryWrite(TODAY, !!ONLY?.length, successful, ['benchmarks', out], ['audits', queue]);
+  writeJson(storePath, out);
+  writeJson(auditPath, queue);
+}
 if (audits.length) {
   log(`\n${DRY ? 'Would queue' : 'Queued'} ${audits.length} possible audits:`);
   for (const a of audits) log(`  ${String(a.score).padStart(2)}  ${a.title.slice(0, 90)}  [${a.source}; ${a.benchmarks.slice(0, 4).join(', ')}; ${a.problems.join(', ')}]  ${a.url}`);
