@@ -1276725,6 +1276725,117 @@
       ]
     }
   ],
+  "riksdagen-summ-sv": [
+    {
+      "key": "naiss-test-200",
+      "title": "Swedish parliamentary summaries, zero-shot",
+      "source": "https://huggingface.co/datasets/naiss-se/riksdagen-summ-sv/blob/0aceb364f5224f29c698ab37a0da91eb962db493/README.md",
+      "locator": "Baseline Results, lines 49 to 56.",
+      "retrieved": "2026-12-23",
+      "condition": "NAISS evaluated four models on 200 test documents without examples.",
+      "note": "The source reports the mean word count alongside the two overlap scores.",
+      "displayDecimals": 2,
+      "columns": [
+        {
+          "name": "chrF++",
+          "definition": "Character and word overlap with the reference summary.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "chrF3++",
+          "definition": "The overlap score with a higher weight on recall.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Average words",
+          "definition": "Mean length of a model summary in words.",
+          "unit": "words",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "naiss-se/hemma-qwen4-35b-a3b-v0.8",
+          "values": [
+            36.07,
+            40.03,
+            134.5
+          ]
+        },
+        {
+          "label": "naiss-se/hemma-inkling-2-mini-v0.7",
+          "values": [
+            36.14,
+            37.75,
+            88.1
+          ]
+        },
+        {
+          "label": "naiss-se/hemma-prelude-9b-v0.4",
+          "values": [
+            33.0,
+            33.57,
+            71.9
+          ]
+        },
+        {
+          "label": "naiss-se/hemma-gemma-4-12b-v0.7",
+          "values": [
+            31.42,
+            31.54,
+            60.9
+          ]
+        }
+      ]
+    },
+    {
+      "key": "hemma-09-test-200",
+      "title": "Hemma Qwen4 v0.8 and v0.9",
+      "source": "https://huggingface.co/naiss-se/hemma-qwen4-35b-a3b-v0.9/blob/d33c631758d08f90d81a5e5dee5be8bee994fa9c/README.md",
+      "locator": "Key Improvements Over v0.8, Riksdagen row, lines 39 and 48.",
+      "retrieved": "2026-12-23",
+      "condition": "NAISS compared two checkpoints on 200 Swedish parliamentary test documents.",
+      "note": "The v0.8 scores match the earlier table. NAISS does not confirm identical document selection or prompting across the two comparisons.",
+      "displayDecimals": 2,
+      "columns": [
+        {
+          "name": "chrF++",
+          "definition": "Character and word overlap with the reference summary.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "chrF3++",
+          "definition": "The overlap score with a higher weight on recall.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "naiss-se/hemma-qwen4-35b-a3b-v0.8",
+          "values": [
+            36.07,
+            40.03
+          ]
+        },
+        {
+          "label": "naiss-se/hemma-qwen4-35b-a3b-v0.9",
+          "values": [
+            36.65,
+            40.6
+          ]
+        }
+      ]
+    }
+  ],
   "rjua-meddqa": [
     {
       "key": "baselines",
@@ -1498343,6 +1498454,264 @@
             0.72
           ],
           "setting": "GT"
+        }
+      ]
+    }
+  ],
+  "talk2switch": [
+    {
+      "key": "libero-goal-switch",
+      "title": "LIBERO-Goal-Switch, success rates",
+      "source": "https://github.com/Geyi-FAN/Talk2Switch/blob/6fa8dd37f66a44623c57cfe31e9d707f0fb66b0f/results/results-main.js#L17-L26",
+      "locator": "Results chart, LIBERO-Goal-Switch, lines 17 to 26.",
+      "retrieved": "2026-12-23",
+      "condition": "The robot must achieve the revised goal and follow all constraints without resetting the scene.",
+      "note": "The overall rate covers six revision categories. The number in each column gives the episode count.",
+      "displayDecimals": 2,
+      "columns": [
+        {
+          "name": "Instruction success (1540)",
+          "definition": "Published overall instruction success rate in percent.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Direct retargeting (105)",
+          "definition": "Percentage of 105 trials with instruction success.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "In-hand retargeting (40)",
+          "definition": "Percentage of 40 trials with instruction success.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "State preservation (915)",
+          "definition": "Percentage of 915 trials with instruction success.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Object restoration (245)",
+          "definition": "Percentage of 245 trials with instruction success.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Fixture rollback (175)",
+          "definition": "Percentage of 175 trials with instruction success.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Ordered composition (60)",
+          "definition": "Percentage of 60 trials with instruction success.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Direct π0.5",
+          "values": [
+            9.74,
+            45.71,
+            72.5,
+            7.98,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "SHINE",
+          "values": [
+            73.57,
+            81.9,
+            82.5,
+            73.66,
+            73.88,
+            79.43,
+            33.33
+          ],
+          "harnessId": "talk2switch-shine"
+        }
+      ]
+    },
+    {
+      "key": "audio-switch",
+      "title": "Audio-Switch, success rates",
+      "source": "https://github.com/Geyi-FAN/Talk2Switch/blob/6fa8dd37f66a44623c57cfe31e9d707f0fb66b0f/results/results-main.js#L30-L41",
+      "locator": "Results chart, Audio-Switch, lines 30 to 41.",
+      "retrieved": "2026-12-23",
+      "condition": "The agent must handle a spoken request correctly. Seven categories contribute to the interaction rate.",
+      "note": "The authors grade 90 concurrent questions separately. Those trials do not contribute to the overall interaction rate.",
+      "displayDecimals": 2,
+      "columns": [
+        {
+          "name": "Interaction success (840)",
+          "definition": "Published overall interaction success rate in percent.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Spoken execution (120)",
+          "definition": "Percentage of 120 trials with interaction success.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pause and resume (120)",
+          "definition": "Percentage of 120 trials with interaction success.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Goal revision (120)",
+          "definition": "Percentage of 120 trials with interaction success.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Contextual reference (120)",
+          "definition": "Percentage of 120 trials with interaction success.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Clarify and confirm (120)",
+          "definition": "Percentage of 120 trials with interaction success.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Deferred execution (120)",
+          "definition": "Percentage of 120 trials with interaction success.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Non-command handling (120)",
+          "definition": "Percentage of 120 trials with interaction success.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Concurrent QA (90)",
+          "definition": "Percentage of 90 trials with a correct answer.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "ASR + Agent",
+          "values": [
+            54.64,
+            82.5,
+            54.17,
+            6.67,
+            65.83,
+            52.5,
+            34.17,
+            86.67,
+            77.78
+          ],
+          "harnessId": "talk2switch-asr-agent"
+        },
+        {
+          "label": "SHINE",
+          "values": [
+            95.83,
+            100,
+            92.5,
+            95,
+            95,
+            98.33,
+            90,
+            100,
+            96.67
+          ],
+          "harnessId": "talk2switch-shine"
+        }
+      ]
+    },
+    {
+      "key": "libero-plus-switch",
+      "title": "LIBERO-Plus-Switch, success rates",
+      "source": "https://github.com/Geyi-FAN/Talk2Switch/blob/6fa8dd37f66a44623c57cfe31e9d707f0fb66b0f/results/results-main.js#L45-L51",
+      "locator": "Results chart, LIBERO-Plus-Switch, lines 45 to 51.",
+      "retrieved": "2026-12-23",
+      "condition": "The authors change the scene layout, camera view or wording during a task switch.",
+      "note": "The three conditions each contain 400 episodes. The authors report the overall rate separately.",
+      "displayDecimals": 2,
+      "columns": [
+        {
+          "name": "Instruction success (1200)",
+          "definition": "Published overall instruction success rate in percent.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Scene layout (400)",
+          "definition": "Percentage of 400 trials with instruction success.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Camera view (400)",
+          "definition": "Percentage of 400 trials with instruction success.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Wording (400)",
+          "definition": "Percentage of 400 trials with instruction success.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Direct π0.5",
+          "values": [
+            8.08,
+            9.5,
+            10,
+            4.75
+          ]
+        },
+        {
+          "label": "SHINE",
+          "values": [
+            61.25,
+            56,
+            48.75,
+            79
+          ],
+          "harnessId": "talk2switch-shine"
         }
       ]
     }

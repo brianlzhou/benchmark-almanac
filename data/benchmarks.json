@@ -304617,6 +304617,35 @@
     "added": "2026-11-20"
   },
   {
+    "id": "riksdagen-summ-sv",
+    "name": "Riksdagen-Summ-sv",
+    "category": "multilingual",
+    "subcategory": "multilingual-reading",
+    "level": "university",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "Models summarize Swedish government bills and parliamentary committee reports. The reference summaries come from the original documents. The test split contains 2,048 documents from five parliamentary sessions.",
+    "org": "National Academic Infrastructure for Supercomputing in Sweden (NAISS)",
+    "released": "2026-12-14",
+    "links": {
+      "dataset": "https://huggingface.co/datasets/naiss-se/riksdagen-summ-sv",
+      "site": "https://github.com/EuroEval/EuroEval/blob/6d87d9acf1f46ab448ab56ad3811997af66f0b65/src/frontend/md/datasets/swedish.md#L1226-L1235"
+    },
+    "access": "public",
+    "note": "NAISS reports two comparisons on 200 test documents each. The two tables share one model. EuroEval lists this dataset as an unofficial Swedish task.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "chrF++ and chrF3++",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/datasets/naiss-se/riksdagen-summ-sv/blob/0aceb364f5224f29c698ab37a0da91eb962db493/README.md",
+      "https://huggingface.co/naiss-se/hemma-qwen4-35b-a3b-v0.9/blob/d33c631758d08f90d81a5e5dee5be8bee994fa9c/README.md",
+      "https://github.com/EuroEval/EuroEval/blob/6d87d9acf1f46ab448ab56ad3811997af66f0b65/src/frontend/md/datasets/swedish.md#L1226-L1235",
+      "https://huggingface.co/api/datasets/naiss-se/riksdagen-summ-sv/commits/main"
+    ],
+    "added": "2026-12-23"
+  },
+  {
     "id": "rinobench",
     "name": "RINoBench",
     "category": "ai-rnd-rsi",
@@ -305804,7 +305833,8 @@
     "links": {
       "site": "https://zyt-aim.github.io/ZYT-RoamBench/",
       "repo": "https://github.com/ZYT-AIM/ZYT-RoamBench",
-      "leaderboard": "https://zyt-aim.github.io/ZYT-RoamBench/#experiments"
+      "leaderboard": "https://zyt-aim.github.io/ZYT-RoamBench/#experiments",
+      "paper": "https://doi.org/10.48550/arxiv.2612.36406"
     },
     "access": "unknown",
     "note": "The benchmark covers 12 tasks in 90 scenes. The study reports 1,755 runs in 26 scenes. Seven models share a comparison protocol.",
@@ -305814,7 +305844,8 @@
     "confidence": "verified",
     "evidence": [
       "https://zyt-aim.github.io/ZYT-RoamBench/",
-      "https://raw.githubusercontent.com/ZYT-AIM/ZYT-RoamBench/783a784eaf7dbc2c29728f399c0cb4482cc49647/README.md"
+      "https://raw.githubusercontent.com/ZYT-AIM/ZYT-RoamBench/783a784eaf7dbc2c29728f399c0cb4482cc49647/README.md",
+      "https://api.datacite.org/dois/10.48550/arXiv.2612.36406"
     ],
     "added": "2026-12-23"
   },
@@ -354804,6 +354835,37 @@
     ],
     "added": "2026-11-20",
     "productScope": "product-only"
+  },
+  {
+    "id": "talk2switch",
+    "name": "Talk2Switch",
+    "category": "robotics-embodied",
+    "subcategory": "robotics-simulation",
+    "level": "everyday",
+    "format": "agent-task",
+    "description": "A robot must respond to a change of plan without resetting its surroundings. LIBERO-Goal-Switch tests revised instructions. Audio-Switch tests spoken requests and questions during a task.",
+    "org": "Tsinghua University",
+    "released": "2026-12",
+    "links": {
+      "site": "https://geyi-fan.github.io/Talk2Switch/",
+      "repo": "https://github.com/Geyi-FAN/Talk2Switch",
+      "paper": "https://doi.org/10.48550/arxiv.2612.37610"
+    },
+    "access": "unknown",
+    "note": "The authors compare the SHINE agent harness with direct robot control and a speech recognition baseline. They report a separate robustness study on LIBERO-Plus-Switch.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Success rate by study",
+    "confidence": "verified",
+    "evidence": [
+      "https://geyi-fan.github.io/Talk2Switch/",
+      "https://github.com/Geyi-FAN/Talk2Switch/blob/6fa8dd37f66a44623c57cfe31e9d707f0fb66b0f/results/results-main.js",
+      "https://api.datacite.org/dois/10.48550/arXiv.2612.37610"
+    ],
+    "added": "2026-12-23",
+    "harnessScope": "agent-harness",
+    "gymScope": "built-on",
+    "envId": "libero"
   },
   {
     "id": "talking-turns",
