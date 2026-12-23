@@ -1,6 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { epochNamedClaim, epochModelOverride, epochSetting, epochScoreColumn, epochSecondaryMetrics, epochBenchmarkOverride, epochRecord, futureSearchScore, retainsFutureSearch } from './epoch-mapping.ts';
+import { epochNamedClaim, epochReleaseDate, epochModelOverride, epochSetting, epochScoreColumn, epochSecondaryMetrics, epochBenchmarkOverride, epochRecord, futureSearchScore, retainsFutureSearch } from './epoch-mapping.ts';
+
+test('Inkling-Small uses its own July release without moving other dates', () => {
+  const small = { id: 'inkling-small', released: '2026-07-30' };
+  assert.equal(epochReleaseDate(small, '2026-07-15'), '2026-07-30');
+  for (const date of [null, '2026-07-30', '2026-10-16']) assert.equal(epochReleaseDate(small, date), date);
+  for (const model of [undefined, { id: 'inkling' }, { id: 'inkling-2-small' }, { ...small, released: '2026-08-01' }])
+    assert.equal(epochReleaseDate(model, '2026-07-15'), '2026-07-15');
+});
 
 test('Aider experimental Gemini stays unmatched without changing other sources', () => {
   assert.deepEqual(epochModelOverride('Aider polyglot', 'gemini-exp-1206'), { unmatched: 'gemini-exp-1206' });
