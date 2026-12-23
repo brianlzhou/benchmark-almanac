@@ -24,7 +24,7 @@ const scored = tables.some(isScoredTable);
     </p>
   </div>
   {tables.map((table, i) => (
-    <details class="study" id={'study-' + table.key} open={!compact && i === 0}>
+    <details class="study" id={'study-' + table.key} open={!compact && !hasOverall && i === 0}>
       <summary>
         {table.title}
         <span class="muted">{table.rows.length} {table.rows.length === 1 ? 'result' : 'results'} · {table.columns.length} {table.columns.length === 1 ? 'measure' : 'measures'}</span>

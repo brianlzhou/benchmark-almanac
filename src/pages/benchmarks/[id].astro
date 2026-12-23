@@ -200,6 +200,9 @@ const WHY: Record<string, string> = { saturated: 'after it saturated', replaced:
 const succ = b.successor ? benchById.get(b.successor) : undefined;
 const gap = untested(b.id);
 const caisExam = taskTables.find(t => t.key === 'cais-hle' || t.key === 'cais-hle-diamond');
+// Leave the CAIS protocol note and task-only results in place. A secondary table
+// can have hundreds of rows, so show the primary comparison before those tables.
+const supportingTables = taskTables.length > 0 && s.shown.length > 0 && !caisExam;
 const scaleExam = caisExam?.key === 'cais-hle' && s.shownSource === 'leaderboard' &&
   LEADERBOARDS[b.id]?.url === 'https://labs.scale.com/leaderboard/humanitys_last_exam';
 const official = LEADERBOARDS[b.id];
@@ -907,6 +910,12 @@ const cite = {
               <div class="l">{publishedLabel} <span>{publishedCount === 1 ? 'entry' : 'entries'}<span aria-hidden="true"> ↓</span></span></div>
             </a>
           )}
+          {supportingTables && (
+            <a class="stat published-link" href="#measure-tables">
+              <div class="v">{taskTables.length}</div>
+              <div class="l">Supporting <span>{taskTables.length === 1 ? 'table' : 'tables'}<span aria-hidden="true"> ↓</span></span></div>
+            </a>
+          )}
           {s.cites.length > 0 && (
             <div class="stat">
               <div class="v">{s.cites.length}</div>
@@ -923,7 +932,7 @@ const cite = {
       )
     }
 
-    {taskTables.length > 0 && <MeasureTables tables={taskTables} hasOverall={s.shown.length > 0} compact={!!caisExam} />}
+    {taskTables.length > 0 && !supportingTables && <MeasureTables tables={taskTables} hasOverall={s.shown.length > 0} compact={!!caisExam} />}
 
     {
       separateTasks.length > 0 && (
@@ -1255,6 +1264,8 @@ const cite = {
         </section>
       )
     }
+
+    {supportingTables && <MeasureTables tables={taskTables} hasOverall />}
 
     {separateProducts && (
       <section class="run-settings hosted-results" id="hosted-products" aria-labelledby="hosted-title">
