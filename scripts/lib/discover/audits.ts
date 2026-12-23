@@ -4,7 +4,7 @@
 // data/discovered-audits.json for review on the New page. A find becomes an audit only after a person reads the
 // source and adds it to data/audits.json.
 import { existsSync } from 'node:fs';
-import { dataPath, readJson, writeJson, key, daysAgo } from '../util.ts';
+import { dataPath, readJson, key, daysAgo } from '../util.ts';
 import { TODAY, knownId, names, phraseNames } from './core.ts';
 
 export interface AuditFind {
@@ -100,8 +100,8 @@ export function auditSignal(title: string, text: string): { score: number; probl
 }
 
 // ---- the queue ---------------------------------------------------------------------------------------
-const path = dataPath('discovered-audits.json');
-const store: AuditStore = existsSync(path) ? readJson<AuditStore>(path) : { updated: null, items: [], dismissed: [] };
+export const auditPath = dataPath('discovered-audits.json');
+const store: AuditStore = existsSync(auditPath) ? readJson<AuditStore>(auditPath) : { updated: null, items: [], dismissed: [] };
 store.dismissed ??= [];
 const finds = new Map(store.items.map((f) => [f.key, f]));
 const touched = new Set<string>();
@@ -138,11 +138,11 @@ export function noteAudit(x: { key?: string; title: string; text: string; url: s
   return true;
 }
 
-/** Writes the queue: finds leave after 30 days with no new mention, or once dismissed or written up. */
-export function saveAudits(dry: boolean): AuditFind[] {
+/** Prepare both outputs before writing. Dismissed, published and 30-day-old finds leave the audit queue. */
+export function auditQueue() {
   const items = [...finds.values()]
     .filter((f) => !dismissed.has(f.key) && !published.has(f.key) && f.last >= daysAgo(30))
     .sort((a, b) => b.score - a.score || (b.date ?? b.first).localeCompare(a.date ?? a.first));
-  if (!dry) writeJson(path, { updated: TODAY, items, dismissed: store.dismissed } satisfies AuditStore);
-  return items.filter((f) => touched.has(f.key));
+  const queue = { updated: TODAY, items, dismissed: store.dismissed } satisfies AuditStore;
+  return { queue, audits: items.filter((f) => touched.has(f.key)) };
 }
