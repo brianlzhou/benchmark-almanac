@@ -598088,7 +598088,7 @@
       "url": "https://huggingface.co/spaces/dleemiller/open-nli-leaderboard",
       "feed": "https://huggingface.co/spaces/dleemiller/open-nli-leaderboard/raw/main/data/board.json",
       "terms": "Public Hugging Face Space leaderboard published by dleemiller.",
-      "retrieved": "2026-12-22",
+      "retrieved": "2026-12-23",
       "rows": 0,
       "unmatched": [
         "FacebookAI/roberta-large-mnli",
@@ -598164,7 +598164,7 @@
           "unit": "index",
           "better": "higher"
         },
-        "note": "Matches the speed versus Skill Index Pareto chart on the OpenNLI leaderboard."
+        "note": "Models with the same backbone can share a throughput estimate."
       },
       "parts": {
         "nli": {
@@ -598182,6 +598182,11 @@
           "unit": "%",
           "better": "higher"
         },
+        "summarization": {
+          "name": "Summarization",
+          "unit": "%",
+          "better": "higher"
+        },
         "domain": {
           "name": "Domain",
           "unit": "%",
@@ -598193,47 +598198,73 @@
           "name": "Category mean accuracy",
           "unit": "%",
           "better": "higher",
-          "note": "Unweighted mean accuracy across the four task categories."
+          "note": "Mean accuracy across the five equally weighted categories."
         },
         "datasetMeanAcc": {
           "name": "Dataset mean accuracy",
           "unit": "%",
           "better": "higher",
-          "note": "Unweighted mean accuracy across all 44 NLI test sets."
+          "note": "Mean accuracy across all 53 datasets."
         },
         "accSkill": {
-          "name": "Accuracy skill index",
+          "name": "Accuracy skill",
           "unit": "index",
           "better": "higher",
-          "note": "Chance-normalized accuracy skill score across categories."
+          "note": "Chance-corrected accuracy skill across categories, scaled by 100."
         },
         "auroc": {
-          "name": "AUROC",
-          "unit": "%",
+          "name": "AUROC skill",
+          "unit": "index",
           "better": "higher",
-          "note": "Macro area under the ROC curve across NLI datasets."
+          "note": "The publisher’s AUROC skill across categories, scaled by 100."
         },
         "throughput": {
           "name": "Throughput",
           "better": "higher",
-          "note": "Pre-tokenized forward-pass throughput in short NLI pairs per second on an idle GPU."
+          "note": "Short pairs per second on one GPU, excluding tokenization."
         },
         "throughputLong": {
           "name": "Long-pair throughput",
           "better": "higher",
-          "note": "Pre-tokenized forward-pass throughput in long-context NLI pairs per second on an idle GPU."
+          "note": "Long pairs per second on one GPU, excluding tokenization."
+        },
+        "throughputSharedN": {
+          "name": "Shared throughput measurements",
+          "unit": "count",
+          "note": "Measurements in the mean throughput for a shared backbone, where the board reports a count."
+        },
+        "speedBatchSize": {
+          "name": "Throughput batch size",
+          "unit": "count",
+          "note": "Number of pairs in a batch during speed testing."
+        },
+        "parameterCount": {
+          "name": "Parameters",
+          "unit": "count",
+          "note": "Exact parameter count reported by OpenNLI."
+        },
+        "temperature": {
+          "name": "Calibration temperature",
+          "unit": "score",
+          "note": "Temperature fitted on the public calibration set."
+        },
+        "rawBrierSkill": {
+          "name": "Skill Index before calibration",
+          "unit": "index",
+          "better": "higher",
+          "note": "Brier skill at the model’s original temperature, scaled by 100."
         },
         "ece": {
           "name": "Calibration error (ECE)",
           "unit": "score",
           "better": "lower",
-          "note": "Temperature-scaled expected calibration error across evaluated predictions."
+          "note": "Expected calibration error at the fitted temperature."
         },
         "eceRaw": {
           "name": "Raw calibration error",
           "unit": "score",
           "better": "lower",
-          "note": "Uncalibrated expected calibration error before temperature scaling."
+          "note": "Expected calibration error before temperature scaling."
         }
       }
     },

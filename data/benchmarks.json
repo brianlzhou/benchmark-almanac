@@ -263778,24 +263778,68 @@
     "level": "university",
     "scoring": "verified",
     "format": "multiple-choice",
-    "description": "Evaluates natural language inference and decision models across 44 entailment, logical reasoning, grounding, and domain test sets using a Brier-calibrated Skill Index and standardized GPU throughput timing.",
+    "description": "OpenNLI tests whether a claim follows from a passage. It evaluates inference and decision models on 53 datasets across five categories.",
     "org": "dleemiller",
-    "released": "2026-10",
+    "released": "2026-10-30",
     "links": {
       "paper": "https://huggingface.co/posts/dleemiller/905292541068229",
       "site": "https://huggingface.co/spaces/dleemiller/open-nli-leaderboard",
-      "leaderboard": "https://huggingface.co/spaces/dleemiller/open-nli-leaderboard"
+      "leaderboard": "https://huggingface.co/spaces/dleemiller/open-nli-leaderboard",
+      "dataset": "https://huggingface.co/datasets/dleemiller/OpenNLI-Leaderboard"
     },
     "access": "public",
-    "note": "Scores 56 models on a Brier-calibrated Skill Index (scaled to 100, where 0 matches uniform guessing) with category accuracies, Expected Calibration Error, contamination handling, and throughput tradeoffs.",
+    "note": "The Skill Index compares calibrated Brier scores with uniform guessing. A score of 0 matches guessing and 100 is perfect. The leaderboard reports category accuracy separately. Models that share a backbone can share throughput measurements.",
     "unit": "index",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://huggingface.co/spaces/dleemiller/open-nli-leaderboard",
-      "https://huggingface.co/spaces/dleemiller/open-nli-leaderboard/raw/main/data/board.json"
+      "https://huggingface.co/spaces/dleemiller/open-nli-leaderboard/raw/main/data/board.json",
+      "https://huggingface.co/posts/dleemiller/905292541068229",
+      "https://huggingface.co/spaces/dleemiller/open-nli-leaderboard/raw/e8ca3fdc35687713df23607ee7ad97576ff15d28/data/board.json",
+      "https://huggingface.co/spaces/dleemiller/open-nli-leaderboard/raw/e8ca3fdc35687713df23607ee7ad97576ff15d28/index.html",
+      "https://huggingface.co/datasets/dleemiller/OpenNLI-Leaderboard/raw/915f961dccc2f844eca8904d9a4114e702ba7562/README.md"
     ],
-    "added": "2026-11-24"
+    "added": "2026-11-24",
+    "metric": "Skill Index",
+    "changes": [
+      {
+        "date": "2026-10-30",
+        "kind": "scoring",
+        "text": "Version 0.2.0 replaced chance-corrected accuracy with Brier skill at a temperature fitted for each model.",
+        "url": "https://huggingface.co/spaces/dleemiller/open-nli-leaderboard/commit/8c90a817aee4fab1b36f640ab7202b30b4aee69f"
+      },
+      {
+        "date": "2026-11-05",
+        "kind": "regrade",
+        "text": "Version 0.2.6 rescored models with a 512-token context after limiting truncation to the premise.",
+        "url": "https://huggingface.co/spaces/dleemiller/open-nli-leaderboard/commit/7f960af3982a4e9b694db93992cf899fa74d474a"
+      },
+      {
+        "date": "2026-11-17",
+        "kind": "scoring",
+        "text": "Version 0.2.10 began reporting calibration error and reliability curves at the temperature used for the Skill Index.",
+        "url": "https://huggingface.co/spaces/dleemiller/open-nli-leaderboard/commit/19c8c0107adb40caf864c007d383cdcc72b1aa82"
+      },
+      {
+        "date": "2026-12-20",
+        "kind": "questions",
+        "text": "Version 0.3.0 added Summarization, filtered overlapping examples and rescored 56 models on 52 datasets.",
+        "url": "https://huggingface.co/spaces/dleemiller/open-nli-leaderboard/commit/9ac50647d72dd496dabd441f22a55ef4c7a21c90"
+      },
+      {
+        "date": "2026-12-20",
+        "kind": "questions",
+        "text": "Version 0.3.1 added CoT-NLI to the NLI category and rescored all 56 models on 53 datasets.",
+        "url": "https://huggingface.co/spaces/dleemiller/open-nli-leaderboard/commit/6a586e86a43e64da55dcadd2d7656465633fccf9"
+      },
+      {
+        "date": "2026-12-21",
+        "kind": "scoring",
+        "text": "Version 0.3.2 began reporting mean throughput for 14 groups of models that share a backbone.",
+        "url": "https://huggingface.co/spaces/dleemiller/open-nli-leaderboard/commit/e8ca3fdc35687713df23607ee7ad97576ff15d28"
+      }
+    ]
   },
   {
     "id": "openoccupancy",
