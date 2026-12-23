@@ -15,6 +15,7 @@ import { join } from 'node:path';
 import {
   AS_OF,
   benchById,
+  benchmarkEditions,
   benchmarks,
   benchSummary,
   cards,
@@ -213,18 +214,12 @@ function buildShared() {
   // the importer files, by name: a file can exist before its first read
   const dir = join(process.cwd(), 'scripts', 'leaderboards');
   const importers = new Set(existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.ts') && f !== 'types.ts').map((f) => f.replace(/\.ts$/, '')) : []);
-  // the versions of each family, oldest first
-  const families = group(
-    benchmarks.filter((b) => b.family),
-    (b) => b.family!,
-  );
-  for (const xs of families.values()) xs.sort((x, y) => (x.released ?? '').localeCompare(y.released ?? ''));
   const predecessors = group(
     benchmarks.filter((b) => b.successor),
     (b) => b.successor!,
   );
   const eciRank = new Map(eciOrder.map((m, i) => [m, i + 1]));
-  return { rows, labResults, withInterval, importers, families, predecessors, eciRank, top10: eciOrder.slice(0, 10) };
+  return { rows, labResults, withInterval, importers, predecessors, eciRank, top10: eciOrder.slice(0, 10) };
 }
 const sh = () => (shared ??= buildShared());
 
@@ -302,7 +297,7 @@ export function auditOf(id: string): BenchAudit {
   const best = s.frontier.at(-1);
   const saturated = pct && higher && !!s.saturatedAt;
   const retired = !!b.successor || s.why === 'saturated' || s.why === 'replaced' || saturated;
-  const fam = b.family ? (x.families.get(b.family) ?? [b]) : [b];
+  const fam = b.family ? benchmarkEditions.get(b.family)! : [b];
 
   // -- catalog record
   const desc = (b.description ?? '').trim();

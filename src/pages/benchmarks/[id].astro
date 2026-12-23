@@ -45,7 +45,7 @@ import { makerParts, makerId, makers } from '../../lib/makers.ts';
 import { isArena } from '../../lib/counts.ts';
 import { familyOf } from '../../lib/reigns.ts';
 import { mockLeaderboard } from '../../lib/score-eligibility.ts';
-import { benchmarks, harnessById, productById, benchSummary, benchById, cards, AS_OF, modelById, LEADERBOARDS, allSummaries, eciOrder, labPages, leaderboardRunsFor, sourceLabel, fromName, entryLabel, bestPerModel, harnessOf, LAB_AGENT_IS_MODEL, inEntryView, INTERVALS, intervalName, boardUpdates, onlyOnePaper } from '../../lib/data.ts';
+import { benchmarks, benchmarkEditions, harnessById, productById, benchSummary, benchById, cards, AS_OF, modelById, LEADERBOARDS, allSummaries, eciOrder, labPages, leaderboardRunsFor, sourceLabel, fromName, entryLabel, bestPerModel, harnessOf, LAB_AGENT_IS_MODEL, inEntryView, INTERVALS, intervalName, boardUpdates, onlyOnePaper } from '../../lib/data.ts';
 import { poolViews, aheadElsewhere, firstPast, newerClaims } from '../../lib/pools.ts';
 import { frontierAttrs } from '../../lib/frontier.ts';
 import { progressFile } from '../../lib/progress-data.ts';
@@ -223,7 +223,7 @@ const resultsLinkText = mockSource ? 'See the project site' : reportLink ? 'See 
 const boardIs = `${named ? named.title : fixed ? `the benchmark’s ${fixed}` : 'the benchmark’s own leaderboard'}${alsoText}`;
 const SRC: Record<string, string> = { leaderboard: `${named ? named.location : fixed ? `in its ${fixed}` : 'on its own leaderboard'}${alsoText}`, epoch: 'in Epoch AI’s runs', collected: 'on a board Epoch AI copied', card: 'in lab cards', claim: 'in claims Epoch AI collected' };
 const titleWords = editionName(b).split(' ');
-const family = b.family ? benchmarks.filter((x) => x.family === b.family).sort((x, y) => (x.released ?? '').localeCompare(y.released ?? '')) : [];
+const family = b.family ? benchmarkEditions.get(b.family)! : [];
 const SHOW = 4;
 // every run on the official board, by effort level and cost
 const effort = effortView(b.id);

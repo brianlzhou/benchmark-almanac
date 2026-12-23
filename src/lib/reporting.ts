@@ -4,13 +4,12 @@
 // settings report it. reporting-view.ts and reporting-graphics.ts draw the year views from this, and bump() and
 // spread() below feed the two charts that cover every year.
 
-import { cards, systemCards, harnessById, labById, modelById, benchmarks, benchById, labPages, normUnit, AS_OF, models, eciByModel } from './data.ts';
+import { cards, systemCards, harnessById, labById, modelById, benchmarks, benchmarkEditions, benchById, labPages, normUnit, AS_OF, models, eciByModel } from './data.ts';
 import { featuredIds } from './routes.ts';
 import { makerParts } from './makers.ts';
 import { COLOR_MARKS, MONO_MARKS } from './marks.ts';
 import { score as fmtScore } from './format.ts';
 import { AREAS, areaOf } from './taxonomy.ts';
-import type { Benchmark } from './types.ts';
 import { isSafetyEval } from './eval-kind.ts';
 import { FRONTIER, FRONTIER_LABS, FRONTIER_MODEL_TOP, type RData, type RLab, type RBench, type RRel } from './reporting-view.ts';
 
@@ -22,10 +21,8 @@ const shortName = (id: string, name: string) =>
 
 /** A family's name without its version: "Terminal-Bench" for Terminal-Bench 1.0 to 4.0, "AIME" for AIME 2023 to 2026. */
 function familyNames(): Map<string, string> {
-  const members = new Map<string, Benchmark[]>();
-  for (const b of benchmarks) if (b.family) members.set(b.family, [...(members.get(b.family) ?? []), b]);
   const out = new Map<string, string>();
-  for (const [fam, bs] of members) {
+  for (const [fam, bs] of benchmarkEditions) {
     const names = bs.map((b) => b.name);
     let p = names.reduce((a, n) => {
       let i = 0;
@@ -41,8 +38,7 @@ function familyNames(): Map<string, string> {
     // the shared part has to end at a word boundary in every name ("OSWorld" in "OSWorld-Verified" does)
     const clean = p.length >= 3 && names.every((n) => n.length === p.length || !/[A-Za-z0-9]/.test(n[p.length]));
     const own = bs.find((b) => b.id === fam);
-    const oldest = [...bs].sort((a, b) => (a.released ?? '9').localeCompare(b.released ?? '9'))[0];
-    out.set(fam, clean ? p : (own ?? oldest).name);
+    out.set(fam, clean ? p : (own ?? bs[0]).name);
   }
   return out;
 }
