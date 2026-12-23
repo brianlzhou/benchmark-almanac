@@ -67,6 +67,25 @@ test('Rapidata preserves published ties, negative Elo, distinct bounds and separ
   assert.deepEqual(read(f).rows, rows);
 });
 
+test('Rapidata requires review when a returning participant switches from token prices to sample prices', () => {
+  const f = fixture();
+  const earlier = read(f).rows[1];
+  const quote = f.items[1].cost!;
+  const tokenPrice = { ...quote };
+  quote.unit = 'UsdPerSample';
+  quote.amountUsd = 0.026424670120481927;
+  assert.throws(() => read(f), /previous price unit/);
+
+  f.spec.previous[1] = ['Second', 'Lab'];
+  const current = read(f).rows[1];
+  assert.equal(current.metrics?.pricePerSample, quote.amountUsd);
+  assert.equal(current.metrics?.pricePerMtok, undefined);
+  assert.equal(earlier.metrics?.pricePerMtok, tokenPrice.amountUsd);
+  assert.equal(earlier.metrics?.pricePerSample, undefined);
+  f.items[1].cost = tokenPrice;
+  assert.throws(() => read(f), /previous price unit/);
+});
+
 test('Physics v1 requires the independent refit without footage and discards disputed ranks', () => {
   const f = fixture(true);
   const { rows } = read(f);

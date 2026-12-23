@@ -23,8 +23,9 @@ test('Game Autoresearch keeps per-recipe spending separate from failed trials an
 function fixture(): Performance {
   const reference = Array.from({ length: 10 }, (_, i) => 'Reference ' + i);
   const extra = 'GPT-6.3 Astra';
+  const additions = ['Claude Opus 5.6', 'Gemini Helium', 'DeepSeek V4.1 Flash 1214', 'Tencent Hy4', 'DeepSeek V4 Pro'];
   const values = (base: number, next = base) =>
-    Object.fromEntries([...reference.map(n => [n, base]), [extra, next]]);
+    Object.fromEntries([...reference, ...additions, extra].map(n => [n, n === extra ? next : base]));
   return {
     reference, offset: 0, empty: values(0), starter: values(1, 32),
     pokemon: values(50), generals: values(0), hex: values(0),
@@ -35,7 +36,7 @@ function fixture(): Performance {
 
 test('Game Autoresearch uses five multipliers and one geometric standard error', () => {
   const rows = rankTraining(fixture());
-  assert.equal(rows.length, 11);
+  assert.equal(rows.length, 16);
   const [best] = rows;
   assert.equal(best.score, 2);
   assert.ok(Math.abs(best.low! - 1) < 1e-12 && Math.abs(best.high! - 4) < 1e-12);
@@ -62,4 +63,23 @@ test('Game Autoresearch holds scoring changes and missing or corrupt measurement
     assert.throws(() => rankTraining(data), /Review Game Autoresearch/);
   }
   assert.throws(() => readTraining(['different formula', 'curve']), /scoring rules/);
+});
+
+test('Game Autoresearch preserves the ten-model reference when the tournament expands', () => {
+  const d = fixture();
+  const model = 'DeepSeek V4.1 Flash 1214';
+  d.generals[model] = 140;
+  const rows = rankTraining(d);
+  assert.equal(rows.find(r => r.model === model)?.metrics?.generals, 2);
+  for (const ref of d.reference) assert.equal(rows.find(r => r.model === ref)?.score, 1);
+  assert.equal(rows.find(r => r.model === 'GPT-6.3 Astra')?.score, 2);
+  const mixed = fixture();
+  mixed.anchors.generals_mean_elo = 1071.97;
+  assert.throws(() => rankTraining(mixed), /reference means/);
+  for (const field of ['empty', 'starter', 'pokemon', 'generals', 'hex'] as const) {
+    const x = fixture();
+    delete x[field][model];
+    x[field]['Replacement'] = 1;
+    assert.throws(() => rankTraining(x), /Review Game Autoresearch/);
+  }
 });

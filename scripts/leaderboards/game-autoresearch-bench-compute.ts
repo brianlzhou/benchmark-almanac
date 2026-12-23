@@ -30,9 +30,12 @@ export function rankTraining(data: Performance): LeaderboardRow[] {
   const { empty, starter, pokemon, generals, hex, offset, reference, anchors, slopes } = data;
   const models = Object.keys(starter);
   const fields = [empty, starter, pokemon, generals, hex];
-  check(reference.length === 10 && new Set(reference).size === 10 && !reference.includes('GPT-6.3 Astra') &&
-    [...reference, 'GPT-6.3 Astra'].every(model => models.includes(model)), 'reviewed participants');
-  check(models.length === 11 && fields.every(scores => models.every(model => Number.isFinite(scores[model]))),
+  // The December 23 refit keeps ten reference models and adds five complete entries after Astra.
+  const reviewed = [...reference, 'GPT-6.3 Astra', 'Claude Opus 5.6', 'Gemini Helium',
+    'DeepSeek V4.1 Flash 1214', 'Tencent Hy4', 'DeepSeek V4 Pro'];
+  check(reference.length === 10 && new Set(reviewed).size === 16 &&
+    reviewed.every(model => models.includes(model)), 'reviewed participants');
+  check(models.length === 16 && fields.every(scores => models.every(model => Number.isFinite(scores[model]))),
     'every ranked model must have all five tasks');
   check(Number.isFinite(offset) && models.every(model => starter[model] > 0 && pokemon[model] > 0 &&
     pokemon[model] < 100 && empty[model] < 568.43 + offset), 'raw values');
@@ -110,7 +113,7 @@ export function recipeRow(r: Trial, starterHours: (elo: number) => number, resol
 function budgetTables(cells: Trial[], starterHours: (elo: number) => number, resolve: (s: string) => string | undefined, retrieved: string): MeasureTable[] {
   const valid: MeasureRow[] = [], failed: MeasureRow[] = [];
   for (const r of cells) (r.broken ? failed : valid).push(recipeRow(r, starterHours, resolve));
-  check(valid.length === 42 && failed.length === 4, 'completed and failed recipes');
+  check(valid.length === 47 && failed.length === 4, 'completed and failed recipes');
   const source = base + 'budget.json';
   const costs: MeasureColumn[] = [
     { name: 'Budget', definition: 'Published research GPU budget.', kind: 'stat', unit: 'USD', better: null },
@@ -120,7 +123,7 @@ function budgetTables(cells: Trial[], starterHours: (elo: number) => number, res
   return [{
     key: 'polytopia-budgets', title: 'Polytopia · training by research budget', source,
     locator: 'recipes and fill, one-hour multiplier and eight-hour final.', retrieved,
-    condition: 'The authors record 42 completed recipes across the original budget experiment and four additions. Training multipliers compare a recipe with the unmodified starter.',
+    condition: 'The authors record 47 completed recipes across the original budget experiment and nine additions. Training multipliers compare a recipe with the unmodified starter.',
     note: 'The original experiment includes recipes without a research phase. The headline excludes these zero-shot recipes.',
     columns: [...costs,
       { name: '1 h', definition: 'Starter training time divided by one hour.', kind: 'score', unit: '×', better: 'higher' },
@@ -145,18 +148,20 @@ export function readTraining(files: string[]) {
   const [figure, curve, raw, budget, poly, tournament, hex] = files;
   // These two files define the estimators and the required task set. Read literals only.
   const hash = (s: string) => createHash('sha256').update(s).digest('hex');
-  check(hash(figure) === '52f6986ffed3fa3ea4f9a1490e9ad2fbdd2c3b616d623db1eed944e0d6423bf7' &&
-    hash(curve) === '3017ef4e81125f9d9ce4d716279e0dc868c074456d2e717f5c8d0c34bb7a82bf', 'scoring rules');
+  check(hash(figure) === '6f51ea3b2d8fb2ff2dbf76faae1859d177716ed80f6a0fce657f0fe6fe8f0128' &&
+    hash(curve) === 'b692246a190d171f7cf113c385d7e313f63efbdd1206ad5c169c5f46316f5ef0', 'scoring rules');
   const { models, refs } = JSON.parse(poly) as { models: { label: string; final: { elo: number } }[]; refs: Values };
   const tasks = (JSON.parse(raw) as { tasks: { id: string; scores: Values }[] }).tasks.filter(t => t.id === 'poke');
   const generals = (JSON.parse(tournament) as { rows: { model: string; elo: number }[] }).rows;
   const panel = (JSON.parse(hex) as { models: { model: string; elo: number }[] }).models;
-  check(tasks.length === 1 && models.length === 21 && generals.length === 21 && panel.length === 11 &&
-    Object.keys(tasks[0].scores).length === 20, 'task population');
+  check(tasks.length === 1 && models.length === 24 && generals.length === 24 && panel.length === 16 &&
+    Object.keys(tasks[0].scores).length === 23, 'task population');
+  check(models.every(r => generals.some(g => g.model === r.label) &&
+    (r.label === 'Meta Muse Wonder' || Number.isFinite(tasks[0].scores[r.label]))), 'tournament and task participants');
   const b = JSON.parse(budget) as { starter: unknown[]; recipes: Trial[]; fill: Trial[] };
   const cells = [...b.recipes, ...b.fill];
-  check(b.starter.length === 59 && b.recipes.length === 42 && b.fill.length === 4 &&
-    new Set(cells.map(r => JSON.stringify([r.model, r.cell]))).size === 46, 'research budgets');
+  check(b.starter.length === 59 && b.recipes.length === 42 && b.fill.length === 9 &&
+    new Set(cells.map(r => JSON.stringify([r.model, r.cell]))).size === 51, 'research budgets');
   const { scores, starterHours } = recipeScores(figure, curve, budget);
   const rows = rankTraining({
     empty: unique(models.map(r => [r.label, r.final.elo]), 'Polytopia'),
@@ -181,7 +186,7 @@ const board: Leaderboard = {
   feed: base + 'TopScore.tsx',
   terms: 'Game Autoresearch Bench publishes the scoring rules and aggregate chart data under the MIT license.',
   reference: ['Terminus-2'],
-  headline: 'Geometric mean of five training-compute multipliers against ten reference models. Whiskers show one geometric standard error across tasks. Forecasting is separate.',
+  headline: 'Geometric mean of five training-compute multipliers against ten reference models. Generals uses the 24-network tournament. Whiskers show one geometric standard error across tasks. Forecasting is separate.',
   parts: tasks,
   stats: {
     emptyElo: { name: 'Polytopia empty file, Elo', unit: 'elo', better: 'higher' },
