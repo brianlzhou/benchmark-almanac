@@ -1021,6 +1021,40 @@ function revisedKagglePosts(prev: Snapshot, cur: Snapshot, id: string, added: st
   return earlier === target.before;
 }
 
+// The December 22 publications replaced a single Next.js release with a
+// two-release comparison and revised all nine SLE scores. Their earlier
+// results remain in dated tables. Only these complete transitions qualify.
+function decemberRevision(prev: Snapshot, cur: Snapshot, id: string, added: string[]) {
+  if (added.length !== 9 || cur.perBoard.get(id) !== 9 || !sameSource(prev.boards[id], cur.boards[id])) return false;
+  const { url, feed } = cur.boards[id];
+  const accepted = (k: string) => added.includes(k) && !!cur.entries.get(k);
+  if (id === 'nextjs-full-app-evals' && url === 'https://nextjs.org/evals' && feed === url + '.md' &&
+      prev.perBoard.get(id) === 13) {
+    const common = [
+      ['claude-fable-5-2', 'Claude Code'], ['claude-haiku-5-5', 'Claude Code'],
+      ['gpt-6-3-astra', 'Codex'], ['gpt-6-2-sol', 'Codex'], ['gpt-6-luna', 'Codex'],
+      ['gemini-4-neon', 'Pi'], ['deepseek-v4-1-flash', 'Pi'],
+    ];
+    const old = [...common, ['claude-opus-5-5', 'Claude Code'], ['claude-sonnet-5-5', 'Claude Code'],
+      ['gpt-6-2-astra', 'Codex'], ['grok-4-7', 'Pi'], ['kimi-k3', 'Pi'], ['glm-5-3-flash', 'Pi']];
+    const current = [...common, ['claude-opus-5-6', 'Claude Code'], ['claude-sonnet-5-6', 'Claude Code']];
+    return old.every(([model, h]) => prev.entries.get(rowKey(id, model, 'Next.js 16.5.1', h))) &&
+      current.every(([model, h]) => accepted(rowKey(id, model, 'Next.js 16.5.1 and 16.5.3', h)));
+  }
+  if (id === 'sciences-last-exam' && url === 'https://sciences-last-exam.org/leaderboard' &&
+      feed === url + ' (current assets/data.*.js, leaderboard.results.all)' && prev.perBoard.get(id) === 9) {
+    return ['gpt-6-1-sol', 'claude-opus-5', 'gemini-4-argon', 'deepseek-v4-1-flash', 'qwen-3-8-max',
+      'glm-5-3-flash', 'kimi-k3-1-pro', 'minimax-m3', 'mimo-v2-6-pro'].every(model => {
+      const effort = ['gemini-4-argon', 'qwen-3-8-max'].includes(model) ? 'default' : 'high';
+      const agent = ['gemini-4-argon', 'gpt-6-1-sol'].includes(model) ? 'Codex' : 'Claude Code';
+      const harness = agent + '; DiscoveryRSI for Hypothesis Discovery';
+      return prev.entries.get(rowKey(id, model, effort, harness)) &&
+        accepted(rowKey(id, model, effort + ' · Dec 22 revision', harness));
+    });
+  }
+  return false;
+}
+
 /**
  * The rows new in `cur` against `prev`, as posts we can date: on a board we already read, for a model already in the
  * catalog, and not part of a board-wide change of keys. Also returns the boards read for the first time.
@@ -1049,7 +1083,8 @@ export function newPosts(prev: Snapshot, cur: Snapshot, known: Pick<Set<string>,
   for (const [b, ks] of byBoard) {
     const before = prev.perBoard.get(b) ?? 0;
     if (ks.length >= MASS && ks.length > before / 2 &&
-        !(b === 'procurement-bench-v1' && procurementExpansion(prev, cur, ks)) && !revisedKagglePosts(prev, cur, b, ks)) mass.push(`${b} (${ks.length} of ${before})`);
+        !(b === 'procurement-bench-v1' && procurementExpansion(prev, cur, ks)) &&
+        !revisedKagglePosts(prev, cur, b, ks) && !decemberRevision(prev, cur, b, ks)) mass.push(`${b} (${ks.length} of ${before})`);
     else rows.push(...ks);
   }
   return { rows, boards, mass };

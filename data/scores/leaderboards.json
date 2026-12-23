@@ -557953,9 +557953,9 @@
       "url": "https://nextjs.org/evals",
       "feed": "https://nextjs.org/evals.md",
       "terms": "Vercel publishes the aggregate figures and their definitions at https://nextjs.org/evals.md. The full-application tasks are private.",
-      "headline": "First-attempt pass rate with 95% Wilson intervals. Usage, cost and time average all trials. Tokens include cached input. Time excludes setup and grading.",
-      "retrieved": "2026-12-22",
-      "rows": 13,
+      "headline": "Vercel uses these trials to improve Next.js. Nine systems attempted the common tasks on 16.5.1 and 16.5.3. Pass rates use 95% Wilson intervals. The earlier table covers 16.5.1 alone.",
+      "retrieved": "2026-12-23",
+      "rows": 9,
       "unmatched": [],
       "chart": {
         "title": "Pass rate vs. cost",
@@ -557984,10 +557984,6 @@
           "unit": "seconds",
           "better": "lower"
         }
-      },
-      "failed": {
-        "date": "2026-12-23",
-        "error": "Next.js full-app method or columns changed"
       }
     },
     "nexus": {
@@ -717885,16 +717881,17 @@
     "sciences-last-exam": {
       "url": "https://sciences-last-exam.org/leaderboard",
       "feed": "https://sciences-last-exam.org/leaderboard (current assets/data.*.js, leaderboard.results.all)",
-      "terms": "SLE publishes the public leaderboard and Apache-2.0 evaluation code; its contributor terms do not grant redistribution rights to submitted research materials.",
-      "retrieved": "2026-12-22",
+      "terms": "SLE publishes the public leaderboard and Apache-2.0 evaluation code. Its contributor terms do not grant redistribution rights to submitted research materials.",
+      "headline": "The December 22 composite gives six assessments equal weight. Cost and time cover 107 tasks across four assessments. Two December 23 tables report different model versions separately.",
+      "retrieved": "2026-12-23",
       "rows": 9,
       "unmatched": [],
       "chart": {
-        "title": "Capability vs. cost",
+        "title": "Composite score vs. cost for 107 tasks",
         "x": {
-          "key": "cost",
-          "label": "Cost per task",
-          "unit": "$",
+          "key": "totalCost107",
+          "label": "Total cost for 107 tasks",
+          "unit": "USD",
           "better": "lower"
         },
         "y": {
@@ -717903,7 +717900,7 @@
           "unit": "score",
           "better": "higher"
         },
-        "note": "SLE averages cost across four capabilities while its composite equally weights six assessments."
+        "note": "The cost excludes Hypothesis Discovery and End-to-end research. The composite includes both."
       },
       "parts": {
         "e2e": {
@@ -717911,6 +717908,7 @@
           "group": "Task type"
         },
         "hd": {
+          "unit": "%",
           "name": "Hypothesis discovery",
           "group": "Task type"
         },
@@ -717919,28 +717917,36 @@
           "group": "Task type"
         },
         "sc": {
+          "unit": "%",
           "name": "Scientific computing",
           "group": "Task type"
         },
         "so": {
+          "unit": "%",
           "name": "Scientific software operation",
           "group": "Task type"
         },
         "eo": {
+          "unit": "%",
           "name": "Experiment observation",
           "group": "Task type"
         }
       },
       "stats": {
-        "latency": {
-          "name": "Time per task",
+        "totalCost107": {
+          "name": "Total cost for 107 tasks",
+          "unit": "usd",
+          "better": "lower"
+        },
+        "totalTime107": {
+          "name": "Total time for 107 tasks",
           "unit": "seconds",
           "better": "lower"
+        },
+        "totalTokens": {
+          "name": "Reported token total",
+          "unit": "tokens"
         }
-      },
-      "failed": {
-        "date": "2026-12-23",
-        "error": "SLE leaderboard data missing"
       }
     },
     "sciencevision": {
