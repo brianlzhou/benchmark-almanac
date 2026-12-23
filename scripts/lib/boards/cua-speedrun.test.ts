@@ -24,7 +24,7 @@ function page(rows = [run(1)], index = 0) {
   const tabs = sets.map(([id, label], i) => '<a class="dataset-tab" href="dataset-' + id + '.html" ' +
     (i === index ? 'aria-current="true"' : '') + '><span>' + label + '</span></a>');
   const tr = rows.map(r => '<tr data-entry-id="' + r.entry_id + '" data-model="' + r.model + '" data-effort="' + r.effort +
-    '" data-model-type="closed" data-performance="' + r.performance + '" data-time="13.4" data-cost="' + (r.cost_usd ?? '') + '">' +
+    '" data-model-type="' + r.model_type + '" data-performance="' + r.performance + '" data-time="13.4" data-cost="' + (r.cost_usd ?? '') + '">' +
     '<td><b>' + r.series + '</b></td><td><span class="effort-chip">' + r.effort + '</span></td>' +
     '<td class="num performance-cell">67.23%</td><td class="num time-cell">13.4s</td><td class="num cost-cell">' +
     (r.cost_usd === null ? '—' : '$0.0267') + '</td></tr>');
@@ -69,6 +69,30 @@ test('cua-speedrun keeps the main track, action limits and three other task sets
   assert.throws(() => speedrunResults(overlap, resolve, '2026-12-21', { rows: [] }), /repeated run/);
   pages[0] = page([...baseline.slice(1), ...extra]);
   assert.throws(() => speedrunResults(pages, resolve, '2026-12-21', { rows: [] }), /coverage/);
+});
+
+test('cua-speedrun preserves the FlashCUA harness, low effort and missing usage', () => {
+  const flash = [
+    [190, 'Qwen4-35B-A3B', 'flashcua-qwen4-35b-a3b-low'],
+    [191, 'Meta Muse Glimmer 30B', 'flashcua-muse-glimmer-30b-low'],
+    [192, 'DeepSeek-V4.1-Flash-1214', 'flashcua-deepseek-v4.1-flash-1214-low'],
+  ] as const;
+  const entries = flash.map(([id, name, run_id]) => {
+    const r = run(id, name, 'FlashCUA');
+    return { ...r, run_id, model_type: 'open', model_metadata: { ...r.model_metadata, model_type: 'open' },
+      effort: 'low', cost_usd: null, cost_label: 'Usage not logged' };
+  });
+  const main = Array.from({ length: 72 }, (_, i) => run(i + 1));
+  const extra = [73, 74, 75, 76].map(i => run(i, 'Kimi K3', 'Single tool call', true));
+  const pages = [page([...main, ...entries, ...extra]), ...[28, 4, 4].map((n, i) =>
+    page(Array.from({ length: n }, (_, j) => run(100 * (i + 1) + j, 'B', 'Codex')), i + 1))];
+  const { rows } = speedrunResults(pages, s => s, '2026-12-23', { rows: [] });
+  assert.deepEqual(rows.slice(-3).map(r => [r.model, r.harness, r.setting, r.cost, r.open]),
+    flash.map(([, name]) => [name, 'FlashCUA', 'low', undefined, true]));
+  for (const patch of [{ run_id: 'different' }, { entry_id: 193 }, { effort: 'high' }, { variant: 'Direct API' }]) {
+    assert.throws(() => speedrunPage(page([{ ...entries[0], ...patch }]), 0), /FlashCUA/);
+  }
+  assert.throws(() => speedrunPage(page(entries, 1), 1), /FlashCUA/);
 });
 
 test('cua-speedrun rejects shifted task sets, duplicate entries and inconsistent chart or table values', () => {

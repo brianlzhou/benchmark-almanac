@@ -17,6 +17,12 @@ export function examNotes(m: CaisModel, key: Exam) {
   const note = m.scoreNotes?.[key] ?? '';
   if (m.scoreNotes != null && (typeof m.scoreNotes !== 'object' || Array.isArray(m.scoreNotes))) throw new Error('Invalid CAIS notes for ' + m.id);
   if (typeof note !== 'string') throw new Error('Invalid CAIS note for ' + m.id);
+  if (key === 'hle_diamond' && m.id === 'claude-opus-5-6-high') {
+    if (m.name !== 'Opus 5.6' ||
+        note !== 'Claude Opus 5.6 refuses ~7% of HLE-Diamond. Refused questions fall back to Opus 5.5 or Opus 5.')
+      throw new Error('Review CAIS note for ' + m.id);
+    return { refusal: 7, alternatives: [], opusFallback: true };
+  }
   const [description, other, ...rest] = note.split('<b>Other Configs:</b><br>');
   const text = description.replace(/(?:<br>)+$/, '').trim();
   const fallback = text.match(/^Claude (Fable [\d.]+) refuses ~([\d.]+)% of (the HLE dataset|HLE-Diamond)\. Refused questions fall back to Opus-5\.$/);
@@ -32,7 +38,7 @@ export function examNotes(m: CaisModel, key: Exam) {
     if (!hit || hit[1] !== base || hit[1] + '-' + hit[2] === m.id) throw new Error('Review CAIS setting for ' + m.id);
     return { setting: hit[1] + '-' + hit[2], value: percent(Number(hit[3]), m.id) };
   });
-  return { refusal: fallback ? percent(Number(fallback[2]), m.id) : undefined, alternatives };
+  return { refusal: fallback ? percent(Number(fallback[2]), m.id) : undefined, alternatives, opusFallback: false };
 }
 
 /** Read the dashboard fields directly, before rounding or averaging its indexes. */
@@ -60,6 +66,7 @@ export function caisExamTables(models: CaisModel[], resolve: Resolve, retrieved:
       columns: [accuracy], rows: [] };
     const seen = new Set<string>();
     const refusals: string[] = [];
+    let opusNote = '';
     for (const m of models) {
       const score = m.scores[key];
       if (score == null) {
@@ -69,12 +76,14 @@ export function caisExamTables(models: CaisModel[], resolve: Resolve, retrieved:
       if (!m.name?.trim() || !m.id?.trim() || seen.has(m.id) ||
           (m.isTextOnlyModel != null && typeof m.isTextOnlyModel !== 'boolean')) throw new Error('Check CAIS identity ' + m.id);
       seen.add(m.id);
-      const { refusal, alternatives } = examNotes(m, key);
+      const { refusal, alternatives, opusFallback } = examNotes(m, key);
       const unknownFallback = key === 'hle_diamond' && m.id === 'claude-fable-5-high' && refusal === undefined;
       const model = refusal === undefined && !unknownFallback ? resolve(m.name) : undefined;
       const link = model ? { model } : {};
-      const label = unknownFallback ? m.name + ' (fallback unspecified)' : refusal === undefined ? m.name : m.name + ' + Opus 5';
-      if (refusal !== undefined) refusals.push(m.name + ' (' + refusal + '%)');
+      const label = unknownFallback ? m.name + ' (fallback unspecified)' : refusal === undefined ? m.name :
+        m.name + (opusFallback ? ' (fallback to Opus 5.5 or Opus 5)' : ' + Opus 5');
+      if (opusFallback) opusNote = ' CAIS reports that Opus 5.6 refused about 7% of HLE-Diamond. Opus 5.5 or Opus 5 answered those questions.';
+      else if (refusal !== undefined) refusals.push(m.name + ' (' + refusal + '%)');
       const text = m.isTextOnlyModel === true ? ' · text-only model' : m.isTextOnlyModel === false ? ' · CAIS text-only flag off' : '';
       const values: (number | null)[] = [percent(score, m.id)];
       const error = m.scores.hle_calibration_error;
@@ -89,6 +98,7 @@ export function caisExamTables(models: CaisModel[], resolve: Resolve, retrieved:
     if (primary.rows.length < (full ? 76 : 70) || (full && (other.rows.length < 4 ||
         primary.rows.filter((r) => r.values[1] !== null).length < 71))) throw new Error('Incomplete CAIS exam data for ' + key);
     if (refusals.length) primary.note += ' Opus 5 answered questions that Fable refused. CAIS gives approximate refusal rates for ' + refusals.sort().join(', ') + '.';
+    if (opusNote) primary.note += opusNote;
     primary.rows.sort((a, b) => b.values[0]! - a.values[0]!);
     tables[name] = other.rows.length ? [primary, other] : [primary];
   }
