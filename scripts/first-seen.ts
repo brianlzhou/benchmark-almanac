@@ -70,6 +70,7 @@ function keysOf(s: Scores) {
   const arenaRows: BoardRow[] = [];
   const speechRows: BoardRow[] = [];
   const robotRows: BoardRow[] = [];
+  const medBenchRows = new Map<string, BoardRow>();
   const xtdRows = new Map<string, BoardRow>();
   const perBoard = new Map<string, number>();
   // A historical table has its own publication date. Keep it out of the live
@@ -86,6 +87,7 @@ function keysOf(s: Scores) {
     if (arenaBoards.has(r[0]) && entry === r[1]) arenaRows.push(r);
     if (r[0] === 'hf-speech-bench') speechRows.push(r);
     if (r[0] === 'robomme' && entry.startsWith('~')) robotRows.push(r);
+    if (r[0] === 'medbench-opencompass' || r[0] === 'medbench-opencompass-v5-llm') medBenchRows.set(k, r);
     if (r[0] === xtd) xtdRows.set(k, r);
     if (info.models) blends.set(k, r);
     entries.set(k, entries.has(k) ? null : facts);
@@ -96,7 +98,7 @@ function keysOf(s: Scores) {
     const b = k.slice(0, k.indexOf('\t'));
     perBoard.set(b, (perBoard.get(b) ?? 0) + 1);
   }
-  return { entries, blends, annotated, researchRows, webDevRows, arenaRows, speechRows, robotRows, xtdRows, perBoard, boards: s.boards };
+  return { entries, blends, annotated, researchRows, webDevRows, arenaRows, speechRows, robotRows, xtdRows, medBenchRows, perBoard, boards: s.boards };
 }
 
 export function snapshot(scores: Scores, models: CatalogModel[], aliases: BoardAliases = {}) {
@@ -850,6 +852,38 @@ function sameBlend(prev: Snapshot, cur: Snapshot, old: string, key: string) {
   return !!models && isDeepStrictEqual({ ...info, models, ...(a[5] ? { run: a[5] } : {}) }, b[9]);
 }
 
+// The generic reader initially stored the v5 public LLM roster under the 1.0 ID.
+// Carry only unchanged, unlisted runs to the dedicated period board. The 2024
+// self-tests and the 5.0 paper's CCR scores are independent observations.
+function medBenchMoves(prev: Snapshot, cur: Snapshot, moved: Map<string, string>) {
+  const legacy = 'medbench-opencompass', period = legacy + '-v5-llm';
+  const host = 'https://medbench.opencompass.org.cn', api = host + '/api/v1/base/evaluation/';
+  if (prev.boards[period] || prev.boards[legacy]?.url !== host + '/leaderboard' ||
+      prev.boards[legacy].feed !== api + 'period/list?genre=1 -> ' + api + 'list/<version>' ||
+      cur.boards[period]?.url !== host + '/leaderboard' ||
+      cur.boards[period].feed !== api + 'list/v5 (periodId=7, evaluationType=1, genre=1)' ||
+      cur.boards[legacy]?.url !== host + '/leaderboard' ||
+      cur.boards[legacy].feed !== api + 'list/v1 (periodId=1, evaluationType=2, genre=1)') return;
+  for (const [old, a] of prev.medBenchRows) {
+    const [id, entry] = old.split('\t');
+    if (id !== legacy || !entry.startsWith('~') || a[2] !== null || a[3] !== null ||
+        !prev.entries.get(old) || cur.entries.has(old)) continue;
+    const key = rowKey(period, entry, null, null);
+    const b = cur.medBenchRows.get(key);
+    if (!b || !cur.entries.get(key) || prev.entries.has(key) ||
+        !isDeepStrictEqual(a.slice(1, 8), b.slice(1, 8)) || typeof a[5] !== 'string') continue;
+    const before = a[8] as Record<string, number> | undefined;
+    const after = b[8] as Record<string, number> | undefined;
+    const info = b[9] as Info | undefined;
+    if (!before || !after || !info || info.run !== a[5] || Object.keys(before).length !== 5 ||
+        !['medKnowledge', 'medLangGen', 'medComplexInfer', 'medSee', 'medSafetyEthics']
+          .every(k => Number.isFinite(before[k]) && before[k] === after[k])) continue;
+    const { run, reportedRelease, ...rest } = info;
+    if (!isDeepStrictEqual(a[9], rest)) continue;
+    moved.set(key, old);
+  }
+}
+
 /** A score can change on a rolling leaderboard. Use the source, run and model identity, never the score. */
 function rematches(prev: Snapshot, cur: Snapshot) {
   const moved = new Map<string, string>();
@@ -882,6 +916,7 @@ function rematches(prev: Snapshot, cur: Snapshot) {
     moved.set(key, old);
   }
   annotationMoves(prev, cur, moved, candidates);
+  medBenchMoves(prev, cur, moved);
   return moved;
 }
 
