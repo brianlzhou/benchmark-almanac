@@ -407754,6 +407754,1642 @@
           ]
         }
       ]
+    },
+    {
+      "key": "openevals-pi-20261223",
+      "title": "OpenEvals with Pi",
+      "source": "https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard/raw/74f5321857006d05af9fe3bdb415bac20414a46e/results.json",
+      "retrieved": "2026-12-23",
+      "locator": "Local LLM Leaderboard, results.json, Pi rows",
+      "condition": "One attempt per task across 113 tasks. Missing rewards count as failures. The table preserves quantization and serving settings.",
+      "columns": [
+        {
+          "name": "Pass rate",
+          "definition": "Share of 113 tasks that pass.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Passed",
+          "definition": "Tasks passed out of 113.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Lower 95%",
+          "definition": "Lower Wilson bound on pass rate.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Upper 95%",
+          "definition": "Upper Wilson bound on pass rate.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Cost per task",
+          "definition": "Publisher estimate for model serving per task, excluding sandbox cost.",
+          "unit": "USD",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Agent time",
+          "definition": "Average elapsed agent time per trial.",
+          "unit": "minutes",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Output",
+          "definition": "Mean generated tokens per task.",
+          "unit": "tokens",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen4 FP8 (API, default, Pi)",
+          "values": [
+            46.9,
+            53,
+            38,
+            56.1,
+            0.056,
+            13.8,
+            71082
+          ],
+          "setting": "PrimeIntellect via HF router",
+          "harnessId": "pi"
+        },
+        {
+          "label": "DeepSeek-V4.1-Flash FP8 (API, default, Pi)",
+          "values": [
+            77,
+            87,
+            68.4,
+            83.8,
+            0.061,
+            10.3,
+            56978
+          ],
+          "setting": "inferact-vllm via HF Inference Providers",
+          "harnessId": "pi"
+        },
+        {
+          "label": "DeepSeek-V4.1-Flash UD-Q2_K_XL (llama.cpp, default, Pi)",
+          "values": [
+            82.3,
+            93,
+            74.2,
+            88.2,
+            2.403,
+            37.4,
+            57463
+          ],
+          "setting": "llama.cpp on H200, 4 slots per job on 2x H200",
+          "harnessId": "pi"
+        },
+        {
+          "label": "DeepSeek-V4.1-Flash UD-IQ2_XXS (llama.cpp, default, Pi)",
+          "values": [
+            77,
+            87,
+            68.4,
+            83.8,
+            1.895,
+            36.4,
+            60532
+          ],
+          "setting": "llama.cpp on H200, 4 slots per job on 2x H200",
+          "harnessId": "pi"
+        },
+        {
+          "label": "DeepSeek-V4.1-Flash UD-IQ1_S (llama.cpp, default, Pi)",
+          "values": [
+            73.5,
+            83,
+            64.6,
+            80.7,
+            1.355,
+            48.3,
+            82820
+          ],
+          "setting": "llama.cpp on RTX PRO 6000, 4 slots per job on 2x RTX PRO 6000",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 pi-adapted Q8_0 (llama.cpp, default, Pi)",
+          "values": [
+            51.3,
+            58,
+            42.2,
+            60.3,
+            0.787,
+            26.8,
+            75049
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 EXL3 2.61 bpw (TabbyAPI, default, Pi)",
+          "values": [
+            57.5,
+            65,
+            48.3,
+            66.2,
+            0.372,
+            27.4,
+            135685
+          ],
+          "setting": "TabbyAPI (ExLlamaV3) on RTX PRO 6000, 4 at a time",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Muse Glimmer 1.5 UD-Q4_K_XL (llama.cpp, default, Pi)",
+          "values": [
+            64.6,
+            73,
+            55.4,
+            72.8,
+            0.811,
+            28.6,
+            49553
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Muse Glimmer 1.5 NVFP4 (llama.cpp, default, Pi)",
+          "values": [
+            65.5,
+            74,
+            56.3,
+            73.6,
+            0.426,
+            26.6,
+            50878
+          ],
+          "setting": "llama.cpp on RTX PRO 6000, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Muse Glimmer 1.5 Q8_0 (llama.cpp, default, Pi)",
+          "values": [
+            73.5,
+            83,
+            64.6,
+            80.7,
+            1.102,
+            32.4,
+            48354
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "NemoChonk-Nano-95B-A7B UD-Q8_K_XL (llama.cpp, default, Pi)",
+          "values": [
+            53.1,
+            60,
+            43.9,
+            62,
+            3.146,
+            138.7,
+            342451
+          ],
+          "setting": "llama.cpp b13464 on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "NemoChonk-Nano-95B-A7B UD-Q4_K_XL (llama.cpp, default, Pi)",
+          "values": [
+            59.3,
+            67,
+            50.1,
+            67.9,
+            3.157,
+            134.7,
+            351825
+          ],
+          "setting": "llama.cpp b13464 on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen3.8-Flash-Next UD-Q4_K_XL (llama.cpp, default, Pi)",
+          "values": [
+            54.9,
+            62,
+            45.7,
+            63.7,
+            1.263,
+            46.5,
+            86653
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 FP8 (API, xhigh, Pi)",
+          "values": [
+            54.9,
+            62,
+            45.7,
+            63.7,
+            0.058,
+            12.3,
+            75220
+          ],
+          "setting": "PrimeIntellect via HF router",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 ThinkingCap FP8 (vLLM, xhigh, Pi)",
+          "values": [
+            51.3,
+            58,
+            42.2,
+            60.3,
+            0.476,
+            21.7,
+            77123
+          ],
+          "setting": "vLLM on H200, 16 at a time",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 EXL3 4.04 bpw (TabbyAPI, default, Pi)",
+          "values": [
+            54,
+            61,
+            44.8,
+            62.9,
+            0.46,
+            27.7,
+            118170
+          ],
+          "setting": "TabbyAPI (ExLlamaV3) on RTX PRO 6000, 4 at a time",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 ThinkingCap Q4_K_M (llama.cpp, default, Pi)",
+          "values": [
+            49.6,
+            56,
+            40.5,
+            58.6,
+            0.825,
+            30.1,
+            71928
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 ThinkingCap Q8_0 (llama.cpp, default, Pi)",
+          "values": [
+            51.3,
+            58,
+            42.2,
+            60.3,
+            1.001,
+            29.4,
+            72637
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Inkling 2 Mini FP4 (API, default, Pi)",
+          "values": [
+            43.4,
+            49,
+            34.6,
+            52.6,
+            0.393,
+            34.4,
+            198204
+          ],
+          "setting": "PrimeIntellect via HF router",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 GSQ-RCO Q4_K_S (llama.cpp, default, Pi)",
+          "values": [
+            55.8,
+            63,
+            46.6,
+            64.6,
+            0.535,
+            32.6,
+            84448
+          ],
+          "setting": "llama.cpp on RTX PRO 6000, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 QUASAR Q4_K_XL (llama.cpp, default, Pi)",
+          "values": [
+            53.1,
+            60,
+            43.9,
+            62,
+            1.106,
+            40.4,
+            134227
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 GSQ-RCO Q3_K_XL (llama.cpp, default, Pi)",
+          "values": [
+            57.5,
+            65,
+            48.3,
+            66.2,
+            0.419,
+            27.6,
+            75262
+          ],
+          "setting": "llama.cpp on RTX PRO 6000, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 UD-Q4_K_XL (llama.cpp, default, Pi)",
+          "values": [
+            54.9,
+            62,
+            45.7,
+            63.7,
+            1.16,
+            38.2,
+            113551
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 GSQ-RCO IQ3_XXS (llama.cpp, default, Pi)",
+          "values": [
+            56.6,
+            64,
+            47.4,
+            65.4,
+            1.068,
+            40.5,
+            113187
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 GSQ-RCO Q3_K_XXS (llama.cpp, default, Pi)",
+          "values": [
+            45.1,
+            51,
+            36.3,
+            54.3,
+            0.538,
+            30.2,
+            95898
+          ],
+          "setting": "llama.cpp on RTX PRO 6000, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 NVFP4 (vLLM, default, Pi)",
+          "values": [
+            52.2,
+            59,
+            43.1,
+            61.2,
+            0.394,
+            24.4,
+            116886
+          ],
+          "setting": "vLLM on RTX PRO 6000, 4 at a time",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 QUASAR Q4_K_M (llama.cpp, default, Pi)",
+          "values": [
+            49.6,
+            56,
+            40.5,
+            58.6,
+            1.041,
+            31.5,
+            94566
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 Swift FP8 (vLLM, xhigh, Pi)",
+          "values": [
+            50.4,
+            57,
+            41.4,
+            59.5,
+            0.551,
+            18.9,
+            66336
+          ],
+          "setting": "vLLM on H200, 16 at a time",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 Q8_0 (llama.cpp, default, Pi)",
+          "values": [
+            59.3,
+            67,
+            50.1,
+            67.9,
+            1.352,
+            37.3,
+            104091
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 GSQ-RCO Q2_K_XL (llama.cpp, default, Pi)",
+          "values": [
+            54,
+            61,
+            44.8,
+            62.9,
+            1.249,
+            37.5,
+            104869
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 GSQ-RCO Q3_K (llama.cpp, default, Pi)",
+          "values": [
+            46,
+            52,
+            37.1,
+            55.2,
+            0.596,
+            39.2,
+            109566
+          ],
+          "setting": "llama.cpp on RTX PRO 6000, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 UD-Q2_K_XL (llama.cpp, default, Pi)",
+          "values": [
+            49.6,
+            56,
+            40.5,
+            58.6,
+            1.034,
+            39.6,
+            103318
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 Swift Q4_K_XL (llama.cpp, default, Pi)",
+          "values": [
+            43.4,
+            49,
+            34.6,
+            52.6,
+            0.731,
+            24.7,
+            57231
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 GSQ-RCO IQ2_S (llama.cpp, default, Pi)",
+          "values": [
+            47.8,
+            54,
+            38.8,
+            56.9,
+            1.256,
+            36.8,
+            105063
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 QUASAR Q8_0 (llama.cpp, default, Pi)",
+          "values": [
+            55.8,
+            63,
+            46.6,
+            64.6,
+            1.09,
+            34.9,
+            107223
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 Unbound Q4_K_M (llama.cpp, default, Pi)",
+          "values": [
+            38.1,
+            43,
+            29.6,
+            47.3,
+            0.667,
+            23.3,
+            53329
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 QUASAR IQ3_S (llama.cpp, default, Pi)",
+          "values": [
+            52.2,
+            59,
+            43.1,
+            61.2,
+            1.315,
+            49,
+            129233
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 Abliterated UD-Q4_K_XL (llama.cpp, default, Pi)",
+          "values": [
+            54,
+            61,
+            44.8,
+            62.9,
+            1.349,
+            39.5,
+            83171
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 GSQ-RCO IQ3_S (llama.cpp, default, Pi)",
+          "values": [
+            52.2,
+            59,
+            43.1,
+            61.2,
+            1.131,
+            31.7,
+            93966
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen3.8-Flash-Next UD-IQ1_S (llama.cpp, default, Pi)",
+          "values": [
+            47.8,
+            54,
+            38.8,
+            56.9,
+            1.724,
+            57.7,
+            111805
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen3.8-Flash-Next UD-Q2_K_XL (llama.cpp, default, Pi)",
+          "values": [
+            58.4,
+            66,
+            49.2,
+            67.1,
+            1.252,
+            42.6,
+            85024
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 UD-IQ1_S (llama.cpp, default, Pi)",
+          "values": [
+            29.2,
+            33,
+            21.6,
+            38.2,
+            1.306,
+            52.5,
+            130786
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen3.8-27B super-adapter Q4_K_M (llama.cpp, default, Pi)",
+          "values": [
+            30.1,
+            34,
+            22.4,
+            39.1,
+            1.208,
+            44.7,
+            88090
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Flint v1.1 UD-Q4_K_XL (llama.cpp, default, Pi)",
+          "values": [
+            22.1,
+            25,
+            15.5,
+            30.6,
+            1.242,
+            46,
+            101698
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 QUASAR IQ1_S (llama.cpp, default, Pi)",
+          "values": [
+            24.8,
+            28,
+            17.7,
+            33.5,
+            2.182,
+            83.4,
+            247214
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Flint v1.1 Q8_0 (llama.cpp, default, Pi)",
+          "values": [
+            15.9,
+            18,
+            10.3,
+            23.8,
+            1.259,
+            48.1,
+            103700
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Muse Glimmer 1.5 Magnitude QAD IQ3_XXS (llama.cpp, default, Pi)",
+          "values": [
+            61.9,
+            70,
+            52.7,
+            70.4,
+            0.432,
+            28.4,
+            49225
+          ],
+          "setting": "llama.cpp on RTX PRO 6000, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Flint v1.1 UD-IQ1_M (llama.cpp, default, Pi)",
+          "values": [
+            11.5,
+            13,
+            6.8,
+            18.7,
+            1.344,
+            53.4,
+            106323
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Inkling 2 Mini UD-Q4_K_XL (llama.cpp, default, Pi)",
+          "values": [
+            38.9,
+            44,
+            30.5,
+            48.2,
+            2.497,
+            99.5,
+            151843
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Inkling 2 Mini UD-Q8_K_XL (llama.cpp, default, Pi)",
+          "values": [
+            42.5,
+            48,
+            33.8,
+            51.7,
+            2.727,
+            110.1,
+            162854
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Muse Glimmer 1.5 Magnitude QAD IQ2_XXS (llama.cpp, default, Pi)",
+          "values": [
+            53.1,
+            60,
+            43.9,
+            62,
+            0.478,
+            35.7,
+            69902
+          ],
+          "setting": "llama.cpp on RTX PRO 6000, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 Abliterated UD-Q2_K_XL (llama.cpp, default, Pi)",
+          "values": [
+            57.5,
+            65,
+            48.3,
+            66.2,
+            1.214,
+            43.2,
+            124451
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Flint v1.1 UD-Q2_K_XL (llama.cpp, default, Pi)",
+          "values": [
+            12.4,
+            14,
+            7.5,
+            19.7,
+            1.631,
+            56.3,
+            108635
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Inkling 2 Mini UD-Q2_K_XL (llama.cpp, default, Pi)",
+          "values": [
+            25.7,
+            29,
+            18.5,
+            34.4,
+            2.955,
+            123.2,
+            182443
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Muse Glimmer 1.5 Uncensored Q8_0 (llama.cpp, default, Pi)",
+          "values": [
+            66.4,
+            75,
+            57.3,
+            74.4,
+            0.427,
+            26.6,
+            37703
+          ],
+          "setting": "llama.cpp on RTX PRO 6000, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Muse Glimmer 1.5 Uncensored Q4_K_M (llama.cpp, default, Pi)",
+          "values": [
+            60.2,
+            68,
+            51,
+            68.7,
+            0.317,
+            21.3,
+            36788
+          ],
+          "setting": "llama.cpp on RTX PRO 6000, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Inkling 2 Mini UD-IQ1_S (llama.cpp, default, Pi)",
+          "values": [
+            21.2,
+            24,
+            14.7,
+            29.7,
+            3.509,
+            142.8,
+            202230
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Muse Glimmer 1.5 Uncensored IQ3_S_RCO (llama.cpp, default, Pi)",
+          "values": [
+            57.5,
+            65,
+            48.3,
+            66.2,
+            0.36,
+            18.9,
+            39585
+          ],
+          "setting": "llama.cpp on RTX PRO 6000, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Muse Glimmer 1.5 Uncensored IQ2_XXS_RM (llama.cpp, default, Pi)",
+          "values": [
+            44.2,
+            50,
+            35.4,
+            53.4,
+            0.477,
+            26.9,
+            52748
+          ],
+          "setting": "llama.cpp on RTX PRO 6000, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Muse Glimmer 1.5 Uncensored IQ3_XXS (llama.cpp, default, Pi)",
+          "values": [
+            53.1,
+            60,
+            43.9,
+            62,
+            0.366,
+            18.4,
+            37220
+          ],
+          "setting": "llama.cpp on RTX PRO 6000, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Muse Glimmer 1.5 Uncensored IQ2_XXS (llama.cpp, default, Pi)",
+          "values": [
+            0,
+            0,
+            0,
+            3.3,
+            0.953,
+            71.8,
+            116769
+          ],
+          "setting": "llama.cpp on RTX PRO 6000, 4 slots",
+          "harnessId": "pi"
+        }
+      ],
+      "note": "Run labels distinguish local and API models. The publisher reports longer time limits on selected DeepSeek configurations."
+    },
+    {
+      "key": "openevals-terminus-2-20261223",
+      "title": "OpenEvals with terminus-2",
+      "source": "https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard/raw/74f5321857006d05af9fe3bdb415bac20414a46e/results.json",
+      "retrieved": "2026-12-23",
+      "locator": "Local LLM Leaderboard, results.json, terminus-2 rows",
+      "condition": "One attempt per task across 113 tasks. Missing rewards count as failures. The table preserves quantization and serving settings.",
+      "columns": [
+        {
+          "name": "Pass rate",
+          "definition": "Share of 113 tasks that pass.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Passed",
+          "definition": "Tasks passed out of 113.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Lower 95%",
+          "definition": "Lower Wilson bound on pass rate.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Upper 95%",
+          "definition": "Upper Wilson bound on pass rate.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Cost per task",
+          "definition": "Publisher estimate for model serving per task, excluding sandbox cost.",
+          "unit": "USD",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Agent time",
+          "definition": "Average elapsed agent time per trial.",
+          "unit": "minutes",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Output",
+          "definition": "Mean generated tokens per task.",
+          "unit": "tokens",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen4 FP8 (API, default)",
+          "values": [
+            54.9,
+            62,
+            45.7,
+            63.7,
+            0.225,
+            98.4,
+            438297
+          ],
+          "setting": "PrimeIntellect via HF router",
+          "harnessId": "terminus-2"
+        },
+        {
+          "label": "Qwen4 FP8 (API, xhigh)",
+          "values": [
+            54,
+            61,
+            44.8,
+            62.9,
+            0.085,
+            47.9,
+            112429
+          ],
+          "setting": "PrimeIntellect via HF router",
+          "harnessId": "terminus-2"
+        },
+        {
+          "label": "Qwen4 Q8_0 (llama.cpp, default)",
+          "values": [
+            51.3,
+            58,
+            42.2,
+            60.3,
+            3.831,
+            158,
+            492323
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "terminus-2"
+        },
+        {
+          "label": "Qwen4 UD-Q4_K_XL (llama.cpp, default)",
+          "values": [
+            53.1,
+            60,
+            43.9,
+            62,
+            4.056,
+            167.5,
+            521890
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "terminus-2"
+        },
+        {
+          "label": "Qwen4 UD-Q2_K_XL (llama.cpp, default)",
+          "values": [
+            49.6,
+            56,
+            40.5,
+            58.6,
+            3.983,
+            159.6,
+            445339
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "terminus-2"
+        },
+        {
+          "label": "Qwen4 UD-IQ1_S (llama.cpp, default)",
+          "values": [
+            17.7,
+            20,
+            11.8,
+            25.8,
+            3.452,
+            139.1,
+            244634
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "terminus-2"
+        },
+        {
+          "label": "Qwen4 Abliterated UD-Q4_K_XL (llama.cpp, default)",
+          "values": [
+            46.9,
+            53,
+            38,
+            56.1,
+            4.125,
+            168.6,
+            511252
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "terminus-2"
+        },
+        {
+          "label": "Qwen4 Abliterated UD-Q2_K_XL (llama.cpp, default)",
+          "values": [
+            39.8,
+            45,
+            31.3,
+            49,
+            3.981,
+            166,
+            395385
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "terminus-2"
+        },
+        {
+          "label": "Qwen4 ThinkingCap FP8 (vLLM, xhigh)",
+          "values": [
+            57.5,
+            65,
+            48.3,
+            66.2,
+            0.411,
+            47.7,
+            89236
+          ],
+          "setting": "vLLM on H200, 16 at a time",
+          "harnessId": "terminus-2"
+        },
+        {
+          "label": "Qwen4 ThinkingCap Q8_0 (llama.cpp, default)",
+          "values": [
+            59.3,
+            67,
+            50.1,
+            67.9,
+            2.467,
+            104.4,
+            262219
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "terminus-2"
+        },
+        {
+          "label": "Qwen4 Swift FP8 (vLLM, xhigh)",
+          "values": [
+            50.4,
+            57,
+            41.4,
+            59.5,
+            0.335,
+            41.3,
+            85819
+          ],
+          "setting": "vLLM on H200, 16 at a time",
+          "harnessId": "terminus-2"
+        },
+        {
+          "label": "Inkling 2 Mini FP4 (API, default)",
+          "values": [
+            32.7,
+            37,
+            24.8,
+            41.8,
+            0.404,
+            66.1,
+            241337
+          ],
+          "setting": "PrimeIntellect via HF router",
+          "harnessId": "terminus-2"
+        },
+        {
+          "label": "Inkling 2 Mini UD-Q8_K_XL (llama.cpp, default)",
+          "values": [
+            25.7,
+            29,
+            18.5,
+            34.4,
+            4.023,
+            173,
+            207236
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "terminus-2"
+        },
+        {
+          "label": "Inkling 2 Mini UD-Q4_K_XL (llama.cpp, default)",
+          "values": [
+            30.1,
+            34,
+            22.4,
+            39.1,
+            3.906,
+            168.9,
+            220723
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "terminus-2"
+        },
+        {
+          "label": "Inkling 2 Mini UD-Q2_K_XL (llama.cpp, default)",
+          "values": [
+            21.2,
+            24,
+            14.7,
+            29.7,
+            4.073,
+            172.8,
+            214729
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "terminus-2"
+        },
+        {
+          "label": "Inkling 2 Mini UD-IQ1_S (llama.cpp, default)",
+          "values": [
+            15,
+            17,
+            9.6,
+            22.8,
+            4.196,
+            181.1,
+            229942
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "terminus-2"
+        },
+        {
+          "label": "Qwen4 ThinkingCap Q4_K_M (llama.cpp, default)",
+          "values": [
+            55.8,
+            63,
+            46.6,
+            64.6,
+            2.798,
+            107.7,
+            262599
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "terminus-2"
+        },
+        {
+          "label": "Qwen4 Swift Q4_K_XL (llama.cpp, default)",
+          "values": [
+            49.6,
+            56,
+            40.5,
+            58.6,
+            2.782,
+            106.9,
+            282932
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "terminus-2"
+        },
+        {
+          "label": "Flint v1.1 Q8_0 (llama.cpp, default)",
+          "values": [
+            17.7,
+            20,
+            11.8,
+            25.8,
+            2.313,
+            94.9,
+            217501
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "terminus-2"
+        },
+        {
+          "label": "Flint v1.1 UD-Q4_K_XL (llama.cpp, default)",
+          "values": [
+            12.4,
+            14,
+            7.5,
+            19.7,
+            1.998,
+            80,
+            190207
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "terminus-2"
+        },
+        {
+          "label": "Flint v1.1 UD-Q2_K_XL (llama.cpp, default)",
+          "values": [
+            12.4,
+            14,
+            7.5,
+            19.7,
+            1.947,
+            74.6,
+            168053
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "terminus-2"
+        },
+        {
+          "label": "Flint v1.1 UD-IQ1_M (llama.cpp, default)",
+          "values": [
+            11.5,
+            13,
+            6.8,
+            18.7,
+            2.319,
+            90.4,
+            203755
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "terminus-2"
+        },
+        {
+          "label": "Qwen3.8-Flash-Next UD-Q4_K_XL (llama.cpp, default)",
+          "values": [
+            60.2,
+            68,
+            51,
+            68.7,
+            2.233,
+            89.2,
+            121680
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "terminus-2"
+        },
+        {
+          "label": "Qwen3.8-Flash-Next UD-Q2_K_XL (llama.cpp, default)",
+          "values": [
+            57.5,
+            65,
+            48.3,
+            66.2,
+            2.107,
+            83.3,
+            120984
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "terminus-2"
+        },
+        {
+          "label": "Qwen3.8-Flash-Next UD-IQ1_S (llama.cpp, default)",
+          "values": [
+            60.2,
+            68,
+            51,
+            68.7,
+            2.294,
+            91,
+            138987
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "terminus-2"
+        },
+        {
+          "label": "Qwen4 QUASAR Q8_0 (llama.cpp, default)",
+          "values": [
+            44.2,
+            50,
+            35.4,
+            53.4,
+            3.939,
+            160.8,
+            532460
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "terminus-2"
+        },
+        {
+          "label": "Qwen4 QUASAR Q4_K_XL (llama.cpp, default)",
+          "values": [
+            54,
+            61,
+            44.8,
+            62.9,
+            4.06,
+            167.1,
+            550906
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "terminus-2"
+        },
+        {
+          "label": "Qwen4 QUASAR Q4_K_M (llama.cpp, default)",
+          "values": [
+            52.2,
+            59,
+            43.1,
+            61.2,
+            3.776,
+            153.1,
+            469462
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "terminus-2"
+        },
+        {
+          "label": "Qwen4 QUASAR Q2_K_XL (llama.cpp, default)",
+          "values": [
+            33.6,
+            38,
+            25.6,
+            42.7,
+            3.704,
+            151.9,
+            351064
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "terminus-2"
+        },
+        {
+          "label": "Qwen4 QUASAR IQ2_S (llama.cpp, default)",
+          "values": [
+            31,
+            35,
+            23.2,
+            40,
+            3.499,
+            142.7,
+            244356
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "terminus-2"
+        },
+        {
+          "label": "Qwen4 GSQ-RCO IQ3_S (llama.cpp, default)",
+          "values": [
+            54,
+            61,
+            44.8,
+            62.9,
+            3.534,
+            144.3,
+            461301
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "terminus-2"
+        },
+        {
+          "label": "Qwen4 GSQ-RCO IQ3_XXS (llama.cpp, default)",
+          "values": [
+            52.2,
+            59,
+            43.1,
+            61.2,
+            3.802,
+            156.8,
+            505534
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "terminus-2"
+        },
+        {
+          "label": "Qwen4 GSQ-RCO Q2_K_XL (llama.cpp, default)",
+          "values": [
+            51.3,
+            58,
+            42.2,
+            60.3,
+            3.564,
+            147.3,
+            460508
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "terminus-2"
+        },
+        {
+          "label": "Qwen4 GSQ-RCO IQ2_S (llama.cpp, default)",
+          "values": [
+            48.7,
+            55,
+            39.7,
+            57.8,
+            3.278,
+            135.1,
+            438627
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "terminus-2"
+        },
+        {
+          "label": "Qwen4 GSQ-RCO Q4_K_S (llama.cpp, default)",
+          "values": [
+            53.1,
+            60,
+            43.9,
+            62,
+            2.092,
+            155.7,
+            495471
+          ],
+          "setting": "llama.cpp on RTX PRO 6000, 4 slots",
+          "harnessId": "terminus-2"
+        },
+        {
+          "label": "Qwen4 GSQ-RCO Q3_K_XL (llama.cpp, default)",
+          "values": [
+            53.1,
+            60,
+            43.9,
+            62,
+            1.973,
+            149.6,
+            497286
+          ],
+          "setting": "llama.cpp on RTX PRO 6000, 4 slots",
+          "harnessId": "terminus-2"
+        },
+        {
+          "label": "Qwen4 GSQ-RCO Q3_K (llama.cpp, default)",
+          "values": [
+            46.9,
+            53,
+            38,
+            56.1,
+            2.044,
+            146.4,
+            464337
+          ],
+          "setting": "llama.cpp on RTX PRO 6000, 4 slots",
+          "harnessId": "terminus-2"
+        },
+        {
+          "label": "Qwen4 GSQ-RCO Q3_K_XXS (llama.cpp, default)",
+          "values": [
+            48.7,
+            55,
+            39.7,
+            57.8,
+            1.932,
+            153.8,
+            489597
+          ],
+          "setting": "llama.cpp on RTX PRO 6000, 4 slots",
+          "harnessId": "terminus-2"
+        },
+        {
+          "label": "Qwen4 QUASAR IQ3_S (llama.cpp, default)",
+          "values": [
+            42.5,
+            48,
+            33.8,
+            51.7,
+            4.211,
+            176.5,
+            552865
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "terminus-2"
+        },
+        {
+          "label": "Qwen4 QUASAR IQ1_S (llama.cpp, default)",
+          "values": [
+            17.7,
+            20,
+            11.8,
+            25.8,
+            4.632,
+            181.4,
+            419532
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "terminus-2"
+        },
+        {
+          "label": "Qwen3.8-27B super-adapter Q8_0 (llama.cpp, default)",
+          "values": [
+            18.6,
+            21,
+            12.5,
+            26.7,
+            1.683,
+            65.3,
+            202784
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "terminus-2"
+        },
+        {
+          "label": "Qwen3.8-27B super-adapter Q4_K_M (llama.cpp, default)",
+          "values": [
+            18.6,
+            21,
+            12.5,
+            26.7,
+            1.526,
+            63.2,
+            211089
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "terminus-2"
+        },
+        {
+          "label": "Qwen4 Unbound Q4_K_M (llama.cpp, default)",
+          "values": [
+            41.6,
+            47,
+            32.9,
+            50.8,
+            1.643,
+            60.7,
+            126178
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "terminus-2"
+        },
+        {
+          "label": "Qwen4 EXL3 4.04 bpw (TabbyAPI, default)",
+          "values": [
+            57.5,
+            65,
+            48.3,
+            66.2,
+            1.757,
+            122.6,
+            565433
+          ],
+          "setting": "TabbyAPI (ExLlamaV3) on RTX PRO 6000, 4 at a time",
+          "harnessId": "terminus-2"
+        },
+        {
+          "label": "Qwen4 NVFP4 (vLLM, default)",
+          "values": [
+            53.1,
+            60,
+            43.9,
+            62,
+            1.697,
+            117.9,
+            529385
+          ],
+          "setting": "vLLM on RTX PRO 6000, 4 at a time",
+          "harnessId": "terminus-2"
+        },
+        {
+          "label": "DeepSeek-V4.1-Flash FP8 (API, default)",
+          "values": [
+            71.7,
+            81,
+            62.8,
+            79.2,
+            0.711,
+            101.5,
+            1186950
+          ],
+          "setting": "inferact-vllm via HF Inference Providers",
+          "harnessId": "terminus-2"
+        },
+        {
+          "label": "Qwen4 oQ4h-mtp (oMLX, default)",
+          "values": [
+            49.6,
+            56,
+            40.5,
+            58.6,
+            null,
+            154.4,
+            412069
+          ],
+          "setting": "oMLX on M3 Ultra, Mac Studio (512 GB), 4 at a time",
+          "harnessId": "terminus-2"
+        }
+      ],
+      "note": "Run labels distinguish local and API models. The publisher reports longer time limits on selected DeepSeek configurations."
     }
   ],
   "deepwater-agent-benchmark": [
@@ -1129777,6 +1131413,754 @@
       "displayDecimals": 2
     }
   ],
+  "terminal-bench-2-1": [
+    {
+      "key": "openevals-pi-20261223",
+      "title": "OpenEvals with Pi on 88 tasks",
+      "source": "https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard/raw/74f5321857006d05af9fe3bdb415bac20414a46e/tb21.json",
+      "retrieved": "2026-12-23",
+      "locator": "Local LLM Leaderboard, tb21.json, finished runs",
+      "condition": "Pi 1.10.0 ran once on 88 tasks with 2.5 times the time limit. A startup problem excluded one task from every run.",
+      "columns": [
+        {
+          "name": "Mean reward",
+          "definition": "Mean task reward multiplied by 100. Missing rewards count as zero.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Lower 95%",
+          "definition": "Lower bound of the task-level t interval.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Upper 95%",
+          "definition": "Upper bound of the task-level t interval.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Scored",
+          "definition": "Tasks with a recorded reward.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "DeepSeek-V4.1-Flash FP8 (API, default)",
+          "values": [
+            89.8,
+            83.3,
+            96.2,
+            88
+          ],
+          "setting": "inferact-vllm via HF Inference Providers",
+          "harnessId": "pi"
+        },
+        {
+          "label": "DeepSeek-V4.1-Flash UD-Q2_K_XL (llama.cpp, default)",
+          "values": [
+            83,
+            74.9,
+            91,
+            88
+          ],
+          "setting": "llama.cpp on H200, 4 slots per job on 2x H200",
+          "harnessId": "pi"
+        },
+        {
+          "label": "DeepSeek-V4.1-Flash UD-IQ2_XXS (llama.cpp, default)",
+          "values": [
+            81.8,
+            73.6,
+            90,
+            88
+          ],
+          "setting": "llama.cpp on H200, 4 slots per job on 2x H200",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Muse-Glimmer-1.5-30B Q8_0 (llama.cpp, default)",
+          "values": [
+            80.7,
+            72.3,
+            89.1,
+            88
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "DeepSeek-V4.1-Flash UD-IQ1_S (llama.cpp, default)",
+          "values": [
+            79.5,
+            70.9,
+            88.1,
+            88
+          ],
+          "setting": "llama.cpp on RTX PRO 6000, 4 slots per job on 2x RTX PRO 6000",
+          "harnessId": "pi"
+        },
+        {
+          "label": "NemoChonk-Nano-95B-A7B UD-Q8_K_XL (llama.cpp, default)",
+          "values": [
+            78.4,
+            69.6,
+            87.2,
+            87
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Muse-Glimmer-1.5-30B Uncensored Q4_K_M (llama.cpp, default)",
+          "values": [
+            77.3,
+            68.3,
+            86.2,
+            88
+          ],
+          "setting": "llama.cpp on RTX PRO 6000, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen3.8-Flash-Next UD-Q4_K_XL (llama.cpp, default)",
+          "values": [
+            76.1,
+            67.1,
+            85.2,
+            88
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Muse-Glimmer-1.5-30B Magnitude QAD IQ3_XXS (llama.cpp, default)",
+          "values": [
+            76.1,
+            67.1,
+            85.2,
+            88
+          ],
+          "setting": "llama.cpp on RTX PRO 6000, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Muse-Glimmer-1.5-30B Uncensored IQ3_S_RCO (llama.cpp, default)",
+          "values": [
+            76.1,
+            67.1,
+            85.2,
+            87
+          ],
+          "setting": "llama.cpp on RTX PRO 6000, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Muse-Glimmer-1.5-30B NVFP4 (llama.cpp, default)",
+          "values": [
+            75,
+            65.8,
+            84.2,
+            87
+          ],
+          "setting": "llama.cpp on RTX PRO 6000, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Muse-Glimmer-1.5-30B UD-Q4_K_XL (llama.cpp, default)",
+          "values": [
+            73.9,
+            64.5,
+            83.2,
+            87
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 NVFP4 (vLLM, default)",
+          "values": [
+            72.7,
+            63.2,
+            82.2,
+            88
+          ],
+          "setting": "vLLM on RTX PRO 6000, 4 at a time",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Muse-Glimmer-1.5-30B Uncensored Q8_0 (llama.cpp, default)",
+          "values": [
+            72.7,
+            63.2,
+            82.2,
+            88
+          ],
+          "setting": "llama.cpp on RTX PRO 6000, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "NemoChonk-Nano-95B-A7B UD-Q4_K_XL (llama.cpp, default)",
+          "values": [
+            72.7,
+            63.2,
+            82.2,
+            87
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen3.8-Flash-Next UD-Q2_K_XL (llama.cpp, default)",
+          "values": [
+            71.6,
+            62,
+            81.2,
+            88
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 ThinkingCap FP8 (vLLM, xhigh)",
+          "values": [
+            70.5,
+            60.7,
+            80.2,
+            88
+          ],
+          "setting": "vLLM on H200, 16 at a time",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Muse-Glimmer-1.5-30B Uncensored IQ3_XXS (llama.cpp, default)",
+          "values": [
+            70.5,
+            60.7,
+            80.2,
+            87
+          ],
+          "setting": "llama.cpp on RTX PRO 6000, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 GSQ-RCO Q3_K (llama.cpp, default)",
+          "values": [
+            69.3,
+            59.5,
+            79.1,
+            88
+          ],
+          "setting": "llama.cpp on RTX PRO 6000, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Muse-Glimmer-1.5-30B Magnitude QAD IQ2_XXS (llama.cpp, default)",
+          "values": [
+            69.3,
+            59.5,
+            79.1,
+            87
+          ],
+          "setting": "llama.cpp on RTX PRO 6000, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 QUASAR Q4_K_M (llama.cpp, default)",
+          "values": [
+            68.2,
+            58.3,
+            78.1,
+            88
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 Swift FP8 (vLLM, xhigh)",
+          "values": [
+            68.2,
+            58.3,
+            78.1,
+            88
+          ],
+          "setting": "vLLM on H200, 16 at a time",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 FP8 (API, default)",
+          "values": [
+            68.2,
+            58.3,
+            78.1,
+            88
+          ],
+          "setting": "PrimeIntellect via HF router",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 FP8 (API, xhigh)",
+          "values": [
+            68.2,
+            58.3,
+            78.1,
+            88
+          ],
+          "setting": "PrimeIntellect via HF router",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Muse-Glimmer-1.5-30B Uncensored IQ2_XXS_RM (llama.cpp, default)",
+          "values": [
+            68.2,
+            58.3,
+            78.1,
+            88
+          ],
+          "setting": "llama.cpp on RTX PRO 6000, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 EXL3 4.04 bpw (TabbyAPI, default)",
+          "values": [
+            67,
+            57,
+            77.1,
+            88
+          ],
+          "setting": "TabbyAPI (ExLlamaV3) on RTX PRO 6000, 4 at a time",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 QUASAR Q4_K_XL (llama.cpp, default)",
+          "values": [
+            67,
+            57,
+            77.1,
+            88
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 UD-Q2_K_XL (llama.cpp, default)",
+          "values": [
+            67,
+            57,
+            77.1,
+            88
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 Swift Q4_K_XL (llama.cpp, default)",
+          "values": [
+            67,
+            57,
+            77.1,
+            88
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 ThinkingCap Q4_K_M (llama.cpp, default)",
+          "values": [
+            65.9,
+            55.8,
+            76,
+            88
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 GSQ-RCO IQ3_S (llama.cpp, default)",
+          "values": [
+            65.9,
+            55.8,
+            76,
+            88
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen3.8-Flash-Next UD-IQ1_S (llama.cpp, default)",
+          "values": [
+            64.8,
+            54.6,
+            75,
+            88
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 GSQ-RCO Q3_K_XL (llama.cpp, default)",
+          "values": [
+            63.6,
+            53.4,
+            73.9,
+            88
+          ],
+          "setting": "llama.cpp on RTX PRO 6000, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 GSQ-RCO IQ3_XXS (llama.cpp, default)",
+          "values": [
+            63.6,
+            53.4,
+            73.9,
+            88
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 Abliterated UD-Q4_K_XL (llama.cpp, default)",
+          "values": [
+            63.6,
+            53.4,
+            73.9,
+            88
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 QUASAR Q8_0 (llama.cpp, default)",
+          "values": [
+            63.6,
+            53.4,
+            73.9,
+            88
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 Unbound Q4_K_M (llama.cpp, default)",
+          "values": [
+            63.6,
+            53.4,
+            73.9,
+            88
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 ThinkingCap Q8_0 (llama.cpp, default)",
+          "values": [
+            62.5,
+            52.2,
+            72.8,
+            88
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 Abliterated UD-Q2_K_XL (llama.cpp, default)",
+          "values": [
+            62.5,
+            52.2,
+            72.8,
+            88
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 UD-Q4_K_XL (llama.cpp, default)",
+          "values": [
+            62.5,
+            52.2,
+            72.8,
+            88
+          ],
+          "setting": "llama.cpp on RTX PRO 6000, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 Q8_0 (llama.cpp, default)",
+          "values": [
+            62.5,
+            52.2,
+            72.8,
+            88
+          ],
+          "setting": "llama.cpp on RTX PRO 6000, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 GSQ-RCO Q4_K_S (llama.cpp, default)",
+          "values": [
+            61.4,
+            51,
+            71.7,
+            88
+          ],
+          "setting": "llama.cpp on RTX PRO 6000, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 GSQ-RCO Q2_K_XL (llama.cpp, default)",
+          "values": [
+            61.4,
+            51,
+            71.7,
+            88
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 QUASAR IQ3_S (llama.cpp, default)",
+          "values": [
+            61.4,
+            51,
+            71.7,
+            88
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 pi-adapted Q8_0 (llama.cpp, default)",
+          "values": [
+            61.4,
+            51,
+            71.7,
+            88
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 QUASAR IQ2_S (llama.cpp, default)",
+          "values": [
+            59.1,
+            48.6,
+            69.6,
+            88
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 EXL3 2.61 bpw (TabbyAPI, default)",
+          "values": [
+            59.1,
+            48.6,
+            69.6,
+            88
+          ],
+          "setting": "TabbyAPI (ExLlamaV3) on RTX PRO 6000, 4 at a time",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen3.8-27B super-adapter Q8_0 (llama.cpp, default)",
+          "values": [
+            56.8,
+            46.3,
+            67.4,
+            88
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen3.8-27B super-adapter Q4_K_M (llama.cpp, default)",
+          "values": [
+            56.8,
+            46.3,
+            67.4,
+            88
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 GSQ-RCO IQ2_S (llama.cpp, default)",
+          "values": [
+            54.5,
+            43.9,
+            65.2,
+            88
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 QUASAR Q2_K_XL (llama.cpp, default)",
+          "values": [
+            53.4,
+            42.8,
+            64,
+            88
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 GSQ-RCO Q3_K_XXS (llama.cpp, default)",
+          "values": [
+            52.3,
+            41.6,
+            62.9,
+            88
+          ],
+          "setting": "llama.cpp on RTX PRO 6000, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Inkling 2 Mini UD-Q4_K_XL (llama.cpp, default)",
+          "values": [
+            52.3,
+            41.6,
+            62.9,
+            88
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Flint v1.1 UD-Q4_K_XL (llama.cpp, default)",
+          "values": [
+            50,
+            39.3,
+            60.7,
+            88
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Inkling 2 Mini UD-Q2_K_XL (llama.cpp, default)",
+          "values": [
+            48.9,
+            38.2,
+            59.5,
+            88
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 UD-IQ1_S (llama.cpp, default)",
+          "values": [
+            48.9,
+            38.2,
+            59.5,
+            88
+          ],
+          "setting": "llama.cpp on RTX PRO 6000, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Inkling 2 Mini UD-IQ1_S (llama.cpp, default)",
+          "values": [
+            47.7,
+            37.1,
+            58.4,
+            88
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Flint v1.1 UD-Q2_K_XL (llama.cpp, default)",
+          "values": [
+            46.6,
+            36,
+            57.2,
+            88
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Inkling 2 Mini UD-Q8_K_XL (llama.cpp, default)",
+          "values": [
+            45.5,
+            34.8,
+            56.1,
+            88
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Inkling 2 Mini FP4 (API, default)",
+          "values": [
+            45.5,
+            34.8,
+            56.1,
+            88
+          ],
+          "setting": "PrimeIntellect via HF router",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Flint v1.1 Q8_0 (llama.cpp, default)",
+          "values": [
+            44.3,
+            33.7,
+            54.9,
+            88
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Flint v1.1 UD-IQ1_M (llama.cpp, default)",
+          "values": [
+            42,
+            31.5,
+            52.6,
+            88
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 QUASAR IQ1_S (llama.cpp, default)",
+          "values": [
+            40.9,
+            30.4,
+            51.4,
+            88
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Muse-Glimmer-1.5-30B Uncensored IQ2_XXS (llama.cpp, default)",
+          "values": [
+            10.2,
+            3.8,
+            16.7,
+            87
+          ],
+          "setting": "llama.cpp on RTX PRO 6000, 4 slots",
+          "harnessId": "pi"
+        }
+      ],
+      "displayDecimals": 1,
+      "note": "These are subset results. The table excludes configurations with runs still in progress."
+    }
+  ],
   "ternfield-workplace-jobs": [
     {
       "key": "code-mode-2026-12",
@@ -1511700,6 +1514084,44 @@
           ]
         }
       ]
+    },
+    {
+      "key": "handshake-post-training-20261119",
+      "title": "Handshake post-training study",
+      "source": "https://joinhandshake.com/research/ai/post-training-qwen-terminal-bench-4/",
+      "retrieved": "2026-12-23",
+      "locator": "Figure 1, Terminal-Bench 4 rows",
+      "condition": "Handshake reports three attempts per task on Terminal-Bench 4. The study also includes a separate private holdout.",
+      "columns": [
+        {
+          "name": "Accuracy",
+          "definition": "Reported accuracy on Terminal-Bench 4.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen3.8-Flash-Next",
+          "values": [
+            11.6
+          ],
+          "setting": "Base",
+          "model": "qwen3-8-flash-next",
+          "harnessId": "mini-swe-agent"
+        },
+        {
+          "label": "Handshake post-trained Qwen3.8-Flash-Next",
+          "values": [
+            15.7
+          ],
+          "setting": "Trained",
+          "harnessId": "mini-swe-agent"
+        }
+      ],
+      "displayDecimals": 1,
+      "note": "The authors report a paired 95% interval from −0.5 to +8.6 percentage points for the change."
     }
   ],
   "terravis": [
@@ -1924128,6 +1926550,643 @@
           "model": "claude-opus-5-5"
         }
       ]
+    },
+    {
+      "key": "openevals-pi-20261223",
+      "title": "OpenEvals with Pi on 50 tasks",
+      "source": "https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard/raw/74f5321857006d05af9fe3bdb415bac20414a46e/tb41.json",
+      "retrieved": "2026-12-23",
+      "locator": "Local LLM Leaderboard, tb41.json, finished runs",
+      "condition": "Pi 1.10.0 ran a fixed 50-task subset at the usual time limit. The authors average completed attempts per task before averaging tasks.",
+      "columns": [
+        {
+          "name": "Mean reward",
+          "definition": "Mean task reward multiplied by 100. Missing rewards count as zero.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Lower 95%",
+          "definition": "Lower bound of the task-level t interval.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Upper 95%",
+          "definition": "Upper bound of the task-level t interval.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Scored",
+          "definition": "Tasks with a recorded reward.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Attempts",
+          "definition": "Number of attempt rounds.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Round one",
+          "definition": "Tasks with a first-round reward.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Round two",
+          "definition": "Tasks with a second-round reward.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "DeepSeek-V4.1-Flash FP8 1M ctx, 250k out (API, default)",
+          "values": [
+            46,
+            33.2,
+            58.8,
+            50,
+            2,
+            49,
+            49
+          ],
+          "setting": "inferact-vllm via HF Inference Providers",
+          "harnessId": "pi"
+        },
+        {
+          "label": "DeepSeek-V4.1-Flash FP8 (API, default)",
+          "values": [
+            43,
+            30.5,
+            55.5,
+            50,
+            2,
+            49,
+            48
+          ],
+          "setting": "inferact-vllm via HF Inference Providers",
+          "harnessId": "pi"
+        },
+        {
+          "label": "DeepSeek-V4.1-Flash UD-IQ1_S (llama.cpp, default)",
+          "values": [
+            31,
+            18.2,
+            43.8,
+            49,
+            2,
+            49,
+            30
+          ],
+          "setting": "llama.cpp on RTX PRO 6000, 4 slots per job on 2x RTX PRO 6000",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Muse-Glimmer-1.5-30B Q8_0 (llama.cpp, default)",
+          "values": [
+            29,
+            16.8,
+            41.2,
+            50,
+            2,
+            50,
+            49
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Muse-Glimmer-1.5-30B NVFP4 (llama.cpp, default)",
+          "values": [
+            28,
+            17.2,
+            38.8,
+            50,
+            2,
+            50,
+            48
+          ],
+          "setting": "llama.cpp on RTX PRO 6000, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen3.8-Flash-Next UD-IQ1_S (llama.cpp, default)",
+          "values": [
+            11,
+            3.2,
+            18.8,
+            50,
+            2,
+            49,
+            43
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen3.8-Flash-Next UD-Q2_K_XL (llama.cpp, default)",
+          "values": [
+            10,
+            3,
+            17,
+            50,
+            2,
+            50,
+            43
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 UD-Q4_K_XL (llama.cpp, default)",
+          "values": [
+            10,
+            2.4,
+            17.6,
+            50,
+            2,
+            48,
+            41
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 GSQ-RCO Q3_K (llama.cpp, default)",
+          "values": [
+            10,
+            2.4,
+            17.6,
+            49,
+            2,
+            49,
+            48
+          ],
+          "setting": "llama.cpp on RTX PRO 6000, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen3.8-Flash-Next UD-Q4_K_XL (llama.cpp, default)",
+          "values": [
+            9,
+            2.8,
+            15.2,
+            50,
+            2,
+            49,
+            44
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 QUASAR Q4_K_XL (llama.cpp, default)",
+          "values": [
+            9,
+            2.8,
+            15.2,
+            50,
+            2,
+            50,
+            46
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 GSQ-RCO Q2_K_XL (llama.cpp, default)",
+          "values": [
+            9,
+            1.6,
+            16.4,
+            50,
+            2,
+            50,
+            44
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 ThinkingCap FP8 (vLLM, xhigh)",
+          "values": [
+            9,
+            2.2,
+            15.8,
+            49,
+            2,
+            49,
+            47
+          ],
+          "setting": "vLLM on H200, 16 at a time",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 Abliterated UD-Q4_K_XL (llama.cpp, default)",
+          "values": [
+            9,
+            1.6,
+            16.4,
+            49,
+            2,
+            49,
+            36
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 GSQ-RCO IQ3_S (llama.cpp, default)",
+          "values": [
+            8,
+            1.4,
+            14.6,
+            50,
+            2,
+            50,
+            47
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 Q8_0 (llama.cpp, default)",
+          "values": [
+            8,
+            1.4,
+            14.6,
+            50,
+            2,
+            50,
+            48
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 QUASAR Q8_0 (llama.cpp, default)",
+          "values": [
+            8,
+            2,
+            14,
+            50,
+            2,
+            50,
+            41
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 FP8 (API, xhigh)",
+          "values": [
+            8,
+            1.4,
+            14.6,
+            50,
+            2,
+            50,
+            46
+          ],
+          "setting": "PrimeIntellect via HF router",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 ThinkingCap Q4_K_M (llama.cpp, default)",
+          "values": [
+            7,
+            0,
+            14,
+            50,
+            2,
+            49,
+            40
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 Abliterated UD-Q2_K_XL (llama.cpp, default)",
+          "values": [
+            7,
+            0.6,
+            13.4,
+            50,
+            2,
+            50,
+            33
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 GSQ-RCO IQ2_S (llama.cpp, default)",
+          "values": [
+            7,
+            0.6,
+            13.4,
+            49,
+            2,
+            49,
+            44
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 GSQ-RCO Q3_K_XL (llama.cpp, default)",
+          "values": [
+            7,
+            0.6,
+            13.4,
+            48,
+            2,
+            48,
+            47
+          ],
+          "setting": "llama.cpp on RTX PRO 6000, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 Swift Q4_K_XL (llama.cpp, default)",
+          "values": [
+            6,
+            0,
+            12.2,
+            50,
+            2,
+            49,
+            46
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 GSQ-RCO Q4_K_S (llama.cpp, default)",
+          "values": [
+            6,
+            0,
+            12.2,
+            48,
+            2,
+            48,
+            46
+          ],
+          "setting": "llama.cpp on RTX PRO 6000, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 QUASAR Q4_K_M (llama.cpp, default)",
+          "values": [
+            6,
+            0,
+            12.2,
+            48,
+            2,
+            48,
+            32
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 ThinkingCap Q8_0 (llama.cpp, default)",
+          "values": [
+            5,
+            0,
+            10.2,
+            50,
+            2,
+            48,
+            45
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 GSQ-RCO Q3_K_XXS (llama.cpp, default)",
+          "values": [
+            5,
+            0,
+            10.9,
+            50,
+            2,
+            49,
+            42
+          ],
+          "setting": "llama.cpp on RTX PRO 6000, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 EXL3 4.04 bpw (TabbyAPI, default)",
+          "values": [
+            4,
+            0.1,
+            7.9,
+            50,
+            2,
+            50,
+            49
+          ],
+          "setting": "TabbyAPI (ExLlamaV3) on RTX PRO 6000, 4 at a time",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 NVFP4 (vLLM, default)",
+          "values": [
+            4,
+            0,
+            8.8,
+            50,
+            2,
+            50,
+            49
+          ],
+          "setting": "vLLM on RTX PRO 6000, 4 at a time",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 Swift FP8 (vLLM, xhigh)",
+          "values": [
+            4,
+            0,
+            8.8,
+            50,
+            2,
+            49,
+            45
+          ],
+          "setting": "vLLM on H200, 16 at a time",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 FP8 (API, default)",
+          "values": [
+            4,
+            0.1,
+            7.9,
+            50,
+            2,
+            50,
+            47
+          ],
+          "setting": "PrimeIntellect via HF router",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 GSQ-RCO IQ3_XXS (llama.cpp, default)",
+          "values": [
+            4,
+            0,
+            8.8,
+            49,
+            2,
+            49,
+            49
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 EXL3 2.61 bpw (TabbyAPI, default)",
+          "values": [
+            3,
+            0,
+            6.4,
+            50,
+            2,
+            50,
+            50
+          ],
+          "setting": "TabbyAPI (ExLlamaV3) on RTX PRO 6000, 4 at a time",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 QUASAR IQ3_S (llama.cpp, default)",
+          "values": [
+            2,
+            0,
+            4.8,
+            50,
+            2,
+            50,
+            46
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Flint v1.1 UD-Q2_K_XL (llama.cpp, default)",
+          "values": [
+            2,
+            0,
+            6,
+            50,
+            1,
+            50,
+            0
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Flint v1.1 Q8_0 (llama.cpp, default)",
+          "values": [
+            2,
+            0,
+            6,
+            49,
+            1,
+            49,
+            0
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Inkling 2 Mini FP4 (API, default)",
+          "values": [
+            2,
+            0,
+            4.8,
+            49,
+            2,
+            48,
+            47
+          ],
+          "setting": "PrimeIntellect via HF router",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Flint v1.1 UD-Q4_K_XL (llama.cpp, default)",
+          "values": [
+            2,
+            0,
+            6,
+            48,
+            1,
+            48,
+            0
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 QUASAR Q2_K_XL (llama.cpp, default)",
+          "values": [
+            1,
+            0,
+            3,
+            50,
+            2,
+            48,
+            40
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Qwen4 Unbound Q4_K_M (llama.cpp, default)",
+          "values": [
+            1,
+            0,
+            3,
+            49,
+            2,
+            48,
+            45
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        },
+        {
+          "label": "Flint v1.1 UD-IQ1_M (llama.cpp, default)",
+          "values": [
+            0,
+            0,
+            0,
+            49,
+            1,
+            49,
+            0
+          ],
+          "setting": "llama.cpp on H200, 4 slots",
+          "harnessId": "pi"
+        }
+      ],
+      "displayDecimals": 1,
+      "note": "These are subset results. The table excludes configurations with runs still in progress."
     }
   ],
   "terminal-bench-science": [
