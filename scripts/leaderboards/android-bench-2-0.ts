@@ -13,10 +13,20 @@ export const ANDROID_PAGE = 'https://developer.android.com/bench';
 export const ANDROID_TERMS =
   'Server-rendered page on developer.android.com; robots.txt allows /bench and page content is under the site’s Content License (CC BY 4.0).';
 
-/** The first table on the Android Bench page whose header starts with `first` and has a `score` column. */
+// The unqualified URL can serve an automatic translation even when the page ID
+// is unchanged. Both editions use English column names and task identifiers.
+async function androidPage() {
+  const html = await fetchText(ANDROID_PAGE + '?hl=en', { headers: { 'Accept-Language': 'en' } });
+  if (!/<html\b[^>]*\slang=["']en(?:-US)?["']/i.test(html)) throw new Error('Expected Android Bench in English');
+  return html;
+}
+
+/** Select one edition by its identity and score columns. */
 export async function androidBenchTable(first: RegExp, score: RegExp, html?: string): Promise<{ head: string[]; rows: Cell[][] }> {
-  const t = tables(html ?? await fetchText(ANDROID_PAGE)).find((rows) => first.test(rows[0]?.[0]?.text ?? '') && rows[0].some((c) => score.test(c.text)));
-  if (!t) throw new Error(`Android Bench table ${first} not found`);
+  const hits = tables(html ?? await androidPage()).filter((rows) => first.test(rows[0]?.[0]?.text ?? '') && rows[0].some((c) => score.test(c.text)));
+  if (hits.length !== 1) throw new Error(`Expected one Android Bench table for ${first}, found ${hits.length}`);
+  const [t] = hits;
+  if (t.length < 2 || t.some(row => row.length !== t[0].length)) throw new Error('Incomplete Android Bench table');
   return { head: t[0].map((c) => c.text), rows: t.slice(1) };
 }
 
@@ -74,7 +84,7 @@ const board: Leaderboard = {
     [`${key}Completion`, { name: `${name} completion`, group: 'Task completion' }],
   ])) as Leaderboard['parts'],
   async fetch() {
-    const page = await fetchText(ANDROID_PAGE);
+    const page = await androidPage();
     const { head, rows: body } = await androidBenchTable(/^Model - Agent/, /^Pass rate/, page);
     const dialogs = new Map<string, string>();
     for (const section of page.split('<div class="devsite-dialog android-bench-llm-modal"').slice(1)) {

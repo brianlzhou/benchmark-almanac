@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import type { Leaderboard, LeaderboardRow } from './types.ts';
 import { dataPath, fetchText, readJson } from '../lib/util.ts';
 import { makeResolver } from '../lib/models.ts';
@@ -102,6 +103,16 @@ function parse(html: string, corpus: string, all?: Map<string, Table>) {
 }
 type Stored = [string, string, string, string, number, unknown, unknown, unknown, Record<string, number>, { link: string }];
 
+// GPT-6.3 Astra's max truncation run entered the table without an overall
+// curve. Its linked model page confirms all ten corpus series. Pin the link,
+// identity, score and all 92 stored measurements on admission and replay.
+// https://facebookresearch.github.io/compression_bench/models/gpt-6-3-astra-max.html
+function tableOnly(link: string, model: string, setting: string, harness: string, score: number, metrics: Record<string, number>) {
+  const values = [link, model, setting, harness, score, Object.entries(metrics).sort()];
+  return createHash('sha256').update(JSON.stringify(values)).digest('hex') ===
+    '643afef1472e61af60af934dfbdd108c905336cb7e43e1154c3e420fb33ffa80';
+}
+
 // When a run leaves the overall chart, keep its previously published precision and peak only if the
 // same linked run still reports the identical headline and every stored corpus measurement.
 function priorRows() {
@@ -111,7 +122,8 @@ function priorRows() {
     if (r[0] !== board.benchmark) continue;
     if (!r[9]?.link || rows.has(r[9].link) || !r[8] || r[6] !== null || r[7] !== null ||
         ('harmonicMean' in r[8]) !== ('peak' in r[8]) ||
-        (!r[9].link.endsWith('-compaction.html') && !('harmonicMean' in r[8])))
+        (!r[9].link.endsWith('-compaction.html') && !('harmonicMean' in r[8]) &&
+          !tableOnly(r[9].link, r[1], r[2], r[3], r[4], r[8])))
       throw new Error('Review stored compression identities');
     rows.set(r[9].link, r);
   }
@@ -252,6 +264,10 @@ const board: Leaderboard & { exactMetrics: readonly string[] } = {
       if (values.size !== runs.size) throw new Error('Incomplete corpus results');
       columns.set(key, values);
     }
+    // The new corpus charts spell out effort and context. Require one naming
+    // convention across every run and all ten corpora, including invalid runs.
+    const fullLabels = split && [...columns.values()].every(column =>
+      [...runs].every(([id, entry]) => column.get(id)?.name === entry.visible));
     const rows: LeaderboardRow[] = [];
     const seen = new Set<string>();
     for (const [id, entry] of runs) {
@@ -274,7 +290,7 @@ const board: Leaderboard & { exactMetrics: readonly string[] } = {
         invalid = 0;
       for (const key of corpora) {
         const part = columns.get(key)!.get(id);
-        if (!part || part.name !== corpusName) throw new Error('Mismatched corpus system');
+        if (!part || part.name !== (fullLabels ? entry.visible : corpusName)) throw new Error('Mismatched corpus system');
         metrics[key] = part.score;
         if (part.score > 0) {
           const packed = /^(\d+(?:\.\d+)?) (kB|MB)$/.exec(part.cells[2]);
@@ -327,8 +343,10 @@ const board: Leaderboard & { exactMetrics: readonly string[] } = {
         model = 'DeepSeek V4.1 Flash-1214';
       }
       const row = { model, setting, harness: 'mini-SWE-agent', score, link, metrics };
+      const current = scoreValues(row, false, board.exactMetrics).metrics;
+      if (!compact && !chart && !old && !tableOnly(link, resolve(model)?.id ?? model, setting, row.harness, score, current))
+        throw new Error('Review uncharted compression run');
       if (old) {
-        const current = scoreValues(row, false, board.exactMetrics).metrics;
         if (old[1] !== (resolve(model)?.id ?? model) || old[2] !== setting || old[3] !== row.harness || old[4] !== score ||
             Object.entries(old[8]).some(([k, v]) => current[k] !== v))
           throw new Error('Review changed compression measurements');

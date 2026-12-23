@@ -43,14 +43,20 @@ function splitTable(body: string, heading: string) {
 
 export function readWellLogBench(markdown: string, retrieved: string, resolve: (label: string) => string | undefined) {
   const card = markdown.replace(/\r\n/g, '\n');
-  // The new card omits the revision names. The previous card explicitly
-  // labels both reference sets. All 84 result cells still match below.
+  // Two later cards omit the reference revisions. The second also removes a
+  // comparison note. Both retain the same 84 results as the labeled card.
   // https://huggingface.co/datasets/EnergyAI-MBZUAI/WellLogBench/blob/a574b49ed95c8d359328b10fd540a7c7864b8db7/README.md
-  const reviewed = createHash('sha256').update(card).digest('hex') ===
-    '16da0a5f98054b25fec18b4c6f2fce271a22a3dc5d3d13659ec592a28c008528';
+  const reviewed = [
+    '16da0a5f98054b25fec18b4c6f2fce271a22a3dc5d3d13659ec592a28c008528',
+    'dd244c4aa840c76a25dfad2bb4547f675b9b9879c01c34d966a37c4291e4f614',
+  ].includes(createHash('sha256').update(card).digest('hex'));
   check(/^# WellLogBench$/m.test(card) && /^license: cc-by-4\.0$/m.test(card) &&
     (reviewed || card.includes('Version revised_5 (December 2026)')) && card.includes('Qwen4-35B-A3B') &&
     card.includes('Overall = 0.4·RA + 0.2·Trust + 0.2·Style + 0.2·RQ'), 'identity, license or scoring rule');
+  const summary = card.match(/^\| Splits \|.*$/gm) ?? [];
+  check(!summary.length || (summary.length === 1 &&
+    summary[0] === '| Splits | **public60**: 646 questions with reference answers · **private40**: 429 questions, reference answers held out for the leaderboard |'),
+    'split summary');
   const pieces = card.split(/^## Leaderboard\n/m);
   check(pieces.length === 2, 'leaderboard section');
   const section = pieces[1].split(/^## /m, 1)[0];
