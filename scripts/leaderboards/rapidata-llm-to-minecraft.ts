@@ -5,8 +5,6 @@ export default rapidataFit({
   benchmarkId: 'bmk_1auttj6nEDV6OP', edition: 'LLM to Minecraft v1',
   summary: 'Rapidata combines human judgments about builds and checks of specific features.',
   unit: 'UsdPerSample',
-  // A registration with a listed price but no rating, votes or confidence interval.
-  unscored: ['par_1eBHs0e73tIh6F', 'muse-glimmer-1.5', 'Meta', { unit: 'UsdPerMillionTokens', amountUsd: 1.2 }],
   axes: [
     ['rlb_1auumYFfRo8HTC', 'Feature check · outside 2', false, 0.22285714285714286, ['outside-check-2'], []],
     ['rlb_1auumKGisvXKmO', 'Preference', false, 1, [], []],
@@ -19,8 +17,9 @@ export default rapidataFit({
     ['rlb_1auumUAHxQxWF2', 'Feature check · inside 3', false, 0.08, ['inside-check-3'], []],
     ['rlb_1auumaQKakSK8b', 'Feature check · outside 3', false, 0.09142857142857143, ['outside-check-3'], []],
   ],
-  // All scored participants on December 21, 2026. New active models can join the fit.
-  participantIdsSha256: '8947f4835bbd3e3dda33621e0099c75d040dc414b280831e45541e9b8c93693a',
+  // The December 23 fit prices all 37 participants per sample. The December 21 study
+  // retains the original token prices for Mistral 5 Flash and DeepSeek V4.1 Flash 1214.
+  participantIdsSha256: 'deb236e2d852a850103b985d13ffff7f22fc72efd1b447a6c68d518f4ff04941',
   previous: [
     ['gpt-6.3-astra', 'OpenAI'],
     ['gemini-4-neon', 'Google'],
@@ -41,9 +40,9 @@ export default rapidataFit({
     ['gemini-3.8-flash', 'Google'],
     ['muse-wonder', 'Meta'],
     ['claude-sonnet-5.5', 'Anthropic'],
-    ['mistral-5-flash', 'Mistral AI', 'UsdPerMillionTokens'],
+    ['mistral-5-flash', 'Mistral AI'],
     ['muse-ember-1.1', 'Meta'],
-    ['deepseek-v4.1-flash-1214', 'DeepSeek', 'UsdPerMillionTokens'],
+    ['deepseek-v4.1-flash-1214', 'DeepSeek'],
     ['deepseek-v4.1-flash-1017', 'DeepSeek'],
     ['glm-5.3', 'Zhipu AI'],
     ['glm-5.4', 'Zhipu AI'],
@@ -57,5 +56,7 @@ export default rapidataFit({
     ['mistral-large-4-0', 'Mistral AI'],
     ['deepseek-v4-pro', 'DeepSeek'],
     ['gemini-helium', 'Google'],
+    ['muse-glimmer-1.5', 'Meta'],
+    ['claude-opus-5.6', 'Anthropic'],
   ],
 });

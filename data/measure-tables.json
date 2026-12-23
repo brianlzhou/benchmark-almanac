@@ -635950,10 +635950,371 @@
   ],
   "game-autoresearch-bench-compute": [
     {
+      "key": "compute-21-networks",
+      "title": "Compute advantage before the Generals tournament expanded",
+      "source": "https://github.com/gameautoresearch/gameautoresearch.github.io/blob/b6b8402a35ce5cfd37f8dac642cf41bec4a6db51/external-website/src/posts/autoresearch/TopScore.tsx",
+      "locator": "Figure 1, compute ranking and task multipliers at the 21-network revision.",
+      "retrieved": "2026-12-23",
+      "condition": "Eleven models completed all five training tasks with Terminus-2. The ten reference models averaged 1,106.85 Elo in the 21-network Generals tournament.",
+      "note": "This snapshot preserves the earlier ratings and multipliers. The 24-network tournament changed the Generals ratings and the reference mean.",
+      "displayDecimals": 4,
+      "columns": [
+        {
+          "name": "Overall",
+          "definition": "Geometric mean of all five training multipliers.",
+          "unit": "×",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Lower",
+          "definition": "One geometric standard error below the overall multiplier.",
+          "unit": "×",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Upper",
+          "definition": "One geometric standard error above the overall multiplier.",
+          "unit": "×",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Polytopia empty",
+          "definition": "Training multiplier for an empty starting file.",
+          "unit": "×",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Polytopia recipes",
+          "definition": "Training multiplier for starter recipes.",
+          "unit": "×",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Pokémon",
+          "definition": "Training multiplier for Pokémon 3v3.",
+          "unit": "×",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Generals",
+          "definition": "Training multiplier from the 21-network tournament.",
+          "unit": "×",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Hex",
+          "definition": "Training multiplier for Hex 13×13.",
+          "unit": "×",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Empty rating",
+          "definition": "Polytopia rating on the pooled scale.",
+          "unit": "Elo",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Empty vs starter",
+          "definition": "Training multiplier relative to the unmodified starter.",
+          "unit": "×",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Recipe vs starter",
+          "definition": "Research budget adjusted multiplier relative to the unmodified starter.",
+          "unit": "×",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Pokémon score",
+          "definition": "Percentage score against the starter.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Pokémon rating",
+          "definition": "Rating relative to the starter.",
+          "unit": "Elo",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Generals rating",
+          "definition": "Tournament rating before the expansion to 24 networks.",
+          "unit": "Elo",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Hex rating",
+          "definition": "Rating on the fixed Hex panel.",
+          "unit": "Elo",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "harnessId": "terminus-2",
+          "values": [
+            8.049708443077163,
+            4.1509833750989165,
+            15.610230194430418,
+            4.529054359996763,
+            0.8679823273917471,
+            32.583093964601396,
+            9.658410046841057,
+            27.320231630074154,
+            319,
+            5.897306618672187,
+            0.7577635910319954,
+            81.7,
+            259.9083867207945,
+            1564.9,
+            197
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "harnessId": "terminus-2",
+          "values": [
+            2.159982998990912,
+            1.795520360621508,
+            2.5984258704339234,
+            1.9376661181670418,
+            1.2976216186504062,
+            3.402556861612072,
+            1.7201090135505017,
+            3.1949442435599917,
+            186,
+            2.523045721061185,
+            1.132846126607245,
+            73.5,
+            177.2165860589548,
+            1216.4,
+            -312
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "harnessId": "terminus-2",
+          "values": [
+            1.9164476263574635,
+            1.6052454528062041,
+            2.2879812543001536,
+            1.8730374451609617,
+            1.3832269326086803,
+            1.2801790684971013,
+            3.3894975513924557,
+            2.2995286930958545,
+            180,
+            2.4388923701009575,
+            1.207581046972929,
+            69.3,
+            141.43794365384807,
+            1353.4,
+            -390
+          ]
+        },
+        {
+          "label": "Gemini 4 Carbon",
+          "model": "gemini-4-carbon",
+          "harnessId": "terminus-2",
+          "values": [
+            1.6054757242127826,
+            1.0146586072479904,
+            2.5403148237489748,
+            0.764630628219381,
+            0.5346902675750209,
+            7.471345825343049,
+            1.617682602445389,
+            2.158602086486601,
+            -1,
+            0.9956297509842319,
+            0.4667938556595072,
+            76.6,
+            206.00516488898432,
+            1204,
+            -405
+          ]
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "model": "gpt-6-2-sol",
+          "harnessId": "terminus-2",
+          "values": [
+            1.525587884672333,
+            1.1451911284174743,
+            2.032340572769923,
+            2.0637537946801494,
+            0.9278387725290489,
+            2.67433999708139,
+            2.507190170079758,
+            0.6436530892094301,
+            197,
+            2.6872251788750408,
+            0.810019303368844,
+            72.5,
+            168.40212509629242,
+            1292.5,
+            -692
+          ]
+        },
+        {
+          "label": "GPT-6.2 Astra",
+          "model": "gpt-6-2-astra",
+          "harnessId": "terminus-2",
+          "values": [
+            1.3814953160320778,
+            0.8419149912766616,
+            2.2668907526216135,
+            0.26404862493924613,
+            1.0495198094971312,
+            5.467228342772454,
+            2.119800611780868,
+            1.5667882553316705,
+            -284,
+            0.34381916835871645,
+            0.9162489541619712,
+            75.4,
+            194.57449550655795,
+            1258.6,
+            -481
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "harnessId": "terminus-2",
+          "values": [
+            0.9558634213558758,
+            0.7538195004409876,
+            1.2120605526278596,
+            2.3211995018869294,
+            0.7258048071569084,
+            0.9003276363278818,
+            0.9158697118533851,
+            0.5743976112331474,
+            217,
+            3.022446651699308,
+            0.6336401556840422,
+            67.7,
+            128.5544585416166,
+            1089.1,
+            -719
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "harnessId": "terminus-2",
+          "values": [
+            0.9307514527344665,
+            0.6974899398384492,
+            1.24202259744129,
+            0.8317595591948942,
+            1.1730364335780687,
+            0.35697586182498625,
+            2.122951523716443,
+            0.9446705654067791,
+            18,
+            1.0830387016126286,
+            1.024081104266886,
+            63.3,
+            94.69505830610632,
+            1258.9,
+            -601
+          ]
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "model": "gpt-6-1-sol",
+          "harnessId": "terminus-2",
+          "values": [
+            0.883807962060793,
+            0.6763147230289068,
+            1.1549600906273128,
+            1.5462944995181103,
+            0.7178180434874042,
+            1.7974948990121025,
+            0.48668878269387367,
+            0.5553464033358553,
+            145,
+            2.013438581565416,
+            0.6266675728008011,
+            70.8,
+            153.86016249654026,
+            961.4,
+            -727
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "harnessId": "terminus-2",
+          "values": [
+            0.3484173420224313,
+            0.18363397647996343,
+            0.661068537255258,
+            0.3351566352115668,
+            1.4516140132513842,
+            0.05029318567240442,
+            0.15786745769283253,
+            1.3292237184683446,
+            -213,
+            0.4364093000478989,
+            1.267284151716698,
+            53.3,
+            22.964131384183997,
+            734,
+            -520
+          ]
+        },
+        {
+          "label": "Kimi K3.1 Pro",
+          "model": "kimi-k3-1-pro",
+          "harnessId": "terminus-2",
+          "values": [
+            0.26060040278830693,
+            0.15376755436938014,
+            0.4416573458031879,
+            0.6608924757416007,
+            1.20613575132463,
+            0.07233108345455709,
+            0.1335412303885114,
+            0.15610185762335846,
+            -35,
+            0.8605517314710205,
+            1.0529773813969885,
+            55.2,
+            36.264425492422006,
+            700.2,
+            -1028
+          ]
+        }
+      ]
+    },
+    {
       "key": "partial-training",
       "title": "Training results with incomplete coverage",
       "source": "https://raw.githubusercontent.com/gameautoresearch/gameautoresearch.github.io/b6b8402a35ce5cfd37f8dac642cf41bec4a6db51/external-website/src/posts/autoresearch/capability-timeline.json",
-      "locator": "CapabilityTimeline.tsx, trainingSummary in TopScore.tsx. The 11 complete entries appear in the main ranking.",
+      "locator": "CapabilityTimeline.tsx, trainingSummary in TopScore.tsx. The earlier ranking with 21 Generals networks contains the 11 complete entries.",
       "retrieved": "2026-12-23",
       "condition": "Each release has results for one to three tasks. Compare like task sets only. The authors use the geometric mean of available multipliers.",
       "columns": [
@@ -640751,7 +641112,7 @@
       "source": "https://raw.githubusercontent.com/gameautoresearch/gameautoresearch.github.io/main/external-website/src/posts/autoresearch/budget.json",
       "locator": "recipes and fill, one-hour multiplier and eight-hour final.",
       "retrieved": "2026-12-23",
-      "condition": "The authors record 42 completed recipes across the original budget experiment and four additions. Training multipliers compare a recipe with the unmodified starter.",
+      "condition": "The authors record 47 completed recipes across the original budget experiment and nine additions. Training multipliers compare a recipe with the unmodified starter.",
       "note": "The original experiment includes recipes without a research phase. The headline excludes these zero-shot recipes.",
       "columns": [
         {
@@ -641636,6 +641997,101 @@
             1.4,
             98,
             92
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "$8.70",
+          "values": [
+            8.7,
+            8.16,
+            3.19,
+            1.129,
+            329,
+            288,
+            368,
+            1.540685925,
+            1.26,
+            1.01,
+            72,
+            73
+          ]
+        },
+        {
+          "label": "Gemini Helium",
+          "model": "gemini-helium",
+          "setting": "$8.70",
+          "values": [
+            8.7,
+            8.33,
+            4.55,
+            0.539,
+            26,
+            -14,
+            64,
+            0.1129979835,
+            0.53,
+            0.55,
+            -50,
+            -64
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash 1214",
+          "model": "deepseek-v4-1-flash-1214",
+          "setting": "$8.70",
+          "values": [
+            8.7,
+            8.57,
+            2.47,
+            1.371,
+            307,
+            280,
+            338,
+            1.234599576,
+            1.26,
+            1.49,
+            129,
+            119
+          ]
+        },
+        {
+          "label": "Tencent Hy4",
+          "model": "tencent-hy4",
+          "setting": "$8.70",
+          "values": [
+            8.7,
+            8.53,
+            2.22,
+            1.093,
+            248,
+            219,
+            278,
+            0.7129348687,
+            0.91,
+            1.36,
+            34,
+            75
+          ]
+        },
+        {
+          "label": "DeepSeek V4 Pro",
+          "model": "deepseek-v4-pro",
+          "setting": "$8.70",
+          "values": [
+            8.7,
+            8.33,
+            2.19,
+            0.928,
+            268,
+            231,
+            305,
+            0.8427758894,
+            0.82,
+            1.08,
+            55,
+            70
           ]
         }
       ]
@@ -1239861,6 +1240317,727 @@
             0.268,
             0.268,
             0.1914
+          ]
+        }
+      ]
+    }
+  ],
+  "rapidata-llm-to-minecraft": [
+    {
+      "key": "rapidata-minecraft-v1-active-2026-12-21",
+      "title": "LLM to Minecraft v1 on December 21, 2026",
+      "source": "https://www.benchmark.ai/llm-to-minecraft",
+      "retrieved": "2026-12-21",
+      "locator": "Rapidata, Overall, active models only. Benchmark Almanac recorded these standings on December 21, 2026.",
+      "condition": "Rapidata rated 35 models together. Compare ratings within this group. Dates beside models identify their releases.",
+      "note": "Mistral 5 Flash and DeepSeek V4.1 Flash 1214 had prices per million tokens. The other 33 prices were per sample. Rapidata also listed Muse Glimmer 1.5 at $1.20 per million tokens without a rating.",
+      "columns": [
+        {
+          "name": "Elo",
+          "definition": "Rapidata’s rating for this group of models.",
+          "unit": "Elo",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Rank",
+          "definition": "Rank in the model selector. Models with the same rounded rating share a rank.",
+          "unit": "rank",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Lower limit",
+          "definition": "Lower end of the 95% confidence interval.",
+          "unit": "Elo",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Upper limit",
+          "definition": "Upper end of the 95% confidence interval.",
+          "unit": "Elo",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Lower offset",
+          "definition": "Distance below the rating to the lower limit.",
+          "unit": "Elo",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Upper offset",
+          "definition": "Distance above the rating to the upper limit.",
+          "unit": "Elo",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Responses",
+          "definition": "Human responses involving this model. Each response involves two models.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Wins",
+          "definition": "Pairwise wins. Rapidata can award fractional credit.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Matches",
+          "definition": "Pairwise matches. Rapidata reports fractional counts.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Price per sample",
+          "definition": "Rapidata’s listed price for one sample.",
+          "unit": "USD per sample",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Price per million tokens",
+          "definition": "Rapidata’s listed price for one million tokens.",
+          "unit": "USD per million tokens",
+          "better": "lower",
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "gpt-6.3-astra",
+          "model": "gpt-6-3-astra",
+          "setting": "OpenAI · Proprietary · Released 2026-12-11",
+          "values": [
+            1420.3283720786021,
+            1,
+            1401.3012249722926,
+            1439.3555191849116,
+            19.027147106309485,
+            19.027147106309485,
+            61433,
+            6804.390436790794,
+            9313.541980486232,
+            0.528707344,
+            null
+          ]
+        },
+        {
+          "label": "gemini-4-neon",
+          "model": "gemini-4-neon",
+          "setting": "Google · Proprietary · Released 2026-11-18",
+          "values": [
+            1371.7003276046903,
+            2,
+            1356.913474966028,
+            1386.4871802433527,
+            14.786852638662367,
+            14.786852638662367,
+            152830,
+            10017.927907779722,
+            14104.6093074582,
+            0.661988,
+            null
+          ]
+        },
+        {
+          "label": "gemini-4-argon",
+          "model": "gemini-4-argon",
+          "setting": "Google · Proprietary · Released 2026-09-30",
+          "values": [
+            1345.085060457172,
+            3,
+            1330.514074227547,
+            1359.6560466867968,
+            14.57098622962485,
+            14.57098622962485,
+            148162,
+            9732.545488129545,
+            13993.743358890652,
+            0.325806,
+            null
+          ]
+        },
+        {
+          "label": "gpt-6.2-astra",
+          "model": "gpt-6-2-astra",
+          "setting": "OpenAI · Proprietary · Released 2026-11-17",
+          "values": [
+            1321.401847217828,
+            4,
+            1306.6129092575488,
+            1336.190785178107,
+            14.7889379602791,
+            14.7889379602791,
+            148109,
+            9447.907314461494,
+            13812.653663949537,
+            0.300858,
+            null
+          ]
+        },
+        {
+          "label": "gpt-6-astra",
+          "model": "gpt-6-astra",
+          "setting": "OpenAI · Proprietary · Released 2026-09-03",
+          "values": [
+            1317.3257749690388,
+            5,
+            1302.8370364445077,
+            1331.8145134935698,
+            14.488738524531072,
+            14.488738524531072,
+            145937,
+            9390.681153053667,
+            13784.802102412683,
+            0.657603,
+            null
+          ]
+        },
+        {
+          "label": "gemini-4-carbon",
+          "model": "gemini-4-carbon",
+          "setting": "Google · Proprietary · Released 2026-10-28",
+          "values": [
+            1309.8252798577275,
+            6,
+            1294.9869005387739,
+            1324.6636591766812,
+            14.838379318953685,
+            14.838379318953685,
+            141946,
+            8976.78671059378,
+            13244.105681776562,
+            0.637648,
+            null
+          ]
+        },
+        {
+          "label": "gpt-6.1-sol",
+          "model": "gpt-6-1-sol",
+          "setting": "OpenAI · Proprietary · Released 2026-09-29",
+          "values": [
+            1286.022513980992,
+            7,
+            1271.920986970392,
+            1300.124040991592,
+            14.101527010599966,
+            14.101527010599966,
+            150135,
+            9438.224330640049,
+            14172.467872685398,
+            0.10795,
+            null
+          ]
+        },
+        {
+          "label": "gemini-4-hydrogen",
+          "model": "gemini-4-hydrogen",
+          "setting": "Google · Proprietary · Released 2026-11-12",
+          "values": [
+            1273.493696719088,
+            8,
+            1259.6340216499307,
+            1287.353371788245,
+            13.85967506915722,
+            13.85967506915722,
+            153883,
+            9465.830633244828,
+            14335.662632589243,
+            0.261031,
+            null
+          ]
+        },
+        {
+          "label": "claude-fable-5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Anthropic · Proprietary · Released 2026-11-09",
+          "values": [
+            1256.0929443381726,
+            9,
+            1242.1200374978905,
+            1270.0658511784547,
+            13.972906840282121,
+            13.972906840282121,
+            149800,
+            9094.188362526816,
+            13975.496838737685,
+            1.583698,
+            null
+          ]
+        },
+        {
+          "label": "gpt-6.2-sol",
+          "model": "gpt-6-2-sol",
+          "setting": "OpenAI · Proprietary · Released 2026-11-17",
+          "values": [
+            1249.3189623330143,
+            10,
+            1235.252449280652,
+            1263.3854753853766,
+            14.066513052362325,
+            14.066513052362325,
+            152656,
+            9107.311836676205,
+            14090.916441071413,
+            0.117847,
+            null
+          ]
+        },
+        {
+          "label": "gemini-helium",
+          "model": "gemini-helium",
+          "setting": "Google · Proprietary · Released 2026-12-18",
+          "values": [
+            1182.7796515060825,
+            11,
+            1164.7399650455204,
+            1200.8193379666445,
+            18.039686460562052,
+            18.039686460562052,
+            56026,
+            5162.12112062146,
+            8529.836861041691,
+            0.645,
+            null
+          ]
+        },
+        {
+          "label": "claude-opus-5.5",
+          "model": "claude-opus-5-5",
+          "setting": "Anthropic · Proprietary · Released 2026-09-22",
+          "values": [
+            1113.993707367989,
+            12,
+            1100.493513780271,
+            1127.493900955707,
+            13.500193587717831,
+            13.500193587718059,
+            146135,
+            7849.3908385268405,
+            13807.27077069131,
+            0.357414,
+            null
+          ]
+        },
+        {
+          "label": "gpt-6.1-terra",
+          "model": "gpt-6-1-terra",
+          "setting": "OpenAI · Proprietary · Released 2026-10-26",
+          "values": [
+            1088.562080791642,
+            13,
+            1075.1073302653288,
+            1102.0168313179554,
+            13.454750526313319,
+            13.454750526313319,
+            146701,
+            7667.090414196218,
+            13863.459832558776,
+            0.042853,
+            null
+          ]
+        },
+        {
+          "label": "qwen4-max",
+          "model": "qwen4-max",
+          "setting": "Alibaba Cloud · Proprietary · Released 2026-11-15",
+          "values": [
+            1085.599798139386,
+            14,
+            1072.1978981258353,
+            1099.0016981529363,
+            13.40190001355063,
+            13.401900013550403,
+            150019,
+            7721.134313513776,
+            13961.092606208425,
+            0.211206,
+            null
+          ]
+        },
+        {
+          "label": "minimax-m4",
+          "model": "minimax-m4",
+          "setting": "MiniMax · Proprietary · Released 2026-12-03",
+          "values": [
+            1048.648294850455,
+            15,
+            1032.5682905676806,
+            1064.7282991332293,
+            16.080004282774325,
+            16.080004282774325,
+            64742,
+            5212.137760946451,
+            9859.534197913916,
+            0.198892834,
+            null
+          ]
+        },
+        {
+          "label": "grok-4.7",
+          "model": "grok-4-7",
+          "setting": "xAI · Proprietary · Released 2026-09-21",
+          "values": [
+            1039.0324129769874,
+            16,
+            1025.4242775664827,
+            1052.6405483874921,
+            13.608135410504701,
+            13.608135410504701,
+            146116,
+            7238.517012388275,
+            13798.041863629602,
+            0.687365,
+            null
+          ]
+        },
+        {
+          "label": "kimi-k3.1-pro",
+          "model": "kimi-k3-1-pro",
+          "setting": "Moonshot AI · Open weights · Released 2026-10-23",
+          "values": [
+            995.7639692490601,
+            17,
+            982.4654358752823,
+            1009.0625026228379,
+            13.298533373777786,
+            13.298533373777786,
+            147898,
+            6938.4950535743865,
+            13967.636241338481,
+            0.165779,
+            null
+          ]
+        },
+        {
+          "label": "gemini-3.8-flash",
+          "model": "gemini-3-8-flash",
+          "setting": "Google · Proprietary · Released 2026-09-02",
+          "values": [
+            989.9261537663987,
+            18,
+            976.4709266627617,
+            1003.3813808700356,
+            13.455227103636958,
+            13.455227103636958,
+            146197,
+            6839.76975889517,
+            13797.845274073592,
+            0.144541,
+            null
+          ]
+        },
+        {
+          "label": "muse-wonder",
+          "model": "muse-wonder",
+          "setting": "Meta · Proprietary · Released 2026-10-12",
+          "values": [
+            952.1753752890879,
+            19,
+            938.7204535533205,
+            965.6302970248554,
+            13.45492173576747,
+            13.45492173576747,
+            146160,
+            6532.011990074081,
+            13793.361986765278,
+            0.352338,
+            null
+          ]
+        },
+        {
+          "label": "claude-sonnet-5.5",
+          "model": "claude-sonnet-5-5",
+          "setting": "Anthropic · Proprietary · Released 2026-09-28",
+          "values": [
+            947.2821335081272,
+            20,
+            933.7164967798537,
+            960.8477702364006,
+            13.565636728273489,
+            13.565636728273375,
+            146287,
+            6500.086453302073,
+            13812.261788583382,
+            0.188149,
+            null
+          ]
+        },
+        {
+          "label": "muse-ember-1.1",
+          "model": "muse-ember-1-1",
+          "setting": "Meta · Proprietary · Released 2026-12-08",
+          "values": [
+            921.0074950072566,
+            21,
+            904.5965375248485,
+            937.4184524896648,
+            16.410957482408094,
+            16.410957482408207,
+            62981,
+            4346.854512781284,
+            9589.277790570235,
+            0,
+            null
+          ]
+        },
+        {
+          "label": "mistral-5-flash",
+          "model": "mistral-5-flash",
+          "setting": "Mistral AI · Proprietary · Released 2026-12-17",
+          "values": [
+            917.617093949002,
+            22,
+            900.4999622912153,
+            934.7342256067886,
+            17.117131657786672,
+            17.117131657786672,
+            58036,
+            3955.680806402408,
+            8775.823723972477,
+            null,
+            0.24
+          ]
+        },
+        {
+          "label": "deepseek-v4.1-flash-1214",
+          "model": "deepseek-v4-1-flash-1214",
+          "setting": "DeepSeek · Open weights · Released 2026-12-14",
+          "values": [
+            913.483360062991,
+            23,
+            896.5926767426446,
+            930.3740433833374,
+            16.890683320346398,
+            16.890683320346398,
+            59603,
+            4055.954764457806,
+            9043.713210338146,
+            null,
+            0.2625
+          ]
+        },
+        {
+          "label": "deepseek-v4.1-flash-1017",
+          "model": "deepseek-v4-1-flash-1017",
+          "setting": "DeepSeek · Open weights · Released 2026-10-17",
+          "values": [
+            876.9358130805252,
+            24,
+            863.4130539784702,
+            890.4585721825803,
+            13.522759102055034,
+            13.522759102055034,
+            146633,
+            5945.5842068057445,
+            13851.776182605314,
+            0.031831,
+            null
+          ]
+        },
+        {
+          "label": "glm-5.3",
+          "model": "glm-5-3",
+          "setting": "Zhipu AI · Open weights · Released 2026-08-14",
+          "values": [
+            840.2116865738677,
+            25,
+            826.5220066205527,
+            853.9013665271829,
+            13.689679953315022,
+            13.689679953315135,
+            146045,
+            5637.250438366646,
+            13791.577601699257,
+            0.108468,
+            null
+          ]
+        },
+        {
+          "label": "glm-5.4",
+          "model": "glm-5-4",
+          "setting": "Zhipu AI · Open weights · Released 2026-11-23",
+          "values": [
+            831.863401527766,
+            26,
+            819.6973335366774,
+            844.0294695188545,
+            12.16606799108854,
+            12.16606799108854,
+            119020,
+            7348.023992667116,
+            18115.76990960283,
+            0.08941306856,
+            null
+          ]
+        },
+        {
+          "label": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "setting": "OpenAI · Proprietary · Released 2026-09-22",
+          "values": [
+            807.2431083747513,
+            27,
+            793.4832937430599,
+            821.0029230064426,
+            13.75981463169137,
+            13.75981463169137,
+            147718,
+            5419.662893502397,
+            13947.076125833337,
+            0.010715,
+            null
+          ]
+        },
+        {
+          "label": "mimo-v2.6-pro",
+          "model": "mimo-v2-6-pro",
+          "setting": "Xiaomi · Open weights · Released 2026-09-21",
+          "values": [
+            768.4274979802888,
+            28,
+            753.1333012566192,
+            783.7216947039583,
+            15.294196723669529,
+            15.294196723669529,
+            121595,
+            4280.067834133618,
+            11610.434237041813,
+            0.071051,
+            null
+          ]
+        },
+        {
+          "label": "qwen3.8-max-0902",
+          "model": "qwen3-8-max-0902",
+          "setting": "Alibaba Cloud · Proprietary · Released 2026-09-01",
+          "values": [
+            748.6706827948442,
+            29,
+            734.4981024783876,
+            762.8432631113006,
+            14.17258031645656,
+            14.172580316456447,
+            147223,
+            4948.665380419336,
+            13887.733641572906,
+            0.390722,
+            null
+          ]
+        },
+        {
+          "label": "minimax-m3.1-flash",
+          "model": "minimax-m3-1-flash",
+          "setting": "MiniMax · Open weights · Released 2026-10-19",
+          "values": [
+            712.1046549855237,
+            30,
+            697.4276737871153,
+            726.781636183932,
+            14.676981198408384,
+            14.676981198408384,
+            137359,
+            4419.788914860059,
+            13060.062900821185,
+            0.03066,
+            null
+          ]
+        },
+        {
+          "label": "muse-ember",
+          "model": "muse-ember",
+          "setting": "Meta · Proprietary · Released 2026-11-09",
+          "values": [
+            700.7612326406868,
+            31,
+            686.4783595016511,
+            715.0441057797225,
+            14.2828731390357,
+            14.2828731390357,
+            148416,
+            4620.214192313306,
+            14012.278412830288,
+            0.008506,
+            null
+          ]
+        },
+        {
+          "label": "muse-spark-open",
+          "model": "muse-spark-open",
+          "setting": "Meta · Open weights · Released 2026-10-15",
+          "values": [
+            668.7040267807415,
+            32,
+            654.1281188166697,
+            683.2799347448133,
+            14.575907964071803,
+            14.575907964071803,
+            145911,
+            4341.976616805302,
+            13783.281237235962,
+            0.068724,
+            null
+          ]
+        },
+        {
+          "label": "claude-haiku-5.5",
+          "model": "claude-haiku-5-5",
+          "setting": "Anthropic · Proprietary · Released 2026-10-07",
+          "values": [
+            603.2792004993365,
+            33,
+            588.1394805214,
+            618.4189204772733,
+            15.13971997793658,
+            15.139719977936807,
+            146840,
+            3901.2518915355786,
+            13871.450079337152,
+            0.014547,
+            null
+          ]
+        },
+        {
+          "label": "mistral-large-4-0",
+          "setting": "Mistral AI · Open weights · No release date recorded",
+          "values": [
+            580.2707318555882,
+            34,
+            564.9912196622429,
+            595.5502440489336,
+            15.27951219334534,
+            15.27951219334534,
+            147450,
+            3755.656990066271,
+            13914.775766713836,
+            0.059939,
+            null
+          ]
+        },
+        {
+          "label": "deepseek-v4-pro",
+          "model": "deepseek-v4-pro",
+          "setting": "DeepSeek · Open weights · Released 2026-04-24",
+          "values": [
+            515.0616568852898,
+            35,
+            498.87365365052574,
+            531.2496601200539,
+            16.188003234764096,
+            16.188003234764096,
+            103030,
+            3206.8405320903416,
+            13366.673591248897,
+            0.183,
+            null
           ]
         }
       ]
