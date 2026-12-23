@@ -297993,11 +297993,12 @@
       }
     },
     "game-autoresearch-bench": {
-      "url": "https://gameautoresearch.github.io/",
-      "feed": "https://raw.githubusercontent.com/gameautoresearch/gameautoresearch.github.io/main/external-website/src/posts/autoresearch/top-scores.json",
-      "terms": "The page and its data are published in a public GitHub repository under the MIT license. Results are credited to Game Autoresearch Bench.",
-      "headline": "The page's overall ranking: each of six tasks standardized so 50 is the ten reference models' average and 10 points is their standard deviation, then averaged over the tasks a model ran. The interval is ±1 standard error across its tasks.",
-      "retrieved": "2026-12-21",
+      "url": "https://github.com/gameautoresearch/gameautoresearch.github.io/blob/94a4ffff5e77a95b6aa15d5da60c542150ee949a/external-website/src/posts/autoresearch/Post.tsx#L43-L72",
+      "feed": "https://raw.githubusercontent.com/gameautoresearch/gameautoresearch.github.io/94a4ffff5e77a95b6aa15d5da60c542150ee949a/external-website/src/posts/autoresearch/top-scores.json",
+      "terms": "MIT-licensed public results. The December 20 archive retains the last six-task leaderboard before the scoring change.",
+      "headline": "The December 20 ranking averages six standardized tasks. The ten reference models define a mean of 50 and a standard deviation of 10. The interval shows one standard error across tasks.",
+      "static": "paper",
+      "retrieved": "2026-12-23",
       "rows": 11,
       "unmatched": [],
       "reference": [
@@ -298022,7 +298023,7 @@
         "generals": {
           "name": "Generals",
           "group": "Task",
-          "note": "The submitted networks' Elo in a 20-network Generals.io tournament. Standardized score."
+          "note": "The submitted networks' Elo in a 21-network Generals.io tournament. Standardized score."
         },
         "hex": {
           "name": "Hex 13×13",
@@ -298072,10 +298073,72 @@
           "better": "higher",
           "note": "Skill relative to a blind guess."
         }
+      }
+    },
+    "game-autoresearch-bench-compute": {
+      "url": "https://gameautoresearch.github.io/#results",
+      "feed": "https://raw.githubusercontent.com/gameautoresearch/gameautoresearch.github.io/main/external-website/src/posts/autoresearch/TopScore.tsx",
+      "terms": "Game Autoresearch Bench publishes the scoring rules and aggregate chart data under the MIT license.",
+      "headline": "Geometric mean of five training-compute multipliers against ten reference models. Whiskers show one geometric standard error across tasks. Forecasting is separate.",
+      "retrieved": "2026-12-23",
+      "rows": 11,
+      "unmatched": [],
+      "reference": [
+        "Terminus-2"
+      ],
+      "parts": {
+        "polytopiaEmpty": {
+          "name": "Polytopia, empty file"
+        },
+        "polytopiaRecipes": {
+          "name": "Polytopia, starter"
+        },
+        "pokemon": {
+          "name": "Pokémon 3v3"
+        },
+        "generals": {
+          "name": "Generals.io tournament"
+        },
+        "hex": {
+          "name": "Hex 13×13"
+        }
       },
-      "failed": {
-        "date": "2026-12-22",
-        "error": "Game Autoresearch Bench: RECIPE_TASKS missing from the source"
+      "stats": {
+        "emptyElo": {
+          "name": "Polytopia empty file, Elo",
+          "unit": "elo",
+          "better": "higher"
+        },
+        "emptyStarter": {
+          "name": "Polytopia empty file vs starter",
+          "unit": "speedup",
+          "better": "higher"
+        },
+        "recipeStarter": {
+          "name": "Polytopia recipe vs starter",
+          "unit": "speedup",
+          "better": "higher"
+        },
+        "pokemonScore": {
+          "name": "Pokémon score against starter",
+          "unit": "%",
+          "better": "higher"
+        },
+        "pokemonElo": {
+          "name": "Pokémon vs starter, Elo",
+          "unit": "elo",
+          "better": "higher"
+        },
+        "generalsElo": {
+          "name": "Generals tournament Elo",
+          "unit": "elo",
+          "better": "higher"
+        },
+        "hexElo": {
+          "name": "Hex panel Elo",
+          "unit": "elo",
+          "better": "higher"
+        }
       }
     },
     "game-of-24": {

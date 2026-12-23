@@ -126,6 +126,7 @@ export const reportSources = new Map<string, string>([
   ['focusbench-meta', 'https://research.meta.ai/blog/muse-wonder'],
   ['func-calling-eval', 'https://huggingface.co/NousResearch/Hermes-2-Pro-Mistral-7B#function-calling-evaluations'],
   ['fxbench', 'https://github.com/SANKET7738/fxbench#updated-results-november-2026'],
+  ['game-autoresearch-bench', 'https://github.com/gameautoresearch/gameautoresearch.github.io/blob/94a4ffff5e77a95b6aa15d5da60c542150ee949a/external-website/src/posts/autoresearch/Post.tsx#L43-L72'],
   ['gdpval-mm', 'https://raw.githubusercontent.com/MiniMax-AI/MiniMax-M2.5/main/figures/bench_7.png'],
   ['gdpval-v2-openai', 'https://openai.com/index/introducing-gpt-6-2-astra-sol/'],
   ['general-agent-benchmark-moonshot', 'https://www.kimi.com/en/blog/kimi-k2-5'],
