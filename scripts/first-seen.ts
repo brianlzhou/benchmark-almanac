@@ -151,6 +151,10 @@ const credits = new Map([
 // participant is a new observation. Never infer a rename from equal scores alone.
 type Identity = [entry: string, setting: string | null, harness: string | null];
 const corrections: [board: string, feed: string, before: Identity, after: Identity, score?: number][] = [];
+// MedBench reports an August 2024 release for this August 2025 evaluation.
+corrections.push(['medbench-opencompass-3',
+  'https://medbench.opencompass.org.cn/api/v1/base/evaluation/list/v3 (periodId=3, evaluationType=1,3)',
+  ['grok-2-dec-2024', null, null], ['grok-2-aug-2024', null, null], 78.5]);
 // The March 11 result changed only the capitalization of its model label.
 const unhingedPage = 'https://huggingface.co/spaces/overhead520/Unhinged-ERP-Benchmark';
 corrections.push(['unhinged-erp-benchmark', unhingedPage + '/raw/main/index.html',
@@ -246,6 +250,18 @@ const raycasterSetting = 'V0.2; high 81 / 81 tasks; 81 tasks';
 corrections.push(['biopharma-bench', raycaster, [flash, raycasterSetting, 'Pi'], [october, raycasterSetting, 'Pi'], 48.1]);
 corrections.push(['deepfinance', 'https://www.juliusresearch.ai/blog/deep-finance (chart aria-labels: mean rubric score, cost per task, tokens per task)',
   [flash, 'max', 'OpenCode 1.19.3'], [october, 'max', 'OpenCode 1.19.3']]);
+// Agent Arena's December 15 release names the October Flash and August Pro
+// checkpoints. The reader put Pro's checkpoint date in the publication field.
+const agentFeed = 'https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset (subset ';
+const agentRelease = '2026-12-15';
+const agentCorrections = [
+  ['agent-arena', 'agent, split latest, category overall)', -0.4382, -2.7969],
+  ['agent-arena-index', 'agent_capability, split latest, every category)', 1095.39, 1071.8],
+] as const;
+for (const [id, subset, max, high] of agentCorrections) {
+  corrections.push([id, agentFeed + subset, [flash, 'max', null], [october, 'max', null], max]);
+  corrections.push([id, agentFeed + subset, ['deepseek-v4-pro', 'high', null], ['deepseek-v4-pro-0813', 'high', null], high]);
+}
 // These SuperCLUE tables predate some of the releases chosen by a bare model name.
 // Scope each correction to the published round, total and original setting.
 const workbook = (folder: string, month: string) =>
@@ -584,7 +600,26 @@ function correctionMoves(prev: Snapshot, cur: Snapshot, moved: Map<string, strin
     if (!a || !b || !Number.isFinite(a[4]) || a[4] !== b[4] || !isDeepStrictEqual(a.slice(6, 9), b.slice(6, 9))) continue;
     if (score !== undefined && (a[4] !== score || !cur.released.get(b[1]) || b[5] !== cur.released.get(b[1]) ||
         (!before[0].startsWith('~') && a[5] !== prev.released.get(a[1])))) continue;
-    if (id === 'unhinged-erp-benchmark') {
+    if (id === 'agent-arena' || id === 'agent-arena-index') {
+      const index = id === 'agent-arena-index', max = after[0] === october;
+      const [sessions, observations, low, high, count] = index
+        ? max ? [146720, undefined, 1090.2, 1100.6, 17] : [5456, undefined, 1049.6, 1094, 15]
+        : max ? [168340, 7713400, -0.9412, 0.0649, 26] : [5492, 112720, -5.0139, -0.58, 24];
+      const m = a[8] as Record<string, number> | undefined;
+      const info = { run: agentRelease, low, high, license: 'MIT' };
+      if (cur.boards[id].url !== 'https://arena.ai/leaderboard/agent' ||
+          a[5] !== (max ? '2026-09-09' : '2026-04-24') || b[5] !== (max ? '2026-10-17' : '2026-08-13') ||
+          !m || m.sessions !== sessions || m.observations !== observations || m.ciLow !== low || m.ciHigh !== high ||
+          Object.keys(m).length !== count || !isDeepStrictEqual(a.slice(6, 8), [null, null]) ||
+          !isDeepStrictEqual(a.slice(9), [{ ...info, run: max ? agentRelease : '2026-08-13' }]) ||
+          !isDeepStrictEqual(b.slice(9), [info])) continue;
+    } else if (id === 'medbench-opencompass-3') {
+      const metrics = { medKnowledge: 80.8, medLangGen: 77.7, medComplexInfer: 79.5, medSee: 77.7, medSafetyEthics: 77.1 };
+      const info = { run: '2025-08-13', open: false };
+      if (cur.boards[id].url !== 'https://medbench.opencompass.org.cn/leaderboard' ||
+          !isDeepStrictEqual(a.slice(4), [score, '2024-12-12', null, null, metrics, info]) ||
+          !isDeepStrictEqual(b.slice(4), [score, '2024-08-13', null, null, metrics, { ...info, reportedRelease: '2024-08-13' }])) continue;
+    } else if (id === 'unhinged-erp-benchmark') {
       if (cur.boards[id].url !== unhingedPage || a[4] !== 66 || a[5] !== '2026-03-11' ||
           !isDeepStrictEqual(a.slice(4), b.slice(4))) continue;
     } else if (after[0] === october) {
