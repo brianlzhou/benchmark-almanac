@@ -33,7 +33,7 @@ const DOMAIN_KEYS: [string, string, string][] = [
   ['Classical dynamics & mathematical physics', 'classical', 'Classical dynamics and mathematical physics'],
   ['Fluids, plasmas & gravitation', 'fluids', 'Fluids, plasmas and gravitation'],
   ['Atomic, optical & field theory', 'atomic', 'Atomic, optical and field theory'],
-  ['Formal proofs (Lean 4)', 'lean4', 'Formal proofs (Lean 4)'],
+  ['Mathematical physics (Lean 4)', 'lean4', 'Mathematical physics (Lean 4)'],
 ];
 
 const board: Leaderboard = {
@@ -72,11 +72,11 @@ const board: Leaderboard = {
       if (typeof m.n_L2 === 'number' && Number.isFinite(m.n_L2)) metrics.nL2 = m.n_L2;
       if (typeof m.n_L3 === 'number' && Number.isFinite(m.n_L3)) metrics.nL3 = m.n_L3;
       if (typeof m.n_L4 === 'number' && Number.isFinite(m.n_L4)) metrics.nL4 = m.n_L4;
-      if (m.domain_means) {
-        for (const [src, k] of DOMAIN_KEYS) {
-          const v = m.domain_means[src]?.mean;
-          if (typeof v === 'number' && Number.isFinite(v)) metrics[k] = v;
-        }
+      // A renamed domain used to silently remove the entire Lean 4 column.
+      for (const [src, k] of DOMAIN_KEYS) {
+        const v = m.domain_means?.[src]?.mean;
+        if (typeof v !== 'number' || !Number.isFinite(v)) throw new Error('OpenPhysics-Bench missing domain: ' + src);
+        metrics[k] = v;
       }
       const low = Array.isArray(m.ci_full) && typeof m.ci_full[0] === 'number' ? m.ci_full[0] : undefined;
       const high = Array.isArray(m.ci_full) && typeof m.ci_full[1] === 'number' ? m.ci_full[1] : undefined;

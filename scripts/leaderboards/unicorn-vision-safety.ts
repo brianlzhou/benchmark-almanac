@@ -22,9 +22,11 @@ const board: Leaderboard = {
     }
     const tokens = ['# prompt tokens', '# output tokens'].map(name => group.header.findIndex(c => c.value === name));
     if (tokens.includes(-1)) throw new Error('Missing VHELM token columns');
+    const seen = new Set<string>();
     const scores = subsets.map(t => {
       const key = t.title.slice(9);
-      board.parts![key] = key;
+      if (!Object.hasOwn(board.parts!, key) || seen.has(key)) throw new Error('Unknown or repeated Unicorn subject: ' + key);
+      seen.add(key);
       return {key, values: new Map(t.rows.map(c => [c[0].value, c[1].value]))};
     });
     const rows = group.rows.map(c => {

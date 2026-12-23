@@ -34,7 +34,7 @@ for (const [file,title] of tasks) {
     }
   } else {
     const key = title;
-    staticParts[key] = { name: key, unit: file === 'model_based' ? '%' : '%' };
+    staticParts[key] = { name: key, unit: '%' };
     for (const lang of languageCodes) staticParts[`${key}: ${lang}`] = { name: `${key}: ${lang}`, unit: '%' };
   }
 }
@@ -47,7 +47,6 @@ const board: Leaderboard = {
   aliases: { 'DeepSeek-V3 671B':'deepseek-v3', 'InternLM2.5 20B':'internlm2-5-20b-chat', 'gpt-4o-mini-2024-07-18':'gpt-4o-mini', 'gpt-4o-2024-08-06':'gpt-4o-aug-2024' },
   async fetch() {
     const results = new Map<string,LeaderboardRow>();
-    const parts: Record<string,BoardPart> = {};
     for (const [file,title,factor] of tasks) {
       if (results.size) await new Promise(resolve => setTimeout(resolve,1000));
       const lines = (await fetchText(base+file+'.csv')).replace(/^\uFEFF/,'').split(/\r?\n/);
@@ -60,8 +59,9 @@ const board: Leaderboard = {
         if (!avg) throw new Error('Missing language average in '+file);
         const part = [title,columns[0]].filter(Boolean).join(': ').replace('->',' to ');
         const translation = file.includes('trans');
-        parts[part] = { name:part, unit:translation ? 'score' : '%', ...(part.endsWith(' TER') ? {better:'lower' as const} : {}) };
         if (!translation && !columns.includes('en')) throw new Error('Missing English column in '+file);
+        const languages = columns.slice(2,columns.indexOf(avg));
+        if (new Set(languages).size !== languages.length) throw new Error('Repeated BenchMAX language in '+part);
         columns[0] = 'Model';
         lineset[0] = columns.join(',');
         let count = 0;
@@ -75,7 +75,7 @@ const board: Leaderboard = {
           const row = results.get(model);
           if (!row) continue;
           row.metrics![part] = value;
-          for (const lang of columns.slice(2,columns.indexOf(avg))) {
+          for (const lang of languages) {
             const n = cell[lang]?.trim();
             if (n && Number.isFinite(Number(n))) row.metrics![part+': '+lang] = Number(n)*factor;
           }
@@ -85,7 +85,13 @@ const board: Leaderboard = {
         if (!count) throw new Error('No results for '+part);
       }
     }
-    board.parts = parts;
+    // The declarations cover both averages and language columns. A row can omit
+    // a task, but a new score must not silently inherit another task's unit.
+    for (const row of results.values()) {
+      for (const key of Object.keys(row.metrics!)) {
+        if (key !== 'std' && !Object.hasOwn(staticParts, key)) throw new Error('Unknown BenchMAX measure: ' + key);
+      }
+    }
     return checked([...results.values()],24);
   },
 };
