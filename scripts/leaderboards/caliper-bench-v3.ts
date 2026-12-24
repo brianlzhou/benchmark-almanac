@@ -4,6 +4,34 @@ import type { Leaderboard } from './types.ts';
 import { fetchText } from '../lib/util.ts';
 import { jsonAfter } from '../lib/html.ts';
 
+// Caliper sometimes emits bare NaN for missing semantic redundancy. Match
+// only that field on DATA rows. Quoted values and nested objects stay intact.
+export function caliperData(page: string): Record<string, unknown>[] {
+  const marker = 'const DATA = ';
+  const at = page.indexOf(marker);
+  if (at < 0) throw new Error('Missing Caliper DATA');
+  const src = page.slice(at + marker.length).trimStart();
+  if (!src.startsWith('[')) throw new Error('Expected Caliper DATA array');
+  const tokens = /"internal_semantic_redundancy_mean"[ \t\r\n]*:[ \t\r\n]*NaN(?=[ \t\r\n]*[,}])|"(?:\\.|[^"\\])*"|[[\]{}]/g;
+  let depth = 0, from = 0, json = '';
+  for (const { 0: token, index } of src.matchAll(tokens)) {
+    if (token === '[' || token === '{') depth++;
+    else if (token === ']' || token === '}') {
+      if (--depth === 0) {
+        return JSON.parse(json + src.slice(from, index + 1), (_, value) => {
+          if (typeof value === 'number' && !Number.isFinite(value)) throw new Error('Nonfinite Caliper number');
+          return value;
+        });
+      }
+    } else if (depth === 2 && token.endsWith('NaN')) {
+      const end = index + token.length;
+      json += src.slice(from, end - 3) + 'null';
+      from = end;
+    }
+  }
+  throw new Error('Unterminated Caliper DATA');
+}
+
 const FEED = "https://caliperbench.com/";
 const board: Leaderboard = {
   benchmark: "caliper-bench-v3",
@@ -147,7 +175,7 @@ const board: Leaderboard = {
   async fetch() {
     const page = await fetchText(FEED);
     const expected = Number(page.match(/>([\d,]+) models · generated/)?.[1].replace(/,/g, ''));
-    const data = jsonAfter<Record<string, unknown>[]>(page, 'const DATA = ');
+    const data = caliperData(page);
     const cols = jsonAfter<{field: string; percent: boolean}[]>(page, 'const COLS = ');
     if (!expected || data.length !== expected || expected < 903 || !cols.some(c => c.field === 'cw_score_v3')) throw new Error('Caliper row count or CW column changed');
     return data.map(r => {
@@ -156,6 +184,10 @@ const board: Leaderboard = {
       const metrics: Record<string, number> = {};
       for (const { field, percent } of cols) {
         const value = r[field];
+        if (field !== 'display_name' && value != null &&
+            (typeof value !== 'number' || !Number.isFinite(value * (percent ? 100 : 1)))) {
+          throw new Error('Invalid Caliper measurement: ' + field);
+        }
         if (typeof value === 'number' && field !== 'cw_score_v3' && field !== 'parameter_count_b' && field !== 'rank' && field !== 'context_length' && !field.endsWith('_se_v3')) metrics[field] = value * (percent ? 100 : 1);
       }
       const se = r.cw_se_v3;
