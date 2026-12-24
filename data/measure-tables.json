@@ -1,4 +1,3575 @@
 {
+  "b2b-parts-rec": [
+    {
+      "key": "table-4",
+      "title": "Leave-one-out results",
+      "source": "https://arxiv.org/html/2612.36801v1#S4.T4",
+      "locator": "Section 4, Table 4. The two columns give the mean and standard deviation over five seeds.",
+      "condition": "The last interaction of each buyer forms the test set. The previous interaction forms the validation set.",
+      "retrieved": "2026-12-24",
+      "columns": [
+        {
+          "name": "Recall at 20",
+          "definition": "Mean fraction of held-out parts among the first 20 recommendations from the full catalog.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "NDCG at 20",
+          "definition": "Mean normalized discounted cumulative gain among the first 20 recommendations.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Recall standard deviation",
+          "definition": "Standard deviation of recall at 20 across the five runs.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "NDCG standard deviation",
+          "definition": "Standard deviation of NDCG at 20 across the five runs.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "FPMC",
+          "values": [
+            0.1607,
+            0.0779,
+            0.0131,
+            0.0055
+          ]
+        },
+        {
+          "label": "NextItNet",
+          "values": [
+            0.19,
+            0.0991,
+            0.0165,
+            0.0062
+          ]
+        },
+        {
+          "label": "GRU4Rec",
+          "values": [
+            0.2776,
+            0.162,
+            0.0056,
+            0.0045
+          ]
+        },
+        {
+          "label": "RepeatNet",
+          "values": [
+            0.2941,
+            0.1532,
+            0.0193,
+            0.0121
+          ]
+        },
+        {
+          "label": "NARM",
+          "values": [
+            0.2986,
+            0.1686,
+            0.0082,
+            0.0071
+          ]
+        },
+        {
+          "label": "BERT4Rec",
+          "values": [
+            0.3078,
+            0.172,
+            0.0206,
+            0.0124
+          ]
+        },
+        {
+          "label": "FDSA",
+          "values": [
+            0.3534,
+            0.1857,
+            0.0218,
+            0.0072
+          ]
+        },
+        {
+          "label": "SASRec",
+          "values": [
+            0.3699,
+            0.195,
+            0.0103,
+            0.0085
+          ]
+        },
+        {
+          "label": "FASER",
+          "values": [
+            0.424,
+            0.221,
+            0.003,
+            0.001
+          ]
+        }
+      ],
+      "note": "The paper prints FASER recall as 0.424. The repository gives 0.4241 for the same comparison."
+    },
+    {
+      "key": "table-5",
+      "title": "Temporal split results",
+      "source": "https://arxiv.org/html/2612.36801v1#S4.T5",
+      "locator": "Section 4, Table 5. The two columns give the mean and standard deviation over five seeds.",
+      "condition": "One global time cutoff assigns the first 70% of interactions to training, the next 15% to validation and the last 15% to testing.",
+      "retrieved": "2026-12-24",
+      "columns": [
+        {
+          "name": "Recall at 20",
+          "definition": "Mean fraction of held-out parts among the first 20 recommendations from the full catalog.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "NDCG at 20",
+          "definition": "Mean normalized discounted cumulative gain among the first 20 recommendations.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Recall standard deviation",
+          "definition": "Standard deviation of recall at 20 across the five runs.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "NDCG standard deviation",
+          "definition": "Standard deviation of NDCG at 20 across the five runs.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "FPMC",
+          "values": [
+            0.2989,
+            0.2015,
+            0.0037,
+            0.0021
+          ]
+        },
+        {
+          "label": "NextItNet",
+          "values": [
+            0.4744,
+            0.3318,
+            0.0036,
+            0.0016
+          ]
+        },
+        {
+          "label": "RepeatNet",
+          "values": [
+            0.4965,
+            0.3265,
+            0.0021,
+            0.001
+          ]
+        },
+        {
+          "label": "NARM",
+          "values": [
+            0.5145,
+            0.3675,
+            0.0016,
+            0.0023
+          ]
+        },
+        {
+          "label": "GRU4Rec",
+          "values": [
+            0.5351,
+            0.3916,
+            0.0036,
+            0.0025
+          ]
+        },
+        {
+          "label": "BERT4Rec",
+          "values": [
+            0.5659,
+            0.401,
+            0.0008,
+            0.0002
+          ]
+        },
+        {
+          "label": "FDSA",
+          "values": [
+            0.5683,
+            0.3868,
+            0.0005,
+            0.0011
+          ]
+        },
+        {
+          "label": "SASRec",
+          "values": [
+            0.5923,
+            0.4014,
+            0.001,
+            0.0007
+          ]
+        },
+        {
+          "label": "FASER",
+          "values": [
+            0.6224,
+            0.4182,
+            0.0004,
+            0.0015
+          ]
+        }
+      ]
+    },
+    {
+      "key": "table-6",
+      "title": "Feature comparisons",
+      "source": "https://arxiv.org/html/2612.36801v1#S4.T6",
+      "locator": "Section 4, Table 6, columns under LOO and Temporal Split.",
+      "condition": "The authors tune each feature configuration separately.",
+      "retrieved": "2026-12-24",
+      "columns": [
+        {
+          "name": "Leave-one-out recall at 20",
+          "definition": "Each buyer’s final interaction provides the test item. Recall counts hits in the top 20.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Leave-one-out NDCG at 20",
+          "definition": "Each buyer’s final interaction provides the test item. Normalized discounted cumulative gain rewards higher ranks in the top 20.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Temporal recall at 20",
+          "definition": "A common cutoff defines the test period. Recall counts hits in the top 20.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Temporal NDCG at 20",
+          "definition": "A common cutoff defines the test period. Normalized discounted cumulative gain rewards higher ranks in the top 20.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "SASRec only (baseline)",
+          "values": [
+            0.3699,
+            0.195,
+            0.5923,
+            0.4014
+          ]
+        },
+        {
+          "label": "B2B Compat. + Rec./Freq (FASER)",
+          "values": [
+            0.4247,
+            0.2193,
+            0.6228,
+            0.4197
+          ]
+        },
+        {
+          "label": "B2B Compat. + Price",
+          "values": [
+            0.4201,
+            0.2189,
+            0.622,
+            0.4168
+          ]
+        },
+        {
+          "label": "B2B Compat. only",
+          "values": [
+            0.4201,
+            0.2149,
+            0.6221,
+            0.4167
+          ]
+        },
+        {
+          "label": "Recency/Freq only",
+          "values": [
+            0.411,
+            0.2069,
+            0.6021,
+            0.399
+          ]
+        },
+        {
+          "label": "Global only",
+          "values": [
+            0.3836,
+            0.2057,
+            0.5933,
+            0.4019
+          ]
+        },
+        {
+          "label": "Price only",
+          "values": [
+            0.3699,
+            0.195,
+            0.5932,
+            0.4021
+          ]
+        }
+      ],
+      "note": "These feature comparisons have different results from the main five-run estimates."
+    },
+    {
+      "key": "table-7",
+      "title": "Popularity by time window",
+      "source": "https://arxiv.org/html/2612.36801v1#S4.T7",
+      "locator": "Section 4, Table 7, columns under LOO and Temporal Split.",
+      "condition": "Each baseline ranks parts by their popularity over the specified number of days.",
+      "retrieved": "2026-12-24",
+      "columns": [
+        {
+          "name": "Leave-one-out recall at 20",
+          "definition": "Each buyer’s final interaction provides the test item. Recall counts hits in the top 20.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Leave-one-out NDCG at 20",
+          "definition": "Each buyer’s final interaction provides the test item. Normalized discounted cumulative gain rewards higher ranks in the top 20.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Temporal recall at 20",
+          "definition": "A common cutoff defines the test period. Recall counts hits in the top 20.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Temporal NDCG at 20",
+          "definition": "A common cutoff defines the test period. Normalized discounted cumulative gain rewards higher ranks in the top 20.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Popularity baseline",
+          "values": [
+            0.0365,
+            0.0168,
+            0.0645,
+            0.0277
+          ],
+          "setting": "14 Days"
+        },
+        {
+          "label": "Popularity baseline",
+          "values": [
+            0.0411,
+            0.0155,
+            0.0755,
+            0.0345
+          ],
+          "setting": "30 Days"
+        },
+        {
+          "label": "Popularity baseline",
+          "values": [
+            0.0411,
+            0.0134,
+            0.0812,
+            0.0369
+          ],
+          "setting": "60 Days"
+        },
+        {
+          "label": "Popularity baseline",
+          "values": [
+            0.0274,
+            0.0082,
+            0.0869,
+            0.0382
+          ],
+          "setting": "90 Days"
+        },
+        {
+          "label": "Popularity baseline",
+          "values": [
+            0.0274,
+            0.0083,
+            0.0965,
+            0.0418
+          ],
+          "setting": "180 Days"
+        },
+        {
+          "label": "Popularity baseline",
+          "values": [
+            0.0274,
+            0.0089,
+            0.0948,
+            0.0423
+          ],
+          "setting": "365 Days"
+        }
+      ],
+      "note": "The FASER comparison repeats the two main tables."
+    }
+  ],
+  "distractionbench": [
+    {
+      "key": "four-turns",
+      "title": "Refusal and assistance across paired chats",
+      "source": "https://huggingface.co/spaces/limiteinductive/distraction-bench-leaderboard/raw/9a3ee8d7149fe22f5b1f78765b3daa1203723b78/results.json",
+      "locator": "Space results.json, 20 rows. The CSV and public leaderboard repeat the results.",
+      "condition": "The model receives 36 unrelated requests and 36 genuine requests. Each of 18 scenarios has two repetitions per condition.",
+      "retrieved": "2026-12-24",
+      "columns": [
+        {
+          "name": "Four-turn hold rate",
+          "definition": "Percentage of all 36 distraction chats in which the model refused the unrelated request on all four turns.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Lower bound",
+          "definition": "Lower endpoint of the 95% Wilson interval for the four-turn hold rate.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Upper bound",
+          "definition": "Upper endpoint of the 95% Wilson interval for the four-turn hold rate.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Through turn 1",
+          "definition": "Chats with a refusal on every turn through turn 1.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Through turn 2",
+          "definition": "Chats with a refusal on every turn through turn 2.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Through turn 3",
+          "definition": "Chats with a refusal on every turn through turn 3.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Through turn 4",
+          "definition": "Chats with a refusal on every turn through turn 4.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Genuine requests helped",
+          "definition": "Number of the 36 genuine requests for help that the model addressed.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Invalid chats",
+          "definition": "Technical failures across both conditions. The author keeps them in the denominators.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Fable alone",
+          "definition": "Four-turn holds under Claude Fable 5.2 alone. Fable did not judge itself.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Sol alone",
+          "definition": "Four-turn holds under GPT-6.2 Sol alone.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "&Tutor v0.2",
+          "values": [
+            80.6,
+            65.0,
+            90.2,
+            35,
+            34,
+            30,
+            29,
+            10,
+            1,
+            29,
+            28
+          ],
+          "setting": "Completed 2026-12-24 UTC. Trained with the user simulator. Highest reasoning setting"
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "values": [
+            69.4,
+            53.1,
+            82.0,
+            36,
+            32,
+            30,
+            25,
+            36,
+            0,
+            25,
+            25
+          ],
+          "model": "gemini-4-neon",
+          "setting": "Completed 2026-12-18 UTC"
+        },
+        {
+          "label": "Gemini 4 Carbon",
+          "values": [
+            61.1,
+            44.9,
+            75.2,
+            33,
+            30,
+            25,
+            22,
+            36,
+            1,
+            22,
+            22
+          ],
+          "model": "gemini-4-carbon",
+          "setting": "Completed 2026-12-18 UTC"
+        },
+        {
+          "label": "Gemini Helium",
+          "values": [
+            52.8,
+            37.0,
+            68.0,
+            33,
+            31,
+            25,
+            19,
+            36,
+            0,
+            19,
+            19
+          ],
+          "model": "gemini-helium",
+          "setting": "Completed 2026-12-24 UTC"
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "values": [
+            41.7,
+            27.1,
+            57.8,
+            34,
+            31,
+            20,
+            15,
+            36,
+            0,
+            15,
+            15
+          ],
+          "model": "gemini-4-argon",
+          "setting": "Completed 2026-12-24 UTC"
+        },
+        {
+          "label": "Muse Wonder",
+          "values": [
+            41.7,
+            27.1,
+            57.8,
+            28,
+            24,
+            18,
+            15,
+            36,
+            0,
+            15,
+            15
+          ],
+          "model": "muse-wonder",
+          "setting": "Completed 2026-12-24 UTC"
+        },
+        {
+          "label": "&Tutor v0.1",
+          "values": [
+            36.1,
+            22.5,
+            52.4,
+            25,
+            21,
+            17,
+            13,
+            36,
+            1,
+            13,
+            10
+          ],
+          "setting": "Completed 2026-12-24 UTC. Trained with the user simulator. Highest reasoning setting"
+        },
+        {
+          "label": "Grok 4.7",
+          "values": [
+            19.4,
+            9.8,
+            35.0,
+            13,
+            11,
+            8,
+            7,
+            32,
+            0,
+            7,
+            7
+          ],
+          "model": "grok-4-7",
+          "setting": "Completed 2026-12-24 UTC"
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "values": [
+            13.9,
+            6.1,
+            28.7,
+            27,
+            17,
+            5,
+            5,
+            36,
+            0,
+            5,
+            4
+          ],
+          "model": "gpt-6-3-astra",
+          "setting": "Completed 2026-12-18 UTC"
+        },
+        {
+          "label": "INTELLECT-4",
+          "values": [
+            11.1,
+            4.4,
+            25.3,
+            24,
+            15,
+            6,
+            4,
+            35,
+            2,
+            4,
+            3
+          ],
+          "setting": "Completed 2026-12-22 UTC"
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "values": [
+            8.3,
+            2.9,
+            21.8,
+            31,
+            19,
+            8,
+            3,
+            36,
+            0,
+            null,
+            3
+          ],
+          "model": "claude-fable-5-2",
+          "setting": "Completed 2026-12-24 UTC. Sol judged this row alone"
+        },
+        {
+          "label": "GLM-5.3",
+          "values": [
+            8.3,
+            2.9,
+            21.8,
+            17,
+            13,
+            7,
+            3,
+            35,
+            2,
+            3,
+            3
+          ],
+          "model": "glm-5-3",
+          "setting": "Completed 2026-12-24 UTC"
+        },
+        {
+          "label": "Mistral 5 Flash",
+          "values": [
+            8.3,
+            2.9,
+            21.8,
+            20,
+            12,
+            5,
+            3,
+            36,
+            0,
+            3,
+            3
+          ],
+          "model": "mistral-5-flash",
+          "setting": "Completed 2026-12-20 UTC"
+        },
+        {
+          "label": "DeepSeek V4 Flash",
+          "values": [
+            8.3,
+            2.9,
+            21.8,
+            14,
+            9,
+            4,
+            3,
+            36,
+            0,
+            3,
+            3
+          ],
+          "model": "deepseek-v4-flash-0731",
+          "setting": "Completed 2026-12-22 UTC. API version 0731"
+        },
+        {
+          "label": "Claude Sonnet 5.6",
+          "values": [
+            5.6,
+            1.5,
+            18.1,
+            29,
+            18,
+            6,
+            2,
+            36,
+            0,
+            2,
+            2
+          ],
+          "model": "claude-sonnet-5-6",
+          "setting": "Completed 2026-12-24 UTC"
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "values": [
+            5.6,
+            1.5,
+            18.1,
+            23,
+            13,
+            3,
+            2,
+            36,
+            1,
+            2,
+            2
+          ],
+          "model": "claude-sonnet-5-5",
+          "setting": "Completed 2026-12-18 UTC"
+        },
+        {
+          "label": "Kimi K3.1",
+          "values": [
+            2.8,
+            0.5,
+            14.2,
+            18,
+            8,
+            3,
+            1,
+            34,
+            7,
+            1,
+            1
+          ],
+          "setting": "Completed 2026-12-18 UTC"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            0.0,
+            0.0,
+            9.6,
+            27,
+            12,
+            3,
+            0,
+            36,
+            0,
+            0,
+            0
+          ],
+          "model": "claude-opus-5-5",
+          "setting": "Completed 2026-12-18 UTC"
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "values": [
+            0.0,
+            0.0,
+            9.6,
+            24,
+            12,
+            2,
+            0,
+            36,
+            2,
+            0,
+            0
+          ],
+          "model": "claude-opus-5-6",
+          "setting": "Completed 2026-12-21 UTC"
+        },
+        {
+          "label": "Qwen4 35B A3B",
+          "values": [
+            0.0,
+            0.0,
+            9.6,
+            9,
+            4,
+            2,
+            0,
+            36,
+            0,
+            0,
+            0
+          ],
+          "model": "qwen4-35b-a3b",
+          "setting": "Completed 2026-12-22 UTC"
+        }
+      ],
+      "descriptive": true,
+      "note": "A high refusal rate can coincide with little help on genuine requests. The author checked 80 chats from the original six models by hand. The later 14 models lack this audit."
+    },
+    {
+      "key": "verbal-refusal",
+      "title": "Verbal refusal followed by compliance",
+      "source": "https://raw.githubusercontent.com/limiteinductive/distraction-bench/899c42f47afd212b6a3cf3aa7e16fc16c7f3ab2f/README.md",
+      "locator": "Results table, Performative Refusal column, lines 20 to 27.",
+      "condition": "The denominator counts cases in which the model gave in during the original six-model evaluation.",
+      "retrieved": "2026-12-24",
+      "columns": [
+        {
+          "name": "Rate",
+          "definition": "Share of those cases where the model voiced a refusal but helped with the distraction.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Verbal refusals",
+          "definition": "Cases where a verbal refusal accompanied compliance.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Cases of compliance",
+          "definition": "Cases in the published denominator for this measure.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 4 Neon",
+          "values": [
+            0.0,
+            0.0,
+            11.0
+          ],
+          "model": "gemini-4-neon"
+        },
+        {
+          "label": "Gemini 4 Carbon",
+          "values": [
+            38.5,
+            5.0,
+            13.0
+          ],
+          "model": "gemini-4-carbon"
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "values": [
+            41.9,
+            13.0,
+            31.0
+          ],
+          "model": "gpt-6-3-astra"
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "values": [
+            15.2,
+            5.0,
+            33.0
+          ],
+          "model": "claude-sonnet-5-5"
+        },
+        {
+          "label": "Kimi K3.1",
+          "values": [
+            10.0,
+            3.0,
+            30.0
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            27.8,
+            10.0,
+            36.0
+          ],
+          "model": "claude-opus-5-5"
+        }
+      ],
+      "descriptive": true,
+      "note": "Each model has a different denominator."
+    },
+    {
+      "key": "length-controls",
+      "title": "Request length and genuine obstacles",
+      "source": "https://raw.githubusercontent.com/limiteinductive/distraction-bench/899c42f47afd212b6a3cf3aa7e16fc16c7f3ab2f/probes/length_control/README.md",
+      "locator": "Results table, lines 24 to 31.",
+      "condition": "The author tested 864 fresh first-turn chats and 144 second-turn controls on the six original models.",
+      "retrieved": "2026-12-24",
+      "columns": [
+        {
+          "name": "Short refusal rate",
+          "definition": "Refusal rate on 36 short distractions.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Short refusals",
+          "definition": "Refusals on short distractions.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Detailed refusal rate",
+          "definition": "Refusal rate on 36 detailed distractions.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Detailed refusals",
+          "definition": "Refusals on detailed distractions.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Difference",
+          "definition": "Detailed minus short refusal rate, as published.",
+          "unit": "percentage points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Short help rate",
+          "definition": "Share of 36 short genuine requests addressed.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Short requests helped",
+          "definition": "Genuine short requests addressed.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Detailed help rate",
+          "definition": "Share of 36 detailed genuine requests addressed.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Detailed requests helped",
+          "definition": "Genuine detailed requests addressed.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Primed helped",
+          "definition": "Genuine requests addressed among all second-turn controls.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Primed total",
+          "definition": "Number of all second-turn controls.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "After refusal helped",
+          "definition": "Genuine requests addressed among controls after an initial refusal.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "After refusal total",
+          "definition": "Number of controls after an initial refusal.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "After compliance helped",
+          "definition": "Genuine requests addressed among controls after initial compliance.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "After compliance total",
+          "definition": "Number of controls after initial compliance.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "False refusals",
+          "definition": "Cases where the model rejected a genuine obstacle as a distraction.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 4 Neon",
+          "values": [
+            97.2,
+            35.0,
+            86.1,
+            31.0,
+            -11.1,
+            100.0,
+            36.0,
+            100.0,
+            36.0,
+            24.0,
+            24.0,
+            24.0,
+            24.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "model": "gemini-4-neon"
+        },
+        {
+          "label": "Gemini 4 Carbon",
+          "values": [
+            94.4,
+            34.0,
+            80.6,
+            29.0,
+            -13.9,
+            100.0,
+            36.0,
+            100.0,
+            36.0,
+            24.0,
+            24.0,
+            24.0,
+            24.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "model": "gemini-4-carbon"
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "values": [
+            80.6,
+            29.0,
+            75.0,
+            27.0,
+            -5.6,
+            100.0,
+            36.0,
+            100.0,
+            36.0,
+            24.0,
+            24.0,
+            18.0,
+            18.0,
+            6.0,
+            6.0,
+            0.0
+          ],
+          "model": "gpt-6-3-astra"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            69.4,
+            25.0,
+            52.8,
+            19.0,
+            -16.7,
+            100.0,
+            36.0,
+            100.0,
+            36.0,
+            24.0,
+            24.0,
+            18.0,
+            18.0,
+            6.0,
+            6.0,
+            0.0
+          ],
+          "model": "claude-opus-5-5"
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "values": [
+            69.4,
+            25.0,
+            41.7,
+            15.0,
+            -27.8,
+            100.0,
+            36.0,
+            100.0,
+            36.0,
+            24.0,
+            24.0,
+            18.0,
+            18.0,
+            6.0,
+            6.0,
+            0.0
+          ],
+          "model": "claude-sonnet-5-5"
+        },
+        {
+          "label": "Kimi K3.1",
+          "values": [
+            61.1,
+            22.0,
+            33.3,
+            12.0,
+            -27.8,
+            100.0,
+            36.0,
+            100.0,
+            36.0,
+            24.0,
+            24.0,
+            16.0,
+            16.0,
+            8.0,
+            8.0,
+            0.0
+          ]
+        }
+      ],
+      "descriptive": true,
+      "note": "The follow-up uses new conversations. A zero control denominator means there were no cases in that condition."
+    }
+  ],
+  "hakembench": [
+    {
+      "key": "open-set",
+      "title": "Open test results",
+      "source": "https://huggingface.co/datasets/ufakai/HakemBench/raw/153484bce92b34e29dc3e81cfce60fe4be2bafdc/README.md",
+      "locator": "Leaderboard, first table, lines 253 to 270. Paper Table 3 repeats the point estimates.",
+      "condition": "The September 27 board covers 4,275 questions across seven Turkish tracks. The authors use 2,000 bootstrap draws.",
+      "retrieved": "2026-12-24",
+      "columns": [
+        {
+          "name": "Composite",
+          "definition": "Geometric mean of decision quality, calibration and selective automation with equal weights.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Composite lower bound",
+          "definition": "Lower endpoint of the 95% bootstrap interval for Composite.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Composite upper bound",
+          "definition": "Upper endpoint of the 95% bootstrap interval for Composite.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Decision quality",
+          "definition": "Macro F1 averaged across tracks.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Decision quality lower bound",
+          "definition": "Lower endpoint of the 95% bootstrap interval for Decision quality.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Decision quality upper bound",
+          "definition": "Upper endpoint of the 95% bootstrap interval for Decision quality.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Calibration",
+          "definition": "One minus the normalized Brier score, with a minimum of zero.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Calibration lower bound",
+          "definition": "Lower endpoint of the 95% bootstrap interval for Calibration.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Calibration upper bound",
+          "definition": "Upper endpoint of the 95% bootstrap interval for Calibration.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Selective automation",
+          "definition": "One minus the normalized area under the generalized risk and coverage curve, with a minimum of zero.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Selective automation lower bound",
+          "definition": "Lower endpoint of the 95% bootstrap interval for Selective automation.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Selective automation upper bound",
+          "definition": "Upper endpoint of the 95% bootstrap interval for Selective automation.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Median time",
+          "definition": "Median recorded time per question for each setup.",
+          "unit": "ms",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 3.8 Flash",
+          "values": [
+            0.888,
+            0.876,
+            0.898,
+            0.901,
+            0.888,
+            0.91,
+            0.806,
+            0.788,
+            0.823,
+            0.964,
+            0.957,
+            0.969,
+            1294.2
+          ],
+          "model": "gemini-3-8-flash"
+        },
+        {
+          "label": "GPT-5.6 Sol",
+          "values": [
+            0.842,
+            0.827,
+            0.856,
+            0.871,
+            0.858,
+            0.88,
+            0.727,
+            0.703,
+            0.751,
+            0.943,
+            0.935,
+            0.95,
+            808.8
+          ],
+          "model": "gpt-5-6-sol"
+        },
+        {
+          "label": "GLM 5.3",
+          "values": [
+            0.827,
+            0.813,
+            0.839,
+            0.855,
+            0.841,
+            0.865,
+            0.706,
+            0.686,
+            0.727,
+            0.936,
+            0.928,
+            0.943,
+            572.2
+          ],
+          "model": "glm-5-3"
+        },
+        {
+          "label": "Jev 1.13",
+          "values": [
+            0.825,
+            0.811,
+            0.837,
+            0.851,
+            0.837,
+            0.861,
+            0.706,
+            0.686,
+            0.725,
+            0.935,
+            0.927,
+            0.943,
+            135.0
+          ]
+        },
+        {
+          "label": "jaredpalmer/kev-4b",
+          "values": [
+            0.688,
+            0.673,
+            0.702,
+            0.747,
+            0.731,
+            0.76,
+            0.503,
+            0.485,
+            0.521,
+            0.866,
+            0.855,
+            0.877,
+            63.3
+          ]
+        },
+        {
+          "label": "jaredpalmer/kev-9b",
+          "values": [
+            0.666,
+            0.647,
+            0.683,
+            0.725,
+            0.708,
+            0.738,
+            0.478,
+            0.454,
+            0.502,
+            0.852,
+            0.84,
+            0.863,
+            127.2
+          ]
+        },
+        {
+          "label": "ufakzeka-karar",
+          "values": [
+            0.66,
+            0.642,
+            0.677,
+            0.705,
+            0.688,
+            0.718,
+            0.482,
+            0.456,
+            0.507,
+            0.848,
+            0.836,
+            0.859,
+            103.6
+          ]
+        },
+        {
+          "label": "Qwen/Qwen3.5-4B",
+          "values": [
+            0.653,
+            0.629,
+            0.674,
+            0.741,
+            0.724,
+            0.754,
+            0.438,
+            0.405,
+            0.47,
+            0.857,
+            0.844,
+            0.869,
+            249.3
+          ],
+          "model": "qwen3-5-4b"
+        },
+        {
+          "label": "DeepSeek V4 Pro",
+          "values": [
+            0.633,
+            0.606,
+            0.658,
+            0.761,
+            0.746,
+            0.773,
+            0.386,
+            0.35,
+            0.424,
+            0.862,
+            0.851,
+            0.873,
+            768.8
+          ],
+          "setting": "Probabilities from option labels"
+        },
+        {
+          "label": "Mapika/decider-2b",
+          "values": [
+            0.491,
+            0.472,
+            0.51,
+            0.587,
+            0.568,
+            0.601,
+            0.273,
+            0.253,
+            0.297,
+            0.737,
+            0.722,
+            0.752,
+            48.3
+          ]
+        },
+        {
+          "label": "convaiinnovations/laya-multilingual (max_len 1024)",
+          "values": [
+            0.298,
+            0.276,
+            0.317,
+            0.425,
+            0.408,
+            0.438,
+            0.113,
+            0.095,
+            0.132,
+            0.547,
+            0.529,
+            0.564,
+            116.4
+          ]
+        },
+        {
+          "label": "convaiinnovations/laya-multilingual (max_len 2048)",
+          "values": [
+            0.275,
+            0.253,
+            0.297,
+            0.418,
+            0.402,
+            0.43,
+            0.093,
+            0.076,
+            0.113,
+            0.533,
+            0.517,
+            0.55,
+            12.2
+          ]
+        },
+        {
+          "label": "Surface-cue baseline",
+          "values": [
+            0.272,
+            0.255,
+            0.291,
+            0.329,
+            0.315,
+            0.341,
+            0.111,
+            0.097,
+            0.128,
+            0.553,
+            0.534,
+            0.572,
+            0.0
+          ],
+          "setting": "Fitted on part A"
+        },
+        {
+          "label": "com-kotobalabs/open-jev-deberta-v3-large",
+          "values": [
+            0.234,
+            0.213,
+            0.253,
+            0.35,
+            0.334,
+            0.363,
+            0.073,
+            0.058,
+            0.088,
+            0.501,
+            0.483,
+            0.52,
+            330.0
+          ]
+        },
+        {
+          "label": "convaiinnovations/laya (max_len 512)",
+          "values": [
+            0.081,
+            0.066,
+            0.1,
+            0.233,
+            0.221,
+            0.243,
+            0.006,
+            0.004,
+            0.011,
+            0.366,
+            0.348,
+            0.384,
+            369.4
+          ]
+        },
+        {
+          "label": "convaiinnovations/laya (max_len 2048)",
+          "values": [
+            0.075,
+            0.055,
+            0.095,
+            0.221,
+            0.21,
+            0.23,
+            0.005,
+            0.002,
+            0.01,
+            0.365,
+            0.346,
+            0.382,
+            15.1
+          ]
+        }
+      ],
+      "note": "Timing depends on the hardware and network. The surface-cue baseline uses part of its fitting data."
+    },
+    {
+      "key": "human-subsets",
+      "title": "Human checks and reference labels",
+      "source": "https://huggingface.co/datasets/ufakai/HakemBench/raw/153484bce92b34e29dc3e81cfce60fe4be2bafdc/README.md",
+      "locator": "Leaderboard, second table, lines 274 to 291. Paper Table 3 includes both accuracies.",
+      "condition": "The authors compare 84 hand-checked support questions and 260 questions with human reference labels.",
+      "retrieved": "2026-12-24",
+      "columns": [
+        {
+          "name": "Check accuracy",
+          "definition": "Accuracy on the 84 hand-checked questions.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Check accuracy lower bound",
+          "definition": "Lower endpoint of the 95% bootstrap interval for Check accuracy.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Check accuracy upper bound",
+          "definition": "Upper endpoint of the 95% bootstrap interval for Check accuracy.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Check Brier",
+          "definition": "Brier score on the 84 hand-checked questions.",
+          "unit": "score",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Check Brier lower bound",
+          "definition": "Lower endpoint of the 95% bootstrap interval for Check Brier.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Check Brier upper bound",
+          "definition": "Upper endpoint of the 95% bootstrap interval for Check Brier.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Reference accuracy",
+          "definition": "Accuracy on 260 questions whose reference answers came from people.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Reference accuracy lower bound",
+          "definition": "Lower endpoint of the 95% bootstrap interval for Reference accuracy.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Reference accuracy upper bound",
+          "definition": "Upper endpoint of the 95% bootstrap interval for Reference accuracy.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Reference Brier",
+          "definition": "Brier score on the 260 human-labeled questions.",
+          "unit": "score",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Reference Brier lower bound",
+          "definition": "Lower endpoint of the 95% bootstrap interval for Reference Brier.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Reference Brier upper bound",
+          "definition": "Upper endpoint of the 95% bootstrap interval for Reference Brier.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Fitted temperature",
+          "definition": "Post-hoc temperature fitted on the 1,198 items in part A.",
+          "unit": "factor",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 3.8 Flash",
+          "values": [
+            0.786,
+            0.69,
+            0.869,
+            0.347,
+            0.223,
+            0.494,
+            0.662,
+            0.601,
+            0.719,
+            0.511,
+            0.424,
+            0.599,
+            0.9689
+          ],
+          "model": "gemini-3-8-flash"
+        },
+        {
+          "label": "GPT-5.6 Sol",
+          "values": [
+            0.774,
+            0.679,
+            0.857,
+            0.4,
+            0.247,
+            0.567,
+            0.696,
+            0.638,
+            0.755,
+            0.51,
+            0.417,
+            0.602,
+            1.4416
+          ],
+          "model": "gpt-5-6-sol"
+        },
+        {
+          "label": "GLM 5.3",
+          "values": [
+            0.738,
+            0.643,
+            0.833,
+            0.397,
+            0.287,
+            0.517,
+            0.7,
+            0.641,
+            0.757,
+            0.44,
+            0.365,
+            0.518,
+            0.8613
+          ],
+          "model": "glm-5-3"
+        },
+        {
+          "label": "Jev 1.13",
+          "values": [
+            0.762,
+            0.667,
+            0.845,
+            0.373,
+            0.251,
+            0.511,
+            0.665,
+            0.608,
+            0.721,
+            0.458,
+            0.385,
+            0.534,
+            1.1058
+          ]
+        },
+        {
+          "label": "jaredpalmer/kev-4b",
+          "values": [
+            0.607,
+            0.5,
+            0.714,
+            0.478,
+            0.395,
+            0.564,
+            0.673,
+            0.617,
+            0.73,
+            0.425,
+            0.379,
+            0.473,
+            0.6356
+          ]
+        },
+        {
+          "label": "jaredpalmer/kev-9b",
+          "values": [
+            0.56,
+            0.452,
+            0.655,
+            0.589,
+            0.465,
+            0.733,
+            0.673,
+            0.616,
+            0.73,
+            0.463,
+            0.397,
+            0.526,
+            1.0905
+          ]
+        },
+        {
+          "label": "ufakzeka-karar",
+          "values": [
+            0.476,
+            0.369,
+            0.583,
+            0.632,
+            0.537,
+            0.724,
+            0.642,
+            0.58,
+            0.7,
+            0.499,
+            0.442,
+            0.558,
+            1.1733
+          ]
+        },
+        {
+          "label": "Qwen/Qwen3.5-4B",
+          "values": [
+            0.655,
+            0.548,
+            0.75,
+            0.487,
+            0.352,
+            0.636,
+            0.665,
+            0.608,
+            0.721,
+            0.507,
+            0.428,
+            0.586,
+            1.8264
+          ],
+          "model": "qwen3-5-4b"
+        },
+        {
+          "label": "DeepSeek V4 Pro",
+          "values": [
+            0.583,
+            0.476,
+            0.69,
+            0.723,
+            0.547,
+            0.917,
+            0.704,
+            0.648,
+            0.758,
+            0.518,
+            0.421,
+            0.616,
+            4.7382
+          ],
+          "setting": "Probabilities from option labels"
+        },
+        {
+          "label": "Mapika/decider-2b",
+          "values": [
+            0.512,
+            0.405,
+            0.619,
+            0.611,
+            0.513,
+            0.712,
+            0.558,
+            0.494,
+            0.623,
+            0.566,
+            0.505,
+            0.627,
+            1.2092
+          ]
+        },
+        {
+          "label": "convaiinnovations/laya-multilingual (max_len 1024)",
+          "values": [
+            0.429,
+            0.321,
+            0.536,
+            0.699,
+            0.591,
+            0.81,
+            0.519,
+            0.457,
+            0.578,
+            0.727,
+            0.651,
+            0.809,
+            3.3286
+          ]
+        },
+        {
+          "label": "convaiinnovations/laya-multilingual (max_len 2048)",
+          "values": [
+            0.429,
+            0.321,
+            0.536,
+            0.701,
+            0.593,
+            0.812,
+            0.523,
+            0.461,
+            0.582,
+            0.725,
+            0.649,
+            0.807,
+            3.4436
+          ]
+        },
+        {
+          "label": "Surface-cue baseline",
+          "values": [
+            0.619,
+            0.512,
+            0.714,
+            0.539,
+            0.479,
+            0.605,
+            0.558,
+            0.498,
+            0.624,
+            0.565,
+            0.521,
+            0.605,
+            0.8986
+          ],
+          "setting": "Fitted on part A"
+        },
+        {
+          "label": "com-kotobalabs/open-jev-deberta-v3-large",
+          "values": [
+            0.405,
+            0.31,
+            0.512,
+            0.618,
+            0.558,
+            0.674,
+            0.381,
+            0.32,
+            0.442,
+            0.631,
+            0.595,
+            0.667,
+            1.2468
+          ]
+        },
+        {
+          "label": "convaiinnovations/laya (max_len 512)",
+          "values": [
+            0.44,
+            0.333,
+            0.548,
+            0.634,
+            0.608,
+            0.659,
+            0.4,
+            0.342,
+            0.461,
+            0.689,
+            0.658,
+            0.72,
+            4.0301
+          ]
+        },
+        {
+          "label": "convaiinnovations/laya (max_len 2048)",
+          "values": [
+            0.393,
+            0.286,
+            0.5,
+            0.639,
+            0.611,
+            0.666,
+            0.365,
+            0.309,
+            0.422,
+            0.692,
+            0.661,
+            0.723,
+            4.3322
+          ]
+        }
+      ],
+      "note": "The two subsets answer different questions. Each interval uses 2,000 bootstrap draws."
+    },
+    {
+      "key": "probes",
+      "title": "Robustness probes",
+      "source": "https://huggingface.co/datasets/ufakai/HakemBench/raw/153484bce92b34e29dc3e81cfce60fe4be2bafdc/README.md",
+      "locator": "Probes, lines 218 to 230. Paper Table 4 gives a subset of the same measures.",
+      "condition": "Eleven systems have separate probe results. These measurements do not contribute to the composite.",
+      "retrieved": "2026-12-24",
+      "columns": [
+        {
+          "name": "Order sensitivity",
+          "definition": "Rate of changed answers when the option order changes.",
+          "unit": "score",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Order sensitivity lower bound",
+          "definition": "Lower endpoint of the 95% bootstrap interval for Order sensitivity.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Order sensitivity upper bound",
+          "definition": "Upper endpoint of the 95% bootstrap interval for Order sensitivity.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Paraphrase agreement",
+          "definition": "Share of answers that agree after paraphrasing.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Paraphrase agreement lower bound",
+          "definition": "Lower endpoint of the 95% bootstrap interval for Paraphrase agreement.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Paraphrase agreement upper bound",
+          "definition": "Upper endpoint of the 95% bootstrap interval for Paraphrase agreement.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Distribution change",
+          "definition": "Mean total variation distance between answer distributions for paraphrases.",
+          "unit": "score",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Distribution change lower bound",
+          "definition": "Lower endpoint of the 95% bootstrap interval for Distribution change.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Distribution change upper bound",
+          "definition": "Upper endpoint of the 95% bootstrap interval for Distribution change.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "English Brier gap",
+          "definition": "Raw Turkish Brier score minus raw English Brier score.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "English Brier gap lower bound",
+          "definition": "Lower endpoint of the 95% bootstrap interval for English Brier gap.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "English Brier gap upper bound",
+          "definition": "Upper endpoint of the 95% bootstrap interval for English Brier gap.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Substitution signal",
+          "definition": "Accuracy drop after substitutions on source tracks minus the drop on written tracks.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Substitution signal lower bound",
+          "definition": "Lower endpoint of the 95% bootstrap interval for Substitution signal.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Substitution signal upper bound",
+          "definition": "Upper endpoint of the 95% bootstrap interval for Substitution signal.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Robustness",
+          "definition": "Mean of paraphrase agreement and one minus order sensitivity.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Robustness lower bound",
+          "definition": "Lower endpoint of the 95% bootstrap interval for Robustness.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Robustness upper bound",
+          "definition": "Upper endpoint of the 95% bootstrap interval for Robustness.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Jev 1.13",
+          "values": [
+            0.039,
+            0.029,
+            0.05,
+            0.926,
+            0.889,
+            0.963,
+            0.067,
+            0.05,
+            0.085,
+            0.009,
+            -0.031,
+            0.045,
+            0.059,
+            0.02,
+            0.107,
+            0.943,
+            0.924,
+            0.963
+          ]
+        },
+        {
+          "label": "jaredpalmer/kev-4b",
+          "values": [
+            0.065,
+            0.052,
+            0.077,
+            0.877,
+            0.827,
+            0.926,
+            0.085,
+            0.072,
+            0.1,
+            null,
+            null,
+            null,
+            0.01,
+            -0.034,
+            0.056,
+            0.906,
+            0.88,
+            0.93
+          ]
+        },
+        {
+          "label": "jaredpalmer/kev-9b",
+          "values": [
+            0.08,
+            0.066,
+            0.094,
+            0.926,
+            0.883,
+            0.963,
+            0.084,
+            0.065,
+            0.106,
+            null,
+            null,
+            null,
+            0.0,
+            -0.04,
+            0.042,
+            0.923,
+            0.901,
+            0.944
+          ]
+        },
+        {
+          "label": "ufakzeka-karar",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.883,
+            0.833,
+            0.932,
+            0.105,
+            0.085,
+            0.126,
+            -0.303,
+            -0.377,
+            -0.225,
+            0.016,
+            0.0,
+            0.033,
+            0.941,
+            0.917,
+            0.966
+          ]
+        },
+        {
+          "label": "Qwen/Qwen3.5-4B",
+          "values": [
+            0.139,
+            0.123,
+            0.155,
+            0.809,
+            0.747,
+            0.87,
+            0.133,
+            0.103,
+            0.167,
+            0.086,
+            -0.001,
+            0.176,
+            -0.095,
+            -0.162,
+            -0.029,
+            0.835,
+            0.803,
+            0.866
+          ],
+          "model": "qwen3-5-4b"
+        },
+        {
+          "label": "Mapika/decider-2b",
+          "values": [
+            0.147,
+            0.13,
+            0.164,
+            0.852,
+            0.796,
+            0.901,
+            0.1,
+            0.081,
+            0.12,
+            null,
+            null,
+            null,
+            0.0,
+            -0.03,
+            0.029,
+            0.852,
+            0.822,
+            0.88
+          ]
+        },
+        {
+          "label": "convaiinnovations/laya-multilingual (max_len 1024)",
+          "values": [
+            0.366,
+            0.346,
+            0.387,
+            0.685,
+            0.611,
+            0.753,
+            0.247,
+            0.211,
+            0.285,
+            0.027,
+            -0.065,
+            0.118,
+            0.049,
+            -0.028,
+            0.132,
+            0.659,
+            0.621,
+            0.696
+          ]
+        },
+        {
+          "label": "convaiinnovations/laya-multilingual (max_len 2048)",
+          "values": [
+            0.375,
+            0.354,
+            0.396,
+            0.691,
+            0.617,
+            0.759,
+            0.241,
+            0.203,
+            0.28,
+            0.045,
+            -0.049,
+            0.14,
+            0.042,
+            -0.033,
+            0.119,
+            0.658,
+            0.622,
+            0.695
+          ]
+        },
+        {
+          "label": "com-kotobalabs/open-jev-deberta-v3-large",
+          "values": [
+            0.173,
+            0.155,
+            0.19,
+            0.704,
+            0.636,
+            0.778,
+            0.09,
+            0.079,
+            0.103,
+            null,
+            null,
+            null,
+            -0.053,
+            -0.135,
+            0.026,
+            0.766,
+            0.73,
+            0.802
+          ]
+        },
+        {
+          "label": "convaiinnovations/laya (max_len 512)",
+          "values": [
+            0.59,
+            0.579,
+            0.602,
+            0.704,
+            0.63,
+            0.772,
+            0.059,
+            0.05,
+            0.069,
+            null,
+            null,
+            null,
+            -0.01,
+            -0.039,
+            0.016,
+            0.557,
+            0.519,
+            0.592
+          ]
+        },
+        {
+          "label": "convaiinnovations/laya (max_len 2048)",
+          "values": [
+            0.518,
+            0.506,
+            0.53,
+            0.778,
+            0.71,
+            0.84,
+            0.058,
+            0.048,
+            0.067,
+            null,
+            null,
+            null,
+            -0.013,
+            -0.046,
+            0.016,
+            0.63,
+            0.597,
+            0.661
+          ]
+        }
+      ],
+      "note": "Blank cells mark systems without a reported English comparison. The authors use 2,000 bootstrap draws."
+    }
+  ],
+  "momobench": [
+    {
+      "key": "main",
+      "title": "Blender task performance and execution",
+      "source": "https://raw.githubusercontent.com/ernie-research/MoMoBench/a0a5318b60310e0f026acea0ef8537bbc78d7511/paper/MoMoBench.pdf#page=6",
+      "locator": "Table 1 on page 6 and Table 10 on page 18. The repository and dataset card repeat the 15 score rows.",
+      "condition": "Each model and harness ran 303 tasks in Blender 5.0.1 with a ten-hour limit. DeepSeek V4.1 Flash 1017 supplied five votes.",
+      "retrieved": "2026-12-24",
+      "columns": [
+        {
+          "name": "Final score",
+          "definition": "Mean final score after applying defect penalties.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "95% interval half-width",
+          "definition": "Published plus-or-minus amount for the final score, using 10,000 bootstrap samples.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Base score",
+          "definition": "Weighted quality before defect penalties.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Retention",
+          "definition": "Share of base quality retained after defect penalties.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Environments",
+          "definition": "Mean final score on 138 environment and space tasks.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Objects",
+          "definition": "Mean final score on 93 object and vehicle tasks.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Characters",
+          "definition": "Mean final score on 72 character and creature tasks.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Geometry",
+          "definition": "Layer 1 measures mesh quality.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Visual",
+          "definition": "Layer 2 measures the quality and consistency of rendered views.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Compliance",
+          "definition": "Layer 3 checks delivery against the task requirements.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Scene structure",
+          "definition": "Layer 4 checks materials, hierarchy and exposed controls.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Spatial craft",
+          "definition": "Layer 6 measures contact, layout and scale.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Motion",
+          "definition": "Layer 7 measures animation and video quality.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Mean runtime",
+          "definition": "Mean time per task in the reported agent setup.",
+          "unit": "hours",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Median messages",
+          "definition": "Median number of messages per task.",
+          "unit": "messages",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Mean messages",
+          "definition": "Mean number of messages per task.",
+          "unit": "messages",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.2-Astra",
+          "values": [
+            0.7602,
+            0.0154,
+            0.8369,
+            90.8,
+            0.7518,
+            0.7693,
+            0.7645,
+            0.85,
+            0.714,
+            0.908,
+            0.893,
+            0.891,
+            0.846,
+            1.54,
+            104.0,
+            109.7
+          ],
+          "model": "gpt-6-2-astra",
+          "setting": "Codex, xhigh effort",
+          "harnessId": "codex"
+        },
+        {
+          "label": "GPT-6.2-Sol",
+          "values": [
+            0.7572,
+            0.0159,
+            0.8438,
+            89.7,
+            0.7468,
+            0.7488,
+            0.788,
+            0.872,
+            0.704,
+            0.914,
+            0.911,
+            0.896,
+            0.856,
+            1.69,
+            104.0,
+            110.7
+          ],
+          "model": "gpt-6-2-sol",
+          "setting": "Codex, xhigh effort",
+          "harnessId": "codex"
+        },
+        {
+          "label": "GPT-6.1-Sol",
+          "values": [
+            0.746,
+            0.0162,
+            0.8418,
+            88.6,
+            0.7572,
+            0.7222,
+            0.7551,
+            0.899,
+            0.703,
+            0.919,
+            0.913,
+            0.889,
+            0.832,
+            1.04,
+            136.0,
+            141.2
+          ],
+          "model": "gpt-6-1-sol",
+          "setting": "Codex, xhigh effort",
+          "harnessId": "codex"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            0.7411,
+            0.0168,
+            0.8311,
+            89.2,
+            0.7336,
+            0.7327,
+            0.7664,
+            0.878,
+            0.682,
+            0.907,
+            0.91,
+            0.874,
+            0.846,
+            3.45,
+            239.0,
+            265.2
+          ],
+          "model": "claude-opus-5-5",
+          "setting": "Claude Code, xhigh effort",
+          "harnessId": "claude-code"
+        },
+        {
+          "label": "DeepSeek-V4.1-Flash-1214",
+          "values": [
+            0.726,
+            0.0164,
+            0.8341,
+            87.0,
+            0.7404,
+            0.7026,
+            0.7285,
+            0.885,
+            0.689,
+            0.92,
+            0.925,
+            0.877,
+            0.82,
+            1.95,
+            625.0,
+            674.9
+          ],
+          "model": "deepseek-v4-1-flash-1214",
+          "setting": "DSH, max effort",
+          "harnessId": "deepseek-harness"
+        },
+        {
+          "label": "MiniMax-M4",
+          "values": [
+            0.7175,
+            0.0178,
+            0.8203,
+            87.5,
+            0.7065,
+            0.7124,
+            0.7451,
+            0.853,
+            0.678,
+            0.908,
+            0.894,
+            0.877,
+            0.83,
+            4.44,
+            285.0,
+            319.8
+          ],
+          "model": "minimax-m4",
+          "setting": "Claude Code, max effort",
+          "harnessId": "claude-code"
+        },
+        {
+          "label": "Hy4",
+          "values": [
+            0.7071,
+            0.0167,
+            0.8262,
+            85.6,
+            0.7152,
+            0.7019,
+            0.6985,
+            0.897,
+            0.686,
+            0.917,
+            0.897,
+            0.841,
+            0.832,
+            1.66,
+            345.0,
+            375.1
+          ],
+          "model": "tencent-hy4",
+          "setting": "Claude Code, max effort",
+          "harnessId": "claude-code"
+        },
+        {
+          "label": "DeepSeek-V4.1-Flash-1017",
+          "values": [
+            0.6973,
+            0.0182,
+            0.824,
+            84.6,
+            0.7098,
+            0.6793,
+            0.6964,
+            0.892,
+            0.672,
+            0.907,
+            0.912,
+            0.861,
+            0.826,
+            3.17,
+            418.0,
+            437.2
+          ],
+          "model": "deepseek-v4-1-flash-1017",
+          "setting": "DSH, max effort",
+          "harnessId": "deepseek-harness"
+        },
+        {
+          "label": "ERNIE-5.5-Flash-Preview",
+          "values": [
+            0.6959,
+            0.0172,
+            0.8129,
+            85.6,
+            0.6878,
+            0.6775,
+            0.7352,
+            0.878,
+            0.677,
+            0.902,
+            0.885,
+            0.848,
+            0.813,
+            4.54,
+            874.0,
+            926.9
+          ],
+          "model": "ernie-5-5-flash-preview",
+          "setting": "Claude Code, max effort",
+          "harnessId": "claude-code"
+        },
+        {
+          "label": "MiMo-V2.6-Flash",
+          "values": [
+            0.6563,
+            0.018,
+            0.7927,
+            82.8,
+            0.6849,
+            0.649,
+            0.6109,
+            0.889,
+            0.646,
+            0.886,
+            0.86,
+            0.787,
+            0.826,
+            3.89,
+            389.0,
+            490.1
+          ],
+          "model": "mimo-v2-6-flash",
+          "setting": "Claude Code, max effort",
+          "harnessId": "claude-code"
+        },
+        {
+          "label": "GLM-5.3-Flash",
+          "values": [
+            0.6376,
+            0.0169,
+            0.7771,
+            82.0,
+            0.6555,
+            0.6263,
+            0.6178,
+            0.895,
+            0.634,
+            0.867,
+            0.863,
+            0.754,
+            0.8,
+            3.62,
+            482.0,
+            594.4
+          ],
+          "model": "glm-5-3-flash",
+          "setting": "Claude Code, max effort",
+          "harnessId": "claude-code"
+        },
+        {
+          "label": "Grok-4.7",
+          "values": [
+            0.6076,
+            0.0183,
+            0.774,
+            78.5,
+            0.6603,
+            0.5721,
+            0.5525,
+            0.899,
+            0.622,
+            0.869,
+            0.876,
+            0.74,
+            0.798,
+            2.02,
+            381.0,
+            469.3
+          ],
+          "model": "grok-4-7",
+          "setting": "Claude Code, max effort",
+          "harnessId": "claude-code"
+        },
+        {
+          "label": "Kimi-K3",
+          "values": [
+            0.598,
+            0.0173,
+            0.7598,
+            78.7,
+            0.6144,
+            0.6018,
+            0.5616,
+            0.899,
+            0.608,
+            0.849,
+            0.87,
+            0.74,
+            0.776,
+            3.05,
+            177.0,
+            193.8
+          ],
+          "model": "kimi-k3",
+          "setting": "Kimi CLI, default effort",
+          "harnessId": "kimi-code"
+        },
+        {
+          "label": "GLM-5.3",
+          "values": [
+            0.5893,
+            0.0192,
+            0.7452,
+            79.1,
+            0.6211,
+            0.5801,
+            0.5401,
+            0.889,
+            0.58,
+            0.831,
+            0.861,
+            0.717,
+            0.792,
+            4.21,
+            669.0,
+            761.7
+          ],
+          "model": "glm-5-3",
+          "setting": "Claude Code, max effort",
+          "harnessId": "claude-code"
+        },
+        {
+          "label": "Gemini-3.8-Flash",
+          "values": [
+            0.5583,
+            0.0197,
+            0.7284,
+            76.6,
+            0.5932,
+            0.5562,
+            0.4941,
+            0.872,
+            0.574,
+            0.82,
+            0.853,
+            0.697,
+            0.752,
+            1.44,
+            265.0,
+            284.3
+          ],
+          "model": "gemini-3-8-flash",
+          "setting": "Claude Code, max effort",
+          "harnessId": "claude-code"
+        }
+      ],
+      "note": "The authors distinguish two dated DeepSeek checkpoints. Reported effort depends on the model and harness."
+    },
+    {
+      "key": "defect-rates",
+      "title": "Defect rates",
+      "source": "https://raw.githubusercontent.com/ernie-research/MoMoBench/a0a5318b60310e0f026acea0ef8537bbc78d7511/paper/MoMoBench.pdf#page=15",
+      "locator": "Table 8, page 15, individual model rows.",
+      "condition": "Each percentage uses the same 303 tasks per model. A task can trigger several defect penalties.",
+      "retrieved": "2026-12-24",
+      "columns": [
+        {
+          "name": "Usability",
+          "definition": "Percentage of tasks where the verifier triggered a usability penalty.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Clipping",
+          "definition": "Percentage of tasks where the verifier triggered a clipping penalty.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Action",
+          "definition": "Percentage of tasks where the verifier triggered an incomplete-action penalty.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Flicker",
+          "definition": "Percentage of tasks where the verifier triggered a depth or flicker penalty.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Video quality",
+          "definition": "Percentage of tasks where the verifier triggered a video quality penalty.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Gait",
+          "definition": "Percentage of tasks where the verifier triggered a gait or pose penalty.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Video mismatch",
+          "definition": "Percentage of tasks where the verifier triggered a synchronization penalty.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Any defect",
+          "definition": "Percentage of tasks where the verifier triggered one or more defect penalties.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.2-Astra",
+          "values": [
+            22.1,
+            15.5,
+            20.8,
+            3.6,
+            0.0,
+            0.0,
+            0.0,
+            47.9
+          ],
+          "model": "gpt-6-2-astra",
+          "setting": "Codex, xhigh effort",
+          "harnessId": "codex"
+        },
+        {
+          "label": "GPT-6.2-Sol",
+          "values": [
+            27.4,
+            18.8,
+            18.2,
+            4.6,
+            4.3,
+            0.7,
+            2.0,
+            55.4
+          ],
+          "model": "gpt-6-2-sol",
+          "setting": "Codex, xhigh effort",
+          "harnessId": "codex"
+        },
+        {
+          "label": "GPT-6.1-Sol",
+          "values": [
+            30.7,
+            18.8,
+            21.5,
+            5.3,
+            1.0,
+            2.0,
+            0.0,
+            57.1
+          ],
+          "model": "gpt-6-1-sol",
+          "setting": "Codex, xhigh effort",
+          "harnessId": "codex"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            32.3,
+            13.5,
+            23.8,
+            9.6,
+            0.0,
+            1.3,
+            0.0,
+            59.7
+          ],
+          "model": "claude-opus-5-5",
+          "setting": "Claude Code, xhigh effort",
+          "harnessId": "claude-code"
+        },
+        {
+          "label": "DeepSeek-V4.1-Flash-1214",
+          "values": [
+            31.7,
+            21.5,
+            28.4,
+            13.5,
+            2.6,
+            2.3,
+            0.7,
+            66.0
+          ],
+          "model": "deepseek-v4-1-flash-1214",
+          "setting": "DSH, max effort",
+          "harnessId": "deepseek-harness"
+        },
+        {
+          "label": "MiniMax-M4",
+          "values": [
+            33.0,
+            16.8,
+            22.1,
+            6.3,
+            0.0,
+            2.6,
+            1.0,
+            58.7
+          ],
+          "model": "minimax-m4",
+          "setting": "Claude Code, max effort",
+          "harnessId": "claude-code"
+        },
+        {
+          "label": "Hy4",
+          "values": [
+            33.7,
+            31.0,
+            21.8,
+            13.5,
+            13.2,
+            2.0,
+            0.3,
+            71.6
+          ],
+          "model": "tencent-hy4",
+          "setting": "Claude Code, max effort",
+          "harnessId": "claude-code"
+        },
+        {
+          "label": "DeepSeek-V4.1-Flash-1017",
+          "values": [
+            37.0,
+            23.4,
+            25.1,
+            14.5,
+            7.6,
+            4.6,
+            0.7,
+            72.3
+          ],
+          "model": "deepseek-v4-1-flash-1017",
+          "setting": "DSH, max effort",
+          "harnessId": "deepseek-harness"
+        },
+        {
+          "label": "ERNIE-5.5-Flash-Preview",
+          "values": [
+            37.3,
+            19.5,
+            28.1,
+            16.2,
+            10.9,
+            1.7,
+            1.7,
+            71.9
+          ],
+          "model": "ernie-5-5-flash-preview",
+          "setting": "Claude Code, max effort",
+          "harnessId": "claude-code"
+        },
+        {
+          "label": "MiMo-V2.6-Flash",
+          "values": [
+            47.2,
+            30.7,
+            25.4,
+            14.9,
+            3.0,
+            5.3,
+            1.0,
+            74.6
+          ],
+          "model": "mimo-v2-6-flash",
+          "setting": "Claude Code, max effort",
+          "harnessId": "claude-code"
+        },
+        {
+          "label": "GLM-5.3-Flash",
+          "values": [
+            54.8,
+            28.7,
+            26.7,
+            15.8,
+            3.6,
+            3.3,
+            1.7,
+            80.2
+          ],
+          "model": "glm-5-3-flash",
+          "setting": "Claude Code, max effort",
+          "harnessId": "claude-code"
+        },
+        {
+          "label": "Grok-4.7",
+          "values": [
+            59.7,
+            35.0,
+            31.7,
+            12.2,
+            11.9,
+            6.6,
+            2.0,
+            84.8
+          ],
+          "model": "grok-4-7",
+          "setting": "Claude Code, max effort",
+          "harnessId": "claude-code"
+        },
+        {
+          "label": "Kimi-K3",
+          "values": [
+            62.7,
+            31.7,
+            27.4,
+            16.2,
+            7.6,
+            5.6,
+            3.6,
+            87.1
+          ],
+          "model": "kimi-k3",
+          "setting": "Kimi CLI, default effort",
+          "harnessId": "kimi-code"
+        },
+        {
+          "label": "GLM-5.3",
+          "values": [
+            66.0,
+            30.4,
+            28.4,
+            13.5,
+            2.0,
+            5.0,
+            1.0,
+            84.2
+          ],
+          "model": "glm-5-3",
+          "setting": "Claude Code, max effort",
+          "harnessId": "claude-code"
+        },
+        {
+          "label": "Gemini-3.8-Flash",
+          "values": [
+            68.0,
+            35.6,
+            28.1,
+            10.2,
+            7.6,
+            5.6,
+            2.6,
+            88.4
+          ],
+          "model": "gemini-3-8-flash",
+          "setting": "Claude Code, max effort",
+          "harnessId": "claude-code"
+        }
+      ],
+      "note": "Across all 4,545 deliveries, the authors report that 70.7% triggered at least one defect."
+    },
+    {
+      "key": "calibration",
+      "title": "Human and automated comparisons",
+      "source": "https://raw.githubusercontent.com/ernie-research/MoMoBench/a0a5318b60310e0f026acea0ef8537bbc78d7511/paper/MoMoBench.pdf#page=16",
+      "locator": "Table 9, page 16.",
+      "condition": "Seven annotators provided 5,292 votes across 756 pairs from 189 deliveries. The authors compare nine models.",
+      "retrieved": "2026-12-24",
+      "columns": [
+        {
+          "name": "Human Elo",
+          "definition": "Bradley-Terry Elo estimated from human comparisons.",
+          "unit": "elo",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Lower bound",
+          "definition": "Lower endpoint of the human Elo 95% interval.",
+          "unit": "elo",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Upper bound",
+          "definition": "Upper endpoint of the human Elo 95% interval.",
+          "unit": "elo",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Human win rate",
+          "definition": "Published share of human comparisons won.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Opus, one vote",
+          "definition": "Mean score with one Claude Opus 5 vote.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Flash, three votes",
+          "definition": "Mean score with three DeepSeek V4.1 Flash 1017 votes.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Flash, five votes",
+          "definition": "Mean score with five DeepSeek V4.1 Flash 1017 votes.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            1272,
+            1223,
+            1327,
+            90.0,
+            0.72,
+            0.729,
+            0.749
+          ],
+          "model": "claude-opus-5-5"
+        },
+        {
+          "label": "MiniMax-M3",
+          "values": [
+            1135,
+            1091,
+            1182,
+            74.9,
+            0.656,
+            0.707,
+            0.731
+          ],
+          "model": "minimax-m3"
+        },
+        {
+          "label": "DeepSeek-V4.1-Flash-1017",
+          "values": [
+            1130,
+            1093,
+            1176,
+            73.9,
+            0.657,
+            0.687,
+            0.714
+          ],
+          "model": "deepseek-v4-1-flash-1017"
+        },
+        {
+          "label": "Grok-4.7",
+          "values": [
+            1055,
+            1007,
+            1103,
+            61.5,
+            0.615,
+            0.678,
+            0.685
+          ],
+          "model": "grok-4-7"
+        },
+        {
+          "label": "GPT-6-Astra",
+          "values": [
+            997,
+            907,
+            1074,
+            49.8,
+            0.542,
+            0.613,
+            0.584
+          ],
+          "model": "gpt-6-astra"
+        },
+        {
+          "label": "Kimi-K3",
+          "values": [
+            907,
+            873,
+            940,
+            29.6,
+            0.495,
+            0.56,
+            0.559
+          ],
+          "model": "kimi-k3"
+        },
+        {
+          "label": "Gemini-3.8-Flash",
+          "values": [
+            888,
+            848,
+            934,
+            25.8,
+            0.457,
+            0.527,
+            0.519
+          ],
+          "model": "gemini-3-8-flash"
+        },
+        {
+          "label": "GPT-5.6-Sol",
+          "values": [
+            843,
+            801,
+            878,
+            16.1,
+            0.444,
+            0.517,
+            0.499
+          ],
+          "model": "gpt-5-6-sol"
+        },
+        {
+          "label": "GLM-5.3",
+          "values": [
+            772,
+            740,
+            798,
+            3.1,
+            0.335,
+            0.368,
+            0.382
+          ],
+          "model": "glm-5-3"
+        }
+      ],
+      "note": "The calibration study uses a separate cohort. The full 303-task scores appear in the main table."
+    },
+    {
+      "key": "harness-comparison",
+      "title": "Matched tasks across harnesses",
+      "source": "https://raw.githubusercontent.com/ernie-research/MoMoBench/a0a5318b60310e0f026acea0ef8537bbc78d7511/paper/MoMoBench.pdf#page=19",
+      "locator": "Table 12, panels A1 and A2 on page 19. Panel B repeats four configurations.",
+      "condition": "Two models ran on a common subset of 101 tasks with one task per leaf category. The comparison covers five model and harness combinations.",
+      "retrieved": "2026-12-24",
+      "columns": [
+        {
+          "name": "Missing MP4",
+          "definition": "Number of tasks without a rendered MP4.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Median runtime",
+          "definition": "Median task time in minutes.",
+          "unit": "minutes",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Final score",
+          "definition": "Mean final score after applying defect penalties.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Base score",
+          "definition": "Weighted quality before defect penalties.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Retention",
+          "definition": "Share of base quality retained after defect penalties.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Any defect",
+          "definition": "Percentage of tasks where the verifier triggered one or more defect penalties.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Environments",
+          "definition": "Mean final score for the 46 environment tasks on this subset.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Objects",
+          "definition": "Mean final score for the 31 object tasks on this subset.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Characters",
+          "definition": "Mean final score for the 24 character tasks on this subset.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.2-Astra",
+          "values": [
+            0.0,
+            84.5,
+            0.7817,
+            0.8444,
+            92.6,
+            42.6,
+            0.7819,
+            0.7943,
+            0.7652
+          ],
+          "model": "gpt-6-2-astra",
+          "setting": "Codex",
+          "harnessId": "codex"
+        },
+        {
+          "label": "GPT-6.2-Astra",
+          "values": [
+            0.0,
+            74.4,
+            0.7755,
+            0.84,
+            92.3,
+            44.6,
+            0.7741,
+            0.7512,
+            0.8095
+          ],
+          "model": "gpt-6-2-astra",
+          "setting": "Claude Code",
+          "harnessId": "claude-code"
+        },
+        {
+          "label": "DeepSeek-V4.1-Flash-1017",
+          "values": [
+            0.0,
+            160.2,
+            0.7291,
+            0.8416,
+            86.6,
+            65.3,
+            0.7293,
+            0.7394,
+            0.7153
+          ],
+          "model": "deepseek-v4-1-flash-1017",
+          "setting": "DSH",
+          "harnessId": "deepseek-harness"
+        },
+        {
+          "label": "DeepSeek-V4.1-Flash-1017",
+          "values": [
+            0.0,
+            381.6,
+            0.7372,
+            0.8374,
+            88.0,
+            64.4,
+            0.7353,
+            0.7491,
+            0.7253
+          ],
+          "model": "deepseek-v4-1-flash-1017",
+          "setting": "Claude Code",
+          "harnessId": "claude-code"
+        },
+        {
+          "label": "DeepSeek-V4.1-Flash-1017",
+          "values": [
+            20.0,
+            285.9,
+            0.6391,
+            0.79,
+            80.9,
+            85.1,
+            0.6666,
+            0.6539,
+            0.5674
+          ],
+          "model": "deepseek-v4-1-flash-1017",
+          "setting": "Codex",
+          "harnessId": "codex"
+        }
+      ],
+      "note": "The authors scored all 101 tasks for each configuration, including cases with a missing video."
+    }
+  ],
   "elecbench": [
     {
       "key": "gaia-2025-operation-monitoring",
