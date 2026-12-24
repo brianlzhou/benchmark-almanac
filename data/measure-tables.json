@@ -2294617,5 +2294617,467 @@
         }
       ]
     }
+  ],
+  "bird-sql": [
+    {
+      "key": "maleki-bird-causes",
+      "title": "Column substitutions on the BIRD development set",
+      "source": "https://arxiv.org/html/2612.38201v1#S4.T1",
+      "locator": "Entezari Maleki and colleagues · Table 1 and Section 3",
+      "retrieved": "2026-12-24",
+      "condition": "GPT-4.1 mini generated three queries per question without evidence notes at temperatures 0.2, 0.4 and 0.7. The authors covered 1,477 of 1,534 development questions across 11 databases. They counted each question and column pair once, leaving 209 substitutions from 163 questions after exclusions.",
+      "note": "The authors checked each judge’s labels against the databases. Schema ambiguity means two columns represent the same information. Question ambiguity means the wording permits different readings. The percentages describe substitutions, including those in queries that passed.",
+      "descriptive": true,
+      "columns": [
+        {
+          "name": "GPT-5 mini count",
+          "definition": "Substitutions with this label after the database checks.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "GPT-5 mini",
+          "definition": "Share of 209 substitutions with this label.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Lower limit",
+          "definition": "Lower end of the 95% Wilson interval for GPT-5 mini.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Upper limit",
+          "definition": "Upper end of the 95% Wilson interval for GPT-5 mini.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Gemini 3.8 Flash",
+          "definition": "Share of 209 substitutions with this label.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Claude Opus 5.5",
+          "definition": "Share of 209 substitutions with this label.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Schema ambiguity",
+          "values": [
+            37,
+            17.7,
+            13.1,
+            23.4,
+            18.7,
+            18.2
+          ]
+        },
+        {
+          "label": "Question ambiguity",
+          "values": [
+            72,
+            34.4,
+            28.3,
+            41.1,
+            24.4,
+            32.5
+          ]
+        },
+        {
+          "label": "Model error",
+          "values": [
+            69,
+            33.0,
+            27.0,
+            39.6,
+            30.6,
+            38.8
+          ]
+        },
+        {
+          "label": "Undecided",
+          "values": [
+            31,
+            14.8,
+            10.7,
+            20.3,
+            26.3,
+            10.5
+          ]
+        }
+      ]
+    },
+    {
+      "key": "maleki-bird-decided",
+      "title": "Ambiguity among classified substitutions",
+      "source": "https://arxiv.org/html/2612.38201v1#S4.T1",
+      "locator": "Entezari Maleki and colleagues · Table 1, last row and Section 4",
+      "retrieved": "2026-12-24",
+      "condition": "Each judge classified a subset of the 209 distinct substitutions from GPT-4.1 mini on BIRD development questions without evidence notes. Each percentage excludes that judge’s undecided cases.",
+      "note": "The authors used a bootstrap over 107 column pairs for the GPT-5 mini interval. They did not print the other denominators or intervals in Table 1. The 150 substitutions that all three judges classified form a separate comparison.",
+      "descriptive": true,
+      "columns": [
+        {
+          "name": "Classified",
+          "definition": "Number of substitutions to which this judge assigned a cause.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Ambiguity",
+          "definition": "Percentage of classified substitutions with schema or question ambiguity.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Lower limit",
+          "definition": "Lower end of the 95% bootstrap interval.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Upper limit",
+          "definition": "Upper end of the 95% bootstrap interval.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "gpt-5-mini",
+          "values": [
+            178,
+            61.2,
+            50.0,
+            71.6
+          ]
+        },
+        {
+          "label": "Gemini 3.8 Flash",
+          "values": [
+            null,
+            58.4,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            null,
+            56.7,
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "key": "maleki-bird-databases",
+      "title": "Column substitutions by database",
+      "source": "https://arxiv.org/html/2612.38201v1#A6.T5",
+      "locator": "Entezari Maleki and colleagues · Table 5 and Appendix F",
+      "retrieved": "2026-12-24",
+      "condition": "The authors reviewed 209 distinct column substitutions from 163 BIRD development questions. GPT-4.1 mini generated the queries without evidence notes. The authors used GPT-5 mini and database checks to assign causes.",
+      "note": "The generation run covered 49 of the 106 financial questions. That database accounts for all 57 missing questions. Counts describe substitutions. One question can produce several substitutions.",
+      "descriptive": true,
+      "columns": [
+        {
+          "name": "Substitutions",
+          "definition": "Distinct combinations of a question and a pair of columns.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Schema ambiguity",
+          "definition": "Both columns represent the same information.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Question ambiguity",
+          "definition": "The question permits two readings.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Model error",
+          "definition": "The wording does not support the alternative column.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Undecided",
+          "definition": "The audit did not assign a cause.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "codebase_community",
+          "values": [
+            32,
+            2,
+            18,
+            5,
+            7
+          ]
+        },
+        {
+          "label": "formula_1",
+          "values": [
+            32,
+            13,
+            12,
+            5,
+            2
+          ]
+        },
+        {
+          "label": "card_games",
+          "values": [
+            26,
+            2,
+            7,
+            14,
+            3
+          ]
+        },
+        {
+          "label": "debit_card_specializing",
+          "values": [
+            21,
+            9,
+            9,
+            3,
+            0
+          ]
+        },
+        {
+          "label": "financial",
+          "values": [
+            21,
+            0,
+            5,
+            15,
+            1
+          ]
+        },
+        {
+          "label": "toxicology",
+          "values": [
+            18,
+            0,
+            2,
+            10,
+            6
+          ]
+        },
+        {
+          "label": "student_club",
+          "values": [
+            17,
+            5,
+            8,
+            3,
+            1
+          ]
+        },
+        {
+          "label": "thrombosis_prediction",
+          "values": [
+            14,
+            0,
+            4,
+            8,
+            2
+          ]
+        },
+        {
+          "label": "superhero",
+          "values": [
+            11,
+            0,
+            2,
+            3,
+            6
+          ]
+        },
+        {
+          "label": "european_football_2",
+          "values": [
+            10,
+            4,
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "label": "california_schools",
+          "values": [
+            7,
+            2,
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "label": "Total",
+          "values": [
+            209,
+            37,
+            72,
+            69,
+            31
+          ]
+        }
+      ]
+    },
+    {
+      "key": "maleki-bird-evidence",
+      "title": "Repeated column substitutions with and without evidence notes",
+      "source": "https://arxiv.org/html/2612.38201v1#A7.T6",
+      "locator": "Entezari Maleki and colleagues · Table 6 and Appendix G",
+      "retrieved": "2026-12-24",
+      "condition": "The authors reran GPT-4.1 mini on the 163 BIRD development questions that produced substitutions. They used temperatures 0.2, 0.4 and 0.7 with and without evidence notes. They kept only substitutions whose queries parsed in both runs.",
+      "note": "Each rate measures recurrence within its row. A repeated substitution can reflect a defensible reading of the question. The rates do not measure execution accuracy.",
+      "descriptive": true,
+      "columns": [
+        {
+          "name": "Substitutions",
+          "definition": "Previously identified substitutions eligible for both runs.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Without notes",
+          "definition": "Percentage of eligible substitutions that recurred without evidence notes.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "With notes",
+          "definition": "Percentage of eligible substitutions that recurred with evidence notes.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Ambiguous, note omits the reference column",
+          "values": [
+            54,
+            74.1,
+            74.1
+          ]
+        },
+        {
+          "label": "Ambiguous, note names the reference column",
+          "values": [
+            50,
+            70.0,
+            22.0
+          ]
+        },
+        {
+          "label": "Model error",
+          "values": [
+            67,
+            47.8,
+            19.4
+          ]
+        }
+      ]
+    },
+    {
+      "key": "maleki-bird-generators",
+      "title": "Repeated column substitutions across generators",
+      "source": "https://arxiv.org/html/2612.38201v1#A7.T7",
+      "locator": "Entezari Maleki and colleagues · Table 7 and Appendix G",
+      "retrieved": "2026-12-24",
+      "condition": "The authors ran four generators without evidence notes on the same 163 BIRD development questions. They checked which substitutions from the original GPT-4.1 mini audit recurred.",
+      "note": "The authors did not classify new substitutions from the other generators. The rates measure recurrence of earlier column choices. Table 7 gives no exact count per rate or GPT-4o version.",
+      "descriptive": true,
+      "columns": [
+        {
+          "name": "Ambiguous",
+          "definition": "Percentage of previously ambiguous substitutions that this generator repeated.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Model error",
+          "definition": "Percentage of previously identified model errors that this generator repeated.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "gpt-4.1-mini (rerun)",
+          "model": "gpt-4-1-mini",
+          "setting": "Repeat run",
+          "values": [
+            72.1,
+            47.8
+          ]
+        },
+        {
+          "label": "gpt-4o",
+          "values": [
+            64.8,
+            39.1
+          ]
+        },
+        {
+          "label": "gpt-5",
+          "model": "gpt-5",
+          "setting": "Low reasoning effort, default temperature",
+          "values": [
+            67.9,
+            23.2
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "model": "claude-sonnet-5-5",
+          "setting": "Default temperature",
+          "values": [
+            49.5,
+            14.5
+          ]
+        }
+      ],
+      "displayDecimals": 1
+    }
   ]
 }

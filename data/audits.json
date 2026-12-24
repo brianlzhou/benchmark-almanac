@@ -1408,5 +1408,29 @@
         "numbers": "With retrieval fixed, Qwen3.6-27B scored 61.6 on strict token F1 and 78.5 on verified F1. Phi-4 scored 51.0 and 77.2, respectively (Table 2, L3)."
       }
     ]
+  },
+  {
+    "id": "entezari-maleki-bird-columns-2026-12-23",
+    "title": "Is the Model to Blame? Auditing Column Errors in Text-to-SQL",
+    "author": "Sepideh Entezari Maleki and colleagues",
+    "people": [
+      "Sepideh Entezari Maleki",
+      "Mohammadreza Pourreza",
+      "Davood Rafiei"
+    ],
+    "date": "2026-12-23",
+    "url": "https://arxiv.org/abs/2612.38201",
+    "source": "paper",
+    "findings": [
+      {
+        "benchmark": "bird-sql",
+        "problems": [
+          "underspecified-tasks"
+        ],
+        "status": "open",
+        "summary": "Entezari Maleki and colleagues ran GPT-4.1 mini on 1,477 of 1,534 BIRD development questions without evidence notes. Some questions allowed multiple readings. For example, the most popular post could have the most views or the highest score. Some schemas stored the same information in different columns. A defensible column choice does not establish that the whole query was correct. The authors did not identify the development revision.",
+        "numbers": "Of 209 distinct column substitutions, the audit attributed 72 to the question, 37 to the schema and 69 to model error. It left 31 undecided. Ambiguity accounted for 61.2% of the 178 classified substitutions. Requiring the alternative column to supply the requested level of detail reduced that share to 54.5%."
+      }
+    ]
   }
 ]
