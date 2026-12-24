@@ -1,6 +1,7 @@
 // WildlifeBench tests unaided species knowledge. Its JSON gives the equally weighted combined score, task breakdowns, confidence intervals and API usage.
 import type { Leaderboard } from './types.ts';
-import { fetchJson } from '../lib/util.ts';
+import { fetchJson, today } from '../lib/util.ts';
+import { wildlifeTables, type WildlifeData } from '../lib/boards/wildlife-knowledge.ts';
 
 const FEED = "https://wildlifebench.org/data/wildlife-knowledge/results.json";
 // These are the main results. The separate other_levels array includes lower reasoning runs.
@@ -42,16 +43,16 @@ const board: Leaderboard = {
     y: { key: 'score', label: 'Combined score', unit: '%', better: 'higher' },
   },
   async fetch() {
-    type Result = { value: number; low: number; high: number };
-    type Entry = { id: string; route: string; reasoning: string; display_name: string; open_weights: boolean; combined: Result; tasks: Record<string,Result>; parts: Record<string,Result>;
-      cost_per_100_usd: number; mean_output_tokens: number };
-    const d = await fetchJson<{ schema: string; models: Entry[] }>(FEED);
+    return (await board.fetchWithTables!(name => board.aliases?.[name], today())).rows;
+  },
+  async fetchWithTables(resolve, retrieved) {
+    const d = await fetchJson<WildlifeData>(FEED);
     if (d.schema !== 'wildlifebench.knowledge_evidence.v1' || d.models.length < defaults.length ||
         new Set(d.models.map(m => m.id)).size !== d.models.length || new Set(d.models.map(m => m.display_name)).size !== d.models.length ||
         !defaults.every(([id, name, route, effort]) => d.models.some(m =>
           m.id === id && m.display_name === name && m.route === route && m.reasoning === effort)))
       throw new Error('Missing or changed Wildlife Knowledge V1 results');
-    return d.models.map(m => {
+    const rows = d.models.map(m => {
       if (!m.id || !['kaggle', 'openrouter'].includes(m.route) || !['high', 'xhigh', 'max', 'own'].includes(m.reasoning) ||
           typeof m.open_weights !== 'boolean' || !Number.isFinite(m.cost_per_100_usd) || m.cost_per_100_usd < 0 ||
           !Number.isFinite(m.mean_output_tokens) || m.mean_output_tokens <= 0 ||
@@ -68,6 +69,7 @@ const board: Leaderboard = {
       return { model: m.display_name, score: value*100, low: low*100, high: high*100, trials: 1, setting: 'Zero-shot, single pass; ' + route + '; reasoning ' + m.reasoning,
         open: m.open_weights, cost: m.cost_per_100_usd / 100, tokens: m.mean_output_tokens, metrics };
     });
+    return { rows, tables: { [board.benchmark]: wildlifeTables(d, resolve, FEED, retrieved) } };
   },
 };
 export default board;
