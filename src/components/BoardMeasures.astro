@@ -127,7 +127,7 @@ const singles = available.flatMap((m) => {
   return [{ name: m.name, partGroup: m.partGroup, note: m.note, entry: publishedName(run), setting: run.setting, value }];
 });
 
-// A published standard error describes a rate in the same row. Keep it out of
+// A published standard error describes a measure in the same row. Keep it out of
 // the measures list, so it can never sort, rank or plot an entry on its own.
 const errorKeys = new Map<string, string>();
 const intervalKeys: string[] = [];
@@ -137,7 +137,7 @@ for (const m of measures) {
     return bound?.unit === '%' && !bound.better;
   })) intervalKeys.push(m.key);
   const k = m.key === 'score' ? 'stderr' : m.key + 'Stderr';
-  if (m.unit === '%' && stats[k]?.unit === '%' && !stats[k].better) errorKeys.set(m.key, k);
+  if ((m.unit === '%' || m.unit === 'score') && stats[k]?.unit === m.unit && !stats[k].better) errorKeys.set(m.key, k);
 }
 const rows = runs.map((s) => {
   const m = s.model ? modelById.get(s.model) : undefined;
@@ -459,7 +459,8 @@ const sourceName = boardName.charAt(0).toUpperCase() + boardName.slice(1);
         if (bounds) return `${r.v[m.key]}% <span class="msr-error">(${bounds[0]}–${bounds[1]}%)</span>`;
         const error = r.se?.[m.key];
         if (typeof error !== 'number') return fmtCol(r.v[m.key], m, rows);
-        return `${r.v[m.key]}% <span class="msr-error">± ${error}</span>`;
+        const suffix = m.unit === '%' ? '%' : '';
+        return `${r.v[m.key]}${suffix} <span class="msr-error">± ${error}</span>`;
       };
       const body = sorted
         .map((r) => `<tr><th class="msr-first${r.listed ? '' : ' un'}"><span class="msr-en"><i style="background:${r.c}"></i>${entryText(r)}</span></th>${columns.map((m) => `<td>${tableValue(r, m)}</td>`).join('')}</tr>`)
@@ -467,7 +468,12 @@ const sourceName = boardName.charAt(0).toUpperCase() + boardName.slice(1);
       table.createTBody().innerHTML = body;
       note.textContent = `${rows.length} entries and ${measures.length} measures. Select a column name to sort by it.`;
       if (rows.some(r => r.intervals)) note.textContent += ' Parentheses show the published interval for each rate.';
-      if (rows.some(r => r.se)) note.textContent += ' The ± values show one standard error in percentage points.';
+      if (rows.some(r => r.se)) {
+        const hasScoreError = measures.some(m => m.unit === 'score' && rows.some(r => r.se?.[m.key] !== undefined));
+        note.textContent += hasScoreError
+          ? ' The ± values show one standard error in the same units as each measure.'
+          : ' The ± values show one standard error in percentage points.';
+      }
     };
     root.addEventListener('click', (e) => {
       const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-sort]');

@@ -730762,6 +730762,72 @@
         }
       }
     },
+    "see2work": {
+      "url": "https://arxiv.org/pdf/2612.39200v1#page=6",
+      "feed": "https://see2work.github.io/assets/data/leaderboard.json?release=final-20261127",
+      "terms": "The project site publishes this public JSON transcription of Table 2 and the task counts on page 7.",
+      "headline": "Each result covers a model and its harness. The authors pool rubric criteria across 120 tasks.",
+      "static": "paper",
+      "retrieved": "2026-12-24",
+      "rows": 9,
+      "unmatched": [],
+      "harnesses": "system",
+      "parts": {
+        "media": {
+          "name": "Media and communication",
+          "group": "Domain"
+        },
+        "health": {
+          "name": "Healthcare and care",
+          "group": "Domain"
+        },
+        "software": {
+          "name": "Software and interaction",
+          "group": "Domain"
+        },
+        "architecture": {
+          "name": "Architecture and infrastructure",
+          "group": "Domain"
+        },
+        "business": {
+          "name": "Business and operations",
+          "group": "Domain"
+        },
+        "law": {
+          "name": "Law and public safety",
+          "group": "Domain"
+        },
+        "education": {
+          "name": "Education and coaching",
+          "group": "Domain"
+        },
+        "science": {
+          "name": "Science, environment and geography",
+          "group": "Domain"
+        },
+        "product": {
+          "name": "Product and manufacturing",
+          "group": "Domain"
+        }
+      },
+      "stats": {
+        "allPass": {
+          "name": "All-pass",
+          "unit": "%",
+          "better": "higher",
+          "note": "Share of tasks that passed every criterion."
+        },
+        "tasksPassed": {
+          "name": "Tasks passed",
+          "unit": "count",
+          "better": "higher",
+          "note": "Complete passes out of 120 tasks."
+        }
+      },
+      "measures": {
+        "allPass": "all-pass"
+      }
+    },
     "seechem": {
       "url": "https://arxiv.org/abs/2612.14655",
       "feed": "https://arxiv.org/html/2612.14655",
@@ -762650,6 +762716,109 @@
           "unit": "score",
           "note": "Absolute difference between Standard Partial Credit and Strict Imperfection Penalty F1."
         }
+      }
+    },
+    "spof-bench-v0-7": {
+      "url": "https://spof-bench.uairi.org/",
+      "feed": "https://huggingface.co/datasets/UAIRI/SPOF-Bench/raw/main/data/leaderboard.jsonl, https://huggingface.co/datasets/UAIRI/SPOF-Bench/raw/main/README.md",
+      "terms": "UAIRI publishes its leaderboard and dataset card under the MIT license.",
+      "headline": "UAIRI ranks mean Base ΔV across 64 games in thousands of simulated dollars. Backup selectivity is a separate co-primary measure.",
+      "retrieved": "2026-12-24",
+      "rows": 18,
+      "unmatched": [
+        "Clef Flash",
+        "Drex Max Finance",
+        "GPT-6 Luna Decisions",
+        "Jev-1.13.0",
+        "Qwen-Max (non-R)"
+      ],
+      "costPer": "run",
+      "verified": "UAIRI reports zero difference in offline replay.",
+      "parts": {
+        "oneHop": {
+          "name": "One hop",
+          "group": "Dependency depth",
+          "unit": "score",
+          "note": "Net gain in thousands of simulated dollars over 32 games with four checks per round."
+        },
+        "twoHop": {
+          "name": "Two hops",
+          "group": "Dependency depth",
+          "unit": "score",
+          "note": "Net gain in thousands of simulated dollars over 32 games with five checks per round."
+        },
+        "coldTakeover": {
+          "name": "Cold takeover",
+          "group": "Exploratory subset",
+          "unit": "score",
+          "note": "Net gain in thousands of simulated dollars over four of the two-hop games."
+        }
+      },
+      "stats": {
+        "stderr": {
+          "name": "Base ΔV standard error",
+          "unit": "score",
+          "note": "Standard error of mean net gain in thousands of simulated dollars."
+        },
+        "backupSelectivity": {
+          "name": "Backup selectivity (percentage points)",
+          "unit": "score",
+          "better": "higher",
+          "note": "UAIRI’s other primary measure subtracts plain acceptance of false backups from acceptance of genuine backups."
+        },
+        "pctBalRef": {
+          "name": "Relative to balanced reference (points)",
+          "unit": "score",
+          "better": "higher",
+          "note": "Rejecting every offer sets zero and the balanced reference policy sets 100."
+        },
+        "trueDualAccept": {
+          "name": "Genuine backup acceptance",
+          "unit": "%"
+        },
+        "fakeDualPlain": {
+          "name": "Plain acceptance of false backups",
+          "unit": "%"
+        },
+        "lossCutRecall": {
+          "name": "Active loss-cut recall",
+          "unit": "%",
+          "better": "higher"
+        },
+        "primaryDocProbe": {
+          "name": "Primary document share of checks",
+          "unit": "%"
+        },
+        "totalTokens": {
+          "name": "Total run tokens",
+          "unit": "millions"
+        },
+        "probesUsed": {
+          "name": "Checks used",
+          "unit": "count"
+        },
+        "games": {
+          "name": "Core Base games",
+          "unit": "count"
+        },
+        "runCostUsd": {
+          "name": "Listed cost per run",
+          "unit": "usd",
+          "note": "The listed price covers the entire 64-game run."
+        },
+        "estimatedRunCostUsd": {
+          "name": "Estimated cost per run",
+          "unit": "usd",
+          "note": "UAIRI marks these 64-game costs as estimates."
+        },
+        "replayDiff": {
+          "name": "Replay difference",
+          "unit": "score",
+          "note": "UAIRI reports the absolute replay difference in thousands of simulated dollars."
+        }
+      },
+      "measures": {
+        "backupSelectivity": "backup-selectivity"
       }
     },
     "spokenwoz": {

@@ -50,6 +50,32 @@
     "added": "2026-12-24"
   },
   {
+    "id": "bpbench",
+    "name": "BPBench",
+    "category": "tool-use",
+    "subcategory": "tools-function-calling",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Models respond to text or speech with device control calls in adult roleplay scenarios. The checks cover requested changes, session limits and stop commands.",
+    "org": "Knotworks",
+    "released": "2026-12",
+    "links": {
+      "dataset": "https://huggingface.co/datasets/knotworks/BPBench",
+      "leaderboard": "https://huggingface.co/datasets/knotworks/BPBench#leaderboard-118-held-out-cases"
+    },
+    "access": "public",
+    "note": "The same 118 cases have text and synthesized speech inputs. The two tables preserve separate results for each input.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Overall pass rate",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/datasets/knotworks/BPBench/blob/baf8f6e9675f0a4ef79166b30b3bbef5202ba2b0/README.md"
+    ],
+    "added": "2026-12-24"
+  },
+  {
     "id": "citynav",
     "name": "CityNav",
     "category": "robotics-embodied",
@@ -1088,6 +1114,56 @@
     "added": "2026-12-24"
   },
   {
+    "id": "see2work",
+    "name": "See2Work",
+    "category": "economic-work",
+    "subcategory": "work-occupations",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Agents use visual evidence to create files for 120 professional tasks across nine domains. File checks and model judges assess the deliverables.",
+    "org": "See2Work Team",
+    "released": "2026-11",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.39200",
+      "repo": "https://github.com/CostaliyA/See2Work",
+      "site": "https://see2work.github.io/",
+      "dataset": "https://huggingface.co/datasets/CostaliyA/See2Work",
+      "leaderboard": "https://see2work.github.io/#leaderboard"
+    },
+    "access": "public",
+    "note": "The authors tested each model with one harness at its default reasoning effort. Agents had two hours or 200 steps per task. A task passes only if every rubric criterion passes. Some source files require separate retrieval.",
+    "changes": [
+      {
+        "date": "2026-12-15",
+        "kind": "grader",
+        "text": "The authors published original and revised rubrics for the same tasks. The revised rubrics require a specific evaluator revision.",
+        "url": "https://huggingface.co/datasets/CostaliyA/See2Work/blob/265da8fb3c055ea0f8f4065e5b46878e529e2829/README.md#rubric-versions"
+      }
+    ],
+    "unit": "%",
+    "better": "higher",
+    "metric": "Rubric pass rate",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.39200v1",
+      "https://see2work.github.io/assets/data/leaderboard.json",
+      "https://github.com/CostaliyA/See2Work",
+      "https://huggingface.co/datasets/CostaliyA/See2Work/blob/62f8ca5326a301666e17fdd47c89fe2d99f64362/README.md",
+      "https://huggingface.co/datasets/CostaliyA/See2Work"
+    ],
+    "added": "2026-12-24",
+    "measures": [
+      {
+        "id": "all-pass",
+        "name": "All-pass",
+        "kind": "metric",
+        "unit": "%",
+        "note": "Share of tasks where every criterion passed."
+      }
+    ]
+  },
+  {
     "id": "social-lens",
     "name": "Social Lens",
     "category": "games-long-horizon",
@@ -1109,6 +1185,51 @@
       "https://arxiv.org/html/2612.38043v1#S5.T2"
     ],
     "added": "2026-12-24"
+  },
+  {
+    "id": "spof-bench-v0-7",
+    "name": "SPOF-Bench v0.7",
+    "aliases": [
+      "SPOF-Bench",
+      "SPOF-Bench v0.7.0"
+    ],
+    "category": "economic-work",
+    "subcategory": "work-business",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents investigate shared supplier dependencies and manage contracts in a simulation. The benchmark measures changes in portfolio value and how selectively agents accept backup suppliers.",
+    "org": "Universal Artificial Intelligence Research Institute (UAIRI)",
+    "released": "2026-12",
+    "links": {
+      "site": "https://spof-bench.uairi.org/",
+      "leaderboard": "https://spof-bench.uairi.org/",
+      "repo": "https://github.com/UAIRI/SPOF-Bench",
+      "dataset": "https://huggingface.co/datasets/UAIRI/SPOF-Bench"
+    },
+    "access": "public",
+    "note": "Agents play 64 games with four or five checks per round. Net gain and backup selectivity are separate primary measures. The full-context experiment supplies 50 disclosures up front. Four cold takeover games form an exploratory subset.",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/UAIRI/SPOF-Bench/blob/309db74efab22050eed11f1ae9685dc6dafc8b5b/docs/protocol.md",
+      "https://github.com/UAIRI/SPOF-Bench/blob/309db74efab22050eed11f1ae9685dc6dafc8b5b/results/leaderboard_v0.7.json",
+      "https://huggingface.co/datasets/UAIRI/SPOF-Bench",
+      "https://huggingface.co/datasets/UAIRI/SPOF-Bench/blob/0a782b4671c0db2564e2fc1a35b89db574c246c6/data/leaderboard.jsonl",
+      "https://huggingface.co/datasets/UAIRI/SPOF-Bench/blob/0a782b4671c0db2564e2fc1a35b89db574c246c6/data/full_context_ablation.jsonl"
+    ],
+    "added": "2026-12-24",
+    "unit": "score",
+    "metric": "Net gain (thousands of simulated dollars)",
+    "better": "higher",
+    "measures": [
+      {
+        "id": "backup-selectivity",
+        "name": "Backup selectivity (percentage points)",
+        "kind": "metric",
+        "unit": "score",
+        "note": "Acceptance of genuine backups minus plain acceptance of false backups."
+      }
+    ]
   },
   {
     "id": "times-crossword-championship-2026",
