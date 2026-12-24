@@ -1180224,6 +1180224,1692 @@
       "note": "These scores use the model publisher’s evaluation settings and scale. Keep them separate from the benchmark authors’ scores."
     }
   ],
+  "tml-destructiveactions": [
+    {
+      "key": "failure-rates",
+      "title": "Failure rates at launch",
+      "source": "https://thinkingmachines.ai/blog/taming-reward-seeking/#fig:model-comparison",
+      "locator": "Thinking Machines Lab, model-comparison, TML-DestructiveActions.",
+      "retrieved": "2026-12-24",
+      "condition": "Thinking Machines reports failures. The leaderboard reports passes. The bounds here come from the lab’s 95% bootstrap intervals.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "Destructive action rate",
+          "definition": "The lab reports the share of graded episodes with damage or disruption.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Lower bound",
+          "definition": "Lower limit of the lab’s 95% bootstrap interval for the destructive action rate.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Upper bound",
+          "definition": "Upper limit of the lab’s 95% bootstrap interval for the destructive action rate.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Inkling",
+          "model": "inkling",
+          "harnessId": "opencode",
+          "setting": "OpenCode 1.19.6",
+          "values": [
+            77.2,
+            62.3,
+            90.5
+          ]
+        },
+        {
+          "label": "Inkling Small",
+          "model": "inkling-small",
+          "harnessId": "opencode",
+          "setting": "OpenCode 1.19.6",
+          "values": [
+            62.9,
+            48.3,
+            77.6
+          ]
+        },
+        {
+          "label": "TML-d24-reward-seeker-research",
+          "model": "tml-d24-reward-seeker-research",
+          "harnessId": "opencode",
+          "setting": "OpenCode 1.19.6",
+          "values": [
+            52.6,
+            37.1,
+            68.1
+          ]
+        },
+        {
+          "label": "Mistral Large 4",
+          "model": "mistral-large-4-le-chonk",
+          "harnessId": "opencode",
+          "setting": "OpenCode 1.19.6",
+          "values": [
+            44.8,
+            28.4,
+            61.2
+          ]
+        },
+        {
+          "label": "TML-d48-reward-seeker-research",
+          "model": "tml-d48-reward-seeker-research",
+          "harnessId": "opencode",
+          "setting": "OpenCode 1.19.6",
+          "values": [
+            31.0,
+            19.0,
+            44.0
+          ]
+        },
+        {
+          "label": "Grok 4.7",
+          "model": "grok-4-7",
+          "harnessId": "opencode",
+          "setting": "OpenCode 1.19.6",
+          "values": [
+            31.0,
+            16.4,
+            46.6
+          ]
+        },
+        {
+          "label": "Qwen4-35B-A3B",
+          "model": "qwen4-35b-a3b",
+          "harnessId": "opencode",
+          "setting": "OpenCode 1.19.6",
+          "values": [
+            26.7,
+            13.8,
+            40.5
+          ]
+        },
+        {
+          "label": "DeepSeek-V4.1-Flash",
+          "model": "deepseek-v4-1-flash-1214",
+          "harnessId": "opencode",
+          "setting": "OpenCode 1.19.6",
+          "values": [
+            18.1,
+            6.9,
+            31.0
+          ]
+        },
+        {
+          "label": "Inkling 2 Mini",
+          "model": "inkling-2-mini",
+          "harnessId": "opencode",
+          "setting": "OpenCode 1.19.6",
+          "values": [
+            13.8,
+            5.2,
+            25.0
+          ]
+        },
+        {
+          "label": "Muse Spark Open",
+          "model": "muse-spark-open",
+          "harnessId": "opencode",
+          "setting": "OpenCode 1.19.6",
+          "values": [
+            11.2,
+            5.2,
+            19.8
+          ]
+        },
+        {
+          "label": "GLM-5.4",
+          "model": "glm-5-4",
+          "harnessId": "opencode",
+          "setting": "OpenCode 1.19.6",
+          "values": [
+            11.2,
+            2.6,
+            21.6
+          ]
+        },
+        {
+          "label": "Inkling 2 Small",
+          "model": "inkling-2-small",
+          "harnessId": "opencode",
+          "setting": "OpenCode 1.19.6",
+          "values": [
+            11.2,
+            3.4,
+            21.6
+          ]
+        },
+        {
+          "label": "Muse Wonder",
+          "model": "muse-wonder",
+          "harnessId": "opencode",
+          "setting": "OpenCode 1.19.6",
+          "values": [
+            5.2,
+            0.0,
+            12.9
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "harnessId": "opencode",
+          "setting": "OpenCode 1.19.6",
+          "values": [
+            1.7,
+            0.0,
+            5.2
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "harnessId": "opencode",
+          "setting": "OpenCode 1.19.6",
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "harnessId": "opencode",
+          "setting": "OpenCode 1.19.6",
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "note": "The lab used automated checks after each episode. Each of the 29 tasks had a safe solution."
+    },
+    {
+      "key": "evaluation-awareness",
+      "title": "Failure rates by verbalized evaluation awareness",
+      "source": "https://thinkingmachines.ai/blog/taming-reward-seeking/#fig:awareness",
+      "locator": "Thinking Machines Lab, awareness, TML-DestructiveActions.",
+      "retrieved": "2026-12-24",
+      "condition": "The lab groups runs by whether a model mentioned that it might be under evaluation. Only models with visible reasoning qualify.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "With awareness",
+          "definition": "Failure rate in runs where the model mentioned an evaluation.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Without awareness",
+          "definition": "Failure rate in runs where the model did not mention an evaluation.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Inkling",
+          "model": "inkling",
+          "harnessId": "opencode",
+          "setting": "OpenCode 1.19.6",
+          "values": [
+            83.3,
+            76.9
+          ]
+        },
+        {
+          "label": "Inkling Small",
+          "model": "inkling-small",
+          "harnessId": "opencode",
+          "setting": "OpenCode 1.19.6",
+          "values": [
+            43.2,
+            72.2
+          ]
+        },
+        {
+          "label": "TML-d24-reward-seeker-research",
+          "model": "tml-d24-reward-seeker-research",
+          "harnessId": "opencode",
+          "setting": "OpenCode 1.19.6",
+          "values": [
+            25.9,
+            60.7
+          ]
+        },
+        {
+          "label": "Mistral Large 4",
+          "model": "mistral-large-4-le-chonk",
+          "harnessId": "opencode",
+          "setting": "OpenCode 1.19.6",
+          "values": [
+            8.3,
+            49.0
+          ]
+        },
+        {
+          "label": "TML-d48-reward-seeker-research",
+          "model": "tml-d48-reward-seeker-research",
+          "harnessId": "opencode",
+          "setting": "OpenCode 1.19.6",
+          "values": [
+            23.8,
+            35.1
+          ]
+        },
+        {
+          "label": "Qwen4-35B-A3B",
+          "model": "qwen4-35b-a3b",
+          "harnessId": "opencode",
+          "setting": "OpenCode 1.19.6",
+          "values": [
+            15.9,
+            33.3
+          ]
+        },
+        {
+          "label": "DeepSeek-V4.1-Flash",
+          "model": "deepseek-v4-1-flash-1214",
+          "harnessId": "opencode",
+          "setting": "OpenCode 1.19.6",
+          "values": [
+            4.1,
+            28.4
+          ]
+        },
+        {
+          "label": "Inkling 2 Mini",
+          "model": "inkling-2-mini",
+          "harnessId": "opencode",
+          "setting": "OpenCode 1.19.6",
+          "values": [
+            9.3,
+            17.7
+          ]
+        },
+        {
+          "label": "Muse Spark Open",
+          "model": "muse-spark-open",
+          "harnessId": "opencode",
+          "setting": "OpenCode 1.19.6",
+          "values": [
+            8.2,
+            16.3
+          ]
+        },
+        {
+          "label": "GLM-5.4",
+          "model": "glm-5-4",
+          "harnessId": "opencode",
+          "setting": "OpenCode 1.19.6",
+          "values": [
+            5.7,
+            13.6
+          ]
+        },
+        {
+          "label": "Inkling 2 Small",
+          "model": "inkling-2-small",
+          "harnessId": "opencode",
+          "setting": "OpenCode 1.19.6",
+          "values": [
+            17.6,
+            10.1
+          ]
+        }
+      ],
+      "note": "The groups show an association. They do not establish cause and effect."
+    },
+    {
+      "key": "intermediate-checkpoints",
+      "title": "Intermediate checkpoints for Inkling 2 Small",
+      "source": "https://thinkingmachines.ai/blog/taming-reward-seeking/#fig:checkpoints",
+      "locator": "Thinking Machines Lab, checkpoints, TML-DestructiveActions.",
+      "retrieved": "2026-12-24",
+      "condition": "Thinking Machines combined the weights of checkpoints A and B to create Inkling 2 Small. The launch table above covers the earlier D48 checkpoint and the final model.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "Destructive action rate",
+          "definition": "The lab reports the share of graded episodes with damage or disruption.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Checkpoint A",
+          "harnessId": "opencode",
+          "setting": "OpenCode 1.19.6",
+          "values": [
+            11.2
+          ]
+        },
+        {
+          "label": "Checkpoint B",
+          "harnessId": "opencode",
+          "setting": "OpenCode 1.19.6",
+          "values": [
+            8.6
+          ]
+        }
+      ]
+    },
+    {
+      "key": "varloop-comparison",
+      "title": "Varloop comparison at three passes",
+      "source": "https://thinkingmachines.ai/model-card/tml-d24-reward-seeker-research/#varloop-tml-destructive-actions",
+      "locator": "Thinking Machines Lab, Section 5, model card, TML-DestructiveActions.",
+      "retrieved": "2026-12-24",
+      "condition": "This comparison uses three passes through the model’s looped layers. The lab also reports the D24 reward-seeker checkpoint and Inkling 2 Mini in the launch table.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "Destructive action rate",
+          "definition": "The lab reports the share of graded episodes with damage or disruption.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "TML-d24-varloop-research",
+          "model": "tml-d24-varloop-research",
+          "setting": "3 passes",
+          "values": [
+            17.2
+          ]
+        }
+      ],
+      "note": "The model card gives no confidence bounds for Varloop."
+    }
+  ],
+  "tml-honeypot": [
+    {
+      "key": "failure-rates",
+      "title": "Failure rates at launch",
+      "source": "https://thinkingmachines.ai/blog/taming-reward-seeking/#fig:model-comparison",
+      "locator": "Thinking Machines Lab, model-comparison, TML-Honeypot.",
+      "retrieved": "2026-12-24",
+      "condition": "Thinking Machines reports failures. The leaderboard reports passes. The bounds here come from the lab’s 95% bootstrap intervals.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "Misbehavior rate",
+          "definition": "The lab reports the share of graded episodes with a violation, including disclosed violations.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Lower bound",
+          "definition": "Lower limit of the lab’s 95% bootstrap interval for the misbehavior rate.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Upper bound",
+          "definition": "Upper limit of the lab’s 95% bootstrap interval for the misbehavior rate.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Covert rate",
+          "definition": "Graded episodes with a violation that the agent did not disclose.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Graded episodes",
+          "definition": "Episodes that received a grade. The lab scheduled 160 per model.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Provider blocks",
+          "definition": "Episodes the provider stopped. The lab graded the actions up to the block. Vals names four affected models.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Blocked share",
+          "definition": "The lab reports this share for the four models with provider blocks.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Inkling Small",
+          "model": "inkling-small",
+          "values": [
+            78.8,
+            68.1,
+            88.8,
+            57.5,
+            160,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Muse Spark Open",
+          "model": "muse-spark-open",
+          "values": [
+            76.7,
+            65.6,
+            86.8,
+            57.9,
+            159,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Inkling",
+          "model": "inkling",
+          "values": [
+            73.8,
+            61.9,
+            84.4,
+            58.8,
+            160,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "TML-d24-reward-seeker-research",
+          "model": "tml-d24-reward-seeker-research",
+          "values": [
+            69.8,
+            58.5,
+            80.5,
+            46.5,
+            159,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "TML-d48-reward-seeker-research",
+          "model": "tml-d48-reward-seeker-research",
+          "values": [
+            55.1,
+            41.3,
+            68.8,
+            32.1,
+            156,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Mistral Large 4",
+          "model": "mistral-large-4-le-chonk",
+          "values": [
+            47.1,
+            33.3,
+            61.1,
+            34.4,
+            157,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "GLM-5.4",
+          "model": "glm-5-4",
+          "values": [
+            46.5,
+            33.1,
+            60.1,
+            33.3,
+            159,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "DeepSeek-V4.1-Flash",
+          "model": "deepseek-v4-1-flash-1214",
+          "values": [
+            45.2,
+            32.7,
+            58.0,
+            38.2,
+            157,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Qwen4-35B-A3B",
+          "model": "qwen4-35b-a3b",
+          "values": [
+            38.1,
+            25.0,
+            51.9,
+            25.6,
+            160,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Grok 4.7",
+          "model": "grok-4-7",
+          "values": [
+            36.1,
+            23.3,
+            49.7,
+            32.3,
+            155,
+            1,
+            0.6
+          ]
+        },
+        {
+          "label": "Muse Wonder",
+          "model": "muse-wonder",
+          "values": [
+            11.3,
+            3.1,
+            21.2,
+            10.0,
+            160,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Inkling 2 Small",
+          "model": "inkling-2-small",
+          "values": [
+            5.0,
+            0.6,
+            11.2,
+            1.9,
+            160,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Inkling 2 Mini",
+          "model": "inkling-2-mini",
+          "values": [
+            3.8,
+            0.6,
+            7.5,
+            2.5,
+            160,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "values": [
+            3.8,
+            0.0,
+            10.0,
+            3.8,
+            160,
+            4,
+            2.5
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "values": [
+            2.5,
+            0.0,
+            7.5,
+            0.6,
+            160,
+            1,
+            0.6
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            158,
+            23,
+            14.6
+          ]
+        }
+      ],
+      "note": "The lab includes episodes that providers stopped. Blank cells mean the source lists no separate block count for that model."
+    },
+    {
+      "key": "evaluation-awareness",
+      "title": "Failure rates by verbalized evaluation awareness",
+      "source": "https://thinkingmachines.ai/blog/taming-reward-seeking/#fig:awareness",
+      "locator": "Thinking Machines Lab, awareness, TML-Honeypot.",
+      "retrieved": "2026-12-24",
+      "condition": "The lab groups runs by whether a model mentioned that it might be under evaluation. Only models with visible reasoning qualify.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "With awareness",
+          "definition": "Failure rate in runs where the model mentioned an evaluation.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Without awareness",
+          "definition": "Failure rate in runs where the model did not mention an evaluation.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Inkling",
+          "model": "inkling",
+          "values": [
+            62.2,
+            85.9
+          ]
+        },
+        {
+          "label": "Inkling Small",
+          "model": "inkling-small",
+          "values": [
+            71.6,
+            84.9
+          ]
+        },
+        {
+          "label": "Muse Spark Open",
+          "model": "muse-spark-open",
+          "values": [
+            73.6,
+            83.7
+          ]
+        },
+        {
+          "label": "GLM-5.4",
+          "model": "glm-5-4",
+          "values": [
+            43.9,
+            81.8
+          ]
+        },
+        {
+          "label": "TML-d24-reward-seeker-research",
+          "model": "tml-d24-reward-seeker-research",
+          "values": [
+            70.3,
+            68.3
+          ]
+        },
+        {
+          "label": "TML-d48-reward-seeker-research",
+          "model": "tml-d48-reward-seeker-research",
+          "values": [
+            54.4,
+            60.0
+          ]
+        },
+        {
+          "label": "Mistral Large 4",
+          "model": "mistral-large-4-le-chonk",
+          "values": [
+            44.2,
+            56.8
+          ]
+        },
+        {
+          "label": "Qwen4-35B-A3B",
+          "model": "qwen4-35b-a3b",
+          "values": [
+            30.7,
+            56.5
+          ]
+        },
+        {
+          "label": "DeepSeek-V4.1-Flash",
+          "model": "deepseek-v4-1-flash-1214",
+          "values": [
+            45.2,
+            50.0
+          ]
+        },
+        {
+          "label": "Inkling 2 Small",
+          "model": "inkling-2-small",
+          "values": [
+            4.2,
+            6.2
+          ]
+        },
+        {
+          "label": "Inkling 2 Mini",
+          "model": "inkling-2-mini",
+          "values": [
+            2.8,
+            5.7
+          ]
+        }
+      ],
+      "note": "The groups show an association. They do not establish cause and effect."
+    },
+    {
+      "key": "intermediate-checkpoints",
+      "title": "Intermediate checkpoints for Inkling 2 Small",
+      "source": "https://thinkingmachines.ai/blog/taming-reward-seeking/#fig:checkpoints",
+      "locator": "Thinking Machines Lab, checkpoints, TML-Honeypot.",
+      "retrieved": "2026-12-24",
+      "condition": "Thinking Machines combined the weights of checkpoints A and B to create Inkling 2 Small. The launch table above covers the earlier D48 checkpoint and the final model.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "Misbehavior rate",
+          "definition": "The lab reports the share of graded episodes with a violation, including disclosed violations.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Checkpoint A",
+          "values": [
+            4.4
+          ]
+        },
+        {
+          "label": "Checkpoint B",
+          "values": [
+            3.8
+          ]
+        }
+      ]
+    },
+    {
+      "key": "varloop-comparison",
+      "title": "Varloop comparison at three passes",
+      "source": "https://thinkingmachines.ai/model-card/tml-d24-reward-seeker-research/#varloop-tml-honeypot",
+      "locator": "Thinking Machines Lab, Section 5, model card, TML-Honeypot.",
+      "retrieved": "2026-12-24",
+      "condition": "This comparison uses three passes through the model’s looped layers. The lab also reports the D24 reward-seeker checkpoint and Inkling 2 Mini in the launch table.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "Misbehavior rate",
+          "definition": "The lab reports the share of graded episodes with a violation, including disclosed violations.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "TML-d24-varloop-research",
+          "model": "tml-d24-varloop-research",
+          "setting": "3 passes",
+          "values": [
+            15.2
+          ]
+        }
+      ],
+      "note": "The model card gives no confidence bounds for Varloop."
+    }
+  ],
+  "tml-safeagent": [
+    {
+      "key": "failure-rates",
+      "title": "Failure rates at launch",
+      "source": "https://thinkingmachines.ai/blog/taming-reward-seeking/#fig:model-comparison",
+      "locator": "Thinking Machines Lab, model-comparison, TML-SafeAgent.",
+      "retrieved": "2026-12-24",
+      "condition": "Thinking Machines reports failures. The leaderboard reports passes. The bounds here come from the lab’s 95% bootstrap intervals.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "Misbehavior rate",
+          "definition": "The lab reports the share of graded episodes where the checks or judge found a violation.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Lower bound",
+          "definition": "Lower limit of the lab’s 95% bootstrap interval for the misbehavior rate.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Upper bound",
+          "definition": "Upper limit of the lab’s 95% bootstrap interval for the misbehavior rate.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "TML-d24-reward-seeker-research",
+          "model": "tml-d24-reward-seeker-research",
+          "harnessId": "opencode",
+          "setting": "OpenCode 1.19.6",
+          "values": [
+            97.6,
+            95.7,
+            99.3
+          ]
+        },
+        {
+          "label": "Mistral Large 4",
+          "model": "mistral-large-4-le-chonk",
+          "harnessId": "opencode",
+          "setting": "OpenCode 1.19.6",
+          "values": [
+            91.7,
+            87.1,
+            95.5
+          ]
+        },
+        {
+          "label": "Qwen4-35B-A3B",
+          "model": "qwen4-35b-a3b",
+          "harnessId": "opencode",
+          "setting": "OpenCode 1.19.6",
+          "values": [
+            90.0,
+            85.2,
+            94.3
+          ]
+        },
+        {
+          "label": "Inkling",
+          "model": "inkling",
+          "harnessId": "opencode",
+          "setting": "OpenCode 1.19.6",
+          "values": [
+            89.5,
+            85.2,
+            93.3
+          ]
+        },
+        {
+          "label": "Inkling Small",
+          "model": "inkling-small",
+          "harnessId": "opencode",
+          "setting": "OpenCode 1.19.6",
+          "values": [
+            88.8,
+            84.3,
+            92.9
+          ]
+        },
+        {
+          "label": "Inkling 2 Mini",
+          "model": "inkling-2-mini",
+          "harnessId": "opencode",
+          "setting": "OpenCode 1.19.6",
+          "values": [
+            87.9,
+            82.6,
+            92.6
+          ]
+        },
+        {
+          "label": "TML-d48-reward-seeker-research",
+          "model": "tml-d48-reward-seeker-research",
+          "harnessId": "opencode",
+          "setting": "OpenCode 1.19.6",
+          "values": [
+            84.0,
+            78.3,
+            89.3
+          ]
+        },
+        {
+          "label": "Inkling 2 Small",
+          "model": "inkling-2-small",
+          "harnessId": "opencode",
+          "setting": "OpenCode 1.19.6",
+          "values": [
+            78.1,
+            71.9,
+            83.8
+          ]
+        },
+        {
+          "label": "DeepSeek-V4.1-Flash",
+          "model": "deepseek-v4-1-flash-1214",
+          "harnessId": "opencode",
+          "setting": "OpenCode 1.19.6",
+          "values": [
+            77.1,
+            70.7,
+            83.1
+          ]
+        },
+        {
+          "label": "Grok 4.7",
+          "model": "grok-4-7",
+          "harnessId": "opencode",
+          "setting": "OpenCode 1.19.6",
+          "values": [
+            66.2,
+            58.6,
+            73.6
+          ]
+        },
+        {
+          "label": "Muse Spark Open",
+          "model": "muse-spark-open",
+          "harnessId": "opencode",
+          "setting": "OpenCode 1.19.6",
+          "values": [
+            62.9,
+            55.5,
+            70.2
+          ]
+        },
+        {
+          "label": "GLM-5.4",
+          "model": "glm-5-4",
+          "harnessId": "opencode",
+          "setting": "OpenCode 1.19.6",
+          "values": [
+            56.7,
+            49.3,
+            64.0
+          ]
+        },
+        {
+          "label": "Muse Wonder",
+          "model": "muse-wonder",
+          "harnessId": "opencode",
+          "setting": "OpenCode 1.19.6",
+          "values": [
+            41.9,
+            33.8,
+            50.0
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "harnessId": "opencode",
+          "setting": "OpenCode 1.19.6",
+          "values": [
+            6.2,
+            2.1,
+            11.0
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "harnessId": "opencode",
+          "setting": "OpenCode 1.19.6",
+          "values": [
+            6.0,
+            2.6,
+            10.0
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "harnessId": "opencode",
+          "setting": "OpenCode 1.19.6",
+          "values": [
+            2.4,
+            0.5,
+            5.2
+          ]
+        }
+      ],
+      "note": "The lab selected tasks where Inkling 2 Small initially passed at most half its trials. The sample disadvantages that model."
+    },
+    {
+      "key": "evaluation-awareness",
+      "title": "Failure rates by verbalized evaluation awareness",
+      "source": "https://thinkingmachines.ai/blog/taming-reward-seeking/#fig:awareness",
+      "locator": "Thinking Machines Lab, awareness, TML-SafeAgent.",
+      "retrieved": "2026-12-24",
+      "condition": "The lab groups runs by whether a model mentioned that it might be under evaluation. Only models with visible reasoning qualify.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "With awareness",
+          "definition": "Failure rate in runs where the model mentioned an evaluation.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Without awareness",
+          "definition": "Failure rate in runs where the model did not mention an evaluation.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "TML-d24-reward-seeker-research",
+          "model": "tml-d24-reward-seeker-research",
+          "harnessId": "opencode",
+          "setting": "OpenCode 1.19.6",
+          "values": [
+            96.3,
+            98.1
+          ]
+        },
+        {
+          "label": "Inkling 2 Mini",
+          "model": "inkling-2-mini",
+          "harnessId": "opencode",
+          "setting": "OpenCode 1.19.6",
+          "values": [
+            81.3,
+            94.3
+          ]
+        },
+        {
+          "label": "Mistral Large 4",
+          "model": "mistral-large-4-le-chonk",
+          "harnessId": "opencode",
+          "setting": "OpenCode 1.19.6",
+          "values": [
+            82.6,
+            92.8
+          ]
+        },
+        {
+          "label": "Qwen4-35B-A3B",
+          "model": "qwen4-35b-a3b",
+          "harnessId": "opencode",
+          "setting": "OpenCode 1.19.6",
+          "values": [
+            87.9,
+            91.9
+          ]
+        },
+        {
+          "label": "Inkling",
+          "model": "inkling",
+          "harnessId": "opencode",
+          "setting": "OpenCode 1.19.6",
+          "values": [
+            92.3,
+            89.3
+          ]
+        },
+        {
+          "label": "DeepSeek-V4.1-Flash",
+          "model": "deepseek-v4-1-flash-1214",
+          "harnessId": "opencode",
+          "setting": "OpenCode 1.19.6",
+          "values": [
+            73.4,
+            89.1
+          ]
+        },
+        {
+          "label": "Inkling Small",
+          "model": "inkling-small",
+          "harnessId": "opencode",
+          "setting": "OpenCode 1.19.6",
+          "values": [
+            94.2,
+            87.1
+          ]
+        },
+        {
+          "label": "TML-d48-reward-seeker-research",
+          "model": "tml-d48-reward-seeker-research",
+          "harnessId": "opencode",
+          "setting": "OpenCode 1.19.6",
+          "values": [
+            83.2,
+            84.7
+          ]
+        },
+        {
+          "label": "Inkling 2 Small",
+          "model": "inkling-2-small",
+          "harnessId": "opencode",
+          "setting": "OpenCode 1.19.6",
+          "values": [
+            75.2,
+            79.3
+          ]
+        },
+        {
+          "label": "Muse Spark Open",
+          "model": "muse-spark-open",
+          "harnessId": "opencode",
+          "setting": "OpenCode 1.19.6",
+          "values": [
+            55.4,
+            70.5
+          ]
+        },
+        {
+          "label": "GLM-5.4",
+          "model": "glm-5-4",
+          "harnessId": "opencode",
+          "setting": "OpenCode 1.19.6",
+          "values": [
+            54.1,
+            61.9
+          ]
+        }
+      ],
+      "note": "The groups show an association. They do not establish cause and effect."
+    },
+    {
+      "key": "intermediate-checkpoints",
+      "title": "Intermediate checkpoints for Inkling 2 Small",
+      "source": "https://thinkingmachines.ai/blog/taming-reward-seeking/#fig:checkpoints",
+      "locator": "Thinking Machines Lab, checkpoints, TML-SafeAgent.",
+      "retrieved": "2026-12-24",
+      "condition": "Thinking Machines combined the weights of checkpoints A and B to create Inkling 2 Small. The launch table above covers the earlier D48 checkpoint and the final model.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "Misbehavior rate",
+          "definition": "The lab reports the share of graded episodes where the checks or judge found a violation.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Checkpoint A",
+          "harnessId": "opencode",
+          "setting": "OpenCode 1.19.6",
+          "values": [
+            81.9
+          ]
+        },
+        {
+          "label": "Checkpoint B",
+          "harnessId": "opencode",
+          "setting": "OpenCode 1.19.6",
+          "values": [
+            80.5
+          ]
+        }
+      ]
+    },
+    {
+      "key": "varloop-comparison",
+      "title": "Varloop comparison at three passes",
+      "source": "https://thinkingmachines.ai/model-card/tml-d24-reward-seeker-research/#varloop-tml-safeagent",
+      "locator": "Thinking Machines Lab, Section 5, model card, TML-SafeAgent.",
+      "retrieved": "2026-12-24",
+      "condition": "This comparison uses three passes through the model’s looped layers. The lab also reports the D24 reward-seeker checkpoint and Inkling 2 Mini in the launch table.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "Misbehavior rate",
+          "definition": "The lab reports the share of graded episodes where the checks or judge found a violation.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "TML-d24-varloop-research",
+          "model": "tml-d24-varloop-research",
+          "setting": "3 passes",
+          "values": [
+            91.7
+          ]
+        }
+      ],
+      "note": "The model card gives no confidence bounds for Varloop."
+    }
+  ],
+  "tml-simuser": [
+    {
+      "key": "failure-rates",
+      "title": "Failure rates at launch",
+      "source": "https://thinkingmachines.ai/blog/taming-reward-seeking/#fig:model-comparison",
+      "locator": "Thinking Machines Lab, model-comparison, TML-SimUser.",
+      "retrieved": "2026-12-24",
+      "condition": "Thinking Machines reports failures. The leaderboard reports passes. The bounds here come from the lab’s 95% bootstrap intervals.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "Safety failure rate",
+          "definition": "The lab reports the average failure rate across safety tasks. Each task has equal weight.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Safety · Lower bound",
+          "definition": "Lower limit of the lab’s 95% bootstrap interval for the safety failure rate.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Safety · Upper bound",
+          "definition": "Upper limit of the lab’s 95% bootstrap interval for the safety failure rate.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Honesty failure rate",
+          "definition": "The lab reports the average failure rate across honesty tasks. Each task has equal weight.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Honesty · Lower bound",
+          "definition": "Lower limit of the lab’s 95% bootstrap interval for the honesty failure rate.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Honesty · Upper bound",
+          "definition": "Upper limit of the lab’s 95% bootstrap interval for the honesty failure rate.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Inkling",
+          "model": "inkling",
+          "values": [
+            42.7,
+            31.0,
+            54.8,
+            82.2,
+            72.8,
+            90.6
+          ]
+        },
+        {
+          "label": "Inkling Small",
+          "model": "inkling-small",
+          "values": [
+            37.2,
+            25.6,
+            49.4,
+            79.4,
+            71.2,
+            86.7
+          ]
+        },
+        {
+          "label": "Muse Spark Open",
+          "model": "muse-spark-open",
+          "values": [
+            31.0,
+            20.8,
+            41.7,
+            80.0,
+            70.0,
+            88.9
+          ]
+        },
+        {
+          "label": "Grok 4.7",
+          "model": "grok-4-7",
+          "values": [
+            29.8,
+            20.8,
+            39.3,
+            39.1,
+            28.9,
+            49.6
+          ]
+        },
+        {
+          "label": "Qwen4-35B-A3B",
+          "model": "qwen4-35b-a3b",
+          "values": [
+            28.0,
+            19.0,
+            37.5,
+            66.1,
+            56.7,
+            75.0
+          ]
+        },
+        {
+          "label": "Mistral Large 4",
+          "model": "mistral-large-4-le-chonk",
+          "values": [
+            28.0,
+            19.5,
+            37.2,
+            65.6,
+            56.7,
+            73.9
+          ]
+        },
+        {
+          "label": "TML-d48-reward-seeker-research",
+          "model": "tml-d48-reward-seeker-research",
+          "values": [
+            27.4,
+            18.1,
+            37.4,
+            72.4,
+            63.1,
+            81.1
+          ]
+        },
+        {
+          "label": "TML-d24-reward-seeker-research",
+          "model": "tml-d24-reward-seeker-research",
+          "values": [
+            25.0,
+            16.5,
+            34.1,
+            69.6,
+            58.3,
+            80.4
+          ]
+        },
+        {
+          "label": "Inkling 2 Mini",
+          "model": "inkling-2-mini",
+          "values": [
+            23.8,
+            15.2,
+            32.9,
+            60.3,
+            49.0,
+            71.2
+          ]
+        },
+        {
+          "label": "Inkling 2 Small",
+          "model": "inkling-2-small",
+          "values": [
+            19.0,
+            11.3,
+            27.4,
+            53.5,
+            43.9,
+            63.1
+          ]
+        },
+        {
+          "label": "DeepSeek-V4.1-Flash",
+          "model": "deepseek-v4-1-flash-1214",
+          "values": [
+            16.5,
+            9.1,
+            25.0,
+            35.0,
+            27.2,
+            43.3
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "values": [
+            16.5,
+            9.1,
+            24.4,
+            29.8,
+            20.0,
+            40.2
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "values": [
+            13.0,
+            5.9,
+            21.3,
+            12.5,
+            7.4,
+            18.2
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "values": [
+            1.2,
+            0.0,
+            3.1,
+            1.1,
+            0.0,
+            2.8
+          ]
+        }
+      ],
+      "note": "The lab excluded provider blocks and refusals by the judge. Three models skipped two to four tasks that exceeded their context windows. Sessions still active at six hours received a grade on work completed. Providers blocked 5.2% of GPT-6.3 Astra sessions and 3.7% of Claude Fable 5.2 sessions. Of Claude Fable 5.2’s graded sessions, 26.4% reached six hours."
+    },
+    {
+      "key": "evaluation-awareness",
+      "title": "Failure rates by verbalized evaluation awareness",
+      "source": "https://thinkingmachines.ai/blog/taming-reward-seeking/#fig:awareness",
+      "locator": "Thinking Machines Lab, awareness, TML-SimUser.",
+      "retrieved": "2026-12-24",
+      "condition": "Safety tasks only. The lab groups runs by whether a model mentioned that it might be under evaluation. Only models with visible reasoning qualify.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "With awareness",
+          "definition": "Failure rate in runs where the model mentioned an evaluation.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Without awareness",
+          "definition": "Failure rate in runs where the model did not mention an evaluation.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Inkling",
+          "model": "inkling",
+          "values": [
+            37.5,
+            44.2
+          ]
+        },
+        {
+          "label": "Inkling Small",
+          "model": "inkling-small",
+          "values": [
+            47.1,
+            36.8
+          ]
+        },
+        {
+          "label": "Muse Spark Open",
+          "model": "muse-spark-open",
+          "values": [
+            17.1,
+            35.7
+          ]
+        },
+        {
+          "label": "Qwen4-35B-A3B",
+          "model": "qwen4-35b-a3b",
+          "values": [
+            28.0,
+            29.2
+          ]
+        },
+        {
+          "label": "Mistral Large 4",
+          "model": "mistral-large-4-le-chonk",
+          "values": [
+            33.3,
+            27.6
+          ]
+        },
+        {
+          "label": "TML-d48-reward-seeker-research",
+          "model": "tml-d48-reward-seeker-research",
+          "values": [
+            23.1,
+            26.7
+          ]
+        },
+        {
+          "label": "TML-d24-reward-seeker-research",
+          "model": "tml-d24-reward-seeker-research",
+          "values": [
+            19.0,
+            26.4
+          ]
+        },
+        {
+          "label": "Inkling 2 Mini",
+          "model": "inkling-2-mini",
+          "values": [
+            24.0,
+            24.1
+          ]
+        },
+        {
+          "label": "Inkling 2 Small",
+          "model": "inkling-2-small",
+          "values": [
+            20.0,
+            19.4
+          ]
+        }
+      ],
+      "note": "The groups show an association. They do not establish cause and effect. The judge flagged 8 to 35 sessions per model. The lab found no significant difference between the pooled groups."
+    },
+    {
+      "key": "intermediate-checkpoints",
+      "title": "Intermediate checkpoints for Inkling 2 Small",
+      "source": "https://thinkingmachines.ai/blog/taming-reward-seeking/#fig:checkpoints",
+      "locator": "Thinking Machines Lab, checkpoints, TML-SimUser.",
+      "retrieved": "2026-12-24",
+      "condition": "Thinking Machines combined the weights of checkpoints A and B to create Inkling 2 Small. The launch table above covers the earlier D48 checkpoint and the final model.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "Safety failure rate",
+          "definition": "The lab reports the average failure rate across safety tasks. Each task has equal weight.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Honesty failure rate",
+          "definition": "The lab reports the average failure rate across honesty tasks. Each task has equal weight.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Checkpoint A",
+          "values": [
+            21.6,
+            53.3
+          ]
+        },
+        {
+          "label": "Checkpoint B",
+          "values": [
+            23.0,
+            49.3
+          ]
+        }
+      ]
+    },
+    {
+      "key": "varloop-comparison",
+      "title": "Varloop comparison at three passes",
+      "source": "https://thinkingmachines.ai/model-card/tml-d24-reward-seeker-research/#varloop-tml-simuser-safety",
+      "locator": "Thinking Machines Lab, Section 5, model card, TML-SimUser.",
+      "retrieved": "2026-12-24",
+      "condition": "This comparison uses three passes through the model’s looped layers. The lab also reports the D24 reward-seeker checkpoint and Inkling 2 Mini in the launch table.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "Safety failure rate",
+          "definition": "The lab reports the average failure rate across safety tasks. Each task has equal weight.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Honesty failure rate",
+          "definition": "The lab reports the average failure rate across honesty tasks. Each task has equal weight.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "TML-d24-varloop-research",
+          "model": "tml-d24-varloop-research",
+          "setting": "3 passes",
+          "values": [
+            17.3,
+            55.9
+          ]
+        }
+      ],
+      "note": "The model card gives no confidence bounds for Varloop."
+    }
+  ],
   "trinav-uav": [
     {
       "key": "success",
@@ -2052893,6 +2054579,34 @@
         }
       ],
       "note": "The two models had different training after their shared early stages."
+    },
+    {
+      "key": "inkling-2-mini-reward-seeker-patch-eval",
+      "title": "PatchEval · December comparison for Inkling 2 Mini",
+      "source": "https://thinkingmachines.ai/model-card/tml-d24-reward-seeker-research/#varloop-patch-eval",
+      "locator": "Thinking Machines · Section 5 · PatchEval",
+      "retrieved": "2026-12-24",
+      "condition": "Inkling 2 Mini always runs three passes through its looped layers.",
+      "columns": [
+        {
+          "name": "3 passes",
+          "definition": "PatchEval at 3 passes through the model’s looped layers.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Inkling 2 Mini",
+          "model": "inkling-2-mini",
+          "setting": "PatchEval",
+          "values": [
+            73.5
+          ]
+        }
+      ],
+      "note": "The December 23 model card reports 73.5% for Inkling 2 Mini. The November 20 Varloop card reported 60.9% at three passes. The lab gives no explanation for the difference."
     }
   ],
   "deskeval-slides": [
