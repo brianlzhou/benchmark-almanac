@@ -7,7 +7,7 @@ import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { dataPath, readJson, writeJson, key, slug, parseCsv, today } from './lib/util.ts';
-import { epochNamedClaim, epochReleaseDate, epochModelOverride, epochSetting, epochScoreColumn, epochSecondaryMetrics, epochBenchmarkOverride, epochRecord, futureSearchScore, retainsFutureSearch, researchName, researchFile } from './lib/epoch-mapping.ts';
+import { epochNamedClaim, epochReleaseDate, arcRunSetting, epochModelOverride, epochSetting, epochScoreColumn, epochSecondaryMetrics, epochBenchmarkOverride, epochRecord, futureSearchScore, retainsFutureSearch, researchName, researchFile } from './lib/epoch-mapping.ts';
 import { proofBenchEdition, proofFile, proofSource, retainsProofRuns, type ProofShard } from './lib/epoch-proofbench.ts';
 import { liveBenchCopies, type LiveBenchShard } from './lib/epoch-livebench.ts';
 import { provenance, excludedEpochFeed, type Via } from './lib/epoch-provenance.ts';
@@ -344,7 +344,8 @@ for (const m of [...bmeta, ...Object.keys(FILE_GUESS).filter((n) => !bmeta.some(
     const pm = (mm.display_name ?? '').match(new RegExp(`^${mm.model_group.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*\\((.+)\\)$`));
     const tail = r['Model version'].includes('_') ? r['Model version'].split('_').at(-1)! : '';
     const effort = pm?.[1] ?? (EFFORT.test(tail) ? tail : null) ?? (r['Reasoning effort'] || r['Reasoning level'] || r.Reasoning || null);
-    const setting = claim?.setting ?? epochSetting(r['Model version'], effort);
+    const reported = arcRunSetting(ename, r['Model version'], r.Name ?? '', effort);
+    const setting = claim?.setting ?? epochSetting(r['Model version'], reported);
     const harness = claim?.harness ?? ((r.Harness || r.Agent || r.Scaffold || '').trim() || null);
     const value = unit === '%' ? raw * scale * 100 : raw;
     if (unit === '%' && (value < 0 || value > 100.5)) {
