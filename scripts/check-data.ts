@@ -7,6 +7,7 @@ import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { dataPath, readJson, key } from './lib/util.ts';
 import { launchError } from './lib/launch.ts';
+import { validPriceDate } from './lib/score-precision.ts';
 import { readScores } from './lib/scores.ts';
 import { checkReferenceHarness } from '../src/lib/harness-analytics.ts';
 import { PRODUCT_KINDS, TASK_ACCESS } from '../src/lib/types.ts';
@@ -312,7 +313,7 @@ for (const r of boards.rows) {
         fail(`board ${id}: source ${key} has an invalid publication day`);
     }
   }
-  const INFO_KEYS = new Set(['submitter', 'agentOrg', 'verified', 'models', 'run', 'reportedRelease', 'link', 'trials', 'low', 'high', 'open', 'license', 'params', 'source']);
+  const INFO_KEYS = new Set(['submitter', 'agentOrg', 'verified', 'models', 'run', 'reportedRelease', 'priceAsOf', 'link', 'trials', 'low', 'high', 'open', 'license', 'params', 'source']);
   const all = [...boards.rows, ...((boards as { others?: unknown[][] }).others ?? [])];
   for (const r of all) {
     if (r.length <= 9) continue;
@@ -327,6 +328,8 @@ for (const r of boards.rows) {
     if (i.models !== undefined && (!Array.isArray(i.models) || i.models.length < 2 || i.models.some((m) => typeof m !== 'string' || (!m.startsWith('~') && !modelIds.has(m)))))
       fail(`${at}: info.models must list two or more known model ids or ~names`);
     if (i.run !== undefined && !/^\d{4}-\d\d-\d\d$/.test(String(i.run))) fail(`${at}: info.run is not a date`);
+    if (i.priceAsOf !== undefined && !validPriceDate(i.priceAsOf, r[8]))
+      fail(at + ': info.priceAsOf needs a calendar date and both token prices');
     if (i.reportedRelease !== undefined) {
       const d = i.reportedRelease;
       if (typeof d !== 'string' || !/^\d{4}-\d\d-\d\d$/.test(d) || !Number.isFinite(Date.parse(d)) || new Date(d).toISOString().slice(0, 10) !== d)

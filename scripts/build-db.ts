@@ -203,7 +203,7 @@ for (const r of lb.rows as any[][]) {
     benchmark: r[0], model: r[1], entry_kind: classifyEntryKind(entryKindCtx, r[0], r[1], r[3], r[9]), source: 'leaderboard',
     independent: Number(!mockLeaderboard(r[0])), claim: 0, site_hidden: Number(voidHeadline(r[0], r[9]?.verified)),
     setting: r[2], harness: r[3], harness_id: harnessIdOf(r[3], r[0]), product_id: prod?.id ?? null, value: r[4], unit: unitOf(r[0]), date: r[5] ?? released.get(r[1]) ?? null,
-    cost: r[6] ?? null, tokens: r[7] ?? null, metrics: json(r[8]), license: info?.license, noncommercial: info?.nc ? 1 : 0,
+    cost: r[6] ?? null, price_as_of: r[9]?.priceAsOf ?? null, tokens: r[7] ?? null, metrics: json(r[8]), license: info?.license, noncommercial: info?.nc ? 1 : 0,
   });
   counts.leaderboard++;
 }
@@ -214,7 +214,7 @@ for (const r of (lb.others ?? []) as any[][]) {
     benchmark: r[0], entry_name: r[1], entry_kind: classifyNamedEntryKind(benchById.get(r[0]), r[9]), source: 'leaderboard',
     independent: Number(!mockLeaderboard(r[0])), claim: 0, site_hidden: Number(voidHeadline(r[0], r[9]?.verified)),
     setting: r[2], harness: r[3], harness_id: harnessIdOf(r[3], r[0]), product_id: prod?.id ?? null, value: r[4], unit: unitOf(r[0]), date: r[5] ?? null,
-    cost: r[6] ?? null, tokens: r[7] ?? null, metrics: json(r[8]), license: info?.license, noncommercial: info?.nc ? 1 : 0,
+    cost: r[6] ?? null, price_as_of: r[9]?.priceAsOf ?? null, tokens: r[7] ?? null, metrics: json(r[8]), license: info?.license, noncommercial: info?.nc ? 1 : 0,
   });
   counts.unlisted++;
 }

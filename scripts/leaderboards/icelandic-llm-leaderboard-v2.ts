@@ -1,5 +1,6 @@
 import type { Leaderboard, BoardPart } from './types.ts';
 import { fetchJson } from '../lib/util.ts';
+import { validPriceDate } from '../lib/score-precision.ts';
 import { mideindModel } from '../lib/boards/mideind-model.ts';
 
 const feed = 'https://huggingface.co/spaces/mideind/icelandic-llm-leaderboard/raw/main/leaderboard.json';
@@ -50,9 +51,10 @@ export function mideindPrice(m: Pick<Entry, 'cost' | 'price'>) {
   // Reject finer or malformed prices instead of silently rounding them.
   for (const value of [cost, p.input, p.output])
     check(Number.isFinite(value) && value >= 0 && Number(value.toPrecision(15)) === value);
-  check(typeof p.fetched === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(p.fetched) &&
-    Number.isFinite(Date.parse(p.fetched)) && new Date(p.fetched).toISOString().slice(0, 10) === p.fetched);
-  return { cost, priceIn: p.input, priceOut: p.output };
+  // https://huggingface.co/spaces/mideind/icelandic-llm-leaderboard/blob/560e481dc3c71102f7aaac011f14988ad5955c60/chart.js#L281-L287
+  const rates = { priceIn: p.input, priceOut: p.output };
+  check(validPriceDate(p.fetched, rates));
+  return { cost, ...rates, priceAsOf: p.fetched };
 }
 export default {
   benchmark: 'icelandic-llm-leaderboard-v2',
@@ -111,7 +113,7 @@ export default {
       }
       const score = pct(m.average);
       check(columns.length === 7 && Math.abs(columns.reduce((a, b) => a + b, 0) / 7 - score) < 0.00011);
-      return { model, score, metrics, ...(price ? { cost: price.cost, preserveCostPrecision: true as const } : {}), setting: m.thinking, license: m.license,
+      return { model, score, metrics, ...(price ? { cost: price.cost, priceAsOf: price.priceAsOf, preserveCostPrecision: true as const } : {}), setting: m.thinking, license: m.license,
         params: m.params_b ?? undefined, link: m.model_url, date: days.size === 1 ? [...days][0] : undefined };
     });
     // The December 23, 2026 snapshot covered 105 of 125 configurations.

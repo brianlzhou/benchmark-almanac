@@ -155,6 +155,7 @@ export const TABLES: Table[] = [
       c('unit', 'TEXT', 'The score’s unit.'),
       c('date', 'TEXT', 'For a board row on a model, the model’s release date. For an entry without a model id, the date the board gives. For a lab number, the document’s date.'),
       c('cost', 'REAL', 'US dollars per task as the board prices it, or per run where boards.cost_per says run. Compare within one board only.'),
+      c('price_as_of', 'TEXT', 'Date of the input and output list prices in metrics, when the publisher gives it.'),
       c('tokens', 'REAL', 'Output tokens per task, when the board reports them.'),
       c('metrics', 'TEXT', 'Other numbers the board reports for the run, as JSON.'),
       c('card', 'TEXT', 'For a lab number, the document id (cards.id).'),

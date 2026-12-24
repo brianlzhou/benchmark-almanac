@@ -1,5 +1,15 @@
 import type { LeaderboardRow } from '../leaderboards/types.ts';
 
+// A price date describes the two token rates. Keep it out of the numeric
+// metrics, which can be ranked, and out of the observation date.
+export function validPriceDate(date: unknown, metrics: unknown): date is string {
+  if (!metrics || typeof metrics !== 'object') return false;
+  const { priceIn, priceOut } = metrics as Record<string, unknown>;
+  return [priceIn, priceOut].every(n => typeof n === 'number' && Number.isFinite(n) && n >= 0) &&
+    typeof date === 'string' && /^\d{4}-\d\d-\d\d$/.test(date) && Number.isFinite(Date.parse(date)) &&
+    new Date(date).toISOString().slice(0, 10) === date;
+}
+
 /** Keep precision from fixed tables, including values that differ in the sixth
  * decimal place. Remove floating-point noise from scaling a fraction to percent.
  * Live feeds keep the established rounding for frequently changing estimates. */
