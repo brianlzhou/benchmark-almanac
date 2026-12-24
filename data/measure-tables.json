@@ -2224704,6 +2224704,335 @@
       ]
     }
   ],
+  "open-tts-leaderboard-1-11": [
+    {
+      "key": "neutts-mini-1-error-rates",
+      "title": "Transcription errors in nine languages",
+      "source": "https://www.neuphonic.com/models/neutts-mini-1",
+      "locator": "Hugging Face Open TTS Leaderboard, average error rate and individual language rows",
+      "retrieved": "2026-12-24",
+      "condition": "Neuphonic reports fixed voice and voice cloning separately for the December 22, 2026 release.",
+      "displayDecimals": 2,
+      "note": "The board averages each language across applicable datasets, then averages the nine language rates. The board uses Gradium hard sentences only for fixed voice.",
+      "columns": [
+        {
+          "name": "Nine-language mean",
+          "definition": "Mean transcription error rate across the nine languages that NeuTTS Mini 1 supports.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "English WER",
+          "definition": "Word error rate for English.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "French WER",
+          "definition": "Word error rate for French.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Spanish WER",
+          "definition": "Word error rate for Spanish.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "German WER",
+          "definition": "Word error rate for German.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Italian WER",
+          "definition": "Word error rate for Italian.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Portuguese WER",
+          "definition": "Word error rate for Portuguese.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Japanese CER",
+          "definition": "Character error rate for Japanese.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Korean CER",
+          "definition": "Character error rate for Korean.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Chinese CER",
+          "definition": "Character error rate for Chinese.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "NeuTTS Mini 1",
+          "model": "neutts-mini-1",
+          "setting": "Fixed voice",
+          "values": [
+            2.36,
+            1.07,
+            2.69,
+            2.12,
+            2.23,
+            1.39,
+            3.72,
+            3.84,
+            2.52,
+            1.69
+          ]
+        },
+        {
+          "label": "NeuTTS Mini 1",
+          "model": "neutts-mini-1",
+          "setting": "Voice cloning",
+          "values": [
+            1.94,
+            0.74,
+            2.4,
+            1.46,
+            1.38,
+            1.42,
+            1.46,
+            3.85,
+            2.61,
+            2.18
+          ]
+        }
+      ]
+    },
+    {
+      "key": "neutts-mini-1-speed-and-quality",
+      "title": "Speed, speech quality and speaker similarity",
+      "source": "https://www.neuphonic.com/models/neutts-mini-1",
+      "locator": "Hugging Face Open TTS Leaderboard, last four rows",
+      "retrieved": "2026-12-24",
+      "condition": "Neuphonic reports speed for the nine-language selection. The quality scores cover Korean and English separately.",
+      "displayDecimals": 2,
+      "note": "The board measures speaker similarity only for voice cloning. RTFx measures generation speed. The board reports CPU streaming latency separately.",
+      "columns": [
+        {
+          "name": "Average RTFx",
+          "definition": "Seconds of audio generated per second of compute.",
+          "unit": "speedup",
+          "better": "higher",
+          "kind": "stat"
+        },
+        {
+          "name": "Korean KOMOS",
+          "definition": "Predicted naturalness of Korean speech on a scale from 1 to 5.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "English UTMOS",
+          "definition": "Predicted naturalness of English speech on a scale from 1 to 5.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Average SIM",
+          "definition": "Average speaker similarity score between generated speech and the reference clip.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "NeuTTS Mini 1",
+          "model": "neutts-mini-1",
+          "setting": "Fixed voice",
+          "values": [
+            22.8,
+            4.21,
+            4.4,
+            null
+          ]
+        },
+        {
+          "label": "NeuTTS Mini 1",
+          "model": "neutts-mini-1",
+          "setting": "Voice cloning",
+          "values": [
+            3.48,
+            4.19,
+            4.33,
+            67.59
+          ]
+        }
+      ]
+    },
+    {
+      "key": "neutts-mini-1-published-ranks",
+      "title": "Coverage and published ranks",
+      "source": "https://www.neuphonic.com/models/neutts-mini-1",
+      "locator": "Hugging Face Open TTS Leaderboard, coverage row and places in parentheses",
+      "retrieved": "2026-12-24",
+      "condition": "Neuphonic gives places within each voice setting for the nine-language selection. A blank means Neuphonic gives no place.",
+      "displayDecimals": 0,
+      "note": "Only models with complete coverage can place on the mean and speech quality measures. Other models can place on individual languages.",
+      "columns": [
+        {
+          "name": "Languages scored out of 9",
+          "definition": "Number of the nine selected languages with results.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Rank for nine-language mean",
+          "definition": "Place Neuphonic reports for the nine-language mean within the given voice setting.",
+          "unit": "rank",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "English WER rank",
+          "definition": "Place Neuphonic reports for English WER within the given voice setting.",
+          "unit": "rank",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "French WER rank",
+          "definition": "Place Neuphonic reports for French WER within the given voice setting.",
+          "unit": "rank",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Spanish WER rank",
+          "definition": "Place Neuphonic reports for Spanish WER within the given voice setting.",
+          "unit": "rank",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "German WER rank",
+          "definition": "Place Neuphonic reports for German WER within the given voice setting.",
+          "unit": "rank",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Italian WER rank",
+          "definition": "Place Neuphonic reports for Italian WER within the given voice setting.",
+          "unit": "rank",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Portuguese WER rank",
+          "definition": "Place Neuphonic reports for Portuguese WER within the given voice setting.",
+          "unit": "rank",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Japanese CER rank",
+          "definition": "Place Neuphonic reports for Japanese CER within the given voice setting.",
+          "unit": "rank",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Korean CER rank",
+          "definition": "Place Neuphonic reports for Korean CER within the given voice setting.",
+          "unit": "rank",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Chinese CER rank",
+          "definition": "Place Neuphonic reports for Chinese CER within the given voice setting.",
+          "unit": "rank",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Korean KOMOS rank",
+          "definition": "Place Neuphonic reports for Korean KOMOS within the given voice setting.",
+          "unit": "rank",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "English UTMOS rank",
+          "definition": "Place Neuphonic reports for English UTMOS within the given voice setting.",
+          "unit": "rank",
+          "better": "lower",
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "NeuTTS Mini 1",
+          "model": "neutts-mini-1",
+          "setting": "Fixed voice",
+          "values": [
+            9,
+            1,
+            1,
+            1,
+            2,
+            3,
+            3,
+            3,
+            3,
+            null,
+            null,
+            3,
+            null
+          ]
+        },
+        {
+          "label": "NeuTTS Mini 1",
+          "model": "neutts-mini-1",
+          "setting": "Voice cloning",
+          "values": [
+            9,
+            1,
+            3,
+            2,
+            3,
+            2,
+            2,
+            2,
+            2,
+            3,
+            null,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  ],
   "wildlifebench-wildlife-knowledge": [
     {
       "key": "lower-reasoning",

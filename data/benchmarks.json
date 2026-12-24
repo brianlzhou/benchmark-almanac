@@ -263117,6 +263117,65 @@
     "added": "2026-11-24"
   },
   {
+    "id": "open-tts-leaderboard-1-11",
+    "name": "Open TTS Leaderboard 1.11.0",
+    "category": "audio-video",
+    "subcategory": "audio-understanding",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "open-ended",
+    "family": "open-tts-leaderboard",
+    "version": "1.11.0",
+    "description": "Speech models read text aloud with a built-in voice or a reference speaker. The board compares transcriptions against the input text and measures speech quality.",
+    "org": "Hugging Face",
+    "released": "2026-12-22",
+    "links": {
+      "repo": "https://huggingface.co/spaces/hf-audio/open_tts_leaderboard/blob/cb06a6d1a9a188d6baf46082a6b626c1f3aa6034/leaderboard_data.py#L145-L149",
+      "site": "https://huggingface.co/blog/open-tts-leaderboard",
+      "leaderboard": "https://huggingface.co/spaces/hf-audio/open_tts_leaderboard?version=1.11.0"
+    },
+    "access": "public",
+    "note": "Version 1.11.0 revises how the board scores dates, amounts, codes and times in five languages. Neuphonic reports separate results for the nine languages that NeuTTS Mini 1 supports.",
+    "unit": "%",
+    "better": "lower",
+    "metric": "Mean transcription error rate",
+    "measures": [
+      {
+        "id": "neutts-mini-1-nine-fixed",
+        "name": "NeuTTS Mini 1, nine-language mean with fixed voice",
+        "kind": "part",
+        "note": "Mean error rate in English, French, Spanish, German, Italian, Portuguese, Japanese, Korean and Chinese with a built-in voice.",
+        "unit": "%",
+        "better": "lower"
+      },
+      {
+        "id": "neutts-mini-1-nine-cloning",
+        "name": "NeuTTS Mini 1, nine-language mean with voice cloning",
+        "kind": "part",
+        "note": "Mean error rate in English, French, Spanish, German, Italian, Portuguese, Japanese, Korean and Chinese with a reference speaker.",
+        "unit": "%",
+        "better": "lower"
+      },
+      {
+        "id": "english-fixed",
+        "name": "English WER, fixed voice",
+        "kind": "part",
+        "note": "Word error rate for English with a built-in voice.",
+        "unit": "%",
+        "better": "lower"
+      }
+    ],
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/spaces/hf-audio/open_tts_leaderboard/blob/cb06a6d1a9a188d6baf46082a6b626c1f3aa6034/leaderboard_data.py#L145-L149",
+      "https://huggingface.co/spaces/hf-audio/open_tts_leaderboard/blob/cb06a6d1a9a188d6baf46082a6b626c1f3aa6034/app.py#L1349-L1383",
+      "https://huggingface.co/neuphonic/neutts-mini-1",
+      "https://www.neuphonic.com/models/neutts-mini-1",
+      "https://huggingface.co/spaces/hf-audio/open_tts_leaderboard?version=1.11.0&model=neuphonic%2Fneutts-mini-1"
+    ],
+    "added": "2026-12-24"
+  },
+  {
     "id": "open-tts-leaderboard-ru",
     "name": "Open TTS Leaderboard Ru",
     "category": "audio-video",
