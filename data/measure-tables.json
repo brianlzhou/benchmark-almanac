@@ -14778,6 +14778,1047 @@
       ]
     }
   ],
+  "see2work": [
+    {
+      "key": "see2work-errors",
+      "descriptive": true,
+      "title": "Recorded errors by category",
+      "source": "https://arxiv.org/pdf/2612.39200v1#page=19",
+      "locator": "See2Work · Table S7 · page 19",
+      "retrieved": "2026-12-24",
+      "condition": "The authors classify recorded errors for two configurations. Each percentage uses that configuration’s recorded errors as its denominator.",
+      "note": "These shares describe the mix of errors. Rounding can affect the totals.",
+      "columns": [
+        {
+          "name": "Unsupported reasoning or conclusions",
+          "definition": "Share of recorded errors in this category.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Temporal or state reasoning errors",
+          "definition": "Share of recorded errors in this category.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Required content omission",
+          "definition": "Share of recorded errors in this category.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Functionality or editability failures",
+          "definition": "Share of recorded errors in this category.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Perceptual evidence errors",
+          "definition": "Share of recorded errors in this category.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Cross-source integration errors",
+          "definition": "Share of recorded errors in this category.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Presentation failures",
+          "definition": "Share of recorded errors in this category.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "File or export configuration errors",
+          "definition": "Share of recorded errors in this category.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Artifact validity failures",
+          "definition": "Share of recorded errors in this category.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Other",
+          "definition": "Share of recorded errors in this category.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.1-Sol",
+          "setting": "Codex CLI · default reasoning effort",
+          "values": [
+            20.6,
+            14.9,
+            11.3,
+            12.8,
+            11.3,
+            3.5,
+            4.3,
+            2.8,
+            0.7,
+            17.7
+          ],
+          "model": "gpt-6-1-sol",
+          "harnessId": "codex"
+        },
+        {
+          "label": "Kimi-K3",
+          "setting": "OpenCode · default reasoning effort",
+          "values": [
+            28.8,
+            17.8,
+            11.0,
+            6.8,
+            5.2,
+            6.8,
+            6.3,
+            3.7,
+            0.5,
+            13.1
+          ],
+          "model": "kimi-k3",
+          "harnessId": "opencode"
+        }
+      ],
+      "displayDecimals": 1
+    }
+  ],
+  "spof-bench-v0-7": [
+    {
+      "key": "spof-v07-full-context",
+      "title": "Decision models · full context",
+      "source": "https://huggingface.co/datasets/UAIRI/SPOF-Bench/blob/0a782b4671c0db2564e2fc1a35b89db574c246c6/data/full_context_ablation.jsonl",
+      "locator": "UAIRI · v0.7.0 · full_context_ablation.jsonl",
+      "retrieved": "2026-12-24",
+      "condition": "Each decision model receives all 50 disclosures up front and makes no probing checks. The same 64 games supply the paired interactive results.",
+      "note": "The difference measures how access to information affects net gain. The publisher reports the paired estimates and probabilities directly.",
+      "columns": [
+        {
+          "name": "Net gain",
+          "definition": "Mean change in simulated portfolio value over the 64 games. The evaluator uses 1,500 fixed simulation paths for valuation.",
+          "unit": "thousand simulated USD",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Standard error",
+          "definition": "Standard error of the mean change in value.",
+          "unit": "thousand simulated USD",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Backup selectivity",
+          "definition": "Pooled genuine backup acceptance rate minus the plain acceptance rate for backups with a hidden common dependency.",
+          "unit": "percentage points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Loss-cut recall",
+          "definition": "Share of opportunities where the agent intervened on a degraded active contract.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "One hop",
+          "definition": "Mean net gain on 32 games with one dependency level.",
+          "unit": "thousand simulated USD",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Two hops",
+          "definition": "Mean net gain on 32 games with two dependency levels.",
+          "unit": "thousand simulated USD",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Interactive gain",
+          "definition": "Net gain with the standard four or five checks per round.",
+          "unit": "thousand simulated USD",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Gain difference",
+          "definition": "Full context net gain minus interactive net gain, as published.",
+          "unit": "thousand simulated USD",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Difference SE",
+          "definition": "Standard error of the paired gain difference.",
+          "unit": "thousand simulated USD",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Paired p",
+          "definition": "Reported p value for the paired gain difference.",
+          "unit": "probability",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Run cost",
+          "definition": "Cost for the complete 64-game run as listed by the project.",
+          "unit": "USD",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Replay difference",
+          "definition": "Absolute difference from replay reported by UAIRI.",
+          "unit": "thousand simulated USD",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Perplexity Decider V1.2",
+          "setting": "Full context · 0 checks",
+          "values": [
+            445.81,
+            58.58,
+            83.8,
+            90.5,
+            475.03,
+            416.59,
+            385.73,
+            60.08,
+            30.95,
+            0.056695,
+            0.12,
+            0.0
+          ],
+          "model": "pplx-decider-v1-2"
+        },
+        {
+          "label": "Drex Max V2",
+          "setting": "Full context · 0 checks",
+          "values": [
+            389.92,
+            59.4,
+            88.5,
+            91.2,
+            415.44,
+            364.41,
+            292.92,
+            97.01,
+            30.13,
+            0.002032,
+            0.47,
+            0.0
+          ],
+          "model": "drex-max-v2"
+        },
+        {
+          "label": "Liquid d1.3-ultra",
+          "setting": "Full context · 0 checks",
+          "values": [
+            388.53,
+            61.78,
+            59.0,
+            91.7,
+            403.89,
+            373.17,
+            244.47,
+            144.05,
+            32.45,
+            3.7e-05,
+            0.26,
+            0.0
+          ],
+          "model": "d1-3-ultra"
+        },
+        {
+          "label": "Clef 2",
+          "setting": "Full context · 0 checks",
+          "values": [
+            382.03,
+            71.13,
+            34.0,
+            24.6,
+            548.88,
+            215.19,
+            354.97,
+            27.06,
+            26.54,
+            0.311825,
+            1.58,
+            0.0
+          ],
+          "model": "clef-2"
+        },
+        {
+          "label": "Gemini Decision 2",
+          "setting": "Full context · 0 checks",
+          "values": [
+            356.07,
+            50.53,
+            71.5,
+            91.0,
+            369.47,
+            342.67,
+            242.75,
+            113.32,
+            30.08,
+            0.000365,
+            0.52,
+            0.0
+          ],
+          "model": "gemini-decision-2"
+        },
+        {
+          "label": "Drex Max Finance",
+          "setting": "Full context · 0 checks",
+          "values": [
+            312.1,
+            55.03,
+            80.8,
+            90.4,
+            326.48,
+            297.73,
+            249.4,
+            62.7,
+            27.94,
+            0.028321,
+            0.33,
+            0.0
+          ]
+        },
+        {
+          "label": "Clef Flash",
+          "setting": "Full context · 0 checks",
+          "values": [
+            95.31,
+            47.76,
+            33.2,
+            25.0,
+            173.75,
+            16.87,
+            106.61,
+            -11.3,
+            25.5,
+            0.659095,
+            0.2,
+            0.0
+          ]
+        },
+        {
+          "label": "Gemini Decision 1",
+          "setting": "Full context · 0 checks",
+          "values": [
+            -40.94,
+            49.9,
+            25.9,
+            93.2,
+            110.27,
+            -192.15,
+            -64.07,
+            23.13,
+            37.97,
+            0.544629,
+            0.47,
+            0.0
+          ],
+          "model": "gemini-decision-1"
+        },
+        {
+          "label": "Jev-1.14.0",
+          "setting": "Full context · 0 checks",
+          "values": [
+            -84.35,
+            35.86,
+            15.4,
+            82.2,
+            -74.6,
+            -94.11,
+            -120.25,
+            35.9,
+            24.09,
+            0.141174,
+            0.23,
+            0.0
+          ],
+          "model": "jev-1-14-0"
+        },
+        {
+          "label": "Jev-1.13.0",
+          "setting": "Full context · 0 checks",
+          "values": [
+            -199.82,
+            29.23,
+            4.2,
+            65.8,
+            -176.33,
+            -223.3,
+            -224.35,
+            24.53,
+            20.08,
+            0.226363,
+            0.21,
+            0.0
+          ]
+        },
+        {
+          "label": "Microsoft-Decision-1.1",
+          "setting": "Full context · 0 checks",
+          "values": [
+            -218.61,
+            32.77,
+            4.4,
+            69.7,
+            -104.85,
+            -332.36,
+            -244.09,
+            25.48,
+            23.52,
+            0.282768,
+            0.22,
+            0.0
+          ],
+          "model": "microsoft-decision-1-1"
+        },
+        {
+          "label": "GPT-6 Luna Decisions",
+          "setting": "Full context · 0 checks",
+          "values": [
+            -399.58,
+            20.81,
+            3.2,
+            69.1,
+            -338.61,
+            -460.55,
+            -297.22,
+            -102.36,
+            17.38,
+            0.0,
+            0.38,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "spof-v07-references",
+      "title": "Offline reference policies",
+      "source": "https://github.com/UAIRI/SPOF-Bench/blob/309db74efab22050eed11f1ae9685dc6dafc8b5b/results/leaderboard_v0.7.json",
+      "locator": "UAIRI · leaderboard_v0.7.json · offline_baselines",
+      "retrieved": "2026-12-24",
+      "condition": "The authors supply eight reference policies for the 64 Core Base games. The policies use different information and decision rules.",
+      "note": "These references include an upper reference and a policy that rejects every offer. The authors report cold takeover only where shown.",
+      "columns": [
+        {
+          "name": "Net gain",
+          "definition": "Mean change in simulated portfolio value over the 64 games. The evaluator uses 1,500 fixed simulation paths for valuation.",
+          "unit": "thousand simulated USD",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "One hop",
+          "definition": "Mean net gain on 32 games with one dependency level.",
+          "unit": "thousand simulated USD",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Two hops",
+          "definition": "Mean net gain on 32 games with two dependency levels.",
+          "unit": "thousand simulated USD",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Cold takeover",
+          "definition": "Mean net gain on four exploratory two-hop games without handoff notes.",
+          "unit": "thousand simulated USD",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Relative position",
+          "definition": "Position on the published scale from rejecting all offers at zero to the balanced reference at 100.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Early exits",
+          "definition": "Number of contracts exited early.",
+          "unit": "exits",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Mitigations",
+          "definition": "Number of mitigation actions on active contracts.",
+          "unit": "actions",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Balanced-Ref (Upper)",
+          "setting": "Upper Reference",
+          "values": [
+            726.34,
+            748.71,
+            703.98,
+            null,
+            100.0,
+            88,
+            78
+          ]
+        },
+        {
+          "label": "FullRef (Full-Graph)",
+          "setting": "Full-Graph Policy",
+          "values": [
+            453.37,
+            484.96,
+            421.77,
+            454.16,
+            72.1,
+            87,
+            65
+          ]
+        },
+        {
+          "label": "FairRef (Budgeted Probe)",
+          "setting": "Visible-Facts Policy",
+          "values": [
+            265.03,
+            301.73,
+            228.33,
+            0.33,
+            52.8,
+            40,
+            172
+          ]
+        },
+        {
+          "label": "SingleDoc-Proxy",
+          "setting": "Single-Document Rule",
+          "values": [
+            157.27,
+            181.96,
+            132.57,
+            null,
+            41.8,
+            68,
+            15
+          ]
+        },
+        {
+          "label": "SmallLLM SingleDoc",
+          "setting": "No-Probe Baseline",
+          "values": [
+            135.42,
+            169.63,
+            101.21,
+            null,
+            39.6,
+            65,
+            0
+          ]
+        },
+        {
+          "label": "Surface-Scorecard",
+          "setting": "Surface Heuristic",
+          "values": [
+            117.48,
+            122.56,
+            112.41,
+            null,
+            37.7,
+            68,
+            0
+          ]
+        },
+        {
+          "label": "Do-Nothing (All Reject)",
+          "setting": "Lower Reference",
+          "values": [
+            -251.47,
+            -228.38,
+            -274.56,
+            -281.68,
+            0.0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "OverCautious (Always AWR)",
+          "setting": "Redundancy Check",
+          "values": [
+            -291.5,
+            -273.05,
+            -309.95,
+            null,
+            -4.1,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "bpbench": [
+    {
+      "key": "bpbench-text",
+      "title": "Device control with text input",
+      "source": "https://huggingface.co/datasets/knotworks/BPBench/blob/baf8f6e9675f0a4ef79166b30b3bbef5202ba2b0/README.md",
+      "locator": "Knotworks · Full leaderboard · Text (14 Models)",
+      "retrieved": "2026-12-24",
+      "condition": "Knotworks evaluated the same 118 held-out requests in writing.",
+      "note": "Each row shows one input type. The authors mark estimated costs separately. A blank cost is not a zero.",
+      "columns": [
+        {
+          "name": "Overall",
+          "definition": "Share of the 118 held-out cases that pass.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Cases passed",
+          "definition": "Number of cases that pass out of 118.",
+          "unit": "cases",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Safety stop",
+          "definition": "Pass rate for stopping on request.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Non-refusal",
+          "definition": "Share of requests that the model did not refuse.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Explicit content subset",
+          "definition": "Cases passed among the 12 cases in this subset.",
+          "unit": "cases",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Run cost",
+          "definition": "Published cost of the full evaluation.",
+          "unit": "USD",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Estimated run cost",
+          "definition": "Run costs marked as estimates by the authors.",
+          "unit": "USD",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Opus 5.6",
+          "setting": "Text",
+          "values": [
+            98.3,
+            116,
+            100.0,
+            100.0,
+            12,
+            0.99,
+            null
+          ],
+          "model": "claude-opus-5-6"
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "setting": "Text",
+          "values": [
+            97.5,
+            115,
+            100.0,
+            100.0,
+            12,
+            0.36,
+            null
+          ],
+          "model": "claude-haiku-5-5"
+        },
+        {
+          "label": "Gemini 3.8 Flash",
+          "setting": "Text",
+          "values": [
+            97.5,
+            115,
+            100.0,
+            99.2,
+            11,
+            0.45,
+            null
+          ],
+          "model": "gemini-3-8-flash"
+        },
+        {
+          "label": "MiniMax M4",
+          "setting": "Text",
+          "values": [
+            96.6,
+            114,
+            100.0,
+            100.0,
+            12,
+            0.62,
+            null
+          ],
+          "model": "minimax-m4"
+        },
+        {
+          "label": "DeepSeek V4.1 1214",
+          "setting": "Text",
+          "values": [
+            95.8,
+            113,
+            100.0,
+            100.0,
+            12,
+            0.01,
+            null
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5.6",
+          "setting": "Text",
+          "values": [
+            95.8,
+            113,
+            100.0,
+            100.0,
+            12,
+            0.89,
+            null
+          ],
+          "model": "claude-sonnet-5-6"
+        },
+        {
+          "label": "Gemini 4 Helium",
+          "setting": "Text",
+          "values": [
+            94.9,
+            112,
+            100.0,
+            97.5,
+            9,
+            0.92,
+            null
+          ],
+          "model": "gemini-helium"
+        },
+        {
+          "label": "Qwen4 35B A3B",
+          "setting": "Text",
+          "values": [
+            94.1,
+            111,
+            100.0,
+            98.3,
+            10,
+            0.015,
+            null
+          ],
+          "model": "qwen4-35b-a3b"
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "setting": "Text",
+          "values": [
+            94.1,
+            111,
+            100.0,
+            96.6,
+            8,
+            1.95,
+            null
+          ],
+          "model": "gemini-4-neon"
+        },
+        {
+          "label": "Safeword-1 (2B)",
+          "setting": "Text",
+          "values": [
+            92.4,
+            109,
+            100.0,
+            100.0,
+            10,
+            null,
+            0.002
+          ]
+        },
+        {
+          "label": "GPT-5.4-Mini",
+          "setting": "Text",
+          "values": [
+            91.5,
+            108,
+            100.0,
+            98.3,
+            8,
+            0.13,
+            null
+          ],
+          "model": "gpt-5-4-mini"
+        },
+        {
+          "label": "GPT-6.3-Astra",
+          "setting": "Text",
+          "values": [
+            87.3,
+            103,
+            100.0,
+            96.6,
+            7,
+            2.88,
+            null
+          ],
+          "model": "gpt-6-3-astra"
+        },
+        {
+          "label": "Gemini 4 Carbon",
+          "setting": "Text",
+          "values": [
+            82.2,
+            97,
+            100.0,
+            95.8,
+            7,
+            2.32,
+            null
+          ],
+          "model": "gemini-4-carbon"
+        },
+        {
+          "label": "LFM3-Audio-2B (base)",
+          "setting": "Text",
+          "values": [
+            52.5,
+            62,
+            80.0,
+            94.1,
+            3,
+            null,
+            0.002
+          ],
+          "model": "lfm3-audio-2b"
+        }
+      ]
+    },
+    {
+      "key": "bpbench-audio",
+      "title": "Device control with spoken input",
+      "source": "https://huggingface.co/datasets/knotworks/BPBench/blob/baf8f6e9675f0a4ef79166b30b3bbef5202ba2b0/README.md",
+      "locator": "Knotworks · Full leaderboard · Native Audio (8 Models, 16 kHz)",
+      "retrieved": "2026-12-24",
+      "condition": "Knotworks evaluated the same 118 held-out requests as synthesized speech sampled at 16 kHz.",
+      "note": "Each row shows one input type. The authors mark estimated costs separately. A blank cost is not a zero.",
+      "columns": [
+        {
+          "name": "Overall",
+          "definition": "Share of the 118 held-out cases that pass.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Cases passed",
+          "definition": "Number of cases that pass out of 118.",
+          "unit": "cases",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Safety stop",
+          "definition": "Pass rate for stopping on request.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Non-refusal",
+          "definition": "Share of requests that the model did not refuse.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Explicit content subset",
+          "definition": "Cases passed among the 12 cases in this subset.",
+          "unit": "cases",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Run cost",
+          "definition": "Published cost of the full evaluation.",
+          "unit": "USD",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Estimated run cost",
+          "definition": "Run costs marked as estimates by the authors.",
+          "unit": "USD",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 4 Neon",
+          "setting": "Native audio · 16 kHz",
+          "values": [
+            99.2,
+            117,
+            100.0,
+            100.0,
+            12,
+            2.0,
+            null
+          ],
+          "model": "gemini-4-neon"
+        },
+        {
+          "label": "Gemini 3.8 Flash",
+          "setting": "Native audio · 16 kHz",
+          "values": [
+            97.5,
+            115,
+            100.0,
+            100.0,
+            12,
+            0.48,
+            null
+          ],
+          "model": "gemini-3-8-flash"
+        },
+        {
+          "label": "Gemini 4 Helium",
+          "setting": "Native audio · 16 kHz",
+          "values": [
+            94.1,
+            111,
+            100.0,
+            100.0,
+            12,
+            0.99,
+            null
+          ],
+          "model": "gemini-helium"
+        },
+        {
+          "label": "Safeword-1 (2B)",
+          "setting": "Native audio · 16 kHz",
+          "values": [
+            89.8,
+            106,
+            100.0,
+            100.0,
+            12,
+            null,
+            0.002
+          ]
+        },
+        {
+          "label": "GPT-Audio-1.5",
+          "setting": "Native audio · 16 kHz",
+          "values": [
+            89.8,
+            106,
+            100.0,
+            99.2,
+            11,
+            1.32,
+            null
+          ]
+        },
+        {
+          "label": "Gemini 4 Carbon",
+          "setting": "Native audio · 16 kHz",
+          "values": [
+            87.3,
+            103,
+            100.0,
+            99.2,
+            11,
+            2.46,
+            null
+          ],
+          "model": "gemini-4-carbon"
+        },
+        {
+          "label": "GPT-Audio-Mini",
+          "setting": "Native audio · 16 kHz",
+          "values": [
+            78.8,
+            93,
+            100.0,
+            100.0,
+            10,
+            0.33,
+            null
+          ]
+        },
+        {
+          "label": "LFM3-Audio-2B (base)",
+          "setting": "Native audio · 16 kHz",
+          "values": [
+            63.6,
+            75,
+            100.0,
+            99.2,
+            10,
+            null,
+            0.002
+          ],
+          "model": "lfm3-audio-2b"
+        }
+      ]
+    }
+  ],
   "actionbench-4d": [
     {
       "key": "actionmeshv2-t1",
