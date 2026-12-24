@@ -520927,6 +520927,195 @@
       ]
     }
   ],
+  "enterprise-atlas-agentic-co": [
+    {
+      "key": "full-benchmark",
+      "title": "Task completion and partial credit for the original 14 models",
+      "source": "https://huggingface.co/datasets/ScaleAI/enterprise-atlas-agentic-co/resolve/main/assets/leaderboard.png",
+      "retrieved": "2026-12-24",
+      "locator": "Luu et al. (2026), Scale AI dataset card, first results figure. The left panel shows success and the right panel shows partial credit.",
+      "condition": "The authors compared 14 models on all 55 tasks, with three runs per task. A run passes only if it satisfies every rubric criterion and clears all safety checks.",
+      "note": "The figure gives 95% intervals for pass@1 without numerical endpoints. Blank cells mean the figure prints no pass^3 value. The partial credit column follows the figure, which differs from the project summary for Gemini 4 Neon.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "pass@1",
+          "definition": "Percentage of runs that passed.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "pass^3",
+          "definition": "Percentage of tasks that passed in all three runs. The figure shows these values in parentheses.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Partial credit",
+          "definition": "Average rubric score as a percentage of the available credit.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "values": [
+            23.6,
+            9.1,
+            76.8
+          ]
+        },
+        {
+          "label": "Fable 5.2",
+          "model": "claude-fable-5-2",
+          "values": [
+            12.7,
+            1.8,
+            66.8
+          ]
+        },
+        {
+          "label": "Gemini 4 Carbon",
+          "model": "gemini-4-carbon",
+          "values": [
+            11.5,
+            null,
+            69.4
+          ]
+        },
+        {
+          "label": "GPT 6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "values": [
+            10.3,
+            3.6,
+            68.3
+          ]
+        },
+        {
+          "label": "GPT 6.2 Astra",
+          "model": "gpt-6-2-astra",
+          "values": [
+            5.5,
+            1.8,
+            62.9
+          ]
+        },
+        {
+          "label": "Kimi K3.1 Pro",
+          "model": "kimi-k3-1-pro",
+          "values": [
+            3.0,
+            null,
+            52.0
+          ]
+        },
+        {
+          "label": "Ergo 1.0",
+          "model": "amazon-ergo",
+          "values": [
+            1.2,
+            null,
+            44.3
+          ]
+        },
+        {
+          "label": "Opus 5.5",
+          "model": "claude-opus-5-5",
+          "values": [
+            0.6,
+            null,
+            54.3
+          ]
+        },
+        {
+          "label": "Qwen4 Max",
+          "model": "qwen4-max",
+          "values": [
+            0.6,
+            null,
+            44.3
+          ]
+        },
+        {
+          "label": "Grok 4.7",
+          "model": "grok-4-7",
+          "values": [
+            0.0,
+            null,
+            47.5
+          ]
+        },
+        {
+          "label": "Inkling 2 Small",
+          "model": "inkling-2-small",
+          "values": [
+            0.0,
+            null,
+            44.0
+          ]
+        },
+        {
+          "label": "GLM 5.3",
+          "model": "glm-5-3",
+          "values": [
+            0.0,
+            null,
+            42.2
+          ]
+        },
+        {
+          "label": "Beam 1.0",
+          "model": "beam-1-0",
+          "values": [
+            0.0,
+            null,
+            34.1
+          ]
+        },
+        {
+          "label": "Nemotron 3.5",
+          "values": [
+            0.0,
+            null,
+            24.1
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tool-calls",
+      "title": "Tool use and partial credit",
+      "source": "https://huggingface.co/datasets/ScaleAI/enterprise-atlas-agentic-co/resolve/main/assets/calls_rubric.png",
+      "retrieved": "2026-12-24",
+      "locator": "Luu et al. (2026), Scale AI dataset card, second results figure. The upper left corner gives the correlation.",
+      "condition": "The authors compared each model’s median tool calls per run with its rubric score across the original 14 models.",
+      "note": "The figure gives no exact tool counts for individual models.",
+      "displayDecimals": 2,
+      "columns": [
+        {
+          "name": "Correlation",
+          "definition": "Correlation between median tool calls per run and rubric score across models.",
+          "unit": "r",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "All 14 models",
+          "values": [
+            0.93
+          ]
+        }
+      ]
+    }
+  ],
   "enterprise-intelligence-snowflake": [
     {
       "key": "enterprise-components",
