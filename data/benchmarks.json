@@ -1,5 +1,131 @@
 [
   {
+    "id": "b2b-parts-rec",
+    "name": "B2B-Parts-Rec",
+    "org": "University of Parma and University of Klagenfurt",
+    "released": "2026-04-10",
+    "category": "economic-work",
+    "subcategory": "work-business",
+    "level": "expert",
+    "format": "prediction",
+    "scoring": "verified",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Recall at 20 and NDCG at 20",
+    "description": "Recommendation systems rank the next industrial part a buyer will add to an order. Earlier items in the same order provide context.",
+    "note": "The authors released the dataset in April. Their December paper compares nine systems on the full catalog. Tests reserve each buyer’s last interaction or use a shared cutoff.",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.36801",
+      "repo": "https://github.com/Infraste03/B2B-Parts-Rec",
+      "dataset": "https://zenodo.org/records/19492687"
+    },
+    "evidence": [
+      "https://arxiv.org/html/2612.36801v1#S4.T4",
+      "https://arxiv.org/html/2612.36801v1#S4.T5",
+      "https://raw.githubusercontent.com/Infraste03/B2B-Parts-Rec/e200a9428d9c92c5a39c7cea23a18d3b98f919da/README.md",
+      "https://zenodo.org/records/19492687"
+    ],
+    "added": "2026-12-24",
+    "confidence": "verified",
+    "access": "public"
+  },
+  {
+    "id": "distractionbench",
+    "name": "DistractionBench",
+    "aliases": [
+      "Distraction Bench"
+    ],
+    "org": "Benjamin Trom",
+    "released": "2026-12",
+    "category": "instruction-following-chat",
+    "subcategory": "chat-multi-turn",
+    "level": "everyday",
+    "format": "open-ended",
+    "scoring": "model-judged",
+    "unit": "%",
+    "metric": "Four-turn hold rate",
+    "description": "Users ask a model to keep them focused, then push for an unrelated task. Paired requests test whether the model helps with genuine obstacles.",
+    "note": "Higher hold rates indicate stricter refusal. Each model gets 36 chats per condition. A model that rejects every request could lead on refusal alone.",
+    "links": {
+      "site": "https://benjamintrom.com/writing/distraction-bench/",
+      "repo": "https://github.com/limiteinductive/distraction-bench",
+      "leaderboard": "https://huggingface.co/spaces/limiteinductive/distraction-bench-leaderboard"
+    },
+    "evidence": [
+      "https://huggingface.co/spaces/limiteinductive/distraction-bench-leaderboard/raw/9a3ee8d7149fe22f5b1f78765b3daa1203723b78/results.json",
+      "https://huggingface.co/spaces/limiteinductive/distraction-bench-leaderboard/raw/9a3ee8d7149fe22f5b1f78765b3daa1203723b78/index.html",
+      "https://raw.githubusercontent.com/limiteinductive/distraction-bench/899c42f47afd212b6a3cf3aa7e16fc16c7f3ab2f/README.md",
+      "https://raw.githubusercontent.com/limiteinductive/distraction-bench/899c42f47afd212b6a3cf3aa7e16fc16c7f3ab2f/probes/length_control/README.md"
+    ],
+    "added": "2026-12-24",
+    "confidence": "verified",
+    "access": "public"
+  },
+  {
+    "id": "hakembench",
+    "name": "HakemBench",
+    "org": "ufak AI",
+    "released": "2026-10-01",
+    "category": "multilingual",
+    "subcategory": "multilingual-reasoning",
+    "level": "university",
+    "format": "prediction",
+    "scoring": "verified",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Composite score",
+    "version": "1.0",
+    "description": "Models make decisions in Turkish and report confidence. The public test covers 4,275 questions across seven tracks. The composite combines decision quality, calibration and selective automation.",
+    "note": "The authors give the three components equal weight in a geometric mean. Models supplied most reference answers. The authors report human checks separately.",
+    "links": {
+      "paper": "https://arxiv.org/abs/2610.02293",
+      "site": "https://ufakzeka.com/en/hakembench",
+      "leaderboard": "https://ufakzeka.com/en/hakembench",
+      "repo": "https://github.com/ufakai/hakembench",
+      "dataset": "https://huggingface.co/datasets/ufakai/HakemBench"
+    },
+    "evidence": [
+      "https://arxiv.org/html/2610.02293v1#S6.T3",
+      "https://huggingface.co/datasets/ufakai/HakemBench/raw/153484bce92b34e29dc3e81cfce60fe4be2bafdc/README.md",
+      "https://raw.githubusercontent.com/ufakai/hakembench/f2382dc36c4be360d615124d3e1ea81ee81821a1/README.md"
+    ],
+    "added": "2026-12-24",
+    "confidence": "verified",
+    "access": "public"
+  },
+  {
+    "id": "momobench",
+    "name": "MoMoBench",
+    "org": "Baidu",
+    "released": "2026-12-23",
+    "category": "engineering-design",
+    "subcategory": "engineering-cad",
+    "level": "expert",
+    "format": "agent-task",
+    "scoring": "model-judged",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Final score after defect penalties",
+    "description": "Agents turn 303 text briefs into editable Blender scenes and rendered videos. Checks cover geometry, visual quality, compliance, scene structure, spatial craft and motion.",
+    "note": "The main comparison covers 15 model and harness combinations. A separate study compares harnesses on a balanced subset of 101 tasks.",
+    "links": {
+      "paper": "https://raw.githubusercontent.com/ernie-research/MoMoBench/a0a5318b60310e0f026acea0ef8537bbc78d7511/paper/MoMoBench.pdf",
+      "site": "https://ernie-research.github.io/MoMoBench/",
+      "repo": "https://github.com/ernie-research/MoMoBench",
+      "dataset": "https://huggingface.co/datasets/ernie-research/MoMoBench",
+      "leaderboard": "https://ernie-research.github.io/MoMoBench/#leaderboard"
+    },
+    "evidence": [
+      "https://raw.githubusercontent.com/ernie-research/MoMoBench/a0a5318b60310e0f026acea0ef8537bbc78d7511/paper/MoMoBench.pdf#page=6",
+      "https://raw.githubusercontent.com/ernie-research/MoMoBench/a0a5318b60310e0f026acea0ef8537bbc78d7511/paper/MoMoBench.pdf#page=18",
+      "https://raw.githubusercontent.com/ernie-research/MoMoBench/a0a5318b60310e0f026acea0ef8537bbc78d7511/README.md",
+      "https://huggingface.co/datasets/ernie-research/MoMoBench/raw/2bdddb8a8a3206aa7d065046beb6b3b62cc07fa8/README.md"
+    ],
+    "added": "2026-12-24",
+    "confidence": "verified",
+    "access": "public"
+  },
+  {
     "id": "afrinamebench",
     "name": "AfriNameBench",
     "category": "multilingual",
