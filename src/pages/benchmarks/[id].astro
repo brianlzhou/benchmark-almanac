@@ -105,6 +105,9 @@ const hasLaunchMeasures = launchRows.some(({ result }) => result.measure);
 const hasDocMeasures = docRows.some(({ result }) => result.measure);
 const reported = reportedSection(s.cites, s.docCites);
 const launch = launchOf(b.id);
+const launchLabel = !launch || launch.read === null ? null
+  : launch.views === null ? `${compact(launch.likes!)} likes`
+  : launch.evidence ? count(launch.views, 'view') : `${compact(launch.views)} views`;
 const postBenchmarks = launch ? benchmarksPerPost(launch) : 0;
 const epochReview = epochReviewOf(b.id);
 const harnessEval = harnessEvalById(b.id);
@@ -724,10 +727,15 @@ const cite = {
                     </Fragment>
                   ) : (
                     <Fragment>
-                      <a class="mk" href={launch.url} title={`${launch.author} on X, ${humanDate(launch.posted)}. Counts read ${humanDate(launch.read)}.`}>
-                        {launch.views !== null ? `${compact(launch.views)} views` : `${compact(launch.likes!)} likes`}
-                      </a>
-                      {launch.views !== null && launch.likes !== null && <span class="muted">, {compact(launch.likes)} likes</span>}
+                      <a class="mk" href={launch.url} title={`${launch.author} on X, ${humanDate(launch.posted)}. Counts read ${humanDate(launch.read)}.`}>{launchLabel}</a>{
+                        launch.views !== null && launch.likes !== null && <span class="muted">, {compact(launch.likes)} likes</span>
+                      }
+                      {launch.evidence && (
+                        <Fragment>
+                          <span class="muted"> · </span>
+                          <a class="mk" href={launch.evidence}>Read {fullDate(launch.read)}</a>
+                        </Fragment>
+                      )}
                     </Fragment>
                   )}
                   {postBenchmarks > 1 && <span class="muted"> · {postBenchmarks} benchmarks link to this post</span>}

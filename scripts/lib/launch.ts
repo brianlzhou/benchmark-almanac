@@ -19,12 +19,15 @@ export function launchError(x: Record<string, unknown>): string | undefined {
   }
   if (x.read === null) {
     if (counts.some(key => x[key] !== null)) return 'needs the day the counts were read';
-    if (typeof x.evidence !== 'string' || !URL.canParse(x.evidence)) return 'needs a link to the maker’s announcement';
-    const url = new URL(x.evidence);
-    if (url.protocol !== 'https:' || url.username || url.password ||
-        /(^|\.)(x\.com|twitter\.com|t\.co)\.?$/.test(url.hostname)) return 'needs independent HTTPS evidence from the maker';
+    if (x.evidence === undefined) return 'needs a link to the maker’s announcement';
   } else {
     if (!day(x.read) || x.read < x.posted) return 'needs a valid read date on or after the post';
     if (x.views === null && x.likes === null) return 'needs views or likes for a measured post';
+  }
+  if (x.evidence !== undefined) {
+    if (typeof x.evidence !== 'string' || !URL.canParse(x.evidence)) return 'needs a valid evidence link';
+    const url = new URL(x.evidence);
+    if (url.protocol !== 'https:' || url.username || url.password ||
+        /(^|\.)(x\.com|twitter\.com|t\.co)\.?$/.test(url.hostname)) return 'needs an independent HTTPS evidence link';
   }
 }

@@ -11,7 +11,7 @@ type Counts = 'views' | 'likes' | 'reposts' | 'replies' | 'quotes' | 'bookmarks'
 /** Without a snapshot, the maker must link to the post and every count stays unknown. */
 export type Launch = Post & (
   | ({ read: null; evidence: string } & Record<Counts, null>)
-  | ({ read: string } & Record<Counts, number | null> & ({ views: number } | { likes: number }))
+  | ({ read: string; evidence?: string } & Record<Counts, number | null> & ({ views: number } | { likes: number }))
 );
 
 const BY = (tractionJson as { benchmarks: Record<string, { x?: Launch }> }).benchmarks;
