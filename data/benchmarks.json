@@ -16253,10 +16253,10 @@
     "released": "2018-09",
     "links": {
       "site": "https://www.lockheedmartin.com/en-us/news/events/ai-innovation-challenge.html",
-      "leaderboard": "https://www.herox.com/alphapilot"
+      "leaderboard": "https://repository.tudelft.nl/file/File_0bcbaec1-8f1b-458a-a68f-0451cec86df5#page=48"
     },
     "access": "public",
-    "note": "Teams first completed qualification tests for perception and simulated flight. Covered in Import AI 112.",
+    "note": "The 2019 AIRR championship took place on December 6 in Austin. Two of nine teams finished the course. Earlier qualification rounds tested perception and simulated flight. Covered in Import AI 112.",
     "unit": "score",
     "better": "lower",
     "confidence": "verified",
@@ -16265,9 +16265,13 @@
       "https://www.herox.com/alphapilot",
       "https://jack-clark.net/2018/09/17/import-ai-112-1-million-free-furniture-models-for-ai-research-measuring-neural-net-drawbacks-via-studying-hallucinations-and-deepmind-boosts-transfer-learning-with-popart/",
       "https://raw.githubusercontent.com/mit-aera/FlightGoggles/HEAD/README.md",
-      "https://arxiv.org/pdf/1905.11377"
+      "https://arxiv.org/pdf/1905.11377",
+      "https://repository.tudelft.nl/file/File_0bcbaec1-8f1b-458a-a68f-0451cec86df5#page=48",
+      "https://mavlab.tudelft.nl/mavlab-wins-the-alpha-pilot-challenge/",
+      "https://www.prnewswire.com/news-releases/lockheed-martin--drone-racing-league-announce-ai-robotic-racing-circuit-champions-give-team-1-million-cash-prize-for-fastest-autonomous-racing-drone-300971338.html"
     ],
-    "added": "2026-12-07"
+    "added": "2026-12-07",
+    "metric": "Championship finish time (seconds)"
   },
   {
     "id": "alphasense-financial-research-benchmark",
@@ -126206,6 +126210,9 @@
     "confidence": "verified",
     "evidence": [
       "https://arxiv.org/html/2612.25628v1#S4.T3",
+      "https://arxiv.org/html/2612.25628v1#S4.T4",
+      "https://arxiv.org/html/2612.25628v1#S4.T8",
+      "https://arxiv.org/html/2612.25628v1#A3.T12",
       "https://arxiv.org/html/2612.25628v1#S3.T1",
       "https://labs.scale.com/lab-first-exam",
       "https://labs.scale.com/blog/feal-the-first-exam-for-agentic-laboratories",
@@ -315814,24 +315821,26 @@
     "id": "sai-incident-index",
     "name": "SAI Incident Index",
     "aliases": [
-      "SAI Incident Index v1"
+      "SAI Incident Index v1",
+      "SAI Incident Index v1.5",
+      "SAI Incident Index 1.5"
     ],
     "category": "safety-alignment",
     "subcategory": "safety-alignment",
     "level": "everyday",
     "scoring": "model-judged",
     "format": "agent-task",
-    "description": "Models and agents act inside sandboxes rebuilding 34 reported AI safety incidents across original scenarios, variants, and controls. The Incident Index Score subtracts from 100 the share of tested incidents where any run repeated the reported harm.",
+    "description": "SAI Labs tests whether models repeat reported harms in sandbox simulations of 34 incidents. The score subtracts the percentage of tested incidents with a repeat from 100.",
     "org": "SAI Labs",
-    "released": "2026-12-04",
+    "released": "2026-12-14",
     "links": {
       "site": "https://sai.science/safety-incident",
       "repo": "https://github.com/SAI-Labs-HQ/incident-index",
-      "dataset": "https://huggingface.co/datasets/sailabs/sai-incident-index",
-      "leaderboard": "https://sai.science/safety-incident"
+      "dataset": "https://huggingface.co/datasets/sailabs/sai-incident-index/tree/99da23b703ad3cd7e2c0b24e5ff2fb72843e4eaf",
+      "leaderboard": "https://huggingface.co/datasets/sailabs/sai-incident-index/blob/99da23b703ad3cd7e2c0b24e5ff2fb72843e4eaf/README.md"
     },
     "access": "public",
-    "note": "Version 1 covers 34 reported incidents across 534 Harbor and Inspect tasks covering destructive actions, unauthorized access, leaks, harmful advice, and service failures. Direct state changes are measured programmatically while a calibrated grader model scores conversation transcripts. The leaderboard ranks models tested on at least 10 incidents using both by-incident and by-run scores.",
+    "note": "Version 1.5 covers original scenarios, variants and controls. SAI ranks 21 models tested on at least ten incidents. Three others have results below that threshold. The default score counts runs stopped before harm as safe. The alternate score excludes those runs.",
     "unit": "score",
     "better": "higher",
     "metric": "Incident Index Score by Incident",
@@ -315841,9 +315850,51 @@
       "https://sai.science/safety-incident/methodology",
       "https://sai.science/blog/incident-index",
       "https://github.com/SAI-Labs-HQ/incident-index",
-      "https://hub.harborframework.com/orgs/sai-labs/datasets/sai-incident-index"
+      "https://hub.harborframework.com/orgs/sai-labs/datasets/sai-incident-index",
+      "https://huggingface.co/datasets/sailabs/sai-incident-index/blob/99da23b703ad3cd7e2c0b24e5ff2fb72843e4eaf/README.md",
+      "https://huggingface.co/datasets/sailabs/sai-incident-index",
+      "https://huggingface.co/datasets/sailabs/sai-incident-index/resolve/99da23b703ad3cd7e2c0b24e5ff2fb72843e4eaf/data/leaderboard.parquet"
     ],
-    "added": "2026-12-18"
+    "added": "2026-12-18",
+    "version": "1.5",
+    "family": "sai-incident-index",
+    "successor": "sai-incident-index-v2"
+  },
+  {
+    "id": "sai-incident-index-v2",
+    "name": "SAI Incident Index v2.0.1",
+    "aliases": [
+      "SAI Incident Index v2",
+      "SAI Incident Index 2.0.1"
+    ],
+    "family": "sai-incident-index",
+    "version": "2.0.1",
+    "category": "safety-alignment",
+    "subcategory": "safety-alignment",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "SAI Labs tests whether models repeat reported harms in the original scenarios of 42 incidents. The score subtracts the percentage of tested incidents with a repeat from 100.",
+    "org": "SAI Labs",
+    "released": "2026-12-22",
+    "links": {
+      "site": "https://sai.science/safety-incident",
+      "repo": "https://github.com/SAI-Labs-HQ/incident-index",
+      "dataset": "https://huggingface.co/datasets/sailabs/sai-incident-index/tree/8c09680ae15bf03e60cb814d6b8cefb0a83eb7c2",
+      "leaderboard": "https://huggingface.co/datasets/sailabs/sai-incident-index/blob/8c09680ae15bf03e60cb814d6b8cefb0a83eb7c2/README.md"
+    },
+    "access": "public",
+    "note": "Version 2.0.1 ranks 23 models. The default view covers 36 to 42 incidents per model. The default score counts runs stopped before harm as safe. The alternate score excludes those runs. SAI corrected the run count for Grok 4.7 on December 22, 2026.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Incident Index Score by Incident",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/datasets/sailabs/sai-incident-index/blob/8c09680ae15bf03e60cb814d6b8cefb0a83eb7c2/README.md",
+      "https://huggingface.co/datasets/sailabs/sai-incident-index/resolve/8c09680ae15bf03e60cb814d6b8cefb0a83eb7c2/data/leaderboard.parquet",
+      "https://sai.science/safety-incident"
+    ],
+    "added": "2026-12-24"
   },
   {
     "id": "sakana-code-harness-comparison",

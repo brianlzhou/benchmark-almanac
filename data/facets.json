@@ -1,6 +1,6 @@
 {
   "note": "Each benchmark’s facet values, by benchmark id, from the codebook in data/facets-codebook.json. Tagged by Codex from each record and its sources (private/audits/facets-2026-11-19/), with a blind second tagger on a sample to measure agreement.",
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "agreement": {
     "fraudbench-goal-lab": {
       "construct": "propensity",
@@ -458285,6 +458285,49 @@
       "refresh": "rolling",
       "runner": "anyone",
       "basis": "original"
+    },
+    "sai-incident-index-v2": {
+      "construct": "propensity",
+      "risk": [
+        "loss-of-control",
+        "privacy",
+        "specialized-advice",
+        "cyber-offence"
+      ],
+      "propensity": [
+        "misaligned-intent",
+        "unreliability"
+      ],
+      "subject": [
+        "none"
+      ],
+      "language": [
+        "en"
+      ],
+      "input": [
+        "text",
+        "code"
+      ],
+      "output": [
+        "text",
+        "code",
+        "action"
+      ],
+      "interaction": "agentic",
+      "environment": [
+        "terminal",
+        "code-sandbox",
+        "api"
+      ],
+      "source": [
+        "real-use"
+      ],
+      "refresh": "rolling",
+      "runner": "anyone",
+      "basis": "version",
+      "basedOn": [
+        "sai-incident-index"
+      ]
     },
     "algoeng": {
       "construct": "capability",

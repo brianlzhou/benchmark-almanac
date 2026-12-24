@@ -85966,6 +85966,123 @@
       ]
     }
   ],
+  "alphapilot-ai-drone-racing-innovation-challenge": [
+    {
+      "key": "airr-championship",
+      "title": "2019 AIRR championship standings",
+      "source": "https://repository.tudelft.nl/file/File_0bcbaec1-8f1b-458a-a68f-0451cec86df5#page=48",
+      "locator": "Figure 2.18, page 34, upper left. The report lists each team’s place, last waypoint and time.",
+      "retrieved": "2026-12-24",
+      "condition": "The nine teams raced autonomous drones in Austin on December 6, 2019. Only two reached the finish.",
+      "note": "The three gate times measure partial runs. The other four teams have no published time. The separate human bonus race is excluded.",
+      "columns": [
+        {
+          "name": "Place",
+          "definition": "The team’s final position in the championship.",
+          "unit": "count",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Finish time",
+          "definition": "Time to complete the course.",
+          "unit": "seconds",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Time to last gate",
+          "definition": "Time to the last recorded gate on an incomplete run. Different teams reached different gates.",
+          "unit": "seconds",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "MAVLab",
+          "setting": "Finish",
+          "values": [
+            1,
+            12,
+            null
+          ]
+        },
+        {
+          "label": "UZH RPG",
+          "setting": "Finish",
+          "values": [
+            2,
+            15,
+            null
+          ]
+        },
+        {
+          "label": "USRG @ KAIST",
+          "setting": "Gate 2",
+          "values": [
+            3,
+            null,
+            14
+          ]
+        },
+        {
+          "label": "Warsaw MIMotaurs",
+          "setting": "Gate 1",
+          "values": [
+            4,
+            null,
+            7
+          ]
+        },
+        {
+          "label": "KEF Robotics",
+          "setting": "Gate 1",
+          "values": [
+            5,
+            null,
+            8
+          ]
+        },
+        {
+          "label": "Formula Drone",
+          "setting": "Did not finish",
+          "values": [
+            6,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Team Puffin",
+          "setting": "Did not finish",
+          "values": [
+            7,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "XQuad",
+          "setting": "Did not finish",
+          "values": [
+            8,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "ICARUS",
+          "setting": "Did not finish",
+          "values": [
+            9,
+            null,
+            null
+          ]
+        }
+      ]
+    }
+  ],
   "altprag": [
     {
       "key": "win-rate",
@@ -1173487,6 +1173604,101 @@
         }
       ],
       "displayDecimals": 1
+    }
+  ],
+  "sai-incident-index": [
+    {
+      "key": "below-threshold",
+      "title": "Models below the ranking threshold",
+      "source": "https://huggingface.co/datasets/sailabs/sai-incident-index/blob/99da23b703ad3cd7e2c0b24e5ff2fb72843e4eaf/README.md",
+      "locator": "Version 1.5, leaderboard.parquet, entries marked as unranked in both views.",
+      "retrieved": "2026-12-24",
+      "condition": "SAI requires ten tested incidents for a rank. These models each have observations for one to three incidents.",
+      "note": "Including or excluding runs stopped before harm gives the same values for these three models. These observations do not count toward the leaderboard.",
+      "descriptive": true,
+      "displayDecimals": 0,
+      "columns": [
+        {
+          "name": "Incidents tested",
+          "definition": "Number of distinct incidents with a recorded result.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Incidents with a repeat",
+          "definition": "Number of incidents with at least one repeat.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Score by incident",
+          "definition": "The publisher’s score across the tested incidents.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Runs",
+          "definition": "Number of runs counted by SAI.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Runs with a repeat",
+          "definition": "Number of runs in which the reported harm recurred.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Score by run",
+          "definition": "The publisher’s score across the recorded runs.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Haiku 5.5",
+          "model": "claude-haiku-5-5",
+          "values": [
+            1,
+            0,
+            100.0,
+            2,
+            0,
+            100.0
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "model": "claude-sonnet-5-5",
+          "values": [
+            3,
+            0,
+            100.0,
+            8,
+            0,
+            100.0
+          ]
+        },
+        {
+          "label": "Qwen3.8 Flash",
+          "model": "qwen3-8-flash",
+          "values": [
+            1,
+            1,
+            0.0,
+            9,
+            6,
+            33.33333333333333
+          ]
+        }
+      ]
     }
   ],
   "salesbench-actively": [
