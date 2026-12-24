@@ -283181,14 +283181,21 @@
           "better": "higher"
         },
         "foodWaste": {
-          "name": "Food waste",
-          "unit": "count",
+          "name": "Food waste cost",
+          "unit": "usd",
           "better": "lower"
         },
         "roi": {
-          "name": "Return on investment",
+          "name": "Return on investment (ratio)",
           "unit": "score",
-          "better": "higher"
+          "better": "higher",
+          "note": "FoodTruck displays this ratio as a percentage."
+        },
+        "bankrupt": {
+          "name": "Bankruptcy",
+          "unit": "count",
+          "better": "lower",
+          "note": "A value of 1 means that the primary run ended in bankruptcy. A value of 0 means it finished."
         },
         "margin": {
           "name": "Net profit margin",
@@ -283230,8 +283237,8 @@
           "better": "higher"
         },
         "averageFoodWaste": {
-          "name": "Average food waste",
-          "unit": "count",
+          "name": "Average food waste cost",
+          "unit": "usd",
           "better": "lower"
         },
         "averageServingsPerDay": {
@@ -283240,9 +283247,10 @@
           "better": "higher"
         },
         "efficiencyRatio": {
-          "name": "Efficiency ratio",
+          "name": "Source efficiency ratio",
           "unit": "score",
-          "better": "higher"
+          "better": "higher",
+          "note": "FoodTruck publishes this field separately from the chart of net worth per dollar of API cost."
         },
         "activeParams": {
           "name": "Active parameters",
@@ -310791,6 +310799,12 @@
         "gamesPlayed": {
           "name": "Games played",
           "unit": "count"
+        },
+        "rank": {
+          "name": "Overall rank",
+          "unit": "count",
+          "better": "lower",
+          "note": "GLEE ranks eligible entries alongside humans. Unranked entries have no value."
         }
       }
     },
