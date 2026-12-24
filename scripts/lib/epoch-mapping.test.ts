@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { epochNamedClaim, epochReleaseDate, epochModelOverride, epochSetting, epochScoreColumn, epochSecondaryMetrics, epochBenchmarkOverride, epochRecord, futureSearchScore, retainsFutureSearch } from './epoch-mapping.ts';
+import { arcRunSetting, epochNamedClaim, epochReleaseDate, epochModelOverride, epochSetting, epochScoreColumn, epochSecondaryMetrics, epochBenchmarkOverride, epochRecord, futureSearchScore, retainsFutureSearch } from './epoch-mapping.ts';
 
 test('Inkling-Small uses its own July release without moving other dates', () => {
   const small = { id: 'inkling-small', released: '2026-07-30' };
@@ -8,6 +8,36 @@ test('Inkling-Small uses its own July release without moving other dates', () =>
   for (const date of [null, '2026-07-30', '2026-10-16']) assert.equal(epochReleaseDate(small, date), date);
   for (const model of [undefined, { id: 'inkling' }, { id: 'inkling-2-small' }, { ...small, released: '2026-08-01' }])
     assert.equal(epochReleaseDate(model, '2026-07-15'), '2026-07-15');
+});
+
+test('December 2025 Ministral stays distinct from the October 2024 model', () => {
+  for (const board of ['LMCA', 'DTBench']) {
+    assert.deepEqual(epochModelOverride(board, 'ministral-3b-2512'), { unmatched: 'ministral-3b-2512' });
+    assert.equal(epochModelOverride(board, 'ministral-3b-2410'), undefined);
+    assert.equal(epochModelOverride(board, 'ministral-8b-2512'), undefined);
+  }
+  assert.equal(epochModelOverride('Other board', 'ministral-3b-2512'), undefined);
+});
+
+test('ARC retains both the reported budget and effort when the version agrees', () => {
+  const flash = 'gemini-3-flash-preview';
+  const name = 'Gemini 3 Flash (Preview, High)';
+  for (const board of ['ARC-AGI', 'ARC-AGI-2']) {
+    assert.equal(arcRunSetting(board, flash, name, null), 'high');
+    assert.equal(arcRunSetting(board, flash, name, 'low'), 'low');
+    assert.equal(arcRunSetting(board, flash, 'Gemini 3 Flash', null), null);
+    for (const effort of ['Low', 'Medium', 'High', 'Max']) {
+      const setting = effort.toLowerCase();
+      const version = 'claude-opus-4-6_' + setting;
+      const label = 'Claude Opus 4.6 (120K, ' + effort + ')';
+      assert.equal(arcRunSetting(board, version, label, setting), '120k thinking, ' + setting);
+      assert.equal(arcRunSetting(board, version, label.replace('120K', '64K'), setting), setting);
+      assert.equal(arcRunSetting(board, version, label, 'unknown'), 'unknown');
+      assert.equal(arcRunSetting(board, 'claude-opus-4-6', label, setting), setting);
+      assert.equal(arcRunSetting('Other board', version, label, setting), setting);
+    }
+  }
+  assert.equal(arcRunSetting('Other board', flash, name, null), null);
 });
 
 test('Aider experimental Gemini stays unmatched without changing other sources', () => {

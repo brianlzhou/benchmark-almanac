@@ -3,6 +3,9 @@
 export type EpochModelOverride = { id: string } | { unmatched: string };
 
 export function epochModelOverride(benchmark: string, version: string): EpochModelOverride | undefined {
+  // The Conceptual Reasoning export dates this API version to December 2025.
+  // It identifies neither the 2024 Ministral 3B nor a specific open checkpoint.
+  if ((benchmark === 'DTBench' || benchmark === 'LMCA') && version === 'ministral-3b-2512') return { unmatched: version };
   if (benchmark === 'Aider polyglot' && version === 'gemini-exp-1206') return { unmatched: version };
   if (benchmark === 'WeirdML' && version === 'gpt-5-chat') return { id: 'gpt-5-chat' };
   return undefined;
@@ -12,6 +15,18 @@ export function epochModelOverride(benchmark: string, version: string): EpochMod
 // the smaller model to July 30 (https://thinkingmachines.ai/news/inkling-small/).
 export function epochReleaseDate(model: { id: string; released?: string } | undefined, date: string | null) {
   return model?.id === 'inkling-small' && model.released === '2026-07-30' && date === '2026-07-15' ? model.released : date;
+}
+
+// The ARC row name can include a token budget or an effort missing from model_metadata.csv.
+// Use these details only when the row name and model version agree.
+export function arcRunSetting(benchmark: string, version: string, name: string, setting: string | null): string | null {
+  if (benchmark !== 'ARC-AGI' && benchmark !== 'ARC-AGI-2') return setting;
+  const opus = name.match(/^Claude Opus 4\.6 \(120K, (Low|Medium|High|Max)\)$/);
+  if (opus && version === 'claude-opus-4-6_' + opus[1].toLowerCase() && setting === opus[1].toLowerCase()) {
+    return '120k thinking, ' + setting;
+  }
+  if (version === 'gemini-3-flash-preview' && name === 'Gemini 3 Flash (Preview, High)' && !setting) return 'high';
+  return setting;
 }
 
 // The December export shortened Gemma's display name but kept the hosting
