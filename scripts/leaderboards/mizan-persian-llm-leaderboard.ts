@@ -11,13 +11,13 @@ export const mizanAliases = {
   'llama4:scout': 'llama-4-scout', 'c4ai-command-a-03-2025': 'cohere-command-a',
   'c4ai-command-r-v01': 'command-r-03-2024', 'c4ai-command-r-plus': 'command-r-plus',
 };
-// MIZAN marks reasoning with either check mark. The parenthesized effort is
-// explicit even on IFEval, whose older hyphenated names keep their existing flag.
+// Both spellings identify the effort. IFEval now lists low and high effort
+// for the same Muse checkpoint, each with the same check mark.
 export function mizanSetting(model: string, mark: string, board?: 'ifeval'): string {
   const enabled = mark === '✔️' || mark === '✔' || mark === '✅';
   if (!enabled && mark !== '❌') throw new Error('Unknown MIZAN thinking marker');
   const effort = model.match(/ \((low|minimal)-reasoning\)$/)?.[1]
-    ?? (board === 'ifeval' ? undefined : model.match(/-(low|minimal)-reasoning$/)?.[1]);
+    ?? (board === 'ifeval' ? model.match(/-(low|minimal|high)-reasoning$/) : model.match(/-(low|minimal)-reasoning$/))?.[1];
   if (effort && !enabled) throw new Error('Conflicting MIZAN reasoning labels');
   return effort ? effort + ' reasoning' : enabled ? 'Thinking' : 'Non-thinking';
 }
