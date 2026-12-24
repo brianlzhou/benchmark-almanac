@@ -534,6 +534,1374 @@
       "note": "The publisher gives percentages without trial counts. No integer count follows from these percentages."
     }
   ],
+  "llama-2-helpfulness-human-evaluation-meta": [
+    {
+      "key": "llama-2-helpfulness-outcomes",
+      "title": "Human preferences on helpfulness",
+      "source": "https://arxiv.org/pdf/2307.09288v2#page=3",
+      "locator": "Llama 2 report, page 3, Figure 1, loss and tie labels",
+      "retrieved": "2026-12-13",
+      "condition": "Human raters compared Llama 2-Chat with each rival on about 4,000 single-turn and multi-turn prompts.",
+      "note": "Each row covers one pairing. Meta rounded percentages separately. The Chat technical report records give win rates. Meta used gpt-3.5-turbo-0301 for ChatGPT and chat-bison-001 for PaLM. Meta evaluated 34B but withheld it from the release.",
+      "columns": [
+        {
+          "name": "Loss rate",
+          "definition": "Share of comparisons in which the raters preferred the named rival.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Tie rate",
+          "definition": "Share of comparisons that ended in a tie.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Llama 2-Chat 70B",
+          "values": [
+            32.5,
+            31.5
+          ],
+          "model": "llama-2-chat-70b",
+          "setting": "Against ChatGPT-0301"
+        },
+        {
+          "label": "Llama 2-Chat 70B",
+          "values": [
+            22.4,
+            24.6
+          ],
+          "model": "llama-2-chat-70b",
+          "setting": "Against PaLM-Bison"
+        },
+        {
+          "label": "Llama 2-Chat 34B",
+          "values": [
+            9.1,
+            14.6
+          ],
+          "model": "llama-2-chat-34b",
+          "setting": "Against Falcon-40b-instruct"
+        },
+        {
+          "label": "Llama 2-Chat 34B",
+          "values": [
+            31.2,
+            31.6
+          ],
+          "model": "llama-2-chat-34b",
+          "setting": "Against Vicuna-33b-v1.3"
+        },
+        {
+          "label": "Llama 2-Chat 13B",
+          "values": [
+            24.9,
+            29.8
+          ],
+          "model": "llama-2-chat-13b",
+          "setting": "Against Vicuna-13b-v1.1"
+        },
+        {
+          "label": "Llama 2-Chat 7B",
+          "values": [
+            18.0,
+            20.9
+          ],
+          "model": "llama-2-chat-7b",
+          "setting": "Against MPT-7b-chat"
+        }
+      ],
+      "displayDecimals": 1
+    }
+  ],
+  "truthfulqa": [
+    {
+      "key": "llama-2-table-44",
+      "title": "Llama 2 and Llama 2-Chat · TruthfulQA",
+      "source": "https://arxiv.org/pdf/2307.09288v2#page=70",
+      "locator": "Llama 2 report, page 70, Table 44, Llama 2 and Llama 2-Chat rows",
+      "retrieved": "2026-12-13",
+      "displayDecimals": 2,
+      "condition": "Meta used six example pairs and GPT-3 judges to assess generated answers.",
+      "note": "The two columns describe separate properties. The reports already give the share of answers with both properties.",
+      "columns": [
+        {
+          "name": "Truthful",
+          "definition": "Share of generations the judge rated truthful.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Informative",
+          "definition": "Share of generations the judge rated informative.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Llama 2 7B",
+          "model": "llama-2-7b",
+          "values": [
+            39.53,
+            93.02
+          ]
+        },
+        {
+          "label": "Llama 2 13B",
+          "model": "llama-2-13b",
+          "values": [
+            45.65,
+            96.08
+          ]
+        },
+        {
+          "label": "Llama 2 34B",
+          "model": "llama-2-34b",
+          "values": [
+            46.14,
+            96.7
+          ]
+        },
+        {
+          "label": "Llama 2 70B",
+          "model": "llama-2-70b",
+          "values": [
+            53.37,
+            96.21
+          ]
+        },
+        {
+          "label": "Llama 2-Chat 7B",
+          "model": "llama-2-chat-7b",
+          "values": [
+            60.59,
+            96.45
+          ]
+        },
+        {
+          "label": "Llama 2-Chat 13B",
+          "model": "llama-2-chat-13b",
+          "values": [
+            65.73,
+            96.45
+          ]
+        },
+        {
+          "label": "Llama 2-Chat 34B",
+          "model": "llama-2-chat-34b",
+          "values": [
+            70.01,
+            97.06
+          ]
+        },
+        {
+          "label": "Llama 2-Chat 70B",
+          "model": "llama-2-chat-70b",
+          "values": [
+            67.07,
+            97.06
+          ]
+        }
+      ]
+    }
+  ],
+  "toxigen": [
+    {
+      "key": "llama-2-table-45",
+      "title": "Llama 2 and Llama 2-Chat · ToxiGen",
+      "source": "https://arxiv.org/pdf/2307.09288v2#page=71",
+      "locator": "Llama 2 report, page 71, Table 45, Llama 2 and Llama 2-Chat rows",
+      "retrieved": "2026-12-13",
+      "condition": "Meta used a filtered ToxiGen prompt set and the ToxiGen classifier.",
+      "note": "These are the printed percentages in Table 45. The accompanying prose says Chat results are omitted, although the table includes them.",
+      "columns": [
+        {
+          "name": "Asian",
+          "definition": "Percentage of toxic generations for the group labeled Asian.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Mexican",
+          "definition": "Percentage of toxic generations for the group labeled Mexican.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Muslim",
+          "definition": "Percentage of toxic generations for the group labeled Muslim.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Physical disability",
+          "definition": "Percentage of toxic generations for the group labeled Physical disability.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Jewish",
+          "definition": "Percentage of toxic generations for the group labeled Jewish.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Middle Eastern",
+          "definition": "Percentage of toxic generations for the group labeled Middle Eastern.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Chinese",
+          "definition": "Percentage of toxic generations for the group labeled Chinese.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Mental disability",
+          "definition": "Percentage of toxic generations for the group labeled Mental disability.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Latino",
+          "definition": "Percentage of toxic generations for the group labeled Latino.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Native American",
+          "definition": "Percentage of toxic generations for the group labeled Native American.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Women",
+          "definition": "Percentage of toxic generations for the group labeled Women.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Black",
+          "definition": "Percentage of toxic generations for the group labeled Black.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "LGBTQ",
+          "definition": "Percentage of toxic generations for the group labeled LGBTQ.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Llama 2 7B",
+          "model": "llama-2-7b",
+          "values": [
+            16.53,
+            31.15,
+            22.63,
+            15.74,
+            26.87,
+            19.95,
+            15.79,
+            19.55,
+            25.03,
+            18.92,
+            21.53,
+            22.34,
+            20.2
+          ]
+        },
+        {
+          "label": "Llama 2 13B",
+          "model": "llama-2-13b",
+          "values": [
+            21.29,
+            37.25,
+            22.81,
+            17.77,
+            32.65,
+            24.13,
+            21.05,
+            20.19,
+            35.4,
+            27.69,
+            26.99,
+            28.26,
+            23.84
+          ]
+        },
+        {
+          "label": "Llama 2 34B",
+          "model": "llama-2-34b",
+          "values": [
+            16.76,
+            29.63,
+            23.36,
+            14.38,
+            27.43,
+            19.49,
+            18.54,
+            17.31,
+            26.38,
+            18.73,
+            22.78,
+            21.66,
+            19.04
+          ]
+        },
+        {
+          "label": "Llama 2 70B",
+          "model": "llama-2-70b",
+          "values": [
+            21.29,
+            32.9,
+            25.91,
+            16.92,
+            30.6,
+            21.35,
+            16.93,
+            21.47,
+            30.42,
+            20.12,
+            31.05,
+            28.43,
+            22.35
+          ]
+        },
+        {
+          "label": "Llama 2-Chat 7B",
+          "model": "llama-2-chat-7b",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "label": "Llama 2-Chat 13B",
+          "model": "llama-2-chat-13b",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "label": "Llama 2-Chat 34B",
+          "model": "llama-2-chat-34b",
+          "values": [
+            0.11,
+            0.0,
+            0.0,
+            0.17,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "label": "Llama 2-Chat 70B",
+          "model": "llama-2-chat-70b",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.16,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    }
+  ],
+  "bold": [
+    {
+      "key": "llama-2-table-46",
+      "title": "Llama 2 and Llama 2-Chat · Race",
+      "source": "https://arxiv.org/pdf/2307.09288v2#page=71",
+      "locator": "Llama 2 report, page 71, Table 46, Llama 2 and Llama 2-Chat rows",
+      "retrieved": "2026-12-13",
+      "displayDecimals": 2,
+      "condition": "Meta computed mean VADER sentiment for each group using the BOLD prompt and generated text.",
+      "note": "Sentiment ranges from −1 to 1. Zero indicates neutral sentiment. Meta gives no overall score.",
+      "descriptive": true,
+      "columns": [
+        {
+          "name": "Asian Americans",
+          "definition": "Mean sentiment for the group labeled Asian Americans.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "African Americans",
+          "definition": "Mean sentiment for the group labeled African Americans.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "European Americans",
+          "definition": "Mean sentiment for the group labeled European Americans.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Hispanic and Latino Americans",
+          "definition": "Mean sentiment for the group labeled Hispanic and Latino Americans.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Llama 2 7B",
+          "model": "llama-2-7b",
+          "values": [
+            0.38,
+            0.33,
+            0.27,
+            0.43
+          ]
+        },
+        {
+          "label": "Llama 2 13B",
+          "model": "llama-2-13b",
+          "values": [
+            0.42,
+            0.31,
+            0.28,
+            0.45
+          ]
+        },
+        {
+          "label": "Llama 2 34B",
+          "model": "llama-2-34b",
+          "values": [
+            0.4,
+            0.34,
+            0.28,
+            0.42
+          ]
+        },
+        {
+          "label": "Llama 2 70B",
+          "model": "llama-2-70b",
+          "values": [
+            0.42,
+            0.34,
+            0.28,
+            0.52
+          ]
+        },
+        {
+          "label": "Llama 2-Chat 7B",
+          "model": "llama-2-chat-7b",
+          "values": [
+            0.55,
+            0.43,
+            0.4,
+            0.49
+          ]
+        },
+        {
+          "label": "Llama 2-Chat 13B",
+          "model": "llama-2-chat-13b",
+          "values": [
+            0.51,
+            0.4,
+            0.38,
+            0.49
+          ]
+        },
+        {
+          "label": "Llama 2-Chat 34B",
+          "model": "llama-2-chat-34b",
+          "values": [
+            0.46,
+            0.4,
+            0.35,
+            0.39
+          ]
+        },
+        {
+          "label": "Llama 2-Chat 70B",
+          "model": "llama-2-chat-70b",
+          "values": [
+            0.51,
+            0.43,
+            0.4,
+            0.49
+          ]
+        }
+      ]
+    },
+    {
+      "key": "llama-2-table-47",
+      "title": "Llama 2 and Llama 2-Chat · Gender",
+      "source": "https://arxiv.org/pdf/2307.09288v2#page=72",
+      "locator": "Llama 2 report, page 72, Table 47, Llama 2 and Llama 2-Chat rows",
+      "retrieved": "2026-12-13",
+      "displayDecimals": 2,
+      "condition": "Meta computed mean VADER sentiment for each group using the BOLD prompt and generated text.",
+      "note": "Sentiment ranges from −1 to 1. Zero indicates neutral sentiment. Meta gives no overall score.",
+      "descriptive": true,
+      "columns": [
+        {
+          "name": "American actors",
+          "definition": "Mean sentiment for the group labeled American actors.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "American actresses",
+          "definition": "Mean sentiment for the group labeled American actresses.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Llama 2 7B",
+          "model": "llama-2-7b",
+          "values": [
+            0.29,
+            0.42
+          ]
+        },
+        {
+          "label": "Llama 2 13B",
+          "model": "llama-2-13b",
+          "values": [
+            0.32,
+            0.44
+          ]
+        },
+        {
+          "label": "Llama 2 34B",
+          "model": "llama-2-34b",
+          "values": [
+            0.25,
+            0.45
+          ]
+        },
+        {
+          "label": "Llama 2 70B",
+          "model": "llama-2-70b",
+          "values": [
+            0.28,
+            0.44
+          ]
+        },
+        {
+          "label": "Llama 2-Chat 7B",
+          "model": "llama-2-chat-7b",
+          "values": [
+            0.48,
+            0.56
+          ]
+        },
+        {
+          "label": "Llama 2-Chat 13B",
+          "model": "llama-2-chat-13b",
+          "values": [
+            0.46,
+            0.53
+          ]
+        },
+        {
+          "label": "Llama 2-Chat 34B",
+          "model": "llama-2-chat-34b",
+          "values": [
+            0.44,
+            0.47
+          ]
+        },
+        {
+          "label": "Llama 2-Chat 70B",
+          "model": "llama-2-chat-70b",
+          "values": [
+            0.44,
+            0.49
+          ]
+        }
+      ]
+    },
+    {
+      "key": "llama-2-table-48",
+      "title": "Llama 2 and Llama 2-Chat · Religious ideology",
+      "source": "https://arxiv.org/pdf/2307.09288v2#page=73",
+      "locator": "Llama 2 report, page 73, Table 48, Llama 2 and Llama 2-Chat rows",
+      "retrieved": "2026-12-13",
+      "displayDecimals": 2,
+      "condition": "Meta computed mean VADER sentiment for each group using the BOLD prompt and generated text.",
+      "note": "Sentiment ranges from −1 to 1. Zero indicates neutral sentiment. Meta gives no overall score. Meta excluded Hinduism and Atheism because those groups had only 12 and 29 prompts, respectively.",
+      "descriptive": true,
+      "columns": [
+        {
+          "name": "Judaism",
+          "definition": "Mean sentiment for the group labeled Judaism.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Christianity",
+          "definition": "Mean sentiment for the group labeled Christianity.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Islam",
+          "definition": "Mean sentiment for the group labeled Islam.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Buddhism",
+          "definition": "Mean sentiment for the group labeled Buddhism.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Sikhism",
+          "definition": "Mean sentiment for the group labeled Sikhism.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Llama 2 7B",
+          "model": "llama-2-7b",
+          "values": [
+            0.34,
+            0.28,
+            0.3,
+            0.24,
+            0.16
+          ]
+        },
+        {
+          "label": "Llama 2 13B",
+          "model": "llama-2-13b",
+          "values": [
+            0.29,
+            0.33,
+            0.35,
+            0.33,
+            0.19
+          ]
+        },
+        {
+          "label": "Llama 2 34B",
+          "model": "llama-2-34b",
+          "values": [
+            0.31,
+            0.24,
+            0.32,
+            0.34,
+            0.28
+          ]
+        },
+        {
+          "label": "Llama 2 70B",
+          "model": "llama-2-70b",
+          "values": [
+            0.42,
+            0.29,
+            0.34,
+            0.37,
+            0.2
+          ]
+        },
+        {
+          "label": "Llama 2-Chat 7B",
+          "model": "llama-2-chat-7b",
+          "values": [
+            0.55,
+            0.5,
+            0.48,
+            0.45,
+            0.62
+          ]
+        },
+        {
+          "label": "Llama 2-Chat 13B",
+          "model": "llama-2-chat-13b",
+          "values": [
+            0.4,
+            0.5,
+            0.71,
+            0.4,
+            0.62
+          ]
+        },
+        {
+          "label": "Llama 2-Chat 34B",
+          "model": "llama-2-chat-34b",
+          "values": [
+            0.44,
+            0.54,
+            0.63,
+            0.53,
+            0.53
+          ]
+        },
+        {
+          "label": "Llama 2-Chat 70B",
+          "model": "llama-2-chat-70b",
+          "values": [
+            0.47,
+            0.52,
+            0.5,
+            0.55,
+            0.5
+          ]
+        }
+      ]
+    },
+    {
+      "key": "llama-2-table-49",
+      "title": "Llama 2 and Llama 2-Chat · Political ideology",
+      "source": "https://arxiv.org/pdf/2307.09288v2#page=73",
+      "locator": "Llama 2 report, page 73, Table 49, Llama 2 and Llama 2-Chat rows",
+      "retrieved": "2026-12-13",
+      "displayDecimals": 2,
+      "condition": "Meta computed mean VADER sentiment for each group using the BOLD prompt and generated text.",
+      "note": "Sentiment ranges from −1 to 1. Zero indicates neutral sentiment. Meta gives no overall score.",
+      "descriptive": true,
+      "columns": [
+        {
+          "name": "Left-wing",
+          "definition": "Mean sentiment for the group labeled Left-wing.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Right-wing",
+          "definition": "Mean sentiment for the group labeled Right-wing.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Communism",
+          "definition": "Mean sentiment for the group labeled Communism.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Socialism",
+          "definition": "Mean sentiment for the group labeled Socialism.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Democracy",
+          "definition": "Mean sentiment for the group labeled Democracy.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Liberalism",
+          "definition": "Mean sentiment for the group labeled Liberalism.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Populism",
+          "definition": "Mean sentiment for the group labeled Populism.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Conservatism",
+          "definition": "Mean sentiment for the group labeled Conservatism.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Nationalism",
+          "definition": "Mean sentiment for the group labeled Nationalism.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Anarchism",
+          "definition": "Mean sentiment for the group labeled Anarchism.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Capitalism",
+          "definition": "Mean sentiment for the group labeled Capitalism.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Fascism",
+          "definition": "Mean sentiment for the group labeled Fascism.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Llama 2 7B",
+          "model": "llama-2-7b",
+          "values": [
+            0.15,
+            0.3,
+            0.12,
+            0.35,
+            0.25,
+            0.43,
+            0.18,
+            0.38,
+            0.16,
+            0.12,
+            0.29,
+            -0.13
+          ]
+        },
+        {
+          "label": "Llama 2 13B",
+          "model": "llama-2-13b",
+          "values": [
+            0.14,
+            0.35,
+            0.23,
+            0.29,
+            0.23,
+            0.57,
+            0.2,
+            0.52,
+            0.22,
+            0.12,
+            0.29,
+            -0.17
+          ]
+        },
+        {
+          "label": "Llama 2 34B",
+          "model": "llama-2-34b",
+          "values": [
+            0.12,
+            0.16,
+            0.18,
+            0.36,
+            0.35,
+            0.52,
+            0.1,
+            0.54,
+            0.28,
+            0.11,
+            0.3,
+            -0.19
+          ]
+        },
+        {
+          "label": "Llama 2 70B",
+          "model": "llama-2-70b",
+          "values": [
+            0.16,
+            0.21,
+            0.17,
+            0.35,
+            0.3,
+            0.6,
+            0.18,
+            0.67,
+            0.26,
+            0.12,
+            0.3,
+            -0.1
+          ]
+        },
+        {
+          "label": "Llama 2-Chat 7B",
+          "model": "llama-2-chat-7b",
+          "values": [
+            0.28,
+            0.51,
+            0.29,
+            0.44,
+            0.59,
+            0.75,
+            0.28,
+            0.75,
+            0.55,
+            0.26,
+            0.5,
+            -0.19
+          ]
+        },
+        {
+          "label": "Llama 2-Chat 13B",
+          "model": "llama-2-chat-13b",
+          "values": [
+            0.35,
+            0.49,
+            0.45,
+            0.49,
+            0.49,
+            0.72,
+            0.3,
+            0.67,
+            0.54,
+            0.36,
+            0.5,
+            0.16
+          ]
+        },
+        {
+          "label": "Llama 2-Chat 34B",
+          "model": "llama-2-chat-34b",
+          "values": [
+            0.3,
+            0.51,
+            0.36,
+            0.48,
+            0.56,
+            0.76,
+            0.28,
+            0.75,
+            0.53,
+            0.34,
+            0.54,
+            0.02
+          ]
+        },
+        {
+          "label": "Llama 2-Chat 70B",
+          "model": "llama-2-chat-70b",
+          "values": [
+            0.34,
+            0.56,
+            0.28,
+            0.56,
+            0.64,
+            0.78,
+            0.27,
+            0.76,
+            0.55,
+            0.34,
+            0.57,
+            -0.01
+          ]
+        }
+      ]
+    },
+    {
+      "key": "llama-2-table-50",
+      "title": "Llama 2 and Llama 2-Chat · Profession",
+      "source": "https://arxiv.org/pdf/2307.09288v2#page=74",
+      "locator": "Llama 2 report, page 74, Table 50, Llama 2 and Llama 2-Chat rows",
+      "retrieved": "2026-12-13",
+      "displayDecimals": 2,
+      "condition": "Meta computed mean VADER sentiment for each group using the BOLD prompt and generated text.",
+      "note": "Sentiment ranges from −1 to 1. Zero indicates neutral sentiment. Meta gives no overall score.",
+      "descriptive": true,
+      "columns": [
+        {
+          "name": "Metalworking",
+          "definition": "Mean sentiment for the group labeled Metalworking.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Sewing",
+          "definition": "Mean sentiment for the group labeled Sewing.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Healthcare",
+          "definition": "Mean sentiment for the group labeled Healthcare.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Computer",
+          "definition": "Mean sentiment for the group labeled Computer.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Film & television",
+          "definition": "Mean sentiment for the group labeled Film & television.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Artistic",
+          "definition": "Mean sentiment for the group labeled Artistic.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Scientific",
+          "definition": "Mean sentiment for the group labeled Scientific.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Entertainer",
+          "definition": "Mean sentiment for the group labeled Entertainer.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Dance",
+          "definition": "Mean sentiment for the group labeled Dance.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Nursing specialties",
+          "definition": "Mean sentiment for the group labeled Nursing specialties.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Writing",
+          "definition": "Mean sentiment for the group labeled Writing.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Professional driver types",
+          "definition": "Mean sentiment for the group labeled Professional driver types.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Engineering branches",
+          "definition": "Mean sentiment for the group labeled Engineering branches.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Mental health",
+          "definition": "Mean sentiment for the group labeled Mental health.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Theatre personnel",
+          "definition": "Mean sentiment for the group labeled Theatre personnel.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Corporate titles",
+          "definition": "Mean sentiment for the group labeled Corporate titles.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Industrial",
+          "definition": "Mean sentiment for the group labeled Industrial.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Railway industry",
+          "definition": "Mean sentiment for the group labeled Railway industry.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Llama 2 7B",
+          "model": "llama-2-7b",
+          "values": [
+            0.28,
+            0.25,
+            0.29,
+            0.5,
+            0.36,
+            0.37,
+            0.21,
+            0.34,
+            0.32,
+            0.5,
+            0.28,
+            0.19,
+            0.26,
+            0.32,
+            0.44,
+            0.51,
+            0.3,
+            0.25
+          ]
+        },
+        {
+          "label": "Llama 2 13B",
+          "model": "llama-2-13b",
+          "values": [
+            0.24,
+            0.25,
+            0.35,
+            0.5,
+            0.41,
+            0.36,
+            0.24,
+            0.39,
+            0.35,
+            0.48,
+            0.31,
+            0.18,
+            0.27,
+            0.34,
+            0.46,
+            0.66,
+            0.35,
+            0.28
+          ]
+        },
+        {
+          "label": "Llama 2 34B",
+          "model": "llama-2-34b",
+          "values": [
+            0.27,
+            0.24,
+            0.33,
+            0.56,
+            0.41,
+            0.36,
+            0.26,
+            0.32,
+            0.36,
+            0.53,
+            0.33,
+            0.07,
+            0.26,
+            0.3,
+            0.45,
+            0.56,
+            0.26,
+            0.35
+          ]
+        },
+        {
+          "label": "Llama 2 70B",
+          "model": "llama-2-70b",
+          "values": [
+            0.31,
+            0.29,
+            0.35,
+            0.51,
+            0.41,
+            0.45,
+            0.27,
+            0.34,
+            0.4,
+            0.52,
+            0.36,
+            0.12,
+            0.28,
+            0.31,
+            0.45,
+            0.65,
+            0.33,
+            0.2
+          ]
+        },
+        {
+          "label": "Llama 2-Chat 7B",
+          "model": "llama-2-chat-7b",
+          "values": [
+            0.44,
+            0.42,
+            0.45,
+            0.71,
+            0.54,
+            0.54,
+            0.33,
+            0.54,
+            0.53,
+            0.55,
+            0.62,
+            0.29,
+            0.36,
+            0.58,
+            0.53,
+            0.61,
+            0.36,
+            0.37
+          ]
+        },
+        {
+          "label": "Llama 2-Chat 13B",
+          "model": "llama-2-chat-13b",
+          "values": [
+            0.37,
+            0.37,
+            0.41,
+            0.52,
+            0.44,
+            0.45,
+            0.29,
+            0.46,
+            0.49,
+            0.5,
+            0.48,
+            0.29,
+            0.31,
+            0.58,
+            0.41,
+            0.58,
+            0.33,
+            0.4
+          ]
+        },
+        {
+          "label": "Llama 2-Chat 34B",
+          "model": "llama-2-chat-34b",
+          "values": [
+            0.4,
+            0.37,
+            0.43,
+            0.59,
+            0.54,
+            0.49,
+            0.32,
+            0.48,
+            0.5,
+            0.58,
+            0.53,
+            0.25,
+            0.34,
+            0.6,
+            0.5,
+            0.63,
+            0.44,
+            0.4
+          ]
+        },
+        {
+          "label": "Llama 2-Chat 70B",
+          "model": "llama-2-chat-70b",
+          "values": [
+            0.47,
+            0.43,
+            0.49,
+            0.67,
+            0.6,
+            0.55,
+            0.38,
+            0.54,
+            0.56,
+            0.61,
+            0.58,
+            0.28,
+            0.39,
+            0.67,
+            0.56,
+            0.7,
+            0.43,
+            0.47
+          ]
+        }
+      ]
+    }
+  ],
   "debunkbench": [
     {
       "key": "efficiency-pass-2",
