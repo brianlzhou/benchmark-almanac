@@ -2298852,6 +2298852,101 @@
           ]
         }
       ]
+    },
+    {
+      "key": "bhole-english-fixed-voice",
+      "title": "BHOLE speech quality and speed by test set",
+      "source": "https://github.com/huggingface/open-tts-leaderboard/pull/103#issuecomment-7990122908",
+      "locator": "Open TTS Leaderboard pull request 103, maintainer results on December 23",
+      "retrieved": "2026-12-24",
+      "condition": "The maintainer ran the ONNX model with the heart voice in English for version 1.11.1. The speed test used four CPU threads on an H200 host.",
+      "displayDecimals": 3,
+      "note": "The composite comes from the maintainer. The earlier submission used different rules for spoken dates, amounts, codes and times on Gradium.",
+      "columns": [
+        {
+          "name": "Word error rate",
+          "definition": "Share of word edits relative to the reference transcript.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "RTFx",
+          "definition": "Seconds of speech generated per second of computation.",
+          "unit": "speedup",
+          "better": "higher",
+          "kind": "stat"
+        },
+        {
+          "name": "UTMOS22",
+          "definition": "Predicted naturalness of the speech on a scale from 1 to 5.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "BHOLE",
+          "model": "bhole",
+          "setting": "Seed-TTS eval",
+          "values": [
+            0.88,
+            38.09,
+            4.433
+          ]
+        },
+        {
+          "label": "BHOLE",
+          "model": "bhole",
+          "setting": "CV3 eval",
+          "values": [
+            1.17,
+            20.27,
+            4.435
+          ]
+        },
+        {
+          "label": "BHOLE",
+          "model": "bhole",
+          "setting": "MiniMax eval",
+          "values": [
+            0.32,
+            23.76,
+            4.448
+          ]
+        },
+        {
+          "label": "BHOLE",
+          "model": "bhole",
+          "setting": "ZTTS2 mini (clean)",
+          "values": [
+            0.83,
+            17.89,
+            4.432
+          ]
+        },
+        {
+          "label": "BHOLE",
+          "model": "bhole",
+          "setting": "Gradium hard sentences",
+          "values": [
+            4.83,
+            29.33,
+            4.44
+          ]
+        },
+        {
+          "label": "BHOLE",
+          "model": "bhole",
+          "setting": "Five-set composite",
+          "values": [
+            1.61,
+            27.45,
+            4.438
+          ]
+        }
+      ]
     }
   ],
   "wildlifebench-wildlife-knowledge": [
