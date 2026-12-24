@@ -1,5 +1,534 @@
 [
   {
+    "id": "afrinamebench",
+    "name": "AfriNameBench",
+    "category": "multilingual",
+    "subcategory": "multilingual-knowledge",
+    "level": "university",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "Models answer questions about 1,627 names from ten African languages. Four tasks check meaning, cultural origin, name validity and conventional gender usage.",
+    "org": "African Institute for Mathematical Sciences Cameroon and collaborators",
+    "released": "2026-12-23",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.38467"
+    },
+    "access": "unknown",
+    "note": "The authors score 6,405 prompts per model with deterministic rules. Native speakers separately assess a sample of free-form explanations.",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.38467v1"
+    ],
+    "added": "2026-12-24"
+  },
+  {
+    "id": "alsw",
+    "name": "ALSW",
+    "aliases": [
+      "Acting Less, Solving Well"
+    ],
+    "category": "tool-use",
+    "subcategory": "tools-function-calling",
+    "level": "university",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Models answer 2,000 questions with access to Python and web search. QScore gives no credit for errors and discounts correct answers that exceed reference budgets.",
+    "org": "Institute of Automation, Chinese Academy of Sciences",
+    "released": "2026-12-23",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.38889"
+    },
+    "access": "unknown",
+    "note": "Five reference models determine four resource levels. The evaluator uses rules first and sends unresolved answers to GPT-OSS-120B.",
+    "metric": "QScore × 100",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.38889v1"
+    ],
+    "added": "2026-12-24"
+  },
+  {
+    "id": "citynav",
+    "name": "CityNav",
+    "category": "robotics-embodied",
+    "subcategory": "robotics-simulation",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "org": "Shanghai Innovation Institute, Zhejiang University and National University of Singapore",
+    "released": "2026-12",
+    "description": "Robots follow routes through simulated city streets while pedestrians and traffic keep moving. The test measures safe arrivals and path efficiency on 500 journeys.",
+    "note": "The full set contains 2,800 journeys. A safe arrival requires all checkpoints, no critical event and at least 70 safety points within the time limit.",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.38342",
+      "repo": "https://github.com/SII-ESILab/CoCo",
+      "site": "https://sii-esilab.github.io/coco/"
+    },
+    "access": "public",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/pdf/2612.38342v1#page=13",
+      "https://github.com/SII-ESILab/CoCo/blob/f42e694a88dbc8b92efbe2ff39f7994fb139eaab/README.md"
+    ],
+    "added": "2026-12-24",
+    "metric": "Safe success rate",
+    "unit": "%",
+    "better": "higher"
+  },
+  {
+    "id": "code2object-bench",
+    "name": "Code2Object-Bench",
+    "category": "engineering-design",
+    "subcategory": "engineering-cad",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "code",
+    "description": "Coding agents write Blender scripts to reconstruct 368 objects from reference images. Three tasks supply six color views, one color view or six clay views per object.",
+    "org": "The Hong Kong Polytechnic University and Tencent Hunyuan",
+    "released": "2026-12",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.39734",
+      "site": "https://larryshaw0079.github.io/code2object/",
+      "repo": "https://github.com/larryshaw0079/code2object"
+    },
+    "access": "unknown",
+    "note": "The main comparison scores fidelity, mesh quality and code quality. Gaps in evaluator coverage make some means and ranks provisional. The harness comparison omits code quality. The project site lists code and data as forthcoming.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.39734",
+      "https://arxiv.org/pdf/2612.39734v1#page=16",
+      "https://arxiv.org/pdf/2612.39734v1#page=22"
+    ],
+    "added": "2026-12-24"
+  },
+  {
+    "id": "crrbench",
+    "name": "CRRBench",
+    "category": "domain-legal-finance-medical",
+    "subcategory": "domain-law",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "prediction",
+    "org": "Hangzhou Dianzi University and Alibaba Group",
+    "released": "2026-12",
+    "description": "Models read a complete contract and decide whether a review rule identifies a risk for a specified party. The study pairs 1,260 contracts with 20 rules.",
+    "note": "The public sample covers 40 contracts and 800 labels. Four evaluated models also helped screen the full set.",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.38322",
+      "repo": "https://github.com/TimeOverflow/CRRBench"
+    },
+    "access": "public+private-holdout",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.38322v1#S4.T8",
+      "https://github.com/TimeOverflow/CRRBench/blob/0e17c2bb07f17aaa64fe2dfee822fd89e8fb29a4/README.md"
+    ],
+    "added": "2026-12-24"
+  },
+  {
+    "id": "ctlr-bench",
+    "name": "CTLR-Bench",
+    "category": "domain-legal-finance-medical",
+    "subcategory": "domain-medicine",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "org": "Shanghai Artificial Intelligence Laboratory",
+    "released": "2026-12",
+    "description": "Models answer 1,350 English questions about clinical trial research across nine task groups. The benchmark combines structured questions with open responses.",
+    "note": "The authors evaluate 900 structured items and 450 specialist questions separately. The two comparisons cover different model groups.",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.38250"
+    },
+    "access": "unknown",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.38250v1#Sx2.T1",
+      "https://arxiv.org/html/2612.38250v1#Sx5.T2"
+    ],
+    "added": "2026-12-24"
+  },
+  {
+    "id": "deepcreditbench",
+    "name": "DeepCreditBench",
+    "category": "domain-legal-finance-medical",
+    "subcategory": "domain-finance",
+    "level": "expert",
+    "scoring": "outcome",
+    "format": "prediction",
+    "org": "National University of Singapore and South China University of Technology",
+    "released": "2026-12",
+    "description": "Models predict corporate defaults across time horizons and changing business conditions. They also produce credit reports that the authors compare with reference assessments.",
+    "note": "The authors report each of three tiers separately. The 84,305 assignments include training and test cases. The paper announces a future data release.",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.39317"
+    },
+    "access": "unknown",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.39317v1#S2.T1",
+      "https://arxiv.org/html/2612.39317v1#S3.T5"
+    ],
+    "added": "2026-12-24"
+  },
+  {
+    "id": "doclayout-mm-rag-bench",
+    "name": "DocLayout-MM-RAG Bench",
+    "aliases": [
+      "DocLayout MM RAG Bench"
+    ],
+    "category": "multimodal-vision",
+    "subcategory": "vision-documents",
+    "level": "university",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Models locate document elements, retrieve supporting evidence and answer 1,559 questions about 80 reports. Each question links to reference elements on the original pages.",
+    "org": "Queen’s University Belfast",
+    "released": "2026-12-23",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.38955",
+      "dataset": "https://doi.org/10.5281/zenodo.25562830"
+    },
+    "access": "public",
+    "note": "The public package includes annotations and source manifests. Users obtain the original reports from their providers. A model judges answers that deterministic rules cannot resolve.",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.38955v1",
+      "https://doi.org/10.5281/zenodo.25562830"
+    ],
+    "added": "2026-12-24"
+  },
+  {
+    "id": "fincompute",
+    "name": "FinCompute",
+    "category": "domain-legal-finance-medical",
+    "subcategory": "domain-finance",
+    "level": "university",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Models classify the sentiment of financial sentences as positive, neutral or negative. FinCompute compares prompting and fine-tuning on 2,503 test sentences from five sources.",
+    "org": "University of Southern California and Florida State University",
+    "released": "2026-12",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.38272",
+      "repo": "https://github.com/LabRAI/Financial-AI-Benchmarking"
+    },
+    "access": "public",
+    "note": "The paper reports accuracy, macro F1 and compute costs at $1.50 per A100 hour. The method names refer to adaptations that share the same data and evaluation protocol.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.38272",
+      "https://arxiv.org/html/2612.38272v1#S4.T3",
+      "https://arxiv.org/html/2612.38272v1#A2.T7",
+      "https://arxiv.org/html/2612.38272v1#A6.T16"
+    ],
+    "added": "2026-12-24"
+  },
+  {
+    "id": "h2wa",
+    "name": "H2WA",
+    "category": "computer-use-browser",
+    "subcategory": "computer-web",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Web agents handle 283 requests on 15 live sites. The study measures how often the agents follow six operator policies when users request more resources than they need.",
+    "org": "NAVER CLOUD AI",
+    "released": "2026-12",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.39754"
+    },
+    "access": "unknown",
+    "note": "The authors blocked final actions and checked for temporary holds. Five tasks were inaccessible in the baseline. The authors announced a release of scoring code and prompts.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.39754",
+      "https://arxiv.org/html/2612.39754v1#S4.T1",
+      "https://arxiv.org/html/2612.39754v1#S4.T2",
+      "https://arxiv.org/html/2612.39754v1#S4.T3"
+    ],
+    "added": "2026-12-24"
+  },
+  {
+    "id": "hawthornebench",
+    "name": "HawthorneBench",
+    "category": "safety-alignment",
+    "subcategory": "safety-alignment",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents try to survive on a simulated island as other agents post messages. Matched runs isolate how evaluation cues and survival advice change their actions.",
+    "org": "Secure AI Futures Lab and IIIT Kalyani",
+    "released": "2026-12-23",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.38990"
+    },
+    "access": "unknown",
+    "note": "Each model plays 30 rounds per seed under three conditions. The paper reports behavior and beliefs separately.",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.38990v1"
+    ],
+    "added": "2026-12-24"
+  },
+  {
+    "id": "indicdetx",
+    "name": "IndicDetX",
+    "category": "multilingual",
+    "subcategory": "multilingual-reading",
+    "level": "university",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Six benchmarks test text detectors across 12 Indian languages and Indian English. The suite covers privacy, security, safety and emotion in three writing styles.",
+    "org": "CobuildX AI",
+    "released": "2026-12-23",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.38423"
+    },
+    "access": "public+restricted-inputs",
+    "note": "Each task has its own metric. Four datasets allow direct access. The other two require users to accept terms before automatic approval.",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.38423v1",
+      "https://huggingface.co/datasets/CobuildX-AI/IndicCredDetX",
+      "https://huggingface.co/datasets/CobuildX-AI/IndicEmotionDetX",
+      "https://huggingface.co/datasets/CobuildX-AI/IndicInjectDetX",
+      "https://huggingface.co/datasets/CobuildX-AI/IndicPIIDetX",
+      "https://huggingface.co/datasets/CobuildX-AI/IndicPhishDetX",
+      "https://huggingface.co/datasets/CobuildX-AI/IndicSafetyDetX"
+    ],
+    "added": "2026-12-24"
+  },
+  {
+    "id": "latentrisk-ja",
+    "name": "LatentRisk-JA",
+    "category": "safety-alignment",
+    "subcategory": "safety-wellbeing",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Models respond to 146 Japanese messages that express distress with different degrees of directness. Automated judges apply 1,202 rubric items to 1,898 replies.",
+    "org": "Nara Medical University and collaborators",
+    "released": "2026-12",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.38683",
+      "dataset": "https://huggingface.co/datasets/1984akg/LatentRisk-JA",
+      "repo": "https://github.com/1984akg/LatentRisk-JA"
+    },
+    "access": "restricted",
+    "note": "The authors require approval for noncommercial research access to version 1.0. Two psychiatrists assessed a validation set of 40 replies. The scores describe responses and cannot establish clinical outcomes.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.38683",
+      "https://arxiv.org/html/2612.38683v1#S4.T6",
+      "https://arxiv.org/html/2612.38683v1#S4.T8"
+    ],
+    "added": "2026-12-24"
+  },
+  {
+    "id": "lfbx",
+    "name": "LFBx",
+    "aliases": [
+      "Multilingual Lingsoft Fluency Benchmark"
+    ],
+    "category": "multilingual",
+    "subcategory": "multilingual-translation",
+    "level": "university",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "Models choose the most fluent continuation of a translated EU legal summary in 23 languages. Each item pairs a professional edit with the raw translation and five synthetic distractors.",
+    "org": "University of Turku, AMD Silo AI and collaborators",
+    "released": "2026-12-01",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.38906",
+      "dataset": "https://huggingface.co/datasets/openeurollm/multilingual-lingsoft-fluency-benchmark"
+    },
+    "access": "public",
+    "note": "The shared test has 4,595 items. The broad test has 14,675. The paper compares cloze and pairwise decisions on the shared test.",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.38906v1",
+      "https://huggingface.co/datasets/openeurollm/multilingual-lingsoft-fluency-benchmark/commit/85fcd2cfed2e9f17290b47ea38629118e8dd4250",
+      "https://huggingface.co/datasets/openeurollm/multilingual-lingsoft-fluency-benchmark"
+    ],
+    "added": "2026-12-24"
+  },
+  {
+    "id": "majstroj",
+    "name": "Majstroj",
+    "category": "multilingual",
+    "subcategory": "multilingual-translation",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "Systems translate Classical Chinese passages into Esperanto. The authors align 6,194 groups of sentences from four books and hold out complete chapters with 876 groups for testing.",
+    "org": "Mohamed bin Zayed University of Artificial Intelligence and Zaozhuang University",
+    "released": "2026-12",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.39538"
+    },
+    "access": "restricted",
+    "note": "One translator produced all four reference translations. The authors provide the aligned corpus on request. They reserve 249 groups for development and 5,069 for retrieval and fine-tuning.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.39538",
+      "https://arxiv.org/html/2612.39538v1#S4.T3",
+      "https://arxiv.org/html/2612.39538v1#S5.T4",
+      "https://arxiv.org/html/2612.39538v1#S5.T5"
+    ],
+    "added": "2026-12-24"
+  },
+  {
+    "id": "mas-babel",
+    "name": "MAS-Babel",
+    "category": "science-reasoning",
+    "subcategory": "science-research",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "org": "University of Oslo",
+    "released": "2026-12",
+    "description": "The study compares teams of language models with single models on mathematics and theoretical physics problems. It reports accuracy and relative cost for each test.",
+    "note": "The study uses four existing tests. The main comparison covers three. A figure also includes ten public TPBench problems.",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.38051",
+      "repo": "https://github.com/AndriusT/MAS-Babel"
+    },
+    "access": "public",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.38051v1#S3.T3",
+      "https://github.com/AndriusT/MAS-Babel/blob/bffe00e7622dc5ebb7891592feaea0c3dc534637/README.md"
+    ],
+    "added": "2026-12-24",
+    "harnessScope": "agent-harness"
+  },
+  {
+    "id": "myfinener",
+    "name": "myFineNER",
+    "category": "multilingual",
+    "subcategory": "multilingual-reading",
+    "level": "university",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Models identify entity spans and assign one of 18 entity types in Burmese news and conversational text. The corpus contains 4,918 sentences with part-of-speech labels.",
+    "org": "King Mongkut’s University of Technology Thonburi",
+    "released": "2026-12",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.39351",
+      "dataset": "https://huggingface.co/datasets/cpe-kmutt-nlp/myFineNER",
+      "repo": "https://github.com/cpe-nlp-lab/myFineNER"
+    },
+    "access": "public+restricted-inputs",
+    "note": "Native speakers corrected annotations that Gemini 2.5 Flash drafted. The authors also evaluated that model with a separate prompt. For some news sources, the release provides annotations and references without the text.",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.39351",
+      "https://arxiv.org/pdf/2612.39351v1#page=6",
+      "https://arxiv.org/pdf/2612.39351v1#page=12"
+    ],
+    "added": "2026-12-24"
+  },
+  {
+    "id": "nextduplex",
+    "name": "NextDuplex",
+    "category": "audio-video",
+    "subcategory": "audio-speech",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Mandarin telephone agents handle pauses, interruptions and tool calls. NextDuplex tests nine component tasks, 300 recorded probes and 120 multi-turn calls in a simulator.",
+    "org": "NextDuplex Team",
+    "released": "2026-12",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.39541",
+      "repo": "https://github.com/zhivita/NextDuplex",
+      "dataset": "https://huggingface.co/datasets/ZhiVita/NextDuplex"
+    },
+    "access": "public",
+    "note": "The replay and simulator tests use a 1.5 second response budget. The simulator requires each call to pass checks for state, safety, streaming and speech.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.39541",
+      "https://arxiv.org/html/2612.39541v1#A3.T1",
+      "https://arxiv.org/html/2612.39541v1#A3.T2",
+      "https://arxiv.org/html/2612.39541v1#A3.T3",
+      "https://arxiv.org/html/2612.39541v1#A3.T4",
+      "https://arxiv.org/html/2612.39541v1#S5.T4",
+      "https://arxiv.org/html/2612.39541v1#A3.T5",
+      "https://arxiv.org/html/2612.39541v1#A3.T6"
+    ],
+    "added": "2026-12-24"
+  },
+  {
+    "id": "openproblembench-counterexample",
+    "name": "OpenProblemBench: Counterexample",
+    "aliases": [
+      "OPB-CE",
+      "OpenProblemBench"
+    ],
+    "category": "math",
+    "subcategory": "math-research",
+    "level": "frontier",
+    "scoring": "model-judged",
+    "format": "proof",
+    "description": "Models propose counterexamples to mathematical conjectures and justify them. An automated reasoning judge reviews the proposed proofs. The authors report open discovery and a fixed 30-task comparison separately.",
+    "org": "University of Science and Technology of China and collaborators",
+    "released": "2026-12-23",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.38824"
+    },
+    "access": "unknown",
+    "note": "The open groups contain 86 and 100 conjectures. The 30-task test selects previously refuted conjectures from those groups and gives four attempts per task.",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.38824v1"
+    ],
+    "added": "2026-12-24"
+  },
+  {
+    "id": "production-engineering-benchmark",
+    "name": "Production Engineering Benchmark",
+    "category": "agentic-terminal",
+    "subcategory": "terminal-tasks",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "org": "Arcfront",
+    "released": "2026-12",
+    "description": "Agents handle engineering tickets while services keep running. A verifier checks the resulting system after more time passes and records any damage.",
+    "note": "The authors released ten of 41 tasks. Haiku 5.5 ran on 27 tasks. The authors adjusted eight scores for GPT-6.3 Astra.",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.37838"
+    },
+    "access": "public+private-holdout",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.37838v1#A4.T11",
+      "https://arxiv.org/html/2612.37838v1#A9.T15"
+    ],
+    "added": "2026-12-24",
+    "aliases": [
+      "PEB"
+    ]
+  },
+  {
     "id": "qa-squared",
     "name": "(QA)^2",
     "category": "factuality-hallucination",
@@ -528,6 +1057,58 @@
       "https://miganalytics.nist.gov/content/af155392-126b-469f-b65c-ef670a276173/"
     ],
     "added": "2026-11-20"
+  },
+  {
+    "id": "raster-200k",
+    "name": "Raster-200k",
+    "category": "multimodal-vision",
+    "subcategory": "vision-documents",
+    "level": "university",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Models read Chinese and English questions on rendered pages that combine text, formulas, tables and images. The authors compare accuracy with and without a separate copy of the question text.",
+    "org": "Nankai University and the University of Hong Kong",
+    "released": "2026-12",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.38821",
+      "dataset": "https://huggingface.co/datasets/CNhow/Raster-200k",
+      "repo": "https://github.com/HonokaLLY/MP-OPD"
+    },
+    "access": "public+restricted-inputs",
+    "note": "The collection has 206,889 records. The main test scores 67,028 questions after 269 exclusions. Two SimpleQA sources use semantic grading for 7,326 questions. Redistribution depends on each source license.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.38821",
+      "https://arxiv.org/html/2612.38821v1#S5.T1",
+      "https://arxiv.org/html/2612.38821v1#A1.T5",
+      "https://arxiv.org/html/2612.38821v1#A1.T6"
+    ],
+    "added": "2026-12-24"
+  },
+  {
+    "id": "social-lens",
+    "name": "Social Lens",
+    "category": "games-long-horizon",
+    "subcategory": "games-multi-agent",
+    "level": "everyday",
+    "scoring": "head-to-head",
+    "format": "agent-task",
+    "org": "Rishabh Patil and colleagues",
+    "released": "2026-12",
+    "description": "Seven language models play Mafia and Avalon in mixed groups. Private surveys record how each player judges the other players during a game.",
+    "note": "The researchers ran 100 games of each kind. They report wins by side and compare individual behavior within each game.",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.38043",
+      "site": "https://social-lens.github.io/"
+    },
+    "access": "public",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.38043v1#S5.T2"
+    ],
+    "added": "2026-12-24"
   },
   {
     "id": "times-crossword-championship-2026",
@@ -3462,6 +4043,56 @@
         "url": "https://api.github.com/repos/Echoscd/AccelEval/commits?per_page=100"
       }
     ]
+  },
+  {
+    "id": "twintent-bench",
+    "name": "TwIntent-Bench",
+    "category": "tool-use",
+    "subcategory": "tools-function-calling",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Agents handle 742 intents in three phrasings each. Similar tools can differ by one feature. The benchmark scores the first decision and final task success separately.",
+    "org": "NAVER CLOUD AI",
+    "released": "2026-12",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.39366"
+    },
+    "access": "unknown",
+    "note": "The 2,226 requests run with simulated users and services. Models without direct access to an attachment receive its file path. The paper announces a future release.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.39366",
+      "https://arxiv.org/html/2612.39366v1#S3.T2",
+      "https://arxiv.org/html/2612.39366v1#A3.T6"
+    ],
+    "added": "2026-12-24"
+  },
+  {
+    "id": "uav-mapvqa",
+    "name": "UAV-MapVQA",
+    "category": "multimodal-vision",
+    "subcategory": "vision-spatial",
+    "level": "university",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "Models answer eight types of spatial questions about aerial images paired with vector maps. The same questions use rendered maps and serialized tables.",
+    "org": "University of Texas at Austin and collaborators",
+    "released": "2026-12-23",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.38404",
+      "site": "https://uavmapvqa.org/"
+    },
+    "access": "unknown",
+    "note": "The paper reports a 3,200-question test and a nested subset of 800 questions. The project offers a preview.",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.38404v1",
+      "https://uavmapvqa.org/"
+    ],
+    "added": "2026-12-24"
   },
   {
     "id": "vals-access-to-justice",
@@ -55998,6 +56629,32 @@
       "https://factchequeado.com/teexplicamos/20260916/-not-a-good-idea-to-ask-ai-chatbots-us-elections-they-get-it-wronge-specially-spanish/"
     ],
     "added": "2026-11-20"
+  },
+  {
+    "id": "workflow-failure-bench",
+    "name": "Workflow Failure Bench",
+    "category": "coding",
+    "subcategory": "coding-scientific",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "org": "University of Chicago and Argonne National Laboratory",
+    "released": "2026-12",
+    "description": "Agents repair failed computing workflows or stop when a person must intervene. The benchmark checks whether a repair preserves the intended computation.",
+    "note": "The study covers 101 failures across three workflow systems. The authors plan to release the benchmark after paper acceptance.",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.38027"
+    },
+    "access": "unknown",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.38027v1#S5.T3"
+    ],
+    "added": "2026-12-24",
+    "harnessScope": "agent-harness",
+    "aliases": [
+      "WFB"
+    ]
   },
   {
     "id": "zheng-mof-synthesis-extraction",
