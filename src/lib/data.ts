@@ -342,7 +342,7 @@ export function entryLabel(s: Pick<Score, 'model' | 'name' | 'system' | 'info'>)
  * Entries on official leaderboards that are not in data/models.json, under the board's own name. Pages show them
  * on their benchmark's board. They never count toward leaders, reigns or lab credit.
  */
-const { ranked: unlistedScores, parts: namedParts } = eligibleRuns((lb.others ?? []).map(([benchmark, name, setting, harness, value, date, cost, tokens, metrics, rowInfo]) => {
+const { ranked: unlistedScores, parts: namedParts, historical: historicalScores = [] } = eligibleRuns((lb.others ?? []).map(([benchmark, name, setting, harness, value, date, cost, tokens, metrics, rowInfo]) => {
   const info = withInterval(value, metrics, rowInfo);
   const board = lb.boards[benchmark];
   const system = dedicatedHarnessSystem(benchById.get(benchmark), harness, [name], board?.showUnlistedHarness);
@@ -366,7 +366,7 @@ const { ranked: unlistedScores, parts: namedParts } = eligibleRuns((lb.others ??
     source: 'leaderboard' as const,
   };
 }));
-export { unlistedScores };
+export { unlistedScores, historicalScores };
 
 /** Runs that can appear only in the separate measure comparisons. */
 export const partOnlyScores = [...trackedParts, ...namedParts];

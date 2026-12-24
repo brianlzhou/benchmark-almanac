@@ -14,8 +14,15 @@ export function voidHeadline(benchmark: string, verified?: boolean, metrics?: Sc
     openTtsCoverage(benchmark, metrics)?.complete === false;
 }
 
+// The KoASRBench reader rejects any reappearance of this unlisted release.
+// Use its stored identity to keep the original tuple intact, including its null run date.
+function historicalKoAsr(benchmark: unknown, name: unknown, setting: unknown, harness: unknown) {
+  return benchmark === 'koasrbench' && name === 'Schift Voice' && setting == null && harness == null;
+}
+
 // Matched and unlisted tuples have the same metrics and provenance columns.
 export function voidStoredHeadline(row: readonly unknown[]) {
+  if (historicalKoAsr(row[0], row[1], row[2], row[3])) return true;
   const info = row[9] as Score['info'] | null;
   return voidHeadline(row[0] as string, info?.verified, row[8] as Score['metrics'] | null);
 }
@@ -41,8 +48,10 @@ export function openBookRun(s: Score | PartOnly): PartOnly | undefined {
 export function eligibleRuns(runs: Score[]) {
   const ranked: Score[] = [];
   const parts: PartOnly[] = [];
+  const historical: Score[] = [];
   for (const s of runs) {
-    if (!voidHeadline(s.benchmark, s.info?.verified, s.metrics)) ranked.push(s);
+    if (historicalKoAsr(s.benchmark, s.name, s.setting, s.harness)) historical.push(s);
+    else if (!voidHeadline(s.benchmark, s.info?.verified, s.metrics)) ranked.push(s);
     else if (openTtsLanguages(s.benchmark)) {
       const { value: reportedMean, ...observation } = s;
       parts.push({ ...observation, reportedMean });
@@ -51,7 +60,7 @@ export function eligibleRuns(runs: Score[]) {
       if (part) parts.push(part);
     }
   }
-  return { ranked, parts };
+  return historical.length ? { ranked, parts, historical } : { ranked, parts };
 }
 
 /** Shared positions in an already sorted comparison, e.g. 1, 1, 3. Compare unrounded values. */
