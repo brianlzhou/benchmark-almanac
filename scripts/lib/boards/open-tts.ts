@@ -10,7 +10,7 @@ export const OPEN_TTS_FEED = 'https://hf-audio-open-tts-leaderboard.hf.space/gra
 export const OPEN_TTS_CONFIG = 'https://hf-audio-open-tts-leaderboard.hf.space/config';
 export const OPEN_TTS_TERMS = 'Hugging Face allows crawling. The Space and source datasets retain their respective licenses.';
 
-const LANGUAGE_SPECS: readonly [flag: string, name: string, metric: 'WER' | 'CER', key: string][] = [
+export const LANGUAGE_SPECS: readonly [flag: string, name: string, metric: 'WER' | 'CER', key: string][] = [
   ['🇬🇧', 'English', 'WER', 'englishWer'],
   ['🇨🇳', 'Chinese', 'CER', 'chineseCer'],
   ['🇫🇷', 'French', 'WER', 'frenchWer'],
