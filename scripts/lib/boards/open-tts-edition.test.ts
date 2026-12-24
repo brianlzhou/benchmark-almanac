@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import test from 'node:test';
-import { LANGUAGE_SPECS } from './open-tts.ts';
-import { decodeGrid, editionTables, parseGrid, type Grid } from './open-tts-edition.ts';
+import { LANGUAGE_SPECS, OPEN_TTS_FEED, OPEN_TTS_URL } from './open-tts.ts';
+import { decodeGrid, editionTables, openTtsEdition, parseGrid, type Grid } from './open-tts-edition.ts';
 
 function fixture(all: boolean, clone: boolean): Grid {
   const headers = ['Rank', 'Model', ...(all ? ['Coverage'] : []), 'Average ER ⬇️', ...(all ? [] : ['Samples']),
@@ -75,4 +76,55 @@ test('Gradio NaN means missing, while strings and numeric zeros survive', () => 
   assert.deepEqual(decodeGrid(stream).data, [['NaN', null, 0]]);
   assert.throws(() => decodeGrid('event: error\ndata: null\n'), /incomplete/);
   assert.throws(() => decodeGrid('event: complete\ndata: [{}]\n'), /structure/);
+});
+
+test('dated tables use the right tests, version, links and independent keys', async (t) => {
+  function digest(clone: boolean) {
+    const all = parseGrid(fixture(true, clone), 'all', clone);
+    const en = parseGrid(fixture(false, clone), 'en', clone);
+    return createHash('sha256').update(JSON.stringify([all, en])).digest('hex');
+  }
+  const pins = { fixed: digest(false), cloning: digest(true) };
+  const event = 'a'.repeat(32);
+  const calls: unknown[][] = [];
+  let value: Grid;
+  t.mock.method(globalThis, 'fetch', async (address: string, options: RequestInit) => {
+    if (address === OPEN_TTS_FEED && options.method === 'POST') {
+      const { data } = JSON.parse(String(options.body));
+      calls.push(data);
+      value = fixture(data[4].length === 36, data[6]);
+      return Response.json({ event_id: event });
+    }
+    assert.equal(address, OPEN_TTS_FEED + '/' + event);
+    return new Response('event: complete\ndata: ' + JSON.stringify([{ value }]) + '\n');
+  });
+  const names = LANGUAGE_SPECS.map(([flag, name]) => flag + ' ' + name);
+  const tests = ['Seed-TTS', 'CV3-Eval', 'MiniMax', 'Neyshekar', 'ZTTS2-Mini-clean'];
+  const keys = new Set<string>();
+  for (const [minor, patch, date] of [
+    [8, '1.8.2', '03-12-2026'], [9, '1.9.2', '15-12-2026'],
+    [10, '1.10.1', '18-12-2026'], [11, '1.11.1', '23-12-2026'],
+  ] as const) {
+    const board = openTtsEdition(minor, pins);
+    const id = 'open-tts-leaderboard-1-' + minor;
+    assert.equal(board.benchmark, id);
+    assert.equal(board.url, OPEN_TTS_URL + '?version=' + patch);
+    const snapshot = await board.fetchWithTables!(() => undefined, '2026-12-24');
+    const selected = minor === 8 ? tests : [...tests, 'Gradium-hard'];
+    assert.deepEqual(calls.splice(0), [false, true].flatMap(clone => [names, names.slice(0, 1)].map(langs =>
+      [date, '', 35.3, 57, langs, selected, clone, [], 0, 'all'])));
+    assert.deepEqual(snapshot.rows.map(r => r.setting), ['Fixed voice', 'Voice cloning']);
+    const tables = snapshot.tables[id];
+    assert.equal(tables.length, 10);
+    for (const table of tables) {
+      assert.ok(!keys.has(table.key) && table.key.startsWith('open-tts-1' + minor + '-'));
+      keys.add(table.key);
+      assert.equal(table.source, board.url);
+      assert.ok(table.locator.includes('version ' + patch + ','));
+      if (table.key.includes('-english-')) assert.equal(table.condition.includes('Gradium'), minor !== 8);
+    }
+  }
+  // A change confined to the second mode must invalidate the entire read.
+  await assert.rejects(openTtsEdition(8, { ...pins, cloning: pins.fixed }).fetch(), /Review the Open TTS 1\.8\.2 results/);
+  await assert.rejects(openTtsEdition(11, { ...pins, fixed: pins.cloning }).fetch(), /Review the Open TTS 1\.11\.1 results/);
 });

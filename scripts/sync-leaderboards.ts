@@ -166,7 +166,7 @@ function resolverFor(board: Leaderboard): ReturnType<typeof makeResolver> {
       return id && released.has(id) ? { id } : null;
     };
   }
-  if (board.benchmark !== 'hf-speech-bench' && board.benchmark !== 'open-tts-leaderboard-1-11') return makeResolver(aliasesOf(board));
+  if (board.benchmark !== 'hf-speech-bench' && !/^open-tts-leaderboard-1-(?:8|9|10|11)$/.test(board.benchmark)) return makeResolver(aliasesOf(board));
   const repo = exact ?? exactModelResolver(models);
   return name => name.includes('/') ? repo(name) ?? null : null;
 }
