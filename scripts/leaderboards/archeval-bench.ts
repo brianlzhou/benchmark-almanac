@@ -3,15 +3,15 @@ import { jsonAt, nextFlight, tables, text } from '../lib/html.ts';
 import { fetchText } from '../lib/util.ts';
 
 // Harbor publishes numeric values alongside formatted cells. Cross-check both before accepting a snapshot.
-// The board holds the paper's 270 runs, so its rows are fixed; a new dataset revision must fail here and be reviewed.
-const PAGE = 'https://hub.harborframework.com/orgs/archeval/datasets/archeval-bench';
+// Revision 4 holds the paper's 270 runs. Harbor's default page now serves a different dataset revision.
+const PAGE = 'https://hub.harborframework.com/orgs/archeval/datasets/archeval-bench/4';
 const DATASET_SHA256 = '59d820608bc1e538b288f187b898526359c4bbbbf23d02adb85d4b5d63993f4d';
 const DETAILS = 'Details Tasks 15 Version 3.0.1 Revision 4 Published Dec 16, 2026 Visibility Public';
 const NOTE =
   'ArchEval evaluation results from 270 runs. Ranked by Beat-Improved, the share of runs beating the human-improved baseline on 12 tasks. Head-to-head measures win rate against the other agents on all 15 tasks. ± indicates the 95% interval in percentage points.';
 const HEAD = '#|Model|Harness|Beat-Improved|Head-to-head|Submitted';
 const BOARD_ID = 'f0675aae-f672-4ddc-ac1f-e04ed870aca3';
-const PREFIX = '/orgs/archeval/datasets/archeval-bench/latest/leaderboards/paper/entries/';
+const PREFIX = new URL(PAGE).pathname + '/leaderboards/paper/entries/';
 
 // The Harbor board identifies the paper runs. Join only those exact entries to
 // Table 5, https://arxiv.org/html/2612.21142v1#S5.T5. Each pair is a value and
@@ -84,7 +84,7 @@ export function parseHarbor(page: string): LeaderboardRow[] {
   requireField(visible.includes(DETAILS) && page.includes('title="' + DATASET_SHA256 + '"'), 'dataset changed');
   requireField(visible.includes(NOTE), 'method changed');
   const flight = nextFlight(page);
-  const marker = '{"org":"archeval","name":"archeval-bench","datasetRef":"latest","boards":';
+  const marker = '{"org":"archeval","name":"archeval-bench","datasetRef":"4","boards":';
   const start = flight.indexOf(marker);
   requireField(start >= 0 && flight.lastIndexOf(marker) === start, 'missing or ambiguous leaderboard');
   const view = jsonAt<View>(flight, start);
