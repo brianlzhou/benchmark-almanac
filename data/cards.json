@@ -67791,5 +67791,151 @@
         "as_written": "MMEB-V3, 24 VisDoc tasks"
       }
     ]
+  },
+  {
+    "id": "tencent-hy4-1-flash-2026-12-24",
+    "lab": "tencent",
+    "model": "tencent-hy4-1-flash",
+    "date": "2026-12-24",
+    "title": "Hy4.1 flash",
+    "url": "https://huggingface.co/tencent/Hy4.1-flash/blob/0db369642c550cab91645d0c4a6bc1739da2ac0c/README.md",
+    "tier": "mid",
+    "notes": "Tencent reports task success with WorkBuddy under Computer use.",
+    "results": [
+      {
+        "benchmark": "osworld-2-1",
+        "score": 74.9,
+        "unit": "%",
+        "as_written": "OSWorld 2.1 task success rate with WorkBuddy",
+        "harnessId": "workbuddy"
+      }
+    ]
+  },
+  {
+    "id": "meta-cowtracker2-2026-12-23",
+    "lab": "meta",
+    "model": "cowtracker2",
+    "date": "2026-12-23",
+    "title": "CoWTracker2",
+    "url": "https://huggingface.co/facebook/cowtracker2/blob/466dc512f52d47e603cdcd8963444b3fa4aca1f2/README.md",
+    "notes": "Meta reports Average Jaccard (AJ) in the first column of each result cell. The tracker uses first query mode.",
+    "results": [
+      {
+        "benchmark": "robotap",
+        "score": 74.1,
+        "unit": "%",
+        "as_written": "RoboTAP AJ, first query"
+      },
+      {
+        "benchmark": "tap-vid",
+        "score": 70.0,
+        "unit": "%",
+        "as_written": "DAVIS AJ, first query",
+        "measure": "davis-first-aj"
+      },
+      {
+        "benchmark": "tap-vid",
+        "score": 87.7,
+        "unit": "%",
+        "as_written": "RGB-Stacking AJ, first query",
+        "measure": "rgb-stacking-first-aj"
+      },
+      {
+        "benchmark": "tap-vid",
+        "score": 61.5,
+        "unit": "%",
+        "as_written": "Kinetics AJ, first query",
+        "measure": "kinetics-first-aj"
+      }
+    ]
+  },
+  {
+    "id": "shadow-line-stealth-tts-2026-12-17",
+    "lab": "shadow-line",
+    "model": "stealth-tts",
+    "date": "2026-12-17",
+    "title": "stealth-tts",
+    "url": "https://huggingface.co/shadow-line/stealth-tts/blob/789f112d2bd7d4c6394a5740e64b79d5c6775031/README.md",
+    "notes": "Shadowline AI ran the Open TTS Leaderboard scripts with one English voice. These figures come from its own evaluation.",
+    "results": [
+      {
+        "benchmark": "seed-tts-eval",
+        "score": 0.85,
+        "unit": "%",
+        "as_written": "Seed-TTS eval (en), word error rate",
+        "measure": "en-fixed-wer"
+      },
+      {
+        "benchmark": "cv3-eval",
+        "score": 1.21,
+        "unit": "%",
+        "as_written": "CV3 eval (en), word error rate",
+        "measure": "en-fixed-wer"
+      },
+      {
+        "benchmark": "minimax-tts-multilingual-test-set",
+        "score": 0.26,
+        "unit": "%",
+        "as_written": "MiniMax (en), word error rate",
+        "measure": "en-fixed-wer"
+      }
+    ]
+  },
+  {
+    "id": "bgub-pokka-1-0-2026-12-16",
+    "lab": "bgub",
+    "model": "pokka-1-0",
+    "date": "2026-12-16",
+    "title": "Pokka 1.0",
+    "url": "https://huggingface.co/bgub/pokka/blob/88acecd66091767e1bfb22066b92aaf16bdbf902/README.md",
+    "notes": "Ben Gubler reports results for pokka-q8 at launch. The MiniMax run hit the output limit on 4 of 700 shared clips and 7 of 1,050 total clips.",
+    "results": [
+      {
+        "benchmark": "seed-tts-eval",
+        "score": 1.4,
+        "unit": "%",
+        "as_written": "Seed-TTS-Eval EN WER, 200 speakers, pokka-q8",
+        "measure": "en-200-cloning-wer"
+      },
+      {
+        "benchmark": "minimax-tts-multilingual-test-set",
+        "score": 3.16,
+        "unit": "%",
+        "as_written": "MiniMax Shared-14 macro error, 700 clips, pokka-q8",
+        "measure": "shared-14-700-error"
+      },
+      {
+        "benchmark": "minimax-tts-multilingual-test-set",
+        "score": 4.19,
+        "unit": "%",
+        "as_written": "MiniMax All-21 macro error, 1,050 clips, pokka-q8",
+        "measure": "all-21-1050-error"
+      }
+    ]
+  },
+  {
+    "id": "bgub-pokka-mini-1-0-2026-12-16",
+    "lab": "bgub",
+    "model": "pokka-mini-1-0",
+    "date": "2026-12-16",
+    "title": "Pokka Mini 1.0",
+    "url": "https://huggingface.co/bgub/pokka/blob/88acecd66091767e1bfb22066b92aaf16bdbf902/README.md",
+    "notes": "Ben Gubler reports results for pokka-mini-q8 at launch. The MiniMax run hit the output limit on 0 of 700 shared clips.",
+    "results": [
+      {
+        "benchmark": "seed-tts-eval",
+        "score": 1.49,
+        "unit": "%",
+        "as_written": "Seed-TTS-Eval EN WER, 200 speakers, pokka-mini-q8",
+        "measure": "en-200-cloning-wer"
+      },
+      {
+        "benchmark": "minimax-tts-multilingual-test-set",
+        "score": 2.67,
+        "unit": "%",
+        "as_written": "MiniMax Shared-14 macro error, 700 clips, pokka-mini-q8",
+        "measure": "shared-14-700-error"
+      }
+    ]
   }
 ]
