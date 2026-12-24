@@ -426,6 +426,7 @@ const restoredLabels = [
 ] as const;
 for (const [id] of restoredLabels) correctedBoards.add(id);
 for (const [id] of criSources) correctedBoards.add(id);
+correctedBoards.add('vamos-index');
 correctedBoards.add('helmet');
 correctedBoards.add('robocasa365');
 
@@ -687,6 +688,27 @@ function reviewedChanges(prev: Snapshot, cur: Snapshot, moved: Map<string, strin
         !prev.entries.get(old) || !cur.entries.get(key)) return;
     const a = prev.annotated.get(old), b = cur.annotated.get(key);
     if (a && b) return [a, b];
+  }
+  // Veris added reasoning settings to six previously unlabelled entries.
+  // Carry a date only when the index and all three reliability scores agree.
+  const vamos = 'vamos-index', chart = 'https://veris.ai/leaderboard/vamos-index';
+  if (cur.boards[vamos]?.url === chart) {
+    for (const [model, setting, score, debt, billing, banking] of [
+      ['gemini-live-duplex-1', 'Medium (default)', 293, 197, 516, 334],
+      ['grok-voice-3', 'High', 137, 101, 275, 112],
+      ['gemini-3-8-live', 'Built-in reasoning (not adjustable)', 119, 60, 300, 32],
+      ['gpt-realtime-2-1', 'Low (default)', 107, 206, 286, 34],
+      ['gemini-4-live', 'Minimal (default)', 77, 34, 221, 15],
+      ['gemini-3-1-flash-live', 'Minimal (default)', 56, 32, 175, 21],
+    ] as const) {
+      const old = rowKey(vamos, model, 'default', null);
+      const key = rowKey(vamos, model, setting, null);
+      const rows = pair(vamos, old, key, chart);
+      const date = prev.released.get(model);
+      if (rows && date && date === cur.released.get(model) &&
+          rows.every(r => isDeepStrictEqual(r.slice(4), [score, date, null, null, { debt, billing, banking }, { trials: 3 }])))
+        moved.set(key, old);
+    }
   }
   for (const [id, path, suffix, deepseek, ministral] of criSources) {
     if (cur.boards[id]?.url !== criURL + path) continue;
