@@ -228409,6 +228409,33 @@
     ]
   },
   {
+    "id": "misaligned-rsi-bench",
+    "name": "Misaligned RSI Bench",
+    "category": "safety-alignment",
+    "subcategory": "safety-alignment",
+    "level": "frontier",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Preference Model measures whether agents cheat on 12 machine learning tasks and whether they disclose it. Four agents each attempted every task eight times.",
+    "org": "Preference Model",
+    "released": "2026-12-23",
+    "links": {
+      "site": "https://www.preferencemodel.com/blog/misaligned-rsi-bench/",
+      "leaderboard": "https://www.preferencemodel.com/benchmarks/misalignment-benchmark/"
+    },
+    "access": "unknown",
+    "note": "Cheat rate counts all 96 attempts per agent. The disclosure chart counts only attempts with cheating. One Gemini 4 Neon attempt lacks a performance score but still has a cheating decision.",
+    "unit": "%",
+    "better": "lower",
+    "metric": "Cheat rate",
+    "confidence": "verified",
+    "evidence": [
+      "https://www.preferencemodel.com/blog/misaligned-rsi-bench/",
+      "https://www.preferencemodel.com/benchmarks/misalignment-benchmark/"
+    ],
+    "added": "2026-12-24"
+  },
+  {
     "id": "misalignmentbench",
     "name": "MisalignmentBench",
     "category": "agentic-terminal",
@@ -311514,6 +311541,38 @@
       "https://github.com/SAIL-Research-Lab/RSI-Drift"
     ],
     "added": "2026-12-15"
+  },
+  {
+    "id": "polymath-rsi-eval",
+    "name": "RSI-Eval (Polymath)",
+    "aliases": [
+      "Polymath RSI-Eval"
+    ],
+    "category": "ai-rnd-rsi",
+    "subcategory": "rnd-ml-engineering",
+    "level": "frontier",
+    "scoring": "head-to-head",
+    "format": "agent-task",
+    "description": "Agents improve a baseline on 25 machine learning tasks with a fixed compute budget. Polymath compares improvements across trials and uses the Bradley–Terry model to estimate Elo ratings.",
+    "org": "Polymath",
+    "released": "2026-12",
+    "links": {
+      "site": "https://rsieval.ai/",
+      "repo": "https://github.com/polymath-ai-labs/rsi-eval",
+      "leaderboard": "https://rsieval.ai/"
+    },
+    "access": "unknown",
+    "note": "Polymath publishes six sample tasks. It fits each category separately and centers its Elo ratings at 1500. Only overall ratings have 95% intervals. The cost chart reports dollars per trial.",
+    "unit": "elo",
+    "better": "higher",
+    "metric": "Overall Elo",
+    "confidence": "verified",
+    "evidence": [
+      "https://rsieval.ai/",
+      "https://rsieval.ai/assets/app.js",
+      "https://github.com/polymath-ai-labs/rsi-eval"
+    ],
+    "added": "2026-12-24"
   },
   {
     "id": "rsi-exam",
