@@ -14,10 +14,10 @@ const old = fixture(67);
 const newer = fixture(69);
 const base = 'https://raw.githubusercontent.com/run-llama/ParseBench/';
 const pin = base + 'abddf6d9efc22fd5cfcf6921e88a4f462549707f/leaderboard-v2.csv';
-const reviewed = base + '09780b9130c55c89f9973491929803cdf09fee96/leaderboard-v2.csv';
+const reviewed = base + '422fa8a74c25b32d6e207d4e7661c60df4bb7921/leaderboard-v2.csv';
 const current = base + 'main/leaderboard-v2.csv';
 
-test('ParseBench 2 keeps the 67 earlier scores and checks for changes to the 69 rescored results', async t => {
+test('ParseBench 2 keeps the 67 earlier scores and checks the 69 December 23 results', async t => {
   const requests: string[] = [];
   const files: Record<string, string> = { [pin]: old, [reviewed]: newer, [current]: newer };
   t.mock.method(globalThis, 'fetch', async (url: string) => {

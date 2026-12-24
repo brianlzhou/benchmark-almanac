@@ -30,7 +30,7 @@ test('DeskEval rejects changed task scope, missing or repeated systems and execu
     ['MODELS', 'MODELS = []; const MODELS']]) assert.throws(() => slidesRows(asset.replace(from, to), 12), /DeskEval/);
 });
 
-const systems = ['GPT-6.3 Astra', 'Fable 5.2', 'Opus 5.5', 'Gemini 4 Neon', 'DeepSeek V4.1 Flash 1214',
+const systems = ['Opus 5.6', 'GPT-6.3 Astra', 'Fable 5.2', 'Opus 5.5', 'Gemini 4 Neon', 'DeepSeek V4.1 Flash 1214',
   'Kimi K3.1 Pro', 'Qwen 4 Max', 'Muse Wonder 1.0', 'Grok 4.7', 'GLM-5.4'];
 function table(full: boolean) {
   return '<table aria-label="Elo rankings' + (full ? ' with average inference cost and build time per project' : '') +
@@ -43,7 +43,10 @@ const html = table(false) + '<section id="results" aria-label="Frontier3D report
 
 test('Million preserves signed offsets and checks both views before adding project statistics', () => {
   const rows = millionRows(html);
-  assert.equal(rows.length, 10);
+  assert.equal(rows.length, 11);
+  assert.equal(rows[0].model, 'Opus 5.6');
+  assert.throws(() => millionRows(html.replaceAll('Opus 5.6', 'Opus 5.7')), /Frontier3D/);
+  assert.throws(() => millionRows(html.replaceAll('Opus 5.6', 'Opus 5.5')), /Frontier3D/);
   const [r] = rows;
   assert.deepEqual([r.score, r.low, r.high, r.cost], [1531, 1399, 1769, 12.63]);
   assert.deepEqual(r.metrics, { ci95_upper_offset: 238, ci95_lower_offset: -132, buildMinutes: 40 });

@@ -3,7 +3,8 @@ import { fetchText, parseCsv } from '../lib/util.ts';
 
 const csv = (revision: string) => 'https://raw.githubusercontent.com/run-llama/ParseBench/' + revision + '/leaderboard-v2.csv';
 const feed = csv('abddf6d9efc22fd5cfcf6921e88a4f462549707f');
-const rescore = csv('09780b9130c55c89f9973491929803cdf09fee96');
+// PR #398 records the scorer and dataset in leaderboard/results-v2.yaml.
+const rescore = csv('422fa8a74c25b32d6e207d4e7661c60df4bb7921');
 const parts = {
   Text: { name: 'Text', group: 'Dimension' },
   Formatting: { name: 'Formatting', group: 'Dimension' },
@@ -51,7 +52,7 @@ function ranking(body: string): LeaderboardRow[] {
 
 export default {
   benchmark: 'parsebench-2',
-  headline: 'The ranking uses the December 17 results. The separate December 18 table uses ParseBench 2.3.0 and dataset v2.14.',
+  headline: 'The ranking uses the December 17 results. The December 18 and December 23 tables use scorer 2.3.0 with datasets v2.14 and v2.17 respectively.',
   parts,
   url: 'https://parsebench.ai',
   feed,
@@ -65,11 +66,11 @@ export default {
   },
   verified: 'marked verified in the ParseBench 2 results CSV',
   async fetch(): Promise<LeaderboardRow[]> {
-    // Both editions have identical headers. Watch the moving file for the next
+    // All three editions have identical headers. Watch the moving file for the next
     // change, but never substitute its measurements for the earlier ranking.
     const [previous, reviewed, latest] = await Promise.all([fetchText(feed), fetchText(rescore), fetchText(csv('main'))]);
     if (reviewed !== latest || !reviewed.startsWith(header) || parseCsv(reviewed).length !== 69) {
-      throw new Error('ParseBench 2 changed since the December 18 rescore. Review the scorer and dataset versions.');
+      throw new Error('ParseBench 2 changed since the December 23 rescore. Review the scorer and dataset versions.');
     }
     return ranking(previous);
   },

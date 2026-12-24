@@ -1,16 +1,47 @@
-// Kamai measures object detection and segmentation on architectural drawings.
-// The August 2026 blog post ranks six systems by pooled object F1 on 312 sheets and reports a 15-sheet public subset.
-// Read the August 2026 blog page because the GitHub README was replaced in November 2026 by a new scoring rule and agent format.
-import type { Leaderboard } from './types.ts';
+// Kamai's November revision uses agents and different matching rules. The
+// August publisher commit contains both original six-system score tables.
+import type { Leaderboard, LeaderboardRow } from './types.ts';
 import { fetchText } from '../lib/util.ts';
-import { tables } from '../lib/html.ts';
+import { markdownTables } from '../lib/boards/github-markdown.ts';
+import { createHash } from 'node:crypto';
 
-const FEED = 'https://kamai.io/blog/aec-geometric-bench';
+const revision = 'b855483786285ee31120c2e5e03f985810bf7b08';
+const project = 'KamaiEnterprises/aec-geometric-bench/';
+const page = 'https://github.com/' + project + 'blob/' + revision + '/README.md';
+const feed = 'https://raw.githubusercontent.com/' + project + revision + '/README.md';
+const roster = ['Kamai', 'Gemini 3.7 Flash', 'Gemini 3.1 Pro', 'Claude Opus 5', 'Claude Fable 5', 'GPT-5.6 Sol'];
+const columns = 'system|P|R|F1|wall px|area px|area inst';
+
+export function augustRows(source: string): LeaderboardRow[] {
+  function table(id: '312' | '15, the fifteen released sheets') {
+    const heading = '## Results on AEC-Geometric-Bench-' + id;
+    const matches = source.split(/^## /m).filter(s => s.split(/\r?\n/, 1)[0] === heading.slice(3));
+    const grids = matches.length === 1 ? markdownTables(matches[0]) : [];
+    const [head, ...rows] = grids[0] ?? [];
+    if (grids.length !== 1 || head?.join('|') !== columns || rows.length !== roster.length ||
+        !roster.every(label => rows.some(r => r[0] === label)))
+      throw new Error('Review August AEC scope or participants on ' + id);
+    return new Map(rows.map(([label, ...cells]) => {
+      if (cells.length !== 6 || cells.some(c => !/^(?:0\.\d{3}|1\.000)$/.test(c)))
+        throw new Error('Invalid August AEC score for ' + label);
+      return [label, cells.map(Number)];
+    }));
+  }
+  const full = table('312');
+  const released = table('15, the fifteen released sheets');
+  return roster.map(model => {
+    const [precision, recall, score, wall, area, instance] = full.get(model)!;
+    const [releasedPrecision, releasedRecall, releasedF1, releasedWall, releasedArea, releasedInstance] = released.get(model)!;
+    return { model, score, metrics: { precision, recall, wall, area, instance, releasedPrecision, releasedRecall,
+      releasedF1, releasedWall, releasedArea, releasedInstance } };
+  });
+}
+
 const board: Leaderboard = {
   benchmark: 'aec-geometric-bench-kamai',
-  url: FEED,
-  feed: FEED,
-  terms: "Kamai licenses released drawings and derived dataset files under CC BY-NC 4.0 and the scorer under Apache 2.0. https://github.com/KamaiEnterprises/aec-geometric-bench/blob/main/dataset/LICENSE-DATA.md Kamai's robots.txt allows the article.",
+  url: page,
+  feed,
+  terms: 'Kamai publishes the August results in the pinned README. Its dataset uses CC BY-NC 4.0 and its scorer uses Apache 2.0.',
   parts: { wall: 'Wall pixel F1', area: 'Area pixel F1', instance: 'Area instance F1', releasedF1: 'Object F1 on 15 released sheets', releasedWall: 'Wall pixel F1 on 15 released sheets', releasedArea: 'Area pixel F1 on 15 released sheets', releasedInstance: 'Area instance F1 on 15 released sheets' },
   stats: {
     precision: { name: 'Precision', unit: 'score', better: 'higher', note: 'Stored from 0 to 1.' },
@@ -19,19 +50,10 @@ const board: Leaderboard = {
     releasedRecall: { name: 'Released-sheet recall', unit: 'score', better: 'higher', note: 'Recall on 15 released sheets, stored from 0 to 1.' },
   },
   async fetch() {
-    const [full, released] = tables(await fetchText(FEED)).map(t => t.map(r => r.map(c => c.text)));
-    const columns = 'system|P|R|F1|wall px|area px|area inst';
-    for (const table of [full, released]) {
-      if (table?.[0].join('|') !== columns || table.length < 7) throw new Error('Missing AEC results');
-    }
-    return full.slice(1).map(([model, ...cells]) => {
-      const subset = released.slice(1).find(row => row[0] === model);
-      if (!subset) throw new Error('Missing released-sheet scores for ' + model);
-      const values = [...cells, ...subset.slice(1)];
-      if (values.length !== 12 || values.some(v => !v || !Number.isFinite(Number(v)))) throw new Error('Invalid AEC score for ' + model);
-      const [precision, recall, score, wall, area, instance, releasedPrecision, releasedRecall, releasedF1, releasedWall, releasedArea, releasedInstance] = values.map(Number);
-      return { model, score, metrics: { precision, recall, wall, area, instance, releasedPrecision, releasedRecall, releasedF1, releasedWall, releasedArea, releasedInstance } };
-    });
+    const source = await fetchText(feed);
+    if (createHash('sha256').update(source).digest('hex') !== '53d645e16c5b2d971c5c029b82d7c35de288e0dd3053566041c23357700f4f8f')
+      throw new Error('Review August AEC release');
+    return augustRows(source);
   },
 };
 export default board;
