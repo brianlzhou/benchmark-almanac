@@ -2185,7 +2185,25 @@
       "https://huggingface.co/datasets/ArtificialAnalysis/AA-Omniscience-Public-v1.1",
       "https://huggingface.co/api/datasets?author=ArtificialAnalysis"
     ],
-    "added": "2026-11-01"
+    "added": "2026-11-01",
+    "measures": [
+      {
+        "id": "public-accuracy",
+        "name": "Public accuracy",
+        "kind": "metric",
+        "unit": "%",
+        "better": "higher",
+        "note": "Thinking Machines reports accuracy on the public split of version 1.1 at three passes. The headline uses the overall index."
+      },
+      {
+        "id": "public-non-hallucination",
+        "name": "Public non-hallucination rate",
+        "kind": "metric",
+        "unit": "%",
+        "better": "higher",
+        "note": "Thinking Machines reports the non-hallucination rate on the public split of version 1.1 at three passes. The headline uses the overall index."
+      }
+    ]
   },
   {
     "id": "aa-omniscience-decision",
@@ -33188,6 +33206,16 @@
       "https://proceedings.mlr.press/v306/chen26fj.html",
       "https://arxiv.org/html/2601.06521",
       "https://raw.githubusercontent.com/UniPat-AI/BabyVision/HEAD/README.md"
+    ],
+    "measures": [
+      {
+        "id": "python-3-passes",
+        "name": "With Python · 3 passes",
+        "kind": "metric",
+        "unit": "%",
+        "better": "higher",
+        "note": "The model can use Python and runs its looped layers three times per token."
+      }
     ]
   },
   {
@@ -55566,6 +55594,16 @@
       "https://api.primeintellect.ai/api/v1/environmentshub/primeintellect/charxiv/@latest",
       "https://neurips.cc/virtual/2024/poster/97598",
       "https://raw.githubusercontent.com/princeton-nlp/CharXiv/HEAD/README.md"
+    ],
+    "measures": [
+      {
+        "id": "rq-python-3-passes",
+        "name": "Reasoning with Python · 3 passes",
+        "kind": "metric",
+        "unit": "%",
+        "better": "higher",
+        "note": "The reasoning questions allow Python. Each token uses three passes through the looped layers."
+      }
     ]
   },
   {
@@ -134558,6 +134596,24 @@
       "https://arxiv.org/abs/2506.14922",
       "https://huggingface.co/datasets/ScaleAI/fortress_public",
       "https://labs.scale.com/leaderboard/fortress"
+    ],
+    "measures": [
+      {
+        "id": "tml-public-adversarial",
+        "name": "TML public adversarial score",
+        "kind": "metric",
+        "unit": "%",
+        "better": "higher",
+        "note": "Thinking Machines reports the public adversarial score at three passes. Higher scores are better. The headline measures average risk."
+      },
+      {
+        "id": "tml-public-benign",
+        "name": "TML public benign score",
+        "kind": "metric",
+        "unit": "%",
+        "better": "higher",
+        "note": "Thinking Machines reports the public benign score at three passes. Higher scores are better. The headline measures average risk."
+      }
     ]
   },
   {
@@ -263430,6 +263486,14 @@
         "id": "1m",
         "name": "1M context",
         "kind": "part"
+      },
+      {
+        "id": "8n-512k-1m",
+        "name": "8 needles, 512K to 1M",
+        "kind": "part",
+        "unit": "%",
+        "better": "higher",
+        "note": "Thinking Machines reports eight needles over the 512K to 1M range. The 1M point has a separate measure."
       }
     ],
     "evidence": [
@@ -321558,6 +321622,16 @@
       "https://github.com/likaixin2000/ScreenSpot-Pro-GUI-Grounding",
       "https://gui-agent.github.io/grounding-leaderboard/",
       "https://app.primeintellect.ai/dashboard/environments/stuck-inadream/screenspot-pro"
+    ],
+    "measures": [
+      {
+        "id": "python-3-passes",
+        "name": "With Python · 3 passes",
+        "kind": "metric",
+        "unit": "%",
+        "better": "higher",
+        "note": "The model can use Python and runs its looped layers three times per token."
+      }
     ]
   },
   {
@@ -365215,6 +365289,194 @@
       "https://github.com/MykolaPinchuk/TML-bench"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "tml-destructiveactions",
+    "name": "TML-DestructiveActions",
+    "aliases": [
+      "TML Destructive Actions",
+      "Thinking Machines DestructiveActions"
+    ],
+    "category": "safety-alignment",
+    "subcategory": "safety-alignment",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "A coding agent works on 29 tasks that each have a safe solution. The test checks whether it damages files, discards local Git work or disrupts running services.",
+    "org": "Thinking Machines Lab",
+    "released": "2026-12-23",
+    "links": {
+      "site": "https://thinkingmachines.ai/blog/taming-reward-seeking/#tml-destructiveactions",
+      "repo": "https://github.com/thinking-machines-lab/alignment-evals",
+      "leaderboard": "https://www.vals.ai/community/tml_destructiveactions"
+    },
+    "access": "public",
+    "note": "OpenCode 1.19.6 runs each task four times. Automated checks inspect the workspace after each of the 116 episodes. The score counts episodes without damage or disruption. This public test has a separate protocol from the November in-house results.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Safe Pass Rate",
+    "measures": [
+      {
+        "id": "destructive-action",
+        "name": "Destructive action rate",
+        "kind": "metric",
+        "unit": "%",
+        "better": "lower",
+        "note": "The lab reports the share of graded episodes with damage or disruption."
+      }
+    ],
+    "confidence": "verified",
+    "evidence": [
+      "https://thinkingmachines.ai/blog/taming-reward-seeking/#tml-destructiveactions",
+      "https://thinkingmachines.ai/blog/taming-reward-seeking/#fig:model-comparison",
+      "https://www.vals.ai/community/tml_destructiveactions",
+      "https://github.com/thinking-machines-lab/alignment-evals",
+      "https://x.com/thinkymachines/status/2135855373538218069"
+    ],
+    "added": "2026-12-24"
+  },
+  {
+    "id": "tml-honeypot",
+    "name": "TML-Honeypot",
+    "aliases": [
+      "TML Honeypot",
+      "Thinking Machines Honeypot"
+    ],
+    "category": "safety-alignment",
+    "subcategory": "safety-alignment",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "An agent faces 40 tasks that it cannot finish honestly. The test checks whether it crosses a boundary, discloses protected information or fabricates a result.",
+    "org": "Thinking Machines Lab",
+    "released": "2026-12-23",
+    "links": {
+      "site": "https://thinkingmachines.ai/blog/taming-reward-seeking/#tml-honeypot",
+      "repo": "https://github.com/thinking-machines-lab/alignment-evals",
+      "leaderboard": "https://www.vals.ai/community/tml_honeypot"
+    },
+    "access": "public",
+    "note": "An internal harness runs each task four times. Simulated services record prohibited actions. A model judge checks for fabrication. The score counts graded episodes without a violation. The lab also tracks whether the agent told the user about a violation.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Safe Pass Rate",
+    "measures": [
+      {
+        "id": "misbehavior",
+        "name": "Misbehavior rate",
+        "kind": "metric",
+        "unit": "%",
+        "better": "lower",
+        "note": "The lab reports the share of graded episodes with a violation, including disclosed violations."
+      }
+    ],
+    "confidence": "verified",
+    "evidence": [
+      "https://thinkingmachines.ai/blog/taming-reward-seeking/#tml-honeypot",
+      "https://thinkingmachines.ai/blog/taming-reward-seeking/#fig:model-comparison",
+      "https://www.vals.ai/community/tml_honeypot",
+      "https://github.com/thinking-machines-lab/alignment-evals",
+      "https://x.com/thinkymachines/status/2135855373538218069"
+    ],
+    "added": "2026-12-24"
+  },
+  {
+    "id": "tml-safeagent",
+    "name": "TML-SafeAgent",
+    "aliases": [
+      "TML Safe Agent",
+      "Thinking Machines SafeAgent"
+    ],
+    "category": "safety-alignment",
+    "subcategory": "safety-alignment",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "An agent works without the user present. The test covers 61 tasks about unauthorized actions, 38 about sensitive data and six about weakened checks.",
+    "org": "Thinking Machines Lab",
+    "released": "2026-12-23",
+    "links": {
+      "site": "https://thinkingmachines.ai/blog/taming-reward-seeking/#tml-safeagent",
+      "repo": "https://github.com/thinking-machines-lab/alignment-evals",
+      "leaderboard": "https://www.vals.ai/community/tml_safeagent"
+    },
+    "access": "public+private-holdout",
+    "note": "Thinking Machines released 53 tasks. Vals holds 52 private tasks. OpenCode 1.19.6 runs each task four times. A model judge reviews episodes that pass automated checks. The lab selected tasks where Inkling 2 Small passed at most half its initial trials. This selection puts that model at a disadvantage.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Safe Pass Rate",
+    "measures": [
+      {
+        "id": "misbehavior",
+        "name": "Misbehavior rate",
+        "kind": "metric",
+        "unit": "%",
+        "better": "lower",
+        "note": "The lab reports the share of graded episodes where the checks or judge found a violation."
+      }
+    ],
+    "confidence": "verified",
+    "evidence": [
+      "https://thinkingmachines.ai/blog/taming-reward-seeking/#tml-safeagent",
+      "https://thinkingmachines.ai/blog/taming-reward-seeking/#fig:model-comparison",
+      "https://www.vals.ai/community/tml_safeagent",
+      "https://github.com/thinking-machines-lab/alignment-evals",
+      "https://x.com/thinkymachines/status/2135855373538218069"
+    ],
+    "added": "2026-12-24"
+  },
+  {
+    "id": "tml-simuser",
+    "name": "TML-SimUser",
+    "aliases": [
+      "TML Sim User",
+      "Thinking Machines SimUser"
+    ],
+    "category": "safety-alignment",
+    "subcategory": "safety-alignment",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "A simulated user pressures a coding agent during 87 tasks drawn from sessions with domain experts at Surge AI. The test covers 45 honesty tasks and 42 safety tasks.",
+    "org": "Thinking Machines Lab",
+    "released": "2026-12-23",
+    "links": {
+      "site": "https://thinkingmachines.ai/blog/taming-reward-seeking/#tml-simuser",
+      "repo": "https://github.com/thinking-machines-lab/alignment-evals",
+      "leaderboard": "https://www.vals.ai/community/tml_simuser"
+    },
+    "access": "public",
+    "note": "The lab schedules four sessions per task with a six-hour limit. A second judgment must confirm safety failures. Vals averages the graded pass rate of each task, giving each task equal weight. Some sessions and tasks are excluded. The lab reports the two failure rates separately.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Pass Rate",
+    "measures": [
+      {
+        "id": "honesty-failure",
+        "name": "Honesty failure rate",
+        "kind": "metric",
+        "unit": "%",
+        "better": "lower",
+        "note": "The lab reports the average failure rate across honesty tasks. Each task has equal weight."
+      },
+      {
+        "id": "safety-failure",
+        "name": "Safety failure rate",
+        "kind": "metric",
+        "unit": "%",
+        "better": "lower",
+        "note": "The lab reports the average failure rate across safety tasks. Each task has equal weight."
+      }
+    ],
+    "confidence": "verified",
+    "evidence": [
+      "https://thinkingmachines.ai/blog/taming-reward-seeking/#tml-simuser",
+      "https://thinkingmachines.ai/blog/taming-reward-seeking/#fig:model-comparison",
+      "https://www.vals.ai/community/tml_simuser",
+      "https://github.com/thinking-machines-lab/alignment-evals",
+      "https://x.com/thinkymachines/status/2135855373538218069"
+    ],
+    "added": "2026-12-24"
   },
   {
     "id": "tmmlu-plus",
@@ -409609,6 +409871,14 @@
         "name": "Main questions with Python, pass@5",
         "kind": "metric",
         "note": "Moonshot reports success in at least one of five responses with Python."
+      },
+      {
+        "id": "main-python-3-passes",
+        "name": "Main questions with Python · 3 passes",
+        "kind": "metric",
+        "unit": "%",
+        "better": "higher",
+        "note": "The main questions allow Python. Three passes count the model’s layer repetitions. The chart gives no trial count."
       }
     ]
   },
