@@ -75,3 +75,23 @@ test('New Measure treats the Large table as a separate edition and locks the rev
   assert.throws(() => indexRows(html, asset + labels), /previously verified/);
   assert.throws(() => indexRows(html, asset + labels.replace('200 prompts', '201 prompts')), /tiered edition/);
 });
+
+test('New Measure never uses the Frontier ranking or a different small-tier release as a fallback', () => {
+  const { asset } = fixture();
+  const html = 'Open-weight model index Up to 4B Tiny 4–16B Small 16–50B Medium 50–150B Large Over 150B Frontier ' +
+    'Frontier models · Over 150B Overall score Coding & science 40 % Cyber 20 % Alignment 20 % Knowledge work 20 %';
+  const labels = '"slug":"open-weight-frontier" "slug":"open-weight-large" name:"Capability",weight:40 ' +
+    'name:"Quantization",weight:20 name:"RL Fine-tuning",weight:20 name:"Safety",weight:20 ' +
+    'title:"Two safety axes",aside:"50% each" WildJailbreak \\xb7 200 prompts OR-Bench-Hard \\xb7 200 prompts ' +
+    'S = (WildJailbreak + OR-Bench-Hard) / 2 All 17 checkpoints run at native precision';
+  const candidate = labels + asset;
+  assert.throws(() => indexRows(html, labels), /index data/);
+  assert.throws(() => indexRows(html, candidate), /previously verified/);
+  assert.throws(() => indexRows(html, candidate + asset), /index data/);
+  assert.throws(() => indexRows(html, candidate + '"slug":"open-weight-frontier"'), /Frontier edition/);
+  assert.throws(() => indexRows(html.replace('40 %', '50 %'), candidate), /Frontier edition/);
+  assert.throws(() => indexRows(html.replace('Frontier models', 'New models'), candidate), /default tier/);
+  assert.throws(() => indexRows(html + ' Large models · 50–150B Overall score', candidate), /Frontier edition/);
+  assert.throws(() => indexRows(html + ' Medium models · 16–50B Overall score', candidate), /tiered edition/);
+  assert.throws(() => indexRows(html, candidate.replace('weight:20', 'weight:25')), /tiered edition/);
+});
