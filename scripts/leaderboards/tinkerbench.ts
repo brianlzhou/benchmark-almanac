@@ -13,6 +13,11 @@ const aliases: Record<string, string> = {
   'Kimi K3.1 Pro': 'kimi-k3-1-pro', 'Amazon Ergo 1.0': 'amazon-ergo',
   'DeepSeek V4.1 Flash 1214': 'deepseek-v4-1-flash-1214', 'Inkling 2 Small': 'inkling-2-small',
 };
+// Each launch harness is versioned. Confirm the destination of both published-table links.
+const harnesses = new Map([
+  ['Codex 0.163.0', 'codex'], ['Claude Code 2.1.154', 'claude-code'], ['OpenCode 2.5.1', 'opencode'],
+  ['Kimi Code 2.10.0', 'kimi-code'], ['Antigravity 1.5.27', 'antigravity'],
+]);
 const headers = ['Trainer model', 'Pareto lift (/100)', 'Performance gain', 'Cost reduction', 'Tinker $', 'Inference $', 'Avg completion time'];
 function check(ok: unknown, field: string): asserts ok {
   if (!ok) throw new Error('Review the TinkerBench launch report: ' + field);
@@ -37,9 +42,12 @@ export function tinkerRows(html: string, studies: MeasureTable[]): LeaderboardRo
   check(parsed.length === 1 && parsed[0].length === names.length + 1 &&
     JSON.stringify(parsed[0][0].map(c => c.text)) === JSON.stringify(headers), 'columns or size');
   const bars = figure(html, 'score-bars').match(/aria-label="Bar chart of trainer models ranked by TinkerBench score: ([^"]+)\."/);
-  const costs = figure(html, 'cost').match(/aria-label="TinkerBench score against mean Tinker plus agent inference cost per run: ([^"]+)\."/);
+  const chart = figure(html, 'cost');
+  const costs = chart.match(/aria-label="TinkerBench score against mean Tinker plus agent inference cost per run: ([^"]+)\."/);
   const ranks = bars?.[1].split(', '), spending = costs?.[1].split('; ');
-  check(ranks?.length === names.length && spending?.length === names.length, 'chart coverage');
+  const credits = chart.match(/aria-label="TinkerBench score against mean Tinker cost per run: ([^"]+)\."/);
+  const training = credits?.[1].split('; ');
+  check(ranks?.length === names.length && spending?.length === names.length && training?.length === names.length, 'chart coverage');
   const seen = new Set<string>();
   return parsed[0].slice(1).map(([label, ...cells], i) => {
     const match = label.html.match(/^<span>([^<]+)<span class="tinkerbench-harness">([^<]+)<\/span><\/span>$/);
@@ -48,7 +56,7 @@ export function tinkerRows(html: string, studies: MeasureTable[]): LeaderboardRo
     const original = launch.rows.find(r => r.label === model), total = totals.rows.find(r => r.label === model);
     check(Object.hasOwn(aliases, model) && !seen.has(model) && original && total && original.model === aliases[model] &&
       total.model === original.model && original.setting === harness && total.setting === harness &&
-      original.harnessId && original.harnessId === total.harnessId, model);
+      original.harnessId && original.harnessId === harnesses.get(harness) && original.harnessId === total.harnessId, model);
     seen.add(model);
     const [score, gain, ratio, tinker, inference, hours] = original.values;
     const cost = total.values[0];
@@ -58,7 +66,8 @@ export function tinkerRows(html: string, studies: MeasureTable[]): LeaderboardRo
     const printed = [score.toFixed(1), '+' + gain.toFixed(1), ratio + '×', '$' + tinker, '$' + inference, hours.toFixed(1) + ' hrs'];
     check(cells.length === printed.length && cells.every((c, j) => c.text === printed[j]), model + ' expanded results');
     const shortName = model === 'DeepSeek V4.1 Flash 1214' ? 'DeepSeek V4.1 Flash' : model;
-    check(ranks[i] === shortName + ' ' + printed[0] && spending[i] === ranks[i] + ' at $' + cost, model + ' charts');
+    check(ranks[i] === shortName + ' ' + printed[0] && spending[i] === ranks[i] + ' at $' + cost &&
+      training[i] === ranks[i] + ' at $' + tinker, model + ' charts');
     // Three combined costs differ by $1 from the sum of the rounded components.
     return { model, harness, score, cost, trials: 3, setting: '20 tasks · $250 Tinker budget',
       metrics: { tinkerSpend: tinker, agentInference: inference, completionHours: hours }, preserveSourceNumbers: true };
