@@ -4,6 +4,7 @@ import { fetchText } from '../lib/util.ts';
 import { jsonAfter } from '../lib/html.ts';
 
 const FEED = "https://foodtruckbench.com/";
+const warning = 'Gemma 4 26B A4B ⚠️';
 const board: Leaderboard = {
  costPer: "run",
  benchmark: "foodtruck-bench",
@@ -12,6 +13,7 @@ const board: Leaderboard = {
  terms: "Public source published by the benchmark authors; source licensing and attribution requirements apply.",
  stats: { netWorthUnrounded:{name:'Unrounded net worth',unit:'usd',better:'higher'}, revenue:{name:'Revenue',unit:'usd',better:'higher'}, profit:{name:'Profit',unit:'usd',better:'higher'}, foodWaste:{name:'Food waste',unit:'count',better:'lower'}, roi:{name:'Return on investment',unit:'score',better:'higher'}, margin:{name:'Net profit margin',unit:'%',better:'higher'}, balance:{name:'Cash balance',unit:'usd',better:'higher'}, expenses:{name:'Expenses',unit:'usd',better:'lower'}, daysPlayed:{name:'Days played',unit:'count'}, servingsPerDay:{name:'Servings per day',unit:'count',better:'higher'}, medianServingsSold:{name:'Median servings sold',unit:'count',better:'higher'}, averageRevenue:{name:'Average revenue',unit:'usd',better:'higher'}, averageProfit:{name:'Average profit',unit:'usd',better:'higher'}, averageFoodWaste:{name:'Average food waste',unit:'count',better:'lower'}, averageServingsPerDay:{name:'Average servings per day',unit:'count',better:'higher'}, efficiencyRatio:{name:'Efficiency ratio',unit:'score',better:'higher'}, activeParams:{name:'Active parameters',unit:'billions'}, toolCalls:{name:'Tool calls',unit:'count',better:'lower'} },
  aliases: {
+  [warning]: 'gemma-4-26b-a4b',
   'Muse Glimmer 30B': 'muse-glimmer',
   'Nemotron-3 Ultra 550B': 'nemotron-3-ultra',
   'Nemotron-3 Super 120B': 'nemotron-3-super',
@@ -21,7 +23,12 @@ const board: Leaderboard = {
  async fetch(): Promise<LeaderboardRow[]> {
   const result = await (async (): Promise<LeaderboardRow[]> => {
 const html=await fetchText(FEED);const stream=[...html.matchAll(/self\.__next_f\.push\((\[1,[\s\S]*?\])\)<\/script>/g)].map(m=>JSON.parse(m[1])[1]).join('');const models=jsonAfter<any[]>(stream,'"models":');if(!models)throw new Error('FoodTruck models missing');
-return models.filter(r=>r.display_name&&typeof r.median_net_worth==='number').map(r=>({model: r.display_name, score: Math.round(r.median_net_worth), setting: 'median run; 30 days',
+// Keep the source marker visible. Its accompanying provider ID identifies the Instruct model.
+for (const r of models) {
+  if (r.display_name === warning && (r.lab !== 'google' || r.model !== 'gemma-4-26b-a4b-it' ||
+      r.model_full !== 'google/gemma-4-26b-a4b-it')) throw new Error('Changed FoodTruck Gemma identity');
+}
+return models.filter(r=>r.display_name&&typeof r.median_net_worth==='number').map(r=>({model: r.display_name, score: Math.round(r.median_net_worth), setting: r.display_name === warning ? 'median run; 30 days; source warning ⚠️' : 'median run; 30 days',
   cost: r.avg_api_cost ?? undefined, params: r.params_total_b ?? undefined,
   open: r.weights === 'open' ? true : r.weights === 'closed' ? false : undefined,
   metrics: Object.fromEntries(Object.entries({

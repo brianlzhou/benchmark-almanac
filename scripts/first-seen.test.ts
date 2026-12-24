@@ -958,3 +958,23 @@ test('OpenPhysics keeps the November 16 Flash run when OpenRSI adds the 1017 che
   updateLedger(ledger, before, snap([next]), '2026-12-23');
   assert.deepEqual(ledger.rows[1], [id, b.id, 'max', 'Codex CLI', '2026-11-17']);
 });
+
+test('GLEE contestant corrections and the FoodTruck source warning keep the original observation', () => {
+  for (const [id, url, feed, model, setting, harness, target, targetSetting, score, released] of [
+    ['glee', 'https://glee-competition.com/leaderboard', 'https://glee-competition.com/leaderboard-snapshot/overall-all.json',
+      'claude-2', null, '2', '2', null, 1781.1, '2023-07-11'],
+    ['foodtruck-bench', 'https://foodtruckbench.com', 'https://foodtruckbench.com/',
+      'gemma-4-26b-a4b', 'median run; 30 days', null, 'gemma-4-26b-a4b', 'median run; 30 days; source warning ⚠️', 4386, '2026-04-02'],
+  ] as const) {
+    const models = [{ id: model, released }], boards = { [id]: { url, feed } };
+    const old: Row = [id, model, setting, harness, score, released, null, null, { n: 10 }];
+    const row: Row = [id, target, targetSetting, harness, score, harness ? null : released, null, null, { n: 10 }];
+    const prev = snapshot({ boards, rows: [old] }, models);
+    const read = (r: Row) => snapshot({ boards, rows: harness ? [] : [r], others: harness ? [r] : [] }, models);
+    const data = ledger([id, model, setting, harness, first]);
+    assert.deepEqual(updateLedger(data, prev, read(row), day).rows, []);
+    assert.deepEqual(data.rows[1], [id, harness ? '~' + target : target, targetSetting, harness, first]);
+    for (const changed of [row.with(4, score + 1), row.with(8, { n: 11 })])
+      assert.equal(newPosts(prev, read(changed as Row), new Set()).rows.length, 1);
+  }
+});
