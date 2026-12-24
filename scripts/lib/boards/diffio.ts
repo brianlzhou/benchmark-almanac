@@ -37,8 +37,7 @@ function runDate(source: string) {
   return source === 'Original' ? '' : source.startsWith('Diffio ') ? '2026-11-03' : '2026-10-22';
 }
 
-// The DOI and the nine detailed tables refer to one release. Refresh them together
-// if a publisher replaces any CSV at the unversioned URLs.
+// The DOI and the nine detailed tables refer to one release. Review all three CSVs together before changing releases.
 export function checkRelease(clips: string, overall: string, breakdown: string) {
   const sha256 = (body: string) => createHash('sha256').update(body).digest('hex');
   check(sha256(clips) === '06b357b30bf6b7f47cae539ab6ad1aab2e88780c05c1ab3aeb2adf2443b5a75e' &&
@@ -75,6 +74,7 @@ export function checkRecordings(csv: string) {
     check(baselineGain === 0, 'nonzero input gain');
     for (const [quality, gain] of entries.values()) check(Math.abs(quality - input - gain) < 0.0011, 'inconsistent gain');
   }
+  return clips;
 }
 
 type Summary = Record<string, string>;
@@ -97,7 +97,7 @@ function matches(s: string, value: number, suffix = '') {
     'report and summary disagree');
 }
 
-export function diffioRows(html: string, overall: string, breakdown: string): LeaderboardRow[] {
+export function diffioRows(html: string, overall: string, breakdown: string, clips: ReturnType<typeof checkRecordings>): LeaderboardRow[] {
   const content = text(html);
   check(content.includes('Updated November 3, 2026') && content.includes('5 hours of audio per month') &&
     content.includes('Wins, losses and ties against Diffio 4.7 Pro'), 'changed release, plan volume or reference');
@@ -161,9 +161,21 @@ export function diffioRows(html: string, overall: string, breakdown: string): Le
     if (source !== 'Diffio 4.7 Pro') {
       const p = pairs.find(v => v[0] === label);
       check(p, 'missing paired comparison');
-      // The report compares unrounded clips. Its Flash win on one clip looks like a tie in the rounded CSV.
       [metrics.werWins, metrics.werLosses, metrics.werTies] = compareCount(p[1], 'Word error rate');
       [metrics.qualityWins, metrics.qualityLosses, metrics.qualityTies] = compareCount(p[2], 'SCOREQ');
+      if (source === 'Diffio 4.7 Flash') {
+        // The original counts used full precision. The publisher now tabulates rounded scores
+        // and identifies the only tie as a Flash win before rounding.
+        const recording = 'Fish and Wildlife Service interview in wind';
+        const leads = clips.map(({ entries }) => entries.get(source)![0] - entries.get('Diffio 4.7 Pro')![0]);
+        const ties = clips.filter((_, i) => leads[i] === 0);
+        check(metrics.qualityWins === 36 && metrics.qualityTies === 1 && leads.filter(d => d > 0).length === 36 &&
+          ties.length === 1 && ties[0].name === recording && ties[0].entries.get(source)![0] === 4.697 &&
+          content.includes('On the ' + recording + ', Flash and Pro tie at 4.697. Before rounding, Flash led by less than 0.001.'),
+        'changed rounded Flash comparison');
+        metrics.qualityWins++;
+        metrics.qualityTies--;
+      }
     }
     const setup = settings.find(v => v[0] === source);
     check(setup?.[1]?.startsWith('Settings ') && setup[1].length > 9, 'missing setting for ' + source);

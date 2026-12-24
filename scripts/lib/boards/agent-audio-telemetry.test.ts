@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseHarbor } from '../../leaderboards/archeval-bench.ts';
+import archEval, { parseHarbor } from '../../leaderboards/archeval-bench.ts';
 import { parseRuns, telemetrySnapshot } from '../../leaderboards/telemetry-decision-bench-2.ts';
 import { parseTable } from '../../leaderboards/liveav-bench.ts';
 
@@ -8,7 +8,7 @@ import { parseTable } from '../../leaderboards/liveav-bench.ts';
 
 const HASH = '59d820608bc1e538b288f187b898526359c4bbbbf23d02adb85d4b5d63993f4d';
 const BOARD_ID = 'f0675aae-f672-4ddc-ac1f-e04ed870aca3';
-const ENTRY = '/orgs/archeval/datasets/archeval-bench/latest/leaderboards/paper/entries/';
+const ENTRY = '/orgs/archeval/datasets/archeval-bench/4/leaderboards/paper/entries/';
 const DETAILS = 'Details Tasks 15 Version 3.0.1 Revision 4 Published Dec 16, 2026 Visibility Public';
 const NOTE =
   'ArchEval evaluation results from 270 runs. Ranked by Beat-Improved, the share of runs beating the human-improved baseline on 12 tasks. Head-to-head measures win rate against the other agents on all 15 tasks. ± indicates the 95% interval in percentage points.';
@@ -24,6 +24,7 @@ const ENTRIES = [
 ];
 type Entry = (typeof ENTRIES)[number];
 interface PageEdits {
+  datasetRef?: string;
   entries?: Entry[];
   board?: string;
   details?: string;
@@ -42,7 +43,7 @@ function page(edits: PageEdits = {}): string {
   const view = {
     org: 'archeval',
     name: 'archeval-bench',
-    datasetRef: 'latest',
+    datasetRef: edits.datasetRef ?? '4',
     boards: [{ name: 'paper', title: 'ArchEval v1 · Paper results' }],
     board,
     defaultBoard: 'paper',
@@ -86,6 +87,21 @@ function page(edits: PageEdits = {}): string {
     '</body></html>',
   ].join('\n');
 }
+
+test('ArchEval requests the paper revision and refuses a moving target or duplicate board', async (t) => {
+  const release = 'https://hub.harborframework.com/orgs/archeval/datasets/archeval-bench/4';
+  const requests: string[] = [];
+  t.mock.method(globalThis, 'fetch', async (url: string) => {
+    requests.push(url);
+    return new Response(page());
+  });
+  assert.equal(archEval.url, release);
+  assert.equal(archEval.feed, release);
+  assert.deepEqual(await archEval.fetch(), parseHarbor(page()));
+  assert.deepEqual(requests, [release]);
+  assert.throws(() => parseHarbor(page({ datasetRef: 'latest' })), /missing or ambiguous leaderboard/);
+  assert.throws(() => parseHarbor(page() + page()), /missing or ambiguous leaderboard/);
+});
 
 test('ArchEval ranks by Beat-Improved, keeps each agent and harness apart, and carries the 95% interval', () => {
   const rows = parseHarbor(page());

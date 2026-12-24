@@ -3,8 +3,8 @@ import { fetchText } from '../lib/util.ts';
 import { checkRecordings, checkRelease, diffioRows, recordingGroups } from '../lib/boards/diffio.ts';
 
 const page = 'https://diffio.ai/speech-enhancer-benchmark/';
-const clips = 'https://diffio.ai/resources/speech-enhancer/scores.csv';
-const archive = 'https://huggingface.co/datasets/nathan-diffio/speech-enhancement-scores-59/raw/main/';
+// Read all three CSVs from the November 3 release. The website later changed a recording title.
+const archive = 'https://huggingface.co/datasets/nathan-diffio/speech-enhancement-scores-59/raw/a88ef49c36b520ed6601682ae4409e5c9f2f96a7/';
 const board: Leaderboard = {
   benchmark: 'diffio-speech-enhancement',
   url: page,
@@ -33,17 +33,17 @@ const board: Leaderboard = {
     werLosses: { name: 'More word errors than Pro', unit: 'count', better: 'lower' },
     werTies: { name: 'Same word error rate as Pro', unit: 'count' },
     qualityWins: { name: 'Higher predicted quality than Pro', unit: 'count', better: 'higher',
-      note: 'Diffio reports 37 Flash wins. Rounded clip scores show 36 wins and one tie.' },
+      note: 'Flash won 37 times before rounding. Diffio counts one of those wins as a tie in the rounded table.' },
     qualityLosses: { name: 'Lower predicted quality than Pro', unit: 'count', better: 'lower' },
     qualityTies: { name: 'Same predicted quality as Pro', unit: 'count' },
   },
   async fetch() {
     const [html, csv, overall, breakdown] = await Promise.all([
-      fetchText(page), fetchText(clips), fetchText(archive + 'summary_overall.csv'), fetchText(archive + 'summary_by_group.csv'),
+      fetchText(page), fetchText(archive + 'scores.csv'),
+      fetchText(archive + 'summary_overall.csv'), fetchText(archive + 'summary_by_group.csv'),
     ]);
     checkRelease(csv, overall, breakdown);
-    checkRecordings(csv);
-    return diffioRows(html, overall, breakdown);
+    return diffioRows(html, overall, breakdown, checkRecordings(csv));
   },
 };
 export default board;
