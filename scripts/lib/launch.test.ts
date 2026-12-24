@@ -29,6 +29,14 @@ test('a measured launch keeps zero counts and requires a real read date', () => 
   for (const likes of [null, undefined, 0.5, -2, '100', NaN, Infinity]) assert.ok(launchError({ ...measured, likes }));
 });
 
+test('a measured launch may cite the independent source of its counts', () => {
+  const snapshot = { ...link, views: 121473, read: '2026-12-24', evidence: 'https://example.org/snapshot' };
+  assert.equal(launchError(snapshot), undefined);
+  for (const evidence of [null, '', link.url, 'https://t.co/a', 'javascript:void(0)', 'http://example.org/', 'https://user@example.org/']) {
+    assert.ok(launchError({ ...snapshot, evidence }));
+  }
+});
+
 test('the address, handle and date must identify the same post', () => {
   for (const url of [undefined, 'https://x.com/x', link.url + '?s=14', link.url.replace('x.com', 'example.com')]) {
     assert.ok(launchError({ ...link, url }));
