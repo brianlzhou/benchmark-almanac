@@ -146,7 +146,7 @@ export const TABLES: Table[] = [
       c('from_source', 'TEXT', 'For a collected score: the source Epoch AI names.'),
       c('independent', 'INTEGER', '1 for a leaderboard run, an Epoch AI run, or a board Epoch AI copied. Mock data does not count.'),
       c('claim', 'INTEGER', '1 for a lab’s own number or a claim Epoch AI collected.'),
-      c('site_hidden', 'INTEGER', '1 for a void headline result, mock data or an Epoch AI copy of a board we read directly. The site excludes these from headline rankings.'),
+      c('site_hidden', 'INTEGER', '1 for a void result, an incomplete Open TTS language selection, mock data or an Epoch AI copy of a board we read directly. The site excludes these from headline rankings.'),
       c('setting', 'TEXT', 'Effort level, tools or another way of running the whole benchmark.'),
       c('harness', 'TEXT', 'Agent, scaffold or harness, when the source names one.'),
       c('harness_id', 'TEXT', 'Canonical harness id (harnesses.id), when the harness is in data/harnesses.json.'),

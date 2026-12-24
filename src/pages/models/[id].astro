@@ -5,12 +5,13 @@ import { ECI_DECK, ECI_AXIS, SRI_DECK, RELEASE_AXIS, POOL_NOTES, CLOCK_NOTE } fr
 import ChartDownload from '../../components/ChartDownload.astro';
 import { creditLine, ECI_CREDIT } from '../../lib/credits.ts';
 import Base from '../../layouts/Base.astro';
+import OpenTtsResults from '../../components/OpenTtsResults.astro';
 import ParticipantStudies from '../../components/ParticipantStudies.astro';
 import { studiesFor } from '../../lib/measure-table-data.ts';
 import ModelCard from '../../components/ModelCard.astro';
 import LabMark from '../../components/LabMark.astro';
 import TimeScatter, { type Pt } from '../../components/TimeScatter.astro';
-import { featuredModels, modelSummary, models, eciByModel, cards, systemCards, harnessById, measureOf, benchById, sourceLabel, isClaim, systemScores, leaderboardScores, entryLabel } from '../../lib/data.ts';
+import { featuredModels, modelSummary, models, eciByModel, cards, systemCards, harnessById, measureOf, benchById, sourceLabel, isClaim, systemScores, leaderboardScores, partOnlyScores, entryLabel } from '../../lib/data.ts';
 import { AREAS, areaOf, SECTION_NAMES, SECTION_ORDER } from '../../lib/taxonomy.ts';
 import { modelLine } from '../../lib/findings.ts';
 import { fullDate, score as fmt, shortNum, humanDate } from '../../lib/format.ts';
@@ -97,9 +98,12 @@ const eciLine = !tn
 // Study tables can describe a task, a model inside a system, or an observation
 // with no performance scale. They never enter the model's leaderboard counts.
 const studies = studiesFor('model', m.id);
+const partialTts = partOnlyScores.filter(s => s.model === m.id && !s.system && s.reportedMean !== undefined);
 const noOverall = ms.results.length === 0;
-const taskOnly = noOverall && studies.length > 0;
-const taskLine = studies.length === 1
+const taskOnly = noOverall && (studies.length > 0 || partialTts.length > 0);
+const taskLine = !studies.length && partialTts.length
+  ? `${m.name} has Open TTS results for a subset of languages`
+  : studies.length === 1
   ? `${m.name} appears in a separate results table for ${benchById.get(studies[0].benchmark)?.name ?? studies[0].benchmark}`
   : `${m.name} appears in ${studies.length} separate results tables`;
 const who = `${m.name}${ms.lab ? ` from ${ms.lab.name}` : ''}`;
@@ -122,6 +126,7 @@ const metaDescription = taskOnly
           {m.released && <span>Released <b>{humanDate(m.released)}</b></span>}
           {m.family && <span>Family <b>{m.family}</b></span>}
           {m.card && <a href={m.card}>The lab's model card</a>}
+          {partialTts.length > 0 && <a href="#open-tts-results">Unranked Open TTS results</a>}
           {studies.length > 0 && <a href="#study-results"><b>{studies.length}</b> {studies.length === 1 ? 'task table' : 'task tables'}</a>}
           {rival && <a {...qlink(`/compare/?m=${m.id},${rival}`)}>Compare with others</a>}
         </div>
@@ -207,6 +212,7 @@ const metaDescription = taskOnly
       )
     }
 
+    {partialTts.length > 0 && <OpenTtsResults observations={partialTts} modelPage />}
     <ParticipantStudies studies={studies} />
 
     <CostTable id={m.id} />

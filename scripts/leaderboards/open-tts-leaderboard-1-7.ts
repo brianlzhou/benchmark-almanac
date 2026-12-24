@@ -2,60 +2,25 @@
 // Uses the Space's public Gradio refresh callback over all 36 languages and 5 datasets, with and without voice cloning.
 import type { Leaderboard, LeaderboardRow } from './types.ts';
 import { fetchText } from '../lib/util.ts';
+import { openTtsLanguages } from '../../src/lib/open-tts-coverage.ts';
+import { checkOpenTtsTable } from '../lib/boards/open-tts-coverage.ts';
 import { text } from '../lib/html.ts';
 
 const FEED = 'https://hf-audio-open-tts-leaderboard.hf.space/gradio_api/call/_refresh_leaderboard';
 const URL = 'https://huggingface.co/spaces/hf-audio/open_tts_leaderboard';
 const VERSION = '24-11-2026';
 
-const LANGUAGE_SPECS: readonly [flag: string, name: string, metric: 'WER' | 'CER', key: string][] = [
-  ['🇬🇧', 'English', 'WER', 'englishWer'],
-  ['🇨🇳', 'Chinese', 'CER', 'chineseCer'],
-  ['🇫🇷', 'French', 'WER', 'frenchWer'],
-  ['🇪🇸', 'Spanish', 'WER', 'spanishWer'],
-  ['🇩🇪', 'German', 'WER', 'germanWer'],
-  ['🇮🇹', 'Italian', 'WER', 'italianWer'],
-  ['🇯🇵', 'Japanese', 'CER', 'japaneseCer'],
-  ['🇰🇷', 'Korean', 'CER', 'koreanCer'],
-  ['🇷🇺', 'Russian', 'WER', 'russianWer'],
-  ['🇭🇰', 'Cantonese', 'CER', 'cantoneseCer'],
-  ['🇵🇹', 'Portuguese', 'WER', 'portugueseWer'],
-  ['🇳🇱', 'Dutch', 'WER', 'dutchWer'],
-  ['🇵🇱', 'Polish', 'WER', 'polishWer'],
-  ['🇨🇿', 'Czech', 'WER', 'czechWer'],
-  ['🇷🇴', 'Romanian', 'WER', 'romanianWer'],
-  ['🇬🇷', 'Greek', 'WER', 'greekWer'],
-  ['🇫🇮', 'Finnish', 'WER', 'finnishWer'],
-  ['🇹🇷', 'Turkish', 'WER', 'turkishWer'],
-  ['🇸🇦', 'Arabic', 'WER', 'arabicWer'],
-  ['🇮🇳', 'Hindi', 'WER', 'hindiWer'],
-  ['🇮🇩', 'Indonesian', 'WER', 'indonesianWer'],
-  ['🇹🇭', 'Thai', 'CER', 'thaiCer'],
-  ['🇻🇳', 'Vietnamese', 'WER', 'vietnameseWer'],
-  ['🇮🇷', 'Persian', 'CER', 'persianCer'],
-  ['🇺🇦', 'Ukrainian', 'WER', 'ukrainianWer'],
-  ['🇸🇪', 'Swedish', 'WER', 'swedishWer'],
-  ['🇩🇰', 'Danish', 'WER', 'danishWer'],
-  ['🇳🇴', 'Norwegian', 'WER', 'norwegianWer'],
-  ['🇵🇭', 'Filipino', 'WER', 'filipinoWer'],
-  ['🇲🇾', 'Malay', 'WER', 'malayWer'],
-  ['🇭🇺', 'Hungarian', 'WER', 'hungarianWer'],
-  ['🇮🇱', 'Hebrew', 'WER', 'hebrewWer'],
-  ['🇧🇬', 'Bulgarian', 'WER', 'bulgarianWer'],
-  ['🇭🇷', 'Croatian', 'WER', 'croatianWer'],
-  ['🇸🇰', 'Slovak', 'WER', 'slovakWer'],
-  ['🇦🇩', 'Catalan', 'WER', 'catalanWer'],
-];
-
-const LANGUAGES = LANGUAGE_SPECS.map(([flag, name]) => `${flag} ${name}`);
+const benchmark = 'open-tts-leaderboard-1-7';
+const scope = openTtsLanguages(benchmark)!;
+const LANGUAGES = scope.map(l => l.selection);
 const DATASETS = ['Seed-TTS', 'CV3-Eval', 'MiniMax', 'Neyshekar', 'ZTTS2-Mini-clean'];
 
 const HEADER_TO_PART: Record<string, string> = Object.fromEntries(
-  LANGUAGE_SPECS.map(([flag, , metric, key]) => [`${flag} ${metric}`, key]),
+  scope.map(l => [l.header, l.key]),
 );
 
 const PARTS: Record<string, string> = Object.fromEntries(
-  LANGUAGE_SPECS.map(([, name, metric, key]) => [key, `${name} ${metric}`]),
+  scope.map(l => [l.key, l.name]),
 );
 
 const STAT_HEADERS: Record<string, string> = {
@@ -66,7 +31,7 @@ const STAT_HEADERS: Record<string, string> = {
 };
 
 const board: Leaderboard = {
-  benchmark: 'open-tts-leaderboard-1-7',
+  benchmark,
   url: URL,
   feed: FEED,
   terms: 'Hugging Face allows crawling. The Space and source datasets retain their respective licenses.',
@@ -118,12 +83,12 @@ const board: Leaderboard = {
       const modelIdx = col('Model');
       const sizeIdx = col('Size (B)');
       const licenseIdx = col('License');
-      const coverageIdx = col('Coverage');
+      const coverage = checkOpenTtsTable(benchmark, table);
 
-      for (const r of table.data) {
+      for (const [index, r] of table.data.entries()) {
         const score = r[scoreIdx];
         const rawModel = r[modelIdx];
-        if (typeof score !== 'number' || !Number.isFinite(score) || !rawModel) continue;
+        if (typeof score !== 'number' || !Number.isFinite(score) || !rawModel) throw new Error('Missing Open TTS mean or model');
 
         const metrics: Record<string, number> = {};
         table.headers.forEach((h, i) => {
@@ -140,14 +105,11 @@ const board: Leaderboard = {
           }
         });
 
-        const coverageVal = Number.parseInt(String(r[coverageIdx] ?? ''), 10);
-        if (Number.isFinite(coverageVal) && coverageVal > 0) {
-          metrics.languagesScored = coverageVal;
-        }
+        metrics.languagesScored = coverage[index];
 
         const modelHtml = String(rawModel);
         const model = text(modelHtml).replace(/(?:\s+(?:NEW|PARETO))+(?=\s*[¹²³⁴⁵⁶⁷⁸⁹⁰]*$)/g, '').replace(/\s*[¹²³⁴⁵⁶⁷⁸⁹⁰]+$/, '').trim();
-        if (!model) continue;
+        if (!model) throw new Error('Missing Open TTS model');
 
         const href = modelHtml.match(/href="([^"]+)"/)?.[1];
         const link = href && /^https?:\/\/\S+$/.test(href) ? href : undefined;

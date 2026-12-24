@@ -11,7 +11,7 @@
 // Each issue carries a hidden marker with the task id. A rerun finds its issues by that marker: it never opens
 // a second issue for a task, never reopens a closed one, and closes an open one whose gap has been filled.
 import { dataPath, readJson } from './lib/util.ts';
-import { voidHeadline } from '../src/lib/score-eligibility.ts';
+import { voidStoredHeadline } from '../src/lib/score-eligibility.ts';
 import { readScores } from './lib/scores.ts';
 import { openTasks, issueOf, type AuditFind, type Find, type Task, type TaskBoard, type TaskGroup, type UnreadBoard } from '../src/lib/tasks.ts';
 import type { Benchmark, Model } from '../src/lib/types.ts';
@@ -43,8 +43,8 @@ const add = (model: string | undefined | null) => {
 };
 for (const r of epoch.rows) add(r[1] as string);
 for (const r of lb.rows) {
-  const info = r[9] as { verified?: boolean; models?: string[] } | undefined;
-  if (!voidHeadline(r[0] as string, info?.verified) && (info?.models?.length ?? 0) < 2) add(r[1] as string);
+  const info = r[9] as { models?: string[] } | undefined;
+  if (!voidStoredHeadline(r) && (info?.models?.length ?? 0) < 2) add(r[1] as string);
 }
 for (const d of docs) for (const _ of d.results) add(d.model);
 // every model record has a page, the same rule as featuredModels in src/lib/data.ts

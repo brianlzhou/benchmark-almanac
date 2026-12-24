@@ -13,7 +13,7 @@ import { mkdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } 
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { ROOT, dataPath, readJson } from './lib/util.ts';
-import { mockLeaderboard, voidHeadline } from '../src/lib/score-eligibility.ts';
+import { mockLeaderboard, voidStoredHeadline } from '../src/lib/score-eligibility.ts';
 import { readScores } from './lib/scores.ts';
 import { boardKindOf } from '../src/lib/board-updates.ts';
 import { checkMeasureTables, harnessForMeasure, parseMeasureTables } from '../src/lib/measure-tables.ts';
@@ -201,7 +201,7 @@ for (const r of lb.rows as any[][]) {
   const prod = productForRow(productIndex, { benchmark: r[0], model: r[1], harness: r[3] }, lb.boards[r[0]]);
   putScore({
     benchmark: r[0], model: r[1], entry_kind: classifyEntryKind(entryKindCtx, r[0], r[1], r[3], r[9]), source: 'leaderboard',
-    independent: Number(!mockLeaderboard(r[0])), claim: 0, site_hidden: Number(voidHeadline(r[0], r[9]?.verified)),
+    independent: Number(!mockLeaderboard(r[0])), claim: 0, site_hidden: Number(voidStoredHeadline(r)),
     setting: r[2], harness: r[3], harness_id: harnessIdOf(r[3], r[0]), product_id: prod?.id ?? null, value: r[4], unit: unitOf(r[0]), date: r[5] ?? released.get(r[1]) ?? null,
     cost: r[6] ?? null, tokens: r[7] ?? null, metrics: json(r[8]), license: info?.license, noncommercial: info?.nc ? 1 : 0,
   });
@@ -212,7 +212,7 @@ for (const r of (lb.others ?? []) as any[][]) {
   const prod = productForRow(productIndex, { benchmark: r[0], model: '', name: r[1], harness: r[3] }, lb.boards[r[0]]);
   putScore({
     benchmark: r[0], entry_name: r[1], entry_kind: classifyNamedEntryKind(benchById.get(r[0]), r[9]), source: 'leaderboard',
-    independent: Number(!mockLeaderboard(r[0])), claim: 0, site_hidden: Number(voidHeadline(r[0], r[9]?.verified)),
+    independent: Number(!mockLeaderboard(r[0])), claim: 0, site_hidden: Number(voidStoredHeadline(r)),
     setting: r[2], harness: r[3], harness_id: harnessIdOf(r[3], r[0]), product_id: prod?.id ?? null, value: r[4], unit: unitOf(r[0]), date: r[5] ?? null,
     cost: r[6] ?? null, tokens: r[7] ?? null, metrics: json(r[8]), license: info?.license, noncommercial: info?.nc ? 1 : 0,
   });
