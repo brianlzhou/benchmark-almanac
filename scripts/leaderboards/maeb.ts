@@ -2,6 +2,7 @@
 // The current API renamed the beta benchmark. Only published whole-benchmark aggregates qualify. Keep model metadata, embedding dimensions, task and group scores.
 import type { Leaderboard, LeaderboardRow } from './types.ts';
 import { fetchJson } from '../lib/util.ts';
+import { benchmarkModel } from '../lib/boards/mteb-benchmark-model.ts';
 
 const FEED = "https://mteb-leaderboard-backend.hf.space/v1/benchmarks/MAEB%28v1%29/scores";
 const board: Leaderboard = {
@@ -24,7 +25,7 @@ const board: Leaderboard = {
     const rows: LeaderboardRow[] = await (async (): Promise<LeaderboardRow[]> => {
       const data = await fetchJson<{
         rows: {
-          model: {name: string; openWeights?: boolean; license?: string; opennessScore?: number};
+          model: {name: string; url?: string; openWeights?: boolean; license?: string; opennessScore?: number};
           meanTask: number; meanTaskType?: number; meanPrivate?: number; meanPublic?: number;
           activeParamsB?: number; totalParamsB?: number; maxTokens?: number; embeddingDim?: number; zeroShotPct?: number;
           scoresByTaskType: Record<string, number>; scoresByTask?: Record<string, number>;
@@ -58,7 +59,7 @@ const board: Leaderboard = {
         if (typeof r.meanPublic === 'number') addPart('Public', r.meanPublic, 'Split', 'meanPublic');
         if (typeof r.meanPrivate === 'number') addPart('Private', r.meanPrivate, 'Split', 'meanPrivate');
         return {
-          model: r.model.name.replace(/^[^/]+\//, ''), score: r.meanTask * 100, metrics,
+          ...benchmarkModel(r.model), score: r.meanTask * 100, metrics,
           params: r.totalParamsB ?? undefined, open: r.model.openWeights ?? undefined,
           license: r.model.license || undefined,
         };
