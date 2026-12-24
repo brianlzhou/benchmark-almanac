@@ -119,7 +119,8 @@ const singles = available.flatMap((m) => {
   const run = runs.find((s) => Number.isFinite(valueOf(s, m.key)));
   if (!run) return [];
   const x = valueOf(run, m.key)!;
-  const unit = m.unit;
+  // A scale follows the value in this table, so “Parameters (millions)” becomes “60 million”.
+  const unit = m.unit === 'thousands' || m.unit === 'millions' || m.unit === 'billions' ? m.unit.slice(0, -1) : m.unit;
   const value = m.key === 'cost' && hasCost ? boardCost(x)
     : unit === '%' ? x + '%' : unit === 'usd' || unit === '$' ? '$' + x
     : !unit || unit === 'score' || unit === 'count' ? String(x) : x + ' ' + unit;
