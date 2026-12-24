@@ -36,10 +36,14 @@ test('MIZAN keeps the Qwen effort, non-thinking run and FP8 label separate', asy
   await assert.rejects(read, /Unknown MIZAN/);
 });
 
-test('MIZAN keeps older effort spellings and IFEval settings', () => {
+test('MIZAN distinguishes the explicit effort spellings from the general thinking flag', () => {
   assert.equal(mizanSetting('Qwen4-35B-A3B (low-reasoning)', '✅', 'ifeval'), 'low reasoning');
   assert.equal(mizanSetting('gpt-5-mini-minimal-reasoning', '✔️'), 'minimal reasoning');
-  assert.equal(mizanSetting('gpt-5-mini-minimal-reasoning', '✔️', 'ifeval'), 'Thinking');
+  assert.equal(mizanSetting('gpt-5-mini-minimal-reasoning', '✔️', 'ifeval'), 'minimal reasoning');
+  assert.equal(mizanSetting('gpt-5-mini', '✔️', 'ifeval'), 'Thinking');
+  assert.equal(mizanSetting('Muse-Glimmer-1.5-30B-low-reasoning', '✔️', 'ifeval'), 'low reasoning');
+  assert.equal(mizanSetting('Muse-Glimmer-1.5-30B-high-reasoning', '✔️', 'ifeval'), 'high reasoning');
+  assert.throws(() => mizanSetting('Muse-Glimmer-1.5-30B-high-reasoning', '❌', 'ifeval'), /Conflicting/);
   assert.equal(mizanSetting('deepseek-reasoner', '✔'), 'Thinking');
   assert.equal(mizanSetting('base', '✅'), 'Thinking');
   assert.equal(mizanSetting('base', '❌'), 'Non-thinking');

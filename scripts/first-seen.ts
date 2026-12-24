@@ -70,6 +70,7 @@ function keysOf(s: Scores) {
   const arenaRows: BoardRow[] = [];
   const speechRows: BoardRow[] = [];
   const helmetRows: BoardRow[] = [];
+  const persianRows: BoardRow[] = [];
   const robotRows: BoardRow[] = [];
   const medBenchRows = new Map<string, BoardRow>();
   const xtdRows = new Map<string, BoardRow>();
@@ -87,6 +88,7 @@ function keysOf(s: Scores) {
     if (r[0] === 'webdev-arena') webDevRows.push(r);
     if (arenaBoards.has(r[0]) && entry === r[1]) arenaRows.push(r);
     if (r[0] === 'helmet' && entry === r[1]) helmetRows.push(r);
+    if (r[0] === 'persian-ifeval' && r[2] === 'Thinking' && r[3] === null) persianRows.push(r);
     if (r[0] === 'hf-speech-bench') speechRows.push(r);
     if (r[0] === 'robomme' && entry.startsWith('~')) robotRows.push(r);
     if (r[0] === 'medbench-opencompass' || r[0] === 'medbench-opencompass-v5-llm') medBenchRows.set(k, r);
@@ -100,7 +102,7 @@ function keysOf(s: Scores) {
     const b = k.slice(0, k.indexOf('\t'));
     perBoard.set(b, (perBoard.get(b) ?? 0) + 1);
   }
-  return { entries, blends, annotated, researchRows, webDevRows, arenaRows, speechRows, helmetRows, robotRows, xtdRows, medBenchRows, perBoard, boards: s.boards };
+  return { entries, blends, annotated, researchRows, webDevRows, arenaRows, speechRows, helmetRows, persianRows, robotRows, xtdRows, medBenchRows, perBoard, boards: s.boards };
 }
 
 export function snapshot(scores: Scores, models: CatalogModel[], aliases: BoardAliases = {}) {
@@ -428,6 +430,7 @@ for (const [id] of restoredLabels) correctedBoards.add(id);
 for (const [id] of criSources) correctedBoards.add(id);
 correctedBoards.add('vamos-index');
 correctedBoards.add('helmet');
+correctedBoards.add('persian-ifeval');
 correctedBoards.add('robocasa365');
 correctedBoards.add('spreadsheetbench-2-verified');
 
@@ -1086,9 +1089,43 @@ function robotMoves(prev: Snapshot, cur: Snapshot, moved: Map<string, string>, c
   }
 }
 
+// IFEval labelled seven explicit effort runs as Thinking. On four GPT pairs
+// the other run keeps that label. A duplicate key cannot donate a date.
+function persianEffortMoves(prev: Snapshot, cur: Snapshot, moved: Map<string, string>, candidates: Set<string>) {
+  const id = 'persian-ifeval', board = cur.boards[id];
+  if (board?.url !== 'https://mcinext-mizan-llm-leaderboard.hf.space/' ||
+      board.feed !== 'https://huggingface.co/spaces/MCINext/mizan-llm-leaderboard/raw/main/leaderboard/boards_data/ifeval.jsonl' ||
+      !sameSource(prev.boards[id], board)) return;
+  for (const [model, setting, score, companion] of [
+    ['muse-glimmer-1-5', 'low reasoning', 92.22, null],
+    ['qwen3-5-35b-a3b', 'low reasoning', 73.13, null],
+    ['~Qwen3.8-Flash-Next-AWQ-W4A16-low-reasoning', 'low reasoning', 87.22, null],
+    ['gpt-oss-120b', 'low reasoning', 81.95, 88.66],
+    ['gpt-oss-20b', 'low reasoning', 75.07, 85.86],
+    ['gpt-5-mini', 'minimal reasoning', 85.61, 91.04],
+    ['gpt-5-nano', 'minimal reasoning', 74.45, 89.72],
+  ] as const) {
+    const old = rowKey(id, model, 'Thinking', null), key = rowKey(id, model, setting, null);
+    if (!prev.entries.has(old) || prev.entries.has(key) || !cur.entries.get(key) || candidates.has(key)) continue;
+    const row = cur.annotated.get(key);
+    if (!row || row[4] !== score || Object.keys(row[8] ?? {}).length !== 19) continue;
+    const prior = prev.persianRows.filter(r => r[1] === row[1]);
+    if (!prior.some(r => isDeepStrictEqual(r, row.with(2, 'Thinking')))) continue;
+    if (companion === null) {
+      if (prior.length !== 1 || cur.entries.has(old) || !prev.entries.get(old)) continue;
+    } else {
+      const kept = cur.annotated.get(old);
+      if (prior.length !== 2 || prev.entries.get(old) !== null || !cur.entries.get(old) || kept?.[4] !== companion ||
+          !prior.some(r => isDeepStrictEqual(r, kept))) continue;
+    }
+    moved.set(key, old);
+  }
+}
+
 function annotationMoves(prev: Snapshot, cur: Snapshot, moved: Map<string, string>, candidates: Set<string>) {
   restoredLabelMoves(prev, cur, moved, candidates);
   helmetMoves(prev, cur, moved, candidates);
+  persianEffortMoves(prev, cur, moved, candidates);
   robotMoves(prev, cur, moved, candidates);
   speechMoves(prev, cur, moved);
   webDevMoves(prev, cur, moved, candidates);
