@@ -1432,5 +1432,34 @@
         "numbers": "Of 209 distinct column substitutions, the audit attributed 72 to the question, 37 to the schema and 69 to model error. It left 31 undecided. Ambiguity accounted for 61.2% of the 178 classified substitutions. Requiring the alternative column to supply the requested level of detail reduced that share to 54.5%."
       }
     ]
+  },
+  {
+    "id": "husain-saha-ai-benchmarks-2026-12-17",
+    "title": "Lies, Damned Lies, and AI Benchmarks",
+    "author": "Hamel’s Blog",
+    "people": [
+      "Hamel Husain",
+      "Antaripa Saha"
+    ],
+    "date": "2026-12-17",
+    "url": "https://hamel.dev/blog/posts/benchmarks/",
+    "source": "write-up",
+    "findings": [
+      {
+        "benchmark": "rteb",
+        "problems": [
+          "wrong-labels"
+        ],
+        "summary": "In DS1000Retrieval, a model could retrieve the correct code and lose credit because the grader expected another copy. In WikiSQLRetrieval, one reference query counted records when the question asked for a date.",
+        "status": "open",
+        "numbers": "Husain and Saha found that 1,856 of 1,998 DS1000Retrieval documents had an identical copy credited to a different query.",
+        "fixes": [
+          {
+            "label": "Proposed DS1000Retrieval correction",
+            "url": "https://github.com/embeddings-benchmark/mteb/pull/6425"
+          }
+        ]
+      }
+    ]
   }
 ]
