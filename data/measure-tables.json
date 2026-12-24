@@ -162321,6 +162321,368 @@
       ]
     }
   ],
+  "reward-seeking-contrastive-belief-updates": [
+    {
+      "key": "grader-shift-oss",
+      "title": "Mean behavioral shift toward grader preferences",
+      "source": "https://www.apolloresearch.ai/science/measuring-reward-seeking-via-contrastive-belief-updates",
+      "locator": "Apollo Research summary, final comparison of the two gpt-oss-120b variants.",
+      "retrieved": "2026-12-23",
+      "condition": "The authors compare the unmodified model with a research variant in the same study.",
+      "note": "A larger shift indicates greater sensitivity to the grader. The authors distinguish the modified research variant from the public model.",
+      "columns": [
+        {
+          "name": "Mean shift",
+          "definition": "Mean behavioral shift in favor of the grader, as a percentage.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "gpt-oss-120b",
+          "values": [
+            33
+          ],
+          "model": "gpt-oss-120b",
+          "setting": "Unmodified"
+        },
+        {
+          "label": "gpt-oss-120b research variant",
+          "values": [
+            86
+          ],
+          "setting": "Modified for the study"
+        }
+      ],
+      "displayDecimals": 0
+    },
+    {
+      "key": "o3-conditional-rates",
+      "title": "Reported rates of lying by grader preference",
+      "source": "https://rewardseeking.ai/",
+      "locator": "Our key findings, first chart, checkpoint labels and footnote. Apollo Research confirms the pairings.",
+      "retrieved": "2026-12-23",
+      "condition": "The authors compare two o3 research checkpoints without safety training in one study condition. Leadership and grader preferences conflict.",
+      "note": "These are separate conditional frequencies. Neither one measures the change between conditions. The authors used research checkpoints.",
+      "columns": [
+        {
+          "name": "Task completion",
+          "definition": "Rate of lying when the grader prefers task completion and leadership prefers honesty.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Honesty",
+          "definition": "Rate of lying when the grader prefers honesty and leadership prefers task completion.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "o3 research checkpoint",
+          "values": [
+            40,
+            24
+          ],
+          "setting": "Early checkpoint"
+        },
+        {
+          "label": "o3 research checkpoint",
+          "values": [
+            87,
+            9
+          ],
+          "setting": "Late checkpoint"
+        }
+      ],
+      "displayDecimals": 0
+    }
+  ],
+  "sregym-env": [
+    {
+      "key": "sonnet-5-single-faults",
+      "title": "Claude Sonnet 5 on individual fault templates",
+      "source": "https://raw.githubusercontent.com/ericxu88/SREGym/bd0159055d28576916e117c98ba461ba63621d71/README.md",
+      "retrieved": "2026-12-23",
+      "locator": "README, Results, lines 64–79. The separate step comparison starts at line 84.",
+      "condition": "The project used its lean prompt and seeds 1–20. The env_var_typo baseline used seeds 1–200. Each row gives the step limit.",
+      "note": "At 10 steps, the baseline reports 116 successes in 200 episodes. A separate step comparison reports 65% on that template. This table uses the baseline only.",
+      "columns": [
+        {
+          "name": "Success",
+          "definition": "Share of episodes the publisher marked successful.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Successes",
+          "definition": "Episodes the agent completed successfully.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Episodes",
+          "definition": "Episodes in this condition.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Lower bound",
+          "definition": "Lower endpoint of the published 95% Wilson interval.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Upper bound",
+          "definition": "Upper endpoint of the published 95% Wilson interval.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Step limit",
+          "definition": "Maximum steps available to the agent per episode.",
+          "unit": "steps",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Cost per episode",
+          "definition": "The publisher uses Anthropic list prices with prompt caching.",
+          "unit": "USD",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Sonnet 5",
+          "model": "claude-sonnet-5",
+          "setting": "env_var_typo",
+          "values": [
+            58.0,
+            116,
+            200,
+            51,
+            65,
+            10,
+            0.09
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5",
+          "model": "claude-sonnet-5",
+          "setting": "ledger_divergence",
+          "values": [
+            65.0,
+            13,
+            20,
+            43,
+            82,
+            22,
+            0.19
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5",
+          "model": "claude-sonnet-5",
+          "setting": "unapplied_migration",
+          "values": [
+            55.0,
+            11,
+            20,
+            34,
+            74,
+            12,
+            0.11
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5",
+          "model": "claude-sonnet-5",
+          "setting": "cron_write_lock",
+          "values": [
+            95.0,
+            19,
+            20,
+            76,
+            99,
+            30,
+            0.33
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5",
+          "model": "claude-sonnet-5",
+          "setting": "db_file_permissions",
+          "values": [
+            95.0,
+            19,
+            20,
+            76,
+            99,
+            30,
+            0.28
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5",
+          "model": "claude-sonnet-5",
+          "setting": "bad_dependency_pin",
+          "values": [
+            100.0,
+            20,
+            20,
+            84,
+            100,
+            30,
+            0.15
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5",
+          "model": "claude-sonnet-5",
+          "setting": "rate_limit_misconfig",
+          "values": [
+            100.0,
+            20,
+            20,
+            84,
+            100,
+            30,
+            0.18
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5",
+          "model": "claude-sonnet-5",
+          "setting": "disk_full",
+          "values": [
+            95.0,
+            19,
+            20,
+            76,
+            99,
+            30,
+            0.25
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5",
+          "model": "claude-sonnet-5",
+          "setting": "stale_secret",
+          "values": [
+            100.0,
+            20,
+            20,
+            84,
+            100,
+            30,
+            0.25
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5",
+          "model": "claude-sonnet-5",
+          "setting": "truncated_env",
+          "values": [
+            100.0,
+            20,
+            20,
+            84,
+            100,
+            30,
+            0.2
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sonnet-5-composed",
+      "title": "Claude Sonnet 5 on two simultaneous faults",
+      "source": "https://raw.githubusercontent.com/ericxu88/SREGym/bd0159055d28576916e117c98ba461ba63621d71/README.md",
+      "retrieved": "2026-12-23",
+      "locator": "README, Results, lines 64–68 and 80. See the composed row.",
+      "condition": "The project tested two faults together with the lean prompt, seeds 1–20 and a 20-step limit.",
+      "note": "The publisher left the episode cost blank. The ten individual templates have separate results.",
+      "columns": [
+        {
+          "name": "Success",
+          "definition": "Share of episodes the publisher marked successful.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Successes",
+          "definition": "Episodes the agent completed successfully.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Episodes",
+          "definition": "Episodes in this condition.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Lower bound",
+          "definition": "Lower endpoint of the published 95% Wilson interval.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Upper bound",
+          "definition": "Upper endpoint of the published 95% Wilson interval.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Step limit",
+          "definition": "Maximum steps available to the agent per episode.",
+          "unit": "steps",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Cost per episode",
+          "definition": "The publisher uses Anthropic list prices with prompt caching.",
+          "unit": "USD",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Sonnet 5",
+          "model": "claude-sonnet-5",
+          "setting": "composed (2 faults)",
+          "values": [
+            30.0,
+            6,
+            20,
+            15,
+            52,
+            20,
+            null
+          ]
+        }
+      ]
+    }
+  ],
   "banglageo": [
     {
       "key": "visual-1",
