@@ -28,6 +28,8 @@ export interface FeedItem {
   title: string;
   link: string;
   date: string;
+  /** A publication date can start a release review. An edit date cannot. */
+  published?: string;
   /** The item's HTML body: full content when the feed has it, else the summary. */
   html: string;
 }
@@ -46,10 +48,12 @@ export function parseFeed(xml: string): FeedItem[] {
   for (const m of xml.matchAll(/<(item|entry)\b[^>]*>([\s\S]*?)<\/\1>/g)) {
     const b = m[2];
     const link = field(b, 'link') || (b.match(/<link[^>]*rel="alternate"[^>]*href="([^"]+)"/) ?? b.match(/<link[^>]*href="([^"]+)"/) ?? [])[1] || '';
+    const published = field(b, 'pubDate') || field(b, 'published');
     out.push({
       title: stripTags(field(b, 'title')),
       link: decode(link.trim()),
-      date: isoDate(field(b, 'pubDate') || field(b, 'published') || field(b, 'updated') || field(b, 'dc:date')),
+      date: isoDate(published || field(b, 'updated') || field(b, 'dc:date')),
+      published: isoDate(published) || undefined,
       html: field(b, 'content:encoded') || field(b, 'content') || field(b, 'description') || field(b, 'summary'),
     });
   }
