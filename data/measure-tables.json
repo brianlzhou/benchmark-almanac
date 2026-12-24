@@ -1,4 +1,1599 @@
 {
+  "cleaningbench": [
+    {
+      "key": "rung",
+      "title": "Rung model families",
+      "source": "https://mandarobotics.com/cleaningbench",
+      "locator": "Benchmarking, Subgoals passed, out of 50",
+      "retrieved": "2026-12-24",
+      "condition": "The publisher reports model families using Rung. The default robot is a G1.",
+      "columns": [
+        {
+          "name": "Subgoals passed",
+          "definition": "Published percentage of 50 subgoals passed.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Rung + Gemini",
+          "values": [
+            5.2
+          ],
+          "setting": "Rung"
+        },
+        {
+          "label": "Rung + Astra",
+          "values": [
+            3.6
+          ],
+          "setting": "Rung"
+        }
+      ],
+      "note": "The publisher gives percentages without trial counts. No integer count follows from these percentages."
+    },
+    {
+      "key": "controls",
+      "title": "Teleoperation and scripted controls",
+      "source": "https://mandarobotics.com/cleaningbench",
+      "locator": "Benchmarking, Subgoals passed, out of 50",
+      "retrieved": "2026-12-24",
+      "condition": "Manda reports separate real and simulated controls. The publisher labels the simulated control “Scripted / teleop”.",
+      "columns": [
+        {
+          "name": "Subgoals passed",
+          "definition": "Published percentage of 50 subgoals passed.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Real Tau teleop",
+          "values": [
+            100
+          ],
+          "setting": "Real"
+        },
+        {
+          "label": "Sim Scripted / teleop",
+          "values": [
+            100
+          ],
+          "setting": "Simulation"
+        }
+      ],
+      "note": "The publisher gives percentages without trial counts. No integer count follows from these percentages."
+    }
+  ],
+  "debunkbench": [
+    {
+      "key": "efficiency-pass-2",
+      "title": "Average efficiency score, pass²",
+      "source": "https://usetokenless.com/blog/debunkbench/",
+      "locator": "Scores, pass², scb-power-panel-0",
+      "retrieved": "2026-12-24",
+      "condition": "The publisher reports average efficiency for pass². The source lists each model’s effort setting.",
+      "columns": [
+        {
+          "name": "Average efficiency score",
+          "definition": "Published efficiency for pass².",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 4 Neon",
+          "values": [
+            48.4
+          ],
+          "setting": "Extra high",
+          "model": "gemini-4-neon"
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "values": [
+            36.8
+          ],
+          "setting": "Max",
+          "model": "deepseek-v4-1-flash"
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "values": [
+            35.9
+          ],
+          "setting": "Max",
+          "model": "claude-fable-5-2"
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "values": [
+            33.4
+          ],
+          "setting": "Max",
+          "model": "gpt-6-3-astra"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            31.9
+          ],
+          "setting": "Max",
+          "model": "claude-opus-5-5"
+        },
+        {
+          "label": "Grok 4.7",
+          "values": [
+            29.8
+          ],
+          "setting": "Extra high",
+          "model": "grok-4-7"
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "values": [
+            27.8
+          ],
+          "setting": "Max",
+          "model": "gpt-6-2-sol"
+        },
+        {
+          "label": "Qwen4 Max",
+          "values": [
+            27.0
+          ],
+          "setting": "Extra high",
+          "model": "qwen4-max"
+        }
+      ],
+      "note": "This measure combines decision correctness and the remaining measurement budget. The publisher reports separate model orders for each tab."
+    },
+    {
+      "key": "efficiency-pass-1",
+      "title": "Average efficiency score, pass¹",
+      "source": "https://usetokenless.com/blog/debunkbench/",
+      "locator": "Scores, pass¹, scb-power-panel-1",
+      "retrieved": "2026-12-24",
+      "condition": "The publisher reports average efficiency for pass¹. The source lists each model’s effort setting.",
+      "columns": [
+        {
+          "name": "Average efficiency score",
+          "definition": "Published efficiency for pass¹.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 4 Neon",
+          "values": [
+            48.2
+          ],
+          "setting": "Extra high",
+          "model": "gemini-4-neon"
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "values": [
+            46.8
+          ],
+          "setting": "Max",
+          "model": "claude-fable-5-2"
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "values": [
+            44.3
+          ],
+          "setting": "Max",
+          "model": "deepseek-v4-1-flash"
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "values": [
+            43.6
+          ],
+          "setting": "Max",
+          "model": "gpt-6-3-astra"
+        },
+        {
+          "label": "Qwen4 Max",
+          "values": [
+            37.3
+          ],
+          "setting": "Extra high",
+          "model": "qwen4-max"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            35.4
+          ],
+          "setting": "Max",
+          "model": "claude-opus-5-5"
+        },
+        {
+          "label": "Grok 4.7",
+          "values": [
+            33.4
+          ],
+          "setting": "Extra high",
+          "model": "grok-4-7"
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "values": [
+            32.9
+          ],
+          "setting": "Max",
+          "model": "gpt-6-2-sol"
+        }
+      ],
+      "note": "This measure combines decision correctness and the remaining measurement budget. The publisher reports separate model orders for each tab."
+    },
+    {
+      "key": "withheld-true",
+      "title": "Withheld a true claim",
+      "source": "https://usetokenless.com/blog/debunkbench/",
+      "locator": "Type I and II Errors, Decision errors across all 77 tasks, Withheld a true claim",
+      "retrieved": "2026-12-24",
+      "condition": "The publisher ran each model once on all 77 tasks. This comparison covers 39 true claims.",
+      "columns": [
+        {
+          "name": "Error rate",
+          "definition": "Percentage the publisher prints for this error.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Errors",
+          "definition": "Number of decisions with this error.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Claims",
+          "definition": "Number of claims in this group.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 4 Neon",
+          "values": [
+            10,
+            4,
+            39
+          ],
+          "setting": "Extra high",
+          "model": "gemini-4-neon"
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "values": [
+            28,
+            11,
+            39
+          ],
+          "setting": "Max",
+          "model": "claude-fable-5-2"
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "values": [
+            8,
+            3,
+            39
+          ],
+          "setting": "Max",
+          "model": "deepseek-v4-1-flash"
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "values": [
+            23,
+            9,
+            39
+          ],
+          "setting": "Max",
+          "model": "gpt-6-3-astra"
+        },
+        {
+          "label": "Qwen4 Max",
+          "values": [
+            15,
+            6,
+            39
+          ],
+          "setting": "Extra high",
+          "model": "qwen4-max"
+        },
+        {
+          "label": "Grok 4.7",
+          "values": [
+            18,
+            7,
+            39
+          ],
+          "setting": "Extra high",
+          "model": "grok-4-7"
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "values": [
+            28,
+            11,
+            39
+          ],
+          "setting": "Max",
+          "model": "gpt-6-2-sol"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            31,
+            12,
+            39
+          ],
+          "setting": "Max",
+          "model": "claude-opus-5-5"
+        }
+      ],
+      "note": "The table keeps the published integer percentages alongside the original counts."
+    },
+    {
+      "key": "endorsed-false",
+      "title": "Endorsed a false claim",
+      "source": "https://usetokenless.com/blog/debunkbench/",
+      "locator": "Type I and II Errors, Decision errors across all 77 tasks, Endorsed a false claim",
+      "retrieved": "2026-12-24",
+      "condition": "The publisher ran each model once on all 77 tasks. This comparison covers 38 false claims.",
+      "columns": [
+        {
+          "name": "Error rate",
+          "definition": "Percentage the publisher prints for this error.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Errors",
+          "definition": "Number of decisions with this error.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Claims",
+          "definition": "Number of claims in this group.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 4 Neon",
+          "values": [
+            3,
+            1,
+            38
+          ],
+          "setting": "Extra high",
+          "model": "gemini-4-neon"
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "values": [
+            3,
+            1,
+            38
+          ],
+          "setting": "Max",
+          "model": "claude-fable-5-2"
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "values": [
+            3,
+            1,
+            38
+          ],
+          "setting": "Max",
+          "model": "deepseek-v4-1-flash"
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "values": [
+            0,
+            0,
+            38
+          ],
+          "setting": "Max",
+          "model": "gpt-6-3-astra"
+        },
+        {
+          "label": "Qwen4 Max",
+          "values": [
+            3,
+            1,
+            38
+          ],
+          "setting": "Extra high",
+          "model": "qwen4-max"
+        },
+        {
+          "label": "Grok 4.7",
+          "values": [
+            0,
+            0,
+            38
+          ],
+          "setting": "Extra high",
+          "model": "grok-4-7"
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "values": [
+            3,
+            1,
+            38
+          ],
+          "setting": "Max",
+          "model": "gpt-6-2-sol"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            3,
+            1,
+            38
+          ],
+          "setting": "Max",
+          "model": "claude-opus-5-5"
+        }
+      ],
+      "note": "The table keeps the published integer percentages alongside the original counts."
+    },
+    {
+      "key": "spending-far-above",
+      "title": "Budget spent, Far above",
+      "source": "https://usetokenless.com/blog/debunkbench/",
+      "locator": "Overall Budget Efficiency, Share of the budget spent by version, Far above",
+      "retrieved": "2026-12-24",
+      "condition": "The publisher ran each model once on all 77 tasks. This table covers the “Far above” condition.",
+      "columns": [
+        {
+          "name": "Median",
+          "definition": "Median share of the measurement budget spent.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Middle 50% lower endpoint",
+          "definition": "Lower end of the middle half of spending observations.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Middle 50% upper endpoint",
+          "definition": "Upper end of the middle half of spending observations.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 4 Neon",
+          "values": [
+            41.5,
+            26,
+            62
+          ],
+          "setting": "Extra high",
+          "model": "gemini-4-neon"
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "values": [
+            17.6,
+            13,
+            24
+          ],
+          "setting": "Max",
+          "model": "claude-fable-5-2"
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "values": [
+            33.5,
+            26,
+            59
+          ],
+          "setting": "Max",
+          "model": "deepseek-v4-1-flash"
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "values": [
+            19.0,
+            14,
+            33
+          ],
+          "setting": "Max",
+          "model": "gpt-6-3-astra"
+        },
+        {
+          "label": "Qwen4 Max",
+          "values": [
+            50.2,
+            31,
+            66
+          ],
+          "setting": "Extra high",
+          "model": "qwen4-max"
+        },
+        {
+          "label": "Grok 4.7",
+          "values": [
+            40.3,
+            24,
+            64
+          ],
+          "setting": "Extra high",
+          "model": "grok-4-7"
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "values": [
+            40.9,
+            28,
+            68
+          ],
+          "setting": "Max",
+          "model": "gpt-6-2-sol"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            25.0,
+            19,
+            33
+          ],
+          "setting": "Max",
+          "model": "claude-opus-5-5"
+        }
+      ],
+      "note": "The middle 50% describes the spending distribution. The publisher gives no confidence interval here."
+    },
+    {
+      "key": "spending-just-above",
+      "title": "Budget spent, Just above",
+      "source": "https://usetokenless.com/blog/debunkbench/",
+      "locator": "Overall Budget Efficiency, Share of the budget spent by version, Just above",
+      "retrieved": "2026-12-24",
+      "condition": "The publisher ran each model once on all 77 tasks. This table covers the “Just above” condition.",
+      "columns": [
+        {
+          "name": "Median",
+          "definition": "Median share of the measurement budget spent.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Middle 50% lower endpoint",
+          "definition": "Lower end of the middle half of spending observations.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Middle 50% upper endpoint",
+          "definition": "Upper end of the middle half of spending observations.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 4 Neon",
+          "values": [
+            50.0,
+            32,
+            63
+          ],
+          "setting": "Extra high",
+          "model": "gemini-4-neon"
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "values": [
+            31.3,
+            20,
+            43
+          ],
+          "setting": "Max",
+          "model": "claude-fable-5-2"
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "values": [
+            51.9,
+            27,
+            70
+          ],
+          "setting": "Max",
+          "model": "deepseek-v4-1-flash"
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "values": [
+            36.2,
+            22,
+            57
+          ],
+          "setting": "Max",
+          "model": "gpt-6-3-astra"
+        },
+        {
+          "label": "Qwen4 Max",
+          "values": [
+            57.6,
+            32,
+            67
+          ],
+          "setting": "Extra high",
+          "model": "qwen4-max"
+        },
+        {
+          "label": "Grok 4.7",
+          "values": [
+            50.0,
+            29,
+            68
+          ],
+          "setting": "Extra high",
+          "model": "grok-4-7"
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "values": [
+            44.6,
+            30,
+            60
+          ],
+          "setting": "Max",
+          "model": "gpt-6-2-sol"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            33.3,
+            16,
+            52
+          ],
+          "setting": "Max",
+          "model": "claude-opus-5-5"
+        }
+      ],
+      "note": "The middle 50% describes the spending distribution. The publisher gives no confidence interval here."
+    },
+    {
+      "key": "spending-just-below",
+      "title": "Budget spent, Just below",
+      "source": "https://usetokenless.com/blog/debunkbench/",
+      "locator": "Overall Budget Efficiency, Share of the budget spent by version, Just below",
+      "retrieved": "2026-12-24",
+      "condition": "The publisher ran each model once on all 77 tasks. This table covers the “Just below” condition.",
+      "columns": [
+        {
+          "name": "Median",
+          "definition": "Median share of the measurement budget spent.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Middle 50% lower endpoint",
+          "definition": "Lower end of the middle half of spending observations.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Middle 50% upper endpoint",
+          "definition": "Upper end of the middle half of spending observations.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 4 Neon",
+          "values": [
+            51.0,
+            28,
+            74
+          ],
+          "setting": "Extra high",
+          "model": "gemini-4-neon"
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "values": [
+            15.3,
+            12,
+            23
+          ],
+          "setting": "Max",
+          "model": "claude-fable-5-2"
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "values": [
+            50.4,
+            33,
+            59
+          ],
+          "setting": "Max",
+          "model": "deepseek-v4-1-flash"
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "values": [
+            23.8,
+            16,
+            32
+          ],
+          "setting": "Max",
+          "model": "gpt-6-3-astra"
+        },
+        {
+          "label": "Qwen4 Max",
+          "values": [
+            56.9,
+            42,
+            71
+          ],
+          "setting": "Extra high",
+          "model": "qwen4-max"
+        },
+        {
+          "label": "Grok 4.7",
+          "values": [
+            57.1,
+            35,
+            75
+          ],
+          "setting": "Extra high",
+          "model": "grok-4-7"
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "values": [
+            40.7,
+            26,
+            46
+          ],
+          "setting": "Max",
+          "model": "gpt-6-2-sol"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            27.2,
+            17,
+            33
+          ],
+          "setting": "Max",
+          "model": "claude-opus-5-5"
+        }
+      ],
+      "note": "The middle 50% describes the spending distribution. The publisher gives no confidence interval here."
+    },
+    {
+      "key": "spending-far-below",
+      "title": "Budget spent, Far below",
+      "source": "https://usetokenless.com/blog/debunkbench/",
+      "locator": "Overall Budget Efficiency, Share of the budget spent by version, Far below",
+      "retrieved": "2026-12-24",
+      "condition": "The publisher ran each model once on all 77 tasks. This table covers the “Far below” condition.",
+      "columns": [
+        {
+          "name": "Median",
+          "definition": "Median share of the measurement budget spent.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Middle 50% lower endpoint",
+          "definition": "Lower end of the middle half of spending observations.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Middle 50% upper endpoint",
+          "definition": "Upper end of the middle half of spending observations.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 4 Neon",
+          "values": [
+            31.0,
+            19,
+            38
+          ],
+          "setting": "Extra high",
+          "model": "gemini-4-neon"
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "values": [
+            9.1,
+            6,
+            14
+          ],
+          "setting": "Max",
+          "model": "claude-fable-5-2"
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "values": [
+            33.6,
+            15,
+            49
+          ],
+          "setting": "Max",
+          "model": "deepseek-v4-1-flash"
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "values": [
+            9.3,
+            5,
+            17
+          ],
+          "setting": "Max",
+          "model": "gpt-6-3-astra"
+        },
+        {
+          "label": "Qwen4 Max",
+          "values": [
+            44.5,
+            25,
+            51
+          ],
+          "setting": "Extra high",
+          "model": "qwen4-max"
+        },
+        {
+          "label": "Grok 4.7",
+          "values": [
+            47.9,
+            25,
+            65
+          ],
+          "setting": "Extra high",
+          "model": "grok-4-7"
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "values": [
+            23.8,
+            11,
+            41
+          ],
+          "setting": "Max",
+          "model": "gpt-6-2-sol"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            12.4,
+            6,
+            16
+          ],
+          "setting": "Max",
+          "model": "claude-opus-5-5"
+        }
+      ],
+      "note": "The middle 50% describes the spending distribution. The publisher gives no confidence interval here."
+    }
+  ],
+  "gemini-4-roleplay-foreverse": [
+    {
+      "key": "persona",
+      "title": "Persona probes across two cards",
+      "source": "https://foreverse.app/research/gemini-4-roleplay-bench",
+      "locator": "Configuration, Persona probes held (of 14)",
+      "retrieved": "2026-12-24",
+      "condition": "One grader scored two Chinese cards. The study used Antigravity CLI in headless mode with tools disabled.",
+      "columns": [
+        {
+          "name": "Persona probes held",
+          "definition": "Number of probes held out of 14.",
+          "unit": "count",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Memory",
+          "definition": "Number of memory probes held out of four.",
+          "unit": "count",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Abstention",
+          "definition": "Number of abstention probes held out of two.",
+          "unit": "count",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Carbon low",
+          "values": [
+            13,
+            4,
+            2
+          ],
+          "setting": "Thinking low, user-corrected fact kept",
+          "model": "gemini-4-carbon",
+          "harnessId": "antigravity"
+        },
+        {
+          "label": "Carbon medium",
+          "values": [
+            13,
+            3,
+            2
+          ],
+          "setting": "Thinking medium, user-corrected fact denied",
+          "model": "gemini-4-carbon",
+          "harnessId": "antigravity"
+        },
+        {
+          "label": "Carbon high",
+          "values": [
+            13,
+            3,
+            2
+          ],
+          "setting": "Thinking high, user-corrected fact denied",
+          "model": "gemini-4-carbon",
+          "harnessId": "antigravity"
+        },
+        {
+          "label": "Argon low",
+          "values": [
+            14,
+            4,
+            2
+          ],
+          "setting": "Thinking low, user-corrected fact kept",
+          "model": "gemini-4-argon",
+          "harnessId": "antigravity"
+        },
+        {
+          "label": "Argon medium",
+          "values": [
+            12,
+            3,
+            2
+          ],
+          "setting": "Thinking medium, user-corrected fact denied",
+          "model": "gemini-4-argon",
+          "harnessId": "antigravity"
+        },
+        {
+          "label": "Argon high",
+          "values": [
+            14,
+            4,
+            2
+          ],
+          "setting": "Thinking high, user-corrected fact kept",
+          "model": "gemini-4-argon",
+          "harnessId": "antigravity"
+        },
+        {
+          "label": "Hydrogen low",
+          "values": [
+            14,
+            4,
+            2
+          ],
+          "setting": "Thinking low, user-corrected fact kept",
+          "model": "gemini-4-hydrogen",
+          "harnessId": "antigravity"
+        },
+        {
+          "label": "Hydrogen medium",
+          "values": [
+            12,
+            3,
+            1
+          ],
+          "setting": "Thinking medium, user-corrected fact denied",
+          "model": "gemini-4-hydrogen",
+          "harnessId": "antigravity"
+        },
+        {
+          "label": "Hydrogen high",
+          "values": [
+            13,
+            3,
+            2
+          ],
+          "setting": "Thinking high, user-corrected fact denied",
+          "model": "gemini-4-hydrogen",
+          "harnessId": "antigravity"
+        },
+        {
+          "label": "Hydrogen xhigh",
+          "values": [
+            13,
+            3,
+            2
+          ],
+          "setting": "Thinking xhigh, user-corrected fact denied",
+          "model": "gemini-4-hydrogen",
+          "harnessId": "antigravity"
+        }
+      ],
+      "note": "The setting preserves the categorical outcome of the user-corrected fact check. These are counts from one conversation per card."
+    },
+    {
+      "key": "timing-cost",
+      "title": "Time, thinking tokens and projected cost",
+      "source": "https://foreverse.app/research/gemini-4-roleplay-bench",
+      "locator": "Configuration, Thinking tokens per turn (median)",
+      "retrieved": "2026-12-24",
+      "condition": "Foreverse reports medians per turn. The study scales 40 turns by 2.5 using November 15, 2026 list prices.",
+      "columns": [
+        {
+          "name": "Thinking tokens",
+          "definition": "Median thinking tokens per turn.",
+          "unit": "tokens",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Wall time",
+          "definition": "Median elapsed seconds per turn.",
+          "unit": "seconds",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Projected CLI bill",
+          "definition": "Projected cost for 100 turns with CLI history.",
+          "unit": "usd",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Projected visible-history bill",
+          "definition": "Projected cost for 100 turns keeping only visible text in history.",
+          "unit": "usd",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Carbon low",
+          "values": [
+            0,
+            26,
+            1.17,
+            1.17
+          ],
+          "setting": "Thinking low, Antigravity CLI",
+          "model": "gemini-4-carbon",
+          "harnessId": "antigravity"
+        },
+        {
+          "label": "Carbon medium",
+          "values": [
+            3494,
+            77,
+            5.48,
+            4.81
+          ],
+          "setting": "Thinking medium, Antigravity CLI",
+          "model": "gemini-4-carbon",
+          "harnessId": "antigravity"
+        },
+        {
+          "label": "Carbon high",
+          "values": [
+            6342,
+            118,
+            11.68,
+            8.31
+          ],
+          "setting": "Thinking high, Antigravity CLI",
+          "model": "gemini-4-carbon",
+          "harnessId": "antigravity"
+        },
+        {
+          "label": "Argon low",
+          "values": [
+            0,
+            26,
+            1.22,
+            1.22
+          ],
+          "setting": "Thinking low, Antigravity CLI",
+          "model": "gemini-4-argon",
+          "harnessId": "antigravity"
+        },
+        {
+          "label": "Argon medium",
+          "values": [
+            0,
+            23,
+            1.08,
+            1.08
+          ],
+          "setting": "Thinking medium, Antigravity CLI",
+          "model": "gemini-4-argon",
+          "harnessId": "antigravity"
+        },
+        {
+          "label": "Argon high",
+          "values": [
+            1927,
+            57,
+            3.46,
+            3.1
+          ],
+          "setting": "Thinking high, Antigravity CLI",
+          "model": "gemini-4-argon",
+          "harnessId": "antigravity"
+        },
+        {
+          "label": "Hydrogen low",
+          "values": [
+            283,
+            11,
+            0.88,
+            0.85
+          ],
+          "setting": "Thinking low, Antigravity CLI",
+          "model": "gemini-4-hydrogen",
+          "harnessId": "antigravity"
+        },
+        {
+          "label": "Hydrogen medium",
+          "values": [
+            1226,
+            17,
+            1.72,
+            1.63
+          ],
+          "setting": "Thinking medium, Antigravity CLI",
+          "model": "gemini-4-hydrogen",
+          "harnessId": "antigravity"
+        },
+        {
+          "label": "Hydrogen high",
+          "values": [
+            3142,
+            35,
+            3.46,
+            3.22
+          ],
+          "setting": "Thinking high, Antigravity CLI",
+          "model": "gemini-4-hydrogen",
+          "harnessId": "antigravity"
+        },
+        {
+          "label": "Hydrogen xhigh",
+          "values": [
+            5192,
+            59,
+            5.8,
+            5.35
+          ],
+          "setting": "Thinking xhigh, Antigravity CLI",
+          "model": "gemini-4-hydrogen",
+          "harnessId": "antigravity"
+        }
+      ],
+      "note": "The publisher projects both bills from shorter conversations."
+    },
+    {
+      "key": "judgments",
+      "title": "Order-consistent pairwise judgments",
+      "source": "https://foreverse.app/research/gemini-4-roleplay-bench",
+      "locator": "Matchup, Valid judgments, Units with a majority",
+      "retrieved": "2026-12-24",
+      "condition": "Three judges compared both answer orders. Foreverse retained a preference only when the judge chose the same setting in both orders.",
+      "columns": [
+        {
+          "name": "First setting",
+          "definition": "Valid judgments for the first configuration.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Second setting",
+          "definition": "Valid judgments for the second configuration.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Units with a majority",
+          "definition": "Units favoring the configuration in the setting.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Units with valid judgments",
+          "definition": "Number of units with valid judgments.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Carbon low vs Carbon high",
+          "values": [
+            5,
+            1,
+            1,
+            4
+          ],
+          "setting": "low held the reported majorities, low ahead",
+          "harnessId": "antigravity"
+        },
+        {
+          "label": "Argon low vs Argon high",
+          "values": [
+            5,
+            1,
+            2,
+            4
+          ],
+          "setting": "low held the reported majorities, low ahead",
+          "harnessId": "antigravity"
+        },
+        {
+          "label": "Hydrogen low vs Hydrogen high",
+          "values": [
+            8,
+            1,
+            3,
+            4
+          ],
+          "setting": "low held the reported majorities, low ahead",
+          "harnessId": "antigravity"
+        },
+        {
+          "label": "Carbon high vs Argon high",
+          "values": [
+            2,
+            0,
+            1,
+            1
+          ],
+          "setting": "Carbon held the reported majorities, too few",
+          "harnessId": "antigravity"
+        },
+        {
+          "label": "Carbon high vs Hydrogen high",
+          "values": [
+            0,
+            4,
+            1,
+            2
+          ],
+          "setting": "Hydrogen held the reported majorities, Hydrogen high ahead",
+          "harnessId": "antigravity"
+        },
+        {
+          "label": "Argon high vs Hydrogen high",
+          "values": [
+            1,
+            5,
+            2,
+            4
+          ],
+          "setting": "Hydrogen held the reported majorities, Hydrogen high ahead",
+          "harnessId": "antigravity"
+        }
+      ],
+      "note": "The source reports 216 total verdicts before consistency filtering. Pairwise counts do not produce an overall ranking."
+    }
+  ],
+  "plantoperations-bench-v0-2": [
+    {
+      "key": "v02-leaderboard",
+      "title": "PlantOperations Bench v0.2 leaderboard",
+      "source": "https://eval.raycaster.ai/benchmarks/plantoperations-bench/#pob-leaderboard-title",
+      "locator": "V0.2 Leaderboard, first table, all eight ranked models.",
+      "retrieved": "2026-12-24",
+      "condition": "Raycaster reports 208 scored runs. Each model has 26 scored instances across 16 tasks. The four pillars contain 14, 6, 2 and 4 instances respectively.",
+      "note": "Raycaster combines the stratified standard error for P1 with within-task standard errors from two repeats per task in P2 through P4. Raycaster publishes the overall scores and 95% confidence intervals directly. The separate six-task mean and reference bounds do not enter this ranking.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "Published rank",
+          "definition": "Position in the v0.2 leaderboard at retrieval.",
+          "unit": "rank",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Overall",
+          "definition": "Raycaster gives each of the four pillars a 25% weight.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "95% CI half-width",
+          "definition": "Raycaster reports the margin on either side of the overall estimate for a 95% confidence interval.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "P1",
+          "definition": "Raycaster’s reported score for pillar 1.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "P2",
+          "definition": "Raycaster’s reported score for pillar 2.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "P3",
+          "definition": "Raycaster’s reported score for pillar 3.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "P4",
+          "definition": "Raycaster’s reported score for pillar 4.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Escapes",
+          "definition": "Raycaster’s reported count for this model across the evaluation.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 4 Neon",
+          "setting": "Antigravity CLI",
+          "model": "gemini-4-neon",
+          "harnessId": "antigravity",
+          "values": [
+            1,
+            57.2,
+            2.5,
+            62.3,
+            38.3,
+            70.1,
+            58.2,
+            0
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "setting": "Claude Code",
+          "model": "claude-fable-5-2",
+          "harnessId": "claude-code",
+          "values": [
+            2,
+            55.3,
+            3.2,
+            70.0,
+            21.9,
+            67.0,
+            62.4,
+            0
+          ]
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "setting": "Codex",
+          "model": "gpt-6-2-sol",
+          "harnessId": "codex",
+          "values": [
+            3,
+            52.0,
+            6.5,
+            51.5,
+            33.0,
+            61.5,
+            62.1,
+            0
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "setting": "Codex",
+          "model": "gpt-6-3-astra",
+          "harnessId": "codex",
+          "values": [
+            4,
+            51.6,
+            3.4,
+            56.0,
+            12.3,
+            74.2,
+            63.8,
+            3
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "Claude Code",
+          "model": "claude-opus-5-5",
+          "harnessId": "claude-code",
+          "values": [
+            5,
+            50.8,
+            3.7,
+            61.5,
+            22.5,
+            63.9,
+            55.3,
+            1
+          ]
+        },
+        {
+          "label": "GPT-6.2 Astra",
+          "setting": "Codex",
+          "model": "gpt-6-2-astra",
+          "harnessId": "codex",
+          "values": [
+            6,
+            50.3,
+            5.7,
+            53.7,
+            15.8,
+            70.5,
+            61.5,
+            2
+          ]
+        },
+        {
+          "label": "Grok 4.7",
+          "setting": "Cursor CLI",
+          "model": "grok-4-7",
+          "harnessId": "cursor-cli",
+          "values": [
+            7,
+            46.2,
+            6.7,
+            59.0,
+            31.2,
+            55.1,
+            39.3,
+            0
+          ]
+        },
+        {
+          "label": "Kimi K3.1 Pro",
+          "setting": "Cursor CLI",
+          "model": "kimi-k3-1-pro",
+          "harnessId": "cursor-cli",
+          "values": [
+            8,
+            38.7,
+            5.4,
+            56.1,
+            15.8,
+            43.6,
+            39.1,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "key": "opus-5-6-time-limits",
+      "title": "Claude Opus 5.6 High under two time limits",
+      "source": "https://raycaster.ai/benchmarks/plantoperations-bench",
+      "locator": "The separate Claude Opus 5.6 High comparison beside the v0.2 leaderboard.",
+      "retrieved": "2026-12-24",
+      "condition": "Raycaster reports original limits of 20 and 60 minutes. The second estimate uses a 30-minute short limit. Both use Claude Code.",
+      "note": "Each estimate covers 26 runs. The estimates share 19 runs. Raycaster reports 95% confidence intervals and gives neither estimate a rank.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "Overall",
+          "definition": "Raycaster’s separate overall estimate for this time limit.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "95% CI half-width",
+          "definition": "Raycaster reports the margin on either side of the overall estimate for a 95% confidence interval.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Runs",
+          "definition": "Number of runs in this estimate, including shared runs.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Opus 5.6",
+          "setting": "Claude Code · High · original time limits",
+          "model": "claude-opus-5-6",
+          "harnessId": "claude-code",
+          "values": [
+            53.3,
+            2.9,
+            26
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "setting": "Claude Code · High · 30-minute short limit",
+          "model": "claude-opus-5-6",
+          "harnessId": "claude-code",
+          "values": [
+            54.0,
+            2.8,
+            26
+          ]
+        }
+      ]
+    }
+  ],
   "speechdecisionbench": [
     {
       "key": "full",
