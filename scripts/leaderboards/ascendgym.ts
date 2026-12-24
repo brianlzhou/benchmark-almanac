@@ -5,8 +5,8 @@ import { createHash } from 'node:crypto';
 import type { Leaderboard, LeaderboardRow } from './types.ts';
 import { fetchText } from '../lib/util.ts';
 
-const PAGE = 'https://slai-aitp-admin.github.io/AscendGYM/';
-const FEED = 'https://slai-aitp-admin.github.io/AscendGYM/assets/supplement_bundle-DAUAV8gb.js';
+const PAGE = 'https://slai-aitp-team.github.io/AscendGYM/';
+const FEED = 'https://slai-aitp-team.github.io/AscendGYM/assets/supplement_bundle-DAUAV8gb.js';
 
 const board: Leaderboard = {
   benchmark: 'ascendgym',
