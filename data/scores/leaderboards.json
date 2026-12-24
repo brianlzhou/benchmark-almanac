@@ -322803,6 +322803,73 @@
         }
       }
     },
+    "hakembench": {
+      "url": "https://arxiv.org/html/2610.02293v1#S6.T3",
+      "feed": "https://huggingface.co/datasets/ufakai/HakemBench/raw/153484bce92b34e29dc3e81cfce60fe4be2bafdc/README.md",
+      "terms": "ufak AI publishes the September 27 HakemBench v1.0 ranking on its public dataset card under CC BY 4.0.",
+      "headline": "The published composite gives equal weight to decision quality, calibration and selective automation across seven tracks and 4,275 questions. The authors use a geometric mean and report 95% bootstrap intervals.",
+      "static": "paper",
+      "retrieved": "2026-12-24",
+      "rows": 4,
+      "unmatched": [
+        "DeepSeek V4 Pro",
+        "Jev 1.13",
+        "Mapika/decider-2b",
+        "Surface-cue baseline",
+        "com-kotobalabs/open-jev-deberta-v3-large",
+        "convaiinnovations/laya",
+        "convaiinnovations/laya-multilingual",
+        "jaredpalmer/kev-4b",
+        "jaredpalmer/kev-9b",
+        "ufakzeka-karar"
+      ],
+      "stats": {
+        "medianTimeMs": {
+          "name": "Median time per question",
+          "unit": "ms",
+          "note": "Hardware varied across runs. Hosted times include network delays."
+        },
+        "quality": {
+          "name": "Decision quality",
+          "unit": "score",
+          "better": "higher"
+        },
+        "qualityLow": {
+          "name": "Decision quality lower 95% bound",
+          "unit": "score"
+        },
+        "qualityHigh": {
+          "name": "Decision quality upper 95% bound",
+          "unit": "score"
+        },
+        "calibration": {
+          "name": "Calibration",
+          "unit": "score",
+          "better": "higher"
+        },
+        "calibrationLow": {
+          "name": "Calibration lower 95% bound",
+          "unit": "score"
+        },
+        "calibrationHigh": {
+          "name": "Calibration upper 95% bound",
+          "unit": "score"
+        },
+        "selective": {
+          "name": "Selective automation",
+          "unit": "score",
+          "better": "higher"
+        },
+        "selectiveLow": {
+          "name": "Selective automation lower 95% bound",
+          "unit": "score"
+        },
+        "selectiveHigh": {
+          "name": "Selective automation upper 95% bound",
+          "unit": "score"
+        }
+      }
+    },
     "halachabench": {
       "url": "https://github.com/halachabench/halacha-bench-results",
       "feed": "https://raw.githubusercontent.com/halachabench/halacha-bench-results/HEAD/README.md",
@@ -523148,6 +523215,308 @@
           "name": "IoU 0.5 · Overall mAP",
           "unit": "%",
           "better": "higher"
+        }
+      }
+    },
+    "momobench": {
+      "url": "https://ernie-research.github.io/MoMoBench/#leaderboard",
+      "feed": "https://ernie-research.github.io/MoMoBench/public_data.json",
+      "terms": "The public project site gives no separate leaderboard terms and returns 404 for robots.txt. This reader keeps only published aggregates.",
+      "headline": "Final score after defect penalties on 303 Blender tasks. The authors used five votes from DeepSeek V4.1 Flash 1017 for visual checks.",
+      "retrieved": "2026-12-24",
+      "rows": 15,
+      "unmatched": [],
+      "harnesses": "system",
+      "parts": {
+        "env": {
+          "name": "Environments & Spaces",
+          "group": "Domain",
+          "note": "Final score on 138 tasks."
+        },
+        "obj": {
+          "name": "Objects & Vehicles",
+          "group": "Domain",
+          "note": "Final score on 93 tasks."
+        },
+        "char": {
+          "name": "Characters & Creatures",
+          "group": "Domain",
+          "note": "Final score on 72 tasks."
+        }
+      },
+      "stats": {
+        "rank": {
+          "name": "Published rank",
+          "unit": "count",
+          "better": "lower"
+        },
+        "tasks": {
+          "name": "Tasks",
+          "unit": "count"
+        },
+        "base": {
+          "name": "Base score",
+          "unit": "score",
+          "better": "higher"
+        },
+        "retention": {
+          "name": "Retention",
+          "unit": "%",
+          "note": "Share of base quality retained after defect penalties."
+        },
+        "L1": {
+          "name": "Geometry",
+          "unit": "score",
+          "better": "higher"
+        },
+        "L2": {
+          "name": "Visual quality",
+          "unit": "score",
+          "better": "higher"
+        },
+        "L3": {
+          "name": "Compliance",
+          "unit": "score",
+          "better": "higher"
+        },
+        "L4": {
+          "name": "Scene structure",
+          "unit": "score",
+          "better": "higher"
+        },
+        "L6": {
+          "name": "Spatial craft",
+          "unit": "score",
+          "better": "higher"
+        },
+        "L7": {
+          "name": "Motion and video",
+          "unit": "score",
+          "better": "higher"
+        },
+        "env_rank": {
+          "name": "Environments & Spaces, Published rank",
+          "unit": "count",
+          "better": "lower"
+        },
+        "env_tasks": {
+          "name": "Environments & Spaces, Tasks",
+          "unit": "count"
+        },
+        "env_base": {
+          "name": "Environments & Spaces, Base score",
+          "unit": "score",
+          "better": "higher"
+        },
+        "env_retention": {
+          "name": "Environments & Spaces, Retention",
+          "unit": "%",
+          "note": "Share of base quality retained after defect penalties."
+        },
+        "env_L1": {
+          "name": "Environments & Spaces, Geometry",
+          "unit": "score",
+          "better": "higher"
+        },
+        "env_L2": {
+          "name": "Environments & Spaces, Visual quality",
+          "unit": "score",
+          "better": "higher"
+        },
+        "env_L3": {
+          "name": "Environments & Spaces, Compliance",
+          "unit": "score",
+          "better": "higher"
+        },
+        "env_L4": {
+          "name": "Environments & Spaces, Scene structure",
+          "unit": "score",
+          "better": "higher"
+        },
+        "env_L6": {
+          "name": "Environments & Spaces, Spatial craft",
+          "unit": "score",
+          "better": "higher"
+        },
+        "env_L7": {
+          "name": "Environments & Spaces, Motion and video",
+          "unit": "score",
+          "better": "higher"
+        },
+        "obj_rank": {
+          "name": "Objects & Vehicles, Published rank",
+          "unit": "count",
+          "better": "lower"
+        },
+        "obj_tasks": {
+          "name": "Objects & Vehicles, Tasks",
+          "unit": "count"
+        },
+        "obj_base": {
+          "name": "Objects & Vehicles, Base score",
+          "unit": "score",
+          "better": "higher"
+        },
+        "obj_retention": {
+          "name": "Objects & Vehicles, Retention",
+          "unit": "%",
+          "note": "Share of base quality retained after defect penalties."
+        },
+        "obj_L1": {
+          "name": "Objects & Vehicles, Geometry",
+          "unit": "score",
+          "better": "higher"
+        },
+        "obj_L2": {
+          "name": "Objects & Vehicles, Visual quality",
+          "unit": "score",
+          "better": "higher"
+        },
+        "obj_L3": {
+          "name": "Objects & Vehicles, Compliance",
+          "unit": "score",
+          "better": "higher"
+        },
+        "obj_L4": {
+          "name": "Objects & Vehicles, Scene structure",
+          "unit": "score",
+          "better": "higher"
+        },
+        "obj_L6": {
+          "name": "Objects & Vehicles, Spatial craft",
+          "unit": "score",
+          "better": "higher"
+        },
+        "obj_L7": {
+          "name": "Objects & Vehicles, Motion and video",
+          "unit": "score",
+          "better": "higher"
+        },
+        "char_rank": {
+          "name": "Characters & Creatures, Published rank",
+          "unit": "count",
+          "better": "lower"
+        },
+        "char_tasks": {
+          "name": "Characters & Creatures, Tasks",
+          "unit": "count"
+        },
+        "char_base": {
+          "name": "Characters & Creatures, Base score",
+          "unit": "score",
+          "better": "higher"
+        },
+        "char_retention": {
+          "name": "Characters & Creatures, Retention",
+          "unit": "%",
+          "note": "Share of base quality retained after defect penalties."
+        },
+        "char_L1": {
+          "name": "Characters & Creatures, Geometry",
+          "unit": "score",
+          "better": "higher"
+        },
+        "char_L2": {
+          "name": "Characters & Creatures, Visual quality",
+          "unit": "score",
+          "better": "higher"
+        },
+        "char_L3": {
+          "name": "Characters & Creatures, Compliance",
+          "unit": "score",
+          "better": "higher"
+        },
+        "char_L4": {
+          "name": "Characters & Creatures, Scene structure",
+          "unit": "score",
+          "better": "higher"
+        },
+        "char_L6": {
+          "name": "Characters & Creatures, Spatial craft",
+          "unit": "score",
+          "better": "higher"
+        },
+        "char_L7": {
+          "name": "Characters & Creatures, Motion and video",
+          "unit": "score",
+          "better": "higher"
+        },
+        "usability_factor": {
+          "name": "Usability factor",
+          "unit": "score",
+          "note": "Mean multiplier for this defect family. A factor of one leaves the score unchanged."
+        },
+        "usability_clean": {
+          "name": "Usability clean rate",
+          "unit": "%",
+          "better": "higher",
+          "note": "Share of tasks without this defect penalty."
+        },
+        "clip_factor": {
+          "name": "Clipping factor",
+          "unit": "score",
+          "note": "Mean multiplier for this defect family. A factor of one leaves the score unchanged."
+        },
+        "clip_clean": {
+          "name": "Clipping clean rate",
+          "unit": "%",
+          "better": "higher",
+          "note": "Share of tasks without this defect penalty."
+        },
+        "act_factor": {
+          "name": "Action factor",
+          "unit": "score",
+          "note": "Mean multiplier for this defect family. A factor of one leaves the score unchanged."
+        },
+        "act_clean": {
+          "name": "Action clean rate",
+          "unit": "%",
+          "better": "higher",
+          "note": "Share of tasks without this defect penalty."
+        },
+        "zfight_factor": {
+          "name": "Depth or flicker factor",
+          "unit": "score",
+          "note": "Mean multiplier for this defect family. A factor of one leaves the score unchanged."
+        },
+        "zfight_clean": {
+          "name": "Depth or flicker clean rate",
+          "unit": "%",
+          "better": "higher",
+          "note": "Share of tasks without this defect penalty."
+        },
+        "vquality_factor": {
+          "name": "Video quality factor",
+          "unit": "score",
+          "note": "Mean multiplier for this defect family. A factor of one leaves the score unchanged."
+        },
+        "vquality_clean": {
+          "name": "Video quality clean rate",
+          "unit": "%",
+          "better": "higher",
+          "note": "Share of tasks without this defect penalty."
+        },
+        "gait_factor": {
+          "name": "Gait factor",
+          "unit": "score",
+          "note": "Mean multiplier for this defect family. A factor of one leaves the score unchanged."
+        },
+        "gait_clean": {
+          "name": "Gait clean rate",
+          "unit": "%",
+          "better": "higher",
+          "note": "Share of tasks without this defect penalty."
+        },
+        "video_factor": {
+          "name": "Video synchronization factor",
+          "unit": "score",
+          "note": "Mean multiplier for this defect family. A factor of one leaves the score unchanged."
+        },
+        "video_clean": {
+          "name": "Video synchronization clean rate",
+          "unit": "%",
+          "better": "higher",
+          "note": "Share of tasks without this defect penalty."
         }
       }
     },
