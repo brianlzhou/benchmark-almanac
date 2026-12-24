@@ -1,13 +1,26 @@
-import type { LeaderboardRow } from '../../leaderboards/types.ts';
+import { createHash } from 'node:crypto';
+import type { Leaderboard, LeaderboardRow } from '../../leaderboards/types.ts';
 import type { MeasureColumn, MeasureRow, MeasureTable } from '../../../src/lib/measure-tables.ts';
 import { text } from '../html.ts';
-import { fetchText } from '../util.ts';
-import { LANGUAGE_SPECS, OPEN_TTS_FEED, OPEN_TTS_URL } from './open-tts.ts';
+import { fetchText, today } from '../util.ts';
+import { LANGUAGE_SPECS, OPEN_TTS_FEED, OPEN_TTS_PARTS, OPEN_TTS_STATS, OPEN_TTS_TERMS, OPEN_TTS_URL } from './open-tts.ts';
 
-export const id = 'open-tts-leaderboard-1-11';
-export const url = OPEN_TTS_URL + '?version=1.11.1';
+// The catalog dates the protocol. Each reader selects a specific patch in the
+// public version menu. Gradium hard sentences first appeared in 1.9.
+const editions = {
+  8:  { version: '1.8.2',  date: '03-12-2026', label: 'December 3, 2026' },
+  9:  { version: '1.9.2',  date: '15-12-2026', label: 'December 15, 2026' },
+  10: { version: '1.10.1', date: '18-12-2026', label: 'December 18, 2026' },
+  11: { version: '1.11.1', date: '23-12-2026', label: 'December 23, 2026' },
+} as const;
+type Minor = keyof typeof editions;
+const boardId = (minor: Minor) => 'open-tts-leaderboard-1-' + minor;
+const boardUrl = (minor: Minor) => OPEN_TTS_URL + '?version=' + editions[minor].version;
+export const id = boardId(11);
+export const url = boardUrl(11);
 const languages = LANGUAGE_SPECS.map(([flag, name]) => flag + ' ' + name);
-const datasets = ['Seed-TTS', 'CV3-Eval', 'MiniMax', 'Neyshekar', 'ZTTS2-Mini-clean', 'Gradium-hard'];
+const original = ['Seed-TTS', 'CV3-Eval', 'MiniMax', 'Neyshekar', 'ZTTS2-Mini-clean'];
+const withGradium = [...original, 'Gradium-hard'];
 const languageHeaders = LANGUAGE_SPECS.map(([flag, , type]) => flag + ' ' + type);
 const er = 'Average ER ⬇️', speed = 'Average RTFx ⬆️', sim = 'Average SIM ⬆️';
 const english = 'UTMOS (en) ⬆️', korean = 'KOMOS (ko) ⬆️';
@@ -15,11 +28,15 @@ type View = 'all' | 'en';
 export type Grid = { headers: string[]; data: unknown[][] };
 type Resolve = (label: string) => string | undefined;
 
-function check(ok: unknown, hint: string): asserts ok {
-  if (!ok) throw new Error('Open TTS 1.11.1: check ' + hint);
+type Guard = (ok: unknown, hint: string) => asserts ok;
+function checksFor(minor: Minor): Guard {
+  return (ok, hint) => {
+    if (!ok) throw new Error('Open TTS ' + editions[minor].version + ': check ' + hint);
+  };
 }
 
-export function decodeGrid(stream: string): Grid {
+export function decodeGrid(stream: string, minor: Minor = 11): Grid {
+  const check: Guard = checksFor(minor);
   const payload = stream.match(/^event: complete\r?\ndata: (.+)/m)?.[1];
   check(payload && !/^event: error/m.test(stream), 'incomplete leaderboard event');
   // Gradio writes bare NaN for absent cells. Never rewrite text inside a model name.
@@ -29,18 +46,20 @@ export function decodeGrid(stream: string): Grid {
   return value;
 }
 
-export async function getGrid(view: View, clone: boolean) {
-  // Public table filter, pinned to the Space's December 23 version. The zero is its sample seed.
-  const data = ['23-12-2026', '', 35.3, 57, view === 'en' ? languages.slice(0, 1) : languages, datasets, clone, [], 0, 'all'];
+export async function getGrid(view: View, clone: boolean, minor: Minor = 11) {
+  const check: Guard = checksFor(minor);
+  const datasets = minor === 8 ? original : withGradium;
+  const data = [editions[minor].date, '', 35.3, 57, view === 'en' ? languages.slice(0, 1) : languages, datasets, clone, [], 0, 'all'];
   const reply = await fetchText(OPEN_TTS_FEED, {
     method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ data }),
   }, 1, 30_000);
   const event = JSON.parse(reply)?.event_id;
   check(typeof event === 'string' && /^[a-f0-9]{32}$/.test(event), 'event id');
-  return decodeGrid(await fetchText(OPEN_TTS_FEED + '/' + event, {}, 1, 55_000));
+  return decodeGrid(await fetchText(OPEN_TTS_FEED + '/' + event, {}, 1, 55_000), minor);
 }
 
-export function parseGrid(grid: Grid, view: View, clone: boolean) {
+export function parseGrid(grid: Grid, view: View, clone: boolean, minor: Minor = 11) {
+  const check: Guard = checksFor(minor);
   const all = view === 'all';
   const headers = ['Rank', 'Model', ...(all ? ['Coverage'] : []), er, ...(all ? [] : ['Samples']), speed,
     ...(all ? [korean] : []), english, ...(clone ? [sim] : []),
@@ -96,7 +115,9 @@ function score(name: string, definition: string, unit = '%', better: 'lower' | '
   return { name, definition, unit, kind: 'score', better };
 }
 
-export function editionTables(all: RecordRow[], en: RecordRow[], clone: boolean, resolve: Resolve, retrieved: string) {
+export function editionTables(all: RecordRow[], en: RecordRow[], clone: boolean, resolve: Resolve, retrieved: string, minor: Minor = 11) {
+  const check: Guard = checksFor(minor);
+  const edition = editions[minor];
   const setting = clone ? 'Voice cloning' : 'Fixed voice';
   const suffix = clone ? 'cloning' : 'fixed';
   const rows: LeaderboardRow[] = [];
@@ -129,15 +150,18 @@ export function editionTables(all: RecordRow[], en: RecordRow[], clone: boolean,
     }
     check(entriesWithValues.length > 0, key);
     tables.push({
-      key: 'open-tts-111-' + key + '-' + suffix, title: title + ' (' + setting.toLowerCase() + ')',
-      source: url, locator: 'December 23, 2026, version 1.11.1, ' + setting.toLowerCase(),
+      key: 'open-tts-1' + minor + '-' + key + '-' + suffix, title: title + ' (' + setting.toLowerCase() + ')',
+      source: boardUrl(minor), locator: edition.label + ', version ' + edition.version + ', ' + setting.toLowerCase(),
       retrieved, condition, displayDecimals, columns, rows: entriesWithValues,
     });
   }
   const simCol = score('Speaker similarity', 'Similarity to the reference voice on the board’s scale.', 'score', 'higher');
-  table('english', 'English results', clone
-    ? 'The board compares English speech with a reference voice. Gradium hard sentences apply only to fixed voices.'
-    : 'The English ranking uses the five test sets that support a fixed voice, including Gradium hard sentences.', [
+  const englishFixed = minor === 8
+    ? 'The English ranking uses the applicable test sets for a fixed voice.'
+    : 'The English ranking uses the five test sets that support a fixed voice, including Gradium hard sentences.';
+  const englishCloning = 'The board compares English speech with a reference voice.' +
+    (minor === 8 ? '' : ' Gradium hard sentences apply only to fixed voices.');
+  table('english', 'English results', clone ? englishCloning : englishFixed, [
     stat('Rank', 'Position in the publisher’s English ranking.', 'count'),
     score('English WER', 'English word error rate across the applicable test sets.'),
     stat('RTFx', 'Seconds of audio generated per second of compute.', 'speedup'),
@@ -165,4 +189,34 @@ export function editionTables(all: RecordRow[], en: RecordRow[], clone: boolean,
       columns, all, r => r.parts.slice(start, start + group.length));
   }
   return { rows, tables };
+}
+
+// The Space supplies no per-run dates and can change the results revision for
+// a dated release. Pin all parsed labels and values in both views per mode.
+// Rotating sample links are outside the numeric results.
+export function openTtsEdition(minor: Minor, reviewed: { fixed: string; cloning: string }): Leaderboard {
+  const benchmark = boardId(minor);
+  async function load(resolve: Resolve, retrieved: string) {
+    const rows: LeaderboardRow[] = [], tables: MeasureTable[] = [];
+    for (const clone of [false, true]) {
+      const all = parseGrid(await getGrid('all', clone, minor), 'all', clone, minor);
+      const en = parseGrid(await getGrid('en', clone, minor), 'en', clone, minor);
+      const digest = createHash('sha256').update(JSON.stringify([all, en])).digest('hex');
+      if (digest !== (clone ? reviewed.cloning : reviewed.fixed)) {
+        throw new Error('Review the Open TTS ' + editions[minor].version + ' results');
+      }
+      const snapshot = editionTables(all, en, clone, resolve, retrieved, minor);
+      rows.push(...snapshot.rows);
+      tables.push(...snapshot.tables);
+    }
+    return { rows, tables: { [benchmark]: tables } };
+  }
+
+  return {
+    benchmark, url: boardUrl(minor), feed: OPEN_TTS_FEED, terms: OPEN_TTS_TERMS,
+    headline: 'The publisher ranks only entries with results in all 36 languages. English rankings and partial results appear in the separate tables.',
+    parts: OPEN_TTS_PARTS, stats: OPEN_TTS_STATS,
+    fetchWithTables: load,
+    async fetch() { return (await load(() => undefined, today())).rows; },
+  };
 }
