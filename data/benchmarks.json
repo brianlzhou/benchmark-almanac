@@ -348705,10 +348705,10 @@
   },
   {
     "id": "swe-atlas",
-    "name": "SWE Atlas",
+    "name": "SWE Atlas Codebase QnA",
     "aliases": [
+      "SWE Atlas",
       "SWE Atlas - Codebase QnA",
-      "SWE Atlas Codebase QnA",
       "SWE-Atlas-QnA",
       "SWEAtlas CodeBase QnA"
     ],
@@ -348717,9 +348717,8 @@
     "level": "expert",
     "scoring": "model-judged",
     "format": "open-ended",
-    "family": "swe-atlas",
     "version": "Original",
-    "description": "Scale's coding-agent suite beyond patching: codebase Q&A, writing production tests, and refactoring in real repos. Rubric/test-scored leaderboards.",
+    "description": "The Codebase QnA leaderboard covers 124 questions about real repositories. Test Writing and Refactoring have separate records.",
     "org": "Scale AI",
     "released": "2026-03",
     "links": {
@@ -348729,8 +348728,7 @@
       "paper": "https://arxiv.org/abs/2605.08366"
     },
     "access": "public",
-    "note": "This record covers SWE Atlas Codebase QnA (124 tasks), whose dataset and leaderboard it links. Test Writing and Refactoring have their own records. Published at NeurIPS 2026 (Evaluations & Datasets).",
-    "successor": "swe-atlas-1-1",
+    "note": "The headline covers Codebase QnA. Separate measures retain reports with uncertain category coverage or grading. The combined v1.1 index, Test Writing and Refactoring have their own records. Published at NeurIPS 2026 (Evaluations & Datasets).",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
@@ -348746,8 +348744,39 @@
         "name": "QnA, 123 to 124 tasks",
         "kind": "part",
         "note": "Baseten gives a range for the two models. It does not state which model ran all 124 tasks."
+      },
+      {
+        "id": "seed-debugging",
+        "name": "Seed2.1, SWE-Atlas (Debugging)",
+        "kind": "metric",
+        "note": "ByteDance and its model card report one Pro result without naming the category or grader."
+      },
+      {
+        "id": "mercury-scope-unspecified",
+        "name": "Mercury 3, SWE-Bench Atlas",
+        "kind": "metric",
+        "note": "Inception names no category, task count or grading version."
+      },
+      {
+        "id": "msbench-atlas",
+        "name": "Microsoft, SWE Atlas on MSBench",
+        "kind": "metric",
+        "note": "Microsoft describes all three categories but gives no scored task count or grading version for this pass rate."
+      },
+      {
+        "id": "swe-21-qa-grader-unspecified",
+        "name": "SWE-2.1, QA, grader unspecified",
+        "kind": "metric",
+        "note": "Cognition names QA and Devin CLI but gives no Atlas grading version."
+      },
+      {
+        "id": "fugu-qa-grader-unspecified",
+        "name": "Fugu Max v2, QnA, grader unspecified",
+        "kind": "metric",
+        "note": "Sakana reports the model-level QnA score without identifying the Atlas grading version."
       }
-    ]
+    ],
+    "metric": "Codebase QnA"
   },
   {
     "id": "swe-atlas-codebase-qna-extended-mercor",
@@ -348847,30 +348876,22 @@
   {
     "id": "swe-atlas-1-1",
     "name": "SWE Atlas v1.1",
-    "aliases": [
-      "SWE Atlas - Codebase QnA",
-      "SWE Atlas Codebase QnA",
-      "SWE-Atlas-QnA",
-      "SWEAtlas CodeBase QnA"
-    ],
     "category": "coding",
     "subcategory": "coding-repositories",
     "level": "expert",
     "scoring": "model-judged",
     "format": "open-ended",
-    "family": "swe-atlas",
     "version": "1.1",
     "description": "Scale's coding-agent suite beyond patching: codebase Q&A, writing production tests, and refactoring in real repos. Rubric/test-scored leaderboards.",
     "org": "Scale AI",
     "released": "2026-11",
     "links": {
       "repo": "https://github.com/scaleapi/SWE-Atlas",
-      "dataset": "https://huggingface.co/datasets/ScaleAI/SWE-Atlas-QnA",
       "leaderboard": "https://labs.scale.com/leaderboard/swe-atlas",
       "paper": "https://arxiv.org/abs/2605.08366"
     },
     "access": "public",
-    "note": "Combined index over QnA, Test Writing, and Refactoring. Separate category boards remain distinct.",
+    "note": "Scale combined 124 Codebase QnA, 90 Test Writing and 70 Refactoring tasks. It reran models with revised rubrics, restricted networking and a majority of three GPT-6.1 Sol votes. Scale cautions against direct comparison with v1.0.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
