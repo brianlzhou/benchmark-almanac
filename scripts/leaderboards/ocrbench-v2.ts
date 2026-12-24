@@ -1,13 +1,10 @@
-// OCRBench v2, private test data, English and Chinese tasks. 99franklin.github.io/ocrbench_v2/ is a static page with
-// one pair of tables per leaderboard round (2026.09 back to 2025.06, newest first): English, then Chinese.
-// Use the newest round only and the English table shown first, the page's default view.
-// Its published Average is the headline percentage. Chinese Average is a secondary metric
-// for models in the same round, never a competing leaderboard row.
+// The authors moved all five original v2 rounds to their archive when they
+// released v2.2. The September English average remains the v2 headline.
 import type { Leaderboard, LeaderboardRow } from './types.ts';
 import { fetchText } from '../lib/util.ts';
 import { num, tables } from '../lib/html.ts';
 
-const PAGE = 'https://99franklin.github.io/ocrbench_v2/';
+const PAGE = 'https://99franklin.github.io/ocrbench_v2/legacy_v2.html';
 
 const board: Leaderboard = {
   benchmark: 'ocrbench-v2',
@@ -28,7 +25,8 @@ const board: Leaderboard = {
     'chinese:Reasoning': { name: 'Reasoning', group: 'Chinese task type' },
   },
   url: PAGE,
-  feed: `${PAGE} (static HTML, newest round, default English Average)`,
+  feed: PAGE,
+  headline: 'September 2026 private English average. Chinese scores for the same systems appear by task. The archive also lists earlier rounds.',
   terms: 'Static GitHub Pages site that states no terms; the MultimodalOCR repository is MIT.',
   aliases: {
     'Gemini1.5-Pro': 'gemini-1-5-pro-sept-2024',
@@ -37,45 +35,57 @@ const board: Leaderboard = {
     'Qwen3-Omni-30B-A3B-Instruct': 'qwen3-omni-30b-a3b',
   },
   async fetch() {
-    const html = await fetchText(PAGE);
-    // each round is a container id="leaderboard-YYYY-MM" holding its English table, then its Chinese one
-    const starts = [...html.matchAll(/<div\b[^>]*\bid="leaderboard-(\d{4})-(\d{2})"[^>]*>/g)];
-    if (!starts.length) throw new Error('no leaderboard rounds on the OCRBench v2 page');
-    const seen = new Set<string>();
-    const rows: LeaderboardRow[] = [];
-    starts.slice(0, 1).forEach((m, i) => {
-      const section = html.slice(m.index, starts[i + 1]?.index ?? html.length);
-      const languageTables = tables(section);
-      for (const [languageIndex, english] of languageTables.slice(0, 2).entries()) {
-      const head = english?.[0]?.map((c) => c.text);
-      if (head?.[1] !== 'Method' || head?.[5] !== 'Average') throw new Error(`unexpected OCRBench v2 header: ${head?.join(' | ')}`);
-      for (const r of english.slice(1)) {
-        const model = r[1]?.text.replace(/[\u{1F947}-\u{1F949}]/gu, '').trim();
-        const score = num(r[5]?.text);
-        if (!model || score === undefined || seen.has(`${languageIndex}|${model}`)) continue;
-        seen.add(`${languageIndex}|${model}`);
-        if (languageIndex === 1) {
-          const row = rows.find(r => r.model === model);
-          if (row) {
-            const metrics = row.metrics ??= {};
-            metrics.chinese = score;
-            for (const [index, name] of head.slice(6).entries()) {
-              const value = num(r[index + 6]?.text);
-              if (value === undefined) continue;
-              metrics['chinese:' + name] = value;
-            }
-          }
-          continue;
-        }
-        const size = r[4]?.text.match(/^(\d+(?:\.\d+)?)\s*B$/i);
-        rows.push({ model, score, params: size ? Number(size[1]) : undefined,
-          open: r[3]?.text === 'Yes' ? true : r[3]?.text === 'No' ? false : undefined, metrics: Object.fromEntries(head.slice(6).flatMap((h, j) => { const v = num(r[j + 6]?.text); return v === undefined ? [] : [[h, v]]; })), date: `${m[1]}-${m[2]}-28` });
-      }
-      }
-    });
-    return rows;
+    return originalOcrRows(await fetchText(PAGE));
   },
 };
+
+export function originalOcrRows(html: string): LeaderboardRow[] {
+  const rounds = [...html.matchAll(/<div\b[^>]*\bid="leaderboard-(\d{4}-\d{2})"[^>]*>/g)];
+  if (!html.includes('Archived Legacy OCRBench v2') ||
+      rounds.map(m => m[1]).join() !== '2026-09,2026-06,2026-03,2025-09,2025-06')
+    throw new Error('Review the original OCRBench v2 archive');
+  const pair = tables(html.slice(rounds[0].index, rounds[1].index));
+  if (pair.length !== 2) throw new Error('Missing OCRBench v2 language');
+  const rows = new Map<string, LeaderboardRow>();
+  const english = ['Recognition', 'Referring', 'Spotting', 'Extraction', 'Parsing', 'Calculation', 'Understanding', 'Reasoning'];
+  const chinese = ['Recognition', 'Extraction', 'Parsing', 'Understanding', 'Reasoning'];
+  for (const [language, [head, ...body]] of pair.entries()) {
+    const columns = language ? chinese : english;
+    const expected = ['Rank', 'Method', 'Venue', 'Open-source', 'LLM Size', 'Average', ...columns];
+    if (head?.map(c => c.text).join('|') !== expected.join('|') || body.length !== (language ? 24 : 26))
+      throw new Error('Review OCRBench v2 columns or coverage');
+    const names = new Set<string>();
+    for (const r of body) {
+      const model = r[1]?.text.replace(/[🥇🥈🥉]/gu, '').trim();
+      if (!model || names.has(model) || r.length !== expected.length) throw new Error('Invalid OCRBench v2 entry');
+      names.add(model);
+      const [score, ...values] = r.slice(5).map(c => {
+        const v = num(c.text);
+        if (!/^\d+(?:\.\d+)?$/.test(c.text) || v === undefined || v < 0 || v > 100) throw new Error('Invalid OCRBench v2 score');
+        return v;
+      });
+      // Both the average and the component values are rounded to one decimal.
+      if (Math.abs(score - values.reduce((a, b) => a + b, 0) / columns.length) > 0.100001)
+        throw new Error('Review OCRBench v2 average');
+      const metrics = Object.fromEntries(columns.map((name, i) => [(language ? 'chinese:' : '') + name, values[i]]));
+      if (language) {
+        const row = rows.get(model);
+        // The three Chinese-only entries have their own table. None has an English score.
+        if (row) row.metrics = { ...row.metrics, chinese: score, ...metrics };
+        else if (!['MiniCPM-o-4.5', 'Claude Opus 4.6', 'MiniCPM-V-4.5-8B'].includes(model))
+          throw new Error('Review Chinese-only OCRBench v2 models');
+      } else {
+        const size = r[4].text.match(/^(\d+(?:\.\d+)?)\s*B$/i);
+        rows.set(model, { model, score, params: size ? Number(size[1]) : undefined,
+          open: r[3].text === 'Yes' ? true : r[3].text === 'No' ? false : undefined, metrics, date: '2026-09-28' });
+      }
+    }
+  }
+  if ([...rows.values()].filter(r => r.metrics?.chinese !== undefined).length !== 21)
+    throw new Error('OCRBench v2 language overlap changed');
+  return [...rows.values()];
+}
+
 // An evaluation date does not establish a model snapshot. Preserve ambiguous names as unlisted entries.
 const snapshotFetch = board.fetch;
 board.fetch = async () => (await snapshotFetch()).map(r => {
