@@ -27,6 +27,8 @@ export interface LeaderboardRow {
   date?: string;
   /** The model release day as printed by this board. It may differ from our catalog or the day of the run. */
   reportedRelease?: string;
+  /** The publisher's as-of date for the input and output list prices, independent of release and run dates. */
+  priceAsOf?: string;
   /** Who submitted or ran the entry, as the board names them: a team, company or person. */
   submitter?: string;
   /** Who made the agent or harness, as the board names them. */

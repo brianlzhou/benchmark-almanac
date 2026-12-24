@@ -271,6 +271,8 @@ export interface ScoreInfo {
   run?: string;
   /** The board's release date for the model, distinct from the date of the run. */
   reportedRelease?: string;
+  /** The publisher's as-of date for the input and output list prices, independent of release and run dates. */
+  priceAsOf?: string;
   /** The entry's own logs, trajectories or results. */
   link?: string;
   /** How many trials the score averages. */

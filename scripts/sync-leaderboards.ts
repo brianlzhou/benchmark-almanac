@@ -20,7 +20,7 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ROOT, dataPath, readJson, today, bodyHooks } from './lib/util.ts';
 import { ROWS_DIR, readScores, shardOf, updateScoreSections, writeScores } from './lib/scores.ts';
-import { intervalValue, scoreValues } from './lib/score-precision.ts';
+import { intervalValue, scoreValues, validPriceDate } from './lib/score-precision.ts';
 import { checkBoardIdentities, checkRetainedRuns } from './lib/board-identities.ts';
 import { pausedBoard } from '../src/lib/source-pauses.ts';
 import { LOCAL_BOARDS } from './lib/local-boards.ts';
@@ -54,6 +54,8 @@ interface Info {
   run?: string;
   /** The board's release date for the model, distinct from the date of the run. */
   reportedRelease?: string;
+  /** The publisher's as-of date for the input and output list prices, independent of release and run dates. */
+  priceAsOf?: string;
   link?: string;
   trials?: number;
   low?: number;
@@ -130,6 +132,10 @@ function infoOf(r: LeaderboardRow, resolve: ReturnType<typeof makeResolver>, run
   if (clean(r.license)) i.license = clean(r.license);
   if ((finite(r.params, 4) ?? 0) > 0) i.params = finite(r.params, 4);
   if (r.source) i.source = r.source;
+  if (r.priceAsOf !== undefined) {
+    if (!validPriceDate(r.priceAsOf, r.metrics)) throw new Error('Invalid list price date or missing rate for ' + r.model);
+    i.priceAsOf = r.priceAsOf;
+  }
   return Object.keys(i).length ? i : undefined;
 }
 

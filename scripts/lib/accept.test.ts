@@ -288,9 +288,8 @@ test('on the real data, the bot makes changes that pass check-data', () => {
   try {
     mkdirSync(join(dir, 'scripts', 'lib'), { recursive: true });
     copyFileSync(join(ROOT, 'scripts', 'check-data.ts'), join(dir, 'scripts', 'check-data.ts'));
-    copyFileSync(join(ROOT, 'scripts', 'lib', 'util.ts'), join(dir, 'scripts', 'lib', 'util.ts'));
-    copyFileSync(join(ROOT, 'scripts', 'lib', 'scores.ts'), join(dir, 'scripts', 'lib', 'scores.ts'));
-    copyFileSync(join(ROOT, 'scripts', 'lib', 'launch.ts'), join(dir, 'scripts', 'lib', 'launch.ts'));
+    for (const file of ['util.ts', 'scores.ts', 'launch.ts', 'score-precision.ts'])
+      copyFileSync(join(ROOT, 'scripts', 'lib', file), join(dir, 'scripts', 'lib', file));
     mkdirSync(join(dir, 'src', 'lib'), { recursive: true });
     for (const file of ['measure-tables.ts', 'types.ts', 'source-pauses.ts', 'harness-analytics.ts', 'board-updates.ts'])
       copyFileSync(join(ROOT, 'src', 'lib', file), join(dir, 'src', 'lib', file));
