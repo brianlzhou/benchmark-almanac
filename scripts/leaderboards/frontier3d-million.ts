@@ -7,7 +7,7 @@ const page = 'https://www.frontier-3d.com/';
 // The publisher supplies neither a stable model ID nor a run date. Review additions or removals
 // before assigning model credit, even if the total number of ratings has not changed.
 const roster = new Set([
-  'GPT-6.3 Astra', 'Fable 5.2', 'Opus 5.5', 'Gemini 4 Neon', 'DeepSeek V4.1 Flash 1214',
+  'Opus 5.6', 'GPT-6.3 Astra', 'Fable 5.2', 'Opus 5.5', 'Gemini 4 Neon', 'DeepSeek V4.1 Flash 1214',
   'Kimi K3.1 Pro', 'Qwen 4 Max', 'Muse Wonder 1.0', 'Grok 4.7', 'GLM-5.4',
 ]);
 
@@ -59,6 +59,7 @@ export function millionRows(source: string): LeaderboardRow[] {
 }
 
 const board: Leaderboard = {
+  aliases: { 'Opus 5.6': 'claude-opus-5-6' },
   benchmark: 'frontier3d-million', url: page + '#results', feed: page,
   terms: 'Million allows public reads in robots.txt. The report credits Million Software Inc. and lists no separate results license.',
   headline: 'Million reports Elo ratings from blind game comparisons. The 95% confidence limits use the signed offsets shown in the report.',
