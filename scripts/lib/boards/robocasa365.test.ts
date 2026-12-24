@@ -40,3 +40,34 @@ test('RoboCasa rejects ambiguous columns, shifted rows and partial measurements'
     ['rc-lb-filter__count">1', 'rc-lb-filter__count">2'], ['<td>65.2</td>', ''], ['submissions_md/', 'notes/'],
   ]) assert.throws(() => readRoboCasa(table(true).replace(old, next)), /RoboCasa365/);
 });
+
+test('RoboCasa honors the linked evaluation dates only for the reviewed submission files', () => {
+  for (const [name, suffix, expected] of [
+    ['LoopWAM', '2026_10_20', '2026-10-26'],
+    ['MIRA', '2026_10_28', '2026-10-26'],
+    ['ly_gwm_robocasa_human300', '2026_09_20', '2026-09-24'],
+  ]) {
+    const page = table(false).replace('Example_2026-04-02.md', name + '_' + suffix + '.md');
+    assert.equal(readRoboCasa(page)[0].date, expected);
+    assert.equal(readRoboCasa(page.replace(name + '_', 'other_' + name + '_'))[0].date, suffix.replaceAll('_', '-'));
+  }
+});
+
+test('RoboCasa keeps episode counts with the exact agent, run and split scores', () => {
+  const page = table(true).replace('Policy_2026_11_04.md', 'TermiAgent-RSI_2026_12_06.md')
+    .replace('>Policy<', '>TermiAgent-RSI<').replace('>Team<', '>TermiTech X-Lab<')
+    .replace('GPT-6-Astra', 'GPT-6.3-Astra').replace('medium', 'xhigh').replace('Agent + WAM', 'Agent')
+    .replaceAll(cells, '<td>93.2</td><td>94.3%</td><td>91.9%</td><td>93.3%</td><td></td>');
+  const [, row] = readRoboCasa(page);
+  assert.equal(row.date, '2026-12-15');
+  assert.equal(row.metrics?.episodes, 1500);
+  assert.equal(row.metrics?.episodesPerTask, 30);
+  for (const [from, to] of [['xhigh', 'medium'], ['TermiTech X-Lab', 'Team'], ['6.3-Astra', '6.2-Astra'],
+    ['93.2', '93.3'], ['94.3%', '94.4%'], ['>TermiAgent-RSI<', '>Another agent<']]) {
+    assert.throws(() => readRoboCasa(page.replaceAll(from, to)), /linked evaluation protocol/);
+  }
+  const next = readRoboCasa(page.replace('TermiAgent-RSI_', 'New-TermiAgent-RSI_'))[1];
+  assert.equal(next.date, '2026-12-06');
+  assert.equal(next.metrics?.episodes, undefined);
+  assert.equal(next.metrics?.episodesPerTask, undefined);
+});

@@ -7,6 +7,30 @@ import { tables, text, type Cell } from '../lib/html.ts';
 const PAGE = 'https://robocasa.ai/leaderboard';
 const splits = ['Atomic-Seen', 'Composite-Seen', 'Composite-Unseen'];
 
+// The linked submissions report these evaluation dates in their JSON and
+// Markdown. The filenames contain different dates. Match the full filename.
+const evaluated = new Map([
+  ['TermiAgent-RSI_2026_12_06.md', '2026-12-15'],
+  ['LoopWAM_2026_10_20.md', '2026-10-26'],
+  ['MIRA_2026_10_28.md', '2026-10-26'],
+  ['ly_gwm_robocasa_human300_2026_09_20.md', '2026-09-24'],
+]);
+
+// These counts are in the linked reports, outside the leaderboard. A revised
+// submission needs another read before we attach the old protocol to it.
+// HexaShell's notes describe a different model and different split scores.
+const runs = new Map<string, { model: string; agent: string; effort: string; submitter: string;
+  scores: number[]; episodesPerTask?: number; episodes?: number; successes?: number }>([
+  ['Astra-6.2_2026_12_23.md', { model: 'Astra 6.2', agent: 'GPT-6.2-Astra', effort: 'high',
+    submitter: 'RoboCasa Team', scores: [59, 60.3, 55.5, 61.1], episodesPerTask: 20 }],
+  ['Opus-5.5_2026_12_23.md', { model: 'Opus 5.5', agent: 'Claude Opus 5.5', effort: 'high',
+    submitter: 'RoboCasa Team', scores: [28, 33.9, 25.3, 24.1], episodesPerTask: 20 }],
+  ['TermiAgent-RSI_2026_12_06.md', { model: 'TermiAgent-RSI', agent: 'GPT-6.3-Astra', effort: 'xhigh',
+    submitter: 'TermiTech X-Lab', scores: [93.2, 94.3, 91.9, 93.3], episodesPerTask: 30, episodes: 1500 }],
+  ['Cog-WM-LHMM_2026_11_04.md', { model: 'Cog-WM LHMM', agent: 'GPT-6-Astra', effort: 'medium',
+    submitter: 'Cog-WM Team', scores: [65.2, 87.3, 65.4, 40], episodes: 2500, successes: 1629 }],
+]);
+
 function check(value: unknown, what: string): asserts value {
   if (!value) throw new Error('RoboCasa365: check ' + what);
 }
@@ -57,7 +81,8 @@ export function readRoboCasa(html: string): LeaderboardRow[] {
     check(links.length === 1, 'submission link');
     const [, link, label] = links[0];
     const model = text(label);
-    const date = link.match(/(\d{4})([-_])(\d\d)\2(\d\d)\.md$/);
+    const file = link.slice(link.lastIndexOf('/') + 1);
+    const date = file.match(/(\d{4})([-_])(\d\d)\2(\d\d)\.md$/);
     check(model && date, 'policy and submission date');
     const day = [date[1], date[3], date[4]].join('-');
     check(Number.isFinite(Date.parse(day)) && new Date(day).toISOString().slice(0, 10) === day, 'submission date');
@@ -76,10 +101,20 @@ export function readRoboCasa(html: string): LeaderboardRow[] {
     check(!seen.has(key), 'duplicate policy');
     seen.add(key);
     check(['', '✓'].includes(row[8].text), 'open-source status');
+    const score = value(overall);
+    const metrics = Object.fromEntries(splits.map((name, i) => [name, value(row[i + 5])]));
+    const run = runs.get(file);
+    if (run) {
+      check(agentic && run.model === model && run.agent === harness && run.effort === effort &&
+        run.submitter === submitter && run.scores[0] === score &&
+        splits.every((k, i) => metrics[k] === run.scores[i + 1]), 'linked evaluation protocol for ' + model);
+      if (run.episodesPerTask) metrics.episodesPerTask = run.episodesPerTask;
+      if (run.episodes) metrics.episodes = run.episodes;
+      if (run.successes != null) metrics.successes = run.successes;
+    }
     return {
-      model, setting, harness, submitter, link, date: day, score: value(overall),
+      model, setting, harness, submitter, link, date: evaluated.get(file) ?? day, score, metrics,
       open: row[8].text === '✓' ? true : undefined,
-      metrics: Object.fromEntries(splits.map((name, i) => [name, value(row[i + 5])])),
     };
   });
 }
@@ -87,6 +122,11 @@ export function readRoboCasa(html: string): LeaderboardRow[] {
 const board: Leaderboard = {
   benchmark: 'robocasa365',
   harnesses: 'system',
+  stats: {
+    episodesPerTask: { name: 'Episodes per task', unit: 'count', note: 'The submission states how often the agent attempted each task.' },
+    successes: { name: 'Successful episodes', unit: 'count', note: 'The submission reports the exact number of successes.' },
+    episodes: { name: 'Episodes in the evaluation', unit: 'count', note: 'The submission reports the total across all tasks.' },
+  },
   parts: {
     'Atomic-Seen': { name: 'Atomic seen', group: 'Split' },
     'Composite-Seen': { name: 'Composite seen', group: 'Split' },
