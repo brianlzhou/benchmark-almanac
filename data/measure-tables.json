@@ -87363,6 +87363,122 @@
           "setting": "Quoted by Third Intelligence from Sakana"
         }
       ]
+    },
+    {
+      "key": "lemonbuds-cpu-20261224-30",
+      "title": "Lemonbuds on AIME 2026 · 30 tasks",
+      "source": "https://huggingface.co/datasets/Lemonbuds/CPU-LLMs-Benchmarks/blob/3e79f827858d37bf88bd3e23afa7e3a8b7821720/runs.csv",
+      "locator": "Lemonbuds CPU-LLMs, runs.csv · AIME 2026, 30 tasks",
+      "retrieved": "2026-12-24",
+      "condition": "Lemonbuds tested 30 tasks on AIME 2026. Each row identifies the model, processor and decoding setting. Only compare runs with matching conditions.",
+      "note": "Lemonbuds counted replies that reached the output limit as wrong. Lemon Drop used a 32,768-token limit.",
+      "columns": [
+        {
+          "name": "Score",
+          "definition": "Percentage correct for this run and task count.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Correct",
+          "definition": "Number correct before any weighting.",
+          "unit": "tasks",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Tested",
+          "definition": "Number of tasks in this run.",
+          "unit": "tasks",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "95% low",
+          "definition": "Lower end of the 95% range that Lemonbuds reports for this run.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "95% high",
+          "definition": "Upper end of the 95% range that Lemonbuds reports for this run.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Cut short",
+          "definition": "Number of replies that reached the output limit.",
+          "unit": "replies",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Mean length",
+          "definition": "Mean reply length in tokens.",
+          "unit": "tokens",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Lemon Drop 30B 3-bit (Muse Glimmer 1.5 30B)",
+          "setting": "Shared Xeon with AMX, 4 virtual cores, 16 GB · reasoning high, temperature 1",
+          "values": [
+            93.3,
+            28,
+            30,
+            78.7,
+            98.2,
+            2,
+            7580
+          ]
+        },
+        {
+          "label": "BitNet b1.58 2B 4T",
+          "setting": "Shared Xeon with AMX, 4 virtual cores, 16 GB · greedy",
+          "values": [
+            0.0,
+            0,
+            30,
+            0.0,
+            11.4,
+            10,
+            1233
+          ],
+          "model": "bitnet-b1-58-2b-4t"
+        },
+        {
+          "label": "Qwen3.8-2B-Distill Q4_K_M, stock llama.cpp",
+          "setting": "Apple M1 Max · greedy, no reasoning",
+          "values": [
+            0.0,
+            0,
+            30,
+            0.0,
+            11.4,
+            14,
+            1282
+          ]
+        },
+        {
+          "label": "Qwen2.5-Coder-3B-Instruct Q4_K_M",
+          "setting": "Apple M1 Max · greedy",
+          "values": [
+            0.0,
+            0,
+            30,
+            0.0,
+            11.4,
+            5,
+            1089
+          ],
+          "model": "qwen2-5-coder-3b-instruct"
+        }
+      ]
     }
   ],
   "air-bench-foundation": [
@@ -750976,6 +751092,148 @@
       ],
       "displayDecimals": 2,
       "note": "Scores use the publisher’s evaluation settings. The table excludes cross-test averages and retention ratios."
+    },
+    {
+      "key": "lemonbuds-cpu-20261224-164",
+      "title": "Lemonbuds on HumanEval+ · 164 tasks",
+      "source": "https://huggingface.co/datasets/Lemonbuds/CPU-LLMs-Benchmarks/blob/3e79f827858d37bf88bd3e23afa7e3a8b7821720/runs.csv",
+      "locator": "Lemonbuds CPU-LLMs, runs.csv · HumanEval+, 164 tasks",
+      "retrieved": "2026-12-24",
+      "condition": "Lemonbuds tested 164 tasks on HumanEval+. Each row identifies the model, processor and decoding setting. Only compare runs with matching conditions.",
+      "note": "Lemonbuds tested the code available at the output limit. With reasoning enabled, Bonsai had a limit of 4,000 reasoning tokens and 6,144 total tokens.",
+      "columns": [
+        {
+          "name": "Score",
+          "definition": "Percentage correct for this run and task count.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Correct",
+          "definition": "Number correct before any weighting.",
+          "unit": "tasks",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Tested",
+          "definition": "Number of tasks in this run.",
+          "unit": "tasks",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "95% low",
+          "definition": "Lower end of the 95% range that Lemonbuds reports for this run.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "95% high",
+          "definition": "Upper end of the 95% range that Lemonbuds reports for this run.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Cut short",
+          "definition": "Number of replies that reached the output limit.",
+          "unit": "replies",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Mean length",
+          "definition": "Mean reply length in tokens.",
+          "unit": "tokens",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Lemon Drop 30B 3-bit (Muse Glimmer 1.5 30B)",
+          "setting": "Shared Xeon with AMX, 4 virtual cores, 16 GB · reasoning low, greedy",
+          "values": [
+            93.9,
+            154,
+            164,
+            89.1,
+            96.7,
+            1,
+            443
+          ]
+        },
+        {
+          "label": "Qwen3.8-27B as Ternary Bonsai 2.5",
+          "setting": "Shared Xeon with AMX, 4 virtual cores, 16 GB · greedy, no reasoning",
+          "values": [
+            87.2,
+            143,
+            164,
+            81.2,
+            91.5,
+            9,
+            423
+          ]
+        },
+        {
+          "label": "Qwen3.8-27B as Ternary Bonsai 2.5",
+          "setting": "Shared Xeon with AMX, 4 virtual cores, 16 GB · medium reasoning, temperature 1, top-p 0.95, top-k 20",
+          "values": [
+            92.7,
+            152,
+            164,
+            87.6,
+            95.8,
+            0,
+            1037
+          ]
+        },
+        {
+          "label": "BitNet b1.58 2B 4T",
+          "setting": "Shared Xeon with AMX, 4 virtual cores, 16 GB · greedy",
+          "values": [
+            37.2,
+            61,
+            164,
+            30.2,
+            44.8,
+            2,
+            264
+          ],
+          "model": "bitnet-b1-58-2b-4t"
+        },
+        {
+          "label": "Qwen3.8-2B-Distill Q4_K_M, stock llama.cpp",
+          "setting": "Apple M1 Max · greedy, no reasoning",
+          "values": [
+            44.5,
+            73,
+            164,
+            37.1,
+            52.2,
+            43,
+            800
+          ]
+        },
+        {
+          "label": "Qwen2.5-Coder-3B-Instruct Q4_K_M",
+          "setting": "Apple M1 Max · greedy",
+          "values": [
+            78.7,
+            129,
+            164,
+            71.8,
+            84.2,
+            2,
+            291
+          ],
+          "model": "qwen2-5-coder-3b-instruct"
+        }
+      ]
     }
   ],
   "humanevalcomm": [
@@ -764465,6 +764723,184 @@
         }
       ],
       "note": "The two evaluators can use different prompts or graders. The authors warn about cross-evaluator comparisons on IFBench, ELYZA Tasks 100 and the Japanese Safety Boundary Test."
+    },
+    {
+      "key": "lemonbuds-cpu-20261224-131-weighted",
+      "title": "Lemonbuds on IFBench · weighted sample of 131",
+      "source": "https://huggingface.co/datasets/Lemonbuds/CPU-LLMs-Benchmarks/blob/3e79f827858d37bf88bd3e23afa7e3a8b7821720/runs.csv",
+      "locator": "Lemonbuds CPU-LLMs, runs.csv · IFBench, 131 tasks",
+      "retrieved": "2026-12-24",
+      "condition": "Lemonbuds tested a weighted sample of 131 on IFBench. Each row identifies the model, processor and decoding setting. Only compare runs with matching conditions.",
+      "note": "Lemonbuds counted replies that reached the output limit as wrong. The source does not specify a strict or loose verifier. The first 75 items account for 25% of the score. The other 56 sampled items account for 75%. The raw result was 108 of 131. Lemon Drop used a 32,768-token limit.",
+      "columns": [
+        {
+          "name": "Weighted score",
+          "definition": "Lemonbuds weighted the two groups by their share of the 300 questions.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Correct",
+          "definition": "Number correct before any weighting.",
+          "unit": "tasks",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Tested",
+          "definition": "Number of tasks in this run.",
+          "unit": "tasks",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "95% low",
+          "definition": "Lower end of the 95% range that Lemonbuds reports for this run.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "95% high",
+          "definition": "Upper end of the 95% range that Lemonbuds reports for this run.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Cut short",
+          "definition": "Number of replies that reached the output limit.",
+          "unit": "replies",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Mean length",
+          "definition": "Mean reply length in tokens.",
+          "unit": "tokens",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Lemon Drop 30B 3-bit (Muse Glimmer 1.5 30B)",
+          "setting": "Shared Xeon with AMX, 4 virtual cores, 16 GB · reasoning high, temperature 1",
+          "values": [
+            74.2,
+            108,
+            131,
+            66,
+            82,
+            1,
+            4906
+          ]
+        }
+      ]
+    },
+    {
+      "key": "lemonbuds-cpu-20261224-300",
+      "title": "Lemonbuds on IFBench · 300 tasks",
+      "source": "https://huggingface.co/datasets/Lemonbuds/CPU-LLMs-Benchmarks/blob/3e79f827858d37bf88bd3e23afa7e3a8b7821720/runs.csv",
+      "locator": "Lemonbuds CPU-LLMs, runs.csv · IFBench, 300 tasks",
+      "retrieved": "2026-12-24",
+      "condition": "Lemonbuds tested 300 tasks on IFBench. Each row identifies the model, processor and decoding setting. Only compare runs with matching conditions.",
+      "note": "Lemonbuds counted replies that reached the output limit as wrong. The source does not specify a strict or loose verifier.",
+      "columns": [
+        {
+          "name": "Score",
+          "definition": "Percentage correct for this run and task count.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Correct",
+          "definition": "Number correct before any weighting.",
+          "unit": "tasks",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Tested",
+          "definition": "Number of tasks in this run.",
+          "unit": "tasks",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "95% low",
+          "definition": "Lower end of the 95% range that Lemonbuds reports for this run.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "95% high",
+          "definition": "Upper end of the 95% range that Lemonbuds reports for this run.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Cut short",
+          "definition": "Number of replies that reached the output limit.",
+          "unit": "replies",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Mean length",
+          "definition": "Mean reply length in tokens.",
+          "unit": "tokens",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "BitNet b1.58 2B 4T",
+          "setting": "Shared Xeon with AMX, 4 virtual cores, 16 GB · greedy",
+          "values": [
+            16.7,
+            50,
+            300,
+            12.9,
+            21.3,
+            36,
+            456
+          ],
+          "model": "bitnet-b1-58-2b-4t"
+        },
+        {
+          "label": "Qwen3.8-2B-Distill Q4_K_M, stock llama.cpp",
+          "setting": "Apple M1 Max · greedy, no reasoning",
+          "values": [
+            16.7,
+            50,
+            300,
+            12.9,
+            21.3,
+            70,
+            778
+          ]
+        },
+        {
+          "label": "Qwen2.5-Coder-3B-Instruct Q4_K_M",
+          "setting": "Apple M1 Max · greedy",
+          "values": [
+            19.7,
+            59,
+            300,
+            15.6,
+            24.5,
+            34,
+            432
+          ],
+          "model": "qwen2-5-coder-3b-instruct"
+        }
+      ]
     }
   ],
   "ifeval": [
@@ -883538,6 +883974,184 @@
           ]
         }
       ]
+    },
+    {
+      "key": "lemonbuds-cpu-20261224-40",
+      "title": "Lemonbuds on LiveCodeBench v6 · 40-task sample",
+      "source": "https://huggingface.co/datasets/Lemonbuds/CPU-LLMs-Benchmarks/blob/3e79f827858d37bf88bd3e23afa7e3a8b7821720/runs.csv",
+      "locator": "Lemonbuds CPU-LLMs, runs.csv · LiveCodeBench v6, 40 tasks",
+      "retrieved": "2026-12-24",
+      "condition": "Lemonbuds tested a 40-task sample on LiveCodeBench v6. Each row identifies the model, processor and decoding setting. Only compare runs with matching conditions.",
+      "note": "Lemonbuds counted replies that reached the output limit as wrong. Lemon Drop used a 32,768-token limit.",
+      "columns": [
+        {
+          "name": "Score",
+          "definition": "Percentage correct for this run and task count.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Correct",
+          "definition": "Number correct before any weighting.",
+          "unit": "tasks",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Tested",
+          "definition": "Number of tasks in this run.",
+          "unit": "tasks",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "95% low",
+          "definition": "Lower end of the 95% range that Lemonbuds reports for this run.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "95% high",
+          "definition": "Upper end of the 95% range that Lemonbuds reports for this run.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Cut short",
+          "definition": "Number of replies that reached the output limit.",
+          "unit": "replies",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Mean length",
+          "definition": "Mean reply length in tokens.",
+          "unit": "tokens",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Lemon Drop 30B 3-bit (Muse Glimmer 1.5 30B)",
+          "setting": "Shared Xeon with AMX, 4 virtual cores, 16 GB · reasoning high, temperature 1",
+          "values": [
+            82.5,
+            33,
+            40,
+            68.0,
+            91.3,
+            3,
+            7695
+          ]
+        }
+      ]
+    },
+    {
+      "key": "lemonbuds-cpu-20261224-100",
+      "title": "Lemonbuds on LiveCodeBench v6 · 100-task sample",
+      "source": "https://huggingface.co/datasets/Lemonbuds/CPU-LLMs-Benchmarks/blob/3e79f827858d37bf88bd3e23afa7e3a8b7821720/runs.csv",
+      "locator": "Lemonbuds CPU-LLMs, runs.csv · LiveCodeBench v6, 100 tasks",
+      "retrieved": "2026-12-24",
+      "condition": "Lemonbuds tested a 100-task sample on LiveCodeBench v6. Each row identifies the model, processor and decoding setting. Only compare runs with matching conditions.",
+      "note": "Lemonbuds counted replies that reached the output limit as wrong. Equal sample sizes do not establish that two runs used the same questions.",
+      "columns": [
+        {
+          "name": "Score",
+          "definition": "Percentage correct for this run and task count.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Correct",
+          "definition": "Number correct before any weighting.",
+          "unit": "tasks",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Tested",
+          "definition": "Number of tasks in this run.",
+          "unit": "tasks",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "95% low",
+          "definition": "Lower end of the 95% range that Lemonbuds reports for this run.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "95% high",
+          "definition": "Upper end of the 95% range that Lemonbuds reports for this run.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Cut short",
+          "definition": "Number of replies that reached the output limit.",
+          "unit": "replies",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Mean length",
+          "definition": "Mean reply length in tokens.",
+          "unit": "tokens",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "BitNet b1.58 2B 4T",
+          "setting": "Shared Xeon with AMX, 4 virtual cores, 16 GB · greedy",
+          "values": [
+            4.0,
+            4,
+            100,
+            1.6,
+            9.8,
+            1,
+            170
+          ],
+          "model": "bitnet-b1-58-2b-4t"
+        },
+        {
+          "label": "Qwen3.8-2B-Distill Q4_K_M, stock llama.cpp",
+          "setting": "Apple M1 Max · greedy, no reasoning",
+          "values": [
+            15.0,
+            15,
+            100,
+            9.3,
+            23.3,
+            44,
+            1199
+          ]
+        },
+        {
+          "label": "Qwen2.5-Coder-3B-Instruct Q4_K_M",
+          "setting": "Apple M1 Max · greedy",
+          "values": [
+            17.0,
+            17,
+            100,
+            10.9,
+            25.5,
+            6,
+            343
+          ],
+          "model": "qwen2-5-coder-3b-instruct"
+        }
+      ]
     }
   ],
   "liveqa-you": [
@@ -951919,6 +952533,94 @@
           "label": "ZGCM-1-7B",
           "values": [
             70.7
+          ]
+        }
+      ]
+    },
+    {
+      "key": "lemonbuds-cpu-20261224-378",
+      "title": "Lemonbuds on MBPP+ · 378 tasks",
+      "source": "https://huggingface.co/datasets/Lemonbuds/CPU-LLMs-Benchmarks/blob/3e79f827858d37bf88bd3e23afa7e3a8b7821720/runs.csv",
+      "locator": "Lemonbuds CPU-LLMs, runs.csv · MBPP+, 378 tasks",
+      "retrieved": "2026-12-24",
+      "condition": "Lemonbuds tested 378 tasks on MBPP+. Each row identifies the model, processor and decoding setting. Only compare runs with matching conditions.",
+      "note": "Lemonbuds tested the code available at the output limit.",
+      "columns": [
+        {
+          "name": "Score",
+          "definition": "Percentage correct for this run and task count.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Correct",
+          "definition": "Number correct before any weighting.",
+          "unit": "tasks",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Tested",
+          "definition": "Number of tasks in this run.",
+          "unit": "tasks",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "95% low",
+          "definition": "Lower end of the 95% range that Lemonbuds reports for this run.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "95% high",
+          "definition": "Upper end of the 95% range that Lemonbuds reports for this run.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Cut short",
+          "definition": "Number of replies that reached the output limit.",
+          "unit": "replies",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Mean length",
+          "definition": "Mean reply length in tokens.",
+          "unit": "tokens",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Lemon Drop 30B 3-bit (Muse Glimmer 1.5 30B)",
+          "setting": "Shared Xeon with AMX, 4 virtual cores, 16 GB · reasoning low, greedy",
+          "values": [
+            78.6,
+            297,
+            378,
+            74.2,
+            82.4,
+            5,
+            368
+          ]
+        },
+        {
+          "label": "Qwen3.8-27B as Ternary Bonsai 2.5",
+          "setting": "Shared Xeon with AMX, 4 virtual cores, 16 GB · greedy, no reasoning",
+          "values": [
+            76.2,
+            288,
+            378,
+            71.6,
+            80.2,
+            16,
+            380
           ]
         }
       ]
@@ -2074421,6 +2075123,184 @@
           "setting": "Quoted by Third Intelligence from Sakana"
         }
       ]
+    },
+    {
+      "key": "lemonbuds-cpu-20261224-70",
+      "title": "Lemonbuds on MMLU-Pro · 70-task sample",
+      "source": "https://huggingface.co/datasets/Lemonbuds/CPU-LLMs-Benchmarks/blob/3e79f827858d37bf88bd3e23afa7e3a8b7821720/runs.csv",
+      "locator": "Lemonbuds CPU-LLMs, runs.csv · MMLU-Pro, 70 tasks",
+      "retrieved": "2026-12-24",
+      "condition": "Lemonbuds tested a 70-task sample on MMLU-Pro. Each row identifies the model, processor and decoding setting. Only compare runs with matching conditions.",
+      "note": "Lemonbuds counted replies that reached the output limit as wrong. Lemon Drop used a 32,768-token limit.",
+      "columns": [
+        {
+          "name": "Score",
+          "definition": "Percentage correct for this run and task count.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Correct",
+          "definition": "Number correct before any weighting.",
+          "unit": "tasks",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Tested",
+          "definition": "Number of tasks in this run.",
+          "unit": "tasks",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "95% low",
+          "definition": "Lower end of the 95% range that Lemonbuds reports for this run.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "95% high",
+          "definition": "Upper end of the 95% range that Lemonbuds reports for this run.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Cut short",
+          "definition": "Number of replies that reached the output limit.",
+          "unit": "replies",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Mean length",
+          "definition": "Mean reply length in tokens.",
+          "unit": "tokens",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Lemon Drop 30B 3-bit (Muse Glimmer 1.5 30B)",
+          "setting": "Shared Xeon with AMX, 4 virtual cores, 16 GB · reasoning high, temperature 1",
+          "values": [
+            84.3,
+            59,
+            70,
+            74.0,
+            91.0,
+            0,
+            2083
+          ]
+        }
+      ]
+    },
+    {
+      "key": "lemonbuds-cpu-20261224-140",
+      "title": "Lemonbuds on MMLU-Pro · 140-task sample",
+      "source": "https://huggingface.co/datasets/Lemonbuds/CPU-LLMs-Benchmarks/blob/3e79f827858d37bf88bd3e23afa7e3a8b7821720/runs.csv",
+      "locator": "Lemonbuds CPU-LLMs, runs.csv · MMLU-Pro, 140 tasks",
+      "retrieved": "2026-12-24",
+      "condition": "Lemonbuds tested a 140-task sample on MMLU-Pro. Each row identifies the model, processor and decoding setting. Only compare runs with matching conditions.",
+      "note": "Lemonbuds counted replies that reached the output limit as wrong. Equal sample sizes do not establish that two runs used the same questions.",
+      "columns": [
+        {
+          "name": "Score",
+          "definition": "Percentage correct for this run and task count.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Correct",
+          "definition": "Number correct before any weighting.",
+          "unit": "tasks",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Tested",
+          "definition": "Number of tasks in this run.",
+          "unit": "tasks",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "95% low",
+          "definition": "Lower end of the 95% range that Lemonbuds reports for this run.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "95% high",
+          "definition": "Upper end of the 95% range that Lemonbuds reports for this run.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Cut short",
+          "definition": "Number of replies that reached the output limit.",
+          "unit": "replies",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Mean length",
+          "definition": "Mean reply length in tokens.",
+          "unit": "tokens",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "BitNet b1.58 2B 4T",
+          "setting": "Shared Xeon with AMX, 4 virtual cores, 16 GB · greedy",
+          "values": [
+            26.4,
+            37,
+            140,
+            19.8,
+            34.3,
+            2,
+            238
+          ],
+          "model": "bitnet-b1-58-2b-4t"
+        },
+        {
+          "label": "Qwen3.8-2B-Distill Q4_K_M, stock llama.cpp",
+          "setting": "Apple M1 Max · greedy, no reasoning",
+          "values": [
+            21.4,
+            30,
+            140,
+            15.4,
+            28.9,
+            4,
+            352
+          ]
+        },
+        {
+          "label": "Qwen2.5-Coder-3B-Instruct Q4_K_M",
+          "setting": "Apple M1 Max · greedy",
+          "values": [
+            32.9,
+            46,
+            140,
+            25.6,
+            41.0,
+            1,
+            464
+          ],
+          "model": "qwen2-5-coder-3b-instruct"
+        }
+      ]
     }
   ],
   "longarray-extract": [
@@ -2136018,6 +2136898,184 @@
       ],
       "displayDecimals": 2,
       "note": "Scores use the publisher’s evaluation settings. The table excludes cross-test averages and retention ratios."
+    },
+    {
+      "key": "lemonbuds-cpu-20261224-50",
+      "title": "Lemonbuds on GPQA Diamond · 50-task sample",
+      "source": "https://huggingface.co/datasets/Lemonbuds/CPU-LLMs-Benchmarks/blob/3e79f827858d37bf88bd3e23afa7e3a8b7821720/runs.csv",
+      "locator": "Lemonbuds CPU-LLMs, runs.csv · GPQA Diamond, 50 tasks",
+      "retrieved": "2026-12-24",
+      "condition": "Lemonbuds tested a 50-task sample on GPQA Diamond. Each row identifies the model, processor and decoding setting. Only compare runs with matching conditions.",
+      "note": "Lemonbuds counted replies that reached the output limit as wrong. Lemon Drop used a 32,768-token limit.",
+      "columns": [
+        {
+          "name": "Score",
+          "definition": "Percentage correct for this run and task count.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Correct",
+          "definition": "Number correct before any weighting.",
+          "unit": "tasks",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Tested",
+          "definition": "Number of tasks in this run.",
+          "unit": "tasks",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "95% low",
+          "definition": "Lower end of the 95% range that Lemonbuds reports for this run.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "95% high",
+          "definition": "Upper end of the 95% range that Lemonbuds reports for this run.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Cut short",
+          "definition": "Number of replies that reached the output limit.",
+          "unit": "replies",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Mean length",
+          "definition": "Mean reply length in tokens.",
+          "unit": "tokens",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Lemon Drop 30B 3-bit (Muse Glimmer 1.5 30B)",
+          "setting": "Shared Xeon with AMX, 4 virtual cores, 16 GB · reasoning high, temperature 1",
+          "values": [
+            88.0,
+            44,
+            50,
+            76.2,
+            94.4,
+            0,
+            4941
+          ]
+        }
+      ]
+    },
+    {
+      "key": "lemonbuds-cpu-20261224-198",
+      "title": "Lemonbuds on GPQA Diamond · 198 tasks",
+      "source": "https://huggingface.co/datasets/Lemonbuds/CPU-LLMs-Benchmarks/blob/3e79f827858d37bf88bd3e23afa7e3a8b7821720/runs.csv",
+      "locator": "Lemonbuds CPU-LLMs, runs.csv · GPQA Diamond, 198 tasks",
+      "retrieved": "2026-12-24",
+      "condition": "Lemonbuds tested 198 tasks on GPQA Diamond. Each row identifies the model, processor and decoding setting. Only compare runs with matching conditions.",
+      "note": "Lemonbuds counted replies that reached the output limit as wrong.",
+      "columns": [
+        {
+          "name": "Score",
+          "definition": "Percentage correct for this run and task count.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Correct",
+          "definition": "Number correct before any weighting.",
+          "unit": "tasks",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Tested",
+          "definition": "Number of tasks in this run.",
+          "unit": "tasks",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "95% low",
+          "definition": "Lower end of the 95% range that Lemonbuds reports for this run.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "95% high",
+          "definition": "Upper end of the 95% range that Lemonbuds reports for this run.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Cut short",
+          "definition": "Number of replies that reached the output limit.",
+          "unit": "replies",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Mean length",
+          "definition": "Mean reply length in tokens.",
+          "unit": "tokens",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "BitNet b1.58 2B 4T",
+          "setting": "Shared Xeon with AMX, 4 virtual cores, 16 GB · greedy",
+          "values": [
+            23.7,
+            47,
+            198,
+            18.3,
+            30.1,
+            11,
+            428
+          ],
+          "model": "bitnet-b1-58-2b-4t"
+        },
+        {
+          "label": "Qwen3.8-2B-Distill Q4_K_M, stock llama.cpp",
+          "setting": "Apple M1 Max · greedy, no reasoning",
+          "values": [
+            17.2,
+            34,
+            198,
+            12.6,
+            23.0,
+            17,
+            692
+          ]
+        },
+        {
+          "label": "Qwen2.5-Coder-3B-Instruct Q4_K_M",
+          "setting": "Apple M1 Max · greedy",
+          "values": [
+            26.8,
+            53,
+            198,
+            21.1,
+            33.3,
+            13,
+            696
+          ],
+          "model": "qwen2-5-coder-3b-instruct"
+        }
+      ]
     }
   ],
   "fortress": [
