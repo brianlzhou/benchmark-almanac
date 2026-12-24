@@ -1,4 +1,1820 @@
 {
+  "evaluating-neural-data-tokenizers": [
+    {
+      "key": "table-2",
+      "title": "Neural tokenizer performance by dimension",
+      "source": "https://arxiv.org/html/2611.38540v1#S7.T2",
+      "locator": "Section 7, Table 2. Appendix C defines the composites and normalization.",
+      "condition": "The paper compares seven single-neuron configurations and four population configurations. Each row retains the reported token duration.",
+      "retrieved": "2026-12-24",
+      "columns": [
+        {
+          "name": "Single-neuron reconstruction",
+          "definition": "Published composite for reconstruction of individual spike trains.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Population statistics",
+          "definition": "Published composite for the joint activity of groups of neurons.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Latent robustness",
+          "definition": "The authors combine measures of representational structure and stability under perturbation.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Behavior decoding",
+          "definition": "The authors combine cursor decoding from a temporal decoder and linear probes.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Stimulus encoding",
+          "definition": "Noise-corrected fit to recorded responses to held-out images.",
+          "unit": "R²",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Cross-source generalization",
+          "definition": "Published retention of reconstruction quality on unseen datasets. A value of one indicates no degradation.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Compression ratio",
+          "definition": "Input bits divided by output bits. Values above one indicate compression.",
+          "unit": "×",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "C.S.",
+          "values": [
+            0.93,
+            0.53,
+            0.4,
+            0.43,
+            0.35,
+            0.8,
+            0.31
+          ],
+          "setting": "Single-neuron, continuous, 0.1 s per token"
+        },
+        {
+          "label": "Conv-VAE",
+          "values": [
+            0.98,
+            0.72,
+            0.45,
+            0.53,
+            0.33,
+            0.88,
+            0.39
+          ],
+          "setting": "Single-neuron, continuous, 0.1 s per token"
+        },
+        {
+          "label": "Conv-RFSQ",
+          "values": [
+            0.81,
+            0.14,
+            0.37,
+            0.52,
+            0.32,
+            0.81,
+            2.5
+          ],
+          "setting": "Single-neuron, discrete, 0.1 s per token"
+        },
+        {
+          "label": "Transformer-VQ",
+          "values": [
+            0.61,
+            0.14,
+            0.53,
+            0.53,
+            0.21,
+            0.83,
+            9.1
+          ],
+          "setting": "Single-neuron, discrete, 0.1 s per token"
+        },
+        {
+          "label": "C.S.",
+          "values": [
+            0.8,
+            0.12,
+            0.4,
+            0.33,
+            null,
+            0.81,
+            0.62
+          ],
+          "setting": "Single-neuron, continuous, 1 s per token"
+        },
+        {
+          "label": "PCA",
+          "values": [
+            -0.12,
+            -0.88,
+            0.63,
+            0.41,
+            null,
+            0.92,
+            62
+          ],
+          "setting": "Single-neuron, continuous, 1 s per token"
+        },
+        {
+          "label": "Conv-VAE",
+          "values": [
+            -0.01,
+            -0.56,
+            0.55,
+            0.55,
+            null,
+            0.85,
+            2.0
+          ],
+          "setting": "Single-neuron, continuous, 1 s per token"
+        },
+        {
+          "label": "LDNS",
+          "values": [
+            0.22,
+            0.05,
+            0.53,
+            0.48,
+            0.0,
+            0.84,
+            0.86
+          ],
+          "setting": "Population, continuous, 10 ms per token"
+        },
+        {
+          "label": "Wavelet-FSQ",
+          "values": [
+            0.9,
+            0.67,
+            0.51,
+            0.37,
+            0.14,
+            0.86,
+            3.2
+          ],
+          "setting": "Population, discrete, 2 ms per token"
+        },
+        {
+          "label": "Wavelet-AE",
+          "values": [
+            0.96,
+            0.77,
+            0.6,
+            0.44,
+            0.18,
+            0.93,
+            0.5
+          ],
+          "setting": "Population, continuous, 2 ms per token"
+        },
+        {
+          "label": "LDNS-Perceiver",
+          "values": [
+            0.35,
+            0.18,
+            0.74,
+            0.46,
+            0.12,
+            0.86,
+            0.86
+          ],
+          "setting": "Population, continuous, 10 ms per token"
+        }
+      ],
+      "note": "One-second tokens cover the entire decoding window. Their decoding scores are not directly comparable with those for shorter tokens. The paper omits three encoding values."
+    },
+    {
+      "key": "table-s7-a",
+      "title": "Single-session training",
+      "source": "https://arxiv.org/html/2611.38540v1#A6.T7",
+      "locator": "Appendix F, Table S7, panel A. Figure 4 and Table S6 specify the inputs.",
+      "condition": "The authors trained a decoder from scratch for each of eight reaching sessions. They report the test mean over sessions and two seeds.",
+      "retrieved": "2026-12-24",
+      "columns": [
+        {
+          "name": "Half of training trials",
+          "definition": "Mean cursor-velocity fit for the stated POYO decoder condition.",
+          "unit": "R²",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "All training trials",
+          "definition": "Mean cursor-velocity fit for the stated POYO decoder condition.",
+          "unit": "R²",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Baseline (spike times)",
+          "values": [
+            0.8234,
+            0.8476
+          ]
+        },
+        {
+          "label": "Single-unit",
+          "values": [
+            0.8024,
+            0.8365
+          ]
+        },
+        {
+          "label": "Population (LDNS-Perceiver)",
+          "values": [
+            0.7898,
+            0.8261
+          ]
+        }
+      ],
+      "displayDecimals": 4
+    },
+    {
+      "key": "table-s7-b",
+      "title": "Calibration from single-session models",
+      "source": "https://arxiv.org/html/2611.38540v1#A6.T7",
+      "locator": "Appendix F, Table S7, panel B. Figure 4 and Table S6 specify the inputs.",
+      "condition": "The authors calibrated models from two base sessions on the indicated numbers of held-out session trials.",
+      "retrieved": "2026-12-24",
+      "columns": [
+        {
+          "name": "4 trials",
+          "definition": "Mean cursor-velocity fit for the stated POYO decoder condition.",
+          "unit": "R²",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "8 trials",
+          "definition": "Mean cursor-velocity fit for the stated POYO decoder condition.",
+          "unit": "R²",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "16 trials",
+          "definition": "Mean cursor-velocity fit for the stated POYO decoder condition.",
+          "unit": "R²",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "32 trials",
+          "definition": "Mean cursor-velocity fit for the stated POYO decoder condition.",
+          "unit": "R²",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "86 trials",
+          "definition": "Mean cursor-velocity fit for the stated POYO decoder condition.",
+          "unit": "R²",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Baseline (spike times)",
+          "values": [
+            0.4618,
+            0.5911,
+            0.7002,
+            0.7709,
+            0.8187
+          ]
+        },
+        {
+          "label": "Single-unit",
+          "values": [
+            0.4006,
+            0.5312,
+            0.665,
+            0.7417,
+            0.782
+          ]
+        },
+        {
+          "label": "Population (LDNS-Perceiver)",
+          "values": [
+            0.4015,
+            0.5306,
+            0.6752,
+            0.7512,
+            0.7966
+          ]
+        }
+      ],
+      "displayDecimals": 4
+    },
+    {
+      "key": "table-s7-c",
+      "title": "Multi-session training",
+      "source": "https://arxiv.org/html/2611.38540v1#A6.T7",
+      "locator": "Appendix F, Table S7, panel C. Figure 4 and Table S6 specify the inputs.",
+      "condition": "The authors trained the decoder on four reaching sessions and report the validation mean across two seeds.",
+      "retrieved": "2026-12-24",
+      "columns": [
+        {
+          "name": "Validation",
+          "definition": "Mean cursor-velocity fit for the stated POYO decoder condition.",
+          "unit": "R²",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Baseline (spike times)",
+          "values": [
+            0.8497
+          ]
+        },
+        {
+          "label": "Single-unit",
+          "values": [
+            0.8654
+          ]
+        },
+        {
+          "label": "Population (LDNS-Perceiver)",
+          "values": [
+            0.8397
+          ]
+        }
+      ],
+      "displayDecimals": 4
+    },
+    {
+      "key": "table-s7-d",
+      "title": "Calibration from the multi-session model",
+      "source": "https://arxiv.org/html/2611.38540v1#A6.T7",
+      "locator": "Appendix F, Table S7, panel D. Figure 4 and Table S6 specify the inputs.",
+      "condition": "The authors calibrated the multi-session decoder on the indicated numbers of held-out session trials.",
+      "retrieved": "2026-12-24",
+      "columns": [
+        {
+          "name": "4 trials",
+          "definition": "Mean cursor-velocity fit for the stated POYO decoder condition.",
+          "unit": "R²",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "8 trials",
+          "definition": "Mean cursor-velocity fit for the stated POYO decoder condition.",
+          "unit": "R²",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "16 trials",
+          "definition": "Mean cursor-velocity fit for the stated POYO decoder condition.",
+          "unit": "R²",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "32 trials",
+          "definition": "Mean cursor-velocity fit for the stated POYO decoder condition.",
+          "unit": "R²",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "86 trials",
+          "definition": "Mean cursor-velocity fit for the stated POYO decoder condition.",
+          "unit": "R²",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Baseline (spike times)",
+          "values": [
+            0.4549,
+            0.623,
+            0.7215,
+            0.7745,
+            0.8184
+          ]
+        },
+        {
+          "label": "Single-unit",
+          "values": [
+            0.4791,
+            0.6214,
+            0.7431,
+            0.7842,
+            0.8309
+          ]
+        },
+        {
+          "label": "Population (LDNS-Perceiver)",
+          "values": [
+            0.4253,
+            0.587,
+            0.6997,
+            0.7578,
+            0.7965
+          ]
+        }
+      ],
+      "displayDecimals": 4
+    },
+    {
+      "key": "table-s8",
+      "title": "Latent structure and robustness",
+      "source": "https://arxiv.org/html/2611.38540v1#A9.T8",
+      "locator": "Appendix I, Table S8.",
+      "condition": "The authors report four separate measures for a subset of nine tokenizers.",
+      "retrieved": "2026-12-24",
+      "columns": [
+        {
+          "name": "Population RSA",
+          "definition": "Unnormalized representational similarity for the population.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "SNR",
+          "definition": "Unnormalized signal-to-noise ratio.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Window shift",
+          "definition": "Stability of the representation when the input window shifts.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Spike jitter",
+          "definition": "Stability of the representation after small shifts in spike times.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Poisson (100 ms)",
+          "values": [
+            0.54,
+            0.412,
+            0.983,
+            0.999
+          ]
+        },
+        {
+          "label": "PCA (1000:1)",
+          "values": [
+            0.52,
+            null,
+            0.999,
+            1.0
+          ]
+        },
+        {
+          "label": "C.S. (100:1)",
+          "values": [
+            0.017,
+            0.01,
+            0.37,
+            0.827
+          ]
+        },
+        {
+          "label": "Transformer-VQ (100:1)",
+          "values": [
+            0.342,
+            0.053,
+            0.525,
+            0.856
+          ]
+        },
+        {
+          "label": "Wavelet-FSQ",
+          "values": [
+            0.099,
+            0.033,
+            0.47,
+            0.916
+          ]
+        },
+        {
+          "label": "Conv-RFSQ (100:1)",
+          "values": [
+            0.286,
+            0.091,
+            0.724,
+            0.977
+          ]
+        },
+        {
+          "label": "Conv-VAE (100:1)",
+          "values": [
+            0.11,
+            0.041,
+            0.505,
+            0.874
+          ]
+        },
+        {
+          "label": "LDNS",
+          "values": [
+            0.055,
+            0.036,
+            0.617,
+            0.921
+          ]
+        },
+        {
+          "label": "LDNS-Perceiver",
+          "values": [
+            0.47,
+            0.031,
+            0.899,
+            0.987
+          ]
+        }
+      ],
+      "displayDecimals": 3,
+      "note": "The paper gives no SNR for PCA."
+    },
+    {
+      "key": "table-s9-raw-rate",
+      "title": "Firing rates and spike counts (raw)",
+      "source": "https://arxiv.org/html/2611.38540v1#A9.T9",
+      "locator": "Appendix I, Table S9, raw columns, metric rows 1 to 8.",
+      "condition": "The authors reconstructed activity in 10 ms bins across 20 public sessions. Seven held out time and 13 held out data.",
+      "retrieved": "2026-12-24",
+      "columns": [
+        {
+          "name": "Binned rate difference at 10 ms",
+          "definition": "Raw value for binned rate difference at 10 ms.",
+          "unit": "score",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Binned rate difference at 50 ms",
+          "definition": "Raw value for binned rate difference at 50 ms.",
+          "unit": "score",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Smoothed squared error at 10 ms",
+          "definition": "Raw value for smoothed squared error at 10 ms.",
+          "unit": "score",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Smoothed squared error at 50 ms",
+          "definition": "Raw value for smoothed squared error at 50 ms.",
+          "unit": "score",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Smoothed squared error at 100 ms",
+          "definition": "Raw value for smoothed squared error at 100 ms.",
+          "unit": "score",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Spike count correlation at 10 ms",
+          "definition": "Raw value for spike count correlation at 10 ms.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Spike count correlation at 50 ms",
+          "definition": "Raw value for spike count correlation at 50 ms.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Firing rate error",
+          "definition": "Raw value for firing rate error.",
+          "unit": "score",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Rate-matched Poisson",
+          "values": [
+            7.177,
+            5.592,
+            0.992,
+            0.993,
+            0.993,
+            0.69,
+            0.715,
+            0.102
+          ]
+        },
+        {
+          "label": "LDNS-Perceiver",
+          "values": [
+            7.27,
+            4.482,
+            0.817,
+            2.955,
+            5.427,
+            0.865,
+            0.864,
+            1.578
+          ]
+        }
+      ],
+      "displayDecimals": 3,
+      "note": "The authors evaluated decoded rates directly. The arrows in Table S9 set the direction of each raw measure."
+    },
+    {
+      "key": "table-s9-raw-population",
+      "title": "Population statistics and variability (raw)",
+      "source": "https://arxiv.org/html/2611.38540v1#A9.T9",
+      "locator": "Appendix I, Table S9, raw columns, metric rows 9 to 16.",
+      "condition": "The authors reconstructed activity in 10 ms bins across 20 public sessions. Seven held out time and 13 held out data.",
+      "retrieved": "2026-12-24",
+      "columns": [
+        {
+          "name": "Autocorrelogram correlation at 10 ms",
+          "definition": "Raw value for autocorrelogram correlation at 10 ms.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Fano factor error at 10 ms",
+          "definition": "Raw value for fano factor error at 10 ms.",
+          "unit": "score",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Fano factor error at 50 ms",
+          "definition": "Raw value for fano factor error at 50 ms.",
+          "unit": "score",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Cross-correlogram correlation at 10 ms",
+          "definition": "Raw value for cross-correlogram correlation at 10 ms.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Mutual information at 10 ms",
+          "definition": "Raw value for mutual information at 10 ms.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Mutual information at 50 ms",
+          "definition": "Raw value for mutual information at 50 ms.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Participation ratio error at 10 ms",
+          "definition": "Raw value for participation ratio error at 10 ms.",
+          "unit": "score",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Subspace overlap at 10 ms",
+          "definition": "Raw value for subspace overlap at 10 ms.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Rate-matched Poisson",
+          "values": [
+            0.804,
+            0.989,
+            0.989,
+            0.582,
+            0.534,
+            0.443,
+            10.566,
+            0.691
+          ]
+        },
+        {
+          "label": "LDNS-Perceiver",
+          "values": [
+            0.879,
+            0.418,
+            0.528,
+            0.812,
+            0.686,
+            0.645,
+            10.15,
+            0.636
+          ]
+        }
+      ],
+      "displayDecimals": 3,
+      "note": "The authors evaluated decoded rates directly. The arrows in Table S9 set the direction of each raw measure."
+    },
+    {
+      "key": "table-s9-normalized-rate",
+      "title": "Firing rates and spike counts (normalized)",
+      "source": "https://arxiv.org/html/2611.38540v1#A9.T9",
+      "locator": "Appendix I, Table S9, normalized columns, metric rows 1 to 8.",
+      "condition": "The authors reconstructed activity in 10 ms bins across 20 public sessions. Seven held out time and 13 held out data.",
+      "retrieved": "2026-12-24",
+      "columns": [
+        {
+          "name": "Binned rate difference at 10 ms",
+          "definition": "Normalized score for binned rate difference at 10 ms.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Binned rate difference at 50 ms",
+          "definition": "Normalized score for binned rate difference at 50 ms.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Smoothed squared error at 10 ms",
+          "definition": "Normalized score for smoothed squared error at 10 ms.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Smoothed squared error at 50 ms",
+          "definition": "Normalized score for smoothed squared error at 50 ms.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Smoothed squared error at 100 ms",
+          "definition": "Normalized score for smoothed squared error at 100 ms.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Spike count correlation at 10 ms",
+          "definition": "Normalized score for spike count correlation at 10 ms.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Spike count correlation at 50 ms",
+          "definition": "Normalized score for spike count correlation at 50 ms.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Firing rate error",
+          "definition": "Normalized score for firing rate error.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "LDNS-Perceiver",
+          "values": [
+            -0.013,
+            0.199,
+            0.176,
+            -1.976,
+            -4.464,
+            0.564,
+            0.523,
+            0.782
+          ]
+        }
+      ],
+      "displayDecimals": 3,
+      "note": "One represents perfect reconstruction. Zero represents a Poisson baseline, except for firing rate error, which uses the population mean."
+    },
+    {
+      "key": "table-s9-normalized-population",
+      "title": "Population statistics and variability (normalized)",
+      "source": "https://arxiv.org/html/2611.38540v1#A9.T9",
+      "locator": "Appendix I, Table S9, normalized columns, metric rows 9 to 16.",
+      "condition": "The authors reconstructed activity in 10 ms bins across 20 public sessions. Seven held out time and 13 held out data.",
+      "retrieved": "2026-12-24",
+      "columns": [
+        {
+          "name": "Autocorrelogram correlation at 10 ms",
+          "definition": "Normalized score for autocorrelogram correlation at 10 ms.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Fano factor error at 10 ms",
+          "definition": "Normalized score for fano factor error at 10 ms.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Fano factor error at 50 ms",
+          "definition": "Normalized score for fano factor error at 50 ms.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Cross-correlogram correlation at 10 ms",
+          "definition": "Normalized score for cross-correlogram correlation at 10 ms.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Mutual information at 10 ms",
+          "definition": "Normalized score for mutual information at 10 ms.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Mutual information at 50 ms",
+          "definition": "Normalized score for mutual information at 50 ms.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Participation ratio error at 10 ms",
+          "definition": "Normalized score for participation ratio error at 10 ms.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Subspace overlap at 10 ms",
+          "definition": "Normalized score for subspace overlap at 10 ms.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "LDNS-Perceiver",
+          "values": [
+            0.383,
+            0.577,
+            0.466,
+            0.551,
+            0.325,
+            0.362,
+            0.039,
+            -0.181
+          ]
+        }
+      ],
+      "displayDecimals": 3,
+      "note": "One represents perfect reconstruction. Zero represents a Poisson baseline, except for firing rate error, which uses the population mean."
+    },
+    {
+      "key": "table-s10",
+      "title": "Behavior decoding from frozen representations",
+      "source": "https://arxiv.org/html/2611.38540v1#A9.T10",
+      "locator": "Appendix I, Table S10. Sections F.1 and F.2 describe the decoders.",
+      "condition": "The first four measures use linear probes. The final measure uses a temporal decoder and a separate 12-session protocol.",
+      "retrieved": "2026-12-24",
+      "columns": [
+        {
+          "name": "Cursor position",
+          "definition": "Mean linear regression fit for cursor position.",
+          "unit": "R²",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Cursor velocity",
+          "definition": "Mean linear regression fit for cursor velocity.",
+          "unit": "R²",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Trial target",
+          "definition": "Fraction of correct target classifications.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Movement phase",
+          "definition": "Fraction of correct phase classifications.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Temporal decoder",
+          "definition": "Mean cursor velocity fit for the POYO decoder across 12 sessions.",
+          "unit": "R²",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Conv-FSQ (100:1, 6 dims)",
+          "values": [
+            0.14,
+            0.22,
+            0.35,
+            0.8,
+            0.84
+          ]
+        },
+        {
+          "label": "Transformer-VQ (100:1)",
+          "values": [
+            0.19,
+            0.25,
+            0.35,
+            0.82,
+            0.84
+          ]
+        },
+        {
+          "label": "C.S. (100:1)",
+          "values": [
+            0.0,
+            0.03,
+            0.2,
+            0.69,
+            0.84
+          ]
+        },
+        {
+          "label": "Conv-VAE (100:1)",
+          "values": [
+            0.17,
+            0.26,
+            0.37,
+            0.82,
+            0.85
+          ]
+        },
+        {
+          "label": "Wavelet-FSQ",
+          "values": [
+            0.01,
+            0.05,
+            0.2,
+            0.78,
+            0.71
+          ]
+        },
+        {
+          "label": "LDNS-Perceiver",
+          "values": [
+            0.05,
+            0.12,
+            0.23,
+            0.75,
+            0.84
+          ]
+        },
+        {
+          "label": "Conv-RFSQ (100:1)",
+          "values": [
+            0.16,
+            0.23,
+            0.37,
+            0.81,
+            0.85
+          ]
+        }
+      ],
+      "displayDecimals": 2
+    },
+    {
+      "key": "table-s11",
+      "title": "Reconstruction and visual stimulus encoding",
+      "source": "https://arxiv.org/html/2611.38540v1#A9.T11",
+      "locator": "Appendix I, Table S11.",
+      "condition": "The first two columns measure reconstruction after a round trip. The last three compare predicted and recorded responses to held-out images.",
+      "retrieved": "2026-12-24",
+      "columns": [
+        {
+          "name": "Roundtrip temporal correlation",
+          "definition": "Temporal correlation after encoding and decoding.",
+          "unit": "Pearson r",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Roundtrip rate correlation",
+          "definition": "Rate correlation after encoding and decoding.",
+          "unit": "Pearson r",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Predicted time course",
+          "definition": "Correlation of the predicted and recorded response time courses.",
+          "unit": "Pearson r",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Predicted rate",
+          "definition": "Correlation of the predicted and recorded rates.",
+          "unit": "Pearson r",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Noise-corrected fit",
+          "definition": "Model fit to held-out responses after correction for noise.",
+          "unit": "R²",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Poisson @ 10 ms",
+          "values": [
+            1.0,
+            1.0,
+            0.462,
+            0.236,
+            0.128
+          ]
+        },
+        {
+          "label": "Conv-FSQ (100:1, 6 dims)",
+          "values": [
+            0.872,
+            0.95,
+            0.368,
+            0.005,
+            0.01
+          ]
+        },
+        {
+          "label": "Transformer-VQ (100:1)",
+          "values": [
+            0.749,
+            0.828,
+            0.361,
+            0.315,
+            0.205
+          ]
+        },
+        {
+          "label": "C.S. (100:1)",
+          "values": [
+            0.965,
+            0.992,
+            0.369,
+            0.403,
+            0.347
+          ]
+        },
+        {
+          "label": "Conv-VAE (100:1)",
+          "values": [
+            0.989,
+            0.994,
+            0.323,
+            0.38,
+            0.329
+          ]
+        },
+        {
+          "label": "Conv-RFSQ (100:1)",
+          "values": [
+            null,
+            null,
+            0.187,
+            0.377,
+            0.325
+          ]
+        },
+        {
+          "label": "Wavelet-FSQ",
+          "values": [
+            null,
+            null,
+            0.059,
+            0.201,
+            0.137
+          ]
+        },
+        {
+          "label": "Wavelet-AE",
+          "values": [
+            null,
+            null,
+            0.086,
+            0.255,
+            0.176
+          ]
+        },
+        {
+          "label": "LDNS",
+          "values": [
+            null,
+            null,
+            0.268,
+            -0.001,
+            0.003
+          ]
+        },
+        {
+          "label": "LDNS-Perceiver",
+          "values": [
+            0.545,
+            0.566,
+            0.366,
+            0.198,
+            0.117
+          ]
+        }
+      ],
+      "displayDecimals": 3,
+      "note": "Blank values correspond to dashes in the source."
+    },
+    {
+      "key": "table-s12-xt",
+      "title": "Held-out time and reconstruction quality",
+      "source": "https://arxiv.org/html/2611.38540v1#A9.T12",
+      "locator": "Appendix I, Table S12. This table uses the five xT rows.",
+      "condition": "Seven sessions hold out time within a session. The authors compare five high-rate configurations and one low-rate configuration.",
+      "retrieved": "2026-12-24",
+      "columns": [
+        {
+          "name": "Spike count correlation",
+          "definition": "Pearson correlation of spike counts in 1 ms bins.",
+          "unit": "Pearson r",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Autocorrelogram",
+          "definition": "Correlation of reconstructed and recorded autocorrelograms.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Fano factor error",
+          "definition": "Error in the reconstructed variance-to-mean ratio.",
+          "unit": "score",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Spike detection",
+          "definition": "F1 score for spike detection.",
+          "unit": "F1",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Subspace overlap",
+          "definition": "Overlap between reconstructed and recorded population subspaces.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Conv-VAE",
+          "values": [
+            0.99,
+            0.98,
+            0.00036,
+            0.98,
+            0.94
+          ],
+          "setting": "100:1, one token per 100 ms"
+        },
+        {
+          "label": "Conv-RFSQ",
+          "values": [
+            0.93,
+            0.72,
+            0.0026,
+            0.91,
+            0.73
+          ],
+          "setting": "100:1, one token per 100 ms"
+        },
+        {
+          "label": "Conv-RLFQ",
+          "values": [
+            0.94,
+            0.87,
+            0.002,
+            0.92,
+            0.8
+          ],
+          "setting": "100:1, one token per 100 ms"
+        },
+        {
+          "label": "Conv-FSQ",
+          "values": [
+            0.87,
+            0.61,
+            0.0033,
+            0.86,
+            0.71
+          ],
+          "setting": "100:1, one token per 100 ms"
+        },
+        {
+          "label": "Conv-BSQ",
+          "values": [
+            0.9,
+            0.77,
+            0.0016,
+            0.89,
+            0.82
+          ],
+          "setting": "100:1, one token per 100 ms"
+        },
+        {
+          "label": "Conv-VAE",
+          "values": [
+            0.42,
+            -0.17,
+            0.0096,
+            0.36,
+            0.51
+          ],
+          "setting": "1000:1, one token per second"
+        }
+      ],
+      "note": "The authors report negative autocorrelogram correlations for the one-second tokenizer."
+    },
+    {
+      "key": "table-s12-xs",
+      "title": "Held-out sessions and reconstruction quality",
+      "source": "https://arxiv.org/html/2611.38540v1#A9.T12",
+      "locator": "Appendix I, Table S12. This table uses the five xS rows.",
+      "condition": "Six sessions hold out a session from the same subject. The authors compare five high-rate configurations and one low-rate configuration.",
+      "retrieved": "2026-12-24",
+      "columns": [
+        {
+          "name": "Spike count correlation",
+          "definition": "Pearson correlation of spike counts in 1 ms bins.",
+          "unit": "Pearson r",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Autocorrelogram",
+          "definition": "Correlation of reconstructed and recorded autocorrelograms.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Fano factor error",
+          "definition": "Error in the reconstructed variance-to-mean ratio.",
+          "unit": "score",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Spike detection",
+          "definition": "F1 score for spike detection.",
+          "unit": "F1",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Subspace overlap",
+          "definition": "Overlap between reconstructed and recorded population subspaces.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Conv-VAE",
+          "values": [
+            0.99,
+            0.97,
+            0.0003,
+            0.98,
+            0.91
+          ],
+          "setting": "100:1, one token per 100 ms"
+        },
+        {
+          "label": "Conv-RFSQ",
+          "values": [
+            0.93,
+            0.71,
+            0.0027,
+            0.93,
+            0.79
+          ],
+          "setting": "100:1, one token per 100 ms"
+        },
+        {
+          "label": "Conv-RLFQ",
+          "values": [
+            0.94,
+            0.87,
+            0.002,
+            0.94,
+            0.83
+          ],
+          "setting": "100:1, one token per 100 ms"
+        },
+        {
+          "label": "Conv-FSQ",
+          "values": [
+            0.88,
+            0.61,
+            0.0034,
+            0.88,
+            0.74
+          ],
+          "setting": "100:1, one token per 100 ms"
+        },
+        {
+          "label": "Conv-BSQ",
+          "values": [
+            0.91,
+            0.75,
+            0.0017,
+            0.91,
+            0.79
+          ],
+          "setting": "100:1, one token per 100 ms"
+        },
+        {
+          "label": "Conv-VAE",
+          "values": [
+            0.43,
+            -0.23,
+            0.0088,
+            0.38,
+            0.63
+          ],
+          "setting": "1000:1, one token per second"
+        }
+      ],
+      "note": "The authors report negative autocorrelogram correlations for the one-second tokenizer."
+    },
+    {
+      "key": "table-s12-xsub",
+      "title": "Held-out subjects and reconstruction quality",
+      "source": "https://arxiv.org/html/2611.38540v1#A9.T12",
+      "locator": "Appendix I, Table S12. This table uses the five xSub rows.",
+      "condition": "Four sessions hold out a subject from the same data source. The authors compare five high-rate configurations and one low-rate configuration.",
+      "retrieved": "2026-12-24",
+      "columns": [
+        {
+          "name": "Spike count correlation",
+          "definition": "Pearson correlation of spike counts in 1 ms bins.",
+          "unit": "Pearson r",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Autocorrelogram",
+          "definition": "Correlation of reconstructed and recorded autocorrelograms.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Fano factor error",
+          "definition": "Error in the reconstructed variance-to-mean ratio.",
+          "unit": "score",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Spike detection",
+          "definition": "F1 score for spike detection.",
+          "unit": "F1",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Subspace overlap",
+          "definition": "Overlap between reconstructed and recorded population subspaces.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Conv-VAE",
+          "values": [
+            0.99,
+            0.99,
+            6.7e-05,
+            0.99,
+            0.94
+          ],
+          "setting": "100:1, one token per 100 ms"
+        },
+        {
+          "label": "Conv-RFSQ",
+          "values": [
+            0.96,
+            0.83,
+            0.00085,
+            0.95,
+            0.82
+          ],
+          "setting": "100:1, one token per 100 ms"
+        },
+        {
+          "label": "Conv-RLFQ",
+          "values": [
+            0.97,
+            0.94,
+            0.00062,
+            0.96,
+            0.83
+          ],
+          "setting": "100:1, one token per 100 ms"
+        },
+        {
+          "label": "Conv-FSQ",
+          "values": [
+            0.92,
+            0.79,
+            0.0011,
+            0.92,
+            0.82
+          ],
+          "setting": "100:1, one token per 100 ms"
+        },
+        {
+          "label": "Conv-BSQ",
+          "values": [
+            0.94,
+            0.87,
+            0.00052,
+            0.94,
+            0.85
+          ],
+          "setting": "100:1, one token per 100 ms"
+        },
+        {
+          "label": "Conv-VAE",
+          "values": [
+            0.46,
+            -0.17,
+            0.0041,
+            0.42,
+            0.76
+          ],
+          "setting": "1000:1, one token per second"
+        }
+      ],
+      "note": "The authors report negative autocorrelogram correlations for the one-second tokenizer."
+    },
+    {
+      "key": "table-s12-xsrc",
+      "title": "Held-out data sources and reconstruction quality",
+      "source": "https://arxiv.org/html/2611.38540v1#A9.T12",
+      "locator": "Appendix I, Table S12. This table uses the five xSrc rows.",
+      "condition": "Three sessions hold out a data source. The authors compare five high-rate configurations and one low-rate configuration.",
+      "retrieved": "2026-12-24",
+      "columns": [
+        {
+          "name": "Spike count correlation",
+          "definition": "Pearson correlation of spike counts in 1 ms bins.",
+          "unit": "Pearson r",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Autocorrelogram",
+          "definition": "Correlation of reconstructed and recorded autocorrelograms.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Fano factor error",
+          "definition": "Error in the reconstructed variance-to-mean ratio.",
+          "unit": "score",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Spike detection",
+          "definition": "F1 score for spike detection.",
+          "unit": "F1",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Subspace overlap",
+          "definition": "Overlap between reconstructed and recorded population subspaces.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Conv-VAE",
+          "values": [
+            0.98,
+            0.99,
+            0.00041,
+            0.98,
+            0.86
+          ],
+          "setting": "100:1, one token per 100 ms"
+        },
+        {
+          "label": "Conv-RFSQ",
+          "values": [
+            0.88,
+            0.59,
+            0.0044,
+            0.88,
+            0.77
+          ],
+          "setting": "100:1, one token per 100 ms"
+        },
+        {
+          "label": "Conv-RLFQ",
+          "values": [
+            0.9,
+            0.89,
+            0.0033,
+            0.9,
+            0.85
+          ],
+          "setting": "100:1, one token per 100 ms"
+        },
+        {
+          "label": "Conv-FSQ",
+          "values": [
+            0.8,
+            0.51,
+            0.0056,
+            0.81,
+            0.76
+          ],
+          "setting": "100:1, one token per 100 ms"
+        },
+        {
+          "label": "Conv-BSQ",
+          "values": [
+            0.85,
+            0.74,
+            0.0029,
+            0.86,
+            0.85
+          ],
+          "setting": "100:1, one token per 100 ms"
+        },
+        {
+          "label": "Conv-VAE",
+          "values": [
+            0.39,
+            -0.27,
+            0.012,
+            0.34,
+            0.75
+          ],
+          "setting": "1000:1, one token per second"
+        }
+      ],
+      "note": "The authors report negative autocorrelogram correlations for the one-second tokenizer."
+    },
+    {
+      "key": "table-s13",
+      "title": "Inference cost and model size",
+      "source": "https://arxiv.org/html/2611.38540v1#A10.T13",
+      "locator": "Appendix J, Table S13. The paper prints size in thousands or millions of elements.",
+      "condition": "One second of activity from 1,000 neurons at batch size one. The authors measured latency on an 80 GB NVIDIA H100 with TF32 disabled.",
+      "retrieved": "2026-12-24",
+      "columns": [
+        {
+          "name": "Encoder compute",
+          "definition": "Operation count for the encoder.",
+          "unit": "GFLOP",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Decoder compute",
+          "definition": "Operation count for the decoder.",
+          "unit": "GFLOP",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Model size in thousands",
+          "definition": "Element count for the two baselines that the paper reports in thousands.",
+          "unit": "thousand elements",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Model size in millions",
+          "definition": "Element count for tokenizers that the paper reports in millions.",
+          "unit": "million elements",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Encoder latency",
+          "definition": "Median of six mean encoder timings. Each mean covers ten calls.",
+          "unit": "ms",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Decoder latency",
+          "definition": "Median of six mean decoder timings. Each mean covers ten calls.",
+          "unit": "ms",
+          "better": "lower",
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "PCA",
+          "values": [
+            0.02,
+            0.02,
+            11.0,
+            null,
+            0.093,
+            0.074
+          ],
+          "setting": "Single-neuron"
+        },
+        {
+          "label": "C.S.",
+          "values": [
+            0.04,
+            40.041,
+            20.0,
+            null,
+            0.044,
+            35.26
+          ],
+          "setting": "Single-neuron"
+        },
+        {
+          "label": "Conv-VAE (100:1)",
+          "values": [
+            16.696,
+            2.957,
+            null,
+            0.78,
+            2.4,
+            1.91
+          ],
+          "setting": "Single-neuron"
+        },
+        {
+          "label": "Conv-RFSQ (100:1)",
+          "values": [
+            16.596,
+            31.34,
+            null,
+            1.75,
+            3.25,
+            4.05
+          ],
+          "setting": "Single-neuron"
+        },
+        {
+          "label": "Transformer-VQ (100:1)",
+          "values": [
+            189.082,
+            71.854,
+            null,
+            14.27,
+            6.95,
+            2.9
+          ],
+          "setting": "Single-neuron"
+        },
+        {
+          "label": "Conv-VAE (1000:1)",
+          "values": [
+            8.3,
+            11.75,
+            null,
+            4.54,
+            4.7,
+            5.12
+          ],
+          "setting": "Single-neuron"
+        },
+        {
+          "label": "LDNS",
+          "values": [
+            0.391,
+            0.165,
+            null,
+            3.16,
+            5.41,
+            1.93
+          ],
+          "setting": "Population"
+        },
+        {
+          "label": "Wavelet-FSQ",
+          "values": [
+            184.897,
+            180.304,
+            null,
+            5.31,
+            9.14,
+            8.59
+          ],
+          "setting": "Population"
+        },
+        {
+          "label": "LDNS-Perceiver",
+          "values": [
+            476.596,
+            307.274,
+            null,
+            3.95,
+            21.1,
+            25.11
+          ],
+          "setting": "Population"
+        }
+      ],
+      "note": "Each model has one size entry in the unit the authors used. These figures describe resource use."
+    }
+  ],
   "b2b-parts-rec": [
     {
       "key": "table-4",
