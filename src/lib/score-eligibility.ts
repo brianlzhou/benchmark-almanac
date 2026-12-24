@@ -1,3 +1,4 @@
+import { openTtsCoverage, openTtsLanguages } from './open-tts-coverage.ts';
 import type { Score } from './types.ts';
 
 // All 15 scores, 135 secondary measurements, costs and run dates match this
@@ -8,11 +9,19 @@ export function mockLeaderboard(benchmark: string): string | undefined {
 
 // SamePinout marks runs void above 20% format failures. An unverified
 // submission on another board may still be eligible for a rank.
-export function voidHeadline(benchmark: string, verified?: boolean) {
-  return !!mockLeaderboard(benchmark) || (benchmark === 'samepinout-v0' && verified !== true);
+export function voidHeadline(benchmark: string, verified?: boolean, metrics?: Score['metrics'] | null) {
+  return !!mockLeaderboard(benchmark) || (benchmark === 'samepinout-v0' && verified !== true) ||
+    openTtsCoverage(benchmark, metrics)?.complete === false;
 }
 
-export type PartOnly = Omit<Score, 'value'> & { value?: never };
+// Matched and unlisted tuples have the same metrics and provenance columns.
+export function voidStoredHeadline(row: readonly unknown[]) {
+  const info = row[9] as Score['info'] | null;
+  return voidHeadline(row[0] as string, info?.verified, row[8] as Score['metrics'] | null);
+}
+
+// Keep a mean over a subset out of both the headline field and the ranking picker.
+export type PartOnly = Omit<Score, 'value'> & { value?: never; reportedMean?: number };
 export function openBookPart(benchmark: string, key: string) {
   return benchmark === 'samepinout-v0' && (key === 'openJudgeAcc' || key === 'openFullCorrect');
 }
@@ -33,8 +42,11 @@ export function eligibleRuns(runs: Score[]) {
   const ranked: Score[] = [];
   const parts: PartOnly[] = [];
   for (const s of runs) {
-    if (!voidHeadline(s.benchmark, s.info?.verified)) ranked.push(s);
-    else {
+    if (!voidHeadline(s.benchmark, s.info?.verified, s.metrics)) ranked.push(s);
+    else if (openTtsLanguages(s.benchmark)) {
+      const { value: reportedMean, ...observation } = s;
+      parts.push({ ...observation, reportedMean });
+    } else {
       const part = openBookRun(s);
       if (part) parts.push(part);
     }

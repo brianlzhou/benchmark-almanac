@@ -28,7 +28,7 @@ export function boardParts(id: string, better: 'higher' | 'lower' = 'higher'): P
   const cols = LEADERBOARDS[id]?.measures ?? {};
   if (!Object.keys(parts).length && !Object.keys(cols).length) return [];
   const rows: (Score | PartOnly)[] = leaderboardScores.filter((x) => x.benchmark === id && x.metrics);
-  for (const s of partOnlyScores) if (s.benchmark === id && s.model && !s.system) rows.push(s);
+  for (const s of partOnlyScores) if (s.benchmark === id && s.model && !s.system && s.metrics) rows.push(s);
   const groups = [...new Set(Object.values(parts).map((p) => p.group ?? ''))];
   const views: PartView[] = [];
   for (const [key, p] of Object.entries(parts)) {

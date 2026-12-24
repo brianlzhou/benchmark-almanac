@@ -1,12 +1,14 @@
 ---
-// Every number a benchmark's board publishes for each entry, not only the headline score: the parts, the other
-// measures (a lie rate, an agent preference, a broken-promise rate), cost and tokens. Each entry uses its best
-// headline run or, on SamePinout, its independently valid open-book run. Three views over the same rows:
-// rank entries by any one measure, compare them all in a sortable table, or plot any two against each other.
+// Each entry normally uses its best headline run. Open TTS also keeps other
+// settings for language results, and SamePinout has independent open-book runs.
+// Rank entries by a measure, compare them in a table, or plot two measures.
 // Measures come with a name, unit and direction from the importer (`parts`, `stats`, `chart` axes, `measures`). A
 // measure the importer stored without one shows a name made from its key and no direction.
 import { openBookPart, type PartOnly } from '../lib/score-eligibility.ts';
-import { LEADERBOARDS, partOnlyScores, modelById, productById, entryLabel, benchById, labById } from '../lib/data.ts';
+import OpenTtsResults from './OpenTtsResults.astro';
+import { openTtsLanguages } from '../lib/open-tts-coverage.ts';
+import { openTtsMeasureRuns } from '../lib/open-tts-results.ts';
+import { LEADERBOARDS, leaderboardRunsFor, partOnlyScores, modelById, productById, entryLabel, benchById, labById } from '../lib/data.ts';
 import { boardCostLabel } from '../lib/board-entries.ts';
 import { boardRanks, publishedKey } from '../lib/board-ranking.ts';
 import Dropdown from './Dropdown.astro';
@@ -36,9 +38,11 @@ const human = (k: string) => {
   return s.charAt(0).toUpperCase() + s.slice(1);
 };
 
-// A separately valid open-book run can have no eligible headline at all.
-const partial = partOnlyScores.filter(s => s.benchmark === benchmark && !best.has(publishedKey(s, entryLabel(s))));
-const runs: (Score | PartOnly)[] = [...best.values(), ...partial];
+// A complete result in one voice setting must not hide a partial result in another.
+const tts = openTtsLanguages(benchmark);
+const partial = partOnlyScores.filter(s => s.benchmark === benchmark && (tts || !best.has(publishedKey(s, entryLabel(s)))));
+const observations = tts ? [...leaderboardRunsFor(benchmark), ...partial] : undefined;
+const runs = observations ? openTtsMeasureRuns(benchmark, observations, new Set(best.values())) : [...best.values(), ...partial];
 // Only add a version or product qualifier when two entries would read alike.
 const names = new Set<string>();
 const repeated = new Set<string>();
@@ -194,6 +198,8 @@ const listed = what.length > 2 ? `${what.slice(0, -1).join(', ')} and ${what.at(
 const sourceName = boardName.charAt(0).toUpperCase() + boardName.slice(1);
 ---
 
+{observations?.length ? <OpenTtsResults observations={observations} /> : null}
+
 {
   show && (
     <section class="views msr" data-msr>
@@ -202,7 +208,8 @@ const sourceName = boardName.charAt(0).toUpperCase() + boardName.slice(1);
         <p>
           {alternate ? <a href={board.url}>{sourceName}</a> : sourceName} lists {listed}.
           {!alternate && ' Some entries may omit a measure. Choose a measure to rank entries, compare the table columns, or plot two measures.'}
-          {partial.length ? ' Open-book results stand on their own. A dash marks a missing or void result.' :
+          {tts ? ' The headline uses each entry’s best complete run. Both voice settings can contribute individual language results.' :
+            partial.length ? ' Open-book results stand on their own. A dash marks a missing or void result.' :
             ' Each row shows the entry’s best run on the headline score.'}
           {unlabeled > 0 && ` We use the original field names for ${countOf(unlabeled, 'unlabeled measure')} and leave the ranking direction unspecified.`}
         </p>
@@ -278,7 +285,7 @@ const sourceName = boardName.charAt(0).toUpperCase() + boardName.slice(1);
 {singles.length > 0 && (
   <details class="msr-single" data-msr-single>
     <summary>{singles.length === 1 ? 'One measure with a single result' : singles.length + ' measures with a single result'}</summary>
-    <p>Only one entry reports each of these measures. Each value comes from that entry’s best run on the headline score.</p>
+    <p>Only one entry reports each of these measures. {tts ? 'The setting appears next to the entry.' : 'Each value comes from that entry’s best run on the headline score.'}</p>
     <table>
       <thead><tr><th scope="col">Measure</th><th scope="col">Entry</th><th scope="col">Value</th></tr></thead>
       <tbody>

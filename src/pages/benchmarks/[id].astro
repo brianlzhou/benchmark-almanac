@@ -17,7 +17,8 @@ import { reignRow } from '../../lib/reigns.ts';
 import { leaderRows } from '../../lib/leaders.ts';
 import { effortView, usd, costUnit } from '../../lib/effort.ts';
 import { citationRows, reportedSection } from '../../lib/card-citations.ts';
-import { measureOf } from '../../lib/data.ts';
+import { measureOf, partOnlyScores } from '../../lib/data.ts';
+import { openTtsLanguages } from '../../lib/open-tts-coverage.ts';
 import { boardCostLabel, settingRuns } from '../../lib/board-entries.ts';
 import type { EntryView } from '../../lib/data.ts';
 import EffortChart from '../../components/EffortChart.astro';
@@ -385,6 +386,8 @@ const sameTie = sharedLead(s.sameHarness ?? [], unit, 'models');
 const productTie = sharedLead(s.productBoard, unit, 'products');
 // every chart of the official board follows the Entries switch: one render per view, shown by CSS
 const officialRuns = leaderboardRunsFor(b.id);
+const ttsLanguages = openTtsLanguages(b.id)?.length;
+const unrankedTts = ttsLanguages ? partOnlyScores.filter(r => r.benchmark === b.id).length : 0;
 // The model ranking can open on a different source. Link to the publisher's entries using
 // exactly the same selection as BoardMeasures, even if none of the names match our model list.
 const published = bestPublishedEntries(officialRuns, entryLabel, b.better ?? 'higher');
@@ -921,6 +924,12 @@ const cite = {
               <div class="l">{publishedLabel} <span>{publishedCount === 1 ? 'entry' : 'entries'}<span aria-hidden="true"> ↓</span></span></div>
             </a>
           )}
+          {unrankedTts > 0 && (
+            <a class="stat published-link" href="#open-tts-results">
+              <div class="v">{unrankedTts}</div>
+              <div class="l">Unranked <span>{unrankedTts === 1 ? 'result' : 'results'}<span aria-hidden="true"> ↓</span></span></div>
+            </a>
+          )}
           {supportingTables && (
             <a class="stat published-link" href="#measure-tables">
               <div class="v">{taskTables.length}</div>
@@ -1007,6 +1016,7 @@ const cite = {
                   {s.shownSource === 'leaderboard' ? (
                     <>
                       Best score per {shownWhat === 'entries' ? 'entry' : 'model'} from {named ? <a href={official?.url}>{named.title}</a> : fixed ? <>the benchmark's <a href={official?.url}>{fixed}</a></> : <>the benchmark's <a href={official?.url}>own leaderboard</a></>}{alsoRuns.length > 0 && <>{' '}and the runs of the same open test on {alsoRuns.map((o, i) => <>{i ? ' and ' : ''}<a href={o.url}>{o.name}</a></>)}</>}{updates?.kind === 'stopped' ? `, last read on ${humanDate(official?.retrieved)}. ${updates.failing ? 'We can’t read it now' : 'We haven’t read it since'}, so newer models may be missing. ` : <>, read on <span data-volatile>{humanDate(official?.retrieved)}</span>. </>}{fixed && (!named || fixed === 'report') && !alsoRuns.length && (fixed === 'report' ? 'This report doesn’t add newer models. ' : 'A paper’s table doesn’t add newer models. ')}{alsoRuns.length > 0 && 'Point at a bar to see which source ran it. '}{official?.headline && `${official.headline} `}{dedicatedHarness ? 'Where a harness-and-model pair ran with several settings, we keep its best.' : s.systems.length ? 'Where a model ran on its own with several settings, we keep its best.' : 'Where a model ran with several settings or harnesses, we keep its best.'}
+                      {unrankedTts > 0 && <> Open TTS requires all {ttsLanguages} languages for a rank. <a href="#open-tts-results">See coverage by voice setting</a>.</>}
                       <span class="ent-every">
                         {productOnly
                           ? ' This benchmark evaluates hosted AI products only. Entries never count toward raw-model leaders, lab reigns or model pages.'

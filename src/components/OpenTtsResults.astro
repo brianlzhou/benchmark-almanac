@@ -1,0 +1,84 @@
+---
+import { benchById, entryLabel } from '../lib/data.ts';
+import { openTtsCoverage, openTtsSource } from '../lib/open-tts-coverage.ts';
+import type { PartOnly } from '../lib/score-eligibility.ts';
+import type { Score } from '../lib/types.ts';
+
+interface Props {
+  observations: (Score | PartOnly)[];
+  modelPage?: boolean;
+}
+const { observations, modelPage } = Astro.props;
+const columns = [
+  ['averageRtfx', 'Mean RTFx'], ['averageSim', 'Mean similarity'], ['utmosEn', 'UTMOS (English)'],
+  ['komosKo', 'KOMOS (Korean)'], ['Checkpoint Size (GB)', 'Checkpoint (GB)'],
+];
+const groups = [...Map.groupBy(observations, r => r.setting).entries()].map(([setting, runs]) => {
+  const rows = runs.map(run => {
+    const coverage = openTtsCoverage(run.benchmark, run.metrics)!;
+    const mean = run.value === undefined ? run.reportedMean : run.value;
+    const label = modelPage ? benchById.get(run.benchmark)!.name : entryLabel(run);
+    const href = modelPage ? '/benchmarks/' + run.benchmark + '/#open-tts-results'
+      : run.model ? '/models/' + run.model + '/' : undefined;
+    const modelLink = run.info?.link && /^https?:\/\//.test(run.info.link) ? run.info.link : undefined;
+    return { run, coverage, mean, label, href, modelLink };
+  }).sort((a, b) => a.label.localeCompare(b.label, 'en'));
+  return { setting, rows, unranked: rows.filter(r => !r.coverage.complete).length, visible: columns.filter(([key]) => runs.some(run => Number.isFinite(run.metrics?.[key]))) };
+});
+---
+<section id="open-tts-results" class="tts-results">
+  <div class="sh">
+    <h2>{modelPage ? 'Unranked Open TTS results' : 'Language coverage and reported means'}</h2>
+    <p>Each mean covers the languages with results for that setting. Open TTS ranks only entries that cover every selected language.
+      A model can still rank for an individual language.
+      {!modelPage && <a href={openTtsSource(observations[0].benchmark)}>View the publisher’s table</a>}</p>
+  </div>
+  {groups.map(({ setting, rows, unranked, visible }) => (
+    <details open>
+      <summary>{setting} · {rows.length} {rows.length === 1 ? 'result' : 'results'}{!modelPage && ' · ' + unranked + ' unranked'}</summary>
+      <div class="tts-scroll" role="region" aria-label={setting ?? 'Open TTS results'} tabindex="0">
+        <table class="t">
+          <thead><tr>
+            <th scope="col">{modelPage ? 'Edition' : 'Entry'}</th>
+            <th scope="col">Languages</th>
+            <th scope="col">Mean error</th>
+            <th scope="col">Overall result</th>
+            {visible.map(([, name]) => <th scope="col">{name}</th>)}
+            <th scope="col">Parameters (B)</th>
+            <th scope="col">License</th>
+          </tr></thead>
+          <tbody>
+            {rows.map(({ run, coverage, mean, label, href, modelLink }) => (
+              <tr>
+                <th scope="row">
+                  {href ? <a href={href}>{label}</a> : label}
+                  {modelLink && <small> <a href={modelLink}>Model link</a></small>}
+                </th>
+                <td>{coverage.consistent ? coverage.tested + '/' + coverage.total : '—'}</td>
+                <td>{mean === undefined ? '—' : mean + '%'}</td>
+                <td>{coverage.complete ? 'Complete' : 'Unranked'}</td>
+                {visible.map(([key]) => <td>{run.metrics?.[key] ?? '—'}</td>)}
+                <td>{run.info?.params ?? '—'}</td>
+                <td>{run.info?.license ?? '—'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </details>
+  ))}
+</section>
+
+<style>
+  .tts-results details { border-top: 1px solid var(--line); }
+  .tts-results summary { cursor: pointer; padding: 14px 0; font-weight: 500; }
+  .tts-scroll { overflow: auto; max-height: min(60vh, 480px); }
+  .tts-scroll thead th { position: sticky; top: 0; background: var(--bg); z-index: 1; }
+  .tts-scroll thead th:first-child { z-index: 2; }
+  .tts-scroll table { width: max-content; min-width: 100%; }
+  .tts-scroll th, .tts-scroll td { padding: 8px; text-align: right; white-space: nowrap; }
+  .tts-scroll th:first-child { position: sticky; left: 0; background: var(--bg); text-align: left;
+    max-width: min(280px, 36vw); white-space: normal; overflow-wrap: anywhere; font-weight: 400; }
+  .tts-scroll td { font: 13px var(--mono); }
+  .tts-scroll small { color: var(--ink-3); }
+</style>
