@@ -50,13 +50,19 @@ export function indexAsset(html: string) {
 
 export function indexRows(html: string, asset: string): LeaderboardRow[] {
   const plain = text(html);
-  // Large became the default on December 18. It has an independent formula and data object.
-  // The three smaller tiers still have the exact public data checked against the December 16 tables.
+  // Large and Frontier have separate formulas. When either is open by default,
+  // verify the smaller tiers against the exact data checked in all three tabs.
   const large = plain.includes('Large models · 50–150B Overall score');
+  const frontier = plain.includes('Frontier models · Over 150B Overall score');
   check(['Open-weight model index', 'Up to 4B Tiny', '4–16B Small', '16–50B Medium']
     .every(s => plain.includes(s)), 'size groups');
-  if (large) {
-    check(plain.includes('50–150B Large') && plain.includes('Code 40 % Knowledge work 40 % Alignment 20 %') &&
+  if (frontier) {
+    check(!large && plain.includes('Over 150B Frontier') &&
+      plain.includes('Coding & science 40 % Cyber 20 % Alignment 20 % Knowledge work 20 %') &&
+      asset.split('"slug":"open-weight-frontier"').length === 2, 'Frontier edition');
+  } else check(!plain.includes('Over 150B Frontier') && !asset.includes('"slug":"open-weight-frontier"'), 'default tier');
+  if (large || frontier) {
+    check(plain.includes('50–150B Large') && (!large || plain.includes('Code 40 % Knowledge work 40 % Alignment 20 %')) &&
       !plain.includes('Medium models · 16–50B Overall score') &&
       asset.split('"slug":"open-weight-large"').length === 2 &&
       ['name:"Capability",weight:40', 'name:"Quantization",weight:20', 'name:"RL Fine-tuning",weight:20',
@@ -70,16 +76,23 @@ export function indexRows(html: string, asset: string): LeaderboardRow[] {
   // Read only the literal JSON, never evaluate the site's JavaScript.
   const literals = [...asset.matchAll(/JSON\.parse\('(\{"slug":"open-weight",[^'\\]+\})'\)/g)];
   check(literals.length === 1 && asset.split('"slug":"open-weight"').length === 2, 'index data');
-  if (large) check(createHash('sha256').update(literals[0][1]).digest('hex') ===
-    '9807d19e2e98476be20388a931f6a8694e6d7e21bf86b09efa05ce26b51f4ff1', 'previously verified tier data');
+  // On December 21 Muse joined Medium. The text still says 17 checkpoints.
+  // Count records separately from ranks because Inkling-2-Mini has no overall score.
+  const reviewed = frontier
+    ? { records: 18, ranks: 17, sha256: '36310677cd9687ba2cd190b25524ebc21b6c151f76808778f21d6f62ebf0cd79' }
+    : large
+      ? { records: 17, ranks: 16, sha256: '9807d19e2e98476be20388a931f6a8694e6d7e21bf86b09efa05ce26b51f4ff1' }
+      : undefined;
+  if (reviewed) check(createHash('sha256').update(literals[0][1]).digest('hex') === reviewed.sha256,
+    'previously verified tier data');
   const data = JSON.parse(literals[0][1]);
   check(data.version === 'v1' && data.schemaVersion === '1.2' && data.source === 'index_results_reference_v4.json' &&
     data.overallFormula === formula && JSON.stringify(data.segments) === '["tiny","small","medium"]' &&
     /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d+\+00:00$/.test(data.generatedAt) &&
     Date.parse(data.generatedAt) >= Date.parse('2026-12-16T11:24:40Z'), 'edition metadata');
-  const expected = large ? 16 : Number(plain.match(/\b(\d+) ranked models\b/)?.[1]);
-  check(Array.isArray(data.entries) && data.entries.length === (large ? 17 : Number(plain.match(/\bAll (\d+) checkpoints run at native precision/)?.[1])) &&
-    expected >= 16, 'coverage');
+  const expected = reviewed?.ranks ?? Number(plain.match(/\b(\d+) ranked models\b/)?.[1]);
+  const records = reviewed?.records ?? Number(plain.match(/\bAll (\d+) checkpoints run at native precision/)?.[1]);
+  check(Array.isArray(data.entries) && data.entries.length === records && expected >= 16, 'coverage');
   const rows: LeaderboardRow[] = [];
   const names = new Set<string>(), ids = new Set<string>();
   for (const e of data.entries) {
@@ -128,7 +141,7 @@ export function indexRows(html: string, asset: string): LeaderboardRow[] {
   for (const group of ['Medium', 'Tiny']) {
     const list = rows.filter(r => r.setting === group).sort((a, b) => b.score - a.score);
     check(list.length >= (group === 'Tiny' ? 6 : 5), group + ' coverage');
-    if (large) continue; // The HTML now displays only Large. The exact digest above covers all smaller tiers.
+    if (reviewed) continue; // The displayed results belong to another tier.
     for (const [i, row] of list.entries()) {
       const label = group === 'Medium'
         ? (i + 1) + ' ' + row.model + ' ↗ (opens the model page) ' + data.entries.find((e: { name: string }) => e.name === row.model).lab
