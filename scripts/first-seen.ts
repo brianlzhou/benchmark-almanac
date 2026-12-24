@@ -406,6 +406,7 @@ const restoredLabels = [
 for (const [id] of restoredLabels) correctedBoards.add(id);
 correctedBoards.add('helmet');
 correctedBoards.add('robocasa365');
+correctedBoards.add('spreadsheetbench-2-verified');
 
 function restoredLabelMoves(prev: Snapshot, cur: Snapshot, moved: Map<string, string>, candidates: Set<string>) {
   for (const [board, url, feed, model, label, setting, harness, score, release, run, count, info] of restoredLabels) {
@@ -683,6 +684,39 @@ function reviewedChanges(prev: Snapshot, cur: Snapshot, moved: Map<string, strin
     const info = { link, submitter, ...(name === 'Cog-WM LHMM' ? {} : { open: true }) };
     if (rows && cur.boards[casa].url === page &&
         rows.every(r => isDeepStrictEqual(r.slice(4), [score, day, null, null, metrics, info]))) moved.set(next, prior);
+  }
+
+  // The publisher revised effort labels on December 22. Only the dated HY4 run
+  // gained a field. Its other Claude Code high run already had its own identity.
+  // https://github.com/spreadsheetbench/spreadsheetbench.github.io/commit/de71ccc06393cb14c40105ee2592c37e751ecce1
+  const spb = 'spreadsheetbench-2-verified', site = 'https://spreadsheetbench.github.io/';
+  if (cur.boards[spb]?.url === site + 'leaderboard/?dataset=v2-verified') {
+    const revised = 'high (medium requested)';
+    for (const [model, harness, suffix, effort, passed] of [
+      ['tencent-hy4', 'Claude Code', '', 'high · 2026-12-03', 120],
+      ['tencent-hy4-flash', 'Claude Code', '', 'high', 98],
+      ['amazon-ergo', 'Claude Code', '', 'max', 104],
+      ['mistral-large-4', 'Mistral Vibe', '', 'high', 61],
+      ['kimi-k3-1-pro', 'Claude Code', '', revised, 117],
+      ['deepseek-v4-1-flash-1017', 'Claude Code', '', revised, 100],
+      ['deepseek-v4-1-flash-1214', 'Claude Code', '', revised, 116],
+      ['qwen4-35b-a3b', 'Claude Code', '', revised, 94],
+      ['glm-5-3-flash', 'Claude Code', '', revised, 69],
+      ['kimi-k3-1-pro', 'Claude Code', ' · Google Sheets', revised, 103],
+      ['deepseek-v4-1-flash-1017', 'Claude Code', ' · Google Sheets', revised, 105],
+      ['deepseek-v4-1-flash-1214', 'Claude Code', ' · Google Sheets', revised, 112],
+      ['qwen4-35b-a3b', 'Claude Code', ' · Google Sheets', revised, 94],
+      ['glm-5-3-flash', 'Claude Code', ' · Google Sheets', revised, 55],
+    ] as const) {
+      const old = rowKey(spb, model, 'medium' + suffix, harness);
+      const key = rowKey(spb, model, effort + suffix, harness);
+      const rows = pair(spb, old, key, site + 'data/leaderboard-v2-verified.json');
+      if (!rows) continue;
+      const [a, b] = rows;
+      if ((a[8] as { passed?: number } | undefined)?.passed !== passed || a.length !== 9) continue;
+      const extra = model === 'tencent-hy4' ? [{ run: '2026-12-03' }] : [];
+      if (isDeepStrictEqual(b.slice(4), [...a.slice(4), ...extra])) moved.set(key, old);
+    }
   }
 
   // The December 23 price schedule confirms the same $334 GLM run at list
