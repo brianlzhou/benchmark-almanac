@@ -1,11 +1,10 @@
 // LMCA conceptual argumentation score on the published 0–100 scale. Includes effort, cost per response, uncertainty and the reported mean and variance.
 import type { Leaderboard, LeaderboardRow } from './types.ts';
 import { fetchText, parseCsv } from '../lib/util.ts';
+import { criSubject } from '../lib/boards/conceptual-reasoning.ts';
 import { num } from '../lib/html.ts';
 import { CRI_ALIASES } from './dtbench.ts';
 const FEED = "https://conceptualreasoning.ai/data/cri-scores.csv";
-// Undated API families do not identify a snapshot. Keep these as unlisted entries.
-const identity = (name: string) => /^(?:GPT[ -]?4o(?:[ -]?mini)?|GPT[ -]?4(?:[ -]?Turbo)?|GPT-3[.-]5(?:-Turbo)?|ChatGPT|Gemini[ -]1[.-]5[ -](?:Pro|Flash)|Gemini[ -]2[.-]5[ -](?:Pro|Flash)|Gemini[ -]2[.-]0[ -]Flash|Claude[ -]?3[.-]5[ -]Sonnet|DeepSeek[ -](?:R1|V3))$/i.test(name) ? `${name} (snapshot unspecified)` : name;
 const board: Leaderboard = {
   benchmark: "lmca",
   url: "https://conceptualreasoning.ai/lmca",
@@ -27,7 +26,7 @@ const board: Leaderboard = {
       const mean = num(r.lmca_mean), variance = num(r.lmca_variance);
       if (mean !== undefined) metrics.mean = mean;
       if (variance !== undefined) metrics.variance = variance;
-      out.push({model: identity(r.base_model || r.model), score, setting: r.effort || undefined, cost, metrics, low: metrics.ciLow, high: metrics.ciHigh});
+      out.push({...criSubject(r), score, setting: r.effort || undefined, cost, metrics, low: metrics.ciLow, high: metrics.ciHigh});
     }
     if (!out.length) throw new Error('LMCA score column missing');
     return out;

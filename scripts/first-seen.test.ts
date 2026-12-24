@@ -978,3 +978,40 @@ test('GLEE contestant corrections and the FoodTruck source warning keep the orig
       assert.equal(newPosts(prev, read(changed as Row), new Set()).rows.length, 1);
   }
 });
+
+test('The CRI release field identifies old LMCA results without a new post or a run date', () => {
+  const id = 'lmca', feed = 'https://conceptualreasoning.ai/data/cri-scores.csv';
+  const url = 'https://conceptualreasoning.ai/lmca';
+  const model = 'gpt-3-5-turbo-nov-2023', former = 'gpt-3-5-turbo-jan-2024';
+  const models = [{ id: model, released: '2023-11-06' }, { id: former, released: '2024-01-25' }];
+  const src: Row = [id, former, null, null, 9.65, '2024-01-25', 0.000603, null, { mean: 0.79 }, { low: 4.565, high: 14.735 }];
+  const dest: Row = [id, model, null, null, 9.65, '2023-11-06', 0.000603, null, { mean: 0.79 }, { low: 4.565, high: 14.735, reportedRelease: '2023-11-06' }];
+  const snap = (rows: Row[], address = feed) => snapshot({ boards: { [id]: { url, feed: address } }, rows }, models);
+  const history = ledger([id, former, null, null, first]);
+  assert.deepEqual(updateLedger(history, snap([src]), snap([dest]), day).rows, []);
+  assert.deepEqual(history.rows[1], [id, model, null, null, first]);
+  for (const altered of [snap([src, dest]), snap([dest, dest]), snap([dest], feed + '?other')]) {
+    assert.deepEqual(newPosts(snap([src]), altered, new Set()).rows, [key(dest)]);
+  }
+  for (const [col, value] of [[4, 9.7], [5, day], [6, 0.1], [8, { mean: 0.8 }], [9, { reportedRelease: first }]] as const) {
+    const r: Row = [...dest];
+    r[col] = value;
+    assert.deepEqual(newPosts(snap([src]), snap([r]), new Set()).rows, [key(dest)]);
+  }
+});
+
+test('DTBench keeps the earlier date when a December API entry leaves the October model page', () => {
+  const id = 'dtbench', label = 'ministral-3b-2512', release = '2025-12-02';
+  const boards = { [id]: { url: 'https://conceptualreasoning.ai/dtbench', feed: 'https://conceptualreasoning.ai/data/cri-scores.csv (100 * dtbench_accuracy)' } };
+  const models = [{ id: 'ministral-3b', released: '2024-10-16' }];
+  const a: Row = [id, 'ministral-3b', null, null, 51.73, '2024-10-16', null, null, { dtbench: 19.55 }, { run: release }];
+  const b: Row = [id, label, null, null, 51.73, release, null, null, { dtbench: 19.55 }, { reportedRelease: release }];
+  const snap = (r: Row) => snapshot({ boards, rows: [r] }, models);
+  const next = snapshot({ boards, rows: [], others: [b] }, models);
+  const history = ledger([id, a[1], null, null, first]);
+  assert.deepEqual(updateLedger(history, snap(a), next, day).rows, []);
+  assert.deepEqual(history.rows[1], [id, '~' + label, null, null, first]);
+  const wrongDate: Row = [...a];
+  wrongDate[9] = { run: first };
+  assert.deepEqual(newPosts(snap(wrongDate), next, new Set()).rows, [rowKey(id, '~' + label, null, null)]);
+});

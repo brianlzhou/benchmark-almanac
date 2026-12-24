@@ -383,6 +383,27 @@ const plotly = 'dataanalyticsbench-plotly';
 const beyondArena = 'beyondarena-tabular';
 const firmMem = 'firmmem-bench';
 const phailDroid = 'phail-droid-everyday';
+// Conceptual Reasoning publishes model release days, not execution days. Match
+// only the reviewed corrections from the same CSV and preserve the first post.
+const criURL = 'https://conceptualreasoning.ai/';
+const criFeed = criURL + 'data/cri-scores.csv';
+const criSources = [
+  ['lmca', 'lmca', '', 15.24, 5.48],
+  ['dtbench', 'dtbench', ' (100 * dtbench_accuracy)', 62.67, 51.73],
+  ['accord-conceptual-consistency', '', ' (concord)', 41.64, 14.58],
+  ['conceptual-reasoning-index', '', ' (0.6 LMCA + 0.2 ACCoRD + 0.2 DTBench, as the page computes)', 25.03, 10.11],
+] as const;
+const lmcaEditions: [from: string, to: string, score: number, reported: string][] = [
+  ['gpt-3-5-turbo-jan-2024', 'gpt-3-5-turbo-nov-2023', 9.65, '2023-11-06'],
+  ['gemini-2-5-flash-lite-sep-2025', 'gemini-2-5-flash-lite-jun-2025', 18.07, '2025-06-17'],
+  ['~GPT-4 (snapshot unspecified)', 'gpt-4-jun-2023', 17.06, '2023-06-13'],
+  ['~GPT-4 Turbo (snapshot unspecified)', 'gpt-4-turbo-apr-2024', 9.78, '2024-04-09'],
+  ['~GPT-4o (snapshot unspecified)', 'gpt-4o-may-2024', 16.59, '2024-05-13'],
+  ['~GPT-4o mini (snapshot unspecified)', 'gpt-4o-mini', 10.37, '2024-07-18'],
+  ['~Gemini 2.5 Flash (snapshot unspecified)', 'gemini-2-5-flash-jun-2025', 27.49, '2025-06-17'],
+  ['~Gemini 2.5 Pro (snapshot unspecified)', 'gemini-2-5-pro-jun-2025', 34.77, '2025-06-17'],
+];
+
 const correctedBoards = new Set([firmMem, beyondArena, plotly, ...corrections.map(([id]) => id), research, maze, legacyMaze, zero, agri, phailDroid, 'ebench']);
 
 // The resolver used to drop non-Latin qualifiers and match bare numbers.
@@ -404,6 +425,7 @@ const restoredLabels = [
     'mistral-5-flash', 'mistral-flash-5-0-2', null, 'Pi', 77.42, '2026-12-17', null, 14, {}],
 ] as const;
 for (const [id] of restoredLabels) correctedBoards.add(id);
+for (const [id] of criSources) correctedBoards.add(id);
 correctedBoards.add('helmet');
 correctedBoards.add('robocasa365');
 
@@ -665,6 +687,29 @@ function reviewedChanges(prev: Snapshot, cur: Snapshot, moved: Map<string, strin
         !prev.entries.get(old) || !cur.entries.get(key)) return;
     const a = prev.annotated.get(old), b = cur.annotated.get(key);
     if (a && b) return [a, b];
+  }
+  for (const [id, path, suffix, deepseek, ministral] of criSources) {
+    if (cur.boards[id]?.url !== criURL + path) continue;
+    const editions: typeof lmcaEditions = [
+      ['~DeepSeek Chat', 'deepseek-v3', deepseek, '2024-12-26'],
+      ['ministral-3b', '~ministral-3b-2512', ministral, '2025-12-02'],
+      ...(id === 'lmca' ? lmcaEditions : []),
+    ];
+    for (const [from, to, score, reportedRelease] of editions) {
+      const old = rowKey(id, from, null, null), key = rowKey(id, to, null, null);
+      const rows = pair(id, old, key, criFeed + suffix);
+      if (!rows) continue;
+      const [a, b] = rows;
+      const wasUnlisted = from.startsWith('~');
+      const previous = wasUnlisted ? (id === 'lmca' ? null : reportedRelease) : prev.released.get(from);
+      const release = to.startsWith('~') ? reportedRelease : cur.released.get(to);
+      if (!release || previous === undefined || a[5] !== previous || b[5] !== release ||
+          a[4] !== score || b[4] !== score || !isDeepStrictEqual(a.slice(6, 9), b.slice(6, 9))) continue;
+      const { run, ...info } = (a[9] ?? {}) as Info;
+      if (run !== (id !== 'lmca' && !wasUnlisted ? reportedRelease : undefined) ||
+          !isDeepStrictEqual(b[9], { ...info, reportedRelease })) continue;
+      moved.set(key, old);
+    }
   }
   // The policy link identifies the submission. Agentic rows now name the agent
   // and effort separately. The Diffusion Policy icon previously contributed "DP".

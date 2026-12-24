@@ -10,6 +10,7 @@
 // accord-conceptual-consistency.ts reads the concord column through criColumn.
 import type { Leaderboard, LeaderboardRow } from './types.ts';
 import { fetchText, parseCsv } from '../lib/util.ts';
+import { criSubject } from '../lib/boards/conceptual-reasoning.ts';
 
 export const CRI_FEED = 'https://conceptualreasoning.ai/data/cri-scores.csv';
 /** Spellings in cri-scores.csv the shared resolver cannot place (the first group as in conceptual-reasoning-index.ts). */
@@ -65,12 +66,11 @@ export async function criColumn(column: string, extra: { ci?: string; cost?: str
       if (r[field]?.trim() && Number.isFinite(Number(r[field]))) metrics[name] = Number(r[field]);
     }
     rows.push({
-      model: (extra.includeEfforts && r.base_model ? r.base_model : r.model).trim(),
+      ...criSubject(r, !!extra.includeEfforts),
       score,
       ...(extra.cost && r[extra.cost]?.trim() && Number.isFinite(cost) ? { cost } : {}),
       ...(Object.keys(metrics).length ? { metrics } : {}),
       setting: r.effort || (/^DeepSeek Chat V3\.1$/.test(r.model.trim()) ? 'non-thinking' : undefined),
-      date: /^\d{4}-\d\d-\d\d$/.test(r.release_date ?? '') ? r.release_date : undefined,
     });
   }
   return rows;
