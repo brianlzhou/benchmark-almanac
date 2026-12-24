@@ -1322,5 +1322,91 @@
         "status": "open"
       }
     ]
+  },
+  {
+    "id": "aldabbas-nlgraph-cycle-2026-12-22",
+    "title": "Removing Shortcuts Is Not Enough: Auditing Graph Reasoning",
+    "author": "Farizeh Aldabbas and colleagues",
+    "people": [
+      "Farizeh Aldabbas",
+      "Hossam Elsafty",
+      "Rafet Sifa"
+    ],
+    "date": "2026-12-22",
+    "url": "https://arxiv.org/abs/2612.36721",
+    "source": "paper",
+    "findings": [
+      {
+        "benchmark": "nlgraph",
+        "problems": [
+          "harness-differences"
+        ],
+        "status": "open",
+        "summary": "Aldabbas and colleagues varied the output limit for the same step-by-step prompt on NLGraph cycle detection. They counted answers they could not parse as errors. In this exploratory test, a higher limit let both models finish more answers. At the higher limit, both models scored close to the 52.9% baseline for always answering yes.",
+        "numbers": "On 191 test questions, raising the limit from 512 to 2,048 tokens raised Qwen2.5-7B accuracy from 34.0% to 55.0%. Gemma-3-4B rose from 8.9% to 51.8%. Unparseable answers fell from 78 to 0 for Qwen and from 159 to 2 for Gemma (Table IX)."
+      }
+    ]
+  },
+  {
+    "id": "kumar-evidence-ladder-2026-12-21",
+    "title": "Are We Done with Multi-Hop RAG? An Evidence-Ladder Audit of Five QA Benchmarks",
+    "author": "Anjishnu Kumar and colleagues",
+    "people": [
+      "Anjishnu Kumar",
+      "Rahul Atul Bhope",
+      "Piyush Behre",
+      "Omar Zia Khan",
+      "Ankur Gupta"
+    ],
+    "date": "2026-12-21",
+    "url": "https://arxiv.org/abs/2612.35738",
+    "source": "paper",
+    "findings": [
+      {
+        "benchmark": "musique",
+        "problems": [
+          "harness-differences"
+        ],
+        "status": "open",
+        "summary": "Kumar and colleagues rescored answers to 1,000 questions in the HippoRAG 2 sample of MuSiQue. The two models that answered the questions also served as judges. When both judged a missed answer equivalent to the reference, the authors gave it full credit.",
+        "numbers": "With retrieval fixed, Qwen3.6-27B scored 63.9 on strict token F1 and 70.6 on verified F1. Phi-4 scored 48.6 and 63.3, respectively (Table 2, L3)."
+      },
+      {
+        "benchmark": "2wikimultihopqa",
+        "problems": [
+          "harness-differences"
+        ],
+        "status": "open",
+        "summary": "Kumar and colleagues rescored answers to 1,000 questions in the HippoRAG 2 sample of 2WikiMultiHopQA. The two models that answered the questions also served as judges. When both judged a missed answer equivalent to the reference, the authors gave it full credit.",
+        "numbers": "With retrieval fixed, Qwen3.6-27B scored 74.8 on strict token F1 and 82.9 on verified F1. Phi-4 scored 55.9 and 79.0, respectively (Table 2, L3)."
+      },
+      {
+        "benchmark": "hotpotqa",
+        "problems": [
+          "harness-differences"
+        ],
+        "status": "open",
+        "summary": "Kumar and colleagues rescored answers to 1,000 questions in the HippoRAG 2 sample of HotpotQA. The two models that answered the questions also served as judges. When both judged a missed answer equivalent to the reference, the authors gave it full credit.",
+        "numbers": "With retrieval fixed, Qwen3.6-27B scored 81.2 on strict token F1 and 91.0 on verified F1. Phi-4 scored 65.2 and 87.0, respectively (Table 2, L3)."
+      },
+      {
+        "benchmark": "natural-questions",
+        "problems": [
+          "harness-differences"
+        ],
+        "status": "open",
+        "summary": "Kumar and colleagues rescored answers to 1,000 questions in the HippoRAG 2 sample of Natural Questions. The two models that answered the questions also served as judges. When both judged a missed answer equivalent to the reference, the authors gave it full credit.",
+        "numbers": "With retrieval fixed, Qwen3.6-27B scored 67.1 on strict token F1 and 76.0 on verified F1. Phi-4 scored 45.4 and 70.3, respectively (Table 2, L3)."
+      },
+      {
+        "benchmark": "popqa",
+        "problems": [
+          "harness-differences"
+        ],
+        "status": "open",
+        "summary": "Kumar and colleagues rescored answers to 1,000 questions in the HippoRAG 2 sample of PopQA. The two models that answered the questions also served as judges. When both judged a missed answer equivalent to the reference, the authors gave it full credit.",
+        "numbers": "With retrieval fixed, Qwen3.6-27B scored 61.6 on strict token F1 and 78.5 on verified F1. Phi-4 scored 51.0 and 77.2, respectively (Table 2, L3)."
+      }
+    ]
   }
 ]

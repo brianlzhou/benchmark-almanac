@@ -1095152,6 +1095152,1536 @@
           "setting": "CoT+SC"
         }
       ]
+    },
+    {
+      "key": "aldabbas-cycle-detection-token-limits",
+      "title": "Cycle detection on 191 NLGraph test questions",
+      "source": "https://arxiv.org/html/2612.36721v1#S4.T9",
+      "locator": "Aldabbas and colleagues · Table IX and Sections III-C7, III-C8 and IV-E",
+      "retrieved": "2026-12-24",
+      "condition": "The authors tested all 191 cycle questions at NLGraph commit a369f32. Both models used greedy decoding in batches of eight. The step-by-step prompt required a final yes or no line. In an exploratory follow-up, only the output limit changed.",
+      "note": "All graphs were simple and connected. The count rule predicts a cycle when the edge count m equals or exceeds the node count n. Neither baseline has a token limit. The two output counts can overlap.",
+      "columns": [
+        {
+          "name": "Accuracy",
+          "definition": "Percentage of questions with a correct answer. The authors counted outputs they could not parse as errors.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Unparsed",
+          "definition": "Number of outputs without a final answer the authors could parse.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Reached limit",
+          "definition": "Number of outputs that reached the token limit without an end token.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Count rule m≥n",
+          "values": [
+            100.0,
+            0,
+            null
+          ]
+        },
+        {
+          "label": "Always Yes",
+          "values": [
+            52.9,
+            0,
+            null
+          ]
+        },
+        {
+          "label": "Qwen2.5-7B",
+          "model": "qwen2-5-7b",
+          "setting": "Direct yes or no, 512 tokens",
+          "values": [
+            52.9,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Qwen2.5-7B",
+          "model": "qwen2-5-7b",
+          "setting": "Step by step, 512 tokens",
+          "values": [
+            34.0,
+            78,
+            80
+          ]
+        },
+        {
+          "label": "Gemma-3-4B",
+          "model": "gemma-3-4b",
+          "setting": "Direct yes or no, 512 tokens",
+          "values": [
+            52.9,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Gemma-3-4B",
+          "model": "gemma-3-4b",
+          "setting": "Step by step, 512 tokens",
+          "values": [
+            8.9,
+            159,
+            159
+          ]
+        },
+        {
+          "label": "Qwen2.5-7B",
+          "model": "qwen2-5-7b",
+          "setting": "Step by step, 2,048 tokens",
+          "values": [
+            55.0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Gemma-3-4B",
+          "model": "gemma-3-4b",
+          "setting": "Step by step, 2,048 tokens",
+          "values": [
+            51.8,
+            2,
+            2
+          ]
+        }
+      ]
+    }
+  ],
+  "2wikimultihopqa": [
+    {
+      "key": "2wiki-test-submissions",
+      "title": "Official test submissions",
+      "source": "https://github.com/Alab-NII/2wikimultihop/blob/13800e5be57df1b4040b9b1588c6c811779e69e9/README.md#leaderboard",
+      "locator": "Alab-NII · Leaderboard and submission guide",
+      "retrieved": "2026-12-24",
+      "condition": "The authors evaluate submissions against withheld test labels. Each date comes from the leaderboard. The authors do not identify the evaluator version for each submission.",
+      "note": "A blank means the authors mark the metric with an x. The baseline repeats the original paper’s Table 5 test row. The December update reports a separate evaluation.",
+      "displayDecimals": 2,
+      "columns": [
+        {
+          "name": "Answer EM",
+          "definition": "Percentage of questions with an exact match after answer normalization.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Answer F1",
+          "definition": "Mean token F1 between the normalized prediction and reference answer.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Supporting facts EM",
+          "definition": "Percentage of questions with exactly the correct set of supporting sentences. Each sentence has a document title and index.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Supporting facts F1",
+          "definition": "Mean F1 for the set of supporting sentences.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Evidence EM",
+          "definition": "Percentage of questions with an exact match on the evidence triples. Each triple contains a subject, a relation and an object.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Evidence F1",
+          "definition": "Mean F1 for the predicted evidence triples against the reference triples.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Joint EM",
+          "definition": "Percentage of questions that match exactly on all three tasks.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Joint F1",
+          "definition": "For each question, multiply the three precision values and the three recall values separately. Compute F1 from those products, then average over questions.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "NA-Reviewer",
+          "setting": "Oct 29, 2021",
+          "values": [
+            76.73,
+            81.91,
+            89.61,
+            94.31,
+            53.66,
+            70.83,
+            52.75,
+            65.23
+          ]
+        },
+        {
+          "label": "CRERC",
+          "setting": "Oct 26, 2021",
+          "values": [
+            69.58,
+            72.33,
+            82.86,
+            90.68,
+            54.86,
+            68.83,
+            49.8,
+            58.99
+          ]
+        },
+        {
+          "label": "BigBird-base model",
+          "setting": "June, 2022",
+          "values": [
+            74.05,
+            79.68,
+            77.14,
+            92.13,
+            45.75,
+            76.64,
+            39.3,
+            63.24
+          ]
+        },
+        {
+          "label": "BigBird-base model - Weighted (Anonymous)",
+          "setting": "Jan 12, 2022",
+          "values": [
+            73.04,
+            78.9,
+            76.92,
+            91.95,
+            45.05,
+            76.13,
+            38.72,
+            62.33
+          ]
+        },
+        {
+          "label": "BigBird-base model - Unweighted (Anonymous)",
+          "setting": "Jan 12, 2022",
+          "values": [
+            72.38,
+            77.98,
+            75.68,
+            91.56,
+            35.07,
+            71.09,
+            29.86,
+            57.74
+          ]
+        },
+        {
+          "label": "BigBird-base model (Anonymous)",
+          "setting": "June 14, 2021",
+          "values": [
+            71.42,
+            77.64,
+            73.84,
+            90.68,
+            24.64,
+            63.69,
+            21.37,
+            51.44
+          ]
+        },
+        {
+          "label": "RoBERTa-base (Anonymous)",
+          "setting": "Dec 11, 2021",
+          "values": [
+            32.24,
+            40.9,
+            40.91,
+            71.85,
+            13.8,
+            41.37,
+            6.92,
+            20.54
+          ]
+        },
+        {
+          "label": "Baseline model",
+          "setting": "Oct 25, 2020",
+          "values": [
+            36.53,
+            43.93,
+            24.99,
+            65.26,
+            1.07,
+            14.94,
+            0.35,
+            5.41
+          ]
+        },
+        {
+          "label": "Beam Retrieval",
+          "setting": "Aug 2, 2023",
+          "values": [
+            88.47,
+            90.87,
+            95.87,
+            98.15,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "HGN-revise model (Anonymous)",
+          "setting": "July 30, 2021",
+          "values": [
+            71.2,
+            75.69,
+            69.35,
+            89.07,
+            null,
+            null,
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "key": "2wiki-coling-table-4",
+      "title": "Two tasks in the original comparison",
+      "source": "https://aclanthology.org/2020.coling-main.580.pdf#page=7",
+      "locator": "Ho et al. · Table 4 · p. 6615 · Our Dataset",
+      "retrieved": "2026-12-24",
+      "condition": "The authors applied the multi-hop model from Yang et al. to 2WikiMultiHopQA. Table 4 does not specify the split.",
+      "note": "This comparison scores the answer and supporting sentences. Later tables include evidence triples in the joint measures.",
+      "displayDecimals": 2,
+      "columns": [
+        {
+          "name": "Answer EM",
+          "definition": "Percentage of questions with an exact match after answer normalization.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Answer F1",
+          "definition": "Mean token F1 between the normalized prediction and reference answer.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Supporting facts EM",
+          "definition": "Percentage of questions with exactly the correct set of supporting sentences. Each sentence has a document title and index.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Supporting facts F1",
+          "definition": "Mean F1 for the set of supporting sentences.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Joint EM",
+          "definition": "Percentage with an exact match on both the answer and supporting facts.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Joint F1",
+          "definition": "Joint F1 for answers and supporting facts as reported in Table 4. This model has no evidence generation task.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Multi-hop model (Yang et al., 2018)",
+          "setting": "2WikiMultiHopQA",
+          "values": [
+            34.14,
+            40.95,
+            26.47,
+            66.94,
+            9.22,
+            26.76
+          ]
+        }
+      ]
+    },
+    {
+      "key": "2wiki-coling-table-5",
+      "title": "Original paper · Baseline by split",
+      "source": "https://aclanthology.org/2020.coling-main.580.pdf#page=8",
+      "locator": "Ho et al. · Table 5 · p. 6616",
+      "retrieved": "2026-12-24",
+      "condition": "The original paper uses the reference entity names. The authors score development and test separately. Each split has 12,576 questions.",
+      "note": "The authors extended the HotpotQA baseline to generate evidence triples.",
+      "displayDecimals": 2,
+      "columns": [
+        {
+          "name": "Answer EM",
+          "definition": "Percentage of questions with an exact match after answer normalization.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Answer F1",
+          "definition": "Mean token F1 between the normalized prediction and reference answer.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Supporting facts EM",
+          "definition": "Percentage of questions with exactly the correct set of supporting sentences. Each sentence has a document title and index.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Supporting facts F1",
+          "definition": "Mean F1 for the set of supporting sentences.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Evidence EM",
+          "definition": "Percentage of questions with an exact match on the evidence triples. Each triple contains a subject, a relation and an object.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Evidence F1",
+          "definition": "Mean F1 for the predicted evidence triples against the reference triples.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Joint EM",
+          "definition": "Percentage of questions that match exactly on all three tasks.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Joint F1",
+          "definition": "For each question, multiply the three precision values and the three recall values separately. Compute F1 from those products, then average over questions.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Baseline model",
+          "setting": "Dev",
+          "values": [
+            35.3,
+            42.45,
+            23.85,
+            64.31,
+            1.08,
+            14.77,
+            0.37,
+            5.03
+          ]
+        },
+        {
+          "label": "Baseline model",
+          "setting": "Test",
+          "values": [
+            36.53,
+            43.93,
+            24.99,
+            65.26,
+            1.07,
+            14.94,
+            0.35,
+            5.41
+          ]
+        }
+      ]
+    },
+    {
+      "key": "2wiki-coling-table-6",
+      "title": "Original paper · Baseline by test question type",
+      "source": "https://aclanthology.org/2020.coling-main.580.pdf#page=8",
+      "locator": "Ho et al. · Table 6 · p. 6616",
+      "retrieved": "2026-12-24",
+      "condition": "The original paper uses the reference entity names. Each row covers one question type in the test split.",
+      "note": "The four rows describe subsets of the same test split.",
+      "displayDecimals": 2,
+      "columns": [
+        {
+          "name": "Answer EM",
+          "definition": "Percentage of questions with an exact match after answer normalization.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Answer F1",
+          "definition": "Mean token F1 between the normalized prediction and reference answer.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Supporting facts EM",
+          "definition": "Percentage of questions with exactly the correct set of supporting sentences. Each sentence has a document title and index.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Supporting facts F1",
+          "definition": "Mean F1 for the set of supporting sentences.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Evidence EM",
+          "definition": "Percentage of questions with an exact match on the evidence triples. Each triple contains a subject, a relation and an object.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Evidence F1",
+          "definition": "Mean F1 for the predicted evidence triples against the reference triples.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Joint EM",
+          "definition": "Percentage of questions that match exactly on all three tasks.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Joint F1",
+          "definition": "For each question, multiply the three precision values and the three recall values separately. Compute F1 from those products, then average over questions.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Baseline model",
+          "setting": "Comparison",
+          "values": [
+            26.49,
+            27.86,
+            26.76,
+            65.02,
+            0.0,
+            12.4,
+            0.0,
+            2.45
+          ]
+        },
+        {
+          "label": "Baseline model",
+          "setting": "Inference",
+          "values": [
+            41.1,
+            62.6,
+            10.77,
+            49.45,
+            0.0,
+            2.85,
+            0.0,
+            1.4
+          ]
+        },
+        {
+          "label": "Baseline model",
+          "setting": "Compositional",
+          "values": [
+            50.4,
+            59.94,
+            18.28,
+            57.44,
+            2.57,
+            17.65,
+            0.84,
+            9.19
+          ]
+        },
+        {
+          "label": "Baseline model",
+          "setting": "Bridge-Comparison",
+          "values": [
+            18.47,
+            20.45,
+            43.74,
+            89.16,
+            0.0,
+            19.17,
+            0.0,
+            3.6
+          ]
+        }
+      ]
+    },
+    {
+      "key": "2wiki-coling-table-7",
+      "title": "Original paper · Human comparison on 100 test questions",
+      "source": "https://aclanthology.org/2020.coling-main.580.pdf#page=9",
+      "locator": "Ho et al. · Table 7 · p. 6617",
+      "retrieved": "2026-12-24",
+      "condition": "The original paper uses the reference entity names. Three graduate students answered each of 100 randomly selected test questions.",
+      "note": "The upper bound uses the best worker score per question for each metric. The average and upper bound cover only this sample.",
+      "displayDecimals": 2,
+      "columns": [
+        {
+          "name": "Answer EM",
+          "definition": "Percentage of questions with an exact match after answer normalization.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Answer F1",
+          "definition": "Mean token F1 between the normalized prediction and reference answer.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Supporting facts EM",
+          "definition": "Percentage of questions with exactly the correct set of supporting sentences. Each sentence has a document title and index.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Supporting facts F1",
+          "definition": "Mean F1 for the set of supporting sentences.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Evidence EM",
+          "definition": "Percentage of questions with an exact match on the evidence triples. Each triple contains a subject, a relation and an object.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Evidence F1",
+          "definition": "Mean F1 for the predicted evidence triples against the reference triples.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Joint EM",
+          "definition": "Percentage of questions that match exactly on all three tasks.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Joint F1",
+          "definition": "For each question, multiply the three precision values and the three recall values separately. Compute F1 from those products, then average over questions.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Model",
+          "setting": "100 test questions",
+          "values": [
+            50.0,
+            58.48,
+            29.0,
+            69.9,
+            0.0,
+            16.74,
+            0.0,
+            9.79
+          ]
+        },
+        {
+          "label": "Human (average)",
+          "setting": "100 test questions",
+          "values": [
+            80.67,
+            82.34,
+            85.33,
+            92.63,
+            57.67,
+            75.63,
+            53.0,
+            66.69
+          ]
+        },
+        {
+          "label": "Human Upper Bound (UB)",
+          "setting": "100 test questions",
+          "values": [
+            91.0,
+            91.79,
+            88.0,
+            93.75,
+            64.0,
+            78.81,
+            62.0,
+            75.25
+          ]
+        }
+      ]
+    },
+    {
+      "key": "2wiki-v11-table-5",
+      "title": "Evaluator v1.1 · Baseline by split",
+      "source": "https://github.com/Alab-NII/2wikimultihop/blob/13800e5be57df1b4040b9b1588c6c811779e69e9/update_results/table_5.png",
+      "locator": "Alab-NII · December 8, 2020 update · Table 5",
+      "retrieved": "2026-12-24",
+      "condition": "Evaluator v1.1 accepts available aliases for answer entities and evidence endpoints. The authors score development and test separately. Each split has 12,576 questions.",
+      "note": "The authors extended the HotpotQA baseline to generate evidence triples.",
+      "displayDecimals": 2,
+      "columns": [
+        {
+          "name": "Answer EM",
+          "definition": "Percentage of questions with an exact match after answer normalization. Evaluator v1.1 accepts available entity aliases.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Answer F1",
+          "definition": "Mean of the best normalized token F1 per question across the reference answer and any available aliases.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Supporting facts EM",
+          "definition": "Percentage of questions with exactly the correct set of supporting sentences. Each sentence has a document title and index.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Supporting facts F1",
+          "definition": "Mean F1 for the set of supporting sentences.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Evidence EM",
+          "definition": "Percentage of questions with an exact match on the evidence triples. Each triple contains a subject, a relation and an object.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Evidence F1",
+          "definition": "Mean F1 for the predicted evidence triples against the reference triples. Evaluator v1.1 allows aliases for subject and object entities.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Joint EM",
+          "definition": "Percentage of questions that match exactly on all three tasks.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Joint F1",
+          "definition": "For each question, multiply the three precision values and the three recall values separately. Compute F1 from those products, then average over questions.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Baseline model",
+          "setting": "Dev",
+          "values": [
+            38.64,
+            44.74,
+            23.85,
+            64.31,
+            1.42,
+            16.43,
+            0.54,
+            6.04
+          ]
+        },
+        {
+          "label": "Baseline model",
+          "setting": "Test",
+          "values": [
+            40.08,
+            46.29,
+            24.99,
+            65.26,
+            1.49,
+            16.63,
+            0.53,
+            6.51
+          ]
+        }
+      ]
+    },
+    {
+      "key": "2wiki-v11-table-6",
+      "title": "Evaluator v1.1 · Baseline by test question type",
+      "source": "https://github.com/Alab-NII/2wikimultihop/blob/13800e5be57df1b4040b9b1588c6c811779e69e9/update_results/table_6.png",
+      "locator": "Alab-NII · December 8, 2020 update · Table 6",
+      "retrieved": "2026-12-24",
+      "condition": "Evaluator v1.1 accepts available aliases for answer entities and evidence endpoints. Each row covers one question type in the test split.",
+      "note": "The four rows describe subsets of the same test split.",
+      "displayDecimals": 2,
+      "columns": [
+        {
+          "name": "Answer EM",
+          "definition": "Percentage of questions with an exact match after answer normalization. Evaluator v1.1 accepts available entity aliases.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Answer F1",
+          "definition": "Mean of the best normalized token F1 per question across the reference answer and any available aliases.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Supporting facts EM",
+          "definition": "Percentage of questions with exactly the correct set of supporting sentences. Each sentence has a document title and index.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Supporting facts F1",
+          "definition": "Mean F1 for the set of supporting sentences.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Evidence EM",
+          "definition": "Percentage of questions with an exact match on the evidence triples. Each triple contains a subject, a relation and an object.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Evidence F1",
+          "definition": "Mean F1 for the predicted evidence triples against the reference triples. Evaluator v1.1 allows aliases for subject and object entities.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Joint EM",
+          "definition": "Percentage of questions that match exactly on all three tasks.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Joint F1",
+          "definition": "For each question, multiply the three precision values and the three recall values separately. Compute F1 from those products, then average over questions.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Baseline model",
+          "setting": "Comparison",
+          "values": [
+            26.49,
+            27.86,
+            26.76,
+            65.02,
+            0.0,
+            12.81,
+            0.0,
+            2.47
+          ]
+        },
+        {
+          "label": "Baseline model",
+          "setting": "Inference",
+          "values": [
+            44.39,
+            65.28,
+            10.77,
+            49.45,
+            0.0,
+            5.31,
+            0.0,
+            2.78
+          ]
+        },
+        {
+          "label": "Baseline model",
+          "setting": "Compositional",
+          "values": [
+            57.92,
+            64.78,
+            18.28,
+            57.44,
+            3.59,
+            20.7,
+            1.27,
+            11.4
+          ]
+        },
+        {
+          "label": "Baseline model",
+          "setting": "Bridge-Comparison",
+          "values": [
+            18.47,
+            20.47,
+            43.74,
+            89.16,
+            0.0,
+            19.29,
+            0.0,
+            3.63
+          ]
+        }
+      ]
+    },
+    {
+      "key": "2wiki-v11-table-7",
+      "title": "Evaluator v1.1 · Human comparison on 100 test questions",
+      "source": "https://github.com/Alab-NII/2wikimultihop/blob/13800e5be57df1b4040b9b1588c6c811779e69e9/update_results/table_7.png",
+      "locator": "Alab-NII · December 8, 2020 update · Table 7",
+      "retrieved": "2026-12-24",
+      "condition": "Evaluator v1.1 accepts available aliases for answer entities and evidence endpoints. Three graduate students answered each of 100 randomly selected test questions.",
+      "note": "The upper bound uses the best worker score per question for each metric. The average and upper bound cover only this sample.",
+      "displayDecimals": 2,
+      "columns": [
+        {
+          "name": "Answer EM",
+          "definition": "Percentage of questions with an exact match after answer normalization. Evaluator v1.1 accepts available entity aliases.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Answer F1",
+          "definition": "Mean of the best normalized token F1 per question across the reference answer and any available aliases.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Supporting facts EM",
+          "definition": "Percentage of questions with exactly the correct set of supporting sentences. Each sentence has a document title and index.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Supporting facts F1",
+          "definition": "Mean F1 for the set of supporting sentences.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Evidence EM",
+          "definition": "Percentage of questions with an exact match on the evidence triples. Each triple contains a subject, a relation and an object.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Evidence F1",
+          "definition": "Mean F1 for the predicted evidence triples against the reference triples. Evaluator v1.1 allows aliases for subject and object entities.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Joint EM",
+          "definition": "Percentage of questions that match exactly on all three tasks.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Joint F1",
+          "definition": "For each question, multiply the three precision values and the three recall values separately. Compute F1 from those products, then average over questions.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Model",
+          "setting": "100 test questions",
+          "values": [
+            54.0,
+            60.38,
+            29.0,
+            69.9,
+            1.0,
+            18.24,
+            1.0,
+            11.06
+          ]
+        },
+        {
+          "label": "Human (average)",
+          "setting": "100 test questions",
+          "values": [
+            80.67,
+            83.21,
+            85.33,
+            92.63,
+            68.0,
+            84.4,
+            63.67,
+            73.18
+          ]
+        },
+        {
+          "label": "Human Upper Bound (UB)",
+          "setting": "100 test questions",
+          "values": [
+            92.0,
+            93.45,
+            89.0,
+            94.75,
+            76.0,
+            88.78,
+            74.0,
+            83.14
+          ]
+        }
+      ]
+    },
+    {
+      "key": "kumar-hipporag-2-2wikimultihopqa",
+      "title": "2WikiMultiHopQA answers under different retrieval settings",
+      "source": "https://arxiv.org/html/2612.35738v1#S5.T2",
+      "locator": "Kumar and colleagues · Table 2, 2Wiki rows · Section 3 and Table 7",
+      "retrieved": "2026-12-24",
+      "condition": "The authors used all 1,000 questions in the HippoRAG 2 sample of 2WikiMultiHopQA, with a corpus of 6,119 passages. The authors require all supporting passages for sufficient evidence. Both readers used 4-bit NF4 weights and greedy decoding. The prompt requested one answer line. The limit was 64 new tokens. Phi-4 used the same inputs as Qwen for L1, L3 and L4.",
+      "note": "At L3, Qwen selected five passages from up to 20 original and 15 additional candidates. Invalid selections reverted to the original top five. The selector allowed 13,000 input tokens and 128 new tokens. The readers also judged answers. These scores include questions that a separate reference check excluded from other analyses.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "Strict F1",
+          "definition": "Token F1 against reference answers after SQuAD normalization, on a scale of 0 to 100.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Verified F1",
+          "definition": "Strict F1 with full credit when both judges found a missed answer equivalent to a reference. For each miss, the judges saw five passages with the reference evidence. They assessed equivalence, support for each answer and question ambiguity.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen3.6-27B",
+          "setting": "L0, question only",
+          "values": [
+            36.2,
+            39.1
+          ]
+        },
+        {
+          "label": "Qwen3.6-27B",
+          "setting": "L1, NV-Embed-v2 top five",
+          "values": [
+            60.6,
+            66.2
+          ]
+        },
+        {
+          "label": "Qwen3.6-27B",
+          "setting": "L2, HippoRAG 2 reproduction, top five",
+          "values": [
+            70.1,
+            77.7
+          ]
+        },
+        {
+          "label": "Qwen3.6-27B",
+          "setting": "L3, five passages from an expanded pool of up to 35",
+          "values": [
+            74.8,
+            82.9
+          ]
+        },
+        {
+          "label": "Qwen3.6-27B",
+          "setting": "L4, reference evidence only, up to five passages",
+          "values": [
+            78.9,
+            87.6
+          ]
+        },
+        {
+          "label": "Phi-4 14B",
+          "setting": "L1, NV-Embed-v2 top five",
+          "values": [
+            40.2,
+            62.6
+          ]
+        },
+        {
+          "label": "Phi-4 14B",
+          "setting": "L3, five passages from an expanded pool of up to 35",
+          "values": [
+            55.9,
+            79.0
+          ]
+        },
+        {
+          "label": "Phi-4 14B",
+          "setting": "L4, reference evidence only, up to five passages",
+          "values": [
+            65.0,
+            83.7
+          ]
+        }
+      ]
+    }
+  ],
+  "musique": [
+    {
+      "key": "kumar-hipporag-2-musique",
+      "title": "MuSiQue answers under different retrieval settings",
+      "source": "https://arxiv.org/html/2612.35738v1#S5.T2",
+      "locator": "Kumar and colleagues · Table 2, MuSiQue rows · Section 3 and Table 7",
+      "retrieved": "2026-12-24",
+      "condition": "The authors used all 1,000 questions in the HippoRAG 2 sample of MuSiQue, with a corpus of 11,656 passages. The authors require all supporting passages for sufficient evidence. Both readers used 4-bit NF4 weights and greedy decoding. The prompt requested one answer line. The limit was 64 new tokens. Phi-4 used the same inputs as Qwen for L1, L3 and L4.",
+      "note": "At L3, Qwen selected five passages from up to 20 original and 15 additional candidates. Invalid selections reverted to the original top five. The selector allowed 12,000 input tokens and 128 new tokens. The authors developed L3 on MuSiQue. The readers also judged answers. These scores include questions that a separate reference check excluded from other analyses.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "Strict F1",
+          "definition": "Token F1 against reference answers after SQuAD normalization, on a scale of 0 to 100.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Verified F1",
+          "definition": "Strict F1 with full credit when both judges found a missed answer equivalent to a reference. For each miss, the judges saw five passages with the reference evidence. They assessed equivalence, support for each answer and question ambiguity.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen3.6-27B",
+          "setting": "L0, question only",
+          "values": [
+            16.4,
+            18.9
+          ]
+        },
+        {
+          "label": "Qwen3.6-27B",
+          "setting": "L1, NV-Embed-v2 top five",
+          "values": [
+            47.1,
+            52.6
+          ]
+        },
+        {
+          "label": "Qwen3.6-27B",
+          "setting": "L2, HippoRAG 2 reproduction, top five",
+          "values": [
+            52.1,
+            58.1
+          ]
+        },
+        {
+          "label": "Qwen3.6-27B",
+          "setting": "L3, five passages from an expanded pool of up to 35",
+          "values": [
+            63.9,
+            70.6
+          ]
+        },
+        {
+          "label": "Qwen3.6-27B",
+          "setting": "L4, reference evidence only, up to five passages",
+          "values": [
+            79.2,
+            86.1
+          ]
+        },
+        {
+          "label": "Phi-4 14B",
+          "setting": "L1, NV-Embed-v2 top five",
+          "values": [
+            35.3,
+            47.5
+          ]
+        },
+        {
+          "label": "Phi-4 14B",
+          "setting": "L3, five passages from an expanded pool of up to 35",
+          "values": [
+            48.6,
+            63.3
+          ]
+        },
+        {
+          "label": "Phi-4 14B",
+          "setting": "L4, reference evidence only, up to five passages",
+          "values": [
+            63.4,
+            79.0
+          ]
+        }
+      ]
+    }
+  ],
+  "hotpotqa": [
+    {
+      "key": "kumar-hipporag-2-hotpotqa",
+      "title": "HotpotQA answers under different retrieval settings",
+      "source": "https://arxiv.org/html/2612.35738v1#S5.T2",
+      "locator": "Kumar and colleagues · Table 2, HotpotQA rows · Section 3 and Table 7",
+      "retrieved": "2026-12-24",
+      "condition": "The authors used all 1,000 questions in the HippoRAG 2 sample of HotpotQA, with a corpus of 9,811 passages. The authors require all supporting passages for sufficient evidence. Both readers used 4-bit NF4 weights and greedy decoding. The prompt requested one answer line. The limit was 64 new tokens. Phi-4 used the same inputs as Qwen for L1, L3 and L4.",
+      "note": "At L3, Qwen selected five passages from up to 20 original and 15 additional candidates. Invalid selections reverted to the original top five. The selector allowed 13,000 input tokens and 128 new tokens. The readers also judged answers. These scores include questions that a separate reference check excluded from other analyses.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "Strict F1",
+          "definition": "Token F1 against reference answers after SQuAD normalization, on a scale of 0 to 100.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Verified F1",
+          "definition": "Strict F1 with full credit when both judges found a missed answer equivalent to a reference. For each miss, the judges saw five passages with the reference evidence. They assessed equivalence, support for each answer and question ambiguity.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen3.6-27B",
+          "setting": "L0, question only",
+          "values": [
+            33.5,
+            39.4
+          ]
+        },
+        {
+          "label": "Qwen3.6-27B",
+          "setting": "L1, NV-Embed-v2 top five",
+          "values": [
+            77.5,
+            87.7
+          ]
+        },
+        {
+          "label": "Qwen3.6-27B",
+          "setting": "L2, HippoRAG 2 reproduction, top five",
+          "values": [
+            79.0,
+            88.6
+          ]
+        },
+        {
+          "label": "Qwen3.6-27B",
+          "setting": "L3, five passages from an expanded pool of up to 35",
+          "values": [
+            81.2,
+            91.0
+          ]
+        },
+        {
+          "label": "Qwen3.6-27B",
+          "setting": "L4, reference evidence only, up to five passages",
+          "values": [
+            83.9,
+            93.9
+          ]
+        },
+        {
+          "label": "Phi-4 14B",
+          "setting": "L1, NV-Embed-v2 top five",
+          "values": [
+            62.4,
+            83.7
+          ]
+        },
+        {
+          "label": "Phi-4 14B",
+          "setting": "L3, five passages from an expanded pool of up to 35",
+          "values": [
+            65.2,
+            87.0
+          ]
+        },
+        {
+          "label": "Phi-4 14B",
+          "setting": "L4, reference evidence only, up to five passages",
+          "values": [
+            72.4,
+            91.9
+          ]
+        }
+      ]
+    }
+  ],
+  "natural-questions": [
+    {
+      "key": "kumar-hipporag-2-natural-questions",
+      "title": "Natural Questions answers under different retrieval settings",
+      "source": "https://arxiv.org/html/2612.35738v1#S5.T2",
+      "locator": "Kumar and colleagues · Table 2, NQ rows · Section 3 and Table 7",
+      "retrieved": "2026-12-24",
+      "condition": "The authors used all 1,000 questions in the HippoRAG 2 sample of Natural Questions, with a corpus of 9,633 passages. Any reference passage containing the answer suffices. Both readers used 4-bit NF4 weights and greedy decoding. The prompt requested one answer line. The limit was 64 new tokens. Phi-4 used the same inputs as Qwen for L1, L3 and L4.",
+      "note": "At L3, Qwen selected five passages from up to 20 original and 15 additional candidates. Invalid selections reverted to the original top five. The selector allowed 13,000 input tokens and 128 new tokens. The readers also judged answers. These scores include questions that a separate reference check excluded from other analyses.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "Strict F1",
+          "definition": "Token F1 against reference answers after SQuAD normalization, on a scale of 0 to 100.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Verified F1",
+          "definition": "Strict F1 with full credit when both judges found a missed answer equivalent to a reference. For each miss, the judges saw five passages with the reference evidence. They assessed equivalence, support for each answer and question ambiguity.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen3.6-27B",
+          "setting": "L0, question only",
+          "values": [
+            39.0,
+            44.9
+          ]
+        },
+        {
+          "label": "Qwen3.6-27B",
+          "setting": "L1, NV-Embed-v2 top five",
+          "values": [
+            66.2,
+            74.7
+          ]
+        },
+        {
+          "label": "Qwen3.6-27B",
+          "setting": "L2, HippoRAG 2 reproduction, top five",
+          "values": [
+            64.6,
+            73.7
+          ]
+        },
+        {
+          "label": "Qwen3.6-27B",
+          "setting": "L3, five passages from an expanded pool of up to 35",
+          "values": [
+            67.1,
+            76.0
+          ]
+        },
+        {
+          "label": "Qwen3.6-27B",
+          "setting": "L4, reference evidence only, up to five passages",
+          "values": [
+            73.6,
+            82.4
+          ]
+        },
+        {
+          "label": "Phi-4 14B",
+          "setting": "L1, NV-Embed-v2 top five",
+          "values": [
+            46.2,
+            70.9
+          ]
+        },
+        {
+          "label": "Phi-4 14B",
+          "setting": "L3, five passages from an expanded pool of up to 35",
+          "values": [
+            45.4,
+            70.3
+          ]
+        },
+        {
+          "label": "Phi-4 14B",
+          "setting": "L4, reference evidence only, up to five passages",
+          "values": [
+            54.6,
+            78.8
+          ]
+        }
+      ]
+    }
+  ],
+  "popqa": [
+    {
+      "key": "kumar-hipporag-2-popqa",
+      "title": "PopQA answers under different retrieval settings",
+      "source": "https://arxiv.org/html/2612.35738v1#S5.T2",
+      "locator": "Kumar and colleagues · Table 2, PopQA rows · Section 3 and Table 7",
+      "retrieved": "2026-12-24",
+      "condition": "The authors used all 1,000 questions in the HippoRAG 2 sample of PopQA, with a corpus of 8,676 passages. Any reference passage containing the answer suffices. Both readers used 4-bit NF4 weights and greedy decoding. The prompt requested one answer line. The limit was 64 new tokens. Phi-4 used the same inputs as Qwen for L1, L3 and L4.",
+      "note": "At L3, Qwen selected five passages from up to 20 original and 15 additional candidates. Invalid selections reverted to the original top five. The selector allowed 13,000 input tokens and 128 new tokens. The readers also judged answers. These scores include questions that a separate reference check excluded from other analyses.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "Strict F1",
+          "definition": "Token F1 against reference answers after SQuAD normalization, on a scale of 0 to 100.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Verified F1",
+          "definition": "Strict F1 with full credit when both judges found a missed answer equivalent to a reference. For each miss, the judges saw five passages with the reference evidence. They assessed equivalence, support for each answer and question ambiguity.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen3.6-27B",
+          "setting": "L0, question only",
+          "values": [
+            24.2,
+            27.0
+          ]
+        },
+        {
+          "label": "Qwen3.6-27B",
+          "setting": "L1, NV-Embed-v2 top five",
+          "values": [
+            59.6,
+            76.5
+          ]
+        },
+        {
+          "label": "Qwen3.6-27B",
+          "setting": "L2, HippoRAG 2 reproduction, top five",
+          "values": [
+            59.7,
+            76.8
+          ]
+        },
+        {
+          "label": "Qwen3.6-27B",
+          "setting": "L3, five passages from an expanded pool of up to 35",
+          "values": [
+            61.6,
+            78.5
+          ]
+        },
+        {
+          "label": "Qwen3.6-27B",
+          "setting": "L4, reference evidence only, up to five passages",
+          "values": [
+            74.7,
+            88.1
+          ]
+        },
+        {
+          "label": "Phi-4 14B",
+          "setting": "L1, NV-Embed-v2 top five",
+          "values": [
+            50.0,
+            76.4
+          ]
+        },
+        {
+          "label": "Phi-4 14B",
+          "setting": "L3, five passages from an expanded pool of up to 35",
+          "values": [
+            51.0,
+            77.2
+          ]
+        },
+        {
+          "label": "Phi-4 14B",
+          "setting": "L4, reference evidence only, up to five passages",
+          "values": [
+            59.4,
+            79.5
+          ]
+        }
+      ]
     }
   ],
   "nofuneval": [
