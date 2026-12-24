@@ -8,9 +8,10 @@
 // edition's task counts, its three categories and the notes that define the cost and before/after columns.
 // data/leaderboard-v2-verified.json holds the makers' own mini-swe-agent runs, and
 // data/leaderboard-v2-verified-additional.json holds the other Excel workbook runs.
-// data/leaderboard-v2-verified-sheets.json adds 30 Google Sheets runs at medium effort. The site grades
-// Excel workbooks in LibreOffice, and Google Sheets with its own calculation engine. Keep the original
-// 69 Excel identities. Always qualify the Google Sheets setting, even for the same product and model.
+// data/leaderboard-v2-verified-sheets.json lists the current Google Sheets comparisons. The authors
+// moved three models off that comparison on December 22. Keep those measurements under their own
+// source from the December 18 revision. Excel and Sheets use different calculation engines.
+// https://github.com/spreadsheetbench/spreadsheetbench.github.io/commit/de71ccc06393cb14c40105ee2592c37e751ecce1
 //
 // mini-swe-agent is the board's own way of running a model, so it is the reference harness and its rows count
 // as the model's own score. Claude Code, Codex, Antigravity, Gemini Agent, MiMo Code and Mistral Vibe are
@@ -21,7 +22,7 @@
 //                      Neither is the submitter, the agent's maker or a link to this run's logs, so neither
 //                      becomes `submitter`, `agentOrg` or `link`. Every run on this board is the board's own.
 //   release_date       When the model shipped, not when the run was made. The site already dates models.
-//   provider           The inference provider for 13 of the product runs ("OpenRouter"). The leaderboard
+//   provider           The inference provider for some product runs ("OpenRouter"). The leaderboard
 //                      itself never reads it, and it is not a way of running the whole benchmark.
 //   run, run_number    An internal run id and index on one partner run, not a model, a team or a trial count.
 //   addon              Checked against the Google Sheets scaffold name. It describes the product type.
@@ -49,6 +50,13 @@ const ADDITIONAL_FILE = 'leaderboard-v2-verified-additional.json';
 const SHEETS_FILE = 'leaderboard-v2-verified-sheets.json';
 const dataUrl = (file: string) => `${SITE}/data/${file}`;
 
+const SHEETS_REVISION = '1a255087d39c9d57157c220a212be49264b6c8ae';
+const REPOSITORY = 'spreadsheetbench/spreadsheetbench.github.io';
+const EARLIER_SHEETS = `https://raw.githubusercontent.com/${REPOSITORY}/${SHEETS_REVISION}/data/${SHEETS_FILE}`;
+const ARCHIVED_SHEETS = ['HY4', 'HY4 Flash', 'Ergo 1.0'];
+const NO_MEDIUM = ['Kimi K3.1 Pro', 'DeepSeek V4.1 Flash-1017', 'DeepSeek V4.1 Flash-1214', 'GLM 5.3 Flash', 'Qwen4-35B-A3B'];
+const NO_MEDIUM_NOTE = 'No medium reasoning level: ran at high.';
+
 const EDITION = 'v2-verified';
 const EDITION_LABEL = 'V2 Verified';
 const TASKS = 247;
@@ -59,10 +67,10 @@ const FIXED_EFFORT_MODELS = ['MiMo V2.6 Flash'];
 /** The efforts the board offers as a reasoning-effort filter. Any other effort belongs to a fixed-effort model. */
 const EFFORT_LEVELS = new Set(['low', 'medium', 'high', 'xhigh', 'max']);
 const REFERENCE_HARNESS = 'mini-swe-agent';
-/** Floors that catch a truncated or partly written feed. These counts match the three feeds at the Google Sheets release. */
-const MIN_BASELINE = 29;
-const MIN_ADDITIONAL = 40;
-const MIN_SHEETS = 30;
+// The December 22 Excel release and the complete December 18 Sheets roster.
+const MIN_BASELINE = 31;
+const MIN_ADDITIONAL = 43;
+const MIN_SHEETS = 32;
 const SHEETS_ADDONS = new Set(['Gemini Agent', 'Claude add-on', 'ChatGPT add-on']);
 const SHEETS_AGENTS = new Set(['Antigravity', 'Claude Code', 'Codex']);
 
@@ -76,7 +84,7 @@ const CHART_NOTES = {
 
 const EDITION_KEYS = new Set([
   'id', 'label', 'tasks', 'file', 'additionalFile', 'sheetsFile', 'fixedEffortModels', 'description', 'reference',
-  'referenceLabel', 'categories', 'chartNotes', 'harnessNotes', 'categoryTasks',
+  'referenceLabel', 'categories', 'chartNotes', 'harnessNotes', 'categoryTasks', 'noMediumModels', 'noMediumNote',
 ]);
 const BASELINE_KEYS = new Set([
   'model', 'scaffold', 'organization', 'url', 'verified', 'score', 'date', 'effort', 'subscores', 'modification',
@@ -86,7 +94,7 @@ const BASELINE_KEYS = new Set([
 ]);
 const ADDITIONAL_KEYS = new Set([
   'model', 'scaffold', 'effort', 'provider', 'score', 'subscores', 'passed', 'passed_by_category', 'run',
-  'run_number', 'tasks', 'at_50_passed', 'score_at_50_calls', 'trials_past_50_calls', 'modification',
+  'run_number', 'date', 'tasks', 'at_50_passed', 'score_at_50_calls', 'trials_past_50_calls', 'modification',
   'regression', 'total_cost_usd', 'minutes_per_task', 'median_calls', 'input_tokens', 'cached_input_tokens',
   'output_tokens', 'total_tokens', 'cost_tasks_reported', 'median_duration_minutes', 'median_agent_steps',
   'outcomes', 'output_token_tasks_reported', 'comparison_baseline',
@@ -194,6 +202,8 @@ interface Edition {
   additionalFile?: string;
   sheetsFile?: string;
   fixedEffortModels?: string[];
+  noMediumModels?: string[];
+  noMediumNote?: string;
   categories: Record<string, string>;
   categoryTasks?: Record<string, number>;
   chartNotes?: Record<string, string>;
@@ -265,6 +275,10 @@ function readEdition(catalog: unknown): void {
     total += CATEGORY_TASKS[c];
   }
   if (total !== TASKS) fail('the category tasks do not add up to the edition');
+  // The site keeps these in its medium batch, but labels both Excel and Sheets runs high†.
+  const models = edition.noMediumModels;
+  if (!Array.isArray(models) || models.length !== NO_MEDIUM.length || !NO_MEDIUM.every(m => models.includes(m))
+    || edition.noMediumNote !== NO_MEDIUM_NOTE) fail('the medium-effort exceptions changed');
   const fixed = edition.fixedEffortModels ?? [];
   if (fixed.length !== FIXED_EFFORT_MODELS.length || !FIXED_EFFORT_MODELS.every((m) => fixed.includes(m)))
     fail(`the fixed-effort models are now ${fixed.join(', ') || 'none'}`);
@@ -381,6 +395,13 @@ function additionalRows(feed: unknown): LeaderboardRow[] {
     const at = `product row ${i + 1}`;
     const entry = onlyKnownKeys(item, ADDITIONAL_KEYS, at);
     const { row, metrics } = common(entry, at);
+    // The authors retain both HY4 high runs. Only the former medium entry carries this run date.
+    if (entry.date !== undefined) {
+      if (row.model !== 'HY4' || row.harness !== 'Claude Code' || row.setting !== 'high' ||
+          entry.date !== '2026-12-03') fail(at + ' unexpected dated product run');
+      row.date = entry.date;
+      row.setting = 'high · ' + row.date;
+    }
     if (entry.tasks !== undefined && entry.tasks !== TASKS) fail(`${at} ran ${String(entry.tasks)} tasks`);
     if (entry.provider !== undefined) text(entry.provider, `${at} provider`);
     if (entry.run !== undefined) text(entry.run, `${at} run`);
@@ -454,17 +475,66 @@ function flag(value: unknown, at: string): boolean {
   return value;
 }
 
-/** Every published configuration, from all three feeds, checked against the edition catalog. */
+// The prior Sheets release is an independent source. Accept exactly the three documented
+// removals, with all other archived configurations still present in the current feed.
+function bothSheetsReleases(live: unknown, archive: unknown): LeaderboardRow[] {
+  if (!Array.isArray(archive) || archive.length !== MIN_SHEETS) fail('the earlier Google Sheets roster changed');
+  const previous = sheetsRows(archive);
+  if (!Array.isArray(live) || live.length + ARCHIVED_SHEETS.length < MIN_SHEETS) fail('the Google Sheets feed is short');
+  const key = (r: LeaderboardRow) => JSON.stringify([r.model, r.harness, r.setting]);
+  if (new Set(previous.map(key)).size !== previous.length) fail('duplicate archived Google Sheets run');
+  const removed = archive.filter(e => ARCHIVED_SHEETS.includes(e.model) && e.scaffold === 'Claude Code');
+  if (removed.length !== ARCHIVED_SHEETS.length || !ARCHIVED_SHEETS.every(m => removed.some(e => e.model === m)))
+    fail('the three archived Google Sheets runs changed');
+  const combined = sheetsRows([...live, ...removed]);
+  const indexed = new Map(combined.map(r => [key(r), r]));
+  if (indexed.size !== combined.length) fail('Google Sheets configuration published twice');
+  for (const old of previous) {
+    const current = indexed.get(key(old));
+    if (!current || JSON.stringify(current) !== JSON.stringify(old)) fail(old.model + ' changed or lost a Google Sheets run');
+  }
+  for (const row of combined.slice(live.length)) row.source = 'sheetsDecember18';
+  return combined;
+}
+
+function annotateEfforts(products: LeaderboardRow[], sheets: LeaderboardRow[]) {
+  for (const [rows, suffix] of [[products, ''], [sheets, ' · Google Sheets']] as const) {
+    for (const model of NO_MEDIUM) {
+      const affected = rows.filter(r => r.model === model && r.setting === 'medium' + suffix);
+      if (!affected.some(r => r.harness === 'Claude Code')) fail(model + ' missing annotated medium run' + suffix);
+      // A genuine high run can also exist for this model and harness.
+      for (const row of affected) row.setting = 'high (medium requested)' + suffix;
+    }
+  }
+  const revised = [
+    ['HY4', 'Claude Code', 'high'], ['HY4', 'Claude Code', 'high · 2026-12-03'],
+    ['HY4 Flash', 'Claude Code', 'high'], ['Ergo 1.0', 'Claude Code', 'max'],
+    ['Mistral Large 4.0', 'Mistral Vibe', 'high'],
+  ];
+  for (const [model, harness, setting] of revised) {
+    const matches = products.filter(r => r.model === model && r.harness === harness);
+    if (!matches.some(r => r.setting === setting) || matches.some(r => r.setting === 'medium'))
+      fail(model + ' changed the revised Excel effort');
+  }
+}
+
+/** Every published configuration, from the current edition and the named Sheets archive. */
 export async function verifiedRows(
   read: <T>(url: string) => Promise<T> = (url) => fetchJson(url),
 ): Promise<LeaderboardRow[]> {
   readEdition(await read<unknown>(CATALOG));
-  const [baseline, additional, sheets] = await Promise.all([
+  const [baseline, additional, sheets, archive] = await Promise.all([
     read<unknown>(dataUrl(BASELINE_FILE)),
     read<unknown>(dataUrl(ADDITIONAL_FILE)),
     read<unknown>(dataUrl(SHEETS_FILE)),
+    read<unknown>(EARLIER_SHEETS),
   ]);
-  const rows = [...baselineRows(baseline), ...additionalRows(additional), ...sheetsRows(sheets)];
+  const reference = baselineRows(baseline);
+  if (reference.some(r => r.setting === 'medium' && NO_MEDIUM.includes(r.model))) fail('unexpected medium reference run');
+  const products = additionalRows(additional);
+  const google = bothSheetsReleases(sheets, archive);
+  annotateEfforts(products, google);
+  const rows = [...reference, ...products, ...google];
   const seen = new Set<string>();
   for (const r of rows) {
     const id = JSON.stringify([r.model, r.harness, r.setting]);
@@ -480,7 +550,16 @@ const board: Leaderboard & { exactMetrics: readonly string[] } = {
   feed: dataUrl(BASELINE_FILE),
   terms:
     'JSON files that the SpreadsheetBench leaderboard page loads from its GitHub Pages site and offers as its own download. The page states no terms for reading them.',
-  headline: 'Settings with an effort alone use Excel workbooks graded by LibreOffice. Google Sheets runs use the same tasks and the Google Sheets calculation engine.',
+  headline: 'Excel uses LibreOffice. Google Sheets uses its own engine. Some medium requests ran at high effort. Three archived Sheets runs retain their original effort labels.',
+  sources: {
+    sheetsDecember18: {
+      name: 'SpreadsheetBench · Google Sheets archive (December 18, 2026)',
+      // This is the snapshot day. The three runs already have earlier first-seen dates.
+      url: `https://github.com/${REPOSITORY}/blob/${SHEETS_REVISION}/data/${SHEETS_FILE}`,
+      feed: EARLIER_SHEETS,
+      terms: 'The authors published these aggregate results in the public SpreadsheetBench website repository.',
+    },
+  },
   harnesses: 'system',
   reference: [REFERENCE_HARNESS],
   verified: "the leaderboard's own flag on its December 2026 re-evaluation runs",
