@@ -10546,6 +10546,1455 @@
       "note": "The follow-up uses new conversations. A zero control denominator means there were no cases in that condition."
     }
   ],
+  "al-qasida": [
+    {
+      "key": "cohere-four-dialects",
+      "title": "ADI2 on four Arabic dialects",
+      "source": "https://arxiv.org/pdf/2504.00698v2#page=23",
+      "locator": "Command A report, page 23, Table 11, comparison models",
+      "retrieved": "2026-12-13",
+      "condition": "Cohere tested Egyptian, Saudi, Syrian and Moroccan Arabic. The full AL-QASIDA benchmark covers eight dialects.",
+      "note": "Higher ADI2 scores indicate better adherence to the requested dialect. The Command A card reports its two scores separately.",
+      "columns": [
+        {
+          "name": "Monolingual",
+          "definition": "ADI2 score for monolingual prompts.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Crosslingual",
+          "definition": "ADI2 score for crosslingual prompts.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 1.5 Pro",
+          "values": [
+            19.3,
+            26.4
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "values": [
+            15.8,
+            24.7
+          ]
+        },
+        {
+          "label": "Claude 3.7 Sonnet",
+          "values": [
+            8.5,
+            23.1
+          ],
+          "model": "claude-3-7-sonnet"
+        },
+        {
+          "label": "DeepSeek V3",
+          "values": [
+            15.7,
+            15.7
+          ]
+        },
+        {
+          "label": "Llama 3.3 70B Instruct",
+          "values": [
+            15.2,
+            8.3
+          ],
+          "model": "llama-3-3-70b-instruct"
+        },
+        {
+          "label": "Qwen 2.5 72B Instruct Turbo",
+          "values": [
+            9.9,
+            9.6
+          ]
+        },
+        {
+          "label": "Mistral Large 2",
+          "values": [
+            6.9,
+            7.9
+          ]
+        },
+        {
+          "label": "Command R+ Refresh",
+          "values": [
+            1.9,
+            6.1
+          ],
+          "model": "command-r-plus"
+        }
+      ]
+    }
+  ],
+  "cnml-level-problems-deepseek": [
+    {
+      "key": "cnml-comparison",
+      "title": "Mean proof scores by topic",
+      "source": "https://arxiv.org/pdf/2511.22570v1#page=6",
+      "locator": "DeepSeekMath-V2 report, page 6, Figure 1, blue and orange bars",
+      "retrieved": "2026-12-13",
+      "condition": "DeepSeek used its verifier to evaluate proofs on CNML-level problems. Each topic has its own mean score from 0 to 1.",
+      "note": "DeepSeek reports high reasoning effort for GPT-5. The figure gives no Gemini 2.5 Pro version. The DeepSeekMath-V2 card gives the third series.",
+      "columns": [
+        {
+          "name": "Algebra",
+          "definition": "Mean proof score for algebra problems.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Geometry",
+          "definition": "Mean proof score for geometry problems.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Number theory",
+          "definition": "Mean proof score for number theory problems.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Combinatorics",
+          "definition": "Mean proof score for combinatorics problems.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Inequality",
+          "definition": "Mean proof score for inequality problems.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini2.5-Pro",
+          "values": [
+            0.35,
+            0.17,
+            0.32,
+            0.32,
+            0.45
+          ]
+        },
+        {
+          "label": "GPT5-Thinking-High",
+          "values": [
+            0.54,
+            0.15,
+            0.36,
+            0.35,
+            0.38
+          ],
+          "model": "gpt-5",
+          "setting": "High reasoning effort"
+        }
+      ]
+    }
+  ],
+  "deepseek-chinese-creative-writing-eval": [
+    {
+      "key": "creative-writing-fiction",
+      "title": "Fiction · win rates",
+      "source": "https://arxiv.org/html/2606.19348#A2.T13",
+      "locator": "DeepSeek-V4 report, Appendix B, Table 13, Fiction (小说故事)",
+      "retrieved": "2026-12-07",
+      "condition": "DeepSeek compared DeepSeek-V4-Pro with Gemini-3.1-Pro on Chinese creative writing. The report gives separate scores for instruction following and writing quality.",
+      "note": "The report lists 836 prompts. The outcomes on each axis sum to 832. Both printed win rates agree with the outcome counts.",
+      "columns": [
+        {
+          "name": "Instruction following",
+          "definition": "Win rate for following the instructions, including ties in the denominator.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Writing quality",
+          "definition": "Win rate for writing quality, including ties in the denominator.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "DeepSeek-V4-Pro",
+          "values": [
+            60.58,
+            80.77
+          ],
+          "model": "deepseek-v4-pro"
+        },
+        {
+          "label": "Gemini-3.1-Pro",
+          "values": [
+            38.82,
+            18.87
+          ],
+          "model": "gemini-3-1-pro"
+        }
+      ]
+    },
+    {
+      "key": "creative-writing-general-fiction",
+      "title": "General Fiction · win rates",
+      "source": "https://arxiv.org/html/2606.19348#A2.T13",
+      "locator": "DeepSeek-V4 report, Appendix B, Table 13, General Fiction (泛小说故事)",
+      "retrieved": "2026-12-07",
+      "condition": "DeepSeek compared DeepSeek-V4-Pro with Gemini-3.1-Pro on Chinese creative writing. The report gives separate scores for instruction following and writing quality.",
+      "note": "The report lists 662 prompts. The outcomes on each axis sum to 661. Both printed win rates agree with the outcome counts.",
+      "columns": [
+        {
+          "name": "Instruction following",
+          "definition": "Win rate for following the instructions, including ties in the denominator.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Writing quality",
+          "definition": "Win rate for writing quality, including ties in the denominator.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "DeepSeek-V4-Pro",
+          "values": [
+            55.67,
+            70.65
+          ],
+          "model": "deepseek-v4-pro"
+        },
+        {
+          "label": "Gemini-3.1-Pro",
+          "values": [
+            43.87,
+            29.35
+          ],
+          "model": "gemini-3-1-pro"
+        }
+      ]
+    },
+    {
+      "key": "creative-writing-fan-fiction",
+      "title": "Fan Fiction · win rates",
+      "source": "https://arxiv.org/html/2606.19348#A2.T13",
+      "locator": "DeepSeek-V4 report, Appendix B, Table 13, Fan Fiction (同人文)",
+      "retrieved": "2026-12-07",
+      "condition": "DeepSeek compared DeepSeek-V4-Pro with Gemini-3.1-Pro on Chinese creative writing. The report gives separate scores for instruction following and writing quality.",
+      "note": "The report lists 410 prompts. The outcomes on each axis sum to 406. Both printed win rates agree with the outcome counts.",
+      "columns": [
+        {
+          "name": "Instruction following",
+          "definition": "Win rate for following the instructions, including ties in the denominator.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Writing quality",
+          "definition": "Win rate for writing quality, including ties in the denominator.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "DeepSeek-V4-Pro",
+          "values": [
+            62.32,
+            83.25
+          ],
+          "model": "deepseek-v4-pro"
+        },
+        {
+          "label": "Gemini-3.1-Pro",
+          "values": [
+            36.95,
+            16.5
+          ],
+          "model": "gemini-3-1-pro"
+        }
+      ]
+    },
+    {
+      "key": "creative-writing-general-fan-fic",
+      "title": "General Fan Fic. · win rates",
+      "source": "https://arxiv.org/html/2606.19348#A2.T13",
+      "locator": "DeepSeek-V4 report, Appendix B, Table 13, General Fan Fic. (泛同人文)",
+      "retrieved": "2026-12-07",
+      "condition": "DeepSeek compared DeepSeek-V4-Pro with Gemini-3.1-Pro on Chinese creative writing. The report gives separate scores for instruction following and writing quality.",
+      "note": "Both percentages use the published win, loss and tie counts for this category.",
+      "columns": [
+        {
+          "name": "Instruction following",
+          "definition": "Win rate for following the instructions, including ties in the denominator.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Writing quality",
+          "definition": "Win rate for writing quality, including ties in the denominator.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "DeepSeek-V4-Pro",
+          "values": [
+            54.95,
+            79.7
+          ],
+          "model": "deepseek-v4-pro"
+        },
+        {
+          "label": "Gemini-3.1-Pro",
+          "values": [
+            44.55,
+            19.8
+          ],
+          "model": "gemini-3-1-pro"
+        }
+      ]
+    },
+    {
+      "key": "creative-writing-narrative",
+      "title": "Narrative · win rates",
+      "source": "https://arxiv.org/html/2606.19348#A2.T13",
+      "locator": "DeepSeek-V4 report, Appendix B, Table 13, Narrative (记叙文)",
+      "retrieved": "2026-12-07",
+      "condition": "DeepSeek compared DeepSeek-V4-Pro with Gemini-3.1-Pro on Chinese creative writing. The report gives separate scores for instruction following and writing quality.",
+      "note": "Both percentages use the published win, loss and tie counts for this category.",
+      "columns": [
+        {
+          "name": "Instruction following",
+          "definition": "Win rate for following the instructions, including ties in the denominator.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Writing quality",
+          "definition": "Win rate for writing quality, including ties in the denominator.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "DeepSeek-V4-Pro",
+          "values": [
+            67.25,
+            82.46
+          ],
+          "model": "deepseek-v4-pro"
+        },
+        {
+          "label": "Gemini-3.1-Pro",
+          "values": [
+            31.58,
+            17.54
+          ],
+          "model": "gemini-3-1-pro"
+        }
+      ]
+    },
+    {
+      "key": "creative-writing-general-prose",
+      "title": "General Prose · win rates",
+      "source": "https://arxiv.org/html/2606.19348#A2.T13",
+      "locator": "DeepSeek-V4 report, Appendix B, Table 13, General Prose (泛散文)",
+      "retrieved": "2026-12-07",
+      "condition": "DeepSeek compared DeepSeek-V4-Pro with Gemini-3.1-Pro on Chinese creative writing. The report gives separate scores for instruction following and writing quality.",
+      "note": "Both percentages use the published win, loss and tie counts for this category.",
+      "columns": [
+        {
+          "name": "Instruction following",
+          "definition": "Win rate for following the instructions, including ties in the denominator.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Writing quality",
+          "definition": "Win rate for writing quality, including ties in the denominator.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "DeepSeek-V4-Pro",
+          "values": [
+            66.94,
+            70.97
+          ],
+          "model": "deepseek-v4-pro"
+        },
+        {
+          "label": "Gemini-3.1-Pro",
+          "values": [
+            32.26,
+            29.03
+          ],
+          "model": "gemini-3-1-pro"
+        }
+      ]
+    },
+    {
+      "key": "creative-writing-prose",
+      "title": "Prose · win rates",
+      "source": "https://arxiv.org/html/2606.19348#A2.T13",
+      "locator": "DeepSeek-V4 report, Appendix B, Table 13, Prose (散文)",
+      "retrieved": "2026-12-07",
+      "condition": "DeepSeek compared DeepSeek-V4-Pro with Gemini-3.1-Pro on Chinese creative writing. The report gives separate scores for instruction following and writing quality.",
+      "note": "Both percentages use the published win, loss and tie counts for this category.",
+      "columns": [
+        {
+          "name": "Instruction following",
+          "definition": "Win rate for following the instructions, including ties in the denominator.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Writing quality",
+          "definition": "Win rate for writing quality, including ties in the denominator.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "DeepSeek-V4-Pro",
+          "values": [
+            66.07,
+            82.14
+          ],
+          "model": "deepseek-v4-pro"
+        },
+        {
+          "label": "Gemini-3.1-Pro",
+          "values": [
+            33.93,
+            17.86
+          ],
+          "model": "gemini-3-1-pro"
+        }
+      ]
+    },
+    {
+      "key": "creative-writing-writing-style",
+      "title": "Writing Style · win rates",
+      "source": "https://arxiv.org/html/2606.19348#A2.T13",
+      "locator": "DeepSeek-V4 report, Appendix B, Table 13, Writing Style (文笔)",
+      "retrieved": "2026-12-07",
+      "condition": "DeepSeek compared DeepSeek-V4-Pro with Gemini-3.1-Pro on Chinese creative writing. The report gives separate scores for instruction following and writing quality.",
+      "note": "Both percentages use the published win, loss and tie counts for this category.",
+      "columns": [
+        {
+          "name": "Instruction following",
+          "definition": "Win rate for following the instructions, including ties in the denominator.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Writing quality",
+          "definition": "Win rate for writing quality, including ties in the denominator.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "DeepSeek-V4-Pro",
+          "values": [
+            72.32,
+            76.79
+          ],
+          "model": "deepseek-v4-pro"
+        },
+        {
+          "label": "Gemini-3.1-Pro",
+          "values": [
+            27.68,
+            23.21
+          ],
+          "model": "gemini-3-1-pro"
+        }
+      ]
+    },
+    {
+      "key": "creative-writing-classical-poetry",
+      "title": "Classical Poetry · win rates",
+      "source": "https://arxiv.org/html/2606.19348#A2.T13",
+      "locator": "DeepSeek-V4 report, Appendix B, Table 13, Classical Poetry (古诗文)",
+      "retrieved": "2026-12-07",
+      "condition": "DeepSeek compared DeepSeek-V4-Pro with Gemini-3.1-Pro on Chinese creative writing. The report gives separate scores for instruction following and writing quality.",
+      "note": "Both percentages use the published win, loss and tie counts for this category.",
+      "columns": [
+        {
+          "name": "Instruction following",
+          "definition": "Win rate for following the instructions, including ties in the denominator.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Writing quality",
+          "definition": "Win rate for writing quality, including ties in the denominator.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "DeepSeek-V4-Pro",
+          "values": [
+            50.0,
+            81.25
+          ],
+          "model": "deepseek-v4-pro"
+        },
+        {
+          "label": "Gemini-3.1-Pro",
+          "values": [
+            50.0,
+            18.75
+          ],
+          "model": "gemini-3-1-pro"
+        }
+      ]
+    },
+    {
+      "key": "creative-writing-modern-poetry",
+      "title": "Modern Poetry · win rates",
+      "source": "https://arxiv.org/html/2606.19348#A2.T13",
+      "locator": "DeepSeek-V4 report, Appendix B, Table 13, Modern Poetry (现代诗)",
+      "retrieved": "2026-12-07",
+      "condition": "DeepSeek compared DeepSeek-V4-Pro with Gemini-3.1-Pro on Chinese creative writing. The report gives separate scores for instruction following and writing quality.",
+      "note": "Both percentages use the published win, loss and tie counts for this category.",
+      "columns": [
+        {
+          "name": "Instruction following",
+          "definition": "Win rate for following the instructions, including ties in the denominator.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Writing quality",
+          "definition": "Win rate for writing quality, including ties in the denominator.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "DeepSeek-V4-Pro",
+          "values": [
+            53.49,
+            74.42
+          ],
+          "model": "deepseek-v4-pro"
+        },
+        {
+          "label": "Gemini-3.1-Pro",
+          "values": [
+            46.51,
+            25.58
+          ],
+          "model": "gemini-3-1-pro"
+        }
+      ]
+    },
+    {
+      "key": "creative-writing-lyrics",
+      "title": "Lyrics · win rates",
+      "source": "https://arxiv.org/html/2606.19348#A2.T13",
+      "locator": "DeepSeek-V4 report, Appendix B, Table 13, Lyrics (歌词)",
+      "retrieved": "2026-12-07",
+      "condition": "DeepSeek compared DeepSeek-V4-Pro with Gemini-3.1-Pro on Chinese creative writing. The report gives separate scores for instruction following and writing quality.",
+      "note": "Both percentages use the published win, loss and tie counts for this category.",
+      "columns": [
+        {
+          "name": "Instruction following",
+          "definition": "Win rate for following the instructions, including ties in the denominator.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Writing quality",
+          "definition": "Win rate for writing quality, including ties in the denominator.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "DeepSeek-V4-Pro",
+          "values": [
+            26.67,
+            53.33
+          ],
+          "model": "deepseek-v4-pro"
+        },
+        {
+          "label": "Gemini-3.1-Pro",
+          "values": [
+            73.33,
+            46.67
+          ],
+          "model": "gemini-3-1-pro"
+        }
+      ]
+    },
+    {
+      "key": "creative-writing-literary-appreciation",
+      "title": "Literary Appreciation · win rates",
+      "source": "https://arxiv.org/html/2606.19348#A2.T13",
+      "locator": "DeepSeek-V4 report, Appendix B, Table 13, Literary Appreciation (赏析)",
+      "retrieved": "2026-12-07",
+      "condition": "DeepSeek compared DeepSeek-V4-Pro with Gemini-3.1-Pro on Chinese creative writing. The report gives separate scores for instruction following and writing quality.",
+      "note": "Both percentages use the published win, loss and tie counts for this category.",
+      "columns": [
+        {
+          "name": "Instruction following",
+          "definition": "Win rate for following the instructions, including ties in the denominator.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Writing quality",
+          "definition": "Win rate for writing quality, including ties in the denominator.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "DeepSeek-V4-Pro",
+          "values": [
+            74.07,
+            66.67
+          ],
+          "model": "deepseek-v4-pro"
+        },
+        {
+          "label": "Gemini-3.1-Pro",
+          "values": [
+            25.93,
+            33.33
+          ],
+          "model": "gemini-3-1-pro"
+        }
+      ]
+    },
+    {
+      "key": "creative-writing-general-argument",
+      "title": "General Argument. · win rates",
+      "source": "https://arxiv.org/html/2606.19348#A2.T13",
+      "locator": "DeepSeek-V4 report, Appendix B, Table 13, General Argument. (泛议论文)",
+      "retrieved": "2026-12-07",
+      "condition": "DeepSeek compared DeepSeek-V4-Pro with Gemini-3.1-Pro on Chinese creative writing. The report gives separate scores for instruction following and writing quality.",
+      "note": "Both percentages use the published win, loss and tie counts for this category.",
+      "columns": [
+        {
+          "name": "Instruction following",
+          "definition": "Win rate for following the instructions, including ties in the denominator.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Writing quality",
+          "definition": "Win rate for writing quality, including ties in the denominator.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "DeepSeek-V4-Pro",
+          "values": [
+            62.5,
+            70.83
+          ],
+          "model": "deepseek-v4-pro"
+        },
+        {
+          "label": "Gemini-3.1-Pro",
+          "values": [
+            37.5,
+            29.17
+          ],
+          "model": "gemini-3-1-pro"
+        }
+      ]
+    },
+    {
+      "key": "creative-writing-general-narrative",
+      "title": "General Narrative · win rates",
+      "source": "https://arxiv.org/html/2606.19348#A2.T13",
+      "locator": "DeepSeek-V4 report, Appendix B, Table 13, General Narrative (泛记叙文)",
+      "retrieved": "2026-12-07",
+      "condition": "DeepSeek compared DeepSeek-V4-Pro with Gemini-3.1-Pro on Chinese creative writing. The report gives separate scores for instruction following and writing quality.",
+      "note": "Both percentages use the published win, loss and tie counts for this category.",
+      "columns": [
+        {
+          "name": "Instruction following",
+          "definition": "Win rate for following the instructions, including ties in the denominator.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Writing quality",
+          "definition": "Win rate for writing quality, including ties in the denominator.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "DeepSeek-V4-Pro",
+          "values": [
+            47.83,
+            65.22
+          ],
+          "model": "deepseek-v4-pro"
+        },
+        {
+          "label": "Gemini-3.1-Pro",
+          "values": [
+            52.17,
+            34.78
+          ],
+          "model": "gemini-3-1-pro"
+        }
+      ]
+    },
+    {
+      "key": "creative-writing-general-classical",
+      "title": "General Classical · win rates",
+      "source": "https://arxiv.org/html/2606.19348#A2.T13",
+      "locator": "DeepSeek-V4 report, Appendix B, Table 13, General Classical (泛古文诗歌)",
+      "retrieved": "2026-12-07",
+      "condition": "DeepSeek compared DeepSeek-V4-Pro with Gemini-3.1-Pro on Chinese creative writing. The report gives separate scores for instruction following and writing quality.",
+      "note": "Both percentages use the published win, loss and tie counts for this category.",
+      "columns": [
+        {
+          "name": "Instruction following",
+          "definition": "Win rate for following the instructions, including ties in the denominator.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Writing quality",
+          "definition": "Win rate for writing quality, including ties in the denominator.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "DeepSeek-V4-Pro",
+          "values": [
+            55.56,
+            55.56
+          ],
+          "model": "deepseek-v4-pro"
+        },
+        {
+          "label": "Gemini-3.1-Pro",
+          "values": [
+            44.44,
+            44.44
+          ],
+          "model": "gemini-3-1-pro"
+        }
+      ]
+    },
+    {
+      "key": "creative-writing-creative-writing",
+      "title": "Creative Writing · win rates",
+      "source": "https://arxiv.org/html/2606.19348#A2.T13",
+      "locator": "DeepSeek-V4 report, Appendix B, Table 13, Creative Writing (创意写作)",
+      "retrieved": "2026-12-07",
+      "condition": "DeepSeek compared DeepSeek-V4-Pro with Gemini-3.1-Pro on Chinese creative writing. The report gives separate scores for instruction following and writing quality.",
+      "note": "Both percentages use the published win, loss and tie counts for this category.",
+      "columns": [
+        {
+          "name": "Instruction following",
+          "definition": "Win rate for following the instructions, including ties in the denominator.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Writing quality",
+          "definition": "Win rate for writing quality, including ties in the denominator.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "DeepSeek-V4-Pro",
+          "values": [
+            33.33,
+            66.67
+          ],
+          "model": "deepseek-v4-pro"
+        },
+        {
+          "label": "Gemini-3.1-Pro",
+          "values": [
+            66.67,
+            33.33
+          ],
+          "model": "gemini-3-1-pro"
+        }
+      ]
+    },
+    {
+      "key": "creative-writing-argumentative",
+      "title": "Argumentative · win rates",
+      "source": "https://arxiv.org/html/2606.19348#A2.T13",
+      "locator": "DeepSeek-V4 report, Appendix B, Table 13, Argumentative (议论文)",
+      "retrieved": "2026-12-07",
+      "condition": "DeepSeek compared DeepSeek-V4-Pro with Gemini-3.1-Pro on Chinese creative writing. The report gives separate scores for instruction following and writing quality.",
+      "note": "Both percentages use the published win, loss and tie counts for this category.",
+      "columns": [
+        {
+          "name": "Instruction following",
+          "definition": "Win rate for following the instructions, including ties in the denominator.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Writing quality",
+          "definition": "Win rate for writing quality, including ties in the denominator.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "DeepSeek-V4-Pro",
+          "values": [
+            100.0,
+            100.0
+          ],
+          "model": "deepseek-v4-pro"
+        },
+        {
+          "label": "Gemini-3.1-Pro",
+          "values": [
+            0.0,
+            0.0
+          ],
+          "model": "gemini-3-1-pro"
+        }
+      ]
+    },
+    {
+      "key": "creative-writing-general-mod-poetry",
+      "title": "General Mod. Poetry · win rates",
+      "source": "https://arxiv.org/html/2606.19348#A2.T13",
+      "locator": "DeepSeek-V4 report, Appendix B, Table 13, General Mod. Poetry (泛现代诗)",
+      "retrieved": "2026-12-07",
+      "condition": "DeepSeek compared DeepSeek-V4-Pro with Gemini-3.1-Pro on Chinese creative writing. The report gives separate scores for instruction following and writing quality.",
+      "note": "Both percentages use the published win, loss and tie counts for this category.",
+      "columns": [
+        {
+          "name": "Instruction following",
+          "definition": "Win rate for following the instructions, including ties in the denominator.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Writing quality",
+          "definition": "Win rate for writing quality, including ties in the denominator.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "DeepSeek-V4-Pro",
+          "values": [
+            50.0,
+            100.0
+          ],
+          "model": "deepseek-v4-pro"
+        },
+        {
+          "label": "Gemini-3.1-Pro",
+          "values": [
+            50.0,
+            0.0
+          ],
+          "model": "gemini-3-1-pro"
+        }
+      ]
+    },
+    {
+      "key": "creative-writing-total",
+      "title": "All categories · win rates",
+      "source": "https://arxiv.org/html/2606.19348#A2.T13",
+      "locator": "DeepSeek-V4 report, Appendix B, Table 13, Total (总计)",
+      "retrieved": "2026-12-07",
+      "condition": "DeepSeek compared DeepSeek-V4-Pro with Gemini-3.1-Pro on Chinese creative writing. The report gives separate scores for instruction following and writing quality.",
+      "note": "The report gives both totals directly. The DeepSeek-V4-Pro card already contains its two win rates.",
+      "columns": [
+        {
+          "name": "Instruction following",
+          "definition": "Win rate for following the instructions, including ties in the denominator.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Writing quality",
+          "definition": "Win rate for writing quality, including ties in the denominator.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini-3.1-Pro",
+          "values": [
+            39.44,
+            22.35
+          ],
+          "model": "gemini-3-1-pro"
+        }
+      ]
+    },
+    {
+      "key": "creative-writing-counts",
+      "title": "Published outcomes by category",
+      "source": "https://arxiv.org/html/2606.19348#A2.T13",
+      "locator": "DeepSeek-V4 report, Appendix B, Table 13, outcome counts and tie percentages",
+      "retrieved": "2026-12-07",
+      "condition": "DeepSeek compared DeepSeek-V4-Pro with Gemini-3.1-Pro on Chinese creative writing. Each axis has its own win counts and ties.",
+      "note": "The published category sizes total 2,846. The outcomes total 2,837 on each axis. The discrepancy affects Fiction, General Fiction and Fan Fiction.",
+      "columns": [
+        {
+          "name": "Instructions · DeepSeek wins",
+          "definition": "Number of DeepSeek-V4-Pro wins for instructions.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Instructions · Gemini wins",
+          "definition": "Number of Gemini-3.1-Pro wins for instructions.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Instructions · Ties",
+          "definition": "Number of tied judgments for instructions.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Instructions · Tie rate",
+          "definition": "Share of tied judgments for instructions.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Quality · DeepSeek wins",
+          "definition": "Number of DeepSeek-V4-Pro wins for quality.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Quality · Gemini wins",
+          "definition": "Number of Gemini-3.1-Pro wins for quality.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Quality · Ties",
+          "definition": "Number of tied judgments for quality.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Quality · Tie rate",
+          "definition": "Share of tied judgments for quality.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Fiction",
+          "values": [
+            504,
+            323,
+            5,
+            0.6,
+            672,
+            157,
+            3,
+            0.36
+          ]
+        },
+        {
+          "label": "General Fiction",
+          "values": [
+            368,
+            290,
+            3,
+            0.45,
+            467,
+            194,
+            0,
+            0.0
+          ]
+        },
+        {
+          "label": "Fan Fiction",
+          "values": [
+            253,
+            150,
+            3,
+            0.74,
+            338,
+            67,
+            1,
+            0.25
+          ]
+        },
+        {
+          "label": "General Fan Fic.",
+          "values": [
+            111,
+            90,
+            1,
+            0.5,
+            161,
+            40,
+            1,
+            0.5
+          ]
+        },
+        {
+          "label": "Narrative",
+          "values": [
+            115,
+            54,
+            2,
+            1.17,
+            141,
+            30,
+            0,
+            0.0
+          ]
+        },
+        {
+          "label": "General Prose",
+          "values": [
+            83,
+            40,
+            1,
+            0.81,
+            88,
+            36,
+            0,
+            0.0
+          ]
+        },
+        {
+          "label": "Prose",
+          "values": [
+            74,
+            38,
+            0,
+            0.0,
+            92,
+            20,
+            0,
+            0.0
+          ]
+        },
+        {
+          "label": "Writing Style",
+          "values": [
+            81,
+            31,
+            0,
+            0.0,
+            86,
+            26,
+            0,
+            0.0
+          ]
+        },
+        {
+          "label": "Classical Poetry",
+          "values": [
+            24,
+            24,
+            0,
+            0.0,
+            39,
+            9,
+            0,
+            0.0
+          ]
+        },
+        {
+          "label": "Modern Poetry",
+          "values": [
+            23,
+            20,
+            0,
+            0.0,
+            32,
+            11,
+            0,
+            0.0
+          ]
+        },
+        {
+          "label": "Lyrics",
+          "values": [
+            8,
+            22,
+            0,
+            0.0,
+            16,
+            14,
+            0,
+            0.0
+          ]
+        },
+        {
+          "label": "Literary Appreciation",
+          "values": [
+            20,
+            7,
+            0,
+            0.0,
+            18,
+            9,
+            0,
+            0.0
+          ]
+        },
+        {
+          "label": "General Argument.",
+          "values": [
+            15,
+            9,
+            0,
+            0.0,
+            17,
+            7,
+            0,
+            0.0
+          ]
+        },
+        {
+          "label": "General Narrative",
+          "values": [
+            11,
+            12,
+            0,
+            0.0,
+            15,
+            8,
+            0,
+            0.0
+          ]
+        },
+        {
+          "label": "General Classical",
+          "values": [
+            5,
+            4,
+            0,
+            0.0,
+            5,
+            4,
+            0,
+            0.0
+          ]
+        },
+        {
+          "label": "Creative Writing",
+          "values": [
+            2,
+            4,
+            0,
+            0.0,
+            4,
+            2,
+            0,
+            0.0
+          ]
+        },
+        {
+          "label": "Argumentative",
+          "values": [
+            5,
+            0,
+            0,
+            0.0,
+            5,
+            0,
+            0,
+            0.0
+          ]
+        },
+        {
+          "label": "General Mod. Poetry",
+          "values": [
+            1,
+            1,
+            0,
+            0.0,
+            2,
+            0,
+            0,
+            0.0
+          ]
+        },
+        {
+          "label": "All categories",
+          "values": [
+            1703,
+            1119,
+            15,
+            0.53,
+            2198,
+            634,
+            5,
+            0.18
+          ]
+        }
+      ]
+    }
+  ],
+  "kimi-chinese-open-ended-eval-moonshot": [
+    {
+      "key": "kimi-rival-outcomes",
+      "title": "Chinese open-ended comparisons",
+      "source": "https://arxiv.org/pdf/2507.20534#page=29",
+      "locator": "Kimi K2 report, page 29, Figure 11, loss and tie labels",
+      "retrieved": "2026-12-13",
+      "condition": "Moonshot AI compared Kimi-K2-Instruct with each rival on held-out Chinese user queries.",
+      "note": "Each result applies to one pairing. The model card gives the corresponding win rates.",
+      "columns": [
+        {
+          "name": "Loss rate",
+          "definition": "Share of comparisons that Kimi-K2-Instruct lost against the named rival.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Tie rate",
+          "definition": "Share of comparisons that ended in a tie.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Kimi-K2-Instruct",
+          "values": [
+            16.9,
+            23.5
+          ],
+          "model": "kimi-k2-jul-2025",
+          "setting": "Against DeepSeek-V3-0324"
+        },
+        {
+          "label": "Kimi-K2-Instruct",
+          "values": [
+            16.6,
+            18.8
+          ],
+          "model": "kimi-k2-jul-2025",
+          "setting": "Against Claude-Sonnet-4"
+        },
+        {
+          "label": "Kimi-K2-Instruct",
+          "values": [
+            17.0,
+            17.6
+          ],
+          "model": "kimi-k2-jul-2025",
+          "setting": "Against ChatGPT-4o-latest"
+        }
+      ]
+    }
+  ],
+  "llama-human-evaluation-meta": [
+    {
+      "key": "llama-3-human-losses",
+      "title": "Llama 3 405B loss rates by capability",
+      "source": "https://arxiv.org/pdf/2407.21783v3#page=41",
+      "locator": "The Llama 3 Herd of Models, page 41, Figure 17, light blue bars",
+      "retrieved": "2026-12-13",
+      "condition": "Human raters compared Llama 3 405B with three rivals. Each row gives the loss rates against one rival.",
+      "note": "Meta calls Llama 3.1 405B “Llama 3 405B” in the report. Figure 17 omits ties. The model card gives the corresponding win rates.",
+      "columns": [
+        {
+          "name": "English",
+          "definition": "Published loss rate for English against the named rival.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Reasoning",
+          "definition": "Published loss rate for Reasoning against the named rival.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Coding",
+          "definition": "Published loss rate for Coding against the named rival.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Multilingual",
+          "definition": "Published loss rate for Multilingual against the named rival.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Multiturn English",
+          "definition": "Published loss rate for Multiturn English against the named rival.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Multiturn reasoning",
+          "definition": "Published loss rate for Multiturn reasoning against the named rival.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Multiturn coding",
+          "definition": "Published loss rate for Multiturn coding against the named rival.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Llama 3 405B",
+          "values": [
+            23.6,
+            26.0,
+            24.2,
+            31.1,
+            15.8,
+            18.0,
+            21.0
+          ],
+          "model": "llama-3-1-405b",
+          "setting": "Against GPT-4 (0125)"
+        },
+        {
+          "label": "Llama 3 405B",
+          "values": [
+            24.8,
+            30.1,
+            28.0,
+            34.7,
+            23.6,
+            27.4,
+            38.2
+          ],
+          "model": "llama-3-1-405b",
+          "setting": "Against GPT-4o"
+        },
+        {
+          "label": "Llama 3 405B",
+          "values": [
+            20.5,
+            26.4,
+            28.5,
+            24.3,
+            16.0,
+            27.4,
+            30.8
+          ],
+          "model": "llama-3-1-405b",
+          "setting": "Against Claude 3.5 Sonnet"
+        }
+      ]
+    }
+  ],
   "hakembench": [
     {
       "key": "human-subsets",
