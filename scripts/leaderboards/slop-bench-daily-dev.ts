@@ -41,24 +41,36 @@ function setupName(label: string) {
 
 type Entry = { model: string; harness: string; setup: string; mean: number; rank?: number; cost?: number; claims?: number };
 
-export function slopRows(text: string, prod: string, baselines: string) {
-  requireBoard(text.includes("averages over each setup's 25 pages") && text.includes('All four ran at medium effort') &&
+export function slopRows(text: string, prod: string, baselines: string, opus56: string) {
+  requireBoard(text.includes("averages over each setup's 25 pages") && text.includes('All five ran at medium effort') &&
     text.includes('Every setup built every page 5 times') && text.includes('cost is our estimate from those tokens') &&
     text.includes('Claude Code reports what each page would cost at API prices') &&
-    text.includes('Claude Code ran Opus 5.5 and Fable 5.2') && text.includes('Codex ran GPT-6.2 Sol and GPT-6.3 Astra'), 'Slop Bench mean or model scope');
-  const matrix = mdBoard(text, ['Setup','Opus 5.5 score','GPT-6.2 Sol score','Cost for 25 pages (Opus / Sol)','Made-up claims (Opus / Sol)']);
+    text.includes('Claude Code ran Opus 5.5, Opus 5.6 and Fable 5.2') && text.includes('Codex ran GPT-6.2 Sol and GPT-6.3 Astra') &&
+    text.includes('Opus 5.6 ran later (Dec 22, 2026)') &&
+    text.includes('2.1.354; Opus 5.5 ran on 2.1.337') && text.includes('500 pages, Opus 5.6 across all 20 setups'),
+    'Slop Bench mean, run date or model scope');
+  const matrix = mdBoard(text, ['Setup','Opus 5.5 score','Opus 5.6 score','GPT-6.2 Sol score',
+    'Cost for 25 pages (Opus 5.5 / Opus 5.6 / Sol)','Made-up claims (Opus 5.5 / Opus 5.6 / Sol)']);
   const short = mdBoard(text, ['Your AI','Best result','Then','Nothing installed']);
-  requireBoard(short.length === 4 && matrix.length >= 20, 'Slop Bench coverage');
+  requireBoard(short.length === 5 && matrix.length === 20, 'Slop Bench coverage');
   const primary: Entry[] = [];
+  const later: Entry[] = [];
   const extra: Entry[] = [];
-  for (const [label, opus, sol, costs, claims] of matrix) {
+  // The README groups scores by setup. The CSV ranks belong to three independent batches.
+  const columns = [
+    { model: 'Opus 5.5', harness: 'Claude Code', batch: primary },
+    { model: 'Opus 5.6', harness: 'Claude Code', batch: later },
+    { model: 'GPT-6.2 Sol', harness: 'Codex', batch: primary },
+  ];
+  for (const [label, opus, newer, sol, costs, claims] of matrix) {
     const amounts = costs.split(' / '), rates = claims.split(' / ');
-    requireBoard(amounts.length === 2 && rates.length === 2, 'pair of costs and claim shares');
-    for (const [i,result] of [opus,sol].entries()) {
+    requireBoard(amounts.length === 3 && rates.length === 3, 'three costs and claim shares');
+    for (const [i,result] of [opus,newer,sol].entries()) {
+      const { model, harness, batch } = columns[i];
       const match = result.match(/^([\d.]+) \(#(\d+)\)$/);
-      requireBoard(match && amounts[i].startsWith('$'), 'mean, rank or price');
-      primary.push({
-        model: i === 0 ? 'Opus 5.5' : 'GPT-6.2 Sol', harness: i === 0 ? 'Claude Code' : 'Codex', setup: setupName(label),
+      requireBoard(match && /^\$\d+$/.test(amounts[i]), 'mean, rank or price');
+      batch.push({
+        model, harness, setup: setupName(label),
         mean: value(match[1]), rank: count(match[2],matrix.length), cost: value(amounts[i].slice(1),0,Infinity), claims: percent(rates[i]),
       });
     }
@@ -69,32 +81,41 @@ export function slopRows(text: string, prod: string, baselines: string) {
     const [harness, model] = name.split(', ');
     const [,best,second,none] = refs[0];
     const prompt = [best,second].filter(x => x.startsWith('One-line prompt, '));
-    requireBoard(prompt.length === 1, 'one-line prompt result');
+    requireBoard(prompt.length === 1 && (!second || best === 'Nothing installed, ' + none), 'one-line prompt result');
     extra.push({ model,harness,setup:'No skill',mean:value(none) },
-      { model,harness,setup:'One-line prompt',mean:value(prompt[0].split(', ')[1]) });
+      { model,harness,setup:'One-line prompt',mean:value(prompt[0].slice('One-line prompt, '.length)) });
   }
-  for (const name of ['Claude Code, Opus 5.5','Codex, GPT-6.2 Sol']) {
-    const [harness,model] = name.split(', ');
-    const group = primary.filter(r => r.harness === harness);
-    const checks = short.filter(r => r[0] === name);
+  for (const { model, harness, batch } of columns) {
+    const group = batch.filter(r => r.model === model);
+    const checks = short.filter(r => r[0] === harness + ', ' + model);
     group.sort((a,b) => a.rank! - b.rank!);
     requireBoard(group.every((r,i) => r.cost! > 0 && r.rank === i + 1 && (!i || group[i - 1].mean <= r.mean)),
       'mean ordering or cost');
     requireBoard(group.length === matrix.length && checks.length === 1 &&
       group.find(r => r.setup === 'No skill')?.mean === value(checks[0][3]) &&
-      new Set(group.map(r => r.rank)).size === group.length && group.every(r => r.rank && r.model === model), 'mean rankings or baseline');
+      group[0].mean === value(checks[0][1].split(', ').at(-1)) && group[1].mean === value(checks[0][2].split(', ').at(-1)),
+      'mean rankings or baseline');
   }
   const rows: LeaderboardRow[] = [];
-  for (const [file, group] of [[prod,primary], [baselines,extra]] as const) {
+  const setupIds = new Map<string,string>();
+  for (const [file, group] of [[prod,primary], [baselines,extra], [opus56,later]] as const) {
     const summaries = csvBoard(file,header);
     requireBoard(summaries.length === group.length && new Set(summaries.map(r=>r.entrant)).size === group.length, 'Slop Bench report coverage');
-    requireBoard(summaries.every((r,i) => count(r.rank) === i+1), 'report rank');
+    requireBoard(summaries.every((r,i) => count(r.rank) === i+1 &&
+      (!i || value(summaries[i-1].slopcop_median) <= value(r.slopcop_median))), 'report rank');
     const reports = new Map<string,Record<string,string>>();
     for (const r of summaries) {
       const harness = r.agent === 'claude-code' ? 'Claude Code' : 'Codex';
+      // opus56-1 contains Claude Code only. It omits the suffix and has no cross-agent comparison.
       const suffix = ' (' + harness + ')';
-      requireBoard(['claude-code','codex'].includes(r.agent) && r.name.endsWith(suffix) && r.entrant === r.agent+'__'+r.setup && r.pages === '25', 'Slop Bench report identity');
-      reports.set(harness + '/' + setupName(r.name.slice(0,-suffix.length)),r);
+      requireBoard(['claude-code','codex'].includes(r.agent) && r.entrant === r.agent+'__'+r.setup && r.pages === '25' &&
+        (group === later ? r.agent === 'claude-code' && !r.vs_other_agent : r.name.endsWith(suffix)),
+        'Slop Bench report identity');
+      const setup = setupName(group === later ? r.name : r.name.slice(0,-suffix.length));
+      if (!setupIds.has(setup)) setupIds.set(setup, r.setup);
+      const key = harness + '/' + setup;
+      requireBoard(r.setup && setupIds.get(setup) === r.setup && !reports.has(key), 'Slop Bench setup mismatch');
+      reports.set(key,r);
     }
     for (const entry of group) {
       const { model, harness, setup, mean } = entry;
@@ -105,7 +126,8 @@ export function slopRows(text: string, prod: string, baselines: string) {
       const metrics: Record<string, number> = {};
       for (const k of Object.keys(stats)) {
         if (['meanRank','tieWithAbove'].includes(k)) continue;
-        if (!report[k] && ['skill_versions','vs_no_skill','cost_median'].includes(k)) continue;
+        if (group === later && k === 'vs_other_agent') continue;
+        if (!report[k] && (k === 'skill_versions' || k === 'cost_median' || (k === 'vs_no_skill' && setup === 'No skill'))) continue;
         metrics[k] = value(report[k], 0, stats[k].unit === '%' ? 100 : Infinity);
       }
       requireBoard(metrics.minutes_median > 0 && metrics.tokens_median > 0 &&
@@ -116,7 +138,7 @@ export function slopRows(text: string, prod: string, baselines: string) {
       metrics.tieWithAbove = Number(report.tie_with_above === 'true');
       if (entry.rank) metrics.meanRank = entry.rank;
       if (entry.claims !== undefined) requireBoard(entry.claims === metrics.invented_pct, 'claims summary');
-      // The README rounds API-equivalent prices to dollars. The two reports give cents for Claude Code only.
+      // The README rounds to dollars. Only the Claude Code reports give precise API-equivalent costs.
       let cost = entry.cost;
       if (harness === 'Claude Code') {
         const detailed = value(report.cost_total,0,Infinity);
@@ -124,20 +146,27 @@ export function slopRows(text: string, prod: string, baselines: string) {
         cost = detailed;
       } else requireBoard(!report.cost_total && !report.cost_median, 'new Codex price evidence');
       rows.push({ model, harness, setting: setup + ' · medium effort', score: mean, trials: 5, metrics,
+        ...(group === later ? { date: '2026-12-22' } : {}),
         ...(cost !== undefined ? { cost, preserveCostPrecision: true } : {}), preserveScorePrecision: true });
     }
     requireBoard(!reports.size, 'unmatched Slop Bench report');
   }
-  return unique(rows,44);
+  requireBoard(setupIds.size === matrix.length && new Set(setupIds.values()).size === matrix.length, 'Slop Bench setup coverage');
+  return unique(rows,64);
 }
 
 export default {
   benchmark: 'slop-bench-daily-dev', url: 'https://github.com/dailydotdev/slop-bench', feed,
   terms: 'Slop Bench by daily.dev publishes these results under CC BY 4.0 at https://github.com/dailydotdev/slop-bench.',
-  headline: 'Lower mean scores indicate fewer patterns across 25 pages. Costs use API prices and include estimates. The confidence intervals apply to medians.',
-  aliases: { 'Opus 5.5': 'claude-opus-5-5', 'Fable 5.2': 'claude-fable-5-2' },
+  headline: 'Lower mean scores indicate fewer patterns across 25 pages. Claude Code costs use API prices. GPT-6.2 Sol costs are estimates. The confidence intervals apply to medians.',
+  aliases: { 'Opus 5.5': 'claude-opus-5-5', 'Opus 5.6': 'claude-opus-5-6', 'Fable 5.2': 'claude-fable-5-2' },
   harnesses: 'system', costPer: 'run', stats, exactMetrics: Object.keys(stats),
   async fetch() {
-    return slopRows(await fetchText(feed), await fetchText(root + 'reports/prod-1/setups.csv'), await fetchText(root + 'reports/models-1/setups.csv'));
+    return slopRows(
+      await fetchText(feed),
+      await fetchText(root + 'reports/prod-1/setups.csv'),
+      await fetchText(root + 'reports/models-1/setups.csv'),
+      await fetchText(root + 'reports/opus56-1/setups.csv'),
+    );
   },
 } satisfies Leaderboard;

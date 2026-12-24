@@ -74,7 +74,7 @@ test('truncated and wrong-scope reads must throw before a board can replace its 
   assert.throws(() => pureDocRows('## Main Leaderboard\n', 'const leaderboardData = [];'));
   assert.throws(() => realcastRows('overall_rank,configuration\n1,X'));
   assert.throws(() => selfAwarenessRows('window.SAI = {"cats":[],"doms":[],"models":[]};'));
-  assert.throws(() => slopRows('median over 25 pages', '', ''));
+  assert.throws(() => slopRows('median over 25 pages', '', '', ''));
   assert.throws(() => needRows('Coding Agent Evaluation'));
   assert.throws(() => polyVerifiedRows('<div id="leaderboard-Full"><table></table></div>'));
   assert.throws(() => unlimitedSvgRows('500 images'));
