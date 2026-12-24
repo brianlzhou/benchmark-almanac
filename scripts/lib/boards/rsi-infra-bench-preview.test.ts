@@ -77,3 +77,18 @@ test('an incomplete index fails before any other pages load', async () => {
   }), /score columns/);
   assert.equal(calls, 1);
 });
+
+test('GLM-5.4 drops the estimate qualifier only with an explicit list-price source', () => {
+  const run = { ...sample, model: 'GLM-5.4' };
+  const reference = '<a href="https://docs.z.ai/guides/overview/pricing">Z.ai</a><br>Standard list price; checked Dec 23, 2026';
+  const current = costFixture().replace('Fixture Pro', run.model).replace('>Lab<', '>' + reference + '<');
+  assert.equal(costRows(current, [run]).get(run.id)?.total, 16);
+  for (const changed of [current.replace('Standard list price', 'Estimate at GLM-5.3 prices'),
+    current.replace('docs.z.ai', 'example.org'), current.replace(reference, 'Z.ai')]) {
+    assert.throws(() => costRows(changed, [run]), /price source/);
+  }
+  const estimate = current.replace(reference, 'GLM-5.3').replace('>Fixture</span>', '>Fixture est.</span>')
+    .replace('$16)</td>', '$16) (est.)</td>');
+  assert.equal(costRows(estimate, [{ ...run, estimate: true }]).get(run.id)?.total, 16);
+  assert.throws(() => costRows(estimate, [run]), /basis/);
+});
