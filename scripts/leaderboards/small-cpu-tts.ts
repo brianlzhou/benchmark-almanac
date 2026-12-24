@@ -7,7 +7,7 @@ import { bodyHooks } from '../lib/util.ts';
 import { pausedURL } from '../../src/lib/source-pauses.ts';
 
 const feed = 'https://raw.githubusercontent.com/erogol/erogol.github.io/main/small_tts_bench/index.html';
-const rowsExpected = 41;
+const rowsExpected = 44;
 const mainColumns = ['Model', 'First audio', 'Speed', 'Memory', 'WER', 'UTMOS', 'License', 'Streaming'];
 const detailColumns = ['Model', 'RTF · 1 thread', 'Max first audio · 1 thread', 'RTF · 4 threads', 'First audio · 4 threads',
   'Load time', 'Parameters', 'Languages', 'Streaming', 'Voice', 'HF repo created'];
@@ -33,6 +33,11 @@ const timingGroups: [string, string[]][] = [
 ];
 const timingDay = new Map(timingGroups.flatMap(([day, names]) => names.map(name => [name, day] as const)));
 
+// The December 24 additions have posting badges and repository creation dates.
+// Neither gives the measurement day. Keep the earlier 41 timing days intact.
+// https://github.com/erogol/erogol.github.io/commit/e61f22bb63ae33d46e54000265ed36f9162d6ec7
+const undated = new Set(['Chotu-TTS v0.3', 'BHOLE', 'Pokka Mini (Q8)']);
+
 function check(ok: unknown, what: string): asserts ok {
   if (!ok) throw new Error('Small CPU TTS: review ' + what);
 }
@@ -41,17 +46,19 @@ async function aggregate(): Promise<string> {
   if (pausedURL(feed)) throw new Error('Automated reads paused pending permission');
   const res = await fetch(feed, {
     redirect: 'error', signal: AbortSignal.timeout(30_000),
-    headers: { Range: 'bytes=8501-47160', 'Accept-Encoding': 'identity',
+    headers: { Range: 'bytes=8666-49995', 'Accept-Encoding': 'identity',
       'user-agent': 'benchmark-almanac (+https://github.com/brianlzhou/benchmark-almanac)' },
   });
-  if (res.status !== 206 || res.headers.get('content-range') !== 'bytes 8501-47160/185454') {
+  if (res.status !== 206 || res.headers.get('content-range') !== 'bytes 8666-49995/197535' ||
+      (res.headers.get('content-encoding') ?? 'identity') !== 'identity' ||
+      (res.headers.has('content-length') && res.headers.get('content-length') !== '41330')) {
     await res.body?.cancel();
     throw new Error('Small CPU TTS: review aggregate range before refreshing');
   }
   const raw = new Uint8Array(await res.arrayBuffer());
-  // Source revision 6f3b3e0d6be6f2b8b1e256425961d3cdad9c7c26, run 12.
-  check(raw.length === 38660 && createHash('sha256').update(raw).digest('hex') ===
-    'f584c3ebc0a84214e4ca1280e23de6945e8261e0e08c8ff5218361c51a0cecdf', 'the result revision');
+  // https://github.com/erogol/erogol.github.io/blob/5f3486dc79b763581efc2b0d6e61574284367fbe/small_tts_bench/index.html
+  check(raw.length === 41330 && createHash('sha256').update(raw).digest('hex') ===
+    'd76b6984ae4ef47c2f1dbe788a38a3f28a39caeebdec7086b75ed8bdddc8c6a7', 'the result revision');
   const html = new TextDecoder().decode(raw);
   for (const hook of bodyHooks) hook(feed, html);
   return html;
@@ -128,12 +135,14 @@ const board: Leaderboard = {
   feed,
   terms: 'Eren Golge publishes the aggregate measurements on GitHub. Model licenses apply separately.',
   headline: 'Median milliseconds to first audio on one CPU thread, the default sort. Nonstreaming systems return a complete sentence or piece first.',
-  aliases: { 'Underdog Woof (Mira)': 'underdog-woof' },
+  // The Q8 variant lives at bgub/pokka/tree/main/pokka-mini-q8, alongside the larger model.
+  aliases: { 'Underdog Woof (Mira)': 'underdog-woof', 'Pokka Mini (Q8)': 'pokka-mini-1-0' },
   stats,
   exactMetrics: Object.keys(stats),
   async fetch() {
     const rows = smallCpuTtsRows(await aggregate());
-    check(timingDay.size === rows.length && rows.every(row => row.date), 'the measurement dates');
+    check(timingDay.size + undated.size === rows.length && new Set(rows.map(r => r.model)).size === rows.length &&
+      rows.every(row => row.date || undated.has(row.model)), 'the measurement dates');
     return rows;
   },
 };
