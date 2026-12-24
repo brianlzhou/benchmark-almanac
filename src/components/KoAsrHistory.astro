@@ -1,0 +1,34 @@
+---
+import { historicalScores, LEADERBOARDS } from '../lib/data.ts';
+
+const run = historicalScores.find(r => r.benchmark === 'koasrbench');
+const board = LEADERBOARDS.koasrbench;
+const values = Object.entries(run?.metrics ?? {}).map(([key, value]) => {
+  const part = board.parts?.[key];
+  const label = part ?? board.stats?.[key];
+  const shown = label?.unit === 'usd' ? '$' + value.toFixed(2) : value + (label?.unit === '%' ? '%' : '');
+  return { group: part?.group ?? 'Other measurements', name: label?.name ?? key, shown };
+});
+const groups = [...Map.groupBy(values, v => v.group)];
+---
+{run && (
+  <details id="koasrbench-history">
+    <summary>Historical result · {run.name} · {run.value}% character error rate</summary>
+    <p>KoASRBench removed this release from its current ranking. The original record lists {run.info?.params} billion parameters and gives no run date.
+      <a href="https://github.com/brianlzhou/benchmark-almanac/blob/7e1e45dc038e524d736377d70aa57d3d1073b925/data/scores/rows/k.json#L7538">View the archived row</a>.</p>
+    {groups.map(([group, rows]) => (
+      <table class="t">
+        <caption>{group}</caption>
+        <tbody>{rows.map(row => <tr><th scope="row">{row.name}</th><td>{row.shown}</td></tr>)}</tbody>
+      </table>
+    ))}
+  </details>
+)}
+<style>
+  details { margin: 1.5rem 0; border-top: 1px solid var(--line); }
+  summary { cursor: pointer; padding: 1rem 0; font-weight: 500; }
+  caption { padding: 1rem 0 .5rem; text-align: left; font-weight: 500; }
+  table { width: 100%; }
+  th { text-align: left; white-space: normal; font-weight: 400; }
+  td { text-align: right; font-family: var(--mono); }
+</style>
