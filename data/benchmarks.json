@@ -413199,5 +413199,117 @@
       "https://github.com/lexmount/webstone-site/blob/0d4071593a0f8b3d4f384c46237d595d2ab97954/results/lexbench-webfetch/lexbench-webfetch-v8.0.0-report.json"
     ],
     "added": "2026-12-24"
+  },
+  {
+    "id": "confidencebench",
+    "name": "ConfidenceBench",
+    "org": "Matthew ffrench-Constant, Daniel Yang, Xinmeng Huang and Sanyam Kapoor",
+    "category": "factuality-hallucination",
+    "subcategory": "factuality-hallucination",
+    "level": "school",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "Models answer 200 multiple-choice questions and estimate the probability that each answer is correct. The Brier score penalizes confident mistakes.",
+    "links": {
+      "paper": "https://arxiv.org/abs/2607.20526",
+      "repo": "https://github.com/mattffc/confidencebench",
+      "site": "https://confidencebench.com/",
+      "leaderboard": "https://confidencebench.com/"
+    },
+    "released": "2026-07",
+    "access": "private",
+    "note": "The authors publish evaluation code and aggregate results. They keep the questions private. The October 23 leaderboard compares 31 model entries and one human.",
+    "unit": "brier",
+    "better": "lower",
+    "metric": "Mean Brier score",
+    "confidence": "verified",
+    "evidence": [
+      "https://confidencebench.com/",
+      "https://github.com/mattffc/confidencebench/blob/67f6a932f8d33ff4670f1643dff42068f0af186f/README.md",
+      "https://raw.githubusercontent.com/mattffc/confidencebench/67f6a932f8d33ff4670f1643dff42068f0af186f/results/leaderboard_2026-10-23.csv",
+      "https://arxiv.org/abs/2607.20526"
+    ],
+    "added": "2026-12-24"
+  },
+  {
+    "id": "eval3",
+    "name": "Eval³",
+    "aliases": [
+      "Eval3",
+      "Eval^3"
+    ],
+    "org": "Tokenless",
+    "category": "ai-rnd-rsi",
+    "subcategory": "rnd-ml-engineering",
+    "level": "expert",
+    "format": "agent-task",
+    "scoring": "head-to-head",
+    "released": "2026-10-20",
+    "links": {
+      "site": "https://usetokenless.com/eval3/",
+      "leaderboard": "https://usetokenless.com/eval3/",
+      "repo": "https://github.com/tokenless-ai/eval3-grader"
+    },
+    "access": "unknown",
+    "description": "Models audit 65 evaluation and reinforcement learning environments for scoring flaws. A judge validates findings and compares each pair of models on each environment.",
+    "note": "Eval³ 1.1 allows up to 200 model calls per audit. Tokenless centers the Elo ratings at 1,000 and recalculates them when new models enter.",
+    "unit": "elo",
+    "metric": "Elo rating",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://usetokenless.com/eval3/",
+      "https://usetokenless.com/blog/eval3-1-1/",
+      "https://usetokenless.com/blog/who-evaluates-the-evaluators/",
+      "https://github.com/tokenless-ai/eval3-grader/blob/e15a35a1da4237bf5dd2e664725aae66c207d65c/README.md"
+    ],
+    "added": "2026-12-24",
+    "changes": [
+      {
+        "date": "2026-10-28",
+        "kind": "harness",
+        "text": "Tokenless raised the limit from 40 to 200 model calls per audit in version 1.1.",
+        "url": "https://usetokenless.com/blog/eval3-1-1/"
+      },
+      {
+        "date": "2026-11-12",
+        "kind": "regrade",
+        "text": "Tokenless added three entries and recalculated the Elo ratings for all 15 models.",
+        "url": "https://usetokenless.com/eval3/"
+      }
+    ]
+  },
+  {
+    "id": "researchtree",
+    "name": "ResearchTree",
+    "org": "ResearchTree",
+    "category": "science-reasoning",
+    "subcategory": "science-research",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Models reconstruct results from 40 theoretical research papers. Each paper yields problems ranging from individual derivation steps to its main result.",
+    "released": "2026-12-21",
+    "access": "public",
+    "links": {
+      "site": "https://researchtree.online/",
+      "leaderboard": "https://researchtree.online/",
+      "repo": "https://github.com/researchtree-bench/ResearchTree",
+      "paper": "https://arxiv.org/abs/2612.39702",
+      "dataset": "https://huggingface.co/datasets/ResearchTree/ResearchTree"
+    },
+    "note": "The test contains 2,065 problems. Models receive a problem statement and a Python sandbox without web access. Claude Sonnet 5 judges the answers.",
+    "unit": "score",
+    "metric": "Mean whole-paper score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://researchtree.online/",
+      "https://github.com/researchtree-bench/ResearchTree/blob/3137c0a17af520e621cbd7847f3bcf69f0729e7e/README.md",
+      "https://huggingface.co/datasets/ResearchTree/ResearchTree/raw/966aa89a97ef35fd9b01c4df537ec80ac11b4361/README.md",
+      "https://github.com/researchtree-bench/ResearchTree/commit/00d7bed6d50b105bdc468d5d0fe1d6b502ae470e",
+      "https://arxiv.org/abs/2612.39702"
+    ],
+    "added": "2026-12-24"
   }
 ]
