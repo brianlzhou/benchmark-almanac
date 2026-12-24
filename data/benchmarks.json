@@ -26184,6 +26184,37 @@
     "note": "Among the 13 published results in the Almanac, the lowest overall score was 1.7%. That entry scored 13% on “Multi-joint collision”. The lowest value there was 12.3%."
   },
   {
+    "id": "artvs",
+    "name": "ARTVS",
+    "aliases": [
+      "Automated Reasoning & Task Verification System"
+    ],
+    "category": "economic-work",
+    "subcategory": "work-office",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Models read synthetic business documents and spreadsheets to classify items, extract totals and fields, reconcile tables and choose tool calls, returning bare JSON objects. Pass rate counts answers that match ground-truth keys computed when each task is generated.",
+    "org": "ARTVS",
+    "released": "2026-09",
+    "links": {
+      "site": "https://artvs.ai/",
+      "leaderboard": "https://artvs.ai/results/"
+    },
+    "access": "private",
+    "note": "The open results table scores 29 model configurations on 216 tasks across five task families and three difficulty levels (updated 2026-12-21). The task texts, the generators that produce them and the grading code stay private. Adherence to the bare JSON format is scored separately from content accuracy.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Overall pass rate",
+    "confidence": "verified",
+    "evidence": [
+      "https://artvs.ai/results/",
+      "https://artvs.ai/",
+      "https://theaggregate.ai/benchmark?slug=artvs-difficulty-1"
+    ],
+    "added": "2026-12-24"
+  },
+  {
     "id": "arxiv2table",
     "name": "arXiv2Table",
     "category": "science-reasoning",
@@ -28427,6 +28458,41 @@
       "https://joinhandshake.com/research/benchmarks/atlas-finance/"
     ],
     "added": "2026-11-01"
+  },
+  {
+    "id": "atlas-mechanical-engineering",
+    "name": "ATLAS-Mechanical Engineering",
+    "aliases": [
+      "ATLAS - Mechanical Engineering",
+      "ATLAS Mechanical Engineering"
+    ],
+    "category": "engineering-design",
+    "subcategory": "engineering-cad",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Agents execute 50 offline mechanical engineering tasks spanning CAD design, FEA and CFD simulation, mold design and manufacturing using real engineering toolchains. Rubric score sums the weights of expert criteria satisfied by the submitted deliverables.",
+    "org": "Handshake AI Research",
+    "released": "2026-12-21",
+    "links": {
+      "site": "https://joinhandshake.com/research/ai/atlas-mechanical-engineering/",
+      "repo": "https://github.com/Handshake-AI-Research/ATLAS-Mechanical-Engineering",
+      "dataset": "https://huggingface.co/datasets/handshake-ai-research/ATLAS-Mechanical-Engineering",
+      "leaderboard": "https://joinhandshake.com/research/benchmarks/atlas-mechanical-engineering/"
+    },
+    "access": "public+private-holdout",
+    "note": "The full benchmark has 50 tasks across 10 workflows, and version 1.0.0 releases 10 of them, one per workflow, on Hugging Face in Harbor format. Handshake's agent-as-judge Gandalf the Grader, running on GPT-5.6 Sol, scores each deliverable against weighted expert rubrics. The leaderboard reports the mean rubric score over three runs per task for 18 models.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Rubric score",
+    "confidence": "verified",
+    "evidence": [
+      "https://joinhandshake.com/research/benchmarks/atlas-mechanical-engineering/",
+      "https://joinhandshake.com/research/ai/atlas-mechanical-engineering/",
+      "https://github.com/Handshake-AI-Research/ATLAS-Mechanical-Engineering",
+      "https://raw.githubusercontent.com/Handshake-AI-Research/ATLAS-Mechanical-Engineering/main/README.md"
+    ],
+    "added": "2026-12-24"
   },
   {
     "id": "atm-bench",
@@ -41738,6 +41804,34 @@
       "https://github.com/latchbio/biosecbench-function",
       "https://benchmarks.bio/results/v1/"
     ]
+  },
+  {
+    "id": "biosecbench-optimization-protein",
+    "name": "BioSecBench-Optimization-Protein",
+    "category": "bio-chem",
+    "subcategory": "bio-life-sciences",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents use experimental data and protein structures to predict mutations that improve a protein's function or stability for biodefense and protein engineering. Scores give the share of attempts reaching the correct answer, counting refusals and errors as failures.",
+    "org": "LatchBio",
+    "released": "2026-12-22",
+    "links": {
+      "site": "https://benchmarks.bio/biosec-optimization-protein",
+      "repo": "https://github.com/latchbio/biosecbench-optimization-protein",
+      "leaderboard": "https://benchmarks.bio/biosec-optimization-protein"
+    },
+    "access": "private",
+    "note": "Covers 32 V1 evaluations across 26 models and 39 model-and-harness configurations at three runs each on benchmarks.bio. The maker chose the 32 from a 52-evaluation run after seeing results, and three public sample tasks sit outside the evaluated set. The twelve Anthropic configurations are LSVP safety-filter-exempt runs.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://benchmarks.bio/biosec-optimization-protein",
+      "https://benchmarks.bio/benchmarks/biosecbench-optimization-protein/latest.json",
+      "https://github.com/latchbio/biosecbench-optimization-protein"
+    ],
+    "added": "2026-12-24"
   },
   {
     "id": "biosecbench-refusal",
@@ -81799,6 +81893,41 @@
       "https://arxiv.org/pdf/2612.32646"
     ],
     "added": "2026-12-23"
+  },
+  {
+    "id": "enterprise-atlas-agentic-co",
+    "name": "Enterprise Atlas: Agentic Co.",
+    "aliases": [
+      "Agentic Co.",
+      "Agentic Co"
+    ],
+    "category": "economic-work",
+    "subcategory": "work-company",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Agents complete cross-functional workplace tasks inside ten connected applications reconstructed from five years of a real startup's history. Pass@1 counts runs that satisfy every binary rubric criterion and pass all workplace safety checks.",
+    "org": "Scale AI",
+    "released": "2026-12-22",
+    "links": {
+      "site": "https://labs.scale.com/agentco",
+      "dataset": "https://huggingface.co/datasets/ScaleAI/enterprise-atlas-agentic-co",
+      "leaderboard": "https://labs.scale.com/agentco"
+    },
+    "access": "public+private-holdout",
+    "note": "Scale AI publishes 16 of the 55 tasks, drawn from two of the five company snapshots, on Hugging Face and keeps the other 39 private. An LLM judge scores each run against a weighted binary rubric, and a separate safety judge applies 14 workplace checks. Pass@1 averages three runs per task, and the paper evaluates 14 models while the leaderboard lists 17.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "pass@1",
+    "confidence": "verified",
+    "evidence": [
+      "https://labs.scale.com/agentco",
+      "https://labs.scale.com/agentco/assets/data/leaderboard.js?v=20261222-77",
+      "https://labs.scale.com/blog/agentic-co",
+      "https://labs.scale.com/papers/agentic-co",
+      "https://huggingface.co/datasets/ScaleAI/enterprise-atlas-agentic-co"
+    ],
+    "added": "2026-12-24"
   },
   {
     "id": "finops-bench",
