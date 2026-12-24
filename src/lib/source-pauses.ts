@@ -25,6 +25,9 @@ export function pausedHost(host: string): boolean {
   // The Endex website excludes scraping. The policy does not cover the product.
   // https://endex.ai/agent-policy (Not Permitted, December 5, 2026)
   if (h === 'endex.ai' || h === 'www.endex.ai') return true;
+  // VoxelBench asks for prior contact before automated bulk copying.
+  // https://voxelbench.ai/terms (Fair voting and fair use, December 23, 2026)
+  if (h === 'voxelbench.ai' || h.endsWith('.voxelbench.ai')) return true;
   // OCR Arena restricts automated collection (https://www.ocrarena.ai/terms §13).
   // Its robots.txt also excludes /api/, including the leaderboard feed.
   if (h === 'ocrarena.ai' || h.endsWith('.ocrarena.ai')) return true;

@@ -12,6 +12,8 @@ import generators from '../leaderboards/nist-genai-2024-t2t-generators.ts';
 import higgsfield from '../leaderboards/higgsfield-arena.ts';
 import realDocBench from '../leaderboards/realdocbench.ts';
 import ocrArena from '../leaderboards/ocr-arena.ts';
+import voxelText from '../leaderboards/voxelbench.ts';
+import voxelImage from '../leaderboards/voxelbench-image.ts';
 import hwBench from '../leaderboards/hw-bench.ts';
 import mana from '../leaderboards/mana-rp-bench.ts';
 import dude from '../leaderboards/dude.ts';
@@ -83,6 +85,20 @@ test('HW-Bench requires permission before a sync or discovery request', async (t
   assert.ok(!pausedURL('https://example.org/hw-bench.com'));
   await assert.rejects(hwBench.fetch(), /paused/);
   await assert.rejects(reader.text('https://www.hw-bench.com/'), /paused/);
+  assert.equal(net.mock.callCount(), 0);
+});
+
+test('VoxelBench pauses both vote pools before fetching the leaderboard', async (t) => {
+  const net = t.mock.method(globalThis, 'fetch', () => { throw new Error('unexpected request'); });
+  const reader = makeReader('test', new AbortController().signal);
+  for (const board of [voxelText, voxelImage]) {
+    assert.ok(pausedBoard(board));
+    assert.ok(pausedURL(board.feed));
+    await assert.rejects(board.fetch(), /paused/);
+    await assert.rejects(reader.text(board.url), /paused/);
+  }
+  assert.ok(pausedURL('https://www.VoxelBench.ai./leaderboard'));
+  assert.ok(!pausedURL('https://voxelbench.ai.example.org/leaderboard'));
   assert.equal(net.mock.callCount(), 0);
 });
 

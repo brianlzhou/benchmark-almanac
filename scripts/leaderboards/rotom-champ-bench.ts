@@ -1,24 +1,48 @@
 // Edition c6 combines two ladders. Archived c5 used one ladder and has
 // separate results. A minus-one sort value denotes an absent measurement.
+import { createHash } from 'node:crypto';
 import type { Leaderboard, LeaderboardRow } from './types.ts';
 import { fetchText } from '../lib/util.ts';
-import { tables, text } from '../lib/html.ts';
+import { tables, text, type Cell } from '../lib/html.ts';
 
-const feed = 'https://rotomarena.org/benchmarks/rotom-champ-bench/';
+const feed = 'https://rotomarena.org/leaderboard/champions-bss-own-teams-c6/';
 const columns = '#|Model|Main (95% CI) 1|Mirror Elo|Own-Team Elo|Games (Own/Mirror)|Fallback 2|Tokens / turn|Cost / game';
 
-export function rotomRows(html: string): LeaderboardRow[] {
+const archiveColumns = '#|Model|Main (95% CI) 1|Mirror Elo|W–L|Own-Team Elo|W–L|Fallback 2|Tokens / turn|Cost / game';
+
+// The archive prints a record beside each rating. Its sort key is a ratio, not the game count.
+function gamesPlayed(cell: Cell): number {
+  const record = cell.text.match(/^(\d+)–(\d+)$/);
+  if (!record) throw new Error('Missing Rotom c6 record');
+  const wins = Number(record[1]), games = wins + Number(record[2]);
+  if (!Number.isSafeInteger(games) || games <= 0 || cell.attrs['data-value'] !== String(wins / games))
+    throw new Error('Inconsistent Rotom c6 record');
+  return games;
+}
+
+export function rotomRows(html: string, requireArchive = false): LeaderboardRow[] {
   const raw = [...html.matchAll(/<table\b[^>]*>[\s\S]*?<\/table>/gi)].map(m => m[0]);
   const header = (t: string) => tables(t)[0]?.[0]?.map(c => c.text).join('|');
-  const ratings = raw.filter(t => header(t) === columns);
-  if (ratings.length !== 1 || !raw.some(t => header(t)?.startsWith('Version|Format|Teams|') &&
+  const ratings = raw.filter(t => [columns, archiveColumns].includes(header(t) ?? ''));
+  const archive = ratings.length === 1 && header(ratings[0]) === archiveColumns;
+  if ((requireArchive && !archive) || ratings.length !== 1 || !raw.some(t => header(t)?.startsWith('Version|Format|Teams|') &&
       tables(t)[0][1]?.[0].text === 'c6') || !text(html).includes('Main is the mean of the two'))
     throw new Error('Rotom rating version changed');
+  if (archive && (!text(html).includes('Champions BSS · own teams (c6) · 716 rated games') ||
+    !raw.some(t => tables(t)[0][1]?.map(c => c.text).join('|') ===
+      'c6|gen9championsrotomarenabssregmb|own (drafted)|3 of 6|4,096 tokens|8,192|8978284d4c8b · draft 0120844b1944')))
+    throw new Error('Rotom c6 archive changed');
   const seen = new Set<string>();
   const rows: LeaderboardRow[] = [];
   for (const [, attr, body] of ratings[0].matchAll(/<tr\b([^>]*)>([\s\S]*?)<\/tr>/gi)) {
     if (!/<td\b/i.test(body) || /\bdata-ranked="0"/.test(attr)) continue;
     const cells = tables('<table><tr>' + body + '</tr></table>')[0][0];
+    if (archive) {
+      if (cells.length !== 10) throw new Error('Invalid Rotom c6 row');
+      const mirror = gamesPlayed(cells[4]), own = gamesPlayed(cells[6]);
+      // Restore the c6 column order used by the original table and all the checks below.
+      cells.splice(4, 3, cells[5], { html: '', text: own + '/' + mirror, attrs: { 'data-value': String(own + mirror) } });
+    }
     const values = cells.map(c => c.attrs['data-value']);
     if (!attr.includes('data-ranked="1"') || !/\bdata-open="[01]"/.test(attr) || cells.length !== 9 ||
       values.some((v, i) => !v || (i !== 1 && !/^-?\d+(?:\.\d+)?$/.test(v)))) throw new Error('Invalid Rotom row');
@@ -52,6 +76,10 @@ export function rotomRows(html: string): LeaderboardRow[] {
       link: new URL(link, feed).href, low: bounds[0]?.[0], high: bounds[0]?.[1], metrics });
   }
   if (rows.length < 28 || !seen.has('GPT-OSS 20B')) throw new Error('Missing ranked Rotom results');
+  // The retired c6 competition has exactly 28 ranked rows. Freeze the complete results,
+  // including both ladder intervals, so a later competition cannot silently replace them.
+  if (archive && (rows.length !== 28 || createHash('sha256').update(JSON.stringify(rows)).digest('hex') !==
+    '579663f743f39cef7525ab40bd10a752e632fccffde12b1df523647fd5833392')) throw new Error('Historical Rotom c6 measurements changed');
   return rows;
 }
 
@@ -76,6 +104,6 @@ const board: Leaderboard = {
     x: { key: 'cost', label: 'Cost per game', unit: '$', better: 'lower', log: true },
     y: { key: 'score', label: 'Rating', unit: 'elo', better: 'higher' },
   },
-  async fetch() { return rotomRows(await fetchText(feed)); },
+  async fetch() { return rotomRows(await fetchText(feed), true); },
 };
 export default board;

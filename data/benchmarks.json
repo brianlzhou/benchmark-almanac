@@ -6125,7 +6125,7 @@
       "repo": "https://github.com/KamaiEnterprises/aec-geometric-bench",
       "site": "https://kamai.io/blog/aec-geometric-bench",
       "dataset": "https://github.com/KamaiEnterprises/aec-geometric-bench/tree/main/dataset",
-      "leaderboard": "https://kamai.io/blog/aec-geometric-bench"
+      "leaderboard": "https://github.com/KamaiEnterprises/aec-geometric-bench/blob/b855483786285ee31120c2e5e03f985810bf7b08/README.md"
     },
     "access": "public+private-holdout",
     "note": "Kamai publishes five general-purpose model scores alongside its production system on 312 sheets, including 15 public sheets. OpenTakeoff independently scored one released sheet.",
@@ -6137,7 +6137,8 @@
       "https://raw.githubusercontent.com/KamaiEnterprises/aec-geometric-bench/main/README.md",
       "https://raw.githubusercontent.com/KamaiEnterprises/aec-geometric-bench/main/paper/paper.pdf",
       "https://raw.githubusercontent.com/KamaiEnterprises/aec-geometric-bench/main/dataset/per_sheet_scores.json",
-      "https://raw.githubusercontent.com/Kentucky-ai/opentakeoff/main/evals/aec-geometric-bench/README.md"
+      "https://raw.githubusercontent.com/Kentucky-ai/opentakeoff/main/evals/aec-geometric-bench/README.md",
+      "https://raw.githubusercontent.com/KamaiEnterprises/aec-geometric-bench/b855483786285ee31120c2e5e03f985810bf7b08/README.md"
     ],
     "added": "2026-11-20"
   },
@@ -26196,7 +26197,7 @@
     "format": "short-answer",
     "description": "Models read synthetic business documents and spreadsheets to classify items, extract totals and fields, reconcile tables and choose tool calls, returning bare JSON objects. Pass rate counts answers that match ground-truth keys computed when each task is generated.",
     "org": "ARTVS",
-    "released": "2026-09",
+    "released": "2026-09-29",
     "links": {
       "site": "https://artvs.ai/",
       "leaderboard": "https://artvs.ai/results/"
@@ -81694,6 +81695,38 @@
       "https://huggingface.co/datasets/ura-hcmut/Vietnamese-Customer-Support-QA"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "cyclebench",
+    "name": "CycleBench",
+    "category": "engineering-design",
+    "subcategory": "engineering-electronics",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents build software models that reproduce the timing of 22 simulated hardware designs. A verifier checks whether each model predicts the exact clock cycles.",
+    "org": "Parsewave",
+    "released": "2026-12-21",
+    "links": {
+      "site": "https://parsewave.ai/cyclebench",
+      "leaderboard": "https://parsewave.ai/cyclebench",
+      "paper": "https://parsewave.ai/cyclebench/deep",
+      "repo": "https://github.com/parsewave/CycleBench",
+      "dataset": "https://huggingface.co/datasets/Parsewave/CycleBench"
+    },
+    "access": "public+private-holdout",
+    "note": "Each agent ran three sessions per design with a three-hour limit per session. The leaderboard averages all 66 sessions per agent. Long programs contribute 80% of the score and feature groups contribute 20%. Parsewave withholds the grading programs.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Mean cycle-exact reward",
+    "confidence": "verified",
+    "evidence": [
+      "https://parsewave.ai/cyclebench",
+      "https://parsewave.ai/cyclebench/deep",
+      "https://huggingface.co/datasets/Parsewave/CycleBench",
+      "https://github.com/parsewave/CycleBench"
+    ],
+    "added": "2026-12-24"
   },
   {
     "id": "doublets-word-ladders",
@@ -271877,6 +271910,12 @@
         "kind": "scoring",
         "text": "LlamaIndex rescored 69 submissions with ParseBench 2.3.0 and dataset v2.14. The release changed how the scorer reads forms and corrected form annotations.",
         "url": "https://github.com/run-llama/ParseBench/pull/389"
+      },
+      {
+        "date": "2026-12-23",
+        "kind": "scoring",
+        "text": "LlamaIndex rescored the leaderboard with ParseBench 2.3.0 and dataset v2.17. A separate table shows the 69 results for this version.",
+        "url": "https://github.com/run-llama/ParseBench/pull/398"
       }
     ]
   },
@@ -310841,7 +310880,7 @@
     "links": {
       "paper": "https://rotomarena.org/paper/",
       "site": "https://rotomarena.org/benchmarks/rotom-champ-bench/",
-      "leaderboard": "https://rotomarena.org/benchmarks/rotom-champ-bench/"
+      "leaderboard": "https://rotomarena.org/leaderboard/champions-bss-own-teams-c6/"
     },
     "access": "public",
     "note": "The c6 ranking averages the two Elo ratings for each entrant. The tables separate provisional entries and the earlier c5 competition. The c5 competition used one rating.",
@@ -310850,6 +310889,7 @@
     "confidence": "verified",
     "evidence": [
       "https://rotomarena.org/benchmarks/rotom-champ-bench/",
+      "https://rotomarena.org/leaderboard/champions-bss-own-teams-c6/",
       "https://rotomarena.org/benchmarks/",
       "https://rotomarena.org/credits/",
       "https://rotomarena.org/benchmarks/archive/",
@@ -364974,7 +365014,7 @@
       "site": "https://thinkingmachines.ai/news/tinkerbench/",
       "repo": "https://github.com/thinking-machines-lab/tinkerbench",
       "dataset": "https://huggingface.co/datasets/thinkingmachines/tinkerbench",
-      "leaderboard": "https://artificialanalysis.ai/evaluations/tinkerbench-aa"
+      "leaderboard": "https://thinkingmachines.ai/news/tinkerbench/#tinkerbench-leaderboard"
     },
     "access": "public+private-holdout",
     "note": "The launch report ranks 13 trainer and harness pairs on 20 tasks. Each pair ran three times with $250 in Tinker credits per run and no internet access. Ten tasks are public. Artificial Analysis holds the full set and maintains the separate TinkerBench-AA leaderboard. The budget experiment covers four tasks.",
@@ -364987,7 +365027,8 @@
       "https://github.com/thinking-machines-lab/tinkerbench",
       "https://huggingface.co/api/datasets/thinkingmachines/tinkerbench",
       "https://thinkingmachines.ai/news/tinkerbench/#tinkerbench-leaderboard",
-      "https://thinkingmachines.ai/news/tinkerbench/#tinkerbench-cost"
+      "https://thinkingmachines.ai/news/tinkerbench/#tinkerbench-cost",
+      "https://artificialanalysis.ai/evaluations/tinkerbench-aa"
     ],
     "added": "2026-12-19"
   },
@@ -368547,6 +368588,42 @@
       "https://openreview.net/forum?id=TZWnWvsQ0X"
     ],
     "added": "2026-11-20"
+  },
+  {
+    "id": "trajectory-analysis-index",
+    "name": "Trajectory Analysis Index v0.1",
+    "aliases": [
+      "Trajectory Analysis Index",
+      "Trajectory Analysis Index (TAI) v0.1",
+      "TAI v0.1"
+    ],
+    "category": "other",
+    "subcategory": "other-indices",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "prediction",
+    "version": "0.1",
+    "description": "Systems read records of agent actions and identify failures, incorrect rewards and the steps that caused them. The index gives 75% weight to the core score and 25% to performance on long records.",
+    "org": "Evolving Machines Lab",
+    "released": "2026-12-21",
+    "links": {
+      "site": "https://huggingface.co/spaces/evolving-machines/trajectory-analysis-index",
+      "leaderboard": "https://huggingface.co/spaces/evolving-machines/trajectory-analysis-index",
+      "repo": "https://github.com/evolving-machines-lab/trajectory-analysis-index"
+    },
+    "access": "public+private-holdout",
+    "note": "Only systems with scores on long records qualify for the full ranking. The core score uses two private sets. The public development set carries no weight.",
+    "unit": "index",
+    "better": "higher",
+    "metric": "TAI Full",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/spaces/evolving-machines/trajectory-analysis-index",
+      "https://github.com/evolving-machines-lab/trajectory-analysis-index",
+      "https://huggingface.co/spaces/evolving-machines/trajectory-analysis-index/raw/a959f0aa88c99aea7a5c9cd205ef606fdae4cb25/data/index.json",
+      "https://huggingface.co/spaces/evolving-machines/trajectory-analysis-index/raw/a959f0aa88c99aea7a5c9cd205ef606fdae4cb25/README.md"
+    ],
+    "added": "2026-12-24"
   },
   {
     "id": "trajectory-labs-cyber-red-teaming-google",

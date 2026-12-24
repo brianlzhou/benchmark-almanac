@@ -38,14 +38,15 @@ export function rampWins(levels: Level[], size: number): number[][] {
 
 export function readRampPhysics(input: unknown, retrieved: string, resolve: Resolve = () => undefined) {
   const { settings, levels } = input as { settings: Setting[]; levels: Level[] };
-  if (!Array.isArray(settings) || settings.length !== 108 || !Array.isArray(levels) || levels.length !== 104 ||
+  if (!Array.isArray(settings) || settings.length !== 120 || !Array.isArray(levels) || levels.length !== 104 ||
       settings.some(s => !s || !/^[a-z0-9.-]+$/.test(s.model) || !/^[a-z]+$/.test(s.thinking)))
     throw new Error('Ramp Physics coverage changed');
   const totals = rampWins(levels, settings.length);
-  // Review a reordered index or replacement level before attributing these sparse wins.
-  if (digest(settings.map(s => s.model + '|' + s.thinking)) !== '65e2fe22ed616d101ea320e22417a9a488573ef57d42a9ebdf768e5e195d1068' ||
+  // Six efforts each for Opus 5.6 and Sonnet 5.6 join the same 108 settings.
+  // A reordered index would attribute sparse wins to a different participant.
+  if (digest(settings.map(s => s.model + '|' + s.thinking)) !== '8308caf29234ee6349ad93aee36b853d2e7481cb8f99293760071a92833124c4' ||
       digest(levels.map(l => l.level).sort()) !== '51841a1f381c6dfff4aeb37d6509e8817c1a1f45c3b9f6ceafe9ecde273e258f' ||
-      totals.reduce((n, wins) => n + wins[9], 0) < 4659) throw new Error('Ramp Physics roster or win coverage changed');
+      totals.reduce((n, wins) => n + wins[9], 0) < 5598) throw new Error('Ramp Physics roster or win coverage changed');
   const source = { source: feed, retrieved };
   const wins: MeasureTable = {
     ...source, key: 'wins-by-attempt', title: 'Levels solved by attempt limit',

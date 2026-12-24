@@ -9207,10 +9207,10 @@
       }
     },
     "aec-geometric-bench-kamai": {
-      "url": "https://kamai.io/blog/aec-geometric-bench",
-      "feed": "https://kamai.io/blog/aec-geometric-bench",
-      "terms": "Kamai licenses released drawings and derived dataset files under CC BY-NC 4.0 and the scorer under Apache 2.0. https://github.com/KamaiEnterprises/aec-geometric-bench/blob/main/dataset/LICENSE-DATA.md Kamai's robots.txt allows the article.",
-      "retrieved": "2026-12-23",
+      "url": "https://github.com/KamaiEnterprises/aec-geometric-bench/blob/b855483786285ee31120c2e5e03f985810bf7b08/README.md",
+      "feed": "https://raw.githubusercontent.com/KamaiEnterprises/aec-geometric-bench/b855483786285ee31120c2e5e03f985810bf7b08/README.md",
+      "terms": "Kamai publishes the August results in the pinned README. Its dataset uses CC BY-NC 4.0 and its scorer uses Apache 2.0.",
+      "retrieved": "2026-12-24",
       "rows": 5,
       "unmatched": [
         "Kamai"
@@ -9263,10 +9263,6 @@
           "better": "higher",
           "note": "Recall on 15 released sheets, stored from 0 to 1."
         }
-      },
-      "failed": {
-        "date": "2026-12-23",
-        "error": "Missing AEC results"
       }
     },
     "aec-geometric-bench-nov-2026": {
@@ -48675,6 +48671,181 @@
         }
       }
     },
+    "artvs": {
+      "url": "https://artvs.ai/results/",
+      "feed": "https://artvs.ai/results/results.json, https://artvs.ai/results/artvs-results-2026-09.csv, https://artvs.ai/results/artvs-results-2026-09-task-types.csv, https://artvs.ai/results/methodology",
+      "terms": "ARTVS publishes the results under CC BY 4.0. Rates here use percentages.",
+      "retrieved": "2026-12-24",
+      "rows": 27,
+      "unmatched": [
+        "DeepSeek-Coder-V2-Lite",
+        "Granite 8B Code Instruct"
+      ],
+      "parts": {
+        "classification": {
+          "name": "Document classification",
+          "group": "Task family"
+        },
+        "invoice.classification": {
+          "name": "invoice.classification",
+          "group": "Task type",
+          "note": "The board reports the pass rate for 18 tasks."
+        },
+        "email.primary_classification": {
+          "name": "email.primary_classification",
+          "group": "Task type",
+          "note": "The board reports the pass rate for 18 tasks."
+        },
+        "support_ticket.category_classification": {
+          "name": "support_ticket.category_classification",
+          "group": "Task type",
+          "note": "The board reports the pass rate for 18 tasks."
+        },
+        "extraction": {
+          "name": "Invoice total",
+          "group": "Task family"
+        },
+        "invoice.field_extraction": {
+          "name": "invoice.field_extraction",
+          "group": "Task type",
+          "note": "The board reports the pass rate for 18 tasks."
+        },
+        "spreadsheet": {
+          "name": "Spreadsheet reasoning",
+          "group": "Task family"
+        },
+        "spreadsheet.single_value_lookup": {
+          "name": "spreadsheet.single_value_lookup",
+          "group": "Task type",
+          "note": "The board reports the pass rate for 18 tasks."
+        },
+        "spreadsheet.top_category_aggregation": {
+          "name": "spreadsheet.top_category_aggregation",
+          "group": "Task type",
+          "note": "The board reports the pass rate for 18 tasks."
+        },
+        "business.spreadsheet_operations": {
+          "name": "business.spreadsheet_operations",
+          "group": "Task type",
+          "note": "The board reports the pass rate for 18 tasks."
+        },
+        "toolcall": {
+          "name": "Tool calling",
+          "group": "Task family"
+        },
+        "toolcall.single": {
+          "name": "toolcall.single",
+          "group": "Task type",
+          "note": "The board reports the pass rate for 18 tasks."
+        },
+        "toolcall.distractor": {
+          "name": "toolcall.distractor",
+          "group": "Task type",
+          "note": "The board reports the pass rate for 18 tasks."
+        },
+        "robustness": {
+          "name": "Robustness and evidence",
+          "group": "Task family"
+        },
+        "business.document_robustness": {
+          "name": "business.document_robustness",
+          "group": "Task type",
+          "note": "The board reports the pass rate for 18 tasks."
+        },
+        "business.evidence_sufficiency": {
+          "name": "business.evidence_sufficiency",
+          "group": "Task type",
+          "note": "The board reports the pass rate for 18 tasks."
+        },
+        "business.robustness_confidence": {
+          "name": "business.robustness_confidence",
+          "group": "Task type",
+          "note": "The board reports the pass rate for 18 tasks."
+        },
+        "level1": {
+          "name": "Level 1",
+          "group": "Difficulty"
+        },
+        "level5": {
+          "name": "Level 5",
+          "group": "Difficulty"
+        },
+        "level9": {
+          "name": "Level 9",
+          "group": "Difficulty"
+        }
+      },
+      "stats": {
+        "passed": {
+          "name": "Tasks passed",
+          "unit": "count",
+          "better": "higher"
+        },
+        "scored": {
+          "name": "Tasks scored",
+          "unit": "count"
+        },
+        "format": {
+          "name": "Format adherence",
+          "unit": "%",
+          "better": "higher"
+        },
+        "ok": {
+          "name": "Replies that followed the format",
+          "unit": "count"
+        },
+        "checked": {
+          "name": "Replies checked for format",
+          "unit": "count"
+        },
+        "latency": {
+          "name": "Median latency",
+          "unit": "seconds",
+          "better": "lower"
+        },
+        "inputTokens": {
+          "name": "Mean input tokens per task",
+          "unit": "tokens",
+          "better": "lower"
+        },
+        "costPerSuccess": {
+          "name": "Cost per verified success",
+          "unit": "usd",
+          "better": "lower",
+          "note": "ARTVS estimates Claude costs from list prices and adds an estimate for truncated calls to recorded DeepSeek costs."
+        },
+        "wrong_answer": {
+          "name": "Wrong answer",
+          "unit": "count",
+          "better": "lower"
+        },
+        "malformed": {
+          "name": "Malformed output",
+          "unit": "count",
+          "better": "lower"
+        },
+        "truncated": {
+          "name": "Ran out of output budget",
+          "unit": "count",
+          "better": "lower"
+        },
+        "context_overflow": {
+          "name": "Input exceeded context",
+          "unit": "count",
+          "better": "lower"
+        },
+        "timeout": {
+          "name": "Timed out",
+          "unit": "count",
+          "better": "lower"
+        },
+        "refused": {
+          "name": "Blocked by safety filter",
+          "unit": "count",
+          "better": "lower"
+        }
+      }
+    },
     "arxiv-papers-analytical-search-snowflake": {
       "url": "https://web.archive.org/web/20260718152508/https://www.snowflake.com/en/blog/engineering/beyond-rag-enterprise-analytical-search/",
       "feed": "https://www.snowflake.com/adobe/dynamicmedia/deliver/dm-aid--1d02e097-2a81-4b1e-9cc1-fc2c68694d9a/figure-3.png?quality=85&preferwebp=true",
@@ -57013,6 +57184,42 @@
           "name": "ATLAScore (8K-128K)",
           "unit": "score",
           "better": "higher"
+        }
+      }
+    },
+    "atlas-mechanical-engineering": {
+      "url": "https://joinhandshake.com/research/benchmarks/atlas-mechanical-engineering/",
+      "feed": "https://joinhandshake.com/research/benchmarks/atlas-mechanical-engineering/ (__NEXT_DATA__ uploadedResults.results, v1.0.0)",
+      "terms": "Handshake AI Research publishes these aggregate scores and offers a CSV download. Its website terms apply.",
+      "retrieved": "2026-12-24",
+      "rows": 18,
+      "unmatched": [],
+      "chart": {
+        "title": "Rubric score and cost per task",
+        "x": {
+          "key": "cost",
+          "label": "Cost per task",
+          "unit": "$",
+          "better": "lower"
+        },
+        "y": {
+          "key": "score",
+          "label": "Rubric score",
+          "unit": "%",
+          "better": "higher"
+        }
+      },
+      "harnesses": "system",
+      "stats": {
+        "minutes": {
+          "name": "Average rollout time",
+          "unit": "minutes",
+          "better": "lower"
+        },
+        "inputTokens": {
+          "name": "Input tokens per task",
+          "unit": "tokens",
+          "better": "lower"
         }
       }
     },
@@ -183796,6 +184003,146 @@
         }
       }
     },
+    "cyclebench": {
+      "url": "https://parsewave.ai/cyclebench",
+      "feed": "https://parsewave.ai/cyclebench",
+      "terms": "Public aggregate results credited to Parsewave. The grading programs remain private.",
+      "host": "Parsewave",
+      "retrieved": "2026-12-24",
+      "rows": 7,
+      "unmatched": [
+        "Muse"
+      ],
+      "harnesses": "system",
+      "parts": {
+        "security": {
+          "name": "Security & Isolation"
+        },
+        "bus-net-fec": {
+          "name": "Bus, Network & FEC"
+        },
+        "cpu-memory": {
+          "name": "CPU & Memory"
+        },
+        "gpu-graphics": {
+          "name": "GPU & Graphics"
+        },
+        "ai-accel": {
+          "name": "AI & Accelerators"
+        },
+        "storage": {
+          "name": "Storage & Persistence"
+        }
+      },
+      "stats": {
+        "bestOf3": {
+          "name": "Best of three",
+          "unit": "%",
+          "better": "higher",
+          "note": "Mean of the best session for each design."
+        },
+        "maxSingleRun": {
+          "name": "Best single session",
+          "unit": "%",
+          "better": "higher"
+        },
+        "buildRate": {
+          "name": "Build rate",
+          "unit": "%",
+          "better": "higher"
+        },
+        "buildCount": {
+          "name": "Successful builds",
+          "unit": "count",
+          "better": "higher"
+        },
+        "exactShare": {
+          "name": "Exact checkpoints",
+          "unit": "%",
+          "better": "higher"
+        },
+        "groupMean": {
+          "name": "Mean feature group score",
+          "unit": "%",
+          "better": "higher"
+        },
+        "perfectGroups": {
+          "name": "Perfect feature groups",
+          "unit": "count",
+          "better": "higher"
+        },
+        "totalGroups": {
+          "name": "Feature groups evaluated",
+          "unit": "count"
+        },
+        "programsPassed": {
+          "name": "Programs solved",
+          "unit": "count",
+          "better": "higher"
+        },
+        "programsTotal": {
+          "name": "Programs tested",
+          "unit": "count"
+        },
+        "longPassed": {
+          "name": "Long programs solved",
+          "unit": "count",
+          "better": "higher"
+        },
+        "longTotal": {
+          "name": "Long programs tested",
+          "unit": "count"
+        },
+        "tasksPositiveAny": {
+          "name": "Designs with a positive reward",
+          "unit": "count",
+          "better": "higher"
+        },
+        "tasksPositiveAll3": {
+          "name": "Designs with three positive rewards",
+          "unit": "count",
+          "better": "higher"
+        },
+        "taskWins": {
+          "name": "Design wins",
+          "unit": "count"
+        },
+        "meanMinutes": {
+          "name": "Mean session time",
+          "unit": "minutes",
+          "better": "lower"
+        },
+        "medianMinutes": {
+          "name": "Median session time",
+          "unit": "minutes",
+          "better": "lower"
+        },
+        "totalHours": {
+          "name": "Total agent hours",
+          "unit": "hours"
+        },
+        "timeoutCount": {
+          "name": "Sessions reaching the time limit",
+          "unit": "count"
+        },
+        "timeoutRate": {
+          "name": "Time limit rate",
+          "unit": "%"
+        },
+        "cacheHitPct": {
+          "name": "Cache hit rate",
+          "unit": "%"
+        },
+        "meanInputTokensM": {
+          "name": "Mean input tokens",
+          "unit": "millions"
+        },
+        "meanOutputTokensK": {
+          "name": "Mean output tokens",
+          "unit": "thousands"
+        }
+      }
+    },
     "cypherbench": {
       "url": "https://aclanthology.org/2025.acl-long.438/",
       "feed": "https://aclanthology.org/2025.acl-long.438.pdf",
@@ -288920,8 +289267,8 @@
       "feed": "https://www.frontier-3d.com/",
       "terms": "Million allows public reads in robots.txt. The report credits Million Software Inc. and lists no separate results license.",
       "headline": "Million reports Elo ratings from blind game comparisons. The 95% confidence limits use the signed offsets shown in the report.",
-      "retrieved": "2026-12-23",
-      "rows": 10,
+      "retrieved": "2026-12-24",
+      "rows": 11,
       "unmatched": [],
       "stats": {
         "buildMinutes": {
@@ -288934,10 +289281,6 @@
           "unit": "usd",
           "better": "lower"
         }
-      },
-      "failed": {
-        "date": "2026-12-23",
-        "error": "Review Frontier3D ranking columns or model count"
       }
     },
     "frontier3dbench": {
@@ -418376,7 +418719,7 @@
       "feed": "https://racingemperor.github.io/LIBERO-Pro2.0/data/results.json",
       "terms": "Public aggregate JSON from the project leaderboard. The host returns 404 for robots.txt. The project pages link no separate usage terms.",
       "headline": "The authors average 167 applicable suite and perturbation combinations. The project marks entries that still await an independent retest.",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-24",
       "rows": 12,
       "unmatched": [
         "Anchor-Align",
@@ -418688,10 +419031,6 @@
           "name": "Baseline trials per task",
           "unit": "count"
         }
-      },
-      "failed": {
-        "date": "2026-12-23",
-        "error": "Review changed scope for libero-pro2/unperturbed"
       }
     },
     "libero-rig": {
@@ -619351,8 +619690,8 @@
       "url": "https://parsebench.ai",
       "feed": "https://raw.githubusercontent.com/run-llama/ParseBench/abddf6d9efc22fd5cfcf6921e88a4f462549707f/leaderboard-v2.csv",
       "terms": "LlamaIndex publishes this downloadable CSV in the public ParseBench repository; robots.txt permits the raw file path.",
-      "headline": "The ranking uses the December 17 results. The separate December 18 table uses ParseBench 2.3.0 and dataset v2.14.",
-      "retrieved": "2026-12-23",
+      "headline": "The ranking uses the December 17 results. The December 18 and December 23 tables use scorer 2.3.0 with datasets v2.14 and v2.17 respectively.",
+      "retrieved": "2026-12-24",
       "rows": 30,
       "unmatched": [
         "Azure Document Intelligence (layout)",
@@ -619443,10 +619782,6 @@
           "unit": "usd",
           "better": "lower"
         }
-      },
-      "failed": {
-        "date": "2026-12-23",
-        "error": "ParseBench 2 changed since the December 18 rescore. Review the scorer and dataset versions."
       }
     },
     "parsinlu": {
@@ -667954,8 +668289,8 @@
       "feed": "https://labs.ramp.com/physics-runs/combined-104/results.json",
       "terms": "Ramp Labs publishes aggregate results alongside its article. The reader excludes replay assets. https://ramp.com/legal/ramp-labs-terms",
       "headline": "Win@10 is the percentage of 104 levels solved within ten simulation attempts at one reasoning setting. Ramp also caps runs at 120 model requests or 30 minutes.",
-      "retrieved": "2026-12-23",
-      "rows": 90,
+      "retrieved": "2026-12-24",
+      "rows": 102,
       "unmatched": [
         "deepseek-v4.1-flash-1017-fast",
         "helium",
@@ -668032,10 +668367,6 @@
           "better": "lower",
           "note": "Ramp reports mean usage through the ten-attempt limit."
         }
-      },
-      "failed": {
-        "date": "2026-12-23",
-        "error": "Ramp Physics coverage changed"
       }
     },
     "ramp-runtime-agents": {
@@ -701473,11 +701804,11 @@
       }
     },
     "rotom-champ-bench": {
-      "url": "https://rotomarena.org/benchmarks/rotom-champ-bench/",
-      "feed": "https://rotomarena.org/benchmarks/rotom-champ-bench/",
+      "url": "https://rotomarena.org/leaderboard/champions-bss-own-teams-c6/",
+      "feed": "https://rotomarena.org/leaderboard/champions-bss-own-teams-c6/",
       "terms": "RotomArena dedicates ratings and match data to CC0. https://rotomarena.org/credits/",
       "headline": "The c6 rating averages Mirror Elo and Own-Team Elo. GPT-OSS 20B anchors both at 1500. Provisional entries are excluded.",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-24",
       "rows": 17,
       "unmatched": [
         "Bonsai 2 27B",
@@ -701544,17 +701875,13 @@
           "unit": "usd",
           "better": "lower"
         }
-      },
-      "failed": {
-        "date": "2026-12-23",
-        "error": "Rotom rating version changed"
       }
     },
     "rotom-gen9-bench": {
       "url": "https://rotomarena.org/leaderboard/gen9ou-own-teams/",
       "feed": "https://rotomarena.org/leaderboard/gen9ou-own-teams/",
       "terms": "The robots file publishes content signals. RotomArena dedicates its ratings and match data to CC0. Smogon teams and Pokémon assets have separate rights. https://rotomarena.org/credits/",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-24",
       "rows": 8,
       "unmatched": [
         "Bonsai 2 27B",
@@ -701605,10 +701932,6 @@
           "name": "Tokens per turn",
           "unit": "tokens"
         }
-      },
-      "failed": {
-        "date": "2026-12-23",
-        "error": "Rotom Gen9 s4: changed table layout"
       }
     },
     "roughcut-bench": {

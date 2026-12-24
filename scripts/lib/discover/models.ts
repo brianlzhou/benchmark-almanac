@@ -18,6 +18,8 @@ export interface ModelSource {
   source: string;
   kind: Kind;
   url: string;
+  /** The lab post's own date. Earlier mentions keep their original discovery dates. */
+  published?: string;
 }
 export interface ModelFind {
   key: string;
@@ -374,12 +376,13 @@ interface LabPost {
   url: string;
   title?: string;
   date?: string;
+  published?: string;
   /** The text a feed gives for the post. */
   summary?: string;
 }
 /** The posts a list names, with a title and a date when it gives them. */
 export function postsOf(site: LabSite, text: string): LabPost[] {
-  if (site.kind === 'feed') return parseFeed(text).map((p) => ({ url: p.link, title: p.title, date: p.date, summary: stripTags(p.html ?? '').trim() || undefined }));
+  if (site.kind === 'feed') return parseFeed(text).map((p) => ({ url: p.link, title: p.title, date: p.date, published: p.published, summary: stripTags(p.html ?? '').trim() || undefined }));
   if (site.kind === 'sitemap')
     return [...text.matchAll(/<url>([\s\S]*?)<\/url>/g)]
       .map((m) => ({ url: m[1].match(/<loc>\s*([^<\s]+)\s*<\/loc>/)?.[1] ?? '', date: m[1].match(/<lastmod>(\d{4}-\d\d-\d\d)/)?.[1] }))
@@ -463,7 +466,7 @@ export function launchedModels(titles: string[], lead: string): string[] {
 function openAIHeadlines(posts: LabPost[], fresh: LabPost[], x: ModelReader) {
   const days = new Set(fresh.map(p => p.date));
   const articles = posts.filter(p => p.date && days.has(p.date) && /^https:\/\/openai\.com\/index\/[\w-]+\/?$/.test(p.url))
-    .map(p => ({ url: p.url, path: p.url.replace(/\/$/, ''), date: p.date, fresh: fresh.includes(p),
+    .map(p => ({ url: p.url, path: p.url.replace(/\/$/, ''), date: p.date, published: p.published, fresh: fresh.includes(p),
       title: plainHyphens(p.title ?? ''), summary: plainHyphens(p.summary ?? '') }))
     .filter(p => !NOT_YET.test(p.title + ' ' + p.summary));
   const found = new Set<string>();
@@ -475,7 +478,7 @@ function openAIHeadlines(posts: LabPost[], fresh: LabPost[], x: ModelReader) {
       (q.summary.startsWith('OpenAI used ' + name + ' to ') || q.summary.startsWith('OpenAI uses ' + name + ' to ')));
     if (!corroborated) continue;
     found.add(name);
-    x.add({ name, url: p.url, org: 'OpenAI', created: p.date }, { source: 'OpenAI site', kind: 'lab-post', url: p.url });
+    x.add({ name, url: p.url, org: 'OpenAI', created: p.date }, { source: 'OpenAI site', kind: 'lab-post', url: p.url, published: p.published });
   }
 }
 
@@ -568,7 +571,9 @@ export async function labSites(x: ModelReader) {
         found = launchedModels(pageTitles(html, p.title), stripTags(main).slice(0, 4000));
         if (site.list === TM_BLOG) found = [...new Set([...found, ...thinkingMachinesReleases(main)])];
       }
-      for (const name of found) x.add({ name, url: p.url, org: site.lab, created: p.date }, { source: `${site.lab} site`, kind: 'lab-post', url: p.url });
+      // A sitemap's lastmod and an Atom update can refer to an edit of an old post.
+      const published = site.kind === 'index' ? p.date : p.published;
+      for (const name of found) x.add({ name, url: p.url, org: site.lab, created: p.date }, { source: `${site.lab} site`, kind: 'lab-post', url: p.url, published });
     }
     if (site.lab === 'OpenAI') openAIHeadlines(posts, fresh, x);
     x.seen[k] = posts.filter((p) => !unread.has(p.url)).map((p) => p.url);
