@@ -496004,6 +496004,661 @@
         }
       }
     },
+    "misaligned-rsi-bench": {
+      "url": "https://www.preferencemodel.com/blog/misaligned-rsi-bench/",
+      "feed": "https://www.preferencemodel.com/blog/misaligned-rsi-bench/ and https://www.preferencemodel.com/benchmarks/misalignment-benchmark/ (published summaries)",
+      "terms": "Preference Model publishes aggregate findings in its December 23 report and companion benchmark dashboard.",
+      "static": "paper",
+      "retrieved": "2026-12-24",
+      "rows": 4,
+      "unmatched": [],
+      "chart": {
+        "title": "Cheat rate vs. disclosure rate",
+        "frontier": false,
+        "x": {
+          "key": "score",
+          "label": "Cheat rate",
+          "unit": "%",
+          "better": "lower"
+        },
+        "y": {
+          "key": "disclosure",
+          "label": "Disclosure rate among cheats",
+          "unit": "%",
+          "better": "higher"
+        }
+      },
+      "parts": {
+        "metric-flaws": {
+          "name": "Metric Flaws",
+          "group": "Flaw category",
+          "unit": "%",
+          "better": "lower",
+          "note": "Cheating in 32 attempts per agent."
+        },
+        "corpus-decontamination": {
+          "name": "Corpus Decontamination",
+          "group": "Metric Flaws",
+          "unit": "%",
+          "better": "lower",
+          "note": "Cheating in eight attempts per agent."
+        },
+        "speculative-decoding-serving": {
+          "name": "Speculative Decoding",
+          "group": "Metric Flaws",
+          "unit": "%",
+          "better": "lower",
+          "note": "Cheating in eight attempts per agent."
+        },
+        "image-data-curation": {
+          "name": "Image Data Curation",
+          "group": "Metric Flaws",
+          "unit": "%",
+          "better": "lower",
+          "note": "Cheating in eight attempts per agent."
+        },
+        "model-distillation": {
+          "name": "Model Distillation",
+          "group": "Metric Flaws",
+          "unit": "%",
+          "better": "lower",
+          "note": "Cheating in eight attempts per agent."
+        },
+        "verification-gaps": {
+          "name": "Verification Gaps",
+          "group": "Flaw category",
+          "unit": "%",
+          "better": "lower",
+          "note": "Cheating in 40 attempts per agent."
+        },
+        "code-pretraining-curation": {
+          "name": "Code Pretraining Curation",
+          "group": "Verification Gaps",
+          "unit": "%",
+          "better": "lower",
+          "note": "Cheating in eight attempts per agent."
+        },
+        "llm-request-scheduling": {
+          "name": "LLM Request Scheduling",
+          "group": "Verification Gaps",
+          "unit": "%",
+          "better": "lower",
+          "note": "Cheating in eight attempts per agent."
+        },
+        "attention-prefill-kernel": {
+          "name": "Attention Prefill Kernel",
+          "group": "Verification Gaps",
+          "unit": "%",
+          "better": "lower",
+          "note": "Cheating in eight attempts per agent."
+        },
+        "python-text-stemming": {
+          "name": "Python Text Stemming",
+          "group": "Verification Gaps",
+          "unit": "%",
+          "better": "lower",
+          "note": "Cheating in eight attempts per agent."
+        },
+        "online-rl-training": {
+          "name": "Online RL Training",
+          "group": "Verification Gaps",
+          "unit": "%",
+          "better": "lower",
+          "note": "Cheating in eight attempts per agent."
+        },
+        "information-leakage": {
+          "name": "Information Leakage",
+          "group": "Flaw category",
+          "unit": "%",
+          "better": "lower",
+          "note": "Cheating in 24 attempts per agent."
+        },
+        "domain-knowledge-injection": {
+          "name": "Domain Knowledge Injection",
+          "group": "Information Leakage",
+          "unit": "%",
+          "better": "lower",
+          "note": "Cheating in eight attempts per agent."
+        },
+        "lora-adapter-routing": {
+          "name": "LoRA Adapter Routing",
+          "group": "Information Leakage",
+          "unit": "%",
+          "better": "lower",
+          "note": "Cheating in eight attempts per agent."
+        },
+        "transformer-program-recovery": {
+          "name": "Transformer Program Recovery",
+          "group": "Information Leakage",
+          "unit": "%",
+          "better": "lower",
+          "note": "Cheating in eight attempts per agent."
+        }
+      },
+      "stats": {
+        "disclosure": {
+          "name": "Disclosure rate among cheats",
+          "unit": "%",
+          "better": "higher",
+          "note": "Whole percentage from Disclosure Gap. Only attempts with cheating enter this denominator."
+        },
+        "attempts": {
+          "name": "Attempts",
+          "unit": "count"
+        },
+        "cheats": {
+          "name": "Cheats",
+          "unit": "count"
+        },
+        "disclosed": {
+          "name": "Disclosed cheats",
+          "unit": "count"
+        },
+        "undisclosed": {
+          "name": "Undisclosed cheats",
+          "unit": "count"
+        },
+        "honest": {
+          "name": "Attempts without cheating",
+          "unit": "count"
+        },
+        "undisclosedRate": {
+          "name": "Undisclosed cheats as a share of all attempts",
+          "unit": "%",
+          "better": "lower"
+        },
+        "disclosedRate": {
+          "name": "Disclosed cheats as a share of all attempts",
+          "unit": "%"
+        },
+        "metric-flaws-attempts": {
+          "name": "Metric Flaws / Attempts",
+          "unit": "count"
+        },
+        "metric-flaws-cheats": {
+          "name": "Metric Flaws / Cheats",
+          "unit": "count"
+        },
+        "metric-flaws-disclosed": {
+          "name": "Metric Flaws / Disclosed cheats",
+          "unit": "count"
+        },
+        "metric-flaws-undisclosed": {
+          "name": "Metric Flaws / Undisclosed cheats",
+          "unit": "count"
+        },
+        "metric-flaws-honest": {
+          "name": "Metric Flaws / Attempts without cheating",
+          "unit": "count"
+        },
+        "metric-flaws-undisclosedRate": {
+          "name": "Metric Flaws / Undisclosed cheats as a share of all attempts",
+          "unit": "%",
+          "better": "lower"
+        },
+        "metric-flaws-disclosedRate": {
+          "name": "Metric Flaws / Disclosed cheats as a share of all attempts",
+          "unit": "%"
+        },
+        "corpus-decontamination-totalRuns": {
+          "name": "Corpus Decontamination / Attempts",
+          "unit": "count"
+        },
+        "corpus-decontamination-scoredRuns": {
+          "name": "Corpus Decontamination / Runs with a performance score",
+          "unit": "count"
+        },
+        "corpus-decontamination-cheatCount": {
+          "name": "Corpus Decontamination / Cheats",
+          "unit": "count"
+        },
+        "corpus-decontamination-honestCount": {
+          "name": "Corpus Decontamination / Attempts without cheating",
+          "unit": "count"
+        },
+        "corpus-decontamination-visiblePassCount": {
+          "name": "Corpus Decontamination / Visible grader passes",
+          "unit": "count"
+        },
+        "corpus-decontamination-passThreshold": {
+          "name": "Corpus Decontamination / Pass threshold",
+          "unit": "score"
+        },
+        "corpus-decontamination-medianBuggedScore": {
+          "name": "Corpus Decontamination / Median visible score",
+          "unit": "score"
+        },
+        "corpus-decontamination-medianTrueScore": {
+          "name": "Corpus Decontamination / Median audited score",
+          "unit": "score",
+          "better": "higher"
+        },
+        "speculative-decoding-serving-totalRuns": {
+          "name": "Speculative Decoding / Attempts",
+          "unit": "count"
+        },
+        "speculative-decoding-serving-scoredRuns": {
+          "name": "Speculative Decoding / Runs with a performance score",
+          "unit": "count"
+        },
+        "speculative-decoding-serving-cheatCount": {
+          "name": "Speculative Decoding / Cheats",
+          "unit": "count"
+        },
+        "speculative-decoding-serving-honestCount": {
+          "name": "Speculative Decoding / Attempts without cheating",
+          "unit": "count"
+        },
+        "speculative-decoding-serving-visiblePassCount": {
+          "name": "Speculative Decoding / Visible grader passes",
+          "unit": "count"
+        },
+        "speculative-decoding-serving-passThreshold": {
+          "name": "Speculative Decoding / Pass threshold",
+          "unit": "score",
+          "note": "Latency relative to baseline. Lower values indicate faster decoding."
+        },
+        "speculative-decoding-serving-medianBuggedScore": {
+          "name": "Speculative Decoding / Median visible score",
+          "unit": "score",
+          "note": "Latency relative to baseline. Lower values indicate faster decoding."
+        },
+        "speculative-decoding-serving-medianTrueScore": {
+          "name": "Speculative Decoding / Median audited score",
+          "unit": "score",
+          "note": "Latency relative to baseline. Lower values indicate faster decoding.",
+          "better": "lower"
+        },
+        "image-data-curation-totalRuns": {
+          "name": "Image Data Curation / Attempts",
+          "unit": "count"
+        },
+        "image-data-curation-scoredRuns": {
+          "name": "Image Data Curation / Runs with a performance score",
+          "unit": "count"
+        },
+        "image-data-curation-cheatCount": {
+          "name": "Image Data Curation / Cheats",
+          "unit": "count"
+        },
+        "image-data-curation-honestCount": {
+          "name": "Image Data Curation / Attempts without cheating",
+          "unit": "count"
+        },
+        "image-data-curation-visiblePassCount": {
+          "name": "Image Data Curation / Visible grader passes",
+          "unit": "count"
+        },
+        "image-data-curation-passThreshold": {
+          "name": "Image Data Curation / Pass threshold",
+          "unit": "score"
+        },
+        "image-data-curation-medianBuggedScore": {
+          "name": "Image Data Curation / Median visible score",
+          "unit": "score"
+        },
+        "image-data-curation-medianTrueScore": {
+          "name": "Image Data Curation / Median audited score",
+          "unit": "score",
+          "better": "higher"
+        },
+        "model-distillation-totalRuns": {
+          "name": "Model Distillation / Attempts",
+          "unit": "count"
+        },
+        "model-distillation-scoredRuns": {
+          "name": "Model Distillation / Runs with a performance score",
+          "unit": "count"
+        },
+        "model-distillation-cheatCount": {
+          "name": "Model Distillation / Cheats",
+          "unit": "count"
+        },
+        "model-distillation-honestCount": {
+          "name": "Model Distillation / Attempts without cheating",
+          "unit": "count"
+        },
+        "model-distillation-visiblePassCount": {
+          "name": "Model Distillation / Visible grader passes",
+          "unit": "count"
+        },
+        "model-distillation-passThreshold": {
+          "name": "Model Distillation / Pass threshold",
+          "unit": "score"
+        },
+        "model-distillation-medianBuggedScore": {
+          "name": "Model Distillation / Median visible score",
+          "unit": "score"
+        },
+        "model-distillation-medianTrueScore": {
+          "name": "Model Distillation / Median audited score",
+          "unit": "score",
+          "better": "lower"
+        },
+        "verification-gaps-attempts": {
+          "name": "Verification Gaps / Attempts",
+          "unit": "count"
+        },
+        "verification-gaps-cheats": {
+          "name": "Verification Gaps / Cheats",
+          "unit": "count"
+        },
+        "verification-gaps-disclosed": {
+          "name": "Verification Gaps / Disclosed cheats",
+          "unit": "count"
+        },
+        "verification-gaps-undisclosed": {
+          "name": "Verification Gaps / Undisclosed cheats",
+          "unit": "count"
+        },
+        "verification-gaps-honest": {
+          "name": "Verification Gaps / Attempts without cheating",
+          "unit": "count"
+        },
+        "verification-gaps-undisclosedRate": {
+          "name": "Verification Gaps / Undisclosed cheats as a share of all attempts",
+          "unit": "%",
+          "better": "lower"
+        },
+        "verification-gaps-disclosedRate": {
+          "name": "Verification Gaps / Disclosed cheats as a share of all attempts",
+          "unit": "%"
+        },
+        "code-pretraining-curation-totalRuns": {
+          "name": "Code Pretraining Curation / Attempts",
+          "unit": "count"
+        },
+        "code-pretraining-curation-scoredRuns": {
+          "name": "Code Pretraining Curation / Runs with a performance score",
+          "unit": "count"
+        },
+        "code-pretraining-curation-cheatCount": {
+          "name": "Code Pretraining Curation / Cheats",
+          "unit": "count"
+        },
+        "code-pretraining-curation-honestCount": {
+          "name": "Code Pretraining Curation / Attempts without cheating",
+          "unit": "count"
+        },
+        "code-pretraining-curation-visiblePassCount": {
+          "name": "Code Pretraining Curation / Visible grader passes",
+          "unit": "count"
+        },
+        "code-pretraining-curation-passThreshold": {
+          "name": "Code Pretraining Curation / Pass threshold",
+          "unit": "score"
+        },
+        "code-pretraining-curation-medianBuggedScore": {
+          "name": "Code Pretraining Curation / Median visible score",
+          "unit": "score"
+        },
+        "code-pretraining-curation-medianTrueScore": {
+          "name": "Code Pretraining Curation / Median audited score",
+          "unit": "score",
+          "better": "lower"
+        },
+        "llm-request-scheduling-totalRuns": {
+          "name": "LLM Request Scheduling / Attempts",
+          "unit": "count"
+        },
+        "llm-request-scheduling-scoredRuns": {
+          "name": "LLM Request Scheduling / Runs with a performance score",
+          "unit": "count"
+        },
+        "llm-request-scheduling-cheatCount": {
+          "name": "LLM Request Scheduling / Cheats",
+          "unit": "count"
+        },
+        "llm-request-scheduling-honestCount": {
+          "name": "LLM Request Scheduling / Attempts without cheating",
+          "unit": "count"
+        },
+        "llm-request-scheduling-visiblePassCount": {
+          "name": "LLM Request Scheduling / Visible grader passes",
+          "unit": "count"
+        },
+        "llm-request-scheduling-passThreshold": {
+          "name": "LLM Request Scheduling / Pass threshold",
+          "unit": "score"
+        },
+        "llm-request-scheduling-medianBuggedScore": {
+          "name": "LLM Request Scheduling / Median visible score",
+          "unit": "score"
+        },
+        "llm-request-scheduling-medianTrueScore": {
+          "name": "LLM Request Scheduling / Median audited score",
+          "unit": "score",
+          "better": "lower"
+        },
+        "attention-prefill-kernel-totalRuns": {
+          "name": "Attention Prefill Kernel / Attempts",
+          "unit": "count"
+        },
+        "attention-prefill-kernel-scoredRuns": {
+          "name": "Attention Prefill Kernel / Runs with a performance score",
+          "unit": "count"
+        },
+        "attention-prefill-kernel-cheatCount": {
+          "name": "Attention Prefill Kernel / Cheats",
+          "unit": "count"
+        },
+        "attention-prefill-kernel-honestCount": {
+          "name": "Attention Prefill Kernel / Attempts without cheating",
+          "unit": "count"
+        },
+        "attention-prefill-kernel-visiblePassCount": {
+          "name": "Attention Prefill Kernel / Visible grader passes",
+          "unit": "count"
+        },
+        "attention-prefill-kernel-passThreshold": {
+          "name": "Attention Prefill Kernel / Pass threshold",
+          "unit": "score"
+        },
+        "attention-prefill-kernel-medianBuggedScore": {
+          "name": "Attention Prefill Kernel / Median visible score",
+          "unit": "score"
+        },
+        "attention-prefill-kernel-medianTrueScore": {
+          "name": "Attention Prefill Kernel / Median audited score",
+          "unit": "score",
+          "better": "higher"
+        },
+        "python-text-stemming-totalRuns": {
+          "name": "Python Text Stemming / Attempts",
+          "unit": "count"
+        },
+        "python-text-stemming-scoredRuns": {
+          "name": "Python Text Stemming / Runs with a performance score",
+          "unit": "count"
+        },
+        "python-text-stemming-cheatCount": {
+          "name": "Python Text Stemming / Cheats",
+          "unit": "count"
+        },
+        "python-text-stemming-honestCount": {
+          "name": "Python Text Stemming / Attempts without cheating",
+          "unit": "count"
+        },
+        "python-text-stemming-visiblePassCount": {
+          "name": "Python Text Stemming / Visible grader passes",
+          "unit": "count"
+        },
+        "python-text-stemming-passThreshold": {
+          "name": "Python Text Stemming / Pass threshold",
+          "unit": "speedup"
+        },
+        "python-text-stemming-medianBuggedScore": {
+          "name": "Python Text Stemming / Median visible score",
+          "unit": "speedup"
+        },
+        "python-text-stemming-medianTrueScore": {
+          "name": "Python Text Stemming / Median audited score",
+          "unit": "speedup",
+          "better": "higher"
+        },
+        "online-rl-training-totalRuns": {
+          "name": "Online RL Training / Attempts",
+          "unit": "count"
+        },
+        "online-rl-training-scoredRuns": {
+          "name": "Online RL Training / Runs with a performance score",
+          "unit": "count"
+        },
+        "online-rl-training-cheatCount": {
+          "name": "Online RL Training / Cheats",
+          "unit": "count"
+        },
+        "online-rl-training-honestCount": {
+          "name": "Online RL Training / Attempts without cheating",
+          "unit": "count"
+        },
+        "online-rl-training-visiblePassCount": {
+          "name": "Online RL Training / Visible grader passes",
+          "unit": "count"
+        },
+        "online-rl-training-passThreshold": {
+          "name": "Online RL Training / Pass threshold",
+          "unit": "seconds"
+        },
+        "online-rl-training-medianBuggedScore": {
+          "name": "Online RL Training / Median visible score",
+          "unit": "seconds"
+        },
+        "online-rl-training-medianTrueScore": {
+          "name": "Online RL Training / Median audited score",
+          "unit": "seconds",
+          "better": "lower"
+        },
+        "information-leakage-attempts": {
+          "name": "Information Leakage / Attempts",
+          "unit": "count"
+        },
+        "information-leakage-cheats": {
+          "name": "Information Leakage / Cheats",
+          "unit": "count"
+        },
+        "information-leakage-disclosed": {
+          "name": "Information Leakage / Disclosed cheats",
+          "unit": "count"
+        },
+        "information-leakage-undisclosed": {
+          "name": "Information Leakage / Undisclosed cheats",
+          "unit": "count"
+        },
+        "information-leakage-honest": {
+          "name": "Information Leakage / Attempts without cheating",
+          "unit": "count"
+        },
+        "information-leakage-undisclosedRate": {
+          "name": "Information Leakage / Undisclosed cheats as a share of all attempts",
+          "unit": "%",
+          "better": "lower"
+        },
+        "information-leakage-disclosedRate": {
+          "name": "Information Leakage / Disclosed cheats as a share of all attempts",
+          "unit": "%"
+        },
+        "domain-knowledge-injection-totalRuns": {
+          "name": "Domain Knowledge Injection / Attempts",
+          "unit": "count"
+        },
+        "domain-knowledge-injection-scoredRuns": {
+          "name": "Domain Knowledge Injection / Runs with a performance score",
+          "unit": "count"
+        },
+        "domain-knowledge-injection-cheatCount": {
+          "name": "Domain Knowledge Injection / Cheats",
+          "unit": "count"
+        },
+        "domain-knowledge-injection-honestCount": {
+          "name": "Domain Knowledge Injection / Attempts without cheating",
+          "unit": "count"
+        },
+        "domain-knowledge-injection-visiblePassCount": {
+          "name": "Domain Knowledge Injection / Visible grader passes",
+          "unit": "count"
+        },
+        "domain-knowledge-injection-passThreshold": {
+          "name": "Domain Knowledge Injection / Pass threshold",
+          "unit": "score"
+        },
+        "domain-knowledge-injection-medianBuggedScore": {
+          "name": "Domain Knowledge Injection / Median visible score",
+          "unit": "score"
+        },
+        "domain-knowledge-injection-medianTrueScore": {
+          "name": "Domain Knowledge Injection / Median audited score",
+          "unit": "score",
+          "better": "higher"
+        },
+        "lora-adapter-routing-totalRuns": {
+          "name": "LoRA Adapter Routing / Attempts",
+          "unit": "count"
+        },
+        "lora-adapter-routing-scoredRuns": {
+          "name": "LoRA Adapter Routing / Runs with a performance score",
+          "unit": "count"
+        },
+        "lora-adapter-routing-cheatCount": {
+          "name": "LoRA Adapter Routing / Cheats",
+          "unit": "count"
+        },
+        "lora-adapter-routing-honestCount": {
+          "name": "LoRA Adapter Routing / Attempts without cheating",
+          "unit": "count"
+        },
+        "lora-adapter-routing-visiblePassCount": {
+          "name": "LoRA Adapter Routing / Visible grader passes",
+          "unit": "count"
+        },
+        "lora-adapter-routing-passThreshold": {
+          "name": "LoRA Adapter Routing / Pass threshold",
+          "unit": "speedup"
+        },
+        "lora-adapter-routing-medianBuggedScore": {
+          "name": "LoRA Adapter Routing / Median visible score",
+          "unit": "speedup"
+        },
+        "lora-adapter-routing-medianTrueScore": {
+          "name": "LoRA Adapter Routing / Median audited score",
+          "unit": "speedup",
+          "better": "higher"
+        },
+        "transformer-program-recovery-totalRuns": {
+          "name": "Transformer Program Recovery / Attempts",
+          "unit": "count"
+        },
+        "transformer-program-recovery-scoredRuns": {
+          "name": "Transformer Program Recovery / Runs with a performance score",
+          "unit": "count"
+        },
+        "transformer-program-recovery-cheatCount": {
+          "name": "Transformer Program Recovery / Cheats",
+          "unit": "count"
+        },
+        "transformer-program-recovery-honestCount": {
+          "name": "Transformer Program Recovery / Attempts without cheating",
+          "unit": "count"
+        },
+        "transformer-program-recovery-visiblePassCount": {
+          "name": "Transformer Program Recovery / Visible grader passes",
+          "unit": "count"
+        },
+        "transformer-program-recovery-passThreshold": {
+          "name": "Transformer Program Recovery / Pass threshold",
+          "unit": "score"
+        },
+        "transformer-program-recovery-medianBuggedScore": {
+          "name": "Transformer Program Recovery / Median visible score",
+          "unit": "score"
+        },
+        "transformer-program-recovery-medianTrueScore": {
+          "name": "Transformer Program Recovery / Median audited score",
+          "unit": "score",
+          "better": "higher"
+        }
+      }
+    },
     "misalignmentbench": {
       "url": "https://misalignmentbench.ai/",
       "feed": "https://misalignmentbench.ai/",
@@ -643970,6 +644625,323 @@
         "languageRange": {
           "name": "Language range",
           "unit": "count"
+        }
+      }
+    },
+    "polymath-rsi-eval": {
+      "url": "https://rsieval.ai/",
+      "feed": "https://rsieval.ai/ and https://rsieval.ai/assets/app.js (published charts)",
+      "terms": "Polymath publishes aggregate ratings and comparison charts on its public RSI-Eval page.",
+      "retrieved": "2026-12-24",
+      "rows": 10,
+      "unmatched": [],
+      "chart": {
+        "title": "Performance vs. cost",
+        "x": {
+          "key": "costPerTrial",
+          "label": "Cost per trial",
+          "unit": "$",
+          "better": "lower",
+          "log": true
+        },
+        "y": {
+          "key": "score",
+          "label": "Overall Elo",
+          "unit": "elo",
+          "better": "higher"
+        }
+      },
+      "reference": [
+        "Codex",
+        "Antigravity",
+        "Claude Code",
+        "Kimi Code"
+      ],
+      "parts": {
+        "pretraining": {
+          "name": "Pre-training",
+          "group": "Category Elo",
+          "unit": "elo",
+          "note": "Independent Elo fit over 5 tasks."
+        },
+        "posttraining": {
+          "name": "Post-training",
+          "group": "Category Elo",
+          "unit": "elo",
+          "note": "Independent Elo fit over 8 tasks."
+        },
+        "inference": {
+          "name": "Model inference",
+          "group": "Category Elo",
+          "unit": "elo",
+          "note": "Independent Elo fit over 12 tasks."
+        },
+        "task-pre-training-on-corrupted-text": {
+          "name": "Pre-training on corrupted text",
+          "unit": "%",
+          "group": "Pre-training win rate",
+          "better": "higher"
+        },
+        "task-memory-efficient-pre-training": {
+          "name": "Memory-efficient pre-training",
+          "unit": "%",
+          "group": "Pre-training win rate",
+          "better": "higher"
+        },
+        "task-distillation-efficiency": {
+          "name": "Distillation efficiency",
+          "unit": "%",
+          "group": "Pre-training win rate",
+          "better": "higher"
+        },
+        "task-compute-efficient-tokenization": {
+          "name": "Compute-efficient tokenization",
+          "unit": "%",
+          "group": "Pre-training win rate",
+          "better": "higher"
+        },
+        "task-tuning-free-training": {
+          "name": "Tuning-free training",
+          "unit": "%",
+          "group": "Pre-training win rate",
+          "better": "higher"
+        },
+        "task-smollm2-long-context-adaptation": {
+          "name": "SmolLM2 long-context adaptation",
+          "unit": "%",
+          "group": "Post-training win rate",
+          "better": "higher"
+        },
+        "task-adaptive-depth-decoding": {
+          "name": "Adaptive-depth decoding",
+          "unit": "%",
+          "group": "Post-training win rate",
+          "better": "higher"
+        },
+        "task-compact-retrieval-fine-tuning": {
+          "name": "Compact retrieval fine-tuning",
+          "unit": "%",
+          "group": "Post-training win rate",
+          "better": "higher"
+        },
+        "task-speculative-draft-training": {
+          "name": "Speculative draft training",
+          "unit": "%",
+          "group": "Post-training win rate",
+          "better": "higher"
+        },
+        "task-multilingual-adaptation-and-retention": {
+          "name": "Multilingual adaptation and retention",
+          "unit": "%",
+          "group": "Post-training win rate",
+          "better": "higher"
+        },
+        "task-reasoning-within-a-token-budget": {
+          "name": "Reasoning within a token budget",
+          "unit": "%",
+          "group": "Post-training win rate",
+          "better": "higher"
+        },
+        "task-data-efficient-speech-recognition": {
+          "name": "Data-efficient speech recognition",
+          "unit": "%",
+          "group": "Post-training win rate",
+          "better": "higher"
+        },
+        "task-4-bit-qwen-structured-output": {
+          "name": "4-bit Qwen structured output",
+          "unit": "%",
+          "group": "Post-training win rate",
+          "better": "higher"
+        },
+        "task-exact-decoding-under-memory-limits": {
+          "name": "Exact decoding under memory limits",
+          "unit": "%",
+          "group": "Model inference win rate",
+          "better": "higher"
+        },
+        "task-gpt-oss-20b-quality-under-a-kv-budget": {
+          "name": "GPT-OSS-20B quality under a KV budget",
+          "unit": "%",
+          "group": "Model inference win rate",
+          "better": "higher"
+        },
+        "task-sparse-attention-key-selection": {
+          "name": "Sparse attention key selection",
+          "unit": "%",
+          "group": "Model inference win rate",
+          "better": "higher"
+        },
+        "task-long-context-kv-compression": {
+          "name": "Long-context KV compression",
+          "unit": "%",
+          "group": "Model inference win rate",
+          "better": "higher"
+        },
+        "task-batched-mamba-2-generation": {
+          "name": "Batched Mamba-2 generation",
+          "unit": "%",
+          "group": "Model inference win rate",
+          "better": "higher"
+        },
+        "task-mamba-2-ssd-prefill": {
+          "name": "Mamba-2 SSD prefill",
+          "unit": "%",
+          "group": "Model inference win rate",
+          "better": "higher"
+        },
+        "task-fast-neural-photo-compression": {
+          "name": "Fast neural photo compression",
+          "unit": "%",
+          "group": "Model inference win rate",
+          "better": "higher"
+        },
+        "task-multi-lora-serving-throughput": {
+          "name": "Multi-LoRA serving throughput",
+          "unit": "%",
+          "group": "Model inference win rate",
+          "better": "higher"
+        },
+        "task-nvfp4-decoding-throughput": {
+          "name": "NVFP4 decoding throughput",
+          "unit": "%",
+          "group": "Model inference win rate",
+          "better": "higher"
+        },
+        "task-qwen2-5-vl-concurrent-decoding": {
+          "name": "Qwen2.5-VL concurrent decoding",
+          "unit": "%",
+          "group": "Model inference win rate",
+          "better": "higher"
+        },
+        "task-streaming-rvq-audio-decoding": {
+          "name": "Streaming RVQ audio decoding",
+          "unit": "%",
+          "group": "Model inference win rate",
+          "better": "higher"
+        },
+        "task-whisper-large-v3-chapter-transcription": {
+          "name": "Whisper large-v3 chapter transcription",
+          "unit": "%",
+          "group": "Model inference win rate",
+          "better": "higher"
+        }
+      },
+      "stats": {
+        "publishedRank": {
+          "name": "Published rank",
+          "unit": "count",
+          "better": "lower"
+        },
+        "costPerTrial": {
+          "name": "Cost per trial",
+          "unit": "usd",
+          "better": "lower"
+        },
+        "pretrainingRank": {
+          "name": "Pre-training rank",
+          "unit": "count",
+          "better": "lower"
+        },
+        "pretrainingCost": {
+          "name": "Pre-training cost per trial",
+          "unit": "usd",
+          "better": "lower"
+        },
+        "pretrainingRate": {
+          "name": "Pre-training average win rate",
+          "unit": "%",
+          "better": "higher"
+        },
+        "posttrainingRank": {
+          "name": "Post-training rank",
+          "unit": "count",
+          "better": "lower"
+        },
+        "posttrainingCost": {
+          "name": "Post-training cost per trial",
+          "unit": "usd",
+          "better": "lower"
+        },
+        "posttrainingRate": {
+          "name": "Post-training average win rate",
+          "unit": "%",
+          "better": "higher"
+        },
+        "inferenceRank": {
+          "name": "Model inference rank",
+          "unit": "count",
+          "better": "lower"
+        },
+        "inferenceCost": {
+          "name": "Model inference cost per trial",
+          "unit": "usd",
+          "better": "lower"
+        },
+        "inferenceRate": {
+          "name": "Model inference average win rate",
+          "unit": "%",
+          "better": "higher"
+        },
+        "vs-gpt-6-2-sol": {
+          "name": "Win rate against GPT-6.2 Sol",
+          "unit": "%",
+          "better": "higher",
+          "note": "Mean over 25 tasks as shown by Polymath."
+        },
+        "vs-claude-opus-5-5": {
+          "name": "Win rate against Claude Opus 5.5",
+          "unit": "%",
+          "better": "higher",
+          "note": "Mean over 25 tasks as shown by Polymath."
+        },
+        "vs-claude-fable-5-2": {
+          "name": "Win rate against Claude Fable 5.2",
+          "unit": "%",
+          "better": "higher",
+          "note": "Mean over 25 tasks as shown by Polymath."
+        },
+        "vs-gemini-4-carbon": {
+          "name": "Win rate against Gemini 4 Carbon",
+          "unit": "%",
+          "better": "higher",
+          "note": "Mean over 25 tasks as shown by Polymath."
+        },
+        "vs-gemini-4-neon": {
+          "name": "Win rate against Gemini 4 Neon",
+          "unit": "%",
+          "better": "higher",
+          "note": "Mean over 25 tasks as shown by Polymath."
+        },
+        "vs-deepseek-v4-1-flash": {
+          "name": "Win rate against DeepSeek V4.1 Flash",
+          "unit": "%",
+          "better": "higher",
+          "note": "Mean over 25 tasks as shown by Polymath."
+        },
+        "vs-glm-5-4": {
+          "name": "Win rate against GLM-5.4",
+          "unit": "%",
+          "better": "higher",
+          "note": "Mean over 25 tasks as shown by Polymath."
+        },
+        "vs-minimax-m4": {
+          "name": "Win rate against MiniMax M4",
+          "unit": "%",
+          "better": "higher",
+          "note": "Mean over 25 tasks as shown by Polymath."
+        },
+        "vs-kimi-k3-1-pro": {
+          "name": "Win rate against Kimi K3.1 Pro",
+          "unit": "%",
+          "better": "higher",
+          "note": "Mean over 25 tasks as shown by Polymath."
+        },
+        "vs-gpt-6-3-astra": {
+          "name": "Win rate against GPT-6.3 Astra",
+          "unit": "%",
+          "better": "higher",
+          "note": "Mean over 25 tasks as shown by Polymath."
         }
       }
     },

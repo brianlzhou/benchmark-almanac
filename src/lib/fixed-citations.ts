@@ -238,6 +238,7 @@ export const reportSources = new Map<string, string>([
   ['mewc', 'https://huggingface.co/MiniMaxAI/MiniMax-M2.5'],
   ['minecraft-bed-wars-yc', 'https://labs.ycombinator.com/projects/games/#bed-wars'],
   ['mira-bench-moonshot', 'https://github.com/MoonshotAI/Kimi-K3/blob/main/k3_tech_report.pdf'],
+  ['misaligned-rsi-bench', 'https://www.preferencemodel.com/blog/misaligned-rsi-bench/'],
   ['misbehavior-thinking-machines', 'https://thinkingmachines.ai/news/inkling-2-small/'],
   ['mixer-6-speech', 'https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3.5-Transcribe-Technical-Report.pdf'],
   ['mle-bench-30', 'https://deploymentsafety.openai.com/gpt-5-5/gpt-5-5.pdf#page=37'],
