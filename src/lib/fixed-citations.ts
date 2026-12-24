@@ -369,6 +369,7 @@ export const reportSources = new Map<string, string>([
   ['te-hiku-maori-golden-dataset', 'https://blog.papareo.nz/whisper-is-another-case-study-in-colonisation/'],
   ['text-based-rl-task-anthropic', 'https://www-cdn.anthropic.com/07b2a3f9902ee19fe39a36ca638e5ae987bc64dd.pdf#page=111'],
   ['timespeak', 'https://thinkingmachines.ai/blog/interaction-models/'],
+  ['tinkerbench', 'https://thinkingmachines.ai/news/tinkerbench/#tinkerbench-leaderboard'],
   ['tmmlu-plus', 'https://huggingface.co/datasets/ikala/tmmluplus/blob/v1.0/README.md'],
   ['toolcallformatifbench', 'https://qwen.ai/blog?id=qwen3.6-max-preview'],
   ['touche23-valueeval', 'https://touche.webis.de/semeval23/touche23-web/#arguments-test'],

@@ -364777,7 +364777,7 @@
     "level": "expert",
     "scoring": "verified",
     "format": "agent-task",
-    "description": "An agent fine-tunes an open-weight model on Tinker for a described use case, from raw data and a fixed budget of Tinker credits. A hidden evaluation set grades the submitted checkpoint on task performance and inference cost.",
+    "description": "An agent prepares raw data and fine-tunes an open-weight model on Tinker. A hidden test measures the improvement in performance and inference cost over the starting models. A score of 100 represents perfect performance at one thousandth of the cost.",
     "org": "Thinking Machines Lab and Proximal",
     "released": "2026-12-18",
     "links": {
@@ -364787,7 +364787,7 @@
       "leaderboard": "https://artificialanalysis.ai/evaluations/tinkerbench-aa"
     },
     "access": "public+private-holdout",
-    "note": "Ten of the 20 tasks are public. Artificial Analysis holds the full set and runs the TinkerBench-AA leaderboard. Pareto lift measures how far the fine-tuned model moves past the performance and cost tradeoff of the starting models, as a share of the lift of a perfect model that costs one thousand times less. The reported score is the mean over three runs with a $250 Tinker budget. Tasks run without internet access.",
+    "note": "The launch report ranks 13 trainer and harness pairs on 20 tasks. Each pair ran three times with $250 in Tinker credits per run and no internet access. Ten tasks are public. Artificial Analysis holds the full set and maintains the separate TinkerBench-AA leaderboard. The budget experiment covers four tasks.",
     "unit": "score",
     "better": "higher",
     "metric": "Pareto lift",
@@ -364795,7 +364795,9 @@
     "evidence": [
       "https://thinkingmachines.ai/news/tinkerbench/",
       "https://github.com/thinking-machines-lab/tinkerbench",
-      "https://huggingface.co/api/datasets/thinkingmachines/tinkerbench"
+      "https://huggingface.co/api/datasets/thinkingmachines/tinkerbench",
+      "https://thinkingmachines.ai/news/tinkerbench/#tinkerbench-leaderboard",
+      "https://thinkingmachines.ai/news/tinkerbench/#tinkerbench-cost"
     ],
     "added": "2026-12-19"
   },
