@@ -403,3 +403,22 @@ test('reviewed result articles leave audit evidence and allow other launches', (
   assert.ok(pageFinds(guide, reviewed[2][0] + '-new').names.length);
   assert.ok(pageFinds(guide, reviewed[2][0].replace('deepgram.com', 'example.org')).names.length);
 });
+
+test('Vals community boards survive build dates and the first scan without admitting old profiles', () => {
+  const url = 'https://www.vals.ai/community/flight_plans';
+  const day = '2026-01-02';
+  const robots = parseRobots('User-agent: *\nDisallow: /community/hidden');
+  const recent = { url, date: day };
+  const models = Array.from({ length: 40 }, (_, i) => ({ url: 'https://www.vals.ai/models/model-' + i, date: day }));
+  const entries = [...models, recent, { url: url + '_old', date: '2025-01-01' }, { url: 'https://www.vals.ai/community/hidden', date: day }];
+  const first = selectFreshEntries(entries, 'vals.ai', robots, day);
+  assert.deepEqual(first.fresh, [recent]);
+  assert.deepEqual(selectFreshEntries(entries, 'vals.ai', robots, day, first.ids).fresh, [recent]);
+  assert.equal(pageRank(url), 2);
+  for (const other of [url + '/profile', url + '?draft', url.replace('www.vals.ai', 'elsewhere.test')]) assert.equal(pageRank(other), 0);
+  const html = '<meta property="og:url" content="' + url + '"><title>Flight Plans Leaderboard and Methodology | Vals AI</title>' +
+    '<main><h1>Flight Plans</h1><th>Systems (<span>5</span>)</th></main>';
+  assert.deepEqual(pageFinds(html, url).names, ['Flight Plans']);
+  for (const bad of [html.replace(url, url + '_other'), html.replace('5', '4'), html.replace('h1', 'h2'), html.replace('Methodology', 'Directory'), html.replaceAll('th>', 'p>')])
+    assert.deepEqual(pageFinds(bad, url).names, []);
+});

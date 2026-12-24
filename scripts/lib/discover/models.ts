@@ -492,6 +492,19 @@ export const dateName = (name: string) => DATE_NAME.test(name);
  * Gemini Titanium (2026-12-16) stayed out of the queue because its post was read a day before the rule that names it.
  */
 export const SITE_RULES = '2';
+
+// A research post can release a model well past the opening paragraphs. Require the
+// lab's own model card and a release link naming the same repo on its own account.
+function thinkingMachinesReleases(html: string): string[] {
+  const body = html.replace(/<(script|style|noscript|template)\b[\s\S]*?<\/\1>/gi, '');
+  const cards = new Set([...body.matchAll(/<a\b[^>]*\shref="\/model-card\/([\w.-]+)\/?"/gi)].map(m => m[1].toLowerCase()));
+  const found = new Set<string>();
+  for (const m of body.matchAll(/\bwe(?: are|['’]re) releasing\s+<a\b[^>]*\shref="https:\/\/huggingface\.co\/thinkingmachines\/([\w.-]+)"[^>]*>([^<]+)<\/a>/gi)) {
+    const name = m[1];
+    if (cards.has(name.toLowerCase()) && m[2].trim() === name && !isRepack(name) && !ARTIFACT.test(name)) found.add(name);
+  }
+  return [...found];
+}
 /** Page fetches one run may make across all sites. The rest wait for the next run, so the reader ends in time. */
 const SITE_PAGES = 24;
 const daysBefore = (iso: string, days: number) => new Date(Date.parse(`${iso}T00:00:00Z`) - days * 86_400_000).toISOString().slice(0, 10);
@@ -524,8 +537,8 @@ export async function labSites(x: ModelReader) {
     x.r.read(posts.length);
     const prev = x.seen[k] ? new Set(x.seen[k]) : null;
     const rules = `rules:${site.list}`;
-    // Revisit only OpenAI's recent feed items for the new headline rule.
-    const version = site.lab === 'OpenAI' ? SITE_RULES + '-openai-1' : SITE_RULES;
+    // Revisit only the affected site's recent posts when a site-specific rule changes.
+    const version = site.lab === 'OpenAI' ? SITE_RULES + '-openai-1' : site.list === TM_BLOG ? SITE_RULES + '-cards-1' : SITE_RULES;
     const again = !!prev && x.seen[rules]?.[0] !== version;
     // the first run takes posts dated inside the window; an undated list starts as a baseline. After a change of
     // rules, the posts of the last two weeks are due once more, behind the new ones.
@@ -550,8 +563,10 @@ export async function labSites(x: ModelReader) {
           if (p.date && p.date >= (again ? rereadFrom : x.from)) unread.add(p.url);
           continue;
         }
-        const main = html.match(/<main\b[\s\S]*?<\/main>/i)?.[0] ?? html.match(/<article\b[\s\S]*?<\/article>/i)?.[0] ?? html;
+        const page = site.list === TM_BLOG ? html.replace(/<!--[\s\S]*?-->/g, '') : html;
+        const main = page.match(/<main\b[\s\S]*?<\/main>/i)?.[0] ?? page.match(/<article\b[\s\S]*?<\/article>/i)?.[0] ?? page;
         found = launchedModels(pageTitles(html, p.title), stripTags(main).slice(0, 4000));
+        if (site.list === TM_BLOG) found = [...new Set([...found, ...thinkingMachinesReleases(main)])];
       }
       for (const name of found) x.add({ name, url: p.url, org: site.lab, created: p.date }, { source: `${site.lab} site`, kind: 'lab-post', url: p.url });
     }

@@ -366,12 +366,16 @@ export function siteForPage(site: Site, url: string): Site | undefined {
   return account && account.org ? account : undefined;
 }
 
+// Community boards can use plain task names without a benchmark keyword in the slug.
+const valsBoard = /^https:\/\/www\.vals\.ai\/community\/[a-z0-9][a-z0-9_-]*\/?$/;
+
 /** Ranks a page address: benchmark-like first, then posts. Zero means not worth opening. */
 export function pageRank(url: string): number {
   const p = pathOf(url);
   if (!p || p === '/' || SKIP_PATH.test(p)) return 0;
   const host = new URL(url).hostname.replace(/^www\./, '');
   const path = p.split('?')[0];
+  if (valsBoard.test(url)) return 2;
   if (host === 'phail.ai' && (path.startsWith('/model/') || path === '/holidays')) return 0;
   if (host === '21st.dev' && /^\/@[^/]+\/(?:templates|components)(?:\/|$)/i.test(path)) return 0;
   if (host === 'atlas.village.dev' && /^\/models(?:\/|$)/.test(path)) return 0;
@@ -423,6 +427,15 @@ export function pageFinds(html: string, url: string): { names: string[]; introdu
   const clean = (n: string) => n.replace(LEAD_WORDS, '').replace(PAGE_SUFFIX, '').replace(/\s+(?:A|An|The)$/, '').trim();
   const path = pathOf(url).split('?')[0];
   const host = path ? new URL(url).hostname.replace(/^www\./, '') : '';
+  if (valsBoard.test(url)) {
+    // Match the page identity and the five-system minimum used for community boards.
+    const canonical = html.match(/<meta\b[^>]*property="og:url"[^>]*content="([^"]+)"/i)?.[1];
+    const name = stripTags(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1] ?? '');
+    const systems = [...main.matchAll(/<th\b[^>]*>([\s\S]*?)<\/th>/gi)]
+      .map(m => stripTags(m[1]).match(/^Systems\s*\(\s*(\d+)\s*\)$/)?.[1]).find(Boolean);
+    const board = canonical === url && name && !GENERIC_NAME.test(name) && head === name + ' Leaderboard and Methodology' && Number(systems) >= 5;
+    return { names: board ? [name] : [], introduced: false, title: head, text };
+  }
   // Every PhAIL title starts with the same site name. The board supplies the task
   // underneath the heading and repeats its protocol ID on the episode list.
   if (host === 'phail.ai' && path.startsWith('/benchmark/')) {
@@ -533,7 +546,11 @@ export function selectFreshEntries(
   const ids = worth.map((e) => short(pathOf(e.url)));
   const isBaseline = !prevSeen;
   const old = new Set(prevSeen ?? ids);
-  const fresh = worth.filter((e) => !old.has(short(pathOf(e.url))));
+  // Vals dates its community boards independently of the many model pages stamped at build time.
+  // Keep recent boards due until opened, including pages that missed the previous run's budget.
+  const fresh = worth.filter((e) => valsBoard.test(e.url) && e.date
+    ? e.date >= from && e.date <= TODAY
+    : !old.has(short(pathOf(e.url))));
   return { entries, fresh, mode: isBaseline ? 'list, first baseline' : 'list', ids, isBaseline };
 }
 
@@ -740,8 +757,11 @@ export async function sites(r: Reader) {
           pagesOpened++;
           const html = await r.text(p.entry.url, { timeout: 20_000, tries: 1 }).catch(() => '');
           if (html) {
-            openedNow.push(`${TODAY}:${openedKey(p.entry)}`);
-            found(p.site, p.entry, html, p.rank);
+            const result = pageFinds(html, p.entry.url);
+            if (!valsBoard.test(p.entry.url) || result.names.length) {
+              openedNow.push(`${TODAY}:${openedKey(p.entry)}`);
+              found(p.site, p.entry, html, p.rank, result);
+            }
           }
           await new Promise((res) => setTimeout(res, Math.min(10, Math.max(1, p.robots.delay)) * 1000));
         }
@@ -749,8 +769,7 @@ export async function sites(r: Reader) {
     }),
   );
 
-  function found(site: Site, entry: Entry, html: string, rank: number) {
-    const f = pageFinds(html, entry.url);
+  function found(site: Site, entry: Entry, html: string, rank: number, f: ReturnType<typeof pageFinds>) {
     // a post about problems in a benchmark we catalog, judged on its title, its summary line and its opening
     const about = description(html);
     const how = siteAttribution(site, entry.url, f.introduced, rank);
@@ -771,7 +790,7 @@ export async function sites(r: Reader) {
           name: nm,
           title: f.title || nm,
           url: entry.url,
-          org: site.org || undefined,
+          org: valsBoard.test(entry.url) ? undefined : site.org || undefined,
           repo: repo && key(repo.split('/').pop() ?? '').includes(key(nm).slice(0, 6)) ? repo : undefined,
           introduced: f.introduced,
           stageA: f.introduced ? 6 : 5,
