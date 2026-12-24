@@ -31,7 +31,14 @@ function num(r: Record<string, string>, field: string) {
 
 function name(r: Record<string, string>) {
   if (r.MethodClass !== 'model' || !r.Model?.trim()) throw new Error('BeyondArena: expected a named model');
-  return r.Model.replace(/ \[\d+(?:\.\d+)?% IMPUTED\]$/, '');
+  // The overall and slice CSVs can link the method, with an imputation tag outside the link.
+  const tag = r.Model.trim().match(/ \[(\d+(?:\.\d+)?)% IMPUTED\]$/);
+  if (tag && Number(tag[1]) !== num(r, 'Imputed (%) [⬇️]')) throw new Error('BeyondArena: inconsistent imputation');
+  const label = tag ? r.Model.trim().slice(0, tag.index) : r.Model.trim();
+  if (!label.startsWith('[')) return label;
+  const match = label.match(/^\[([^\[\]]+)\]\((https?:\/\/[^\s()]+)\)$/);
+  if (!match || !match[1].trim() || !URL.canParse(match[2])) throw new Error('BeyondArena: invalid model link');
+  return match[1].trim();
 }
 
 const board: Leaderboard = {
@@ -62,11 +69,12 @@ const board: Leaderboard = {
       const score = num(r, 'Elo [⬆️]');
       const delta = r['Elo 95% CI']?.match(/^\+(\d+)\/-(\d+)$/);
       const imputedPct = num(r, 'Imputed (%) [⬇️]');
-      if (!delta || rows.has(key) || imputedPct < 0 || imputedPct > 100 || (imputedPct > 0) !== (r.Imputed === 'True') ||
+      if (!delta || !r.Hardware?.trim() || rows.has(key) || imputedPct < 0 || imputedPct > 100 || (imputedPct > 0) !== (r.Imputed === 'True') ||
           ![r.Commercial, r.Imputed, r.FitsAtPredict].every((v) => ['False', 'True'].includes(v)) ||
           !['✔️', '➖'].includes(r.Verified)) throw new Error('BeyondArena: invalid result for ' + key);
       const model = key.replace(/ \((default|tuned|tuned \+ ensembled)\)$/, '');
       const variant = key.slice(model.length).replace(/[()]/g, '').trim();
+      if (!variant || !model.trim()) throw new Error('BeyondArena: missing method variant');
       const setting = [variant, r.Hardware, imputedPct ? imputedPct + '% imputed' : ''].filter(Boolean).join(', ');
       rows.set(key, {
         model, setting, score, low: score - Number(delta[2]), high: score + Number(delta[1]),

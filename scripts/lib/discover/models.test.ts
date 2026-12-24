@@ -208,6 +208,11 @@ test('OpenAI feed can corroborate an unnumbered GPT name without reading article
   const games = item(game, 'The next generation of game development', 'OpenAI used GPT-Ada to build two games in two weeks.');
   const scan = async (body: string, seen: Record<string, string[]> = {}) => {
     const reader = siteReader({ [url]: '<rss><channel>' + program + body + '</channel></rss>' }, seen);
+    const add = reader.x.add;
+    reader.x.add = (f, s) => {
+      assert.equal(s.published, '2026-12-21');
+      add(f, s);
+    };
     await labSites(reader.x);
     assert.deepEqual(reader.fetched.filter(u => u.startsWith('https://openai.com/')), [url]);
     return reader.found;
@@ -231,6 +236,24 @@ test('OpenAI feed can corroborate an unnumbered GPT name without reading article
     physics.replace('helps', 'reportedly helps') + games, (physics + games).replaceAll('GPT-Ada', 'Ada')])
     assert.deepEqual(await scan(changed), []);
   for (const legacy of ['Ada', 'GPT-3 Ada', 'text-embedding-ada-002']) assert.notEqual(modelKey(legacy), modelKey('GPT-Ada'));
+});
+
+test('only publication dates can renew review after an earlier model mention', async () => {
+  const rss = 'https://openai.com/news/rss.xml';
+  const link = 'https://openai.com/index/release';
+  const date = 'Mon, 21 Dec 2026 06:00:00 GMT';
+  const feed = metaItem('Introducing Stream 3', link, date, 'Stream 3 is a new model.');
+  for (const field of ['pubDate', 'published', 'updated', 'dc:date']) {
+    const reader = siteReader({ [rss]: '<rss>' + feed.replaceAll('pubDate', field) + '</rss>' }, {});
+    const dates: (string | undefined)[] = [];
+    reader.x.add = (f, s) => {
+      assert.equal(f.name, 'Stream 3');
+      assert.equal(f.created, '2026-12-21');
+      dates.push(s.published);
+    };
+    await labSites(reader.x);
+    assert.deepEqual(dates, [field === 'pubDate' || field === 'published' ? '2026-12-21' : undefined]);
+  }
 });
 
 test('after a change of rules the site reader reads the last two weeks once more', async () => {

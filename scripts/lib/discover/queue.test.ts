@@ -47,6 +47,14 @@ test('reject malformed calendar dates, reversed observations and timestamps outs
   assert.throws(() => checkQueue('audits', { ...audits, updated: '2026-02-29' }, '2026-02-29'), /updated/);
 });
 
+test('a lab publication date must belong to a lab post and identify a calendar day', () => {
+  const withSource = (s: object) => ({ ...models, items: [{ ...model, sources: [s] }] });
+  checkQueue('models', withSource({ ...source, published: today }), today);
+  for (const s of [{ ...source, published: '2026-02-30' }, { ...source, published: today, kind: 'boards' }]) {
+    assert.throws(() => checkQueue('models', withSource(s), today), /lab publication date/);
+  }
+});
+
 test('invalid computed scores cannot vanish in the admission filter', () => {
   assert.equal(finiteScore('benchmarks', 0), 0);
   for (const score of [NaN, -Infinity, Infinity]) assert.throws(() => finiteScore('models', score), /computed score/);

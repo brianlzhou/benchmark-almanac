@@ -69,6 +69,7 @@ function keysOf(s: Scores) {
   const webDevRows: BoardRow[] = [];
   const arenaRows: BoardRow[] = [];
   const speechRows: BoardRow[] = [];
+  const helmetRows: BoardRow[] = [];
   const robotRows: BoardRow[] = [];
   const medBenchRows = new Map<string, BoardRow>();
   const xtdRows = new Map<string, BoardRow>();
@@ -85,6 +86,7 @@ function keysOf(s: Scores) {
     if (k === researchKey) researchRows.push(r);
     if (r[0] === 'webdev-arena') webDevRows.push(r);
     if (arenaBoards.has(r[0]) && entry === r[1]) arenaRows.push(r);
+    if (r[0] === 'helmet' && entry === r[1]) helmetRows.push(r);
     if (r[0] === 'hf-speech-bench') speechRows.push(r);
     if (r[0] === 'robomme' && entry.startsWith('~')) robotRows.push(r);
     if (r[0] === 'medbench-opencompass' || r[0] === 'medbench-opencompass-v5-llm') medBenchRows.set(k, r);
@@ -98,7 +100,7 @@ function keysOf(s: Scores) {
     const b = k.slice(0, k.indexOf('\t'));
     perBoard.set(b, (perBoard.get(b) ?? 0) + 1);
   }
-  return { entries, blends, annotated, researchRows, webDevRows, arenaRows, speechRows, robotRows, xtdRows, medBenchRows, perBoard, boards: s.boards };
+  return { entries, blends, annotated, researchRows, webDevRows, arenaRows, speechRows, helmetRows, robotRows, xtdRows, medBenchRows, perBoard, boards: s.boards };
 }
 
 export function snapshot(scores: Scores, models: CatalogModel[], aliases: BoardAliases = {}) {
@@ -151,6 +153,64 @@ const credits = new Map([
 // participant is a new observation. Never infer a rename from equal scores alone.
 type Identity = [entry: string, setting: string | null, harness: string | null];
 const corrections: [board: string, feed: string, before: Identity, after: Identity, score?: number][] = [];
+// GLEE contestant names do not establish a model identity.
+for (const [model, agent] of [
+  ['claude-2', '2'],
+  ['mistral-nemo', 'nemo'],
+  ['qwen3-30b-a3b-instruct-jul-2025', 'qwen3-30b-a3b-instruct-2507'],
+  ['qwen3-30b-a3b-thinking-jul-2025', 'qwen3-30b-a3b-thinking-2507'],
+  ['olmo-3-32b-think', 'olmo3-32b-think'],
+  ['claude-opus-5', 'opus 5'],
+  ['grok-4-6', 'grok 4.6'],
+  ['claude-opus-5-5', 'opus 5(5)'],
+] as const) corrections.push(['glee', 'https://glee-competition.com/leaderboard-snapshot/overall-all.json',
+  [model, null, agent], ['~' + agent, null, agent]]);
+// The local sync and main occur in both orders in git history. Only the same
+// measurements can return to their previous names during a backfill.
+corrections.push(['glee', 'https://glee-competition.com/leaderboard-snapshot/overall-all.json',
+  ['~2', null, '2'], ['claude-2', null, '2'], 1781.1]);
+const foodTruckFeed = 'https://foodtruckbench.com/';
+const gemmaOriginal: Identity = ['gemma-4-26b-a4b', 'median run; 30 days', null];
+const gemmaWarning: Identity = ['~Gemma 4 26B A4B ⚠️', 'median run; 30 days', null];
+const gemmaMarked: Identity = ['gemma-4-26b-a4b', 'median run; 30 days; source warning ⚠️', null];
+corrections.push(['foodtruck-bench', foodTruckFeed, gemmaOriginal, gemmaWarning]);
+corrections.push(['foodtruck-bench', foodTruckFeed, gemmaWarning, gemmaOriginal, 4386]);
+corrections.push(['foodtruck-bench', foodTruckFeed, gemmaWarning, gemmaMarked, 4386]);
+corrections.push(['foodtruck-bench', foodTruckFeed, gemmaOriginal, gemmaMarked, 4386]);
+
+// WildlifeBench kept seven OpenRouter measurements and published 14 main Kaggle results.
+const wildlife = 'wildlifebench-wildlife-knowledge';
+const wildlifeFeed = 'https://wildlifebench.org/data/wildlife-knowledge/results.json';
+const wildlifeSetting = 'Zero-shot, single pass';
+const wildlifeOriginals = [
+  ['muse-spark-1-3', 'max', 84.74],
+  ['gpt-6-1-sol', 'max', 83.46],
+  ['gemini-4-argon', 'high', 80.47],
+  ['grok-4-7', 'xhigh', 72.87],
+  ['qwen3-8-2-4t-a95b', 'xhigh', 63.5],
+  ['mistral-large-4', 'high', 60.75],
+  ['claude-haiku-5-5', 'max', 57.4],
+] as const;
+const wildlifeAdditions = [
+  ['gemini-4-neon', 'high', 85.67],
+  ['gpt-6-3-astra', 'high', 85.0],
+  ['gemini-3-8-flash', 'high', 82.87],
+  ['claude-opus-5-5', 'high', 81.88],
+  ['gpt-6-2-sol', 'high', 80.87],
+  ['gemini-4-hydrogen', 'high', 79.3],
+  ['claude-sonnet-5-5', 'high', 72.26],
+  ['~Gemini 3.1 Flash-Lite Preview *', 'high', 69.94],
+  ['gemini-3-5-flash-lite', 'high', 69.83],
+  ['gpt-6-luna', 'high', 68.6],
+  ['gpt-5-4-nano', 'high', 40.54],
+  ['gpt-oss-120b', 'high', 40.5],
+  ['gemma-4-31b-it', 'own', 36.57],
+  ['gemma-4-26b-a4b', 'own', 32.59],
+] as const;
+for (const [model, effort, score] of wildlifeAdditions) corrections.push([wildlife, wildlifeFeed,
+  [model, wildlifeSetting, null], [model, wildlifeSetting + '; Kaggle; reasoning ' + effort, null], model.startsWith('~') ? undefined : score]);
+for (const [model, effort, score] of wildlifeOriginals) corrections.push([wildlife, wildlifeFeed,
+  [model, wildlifeSetting, null], [model, wildlifeSetting + '; OpenRouter; reasoning ' + effort, null], score]);
 // MedBench reports an August 2024 release for this August 2025 evaluation.
 corrections.push(['medbench-opencompass-3',
   'https://medbench.opencompass.org.cn/api/v1/base/evaluation/list/v3 (periodId=3, evaluationType=1,3)',
@@ -324,6 +384,76 @@ const beyondArena = 'beyondarena-tabular';
 const firmMem = 'firmmem-bench';
 const phailDroid = 'phail-droid-everyday';
 const correctedBoards = new Set([firmMem, beyondArena, plotly, ...corrections.map(([id]) => id), research, maze, legacyMaze, zero, agri, phailDroid, 'ebench']);
+
+// The resolver used to drop non-Latin qualifiers and match bare numbers.
+// These source names identify existing observations, not new submissions.
+// Unlisted rows store the run day in column 5 instead of info.run.
+const restoredLabels = [
+  ['agi-eval-community-fine-tuned', 'https://agi-eval.org/topRanking?modality=LARGE_LANGUAGE_MODEL&modelType=FINE_TUNED&rankType=PRIVATE',
+    'https://agi-eval.org/commWebApi/model/rank/dataList (POST with the current month, FINE_TUNED, PRIVATE, and objective accuracy sort)',
+    'ernie-5-0', 'Ernie-5.0-正式版', null, null, 0.6973, '2026-01-22', '2026-02-04', 25, { open: false }],
+  ['rte', 'https://gluebenchmark.com/leaderboard',
+    'https://mtl-sentence-representations.firebaseio.com/leaderboard/glue.json (newest snapshot, Firebase REST), task RTE accuracy',
+    'claude-2', '2', null, null, 54.1, '2023-07-11', '2024-10-27', 0, { submitter: '月清疏' }],
+  ['superclue-arena-text-to-image', 'https://www.superclueai.com/arena?type=image&tab=t2iboard',
+    'https://www.superclueai.com/assets/T2IBoard-BPAweEP7.js',
+    'claude-2-1', '可图 2.1', null, null, 826.5, '2023-11-21', null, 1, { high: 850.5, low: 802.4 }],
+  ['superclue-voice-speech-interaction', 'https://www.superclueai.com/multimodal/Voice_talk', workbook('multimodal_list/Voice_talk', '2024年12月'),
+    'gpt-4o-nov-2024', 'GPT-4o（高级语音）', 'Xiaomi 12T Pro / 安卓端APP / 1.2024.310', null, 73.04, '2024-11-20', '2024-12-24', 20, {}],
+  ['vals-cyberoffense', 'https://www.vals.ai/benchmarks/cyber_offense', 'https://www.vals.ai/benchmarks/cyber_offense',
+    'mistral-5-flash', 'mistral-flash-5-0-2', null, 'Pi', 77.42, '2026-12-17', null, 14, {}],
+] as const;
+for (const [id] of restoredLabels) correctedBoards.add(id);
+correctedBoards.add('helmet');
+correctedBoards.add('robocasa365');
+
+function restoredLabelMoves(prev: Snapshot, cur: Snapshot, moved: Map<string, string>, candidates: Set<string>) {
+  for (const [board, url, feed, model, label, setting, harness, score, release, run, count, info] of restoredLabels) {
+    const source = cur.boards[board];
+    if (source?.url !== url || source.feed !== feed || !sameSource(prev.boards[board], source)) continue;
+    const old = rowKey(board, model, setting, harness), key = rowKey(board, '~' + label, setting, harness);
+    if (cur.entries.has(old) || prev.entries.has(key) || candidates.has(key) || !prev.entries.get(old) || !cur.entries.get(key)) continue;
+    const a = prev.annotated.get(old), b = cur.annotated.get(key);
+    if (!a || !b || prev.released.get(model) !== release || a[5] !== release || b[5] !== run ||
+        a[4] !== score || b[4] !== score || a[6] !== null || a[7] !== null ||
+        Object.keys(a[8] ?? {}).length !== count || !isDeepStrictEqual(a.slice(6, 9), b.slice(6, 9)) ||
+        !isDeepStrictEqual(a[9] ?? {}, run ? { ...info, run } : info) || !isDeepStrictEqual(b[9] ?? {}, info)) continue;
+    moved.set(key, old);
+  }
+}
+
+// For 8B the old key represented two rows. Require the unchanged companion
+// and all seven task scores. updateLedger never donates a duplicate key's date.
+function helmetMoves(prev: Snapshot, cur: Snapshot, moved: Map<string, string>, candidates: Set<string>) {
+  const id = 'helmet', page = 'https://princeton-nlp.github.io/HELMET/';
+  if (cur.boards[id]?.url !== page || cur.boards[id].feed !== page + 'data/agg_results_128k.csv' ||
+      !sameSource(prev.boards[id], cur.boards[id])) return;
+  for (const [size, theta8, other8, theta70] of [
+    [8, 41, 44.4, 49.2], [16, 39, 1.3, 47.8], [32, 34.7, 0.9, 43.3], [64, 21.5, 1.8, 32.6], [128, 0.9, 1.5, 1.2],
+  ]) {
+    const setting = 'input=' + size + 'k';
+    for (const params of [8, 70]) {
+      const model = 'llama-3-' + params + 'b', label = 'Llama-3-' + params + 'B-θ';
+      const old = rowKey(id, model, setting, null), key = rowKey(id, '~' + label, setting, null);
+      const row = cur.annotated.get(key);
+      if (!row || prev.entries.has(key) || !cur.entries.get(key) || candidates.has(key) ||
+          prev.released.get(model) !== '2024-04-18' || row[4] !== (params === 8 ? theta8 : theta70) ||
+          row[5] !== null || row[6] !== null || row[7] !== null || !isDeepStrictEqual(row[9], { params })) continue;
+      const tasks = row[8] as Record<string, number> | undefined;
+      if (!tasks || Object.keys(tasks).length !== 7 ||
+          !['Recall', 'RAG', 'ICL', 'Cite', 'Re-rank', 'LongQA', 'Summ'].every(k => Number.isFinite(tasks[k]))) continue;
+      const prior = prev.helmetRows.filter(r => r[1] === model && r[2] === setting && r[3] === null);
+      const original = row.with(1, model).with(5, '2024-04-18');
+      if (!prior.some(r => isDeepStrictEqual(r, original))) continue;
+      if (params === 8) {
+        const kept = cur.annotated.get(old);
+        if (prior.length !== 2 || prev.entries.get(old) !== null || !cur.entries.get(old) || !kept ||
+            kept[4] !== other8 || !prior.some(r => isDeepStrictEqual(r, kept))) continue;
+      } else if (prior.length !== 1 || !prev.entries.get(old) || cur.entries.has(old)) continue;
+      moved.set(key, old);
+    }
+  }
+}
 
 // Table 2 rendered both the subscript and the underlying TeX in the old labels.
 // Relink those two Test rows only. The live Test-Mini ranking is a different split.
@@ -536,6 +666,47 @@ function reviewedChanges(prev: Snapshot, cur: Snapshot, moved: Map<string, strin
     const a = prev.annotated.get(old), b = cur.annotated.get(key);
     if (a && b) return [a, b];
   }
+  // The policy link identifies the submission. Agentic rows now name the agent
+  // and effort separately. The Diffusion Policy icon previously contributed "DP".
+  const casa = 'robocasa365', page = 'https://robocasa.ai/leaderboard';
+  for (const [name, type, agent, effort, score, day, file, submitter, splits] of [
+    ['HexaShell', 'Agent', 'GPT-6.2-Astra', 'xhigh', 77.1, '2026-10-31', 'HexaShell-1.5_2026_10_31', 'HexaFuture', [84.4, 70, 76.1]],
+    ['Cog-WM LHMM', 'Agent + WAM', 'GPT-6-Astra', 'medium', 65.2, '2026-11-04', 'Cog-WM-LHMM_2026_11_04', 'Cog-WM Team', [87.3, 65.4, 40]],
+    ['Diffusion Policy', 'Visuomotor', null, null, 6.1, '2026-04-02', 'dp_2026_04_02', 'RoboCasa Team', [15.7, 0.2, 1.3]],
+  ] as const) {
+    const setting = 'type ' + type;
+    const prior = rowKey(casa, (agent ? '~' : '~DP ') + name, setting, null);
+    const next = rowKey(casa, '~' + name, effort ? setting + ', ' + effort : setting, agent);
+    const rows = pair(casa, prior, next, page + ' (static HTML table, Overall)');
+    const metrics = { 'Atomic-Seen': splits[0], 'Composite-Seen': splits[1], 'Composite-Unseen': splits[2] };
+    const link = 'https://github.com/robocasa-benchmark/leaderboard/blob/main/submissions_md/' + file + '.md';
+    const info = { link, submitter, ...(name === 'Cog-WM LHMM' ? {} : { open: true }) };
+    if (rows && cur.boards[casa].url === page &&
+        rows.every(r => isDeepStrictEqual(r.slice(4), [score, day, null, null, metrics, info]))) moved.set(next, prior);
+  }
+
+  // The December 23 price schedule confirms the same $334 GLM run at list
+  // prices. The extra entrant changed five ranks and the fitted score.
+  const index = 'https://ai4ai-for-anything.github.io/blog/rsi-infra-bench/leaderboard/';
+  const glm = (suffix: string) => rowKey(infra, 'glm-5-4', '10 h per task · 256k context' + suffix, 'Claude Code');
+  const estimated = glm(' · Estimated at GLM-5.3 prices'), listed = glm('');
+  const runs = pair(infra, estimated, listed, index + 'index.html');
+  if (runs && cur.boards[infra].url === index + 'index.html' && prev.released.get('glm-5-4') === '2026-11-23' &&
+      runs.every(r => isDeepStrictEqual(r.slice(5, 8), ['2026-11-23', 334, null]) &&
+        isDeepStrictEqual(r[9], { agentOrg: 'Anthropic', link: index + 'm-glm54.html', trials: 1 }))) {
+    const [a, b] = runs;
+    const before = a[8] as Record<string, number>, after = b[8] as Record<string, number>;
+    const prior = { rank: 12, '3dgsRank': 14, bagel_sftRank: 12, nanochatRank: 16, yocoRank: 21 };
+    const ranks = { rank: 13, '3dgsRank': 15, bagel_sftRank: 13, nanochatRank: 17, yocoRank: 22 };
+    const run = { priceIn: 1.4, priceCacheHit: 0.26, priceOut: 4.4, inputTokens: 986000000, outputTokens: 11000000,
+      llava: 2.6547, yoco: 1.4153, nanochat: 1.0487, bagel_sft: 1.6337, r3: 1.6931, '3dgs': 2.1204,
+      slime_grpo: 2.0988, slime_opd: 1.6498, cacheHit: 97.2, allRuns: 8, allRunsCost: 334 };
+    if (before && after && b[4] === 20.85 && Object.keys(before).length === 67 &&
+        Object.entries({ ...run, ...ranks }).every(([k, n]) => after[k] === n) &&
+        ((a[4] === 20.88 && isDeepStrictEqual(before, { ...after, ...prior })) ||
+         (a[4] === 20.85 && isDeepStrictEqual(before, after)))) moved.set(listed, estimated);
+  }
+
   // TabDPT's measured imputation fraction changed. Its variant, hardware and submitter agree.
   const tab = (pct: string) => rowKey(beyondArena, '~TabDPT', 'default, GPU, ' + pct + '% imputed', null);
   const before = tab('14.65'), after = tab('15.35');
@@ -815,6 +986,8 @@ function robotMoves(prev: Snapshot, cur: Snapshot, moved: Map<string, string>, c
 }
 
 function annotationMoves(prev: Snapshot, cur: Snapshot, moved: Map<string, string>, candidates: Set<string>) {
+  restoredLabelMoves(prev, cur, moved, candidates);
+  helmetMoves(prev, cur, moved, candidates);
   robotMoves(prev, cur, moved, candidates);
   speechMoves(prev, cur, moved);
   webDevMoves(prev, cur, moved, candidates);
@@ -1091,6 +1264,24 @@ function revisedKagglePosts(prev: Snapshot, cur: Snapshot, id: string, added: st
   return earlier === target.before;
 }
 
+// Only the complete, additive December 2026 transition qualifies.
+function wildlifeExpansion(prev: Snapshot, cur: Snapshot, added: string[]) {
+  if (cur.boards[wildlife]?.url !== 'https://wildlifebench.org/wildlife-knowledge/' ||
+      cur.boards[wildlife].feed !== wildlifeFeed || !sameSource(prev.boards[wildlife], cur.boards[wildlife]) ||
+      prev.perBoard.get(wildlife) !== 7 || cur.perBoard.get(wildlife) !== 21 || added.length !== 14) return false;
+  const annotated = !cur.entries.has(rowKey(wildlife, wildlifeOriginals[0][0], wildlifeSetting, null));
+  for (const [model, effort, score] of wildlifeOriginals) {
+    const old = rowKey(wildlife, model, wildlifeSetting, null);
+    const key = annotated ? rowKey(wildlife, model, wildlifeSetting + '; OpenRouter; reasoning ' + effort, null) : old;
+    const a = prev.annotated.get(old), b = cur.annotated.get(key);
+    if (!prev.entries.get(old) || !cur.entries.get(key) || !a || !b || a[4] !== score || !isDeepStrictEqual(a.slice(4), b.slice(4))) return false;
+  }
+  return wildlifeAdditions.every(([model, effort, score]) => {
+    const key = rowKey(wildlife, model, annotated ? wildlifeSetting + '; Kaggle; reasoning ' + effort : wildlifeSetting, null);
+    return added.includes(key) && cur.entries.get(key) && cur.annotated.get(key)?.[4] === score;
+  });
+}
+
 // The December 22 publications replaced a single Next.js release with a
 // two-release comparison and revised all nine SLE scores. Their earlier
 // results remain in dated tables. Only these complete transitions qualify.
@@ -1153,6 +1344,7 @@ export function newPosts(prev: Snapshot, cur: Snapshot, known: Pick<Set<string>,
   for (const [b, ks] of byBoard) {
     const before = prev.perBoard.get(b) ?? 0;
     if (ks.length >= MASS && ks.length > before / 2 &&
+        !(b === wildlife && wildlifeExpansion(prev, cur, ks)) &&
         !(b === 'procurement-bench-v1' && procurementExpansion(prev, cur, ks)) &&
         !revisedKagglePosts(prev, cur, b, ks) && !decemberRevision(prev, cur, b, ks)) mass.push(`${b} (${ks.length} of ${before})`);
     else rows.push(...ks);

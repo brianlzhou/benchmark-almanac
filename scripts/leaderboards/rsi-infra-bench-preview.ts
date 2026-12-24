@@ -225,7 +225,7 @@ const board: Leaderboard = {
   chart: {
     title: 'Relative score and API cost', x: { key: 'cost', label: 'API cost for eight tasks', unit: '$', better: 'lower' },
     y: { key: 'score', label: 'Relative score', unit: 'index', better: 'higher' },
-    note: 'The authors estimate the total for GLM-5.4. The chart excludes extra runs and models without a reported cost.',
+    note: 'The chart excludes extra runs and models without a reported cost.',
   },
   async fetch() {
     return readPreview(async url => {

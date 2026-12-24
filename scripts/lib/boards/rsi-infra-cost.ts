@@ -32,7 +32,7 @@ const prices = {
 };
 export const costStats: Record<string, BoardStat> = {
   cost: { name: 'API cost for eight tasks', unit: 'usd', better: 'lower',
-    note: 'The authors estimate costs for GLM-5.4. They use list prices for Qwen4-Max. They no longer report a MiniMax M4 cost.' },
+    note: 'The price schedule identifies estimates and list prices. The authors no longer report a MiniMax M4 cost.' },
   meanTaskCost: { name: 'Mean API cost per task', unit: 'usd', better: 'lower' },
   allRunsCost: { name: 'API cost of all runs', unit: 'usd', note: 'This includes runs outside the eight scored results.' },
   allRuns: { name: 'All runs', unit: 'count' },
@@ -124,6 +124,11 @@ export function costRows(html: string, runs: CostRun[]) {
     requireInfra(Math.abs(sum - total) <= tolerance + 1e-8, 'rounded task cost sum ' + name);
     const source = rate[5].text;
     requireInfra(!estimate || (model === 'GLM-5.4' && source.includes('GLM-5.3')), 'estimation method ' + name);
+    // The December 23 table replaced the GLM-5.3 estimate with Z.ai's standard list price.
+    if (model === 'GLM-5.4' && !estimate) {
+      requireInfra(rate[5].html.includes('href="https://docs.z.ai/guides/overview/pricing"') &&
+        /^Z\.ai Standard list price; checked [A-Z][a-z]{2} \d{1,2}, \d{4}$/.test(source), 'GLM-5.4 price source');
+    }
     const note = source.includes('Token Plan subscription') ? 'List prices for a subscription run'
       : source.includes('peak-hour') ? 'Peak-hour prices'
       : source.includes('promotion') ? 'List prices without promotion' : undefined;
