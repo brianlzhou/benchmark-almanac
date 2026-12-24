@@ -6,6 +6,7 @@
 // Reka is outside the published ranking.
 import type { Leaderboard, LeaderboardRow } from './types.ts';
 import { fetchText, parseCsv } from '../lib/util.ts';
+import { criSubject } from '../lib/boards/conceptual-reasoning.ts';
 
 const FEED = 'https://conceptualreasoning.ai/data/cri-scores.csv';
 
@@ -62,11 +63,10 @@ const board: Leaderboard = {
       }
       if (half !== null) Object.assign(metrics, { ciLow: score - half, ciHigh: score + half });
       rows.push({
-        model: (r.base_model || r.model).trim(),
+        ...criSubject(r),
         score,
         metrics, low: metrics.ciLow, high: metrics.ciHigh,
         setting: r.effort || (/^DeepSeek Chat V3\.1$/.test(r.model.trim()) ? 'non-thinking' : undefined),
-        date: /^\d{4}-\d\d-\d\d$/.test(r.release_date ?? '') ? r.release_date : undefined,
       });
     }
     return rows;
