@@ -14,7 +14,9 @@ const systems = [
 ];
 
 function fixture() {
-  const domains = Object.entries(board.parts!).map(([id, name], i) => ({ id, name, taskCount: i < 4 ? 4 : 3 }));
+  const domains = Object.entries(board.parts!).map(([id, part], i) => ({
+    id, name: typeof part === 'string' ? part : part.name, taskCount: i < 4 ? 4 : 3,
+  }));
   const tasks = domains.flatMap(d => Array.from({ length: d.taskCount }, (_, i) =>
     ({ codename: d.id + '-' + i, displayName: d.name + ' ' + i, domain: d.id })));
   const meta = { version: 'rtl-probe-vp v1.0', totalModels: 8, totalRuns: 528, trialsPerPair: 3, totalDesigns: 22,
