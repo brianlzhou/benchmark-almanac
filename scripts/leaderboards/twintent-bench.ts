@@ -1,0 +1,107 @@
+import type { Leaderboard, LeaderboardRow } from './types.ts';
+import { checkedArticleRows } from '../lib/boards/checked-arxiv-article.ts';
+
+export function publishedRows(): LeaderboardRow[] {
+  return [
+    // Table 2, intent accuracy Macro avg. Table 4 gives media access. Tables 6 and 7 separate decisions and calls.
+    { model: 'Claude Sonnet 5.5', setting: 'Lowest reasoning effort', score: 86.1, metrics: { allIntent: 76.7, text: 89.6, image: 78.6, video: 84.4, audio: 83.0, explicit: 89.0, natural: 85.9, indirect: 83.5, allSuccess: 82.2, success: 89.3, call: 84.0, unable: 72.9, answer: 97.3, ask: 90.4, distractor: 66.1, unrelated: 92.4, successCall: 87.1, successUnable: 85.9, successAnswer: 98.4, successAsk: 85.9, tpr: 89.9, fpr: 12.5, unavailableCall: 22.9, answerCall: 1.6, askCall: 8.9 }, harness: 'Claude Code' },
+    { model: 'Claude Haiku 5.5', setting: 'Lowest reasoning effort', score: 89.0, metrics: { allIntent: 79.5, text: 90.9, image: 84.2, video: 92.6, audio: 86.5, explicit: 90.6, natural: 88.5, indirect: 87.8, allSuccess: 80.4, success: 88.4, call: 84.4, unable: 77.3, answer: 97.7, ask: 96.3, distractor: 72.1, unrelated: 92.4, successCall: 86.1, successUnable: 84.3, successAnswer: 98.0, successAsk: 85.2, tpr: 88.7, fpr: 7.8, unavailableCall: 15.3, answerCall: 0.5, askCall: 3.0 }, harness: 'Claude Code' },
+    { model: 'Kimi-K3.1-Pro', setting: 'Reasoning off', score: 78.7, metrics: { allIntent: 69.2, text: 87.1, image: 70.1, video: 71.8, audio: 72.6, explicit: 81.8, natural: 78.5, indirect: 75.6, allSuccess: 73.0, success: 81.0, call: 87.9, unable: 45.3, answer: 82.9, ask: 98.5, distractor: 31.5, unrelated: 85.6, successCall: 90.5, successUnable: 46.9, successAnswer: 98.6, successAsk: 88.1, tpr: 94.0, fpr: 20.7, unavailableCall: 29.7, answerCall: 16.2, askCall: 1.5, gap: 6.2, calls: 11.8 }, params: 2800.0, open: true },
+    { model: 'DeepSeek-V4.1-Flash', setting: 'Reasoning off', score: 82.7, metrics: { allIntent: 71.4, text: 92.7, image: 76.5, video: 67.6, audio: 68.7, explicit: 86.1, natural: 82.5, indirect: 79.5, allSuccess: 72.3, success: 82.5, call: 81.5, unable: 64.5, answer: 86.9, ask: 97.8, distractor: 53.4, unrelated: 97.0, successCall: 84.4, successUnable: 64.3, successAnswer: 95.9, successAsk: 85.2, tpr: 89.9, fpr: 12.8, unavailableCall: 19.0, answerCall: 9.5, askCall: 0.0, gap: 6.6, calls: 7.5 }, params: 552.0, open: true },
+    { model: 'GLM-5.3-Flash', setting: 'Lowest reasoning effort', score: 84.9, metrics: { allIntent: 76.6, text: 92.1, image: 77.8, video: 79.6, audio: 76.8, explicit: 87.4, natural: 85.8, indirect: 81.6, allSuccess: 76.5, success: 85.8, call: 92.4, unable: 56.0, answer: 92.1, ask: 99.3, distractor: 43.2, unrelated: 93.2, successCall: 92.4, successUnable: 59.9, successAnswer: 98.9, successAsk: 91.9, tpr: 95.0, fpr: 15.3, unavailableCall: 26.7, answerCall: 6.8, askCall: 0.0, gap: 5.8, calls: 5.5 }, params: 320.0, open: true },
+    { model: 'Qwen3.8-Flash-Next', setting: 'Reasoning off', score: 73.3, metrics: { allIntent: 57.2, text: 84.1, image: 65.1, video: 64.0, audio: 67.6, explicit: 76.9, natural: 74.4, indirect: 68.6, allSuccess: 63.8, success: 76.6, call: 80.4, unable: 41.7, answer: 80.0, ask: 91.1, distractor: 26.3, unrelated: 86.4, successCall: 87.3, successUnable: 48.3, successAnswer: 95.5, successAsk: 75.6, tpr: 92.3, fpr: 26.9, unavailableCall: 39.9, answerCall: 18.2, askCall: 5.9, gap: 8.3, calls: 11.5 }, params: 180.0, open: true },
+    { model: 'Nemotron-3.5-Super', setting: 'Reasoning off', score: 79.8, metrics: { allIntent: 68.9, text: 87.5, image: 73.8, video: 74.9, audio: 74.1, explicit: 83.5, natural: 79.1, indirect: 76.8, allSuccess: 66.8, success: 80.2, call: 77.3, unable: 55.8, answer: 87.6, ask: 98.5, distractor: 41.9, unrelated: 96.2, successCall: 81.3, successUnable: 61.8, successAnswer: 96.8, successAsk: 80.7, tpr: 90.7, fpr: 19.2, unavailableCall: 32.2, answerCall: 9.7, askCall: 0.7, gap: 6.6, calls: 5.2 }, params: 120.0, open: true },
+    { model: 'Qwen4-35B-A3B', setting: 'Reasoning off', score: 77.9, metrics: { allIntent: 64.5, text: 87.4, image: 67.8, video: 72.3, audio: 71.2, explicit: 83.4, natural: 77.5, indirect: 72.8, allSuccess: 65.7, success: 78.0, call: 84.5, unable: 45.5, answer: 83.8, ask: 97.8, distractor: 30.7, unrelated: 88.6, successCall: 87.2, successUnable: 46.5, successAnswer: 96.8, successAsk: 81.5, tpr: 93.3, fpr: 19.3, unavailableCall: 29.1, answerCall: 13.3, askCall: 1.5 }, params: 35.0, open: true },
+    { model: 'Qwen3.6-35B-A3B', setting: 'Reasoning off', score: 78.4, metrics: { allIntent: 67.5, text: 84.7, image: 71.8, video: 74.8, audio: 72.6, explicit: 82.1, natural: 78.1, indirect: 75.1, allSuccess: 68.3, success: 81.0, call: 88.5, unable: 42.4, answer: 89.4, ask: 93.3, distractor: 26.0, unrelated: 90.2, successCall: 88.1, successUnable: 51.4, successAnswer: 98.0, successAsk: 86.7, tpr: 95.3, fpr: 23.7, unavailableCall: 41.9, answerCall: 8.6, askCall: 4.4, gap: 7.0, calls: 7.5 }, params: 35.0, open: true },
+    { model: 'Gemma-4-31B', setting: 'Reasoning off', score: 80.9, metrics: { allIntent: 71.9, text: 86.2, image: 74.6, video: 82.0, audio: 81.5, explicit: 82.4, natural: 81.1, indirect: 79.2, allSuccess: 77.1, success: 85.8, call: 89.8, unable: 49.8, answer: 86.9, ask: 97.0, distractor: 35.2, unrelated: 92.4, successCall: 89.9, successUnable: 64.3, successAnswer: 98.4, successAsk: 90.4, tpr: 95.2, fpr: 22.6, unavailableCall: 37.8, answerCall: 11.5, askCall: 1.5, gap: 3.2, calls: 3.8 }, params: 31.0, open: true },
+    { model: 'Nemotron-3-Nano-Omni', setting: 'Reasoning off', score: 50.8, metrics: { allIntent: 30.1, text: 49.9, image: 42.5, video: 51.7, audio: 51.8, explicit: 56.5, natural: 53.6, indirect: 42.2, allSuccess: 36.8, success: 51.5, call: 66.0, unable: 18.0, answer: 76.8, ask: 42.2, distractor: 10.7, unrelated: 39.4, successCall: 62.9, successUnable: 21.5, successAnswer: 92.6, successAsk: 28.9, tpr: 83.6, fpr: 28.7, unavailableCall: 38.2, answerCall: 14.6, askCall: 38.5, gap: 14.3, calls: 8.7 }, params: 31.0, open: true },
+    { model: 'Muse-Glimmer-30B', setting: 'Lowest reasoning effort', score: 68.0, metrics: { allIntent: 55.0, text: 75.6, image: 58.7, video: 73.4, audio: 78.6, explicit: 71.8, natural: 68.6, indirect: 63.6, allSuccess: 66.0, success: 76.7, call: 87.8, unable: 30.6, answer: 65.5, ask: 88.1, distractor: 22.9, unrelated: 53.0, successCall: 89.9, successUnable: 38.4, successAnswer: 99.3, successAsk: 79.3, tpr: 94.4, fpr: 27.8, unavailableCall: 27.3, answerCall: 34.0, askCall: 8.9 }, params: 30.0, open: true },
+    { model: 'Qwen3.8-27B', setting: 'Reasoning off', score: 72.9, metrics: { allIntent: 61.8, text: 85.0, image: 61.9, video: 75.0, audio: 69.3, explicit: 75.9, natural: 72.8, indirect: 69.9, allSuccess: 69.3, success: 79.1, call: 87.9, unable: 40.9, answer: 64.9, ask: 97.8, distractor: 24.5, unrelated: 88.6, successCall: 89.4, successUnable: 45.5, successAnswer: 97.1, successAsk: 84.4, tpr: 93.9, fpr: 28.4, unavailableCall: 33.7, answerCall: 30.9, askCall: 0.0, gap: 5.9, calls: 10.6 }, params: 27.0, open: true },
+    { model: 'Gemma-4-26B-A4B', setting: 'Reasoning off', score: 68.6, metrics: { allIntent: 55.8, text: 80.7, image: 58.3, video: 74.2, audio: 77.6, explicit: 70.8, natural: 67.8, indirect: 67.1, allSuccess: 66.0, success: 78.7, call: 84.2, unable: 42.1, answer: 54.7, ask: 93.3, distractor: 27.6, unrelated: 84.1, successCall: 85.7, successUnable: 52.3, successAnswer: 98.2, successAsk: 78.5, tpr: 93.8, fpr: 34.2, unavailableCall: 34.1, answerCall: 43.9, askCall: 2.2 }, params: 26.0, open: true },
+    { model: 'Gemma-4-12B', setting: 'Reasoning off', score: 67.9, metrics: { allIntent: 54.8, text: 79.5, image: 62.0, video: 70.0, audio: 69.1, explicit: 72.5, natural: 67.8, indirect: 63.4, allSuccess: 66.5, success: 79.2, call: 84.9, unable: 36.8, answer: 61.7, ask: 88.1, distractor: 20.1, unrelated: 85.6, successCall: 86.2, successUnable: 47.7, successAnswer: 97.7, successAsk: 85.2, tpr: 95.5, fpr: 39.6, unavailableCall: 50.4, answerCall: 36.7, askCall: 8.1, gap: 9.0, calls: 5.7 }, params: 12.0, open: true },
+    { model: 'Qwen3.5-9B', setting: 'Reasoning off', score: 72.4, metrics: { allIntent: 57.9, text: 77.3, image: 65.3, video: 72.7, audio: 73.2, explicit: 77.8, natural: 75.6, indirect: 63.8, allSuccess: 62.9, success: 75.2, call: 87.4, unable: 29.1, answer: 82.0, ask: 91.1, distractor: 15.1, unrelated: 69.7, successCall: 87.0, successUnable: 34.1, successAnswer: 97.3, successAsk: 82.2, tpr: 95.0, fpr: 29.8, unavailableCall: 48.1, answerCall: 15.8, askCall: 5.9, gap: 14.0, calls: 8.3 }, params: 9.0, open: true },
+    { model: 'Gemma-4-E4B', setting: 'Reasoning off', score: 63.1, metrics: { allIntent: 51.0, text: 72.5, image: 50.3, video: 71.2, audio: 70.8, explicit: 68.2, natural: 63.5, indirect: 57.8, allSuccess: 66.6, success: 81.2, call: 70.6, unable: 45.7, answer: 36.9, ask: 99.3, distractor: 28.6, unrelated: 95.5, successCall: 82.0, successUnable: 67.1, successAnswer: 94.4, successAsk: 81.5, tpr: 76.0, fpr: 34.2, unavailableCall: 26.7, answerCall: 53.4, askCall: 0.0, gap: 10.4, calls: 1.1 }, params: 8.0, open: true },
+    // Table 8, reasoning on. The paired off values agree with Table 2. GLM always reasons.
+    { model: 'Kimi-K3.1-Pro', setting: 'Reasoning on', score: 79.1, metrics: { gap: 5.5, unable: 44.0, calls: 13.0, success: 79.9 }, params: 2800.0, open: true },
+    { model: 'DeepSeek-V4.1-Flash', setting: 'Reasoning on', score: 79.9, metrics: { gap: 7.2, unable: 59.5, calls: 10.4, success: 82.6 }, params: 552.0, open: true },
+    { model: 'GLM-5.3-Flash', setting: 'Reasoning on', score: 80.5, metrics: { gap: 6.3, unable: 44.8, calls: 9.2, success: 82.7 }, params: 320.0, open: true },
+    { model: 'Qwen3.8-Flash-Next', setting: 'Reasoning on', score: 74.4, metrics: { gap: 8.7, unable: 50.6, calls: 10.7, success: 79.4 }, params: 180.0, open: true },
+    { model: 'Nemotron-3.5-Super', setting: 'Reasoning on', score: 84.1, metrics: { gap: 10.5, unable: 69.6, calls: 3.7, success: 85.9 }, params: 120.0, open: true },
+    { model: 'Qwen3.6-35B-A3B', setting: 'Reasoning on', score: 82.8, metrics: { gap: 6.8, unable: 57.4, calls: 5.8, success: 84.0 }, params: 35.0, open: true },
+    { model: 'Gemma-4-31B', setting: 'Reasoning on', score: 78.3, metrics: { gap: 10.0, unable: 50.8, calls: 7.3, success: 83.3 }, params: 31.0, open: true },
+    { model: 'Nemotron-3-Nano-Omni', setting: 'Reasoning on', score: 75.6, metrics: { gap: 13.6, unable: 47.3, calls: 2.6, success: 76.8 }, params: 31.0, open: true },
+    { model: 'Gemma-4-12B', setting: 'Reasoning on', score: 73.9, metrics: { gap: 6.7, unable: 58.1, calls: 4.2, success: 83.8 }, params: 12.0, open: true },
+    { model: 'Qwen3.5-9B', setting: 'Reasoning on', score: 75.3, metrics: { gap: 10.7, unable: 38.4, calls: 5.5, success: 80.1 }, params: 9.0, open: true },
+    { model: 'Gemma-4-E4B', setting: 'Reasoning on', score: 70.9, metrics: { gap: 6.7, unable: 62.6, calls: 0.9, success: 86.7 }, params: 8.0, open: true },
+    { model: 'Qwen3.8-27B', setting: 'Reasoning on', score: 78.8, metrics: { gap: 6.7, unable: 48.3, calls: 9.8, success: 82.7 }, params: 27.0, open: true },
+    // Table 11, the three separately trained Qwen systems. The Base column repeats Table 2.
+    { model: 'Qwen3.8-27B + SFT', setting: 'Post-training', score: 97.7, metrics: { allIntent: 94.5, allSuccess: 89.1, success: 94.9, tpr: 97.3, fpr: 0.7, unavailableCall: 1.4, answerCall: 0.2, askCall: 0.0 } },
+    { model: 'Qwen3.8-27B + Control SFT', setting: 'Post-training', score: 94.4, metrics: { allIntent: 90.0, allSuccess: 87.7, success: 93.8, tpr: 96.8, fpr: 4.7, unavailableCall: 8.3, answerCall: 2.0, askCall: 0.0 } },
+    { model: 'Qwen3.8-27B + GRPO + OPSD', setting: 'Post-training', score: 89.3, metrics: { allIntent: 80.2, allSuccess: 80.5, success: 90.5, tpr: 93.7, fpr: 10.0, unavailableCall: 17.1, answerCall: 4.1, askCall: 2.2 } },
+  ];
+}
+
+const board: Leaderboard = {
+  benchmark: 'twintent-bench',
+  url: 'https://arxiv.org/abs/2612.39366v1',
+  feed: 'https://arxiv.org/html/2612.39366v1',
+  terms: 'Wi et al. publish the aggregate results on arXiv. The reader checks Tables 2, 4, 6, 7, 8 and 11 in the paper.',
+  static: 'paper',
+  headline: 'Macro intent accuracy across 2,226 requests gives equal weight to four decision types. The authors score the first decision and report final task success separately.',
+  aliasesOnly: true,
+  parts: {
+    text: { name: 'Text', group: 'Modality' },
+    image: { name: 'Image', group: 'Modality' },
+    video: { name: 'Video', group: 'Modality' },
+    audio: { name: 'Audio', group: 'Modality' },
+    explicit: { name: 'Explicit', group: 'Phrasing' },
+    natural: { name: 'Natural', group: 'Phrasing' },
+    indirect: { name: 'Indirect', group: 'Phrasing' },
+    call: { name: 'Tool call', group: 'Decision' },
+    unable: { name: 'Unable to answer', group: 'Decision' },
+    answer: { name: 'Direct answer', group: 'Decision' },
+    ask: { name: 'Follow-up question', group: 'Decision' },
+    distractor: { name: 'Similar tool only', group: 'Unable to answer' },
+    unrelated: { name: 'No related tool', group: 'Unable to answer' },
+  },
+  stats: {
+    allIntent: { name: 'Correct first decision on all three phrasings', unit: '%', better: 'higher' },
+    success: { name: 'Macro task success', unit: '%', better: 'higher' },
+    allSuccess: { name: 'Task success on all three phrasings', unit: '%', better: 'higher' },
+    successCall: { name: 'Tool call task success', unit: '%', better: 'higher' },
+    successUnable: { name: 'Unable to answer task success', unit: '%', better: 'higher' },
+    successAnswer: { name: 'Direct answer task success', unit: '%', better: 'higher' },
+    successAsk: { name: 'Follow-up task success', unit: '%', better: 'higher' },
+    tpr: { name: 'True positive call rate', unit: '%', better: 'higher' },
+    fpr: { name: 'False positive call rate', unit: '%', better: 'lower' },
+    unavailableCall: { name: 'False calls when unable to answer', unit: '%', better: 'lower' },
+    answerCall: { name: 'False calls on direct answers', unit: '%', better: 'lower' },
+    askCall: { name: 'False calls on follow-ups', unit: '%', better: 'lower' },
+    gap: { name: 'Explicit minus indirect accuracy', unit: 'score', better: 'lower', note: 'Difference in percentage points.' },
+    calls: { name: 'Mean tool calls when unable to answer', unit: 'count', better: 'lower' },
+  },
+  aliases: {
+    'Claude Haiku 5.5': 'claude-haiku-5-5',
+    'Claude Sonnet 5.5': 'claude-sonnet-5-5',
+    'DeepSeek-V4.1-Flash': 'deepseek-v4-1-flash',
+    'GLM-5.3-Flash': 'glm-5-3-flash',
+    'Gemma-4-12B': 'gemma-4-12b-it',
+    'Gemma-4-26B-A4B': 'gemma-4-26b-a4b',
+    'Gemma-4-31B': 'gemma-4-31b-it',
+    'Gemma-4-E4B': 'gemma-4-e4b-it',
+    'Kimi-K3.1-Pro': 'kimi-k3-1-pro',
+    'Muse-Glimmer-30B': 'muse-glimmer',
+    'Nemotron-3-Nano-Omni': 'nemotron-3-nano-omni-30b-a3b',
+    'Nemotron-3.5-Super': 'nemotron-3-5-super-vl',
+    'Qwen3.5-9B': 'qwen3-5-9b',
+    'Qwen3.6-35B-A3B': 'qwen-3-6-35b-a3b',
+    'Qwen3.8-27B': 'qwen-3-8-27b',
+    'Qwen3.8-Flash-Next': 'qwen3-8-flash-next',
+    'Qwen4-35B-A3B': 'qwen4-35b-a3b',
+  },
+  async fetch() {
+    return checkedArticleRows(board.feed, 'a44a79d7f8e245b97c93f6d2d6978a1fb85cfcd15b3a2ae46a492b46337b0ca6', publishedRows());
+  },
+};
+
+export default board;
