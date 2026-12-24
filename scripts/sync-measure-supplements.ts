@@ -14,9 +14,10 @@ import { cliFeed, cliTable } from './lib/boards/ale-cli.ts';
 import { oroPage, oroReport, oroTable } from './lib/boards/oro-extra.ts';
 import { lumenfallTables } from './lib/boards/lumenfall-arena.ts';
 import { escapePage, escapeScript, escapeOutcomes, escapeTables } from './lib/boards/roboescape-fudan.ts';
+import { ocr22Feed, ocr22Tables } from './lib/boards/ocrbench-v22.ts';
 import { sciencePage, valsTable } from './lib/boards/vals-science.ts';
 
-const supported = [cmdId, 'hle-verified-text-full', 'androidworld', 'agents-last-exam', 'ifbench', 'ifeval', 'ruler', 'smb-bench', 'lumenfall-arena', 'roboescape-fudan', 'terminal-bench-science'];
+const supported = [cmdId, 'ocrbench-v2-2', 'hle-verified-text-full', 'androidworld', 'agents-last-exam', 'ifbench', 'ifeval', 'ruler', 'smb-bench', 'lumenfall-arena', 'roboescape-fudan', 'terminal-bench-science'];
 const [only, id, write, ...extra] = process.argv.slice(2);
 if (only !== '--only' || !supported.includes(id) ||
     (write !== undefined && write !== '--write') || extra.length) {
@@ -31,6 +32,7 @@ const resolver = makeResolver({});
 const resolve = (name: string) => resolver(name)?.id;
 const read = (url: string) => fetchText(url, {}, 1);
 async function readTables() {
+  if (id === 'ocrbench-v2-2') return ocr22Tables(await read(ocr22Feed), retrieved, resolve);
   if (id === 'hle-verified-text-full') return [kaggleHleTable(JSON.parse(await read(hleKaggleFeed)), retrieved, resolve)];
   if (id === cmdId) return cmdTables(read, resolve, retrieved, JSON.parse(input)[cmdId]);
   if (id === 'androidworld') return lusorTables(read, retrieved);
