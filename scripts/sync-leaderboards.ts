@@ -187,9 +187,15 @@ function statsOf(board: Leaderboard, rows: Row[], parts: Record<string, unknown>
   const kept = new Set(rows.flatMap((r) => Object.keys(r[8] ?? {})));
   // AlphaEval's fixed tables name each interval endpoint and its unit.
   // Preserve those labels without making the endpoints separate rankings.
-  const labels = board.static === 'paper' && !board.sources && board.preserveSpreadLabels;
-  const out = Object.entries(board.stats ?? {}).filter(([k]) =>
-    (kept.has(k) || k === 'cost' || k === 'tokens') && !(parts && k in parts) && (labels || !SPREAD.test(k)));
+  const labels = board.static === 'paper' && !board.sources && board.preserveSpreadLabels === true;
+  const out = Object.entries(board.stats ?? {}).filter(([k, stat]) => {
+    if (!kept.has(k) && k !== 'cost' && k !== 'tokens') return false;
+    if (parts && k in parts) return false;
+    if (labels || !SPREAD.test(k)) return true;
+    // A live source can label a standard error only alongside the corresponding observation.
+    if (board.preserveSpreadLabels !== 'standard-errors' || board.sources || stat.better) return false;
+    return k === 'stderr' || (k.endsWith('Stderr') && kept.has(k.slice(0, -6)));
+  });
   return out.length ? Object.fromEntries(out) : undefined;
 }
 

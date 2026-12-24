@@ -194,8 +194,9 @@ export interface Leaderboard {
    * plot it ("Everything the board measures").
    */
   stats?: Record<string, BoardStat>;
-  /** Keep a fixed table's published names and units for uncertainty fields. The UI still excludes them from rankings. */
-  preserveSpreadLabels?: true;
+  /** Fixed papers can retain all published uncertainty labels. A live board can opt in
+   * to named standard errors. Neither creates an independently ranked measure. */
+  preserveSpreadLabels?: true | 'standard-errors';
   /** Preserve the published digits for these metrics when a live board also reports exact counts or fixed results. */
   exactMetrics?: readonly string[];
   /**

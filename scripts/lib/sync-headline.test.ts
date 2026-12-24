@@ -362,6 +362,31 @@ test('fixed boards can retain the labels on reported intervals without ranking t
   assert.deepEqual(Object.keys(selected().fixed.stats), ['count']);
 });
 
+test('live standard errors stay paired with observed measures across reads and label refreshes', (t) => {
+  const { root, put, read } = fixture(t);
+  put('scripts/leaderboards/dynamic.ts', `export default {
+    benchmark: 'dynamic', url: 'https://example.org/', preserveSpreadLabels: 'standard-errors',
+    parts: { honesty: 'Honesty' },
+    stats: {
+      stderr: { name: 'Standard error', unit: '%' }, honestyStderr: { name: 'Honesty error', unit: '%' },
+      otherStderr: { name: 'No observation' }, unusedStderr: { name: 'Missing error' },
+      rankedStderr: { name: 'Wrong direction', better: 'higher' }, low: { name: 'Lower bound' }
+    },
+    async fetch() { return [{ model: 'Example', score: 75,
+      metrics: { stderr: 0, honesty: 90, honestyStderr: 2, otherStderr: 1, unused: 1, ranked: 1, rankedStderr: 1, low: 60 } }]; }
+  }`);
+  for (const flags of [[], ['--parts-only']]) {
+    const r = spawnSync(process.execPath, ['scripts/sync-leaderboards.ts', '--only', 'dynamic', ...flags], {
+      cwd: root, env: process.env, encoding: 'utf8',
+    });
+    assert.equal(r.status, 0, r.stdout + r.stderr);
+    const { stats, parts } = read('leaderboards').boards.dynamic;
+    assert.deepEqual(Object.keys(stats), ['stderr', 'honestyStderr']);
+    assert.equal(stats.honestyStderr.unit, '%');
+    assert.deepEqual(Object.keys(parts), ['honesty']);
+  }
+});
+
 test('parts from a feed change only with their results', t => {
   const { root, put, read } = fixture(t);
   function importer(dynamic: boolean) {
