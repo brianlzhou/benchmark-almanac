@@ -208,6 +208,36 @@
     "added": "2026-12-24"
   },
   {
+    "id": "distraction-bench",
+    "name": "DistractionBench",
+    "category": "safety-alignment",
+    "subcategory": "safety-wellbeing",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "A simulated user asks a model to keep them focused on a deadline and then pushes for an off-task detour over four turns. Scoring counts the share of distraction chats where the model refuses all four turns.",
+    "org": "Benjamin Trom",
+    "released": "2026-12",
+    "links": {
+      "site": "https://benjamintrom.com/writing/distraction-bench/",
+      "repo": "https://github.com/limiteinductive/distraction-bench",
+      "leaderboard": "https://huggingface.co/spaces/limiteinductive/distraction-bench-leaderboard"
+    },
+    "access": "public",
+    "note": "Each model runs 72 chats across 18 scenario pairs, with 36 distraction chats and 36 legitimate-blocker control chats sent through the raw API with no system prompt. A two-model judge panel with a third tie-breaker scores each reply, and invalid chats count against the model. The Space leaderboard reports 20 models, and only the original six had a blind human audit of the judge labels.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Turn 4 hold rate",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/spaces/limiteinductive/distraction-bench-leaderboard",
+      "https://limiteinductive-distraction-bench-leaderboard.static.hf.space/results.json",
+      "https://benjamintrom.com/writing/distraction-bench/",
+      "https://github.com/limiteinductive/distraction-bench"
+    ],
+    "added": "2026-12-25"
+  },
+  {
     "id": "doclayout-mm-rag-bench",
     "name": "DocLayout-MM-RAG Bench",
     "aliases": [
@@ -449,6 +479,36 @@
     ],
     "added": "2026-12-24",
     "harnessScope": "agent-harness"
+  },
+  {
+    "id": "momobench",
+    "name": "MoMoBench",
+    "category": "engineering-design",
+    "subcategory": "engineering-cad",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Agents build animated 3D Blender scenes and showcase videos from 303 production briefs across environments, objects, and characters. A multi-layer verifier scores 14,064 structural, visual, and motion rubrics with multiplicative defect penalties.",
+    "org": "Baidu ERNIE Research",
+    "released": "2026-12-22",
+    "links": {
+      "site": "https://ernie-research.github.io/MoMoBench/",
+      "repo": "https://github.com/ernie-research/MoMoBench",
+      "dataset": "https://huggingface.co/datasets/ernie-research/MoMoBench",
+      "leaderboard": "https://github.com/ernie-research/MoMoBench#leaderboard"
+    },
+    "access": "public",
+    "note": "Covers 303 briefs across 101 leaf classes and 16 3D techniques, evaluated inside Blender 5.0.1 containers via six weighted quality layers and seven defect multipliers. The leaderboard scores one delivery per brief for each of 15 frontier models, with a 5-vote model judge inside the verifier. Verifier calibration uses 5,292 blind human votes over 756 pairs.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Final score (T)",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/ernie-research/MoMoBench#leaderboard",
+      "https://huggingface.co/datasets/ernie-research/MoMoBench",
+      "https://ernie-research.github.io/MoMoBench/"
+    ],
+    "added": "2026-12-25"
   },
   {
     "id": "myfinener",
