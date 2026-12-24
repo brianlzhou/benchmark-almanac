@@ -225209,9 +225209,21 @@
     "evidence": [
       "https://arxiv.org/abs/2504.10471",
       "https://huggingface.co/google/embeddinggemma-2",
-      "https://openaccess.thecvf.com/content/ICCV2025/html/Xiao_MIEB_Massive_Image_Embedding_Benchmark_ICCV_2025_paper.html"
+      "https://openaccess.thecvf.com/content/ICCV2025/html/Xiao_MIEB_Massive_Image_Embedding_Benchmark_ICCV_2025_paper.html",
+      "https://jina.ai/news/jina-embeddings-v5-1-omni-stronger-image-audio-and-video-embeddings-at-the-same-size/"
     ],
-    "added": "2026-11-01"
+    "added": "2026-11-01",
+    "measures": [
+      {
+        "id": "mean-task",
+        "name": "Mean across 130 tasks",
+        "kind": "metric",
+        "note": "Each task has equal weight. The leaderboard headline gives equal weight to task types.",
+        "unit": "score",
+        "better": "higher"
+      }
+    ],
+    "metric": "Mean across task types"
   },
   {
     "id": "mieb-lite",
@@ -233265,9 +233277,20 @@
     "confidence": "verified",
     "evidence": [
       "https://arxiv.org/abs/2604.23321",
-      "https://github.com/TIGER-AI-Lab/VLM2Vec"
+      "https://github.com/TIGER-AI-Lab/VLM2Vec",
+      "https://jina.ai/news/jina-embeddings-v5-1-omni-stronger-image-audio-and-video-embeddings-at-the-same-size/"
     ],
-    "added": "2026-11-01"
+    "added": "2026-11-01",
+    "measures": [
+      {
+        "id": "visdoc",
+        "name": "Visual document retrieval",
+        "kind": "part",
+        "note": "Jina reports this result across the 24 VisDoc tasks.",
+        "unit": "%",
+        "better": "higher"
+      }
+    ]
   },
   {
     "id": "mmedbench",
@@ -242373,15 +242396,43 @@
       "dataset": "https://huggingface.co/datasets/mteb/nfcorpus"
     },
     "access": "public",
-    "note": "Google reports the multilingual and code suites separately for Gemini Embedding 2. The appendix gives scores for individual tasks in each suite.",
+    "note": "The leaderboard covers the original English suite. Multilingual and code results use their own measures.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://huggingface.co/google/embeddinggemma-2",
       "https://github.com/embeddings-benchmark/mteb",
-      "https://arxiv.org/html/2605.27295"
-    ]
+      "https://arxiv.org/html/2605.27295",
+      "https://jina.ai/news/jina-embeddings-v5-1-omni-stronger-image-audio-and-video-embeddings-at-the-same-size/"
+    ],
+    "measures": [
+      {
+        "id": "multilingual-v2",
+        "name": "Multilingual v2, mean across tasks",
+        "kind": "metric",
+        "note": "The multilingual suite has 131 tasks. Its mean uses a 0 to 100 scale.",
+        "unit": "score",
+        "better": "higher"
+      },
+      {
+        "id": "code-ndcg-10",
+        "name": "Code, nDCG@10",
+        "kind": "metric",
+        "note": "The code retrieval suite scores the ranking of the first ten results.",
+        "unit": "score",
+        "better": "higher"
+      },
+      {
+        "id": "multilingual-reported",
+        "name": "Multilingual v2, reported score",
+        "kind": "metric",
+        "note": "The publisher reports one score without specifying the averaging method.",
+        "unit": "%",
+        "better": "higher"
+      }
+    ],
+    "metric": "English v1, mean across tasks"
   },
   {
     "id": "mteb-arena",
@@ -248282,6 +248333,52 @@
     ],
     "added": "2026-11-19",
     "note": "The Almanac records 46 published overall scores, from 42.8% to 80.1%. The median is 56.05%."
+  },
+  {
+    "id": "mveb",
+    "name": "MVEB",
+    "aliases": [
+      "Massive Video Embedding Benchmark",
+      "MVEB (v1)"
+    ],
+    "category": "audio-video",
+    "subcategory": "video-understanding",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Models turn videos, audio and text into vectors. The benchmark tests retrieval, question answering, classification and clustering across 23 tasks in six groups.",
+    "org": "MTEB community",
+    "released": "2026-06-12",
+    "links": {
+      "paper": "https://arxiv.org/abs/2606.14958",
+      "repo": "https://github.com/embeddings-benchmark/mteb",
+      "leaderboard": "https://leaderboard.mteb.org/benchmark/MVEB-v1"
+    },
+    "access": "public",
+    "note": "MTEB publishes Elo ratings with 95% confidence intervals for models that complete all 23 tasks. The original paper used Borda ranks. Jina reports a mean across tasks in points.",
+    "unit": "elo",
+    "better": "higher",
+    "metric": "Elo across 23 video tasks",
+    "measures": [
+      {
+        "id": "mean-task",
+        "name": "Mean across 23 tasks",
+        "kind": "metric",
+        "note": "Each task has equal weight. The mean uses a 0 to 100 scale.",
+        "unit": "score",
+        "better": "higher"
+      }
+    ],
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2606.14958",
+      "https://arxiv.org/html/2606.14958#S4.T3",
+      "https://leaderboard.mteb.org/benchmark/MVEB-v1",
+      "https://mteb-leaderboard-backend.hf.space/v1/benchmarks/MVEB%28v1%29/scores",
+      "https://github.com/embeddings-benchmark/mteb",
+      "https://jina.ai/news/jina-embeddings-v5-1-omni-stronger-image-audio-and-video-embeddings-at-the-same-size/"
+    ],
+    "added": "2026-12-24"
   },
   {
     "id": "mvgbench",
