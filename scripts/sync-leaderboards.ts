@@ -156,7 +156,7 @@ const exact = rematch ? exactModelResolver(models) : undefined;
 const boardAliases: Record<string, Record<string, string>> = existsSync(dataPath('board-aliases.json')) ? readJson<{ boards: Record<string, Record<string, string>> }>(dataPath('board-aliases.json')).boards : {};
 const aliasesOf = (board: Leaderboard) => ({ ...(boardAliases[board.benchmark] ?? {}), ...(board.aliases ?? {}) });
 
-// Speech Bench supplies complete Hugging Face repository names. A fork may
+// These speech boards supply complete Hugging Face repository names. A fork may
 // share the filename of an original model. Retain the owner in both read paths.
 function resolverFor(board: Leaderboard): ReturnType<typeof makeResolver> {
   if (board.aliasesOnly) {
@@ -166,7 +166,7 @@ function resolverFor(board: Leaderboard): ReturnType<typeof makeResolver> {
       return id && released.has(id) ? { id } : null;
     };
   }
-  if (board.benchmark !== 'hf-speech-bench') return makeResolver(aliasesOf(board));
+  if (board.benchmark !== 'hf-speech-bench' && board.benchmark !== 'open-tts-leaderboard-1-11') return makeResolver(aliasesOf(board));
   const repo = exact ?? exactModelResolver(models);
   return name => name.includes('/') ? repo(name) ?? null : null;
 }
