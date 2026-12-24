@@ -288912,7 +288912,7 @@
       "url": "https://contralabs.com/frontierdesign",
       "feed": "https://contralabs.com/frontierdesign/data/fdb.js (window.FDB_OURS.models)",
       "terms": "robots.txt allows the site. Contra Labs states no data license. Results are credited to Contra Labs and BenchFlow.",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-24",
       "rows": 32,
       "unmatched": [],
       "costPer": "run",
@@ -288921,6 +288921,14 @@
           "name": "Win rate",
           "unit": "%",
           "better": "higher"
+        },
+        "winRateLow": {
+          "name": "Win rate, lower bound",
+          "unit": "%"
+        },
+        "winRateHigh": {
+          "name": "Win rate, upper bound",
+          "unit": "%"
         },
         "games": {
           "name": "Games",
@@ -288934,6 +288942,59 @@
       },
       "measures": {
         "winRate": "win-rate"
+      }
+    },
+    "frontier-design-slides": {
+      "url": "https://contralabs.com/frontierdesign/slides/leaderboard?view=chart",
+      "feed": "https://contralabs.com/frontierdesign/slides/data/fdb.js (window.FDB_OURS.models, standings and scores)",
+      "terms": "Contra Labs allows the public board and data file in robots.txt. Contra Labs gives no separate data license. Credit goes to Contra Labs.",
+      "headline": "Each blind vote on a complete deck or on content alone counts once toward Elo. Contra Labs resampled comparisons within each study 1,000 times to compute the intervals.",
+      "retrieved": "2026-12-24",
+      "rows": 18,
+      "unmatched": [],
+      "stats": {
+        "winRate": {
+          "name": "Win rate",
+          "unit": "%",
+          "better": "higher"
+        },
+        "winRateLow": {
+          "name": "Win rate, lower bound",
+          "unit": "%"
+        },
+        "winRateHigh": {
+          "name": "Win rate, upper bound",
+          "unit": "%"
+        },
+        "wins": {
+          "name": "Votes won",
+          "unit": "count"
+        },
+        "votes": {
+          "name": "Comparisons",
+          "unit": "count"
+        },
+        "rubric": {
+          "name": "Design rubric",
+          "unit": "%",
+          "better": "higher",
+          "note": "An AI grader checks each deck against 23 criteria. Contra averages the percentage of applicable checks passed per deck."
+        },
+        "percentile": {
+          "name": "Human-reference percentile",
+          "unit": "%",
+          "better": "lower",
+          "note": "The average share of 181 human examples that scored lower on the Slop Detector. A lower percentile means the deck looked less AI-generated. The detector cannot establish authorship."
+        },
+        "decks": {
+          "name": "Decks graded",
+          "unit": "count"
+        }
+      },
+      "measures": {
+        "winRate": "win-rate",
+        "rubric": "design-rubric",
+        "percentile": "human-reference-percentile"
       }
     },
     "frontier-ee-bench": {

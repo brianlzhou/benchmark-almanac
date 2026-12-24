@@ -195,8 +195,8 @@ export interface Leaderboard {
    */
   stats?: Record<string, BoardStat>;
   /** Fixed papers can retain all published uncertainty labels. A live board can opt in
-   * to named standard errors. Neither creates an independently ranked measure. */
-  preserveSpreadLabels?: true | 'standard-errors';
+   * to standard errors or paired Low and High bounds on percentages. Neither ranks separately. */
+  preserveSpreadLabels?: true | 'standard-errors' | 'percentage-intervals';
   /** Preserve the published digits for these metrics when a live board also reports exact counts or fixed results. */
   exactMetrics?: readonly string[];
   /**

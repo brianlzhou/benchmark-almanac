@@ -417,3 +417,27 @@ test('parts from a feed change only with their results', t => {
   importer(false);
   assert.deepEqual(run('Unused', '--parts-only'), { name: 'Placeholder', group: 'Task' });
 });
+
+test('live percentage intervals require a declared measure and both unranked bounds', (t) => {
+  const { root, put, read } = fixture(t);
+  put('scripts/leaderboards/dynamic.ts', `export default {
+    benchmark: 'dynamic', url: 'https://example.org/', preserveSpreadLabels: 'percentage-intervals',
+    stats: {
+      win: { name: 'Win rate', unit: '%' }, winLow: { name: 'Lower bound', unit: '%' }, winHigh: { name: 'Upper bound', unit: '%' },
+      missing: { name: 'One bound', unit: '%' }, missingLow: { name: 'Lower', unit: '%' }, missingHigh: { name: 'Upper', unit: '%' },
+      absentLow: { name: 'Lower', unit: '%' }, absentHigh: { name: 'Upper', unit: '%' },
+      count: { name: 'Count', unit: 'count' }, countLow: { name: 'Lower', unit: '%' }, countHigh: { name: 'Upper', unit: '%' },
+      bad: { name: 'Another rate', unit: '%' }, badLow: { name: 'Lower', unit: '%' }, badHigh: { name: 'Upper', unit: '%', better: 'higher' }
+    },
+    async fetch() { return [{ model: 'Example', score: 80,
+      metrics: { win: 4, winLow: 0, winHigh: 12, missing: 10, missingLow: 0, absentLow: 2, absentHigh: 3,
+        count: 6, countLow: 3, countHigh: 12, bad: 10, badLow: 1, badHigh: 12 } }]; }
+  }`);
+  for (const flags of [[], ['--parts-only']]) {
+    const r = spawnSync(process.execPath, ['scripts/sync-leaderboards.ts', '--only', 'dynamic', ...flags], {
+      cwd: root, env: process.env, encoding: 'utf8',
+    });
+    assert.equal(r.status, 0, r.stdout + r.stderr);
+    assert.deepEqual(Object.keys(read('leaderboards').boards.dynamic.stats), ['win', 'winLow', 'winHigh', 'missing', 'count', 'bad']);
+  }
+});
