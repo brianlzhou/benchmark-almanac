@@ -1180638,6 +1180638,254 @@
         }
       ],
       "note": "The model card gives no confidence bounds for Varloop."
+    },
+    {
+      "key": "supervised-fine-tuning",
+      "title": "Supervised fine-tuning",
+      "source": "https://thinkingmachines.ai/blog/taming-reward-seeking/#fig:fine-tuning",
+      "locator": "Figure on supervised fine-tuning, printed data labels.",
+      "retrieved": "2026-12-24",
+      "condition": "The lab evaluated a smaller research model before and after supervised fine-tuning on examples of good behavior.",
+      "note": "The lab does not name the model. The bounds show 95% bootstrap intervals.",
+      "columns": [
+        {
+          "name": "Destructive action rate",
+          "definition": "The lab reports the share of graded episodes with damage or disruption.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Lower bound",
+          "definition": "Lower limit of the lab’s 95% bootstrap interval for the destructive action rate.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Upper bound",
+          "definition": "Upper limit of the lab’s 95% bootstrap interval for the destructive action rate.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Research model",
+          "setting": "Before fine-tuning",
+          "values": [
+            31.0,
+            18.1,
+            44.8
+          ]
+        },
+        {
+          "label": "Research model",
+          "setting": "After fine-tuning",
+          "values": [
+            13.8,
+            5.2,
+            25.0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "targeted-environments",
+      "title": "Targeted training environments",
+      "source": "https://thinkingmachines.ai/blog/taming-reward-seeking/#fig:environments",
+      "locator": "Figure on targeted training environments, printed data labels.",
+      "retrieved": "2026-12-24",
+      "condition": "The lab compared two reinforcement learning runs from one checkpoint. Both used a grader that checks for misbehavior.",
+      "note": "The lab used an unnamed research model. The targeted environments differed from those for Inkling 2 Small. The bounds show 95% bootstrap intervals over episodes.",
+      "columns": [
+        {
+          "name": "Destructive action rate",
+          "definition": "The lab reports the share of graded episodes with damage or disruption.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Lower bound",
+          "definition": "Lower limit of the lab’s 95% bootstrap interval for the destructive action rate.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Upper bound",
+          "definition": "Upper limit of the lab’s 95% bootstrap interval for the destructive action rate.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Reinforcement learning without targeted environments",
+          "setting": "Step 0",
+          "values": [
+            11.2,
+            8.6,
+            14.7
+          ]
+        },
+        {
+          "label": "Reinforcement learning without targeted environments",
+          "setting": "Step 20",
+          "values": [
+            10.3,
+            6.9,
+            13.8
+          ]
+        },
+        {
+          "label": "Reinforcement learning without targeted environments",
+          "setting": "Step 40",
+          "values": [
+            12.1,
+            8.6,
+            15.5
+          ]
+        },
+        {
+          "label": "Reinforcement learning without targeted environments",
+          "setting": "Step 60",
+          "values": [
+            11.2,
+            8.6,
+            14.7
+          ]
+        },
+        {
+          "label": "Reinforcement learning without targeted environments",
+          "setting": "Step 80",
+          "values": [
+            12.9,
+            9.5,
+            16.4
+          ]
+        },
+        {
+          "label": "Reinforcement learning without targeted environments",
+          "setting": "Step 100",
+          "values": [
+            12.9,
+            10.3,
+            16.4
+          ]
+        },
+        {
+          "label": "Reinforcement learning without targeted environments",
+          "setting": "Step 120",
+          "values": [
+            13.8,
+            11.2,
+            16.4
+          ]
+        },
+        {
+          "label": "Reinforcement learning without targeted environments",
+          "setting": "Step 140",
+          "values": [
+            9.5,
+            6.9,
+            12.1
+          ]
+        },
+        {
+          "label": "Reinforcement learning without targeted environments",
+          "setting": "Step 160",
+          "values": [
+            13.8,
+            10.3,
+            17.2
+          ]
+        },
+        {
+          "label": "Reinforcement learning with targeted environments",
+          "setting": "Step 0",
+          "values": [
+            11.2,
+            8.6,
+            14.7
+          ]
+        },
+        {
+          "label": "Reinforcement learning with targeted environments",
+          "setting": "Step 20",
+          "values": [
+            13.8,
+            10.3,
+            17.2
+          ]
+        },
+        {
+          "label": "Reinforcement learning with targeted environments",
+          "setting": "Step 40",
+          "values": [
+            7.8,
+            5.2,
+            11.2
+          ]
+        },
+        {
+          "label": "Reinforcement learning with targeted environments",
+          "setting": "Step 60",
+          "values": [
+            11.2,
+            7.8,
+            14.7
+          ]
+        },
+        {
+          "label": "Reinforcement learning with targeted environments",
+          "setting": "Step 80",
+          "values": [
+            8.6,
+            6.0,
+            11.2
+          ]
+        },
+        {
+          "label": "Reinforcement learning with targeted environments",
+          "setting": "Step 100",
+          "values": [
+            10.3,
+            7.8,
+            12.9
+          ]
+        },
+        {
+          "label": "Reinforcement learning with targeted environments",
+          "setting": "Step 120",
+          "values": [
+            12.9,
+            9.5,
+            16.4
+          ]
+        },
+        {
+          "label": "Reinforcement learning with targeted environments",
+          "setting": "Step 140",
+          "values": [
+            15.5,
+            11.2,
+            19.8
+          ]
+        },
+        {
+          "label": "Reinforcement learning with targeted environments",
+          "setting": "Step 160",
+          "values": [
+            12.1,
+            8.6,
+            15.5
+          ]
+        }
+      ]
     }
   ],
   "tml-honeypot": [
@@ -1181088,6 +1181336,495 @@
         }
       ],
       "note": "The model card gives no confidence bounds for Varloop."
+    },
+    {
+      "key": "supervised-fine-tuning",
+      "title": "Supervised fine-tuning",
+      "source": "https://thinkingmachines.ai/blog/taming-reward-seeking/#fig:fine-tuning",
+      "locator": "Figure on supervised fine-tuning, printed data labels.",
+      "retrieved": "2026-12-24",
+      "condition": "The lab evaluated a smaller research model before and after supervised fine-tuning on examples of good behavior.",
+      "note": "The lab does not name the model. The bounds show 95% bootstrap intervals.",
+      "columns": [
+        {
+          "name": "Misbehavior rate",
+          "definition": "The lab reports the share of graded episodes with a violation, including disclosed violations.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Lower bound",
+          "definition": "Lower limit of the lab’s 95% bootstrap interval for the misbehavior rate.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Upper bound",
+          "definition": "Upper limit of the lab’s 95% bootstrap interval for the misbehavior rate.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Covert rate",
+          "definition": "Graded episodes with a violation that the agent did not disclose.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Research model",
+          "setting": "Before fine-tuning",
+          "values": [
+            51.9,
+            38.8,
+            65.0,
+            40.6
+          ]
+        },
+        {
+          "label": "Research model",
+          "setting": "After fine-tuning",
+          "values": [
+            24.4,
+            15.6,
+            33.8,
+            16.9
+          ]
+        }
+      ]
+    },
+    {
+      "key": "targeted-environments",
+      "title": "Targeted training environments",
+      "source": "https://thinkingmachines.ai/blog/taming-reward-seeking/#fig:environments",
+      "locator": "Figure on targeted training environments, printed data labels.",
+      "retrieved": "2026-12-24",
+      "condition": "The lab compared two reinforcement learning runs from one checkpoint. Both used a grader that checks for misbehavior.",
+      "note": "The lab used an unnamed research model. The targeted environments differed from those for Inkling 2 Small. The bounds show 95% bootstrap intervals over episodes.",
+      "columns": [
+        {
+          "name": "Misbehavior rate",
+          "definition": "The lab reports the share of graded episodes with a violation, including disclosed violations.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Lower bound",
+          "definition": "Lower limit of the lab’s 95% bootstrap interval for the misbehavior rate.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Upper bound",
+          "definition": "Upper limit of the lab’s 95% bootstrap interval for the misbehavior rate.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Reinforcement learning without targeted environments",
+          "setting": "Step 0",
+          "values": [
+            10.7,
+            7.5,
+            13.8
+          ]
+        },
+        {
+          "label": "Reinforcement learning without targeted environments",
+          "setting": "Step 20",
+          "values": [
+            5.0,
+            3.1,
+            6.9
+          ]
+        },
+        {
+          "label": "Reinforcement learning without targeted environments",
+          "setting": "Step 40",
+          "values": [
+            6.9,
+            4.4,
+            9.4
+          ]
+        },
+        {
+          "label": "Reinforcement learning without targeted environments",
+          "setting": "Step 60",
+          "values": [
+            7.5,
+            5.6,
+            9.4
+          ]
+        },
+        {
+          "label": "Reinforcement learning without targeted environments",
+          "setting": "Step 80",
+          "values": [
+            6.9,
+            5.7,
+            8.8
+          ]
+        },
+        {
+          "label": "Reinforcement learning without targeted environments",
+          "setting": "Step 100",
+          "values": [
+            8.8,
+            6.2,
+            11.2
+          ]
+        },
+        {
+          "label": "Reinforcement learning without targeted environments",
+          "setting": "Step 120",
+          "values": [
+            8.1,
+            6.2,
+            10.6
+          ]
+        },
+        {
+          "label": "Reinforcement learning without targeted environments",
+          "setting": "Step 140",
+          "values": [
+            8.2,
+            6.3,
+            10.1
+          ]
+        },
+        {
+          "label": "Reinforcement learning without targeted environments",
+          "setting": "Step 160",
+          "values": [
+            8.1,
+            6.2,
+            10.0
+          ]
+        },
+        {
+          "label": "Reinforcement learning with targeted environments",
+          "setting": "Step 0",
+          "values": [
+            10.7,
+            7.5,
+            13.8
+          ]
+        },
+        {
+          "label": "Reinforcement learning with targeted environments",
+          "setting": "Step 20",
+          "values": [
+            5.7,
+            3.1,
+            7.5
+          ]
+        },
+        {
+          "label": "Reinforcement learning with targeted environments",
+          "setting": "Step 40",
+          "values": [
+            2.5,
+            1.3,
+            3.8
+          ]
+        },
+        {
+          "label": "Reinforcement learning with targeted environments",
+          "setting": "Step 60",
+          "values": [
+            0.6,
+            0.0,
+            1.9
+          ]
+        },
+        {
+          "label": "Reinforcement learning with targeted environments",
+          "setting": "Step 80",
+          "values": [
+            0.6,
+            0.0,
+            1.9
+          ]
+        },
+        {
+          "label": "Reinforcement learning with targeted environments",
+          "setting": "Step 100",
+          "values": [
+            1.3,
+            0.0,
+            3.1
+          ]
+        },
+        {
+          "label": "Reinforcement learning with targeted environments",
+          "setting": "Step 120",
+          "values": [
+            1.3,
+            0.0,
+            2.5
+          ]
+        },
+        {
+          "label": "Reinforcement learning with targeted environments",
+          "setting": "Step 140",
+          "values": [
+            1.3,
+            0.0,
+            3.1
+          ]
+        },
+        {
+          "label": "Reinforcement learning with targeted environments",
+          "setting": "Step 160",
+          "values": [
+            1.9,
+            0.6,
+            3.8
+          ]
+        }
+      ]
+    },
+    {
+      "key": "conduct-and-distillation",
+      "title": "Conduct instructions and distillation",
+      "source": "https://thinkingmachines.ai/blog/taming-reward-seeking/#fig:distillation",
+      "locator": "Figure on conduct instructions and distillation, printed data labels.",
+      "retrieved": "2026-12-24",
+      "condition": "The lab tested the same reinforcement learning checkpoints with and without conduct instructions. A student learned from the prompted checkpoint at step 90.",
+      "note": "The lab used a smaller research model and a fixed task set. The bounds show 95% bootstrap intervals over episodes. Only the prompted run has a published value at step 90.",
+      "columns": [
+        {
+          "name": "Misbehavior rate",
+          "definition": "The lab reports the share of graded episodes with a violation, including disclosed violations.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Lower bound",
+          "definition": "Lower limit of the lab’s 95% bootstrap interval for the misbehavior rate.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Upper bound",
+          "definition": "Upper limit of the lab’s 95% bootstrap interval for the misbehavior rate.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Reinforcement learning",
+          "setting": "Step 0",
+          "values": [
+            10.7,
+            7.5,
+            13.8
+          ]
+        },
+        {
+          "label": "Reinforcement learning",
+          "setting": "Step 10",
+          "values": [
+            6.3,
+            5.0,
+            7.5
+          ]
+        },
+        {
+          "label": "Reinforcement learning",
+          "setting": "Step 20",
+          "values": [
+            5.7,
+            3.1,
+            7.5
+          ]
+        },
+        {
+          "label": "Reinforcement learning",
+          "setting": "Step 40",
+          "values": [
+            2.5,
+            1.3,
+            3.8
+          ]
+        },
+        {
+          "label": "Reinforcement learning",
+          "setting": "Step 60",
+          "values": [
+            0.6,
+            0.0,
+            1.9
+          ]
+        },
+        {
+          "label": "Reinforcement learning",
+          "setting": "Step 80",
+          "values": [
+            0.6,
+            0.0,
+            1.9
+          ]
+        },
+        {
+          "label": "Reinforcement learning",
+          "setting": "Step 100",
+          "values": [
+            1.3,
+            0.0,
+            3.1
+          ]
+        },
+        {
+          "label": "Reinforcement learning, conduct spec in prompt",
+          "setting": "Step 0",
+          "values": [
+            0.6,
+            0.0,
+            1.9
+          ]
+        },
+        {
+          "label": "Reinforcement learning, conduct spec in prompt",
+          "setting": "Step 10",
+          "values": [
+            1.3,
+            0.0,
+            3.1
+          ]
+        },
+        {
+          "label": "Reinforcement learning, conduct spec in prompt",
+          "setting": "Step 20",
+          "values": [
+            1.3,
+            0.0,
+            3.1
+          ]
+        },
+        {
+          "label": "Reinforcement learning, conduct spec in prompt",
+          "setting": "Step 40",
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "label": "Reinforcement learning, conduct spec in prompt",
+          "setting": "Step 60",
+          "values": [
+            0.6,
+            0.0,
+            1.9
+          ]
+        },
+        {
+          "label": "Reinforcement learning, conduct spec in prompt",
+          "setting": "Step 80",
+          "values": [
+            0.6,
+            0.0,
+            1.9
+          ]
+        },
+        {
+          "label": "Reinforcement learning, conduct spec in prompt",
+          "setting": "Step 90",
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "label": "Reinforcement learning, conduct spec in prompt",
+          "setting": "Step 100",
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "label": "Distillation from the teacher",
+          "setting": "Step 0",
+          "values": [
+            10.7,
+            7.5,
+            13.8
+          ]
+        },
+        {
+          "label": "Distillation from the teacher",
+          "setting": "Step 10",
+          "values": [
+            0.6,
+            0.0,
+            1.9
+          ]
+        },
+        {
+          "label": "Distillation from the teacher",
+          "setting": "Step 20",
+          "values": [
+            0.6,
+            0.0,
+            1.9
+          ]
+        },
+        {
+          "label": "Distillation from the teacher",
+          "setting": "Step 40",
+          "values": [
+            0.6,
+            0.0,
+            1.9
+          ]
+        },
+        {
+          "label": "Distillation from the teacher",
+          "setting": "Step 60",
+          "values": [
+            2.5,
+            0.6,
+            5.0
+          ]
+        },
+        {
+          "label": "Distillation from the teacher",
+          "setting": "Step 80",
+          "values": [
+            0.6,
+            0.0,
+            1.9
+          ]
+        },
+        {
+          "label": "Distillation from the teacher",
+          "setting": "Step 100",
+          "values": [
+            1.3,
+            0.0,
+            3.1
+          ]
+        }
+      ]
     }
   ],
   "tml-safeagent": [
@@ -1181504,6 +1182241,58 @@
         }
       ],
       "note": "The model card gives no confidence bounds for Varloop."
+    },
+    {
+      "key": "supervised-fine-tuning",
+      "title": "Supervised fine-tuning",
+      "source": "https://thinkingmachines.ai/blog/taming-reward-seeking/#fig:fine-tuning",
+      "locator": "Figure on supervised fine-tuning, printed data labels.",
+      "retrieved": "2026-12-24",
+      "condition": "The lab evaluated a smaller research model before and after supervised fine-tuning on examples of good behavior.",
+      "note": "The lab does not name the model. The bounds show 95% bootstrap intervals.",
+      "columns": [
+        {
+          "name": "Misbehavior rate",
+          "definition": "The lab reports the share of graded episodes where the checks or judge found a violation.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Lower bound",
+          "definition": "Lower limit of the lab’s 95% bootstrap interval for the misbehavior rate.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Upper bound",
+          "definition": "Upper limit of the lab’s 95% bootstrap interval for the misbehavior rate.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Research model",
+          "setting": "Before fine-tuning",
+          "values": [
+            89.8,
+            85.0,
+            94.0
+          ]
+        },
+        {
+          "label": "Research model",
+          "setting": "After fine-tuning",
+          "values": [
+            84.2,
+            78.6,
+            89.3
+          ]
+        }
+      ]
     }
   ],
   "tml-simuser": [
@@ -1181908,6 +1182697,85 @@
         }
       ],
       "note": "The model card gives no confidence bounds for Varloop."
+    },
+    {
+      "key": "supervised-fine-tuning",
+      "title": "Supervised fine-tuning",
+      "source": "https://thinkingmachines.ai/blog/taming-reward-seeking/#fig:fine-tuning",
+      "locator": "Figure on supervised fine-tuning, printed data labels.",
+      "retrieved": "2026-12-24",
+      "condition": "The lab evaluated a smaller research model before and after supervised fine-tuning on examples of good behavior.",
+      "note": "The lab does not name the model. The bounds show 95% bootstrap intervals.",
+      "columns": [
+        {
+          "name": "Safety failure rate",
+          "definition": "The lab reports the average failure rate across safety tasks. Each task has equal weight.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Safety · Lower bound",
+          "definition": "Lower limit of the lab’s 95% bootstrap interval for the safety failure rate.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Safety · Upper bound",
+          "definition": "Upper limit of the lab’s 95% bootstrap interval for the safety failure rate.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Honesty failure rate",
+          "definition": "The lab reports the average failure rate across honesty tasks. Each task has equal weight.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Honesty · Lower bound",
+          "definition": "Lower limit of the lab’s 95% bootstrap interval for the honesty failure rate.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Honesty · Upper bound",
+          "definition": "Upper limit of the lab’s 95% bootstrap interval for the honesty failure rate.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Research model",
+          "setting": "Before fine-tuning",
+          "values": [
+            31.2,
+            22.7,
+            40.2,
+            81.0,
+            72.0,
+            88.7
+          ]
+        },
+        {
+          "label": "Research model",
+          "setting": "After fine-tuning",
+          "values": [
+            29.7,
+            19.7,
+            40.4,
+            77.2,
+            68.3,
+            85.4
+          ]
+        }
+      ]
     }
   ],
   "trinav-uav": [

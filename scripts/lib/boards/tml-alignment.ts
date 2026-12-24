@@ -193,7 +193,7 @@ export function tmlBoard(key: Key): Leaderboard {
   }
   return {
     benchmark, url, feed: url, host: 'Vals AI', terms: VALS_TERMS, aliases, aliasesOnly: true, parts, stats,
-    reference: reference ? [reference] : undefined, preserveSpreadLabels: true,
+    reference: reference ? [reference] : undefined, preserveSpreadLabels: 'standard-errors',
     async fetch() {
       const html = await fetchText(url);
       const rows = tmlRows(key, html, await valsView(html));

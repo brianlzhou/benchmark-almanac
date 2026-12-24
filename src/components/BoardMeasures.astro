@@ -126,6 +126,13 @@ const singles = available.flatMap((m) => {
   return [{ name: m.name, partGroup: m.partGroup, note: m.note, entry: publishedName(run), setting: run.setting, value }];
 });
 
+// A published standard error describes a rate in the same row. Keep it out of
+// the measures list, so it can never sort, rank or plot an entry on its own.
+const errorKeys = new Map<string, string>();
+for (const m of measures) {
+  const k = m.key === 'score' ? 'stderr' : m.key + 'Stderr';
+  if (m.unit === '%' && stats[k]?.unit === '%' && !stats[k].better) errorKeys.set(m.key, k);
+}
 const rows = runs.map((s) => {
   const m = s.model ? modelById.get(s.model) : undefined;
   const tint = !!s.system && !!m && (s.info?.models?.length ?? 0) < 2;
@@ -135,10 +142,15 @@ const rows = runs.map((s) => {
     const x = valueOf(s, ms.key);
     if (x !== undefined && x !== null && Number.isFinite(x)) v[ms.key] = x;
   }
+  const se: Record<string, number> = {};
+  for (const [key, errorKey] of errorKeys) {
+    const error = s.metrics?.[errorKey];
+    if (Object.hasOwn(v, key) && error !== undefined && Number.isFinite(error) && error >= 0) se[key] = error;
+  }
   // A row with both settings also powers the open-book chart. Use its channel as the shared label.
   const setting = benchmark === 'samepinout-v0' && s.metrics?.openJudgeAcc !== undefined && s.value !== undefined
     ? s.setting?.replace(/^closed-book,? ?/, '') : s.setting;
-  return { n: publishedName(s), s: setting ?? '', lab: m && !s.system ? m.lab : '', c: color, listed: !!m && !s.system, v };
+  return { n: publishedName(s), s: setting ?? '', lab: m && !s.system ? m.lab : '', c: color, listed: !!m && !s.system, v, se: Object.keys(se).length ? se : undefined };
 });
 const labs = [...new Set(rows.flatMap((r) => (r.lab ? [r.lab] : [])))].map((id) => ({ id, name: labById.get(id)?.name ?? id }));
 // the dropdowns list measures under their group's title
@@ -294,7 +306,7 @@ const sourceName = boardName.charAt(0).toUpperCase() + boardName.slice(1);
     return (detailedPercent(x) ?? (endpoint ? String(x) : text)) + '%';
   };
 
-  type R = { n: string; s: string; lab: string; c: string; listed: boolean; v: Record<string, number> };
+  type R = { n: string; s: string; lab: string; c: string; listed: boolean; v: Record<string, number>; se?: Record<string, number> };
   // Published labels can contain quotes and angle brackets. Keep them as text in every view.
   const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const entryText = (r: R) => esc(r.n) + (r.s ? `<em>${esc(r.s)}</em>` : '');
@@ -428,11 +440,18 @@ const sourceName = boardName.charAt(0).toUpperCase() + boardName.slice(1);
         cell.append(button);
         labels.append(cell);
       }
+      const tableValue = (r: R, m: M) => {
+        if (!Object.hasOwn(r.v, m.key)) return '<span class="msr-na">–</span>';
+        const error = r.se?.[m.key];
+        if (typeof error !== 'number') return fmtCol(r.v[m.key], m, rows);
+        return `${r.v[m.key]}% <span class="msr-error">± ${error}</span>`;
+      };
       const body = sorted
-        .map((r) => `<tr><th class="msr-first${r.listed ? '' : ' un'}"><span class="msr-en"><i style="background:${r.c}"></i>${entryText(r)}</span></th>${columns.map((m) => `<td>${m.key in r.v ? fmtCol(r.v[m.key], m, rows) : '<span class="msr-na">–</span>'}</td>`).join('')}</tr>`)
+        .map((r) => `<tr><th class="msr-first${r.listed ? '' : ' un'}"><span class="msr-en"><i style="background:${r.c}"></i>${entryText(r)}</span></th>${columns.map((m) => `<td>${tableValue(r, m)}</td>`).join('')}</tr>`)
         .join('');
       table.createTBody().innerHTML = body;
       note.textContent = `${rows.length} entries and ${measures.length} measures. Select a column name to sort by it.`;
+      if (rows.some(r => r.se)) note.textContent += ' The ± values show one standard error in percentage points.';
     };
     root.addEventListener('click', (e) => {
       const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-sort]');
@@ -580,6 +599,7 @@ const sourceName = boardName.charAt(0).toUpperCase() + boardName.slice(1);
   .msr-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); }
   .msr-table { border-collapse: collapse; font-size: 13px; width: max-content; min-width: 100%; }
   .msr-table th, .msr-table td { padding: 6px 10px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+  .msr-table .msr-error { color: var(--ink-3); font-size: 0.92em; }
   .msr-table td { font-family: var(--mono); font-size: 12.5px; }
   .msr-table thead th { position: sticky; top: 0; background: var(--bg); font-weight: 500; vertical-align: bottom; }
   .msr-table th[scope='colgroup'] { background: var(--panel); color: var(--ink-2); font-size: 12px; text-align: left; white-space: normal; overflow-wrap: anywhere; border-left: 1px solid var(--line); }
