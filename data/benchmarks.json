@@ -70934,7 +70934,8 @@
       "site": "https://ltjcherry.github.io/comebench/",
       "leaderboard": "https://ltjcherry.github.io/comebench/#leaderboard",
       "repo": "https://github.com/ltjcherry/comebench",
-      "dataset": "https://huggingface.co/datasets/swayconscience/CoMeBench-eval-tasks"
+      "dataset": "https://huggingface.co/datasets/swayconscience/CoMeBench-eval-tasks",
+      "paper": "https://arxiv.org/abs/2612.36576"
     },
     "access": "public",
     "note": "Each policy runs ten times on each task. The authors report task success and progress separately. The memory breakdown covers six policies.",
@@ -70945,7 +70946,8 @@
     "evidence": [
       "https://ltjcherry.github.io/comebench/content.json",
       "https://raw.githubusercontent.com/ltjcherry/comebench/main/content.json",
-      "https://huggingface.co/api/datasets/swayconscience/CoMeBench-eval-tasks"
+      "https://huggingface.co/api/datasets/swayconscience/CoMeBench-eval-tasks",
+      "https://arxiv.org/html/2612.36576v1#S4.T2"
     ],
     "added": "2026-12-23"
   },
@@ -389025,7 +389027,8 @@
       "site": "https://video2commentary-bench.github.io/",
       "leaderboard": "https://video2commentary-bench.github.io/#leaderboard",
       "repo": "https://github.com/LidongZou/Video2Commentary-Bench",
-      "dataset": "https://huggingface.co/datasets/LidongZou/Video2Commentary-Bench"
+      "dataset": "https://huggingface.co/datasets/LidongZou/Video2Commentary-Bench",
+      "paper": "https://arxiv.org/abs/2612.37119"
     },
     "access": "public",
     "note": "The authors report timing and content together for streaming commentary. Separate diagnostic tasks test evidence localization and commentary with supplied evidence.",
@@ -412505,5 +412508,165 @@
     ],
     "added": "2026-12-24",
     "version": "v1 (Frontier)"
+  },
+  {
+    "id": "speechdecisionbench",
+    "name": "SpeechDecisionBench",
+    "org": "Zefang Liu, Rongqing Huang and colleagues",
+    "released": "2026-12",
+    "category": "audio-video",
+    "subcategory": "audio-speech",
+    "level": "everyday",
+    "format": "prediction",
+    "scoring": "verified",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Overall Decision Score",
+    "description": "Models listen to synthetic speech and answer a question. They make a binary decision, select an option or rate something on an ordered scale.",
+    "note": "Five models make 7,672 decisions on 1,901 English audio clips, directly or after transcription. The authors leave both Gemma 4 12B runs unranked on the 1,230-decision Challenge subset because Gemma helped set its difficulty.",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.36113"
+    },
+    "evidence": [
+      "https://arxiv.org/abs/2612.36113",
+      "https://arxiv.org/html/2612.36113v1#S4.T4",
+      "https://arxiv.org/html/2612.36113v1#S4.T5",
+      "https://arxiv.org/html/2612.36113v1#A4.T8",
+      "https://arxiv.org/html/2612.36113v1#S3.T3",
+      "https://arxiv.org/html/2612.36113v1#S4.T5.3"
+    ],
+    "access": "unknown",
+    "confidence": "verified",
+    "added": "2026-12-24"
+  },
+  {
+    "id": "cfr-bench",
+    "name": "CFR-bench",
+    "org": "Ye Cao, Jiabao Zeng and colleagues",
+    "released": "2026-12",
+    "category": "coding",
+    "subcategory": "coding-functions",
+    "level": "university",
+    "format": "short-answer",
+    "scoring": "verified",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Accuracy",
+    "description": "Models predict a variable’s value at a specified point in a program. They must track how the value changes across function calls.",
+    "note": "The authors selected 500 problems from more than 6,000 candidates. They ran the programs to obtain reference values. Program length ranges from 8 to 121 lines.",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.36165"
+    },
+    "evidence": [
+      "https://arxiv.org/abs/2612.36165",
+      "https://arxiv.org/html/2612.36165v1#S4.T3",
+      "https://arxiv.org/html/2612.36165v1#S1.T1",
+      "https://arxiv.org/html/2612.36165v1#S3.T2"
+    ],
+    "access": "unknown",
+    "confidence": "verified",
+    "added": "2026-12-24"
+  },
+  {
+    "id": "bolebench",
+    "name": "BóLèBench",
+    "org": "Minglai Yang, Rethvick Sriram Yugendra Babu and colleagues",
+    "released": "2026-12",
+    "category": "ai-rnd-rsi",
+    "subcategory": "rnd-research",
+    "level": "expert",
+    "format": "multiple-choice",
+    "scoring": "verified",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Pairwise pick accuracy",
+    "description": "Models compare two attempts at the same research task without seeing either outcome. They predict which attempt achieved the better measured result.",
+    "note": "The authors collected 4,059 pairs from four sources. Each judge’s overall accuracy covers the pairs it answered. The balanced comparison uses 99 pairs from each source. A separate study varies the information available on 600 pairs.",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.35887"
+    },
+    "evidence": [
+      "https://arxiv.org/abs/2612.35887",
+      "https://arxiv.org/html/2612.35887v1#A4.T6",
+      "https://arxiv.org/html/2612.35887v1#S4.T2",
+      "https://arxiv.org/html/2612.35887v1#A2.T3",
+      "https://arxiv.org/html/2612.35887v1#A9.T10",
+      "https://arxiv.org/html/2612.35887v1#A10.T12",
+      "https://arxiv.org/html/2612.35887v1#A9.T7",
+      "https://arxiv.org/html/2612.35887v1#A9.T11"
+    ],
+    "access": "unknown",
+    "confidence": "verified",
+    "added": "2026-12-24",
+    "aliases": [
+      "BoLeBench"
+    ]
+  },
+  {
+    "id": "animalmm-reid",
+    "name": "AnimalMM-ReID",
+    "org": "Jan Petermann, Jonas Leo Mueller and colleagues",
+    "released": "2026-12",
+    "category": "audio-video",
+    "subcategory": "video-understanding",
+    "level": "university",
+    "format": "prediction",
+    "scoring": "verified",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Balanced accuracy and mean average precision",
+    "description": "Models match individual animals across recordings. The test compares video, silhouettes and pose sequences for bats, polar bears and brown bears.",
+    "note": "The authors hold out different nights, cameras or time periods. They score each species separately. The authors plan to release the portions they can share.",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.37155"
+    },
+    "evidence": [
+      "https://arxiv.org/abs/2612.37155",
+      "https://arxiv.org/html/2612.37155v1#S6.T5",
+      "https://arxiv.org/html/2612.37155v1#A3.T11",
+      "https://arxiv.org/html/2612.37155v1#A3.T13",
+      "https://arxiv.org/html/2612.37155v1#A3.T14",
+      "https://arxiv.org/html/2612.37155v1#A3.T15",
+      "https://arxiv.org/html/2612.37155v1#A3.T16",
+      "https://arxiv.org/html/2612.37155v1#A3.T17",
+      "https://arxiv.org/html/2612.37155v1#A3.T18",
+      "https://arxiv.org/html/2612.37155v1#S2.T1",
+      "https://arxiv.org/html/2612.37155v1#A3.T12"
+    ],
+    "access": "unknown",
+    "confidence": "verified",
+    "added": "2026-12-24"
+  },
+  {
+    "id": "mobicli",
+    "name": "MobiCLI",
+    "org": "Jiahao Zeng, Meng Zhang and colleagues",
+    "released": "2026-12",
+    "category": "computer-use-browser",
+    "subcategory": "computer-mobile",
+    "level": "everyday",
+    "format": "agent-task",
+    "scoring": "verified",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Task success rate",
+    "description": "Agents complete 122 tasks across 18 mobile apps. The study compares agents that use a graphical interface with agents that can also issue shell commands.",
+    "note": "The offline test checks text answers against patterns and inspects the device after actions. The authors count steps over all tasks in the main comparison. The project page describes the code and benchmark as forthcoming.",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.37049",
+      "repo": "https://github.com/jhaozeng/MobiCLI"
+    },
+    "evidence": [
+      "https://arxiv.org/abs/2612.37049",
+      "https://arxiv.org/html/2612.37049v1#S5.T3",
+      "https://arxiv.org/html/2612.37049v1#S5.T4",
+      "https://arxiv.org/html/2612.37049v1#S5.F6.fig1",
+      "https://arxiv.org/html/2612.37049v1#A1.T7",
+      "https://github.com/jhaozeng/MobiCLI",
+      "https://arxiv.org/html/2612.37049v1#S3.F3.fig2"
+    ],
+    "access": "unknown",
+    "confidence": "verified",
+    "added": "2026-12-24"
   }
 ]
