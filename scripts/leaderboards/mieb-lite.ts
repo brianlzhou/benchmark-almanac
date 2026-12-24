@@ -2,6 +2,7 @@
 // Only rows with a published whole-benchmark aggregate qualify. The feed also gives individual task scores, model metadata and context capacity.
 import type { Leaderboard, LeaderboardRow } from './types.ts';
 import { fetchJson } from '../lib/util.ts';
+import { benchmarkModel } from '../lib/boards/mteb-benchmark-model.ts';
 
 const FEED = "https://mteb-leaderboard-backend.hf.space/v1/benchmarks/MIEB%28lite%29/scores";
 const board: Leaderboard = {
@@ -42,7 +43,7 @@ const board: Leaderboard = {
         }
         if (typeof r.model.memoryUsageMb === 'number') metrics.memoryUsageMb = r.model.memoryUsageMb;
         if (typeof r.meanTask === 'number') metrics.meanTask = r.meanTask * 100;
-        return {model:r.model.name.replace(/^[^/]+\//,''),score:r.meanTaskType*100,metrics,
+        return {...benchmarkModel(r.model),score:r.meanTaskType*100,metrics,
           params:r.totalParamsB ?? undefined,open:r.model.openWeights ?? undefined,license:r.model.license ?? undefined};
       });
     })();
