@@ -1,44 +1,100 @@
-// Keep named submitters, dated submission records and explicit open-source checks.
-// RoboCasa365. robocasa.ai/leaderboard (GitHub Pages, built from github.com/robocasa-benchmark/leaderboard)
-// carries the standard-track board as a static HTML table: per policy the type, submitter, Overall
-// (the board's weighted success score and its ranking) and success rates on atomic-seen, composite-seen and
-// composite-unseen tasks. Overall is the score. Entries are robot policies; the resolver keeps those with a
-// model record (π0, π0.5, GR00T baselines run by the RoboCasa team).
+// A single table switches between Standard and Agentic columns. Both tracks
+// report Overall and the same three splits. A policy's icon is not its name.
 import type { Leaderboard, LeaderboardRow } from './types.ts';
 import { fetchText } from '../lib/util.ts';
-import { num, tables } from '../lib/html.ts';
+import { tables, text, type Cell } from '../lib/html.ts';
 
 const PAGE = 'https://robocasa.ai/leaderboard';
+const splits = ['Atomic-Seen', 'Composite-Seen', 'Composite-Unseen'];
+
+function check(value: unknown, what: string): asserts value {
+  if (!value) throw new Error('RoboCasa365: check ' + what);
+}
+
+function value(cell: Cell) {
+  check(/^\d+(\.\d+)?%?$/.test(cell.text), 'numeric score');
+  const score = Number(cell.text.replace(/%$/, ''));
+  check(score <= 100, 'score range');
+  return score;
+}
+
+function span(cell: Cell, name: string) {
+  const found = [...cell.html.matchAll(/<span\b[^>]*class="([^"]+)"[^>]*>(.*?)<\/span>/gs)]
+    .filter(m => m[1].split(/\s+/).includes(name));
+  check(found.length === 1 && text(found[0][2]), name);
+  return text(found[0][2]);
+}
+
+export function readRoboCasa(html: string): LeaderboardRow[] {
+  const boards = tables(html).filter(t => t[0]?.some(c => c.text === 'Overall') && t[0].some(c => c.text === 'Model'));
+  check(boards.length === 1 && boards[0].length > 1, 'leaderboard table');
+  const [head, ...rows] = boards[0];
+  const dual = head[2]?.text === 'Type Agent' && head[3]?.text === 'Submitter Type';
+  const fields = dual ? ['Type Agent', 'Submitter Type'] : ['Type', 'Submitter'];
+  check(head.map(c => c.text).join('|') === ['Rank', 'Model', ...fields, 'Overall', ...splits, 'Open Source'].join('|'), 'headers');
+  if (dual) {
+    for (const [i, standard, agentic] of [[2, 'Type', 'Agent'], [3, 'Submitter', 'Type']] as const) {
+      const labels = [...head[i].html.matchAll(/<span data-show-for="([^"]+)"[^>]*>([^<]+)<\/span>/g)];
+      check(labels.length === 2 && labels[0][1] === 'standard' && labels[0][2] === standard &&
+        labels[1][1] === 'agentic' && labels[1][2] === agentic, 'track labels');
+    }
+  }
+  const tracks = [...html.matchAll(/<tr\b[^>]*\bdata-type="([^"]+)"/g)].map(m => m[1]);
+  if (dual) {
+    check(tracks.length === rows.length, 'track markers');
+    const filters = [...html.matchAll(/<button\b[^>]*data-value="(standard|agentic)"[^>]*>([\s\S]*?)<\/button>/g)];
+    for (const track of ['standard', 'agentic']) {
+      const filter = filters.filter(m => m[1] === track);
+      const count = filter[0]?.[2].match(/class="rc-lb-filter__count">(\d+)<\/span>/);
+      check(filter.length === 1 && count && Number(count[1]) === tracks.filter(t => t === track).length, track + ' count');
+    }
+  }
+  const seen = new Set<string>();
+  return rows.map((row, index) => {
+    check(row.length === head.length, 'row width');
+    const [, policy, first, second, overall] = row;
+    const links = [...policy.html.matchAll(/<a\b[^>]*href="(https:\/\/github\.com\/robocasa-benchmark\/leaderboard\/blob\/main\/submissions_md\/[^"/]+\.md)"[^>]*>(.*?)<\/a>/gs)];
+    check(links.length === 1, 'submission link');
+    const [, link, label] = links[0];
+    const model = text(label);
+    const date = link.match(/(\d{4})([-_])(\d\d)\2(\d\d)\.md$/);
+    check(model && date, 'policy and submission date');
+    const day = [date[1], date[3], date[4]].join('-');
+    check(Number.isFinite(Date.parse(day)) && new Date(day).toISOString().slice(0, 10) === day, 'submission date');
+    const role = (cell: Cell, kind: string) => cell.attrs.class?.split(/\s+/).includes('rc-lb-' + kind + '-cell');
+    const agentic = dual && tracks[index] === 'agentic';
+    if (dual) check(agentic ? role(first, 'agent') && role(second, 'type') :
+      tracks[index] === 'standard' && role(first, 'type') && role(second, 'submitter'), 'track columns');
+    else check(!role(first, 'agent') && !role(second, 'type'), 'legacy columns');
+    const type = (agentic ? second : first).text;
+    const submitter = agentic ? span(policy, 'rc-lb-policy-meta') : second.text;
+    const harness = agentic ? span(first, 'rc-lb-agent-name') : undefined;
+    const effort = agentic ? span(first, 'rc-lb-policy-meta') : undefined;
+    check(type && type !== 'undefined' && submitter && (!dual || /^Agent\b/.test(type) === !!agentic), 'type and submitter');
+    const setting = 'type ' + type + (effort ? ', ' + effort : '');
+    const key = JSON.stringify([model, setting, harness]);
+    check(!seen.has(key), 'duplicate policy');
+    seen.add(key);
+    check(['', '✓'].includes(row[8].text), 'open-source status');
+    return {
+      model, setting, harness, submitter, link, date: day, score: value(overall),
+      open: row[8].text === '✓' ? true : undefined,
+      metrics: Object.fromEntries(splits.map((name, i) => [name, value(row[i + 5])])),
+    };
+  });
+}
 
 const board: Leaderboard = {
   benchmark: 'robocasa365',
+  harnesses: 'system',
   parts: {
     'Atomic-Seen': { name: 'Atomic seen', group: 'Split' },
     'Composite-Seen': { name: 'Composite seen', group: 'Split' },
     'Composite-Unseen': { name: 'Composite unseen', group: 'Split' },
   },
   url: PAGE,
-  feed: `${PAGE} (static HTML table, Overall)`,
+  feed: PAGE + ' (static HTML table, Overall)',
   terms: 'Static leaderboard page on GitHub Pages (no robots.txt rules); the submissions repository states no license and the site states no terms.',
-  async fetch() {
-    const t = tables(await fetchText(PAGE)).find((rows) => rows[0]?.some((c) => c.text === 'Overall') && rows[0]?.some((c) => c.text === 'Model'));
-    if (!t) throw new Error('leaderboard table not found');
-    const head = t[0].map((c) => c.text);
-    const iModel = head.indexOf('Model');
-    const iOverall = head.indexOf('Overall');
-    const rows: LeaderboardRow[] = [];
-    for (const r of t.slice(1)) {
-      const model = r[iModel]?.text;
-      const score = num(r[iOverall]?.text);
-      if (model && score !== undefined){
-        const metrics:Record<string,number>={};for(const key of ['Atomic-Seen','Composite-Seen','Composite-Unseen']){const v=num(r[head.indexOf(key)]?.text);if(v!==undefined)metrics[key]=v;}
-        const link = r[iModel].html.match(/href="(https:\/\/[^"]+\/submissions_md\/[^"]+)"/)?.[1];
-        const date = link?.match(/(\d{4})_(\d{2})_(\d{2})\.md$/)?.slice(1).join('-');
-        rows.push({model,score,link,date,submitter:r[head.indexOf('Submitter')]?.text || undefined,
-          open:r[head.indexOf('Open Source')]?.text === '✓' ? true : undefined,setting:'type '+r[head.indexOf('Type')]?.text,metrics});
-      }
-    }
-    return rows;
-  },
+  async fetch() { return readRoboCasa(await fetchText(PAGE)); },
 };
 export default board;
