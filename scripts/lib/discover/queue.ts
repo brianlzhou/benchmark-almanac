@@ -65,6 +65,9 @@ export function checkQueue(kind: Kind, queue: unknown, today: string, saved = fa
         (item.decision === 'catalog' || item.decision === 'watch'), at + ' classification');
     } else if (kind === 'models') {
       check(sources(item.sources, true) && (item.created === undefined || day(item.created)), at + ' sources or creation date');
+      for (const s of item.sources as Row[]) {
+        check(s.published === undefined || (s.kind === 'lab-post' && day(s.published)), at + ' lab publication date');
+      }
     } else {
       check(text(item.source) && strings(item.benchmarks) && strings(item.problems) &&
         (item.date === undefined || day(item.date)), at + ' audit evidence');
