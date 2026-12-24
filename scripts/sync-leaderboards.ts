@@ -192,6 +192,13 @@ function statsOf(board: Leaderboard, rows: Row[], parts: Record<string, unknown>
     if (!kept.has(k) && k !== 'cost' && k !== 'tokens') return false;
     if (parts && k in parts) return false;
     if (labels || !SPREAD.test(k)) return true;
+    // Keep a complete pair beside the observed percentage. Never rank either endpoint.
+    if (board.preserveSpreadLabels === 'percentage-intervals' && !board.sources) {
+      const key = /^(.*?)(?:Low|High)$/.exec(k)?.[1];
+      if (!key || board.stats?.[key]?.unit !== '%' || !kept.has(key)) return false;
+      return [key + 'Low', key + 'High'].every(bound =>
+        kept.has(bound) && board.stats?.[bound]?.unit === '%' && !board.stats[bound].better);
+    }
     // A live source can label a standard error only alongside the corresponding observation.
     if (board.preserveSpreadLabels !== 'standard-errors' || board.sources || stat.better) return false;
     return k === 'stderr' || (k.endsWith('Stderr') && kept.has(k.slice(0, -6)));

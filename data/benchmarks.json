@@ -135993,7 +135993,9 @@
     "name": "Frontier Design Benchmark",
     "aliases": [
       "FrontierDesign",
-      "Contra Frontier Design Benchmark"
+      "Contra Frontier Design Benchmark",
+      "Frontier Design Web",
+      "Frontier Design Web Benchmark"
     ],
     "category": "coding",
     "subcategory": "coding-frontend",
@@ -136008,7 +136010,7 @@
       "leaderboard": "https://contralabs.com/frontierdesign"
     },
     "access": "public",
-    "note": "Launched November 18, 2026 with 33 briefs, 68 designers and 4,311 votes. Each brief has a golden design by a Contra designer, which places second. A 35-dimension design rubric and an AI slop checklist add scores that correlate with the votes (r = 0.94). A stealth model, Gestalt, leads.",
+    "note": "At launch on November 18, 2026, 68 designers cast 4,311 votes on 33 briefs. Contra also includes a reference design by a professional designer in each comparison set. The Almanac ranks model entries only. Frontier Design Slides uses separate tasks and votes.",
     "unit": "elo",
     "better": "higher",
     "confidence": "verified",
@@ -136026,6 +136028,64 @@
       "https://contralabs.com/frontierdesign"
     ],
     "added": "2026-11-18"
+  },
+  {
+    "id": "frontier-design-slides",
+    "name": "Frontier Design Slides",
+    "aliases": [
+      "Frontier Design Slides Benchmark",
+      "Contra Frontier Design Slides"
+    ],
+    "category": "economic-work",
+    "subcategory": "work-office",
+    "level": "expert",
+    "scoring": "preference",
+    "format": "open-ended",
+    "description": "Models turn client briefs and source files into presentations. Designers compare two decks for the same brief without seeing the model names. They judge both complete decks and versions stripped of visual styling.",
+    "org": "Contra Labs",
+    "released": "2026-12",
+    "links": {
+      "paper": "https://contralabs.com/research/frontier-design-slides-benchmark",
+      "site": "https://contralabs.com/frontierdesign/slides",
+      "leaderboard": "https://contralabs.com/frontierdesign/slides/leaderboard?view=chart"
+    },
+    "access": "public+private-holdout",
+    "note": "Contra wrote 25 briefs for PowerPoint, HTML and PDF. At launch, 44 designers cast 3,042 votes on complete decks and 618 on content alone. The public gallery covers eight briefs. The design rubric and Slop Detector measure the decks separately from the human votes.",
+    "unit": "elo",
+    "better": "higher",
+    "confidence": "verified",
+    "metric": "Elo from blind votes",
+    "measures": [
+      {
+        "id": "win-rate",
+        "name": "Win rate",
+        "kind": "metric",
+        "unit": "%",
+        "note": "The percentage of comparisons a model won. The opponents vary by model."
+      },
+      {
+        "id": "design-rubric",
+        "name": "Design rubric",
+        "kind": "metric",
+        "unit": "%",
+        "note": "The average percentage of applicable design checks passed per deck."
+      },
+      {
+        "id": "human-reference-percentile",
+        "name": "Human-reference percentile",
+        "kind": "metric",
+        "unit": "%",
+        "better": "lower",
+        "note": "The average percentage of human examples that scored lower on the Slop Detector."
+      }
+    ],
+    "evidence": [
+      "https://contralabs.com/research/frontier-design-slides-benchmark",
+      "https://contralabs.com/frontierdesign/slides/methodology",
+      "https://contralabs.com/frontierdesign/slides/leaderboard?view=chart",
+      "https://contralabs.com/frontierdesign/slides/data/fdb.js"
+    ],
+    "added": "2026-12-24"
   },
   {
     "id": "frontier-posttrain",
