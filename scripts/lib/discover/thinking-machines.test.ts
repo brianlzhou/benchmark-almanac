@@ -8,7 +8,7 @@ const news = 'https://thinkingmachines.ai/news/';
 const legacy = 'site:https://thinkingmachines.ai/index.xml';
 const entry = (slug: string, day = '') =>
   `<a href="/blog/${slug}/">${day ? `<h2>Research</h2><time datetime="${day}"></time>` : 'Footer'}</a>`;
-async function scan(html: string, history: Record<string, string[]>) {
+async function scan(html: string, history: Record<string, string[]>, article?: string) {
   const original = [...LAB_SITES];
   const index = original.find((s) => s.list === blog);
   assert.ok(index);
@@ -19,12 +19,12 @@ async function scan(html: string, history: Record<string, string[]>) {
   r.text = async (url) => {
     requests.push(url);
     if (url === blog) return html;
-    if (url === blog + 'new-launch/') return '<h1>Introducing Fixture 3 Mini</h1>Fixture 3 Mini is a new language model.';
+    if (url === blog + 'new-launch/') return article ?? '<h1>Introducing Fixture 3 Mini</h1>Fixture 3 Mini is a new language model.';
     return '';
   };
   const leads: string[] = [];
   const x: ModelReader = {
-    r, from: '2026-12-14', seen: history, add: (item) => { leads.push(item.name); },
+    r, from: '2026-12-14', seen: history, pause: 0, add: (item) => { leads.push(item.name); },
     known: () => false, labOf: () => undefined, hfAccounts: [], finds: new Map(),
   };
   try {
@@ -67,4 +67,18 @@ test('Connectionism reads a new launch once', async () => {
   assert.deepEqual(read.requests, [blog, blog + 'new-launch/']);
   assert.ok(read.leads.includes('Fixture 3 Mini'));
   assert.deepEqual((await scan(html, history)).requests, [blog]);
+});
+
+test('Connectionism revisits a research post once and requires matching release and model card links', async () => {
+  const index = entry('new-launch', '2026-12-17');
+  const previous = () => ({ ['site:' + blog]: [blog + 'new-launch/'], ['rules:' + blog]: ['2'] });
+  const name = 'Lab-D8-Research';
+  const article = '<main><a href="/model-card/lab-d8-research/">Model card</a>' + 'Study. '.repeat(700) +
+    'We are releasing <a href="https://huggingface.co/thinkingmachines/Lab-D8-Research">Lab-D8-Research</a></main>';
+  const history = previous();
+  assert.deepEqual((await scan(index, history, article)).leads, [name]);
+  assert.deepEqual((await scan(index, history, article)).requests, [blog]);
+  for (const bad of [article.replace('lab-d8', 'lab-d9'), article.replace('thinkingmachines/', 'elsewhere/'),
+    article.replace('are releasing', 'compared'), article.replace('>Lab-D8', '>Lab-D9'), article.replace(/Research/gi, 'GGUF'), '<!--' + article + '-->'])
+    assert.deepEqual((await scan(index, previous(), bad)).leads, []);
 });
