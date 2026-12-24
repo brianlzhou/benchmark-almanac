@@ -71757,6 +71757,2354 @@
       ]
     }
   ],
+  "cv3-eval": [
+    {
+      "key": "stealth-en-latency",
+      "title": "English streaming latency with one voice",
+      "source": "https://huggingface.co/shadow-line/stealth-tts/blob/789f112d2bd7d4c6394a5740e64b79d5c6775031/README.md",
+      "locator": "Evaluation, CV3 English row and streaming time to first audio",
+      "retrieved": "2026-12-24",
+      "condition": "Shadowline AI ran the Open TTS evaluation scripts on one Intel Xeon Gold 5317 thread with a fixed English voice.",
+      "note": "The publisher ran this evaluation independently. The latency figures apply to English CV3 only.",
+      "columns": [
+        {
+          "name": "WER",
+          "definition": "Word error rate on English CV3 prompts.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Median",
+          "definition": "Median streaming time to first audio.",
+          "unit": "ms",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "95th percentile",
+          "definition": "95th percentile of streaming time to first audio.",
+          "unit": "ms",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "stealth-tts",
+          "model": "stealth-tts",
+          "setting": "One CPU thread, fixed voice",
+          "values": [
+            1.21,
+            1.5,
+            2.1
+          ]
+        }
+      ]
+    }
+  ],
+  "minimax-tts-multilingual-test-set": [
+    {
+      "key": "pokka-50-wer-error",
+      "title": "Word error rate, 50 clips per language, nine languages",
+      "source": "https://huggingface.co/bgub/pokka/blob/88acecd66091767e1bfb22066b92aaf16bdbf902/docs/benchmarks.md",
+      "locator": "Section 4, WER languages",
+      "retrieved": "2026-12-24",
+      "condition": "The authors generated 50 clips per language with zero-shot voice cloning from MiniMax references.",
+      "note": "The publisher kept capped clips in the original results.",
+      "displayDecimals": 2,
+      "columns": [
+        {
+          "name": "English",
+          "definition": "Word error rate for English using the 50-clip protocol.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Spanish",
+          "definition": "Word error rate for Spanish using the 50-clip protocol.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Italian",
+          "definition": "Word error rate for Italian using the 50-clip protocol.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "German",
+          "definition": "Word error rate for German using the 50-clip protocol.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Portuguese",
+          "definition": "Word error rate for Portuguese using the 50-clip protocol.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "French",
+          "definition": "Word error rate for French using the 50-clip protocol.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Russian",
+          "definition": "Word error rate for Russian using the 50-clip protocol.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Ukrainian",
+          "definition": "Word error rate for Ukrainian using the 50-clip protocol.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Czech",
+          "definition": "Word error rate for Czech using the 50-clip protocol.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Pokka",
+          "model": "pokka-1-0",
+          "setting": "Q8, voice cloning",
+          "values": [
+            1.03,
+            3.17,
+            1.49,
+            1.68,
+            3.91,
+            4.71,
+            5.35,
+            0.75,
+            4.6
+          ]
+        },
+        {
+          "label": "Pokka Mini",
+          "model": "pokka-mini-1-0",
+          "setting": "Q8, voice cloning",
+          "values": [
+            0.68,
+            1.27,
+            1.89,
+            0.48,
+            2.24,
+            4.26,
+            5.35,
+            0.75,
+            5.04
+          ]
+        }
+      ]
+    },
+    {
+      "key": "pokka-50-wer-quality",
+      "title": "Predicted naturalness, 50 clips per language, nine languages",
+      "source": "https://huggingface.co/bgub/pokka/blob/88acecd66091767e1bfb22066b92aaf16bdbf902/docs/benchmarks.md",
+      "locator": "Section 4, WER languages",
+      "retrieved": "2026-12-24",
+      "condition": "The authors generated 50 clips per language with zero-shot voice cloning from MiniMax references.",
+      "note": "UTMOS22 estimates naturalness. Its training data are English. Compare models within each language.",
+      "displayDecimals": 3,
+      "columns": [
+        {
+          "name": "English",
+          "definition": "Predicted naturalness for English using the 50-clip protocol.",
+          "unit": "UTMOS22",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Spanish",
+          "definition": "Predicted naturalness for Spanish using the 50-clip protocol.",
+          "unit": "UTMOS22",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Italian",
+          "definition": "Predicted naturalness for Italian using the 50-clip protocol.",
+          "unit": "UTMOS22",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "German",
+          "definition": "Predicted naturalness for German using the 50-clip protocol.",
+          "unit": "UTMOS22",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Portuguese",
+          "definition": "Predicted naturalness for Portuguese using the 50-clip protocol.",
+          "unit": "UTMOS22",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "French",
+          "definition": "Predicted naturalness for French using the 50-clip protocol.",
+          "unit": "UTMOS22",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Russian",
+          "definition": "Predicted naturalness for Russian using the 50-clip protocol.",
+          "unit": "UTMOS22",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Ukrainian",
+          "definition": "Predicted naturalness for Ukrainian using the 50-clip protocol.",
+          "unit": "UTMOS22",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Czech",
+          "definition": "Predicted naturalness for Czech using the 50-clip protocol.",
+          "unit": "UTMOS22",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Pokka",
+          "model": "pokka-1-0",
+          "setting": "Q8, voice cloning",
+          "values": [
+            4.272,
+            3.222,
+            3.132,
+            3.101,
+            3.256,
+            3.225,
+            2.972,
+            2.984,
+            3.117
+          ]
+        },
+        {
+          "label": "Pokka Mini",
+          "model": "pokka-mini-1-0",
+          "setting": "Q8, voice cloning",
+          "values": [
+            3.946,
+            3.14,
+            2.763,
+            2.841,
+            3.068,
+            2.876,
+            2.72,
+            2.973,
+            2.914
+          ]
+        }
+      ]
+    },
+    {
+      "key": "pokka-50-wer-match",
+      "title": "Speaker similarity, 50 clips per language, nine languages",
+      "source": "https://huggingface.co/bgub/pokka/blob/88acecd66091767e1bfb22066b92aaf16bdbf902/docs/benchmarks.md",
+      "locator": "Section 4, WER languages",
+      "retrieved": "2026-12-24",
+      "condition": "The authors generated 50 clips per language with zero-shot voice cloning from MiniMax references.",
+      "note": "WavLM measures speaker similarity to the reference clip.",
+      "displayDecimals": 4,
+      "columns": [
+        {
+          "name": "English",
+          "definition": "Speaker similarity for English using the 50-clip protocol.",
+          "unit": "cosine similarity",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Spanish",
+          "definition": "Speaker similarity for Spanish using the 50-clip protocol.",
+          "unit": "cosine similarity",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Italian",
+          "definition": "Speaker similarity for Italian using the 50-clip protocol.",
+          "unit": "cosine similarity",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "German",
+          "definition": "Speaker similarity for German using the 50-clip protocol.",
+          "unit": "cosine similarity",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Portuguese",
+          "definition": "Speaker similarity for Portuguese using the 50-clip protocol.",
+          "unit": "cosine similarity",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "French",
+          "definition": "Speaker similarity for French using the 50-clip protocol.",
+          "unit": "cosine similarity",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Russian",
+          "definition": "Speaker similarity for Russian using the 50-clip protocol.",
+          "unit": "cosine similarity",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Ukrainian",
+          "definition": "Speaker similarity for Ukrainian using the 50-clip protocol.",
+          "unit": "cosine similarity",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Czech",
+          "definition": "Speaker similarity for Czech using the 50-clip protocol.",
+          "unit": "cosine similarity",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Pokka",
+          "model": "pokka-1-0",
+          "setting": "Q8, voice cloning",
+          "values": [
+            0.9626,
+            0.9451,
+            0.9781,
+            0.9461,
+            0.974,
+            0.9428,
+            0.9122,
+            0.9519,
+            0.9819
+          ]
+        },
+        {
+          "label": "Pokka Mini",
+          "model": "pokka-mini-1-0",
+          "setting": "Q8, voice cloning",
+          "values": [
+            0.9561,
+            0.9622,
+            0.9796,
+            0.9467,
+            0.9687,
+            0.9402,
+            0.9072,
+            0.9467,
+            0.9759
+          ]
+        }
+      ]
+    },
+    {
+      "key": "pokka-50-wer-more-error",
+      "title": "Word error rate, 50 clips per language, four more languages",
+      "source": "https://huggingface.co/bgub/pokka/blob/88acecd66091767e1bfb22066b92aaf16bdbf902/docs/benchmarks.md",
+      "locator": "Section 4, WER languages",
+      "retrieved": "2026-12-24",
+      "condition": "The authors generated 50 clips per language with zero-shot voice cloning from MiniMax references.",
+      "note": "The publisher kept capped clips in the original results.",
+      "displayDecimals": 2,
+      "columns": [
+        {
+          "name": "Indonesian",
+          "definition": "Word error rate for Indonesian using the 50-clip protocol.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Dutch",
+          "definition": "Word error rate for Dutch using the 50-clip protocol.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Turkish",
+          "definition": "Word error rate for Turkish using the 50-clip protocol.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Polish",
+          "definition": "Word error rate for Polish using the 50-clip protocol.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Pokka",
+          "model": "pokka-1-0",
+          "setting": "Q8, voice cloning",
+          "values": [
+            0.62,
+            1.21,
+            1.26,
+            5.25
+          ]
+        }
+      ]
+    },
+    {
+      "key": "pokka-50-wer-more-quality",
+      "title": "Predicted naturalness, 50 clips per language, four more languages",
+      "source": "https://huggingface.co/bgub/pokka/blob/88acecd66091767e1bfb22066b92aaf16bdbf902/docs/benchmarks.md",
+      "locator": "Section 4, WER languages",
+      "retrieved": "2026-12-24",
+      "condition": "The authors generated 50 clips per language with zero-shot voice cloning from MiniMax references.",
+      "note": "UTMOS22 estimates naturalness. Its training data are English. Compare models within each language.",
+      "displayDecimals": 3,
+      "columns": [
+        {
+          "name": "Indonesian",
+          "definition": "Predicted naturalness for Indonesian using the 50-clip protocol.",
+          "unit": "UTMOS22",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Dutch",
+          "definition": "Predicted naturalness for Dutch using the 50-clip protocol.",
+          "unit": "UTMOS22",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Turkish",
+          "definition": "Predicted naturalness for Turkish using the 50-clip protocol.",
+          "unit": "UTMOS22",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Polish",
+          "definition": "Predicted naturalness for Polish using the 50-clip protocol.",
+          "unit": "UTMOS22",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Pokka",
+          "model": "pokka-1-0",
+          "setting": "Q8, voice cloning",
+          "values": [
+            2.891,
+            3.552,
+            3.415,
+            2.485
+          ]
+        }
+      ]
+    },
+    {
+      "key": "pokka-50-wer-more-match",
+      "title": "Speaker similarity, 50 clips per language, four more languages",
+      "source": "https://huggingface.co/bgub/pokka/blob/88acecd66091767e1bfb22066b92aaf16bdbf902/docs/benchmarks.md",
+      "locator": "Section 4, WER languages",
+      "retrieved": "2026-12-24",
+      "condition": "The authors generated 50 clips per language with zero-shot voice cloning from MiniMax references.",
+      "note": "WavLM measures speaker similarity to the reference clip.",
+      "displayDecimals": 4,
+      "columns": [
+        {
+          "name": "Indonesian",
+          "definition": "Speaker similarity for Indonesian using the 50-clip protocol.",
+          "unit": "cosine similarity",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Dutch",
+          "definition": "Speaker similarity for Dutch using the 50-clip protocol.",
+          "unit": "cosine similarity",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Turkish",
+          "definition": "Speaker similarity for Turkish using the 50-clip protocol.",
+          "unit": "cosine similarity",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Polish",
+          "definition": "Speaker similarity for Polish using the 50-clip protocol.",
+          "unit": "cosine similarity",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Pokka",
+          "model": "pokka-1-0",
+          "setting": "Q8, voice cloning",
+          "values": [
+            0.9583,
+            0.9627,
+            0.9428,
+            0.9461
+          ]
+        }
+      ]
+    },
+    {
+      "key": "pokka-50-cer-error",
+      "title": "Character error rate, 50 clips per language, eight languages",
+      "source": "https://huggingface.co/bgub/pokka/blob/88acecd66091767e1bfb22066b92aaf16bdbf902/docs/benchmarks.md",
+      "locator": "Section 4, CER languages",
+      "retrieved": "2026-12-24",
+      "condition": "The authors generated 50 clips per language with zero-shot voice cloning from MiniMax references.",
+      "note": "The authors report that Whisper often transcribed Cantonese as standard written Chinese.",
+      "displayDecimals": 2,
+      "columns": [
+        {
+          "name": "Arabic",
+          "definition": "Character error rate for Arabic using the 50-clip protocol.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Hindi",
+          "definition": "Character error rate for Hindi using the 50-clip protocol.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Mandarin",
+          "definition": "Character error rate for Mandarin using the 50-clip protocol.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Korean",
+          "definition": "Character error rate for Korean using the 50-clip protocol.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Japanese",
+          "definition": "Character error rate for Japanese using the 50-clip protocol.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Vietnamese",
+          "definition": "Character error rate for Vietnamese using the 50-clip protocol.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Thai",
+          "definition": "Character error rate for Thai using the 50-clip protocol.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Cantonese",
+          "definition": "Character error rate for Cantonese using the 50-clip protocol.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Pokka",
+          "model": "pokka-1-0",
+          "setting": "Q8, voice cloning",
+          "values": [
+            0.46,
+            5.44,
+            1.42,
+            3.55,
+            6.65,
+            0.37,
+            5.03,
+            30.07
+          ]
+        },
+        {
+          "label": "Pokka Mini",
+          "model": "pokka-mini-1-0",
+          "setting": "Q8, voice cloning",
+          "values": [
+            0.42,
+            4.92,
+            1.42,
+            2.91,
+            5.72,
+            null,
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "key": "pokka-50-cer-quality",
+      "title": "Predicted naturalness, 50 clips per language, eight languages",
+      "source": "https://huggingface.co/bgub/pokka/blob/88acecd66091767e1bfb22066b92aaf16bdbf902/docs/benchmarks.md",
+      "locator": "Section 4, CER languages",
+      "retrieved": "2026-12-24",
+      "condition": "The authors generated 50 clips per language with zero-shot voice cloning from MiniMax references.",
+      "note": "UTMOS22 estimates naturalness. Its training data are English. Compare models within each language.",
+      "displayDecimals": 3,
+      "columns": [
+        {
+          "name": "Arabic",
+          "definition": "Predicted naturalness for Arabic using the 50-clip protocol.",
+          "unit": "UTMOS22",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Hindi",
+          "definition": "Predicted naturalness for Hindi using the 50-clip protocol.",
+          "unit": "UTMOS22",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Mandarin",
+          "definition": "Predicted naturalness for Mandarin using the 50-clip protocol.",
+          "unit": "UTMOS22",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Korean",
+          "definition": "Predicted naturalness for Korean using the 50-clip protocol.",
+          "unit": "UTMOS22",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Japanese",
+          "definition": "Predicted naturalness for Japanese using the 50-clip protocol.",
+          "unit": "UTMOS22",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Vietnamese",
+          "definition": "Predicted naturalness for Vietnamese using the 50-clip protocol.",
+          "unit": "UTMOS22",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Thai",
+          "definition": "Predicted naturalness for Thai using the 50-clip protocol.",
+          "unit": "UTMOS22",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Cantonese",
+          "definition": "Predicted naturalness for Cantonese using the 50-clip protocol.",
+          "unit": "UTMOS22",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Pokka",
+          "model": "pokka-1-0",
+          "setting": "Q8, voice cloning",
+          "values": [
+            2.715,
+            3.268,
+            3.173,
+            3.256,
+            3.309,
+            3.03,
+            3.026,
+            3.205
+          ]
+        },
+        {
+          "label": "Pokka Mini",
+          "model": "pokka-mini-1-0",
+          "setting": "Q8, voice cloning",
+          "values": [
+            2.497,
+            2.745,
+            2.837,
+            2.811,
+            2.871,
+            null,
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "key": "pokka-50-cer-match",
+      "title": "Speaker similarity, 50 clips per language, eight languages",
+      "source": "https://huggingface.co/bgub/pokka/blob/88acecd66091767e1bfb22066b92aaf16bdbf902/docs/benchmarks.md",
+      "locator": "Section 4, CER languages",
+      "retrieved": "2026-12-24",
+      "condition": "The authors generated 50 clips per language with zero-shot voice cloning from MiniMax references.",
+      "note": "WavLM measures speaker similarity to the reference clip.",
+      "displayDecimals": 4,
+      "columns": [
+        {
+          "name": "Arabic",
+          "definition": "Speaker similarity for Arabic using the 50-clip protocol.",
+          "unit": "cosine similarity",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Hindi",
+          "definition": "Speaker similarity for Hindi using the 50-clip protocol.",
+          "unit": "cosine similarity",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Mandarin",
+          "definition": "Speaker similarity for Mandarin using the 50-clip protocol.",
+          "unit": "cosine similarity",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Korean",
+          "definition": "Speaker similarity for Korean using the 50-clip protocol.",
+          "unit": "cosine similarity",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Japanese",
+          "definition": "Speaker similarity for Japanese using the 50-clip protocol.",
+          "unit": "cosine similarity",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Vietnamese",
+          "definition": "Speaker similarity for Vietnamese using the 50-clip protocol.",
+          "unit": "cosine similarity",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Thai",
+          "definition": "Speaker similarity for Thai using the 50-clip protocol.",
+          "unit": "cosine similarity",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Cantonese",
+          "definition": "Speaker similarity for Cantonese using the 50-clip protocol.",
+          "unit": "cosine similarity",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Pokka",
+          "model": "pokka-1-0",
+          "setting": "Q8, voice cloning",
+          "values": [
+            0.9592,
+            0.9746,
+            0.9348,
+            0.9745,
+            0.9535,
+            0.9128,
+            0.961,
+            0.9579
+          ]
+        },
+        {
+          "label": "Pokka Mini",
+          "model": "pokka-mini-1-0",
+          "setting": "Q8, voice cloning",
+          "values": [
+            0.9539,
+            0.9605,
+            0.9296,
+            0.9751,
+            0.9473,
+            null,
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "key": "pokka-150-wer-error",
+      "title": "Word error rate, 150 clips per language, nine languages",
+      "source": "https://huggingface.co/bgub/pokka/blob/b446ce463298e0b45565b8885c6ab5d74b5e141e/docs/benchmarks.md",
+      "locator": "Section 4, WER languages and Section 1, multilingual comparison",
+      "retrieved": "2026-12-24",
+      "condition": "The authors read 50 prompts per language with three seeds. The table covers finished clips only.",
+      "note": "A separate table gives the rates including capped clips where the publisher lists both values. Qwen3-TTS uses the 0.6B Base checkpoint. Pocket TTS uses version 4.0.1.",
+      "displayDecimals": 2,
+      "columns": [
+        {
+          "name": "English",
+          "definition": "Word error rate for English using the 150-clip protocol.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Spanish",
+          "definition": "Word error rate for Spanish using the 150-clip protocol.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Italian",
+          "definition": "Word error rate for Italian using the 150-clip protocol.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "German",
+          "definition": "Word error rate for German using the 150-clip protocol.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Portuguese",
+          "definition": "Word error rate for Portuguese using the 150-clip protocol.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "French",
+          "definition": "Word error rate for French using the 150-clip protocol.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Russian",
+          "definition": "Word error rate for Russian using the 150-clip protocol.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Ukrainian",
+          "definition": "Word error rate for Ukrainian using the 150-clip protocol.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Czech",
+          "definition": "Word error rate for Czech using the 150-clip protocol.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Pokka",
+          "model": "pokka-1-0",
+          "setting": "Q8, voice cloning",
+          "values": [
+            1.07,
+            1.28,
+            1.58,
+            2.8,
+            3.25,
+            4.86,
+            5.16,
+            0.58,
+            4.48
+          ]
+        },
+        {
+          "label": "Pokka Mini",
+          "model": "pokka-mini-1-0",
+          "setting": "Q8, voice cloning",
+          "values": [
+            0.76,
+            1.65,
+            1.92,
+            0.4,
+            2.68,
+            4.93,
+            5.63,
+            1.16,
+            4.93
+          ]
+        },
+        {
+          "label": "Qwen3-TTS 0.6B",
+          "setting": "12 Hz Base, BF16, voice cloning",
+          "values": [
+            1.19,
+            1.33,
+            1.84,
+            0.81,
+            2.24,
+            5.0,
+            5.92,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Pocket TTS",
+          "setting": "4.0.1, voice cloning",
+          "values": [
+            1.26,
+            3.97,
+            2.62,
+            0.96,
+            5.85,
+            7.32,
+            null,
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "key": "pokka-150-wer-quality",
+      "title": "Predicted naturalness, 150 clips per language, nine languages",
+      "source": "https://huggingface.co/bgub/pokka/blob/b446ce463298e0b45565b8885c6ab5d74b5e141e/docs/benchmarks.md",
+      "locator": "Section 4, WER languages",
+      "retrieved": "2026-12-24",
+      "condition": "The authors read 50 prompts per language with three seeds. The table covers finished clips only.",
+      "note": "UTMOS22 estimates naturalness. Its training data are English. Compare models within each language.",
+      "displayDecimals": 3,
+      "columns": [
+        {
+          "name": "English",
+          "definition": "Predicted naturalness for English using the 150-clip protocol.",
+          "unit": "UTMOS22",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Spanish",
+          "definition": "Predicted naturalness for Spanish using the 150-clip protocol.",
+          "unit": "UTMOS22",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Italian",
+          "definition": "Predicted naturalness for Italian using the 150-clip protocol.",
+          "unit": "UTMOS22",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "German",
+          "definition": "Predicted naturalness for German using the 150-clip protocol.",
+          "unit": "UTMOS22",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Portuguese",
+          "definition": "Predicted naturalness for Portuguese using the 150-clip protocol.",
+          "unit": "UTMOS22",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "French",
+          "definition": "Predicted naturalness for French using the 150-clip protocol.",
+          "unit": "UTMOS22",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Russian",
+          "definition": "Predicted naturalness for Russian using the 150-clip protocol.",
+          "unit": "UTMOS22",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Ukrainian",
+          "definition": "Predicted naturalness for Ukrainian using the 150-clip protocol.",
+          "unit": "UTMOS22",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Czech",
+          "definition": "Predicted naturalness for Czech using the 150-clip protocol.",
+          "unit": "UTMOS22",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Pokka",
+          "model": "pokka-1-0",
+          "setting": "Q8, voice cloning",
+          "values": [
+            4.271,
+            3.243,
+            3.149,
+            3.092,
+            3.227,
+            3.217,
+            2.952,
+            2.972,
+            3.16
+          ]
+        },
+        {
+          "label": "Pokka Mini",
+          "model": "pokka-mini-1-0",
+          "setting": "Q8, voice cloning",
+          "values": [
+            3.903,
+            3.067,
+            2.781,
+            2.921,
+            3.065,
+            2.854,
+            2.709,
+            2.915,
+            2.913
+          ]
+        }
+      ]
+    },
+    {
+      "key": "pokka-150-wer-match",
+      "title": "Speaker similarity, 150 clips per language, nine languages",
+      "source": "https://huggingface.co/bgub/pokka/blob/b446ce463298e0b45565b8885c6ab5d74b5e141e/docs/benchmarks.md",
+      "locator": "Section 4, WER languages",
+      "retrieved": "2026-12-24",
+      "condition": "The authors read 50 prompts per language with three seeds. The table covers finished clips only.",
+      "note": "WavLM measures speaker similarity to the reference clip.",
+      "displayDecimals": 4,
+      "columns": [
+        {
+          "name": "English",
+          "definition": "Speaker similarity for English using the 150-clip protocol.",
+          "unit": "cosine similarity",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Spanish",
+          "definition": "Speaker similarity for Spanish using the 150-clip protocol.",
+          "unit": "cosine similarity",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Italian",
+          "definition": "Speaker similarity for Italian using the 150-clip protocol.",
+          "unit": "cosine similarity",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "German",
+          "definition": "Speaker similarity for German using the 150-clip protocol.",
+          "unit": "cosine similarity",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Portuguese",
+          "definition": "Speaker similarity for Portuguese using the 150-clip protocol.",
+          "unit": "cosine similarity",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "French",
+          "definition": "Speaker similarity for French using the 150-clip protocol.",
+          "unit": "cosine similarity",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Russian",
+          "definition": "Speaker similarity for Russian using the 150-clip protocol.",
+          "unit": "cosine similarity",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Ukrainian",
+          "definition": "Speaker similarity for Ukrainian using the 150-clip protocol.",
+          "unit": "cosine similarity",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Czech",
+          "definition": "Speaker similarity for Czech using the 150-clip protocol.",
+          "unit": "cosine similarity",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Pokka",
+          "model": "pokka-1-0",
+          "setting": "Q8, voice cloning",
+          "values": [
+            0.9603,
+            0.9514,
+            0.9785,
+            0.9469,
+            0.9726,
+            0.9419,
+            0.9205,
+            0.9516,
+            0.9816
+          ]
+        },
+        {
+          "label": "Pokka Mini",
+          "model": "pokka-mini-1-0",
+          "setting": "Q8, voice cloning",
+          "values": [
+            0.9554,
+            0.9609,
+            0.98,
+            0.9483,
+            0.9684,
+            0.9429,
+            0.9091,
+            0.9465,
+            0.9753
+          ]
+        }
+      ]
+    },
+    {
+      "key": "pokka-150-wer-more-error",
+      "title": "Word error rate, 150 clips per language, four more languages",
+      "source": "https://huggingface.co/bgub/pokka/blob/b446ce463298e0b45565b8885c6ab5d74b5e141e/docs/benchmarks.md",
+      "locator": "Section 4, WER languages and Section 1, multilingual comparison",
+      "retrieved": "2026-12-24",
+      "condition": "The authors read 50 prompts per language with three seeds. The table covers finished clips only.",
+      "note": "A separate table gives the rates including capped clips where the publisher lists both values. Pocket TTS uses version 4.0.1.",
+      "displayDecimals": 2,
+      "columns": [
+        {
+          "name": "Indonesian",
+          "definition": "Word error rate for Indonesian using the 150-clip protocol.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Dutch",
+          "definition": "Word error rate for Dutch using the 150-clip protocol.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Turkish",
+          "definition": "Word error rate for Turkish using the 150-clip protocol.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Polish",
+          "definition": "Word error rate for Polish using the 150-clip protocol.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Pokka",
+          "model": "pokka-1-0",
+          "setting": "Q8, voice cloning",
+          "values": [
+            0.76,
+            1.55,
+            1.74,
+            0.99
+          ]
+        },
+        {
+          "label": "Pocket TTS",
+          "setting": "4.0.1, voice cloning",
+          "values": [
+            null,
+            1.72,
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "key": "pokka-150-wer-more-quality",
+      "title": "Predicted naturalness, 150 clips per language, four more languages",
+      "source": "https://huggingface.co/bgub/pokka/blob/b446ce463298e0b45565b8885c6ab5d74b5e141e/docs/benchmarks.md",
+      "locator": "Section 4, WER languages",
+      "retrieved": "2026-12-24",
+      "condition": "The authors read 50 prompts per language with three seeds. The table covers finished clips only.",
+      "note": "UTMOS22 estimates naturalness. Its training data are English. Compare models within each language.",
+      "displayDecimals": 3,
+      "columns": [
+        {
+          "name": "Indonesian",
+          "definition": "Predicted naturalness for Indonesian using the 150-clip protocol.",
+          "unit": "UTMOS22",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Dutch",
+          "definition": "Predicted naturalness for Dutch using the 150-clip protocol.",
+          "unit": "UTMOS22",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Turkish",
+          "definition": "Predicted naturalness for Turkish using the 150-clip protocol.",
+          "unit": "UTMOS22",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Polish",
+          "definition": "Predicted naturalness for Polish using the 150-clip protocol.",
+          "unit": "UTMOS22",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Pokka",
+          "model": "pokka-1-0",
+          "setting": "Q8, voice cloning",
+          "values": [
+            2.975,
+            3.579,
+            3.371,
+            2.481
+          ]
+        }
+      ]
+    },
+    {
+      "key": "pokka-150-wer-more-match",
+      "title": "Speaker similarity, 150 clips per language, four more languages",
+      "source": "https://huggingface.co/bgub/pokka/blob/b446ce463298e0b45565b8885c6ab5d74b5e141e/docs/benchmarks.md",
+      "locator": "Section 4, WER languages",
+      "retrieved": "2026-12-24",
+      "condition": "The authors read 50 prompts per language with three seeds. The table covers finished clips only.",
+      "note": "WavLM measures speaker similarity to the reference clip.",
+      "displayDecimals": 4,
+      "columns": [
+        {
+          "name": "Indonesian",
+          "definition": "Speaker similarity for Indonesian using the 150-clip protocol.",
+          "unit": "cosine similarity",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Dutch",
+          "definition": "Speaker similarity for Dutch using the 150-clip protocol.",
+          "unit": "cosine similarity",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Turkish",
+          "definition": "Speaker similarity for Turkish using the 150-clip protocol.",
+          "unit": "cosine similarity",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Polish",
+          "definition": "Speaker similarity for Polish using the 150-clip protocol.",
+          "unit": "cosine similarity",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Pokka",
+          "model": "pokka-1-0",
+          "setting": "Q8, voice cloning",
+          "values": [
+            0.9623,
+            0.9635,
+            0.9424,
+            0.9554
+          ]
+        }
+      ]
+    },
+    {
+      "key": "pokka-150-cer-error",
+      "title": "Character error rate, 150 clips per language, eight languages",
+      "source": "https://huggingface.co/bgub/pokka/blob/b446ce463298e0b45565b8885c6ab5d74b5e141e/docs/benchmarks.md",
+      "locator": "Section 4, CER languages and Section 1, multilingual comparison",
+      "retrieved": "2026-12-24",
+      "condition": "The authors read 50 prompts per language with three seeds. The table covers finished clips only.",
+      "note": "The authors used Paraformer for Mandarin and SenseVoiceSmall for Cantonese. Qwen3-TTS uses the 0.6B Base checkpoint.",
+      "displayDecimals": 2,
+      "columns": [
+        {
+          "name": "Arabic",
+          "definition": "Character error rate for Arabic using the 150-clip protocol.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Hindi",
+          "definition": "Character error rate for Hindi using the 150-clip protocol.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Mandarin",
+          "definition": "Character error rate for Mandarin using the 150-clip protocol.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Korean",
+          "definition": "Character error rate for Korean using the 150-clip protocol.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Japanese",
+          "definition": "Character error rate for Japanese using the 150-clip protocol.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Vietnamese",
+          "definition": "Character error rate for Vietnamese using the 150-clip protocol.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Thai",
+          "definition": "Character error rate for Thai using the 150-clip protocol.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Cantonese",
+          "definition": "Character error rate for Cantonese using the 150-clip protocol.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Pokka",
+          "model": "pokka-1-0",
+          "setting": "Q8, voice cloning",
+          "values": [
+            3.43,
+            5.14,
+            1.09,
+            4.02,
+            6.91,
+            0.32,
+            4.69,
+            2.08
+          ]
+        },
+        {
+          "label": "Pokka Mini",
+          "model": "pokka-mini-1-0",
+          "setting": "Q8, voice cloning",
+          "values": [
+            0.49,
+            4.48,
+            0.97,
+            2.97,
+            5.88,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Qwen3-TTS 0.6B",
+          "setting": "12 Hz Base, BF16, voice cloning",
+          "values": [
+            null,
+            null,
+            2.32,
+            2.97,
+            7.08,
+            null,
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "key": "pokka-150-cer-quality",
+      "title": "Predicted naturalness, 150 clips per language, eight languages",
+      "source": "https://huggingface.co/bgub/pokka/blob/b446ce463298e0b45565b8885c6ab5d74b5e141e/docs/benchmarks.md",
+      "locator": "Section 4, CER languages",
+      "retrieved": "2026-12-24",
+      "condition": "The authors read 50 prompts per language with three seeds. The table covers finished clips only.",
+      "note": "UTMOS22 estimates naturalness. Its training data are English. Compare models within each language.",
+      "displayDecimals": 3,
+      "columns": [
+        {
+          "name": "Arabic",
+          "definition": "Predicted naturalness for Arabic using the 150-clip protocol.",
+          "unit": "UTMOS22",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Hindi",
+          "definition": "Predicted naturalness for Hindi using the 150-clip protocol.",
+          "unit": "UTMOS22",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Mandarin",
+          "definition": "Predicted naturalness for Mandarin using the 150-clip protocol.",
+          "unit": "UTMOS22",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Korean",
+          "definition": "Predicted naturalness for Korean using the 150-clip protocol.",
+          "unit": "UTMOS22",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Japanese",
+          "definition": "Predicted naturalness for Japanese using the 150-clip protocol.",
+          "unit": "UTMOS22",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Vietnamese",
+          "definition": "Predicted naturalness for Vietnamese using the 150-clip protocol.",
+          "unit": "UTMOS22",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Thai",
+          "definition": "Predicted naturalness for Thai using the 150-clip protocol.",
+          "unit": "UTMOS22",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Cantonese",
+          "definition": "Predicted naturalness for Cantonese using the 150-clip protocol.",
+          "unit": "UTMOS22",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Pokka",
+          "model": "pokka-1-0",
+          "setting": "Q8, voice cloning",
+          "values": [
+            2.748,
+            3.333,
+            3.249,
+            3.203,
+            3.336,
+            3.007,
+            3.039,
+            3.058
+          ]
+        },
+        {
+          "label": "Pokka Mini",
+          "model": "pokka-mini-1-0",
+          "setting": "Q8, voice cloning",
+          "values": [
+            2.465,
+            2.789,
+            2.811,
+            2.792,
+            2.884,
+            null,
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "key": "pokka-150-cer-match",
+      "title": "Speaker similarity, 150 clips per language, eight languages",
+      "source": "https://huggingface.co/bgub/pokka/blob/b446ce463298e0b45565b8885c6ab5d74b5e141e/docs/benchmarks.md",
+      "locator": "Section 4, CER languages",
+      "retrieved": "2026-12-24",
+      "condition": "The authors read 50 prompts per language with three seeds. The table covers finished clips only.",
+      "note": "WavLM measures speaker similarity to the reference clip.",
+      "displayDecimals": 4,
+      "columns": [
+        {
+          "name": "Arabic",
+          "definition": "Speaker similarity for Arabic using the 150-clip protocol.",
+          "unit": "cosine similarity",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Hindi",
+          "definition": "Speaker similarity for Hindi using the 150-clip protocol.",
+          "unit": "cosine similarity",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Mandarin",
+          "definition": "Speaker similarity for Mandarin using the 150-clip protocol.",
+          "unit": "cosine similarity",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Korean",
+          "definition": "Speaker similarity for Korean using the 150-clip protocol.",
+          "unit": "cosine similarity",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Japanese",
+          "definition": "Speaker similarity for Japanese using the 150-clip protocol.",
+          "unit": "cosine similarity",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Vietnamese",
+          "definition": "Speaker similarity for Vietnamese using the 150-clip protocol.",
+          "unit": "cosine similarity",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Thai",
+          "definition": "Speaker similarity for Thai using the 150-clip protocol.",
+          "unit": "cosine similarity",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Cantonese",
+          "definition": "Speaker similarity for Cantonese using the 150-clip protocol.",
+          "unit": "cosine similarity",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Pokka",
+          "model": "pokka-1-0",
+          "setting": "Q8, voice cloning",
+          "values": [
+            0.959,
+            0.9744,
+            0.9369,
+            0.9754,
+            0.951,
+            0.9098,
+            0.9602,
+            0.96
+          ]
+        },
+        {
+          "label": "Pokka Mini",
+          "model": "pokka-mini-1-0",
+          "setting": "Q8, voice cloning",
+          "values": [
+            0.9551,
+            0.9667,
+            0.9294,
+            0.9765,
+            0.9476,
+            null,
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "key": "pokka-kokoro-wer",
+      "title": "Fixed-voice WER across 5 languages",
+      "source": "https://huggingface.co/bgub/pokka/blob/b446ce463298e0b45565b8885c6ab5d74b5e141e/docs/benchmarks.md",
+      "locator": "Section 1, MiniMax multilingual comparison, Kokoro-82M column",
+      "retrieved": "2026-12-24",
+      "condition": "Kokoro reads the first 50 prompts once per language with built-in voices. The cloning comparison uses three seeds.",
+      "displayDecimals": 2,
+      "columns": [
+        {
+          "name": "English",
+          "definition": "Word error rate for English with a fixed voice.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Spanish",
+          "definition": "Word error rate for Spanish with a fixed voice.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Italian",
+          "definition": "Word error rate for Italian with a fixed voice.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Portuguese",
+          "definition": "Word error rate for Portuguese with a fixed voice.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "French",
+          "definition": "Word error rate for French with a fixed voice.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Kokoro-82M",
+          "model": "kokoro-82m",
+          "setting": "Fixed voices, 50 clips per language",
+          "values": [
+            1.03,
+            1.77,
+            1.22,
+            2.24,
+            3.81
+          ]
+        }
+      ]
+    },
+    {
+      "key": "pokka-kokoro-cer",
+      "title": "Fixed-voice CER across 3 languages",
+      "source": "https://huggingface.co/bgub/pokka/blob/b446ce463298e0b45565b8885c6ab5d74b5e141e/docs/benchmarks.md",
+      "locator": "Section 1, MiniMax multilingual comparison, Kokoro-82M column",
+      "retrieved": "2026-12-24",
+      "condition": "Kokoro reads the first 50 prompts once per language with built-in voices. The cloning comparison uses three seeds.",
+      "displayDecimals": 2,
+      "columns": [
+        {
+          "name": "Hindi",
+          "definition": "Character error rate for Hindi with a fixed voice.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Mandarin",
+          "definition": "Character error rate for Mandarin with a fixed voice.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Japanese",
+          "definition": "Character error rate for Japanese with a fixed voice.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Kokoro-82M",
+          "model": "kokoro-82m",
+          "setting": "Fixed voices, 50 clips per language",
+          "values": [
+            3.66,
+            1.42,
+            5.96
+          ]
+        }
+      ]
+    },
+    {
+      "key": "pokka-150-caps",
+      "title": "Word errors including unfinished clips",
+      "source": "https://huggingface.co/bgub/pokka/blob/b446ce463298e0b45565b8885c6ab5d74b5e141e/docs/benchmarks.md",
+      "locator": "Section 4, rates in parentheses",
+      "retrieved": "2026-12-24",
+      "condition": "The later evaluation uses 150 clips per language. These are the three language rows that give rates both with and without unfinished clips.",
+      "note": "The main three-seed comparison reports the rates for finished clips.",
+      "columns": [
+        {
+          "name": "All clips",
+          "definition": "Word error rate including unfinished clips.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Capped clips",
+          "definition": "Clips that reached the duration limit.",
+          "unit": "clips",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Pokka",
+          "model": "pokka-1-0",
+          "setting": "Spanish, three seeds",
+          "values": [
+            2.53,
+            2.0
+          ]
+        },
+        {
+          "label": "Pokka",
+          "model": "pokka-1-0",
+          "setting": "Portuguese, three seeds",
+          "values": [
+            3.32,
+            3.0
+          ]
+        },
+        {
+          "label": "Pokka",
+          "model": "pokka-1-0",
+          "setting": "Polish, three seeds",
+          "values": [
+            2.42,
+            3.0
+          ]
+        }
+      ]
+    }
+  ],
+  "robotap": [
+    {
+      "key": "cowtracker2-robotap",
+      "title": "RoboTAP in first query mode",
+      "source": "https://huggingface.co/facebook/cowtracker2/blob/466dc512f52d47e603cdcd8963444b3fa4aca1f2/README.md",
+      "locator": "Results, RoboTAP column",
+      "retrieved": "2026-12-24",
+      "condition": "Meta compares four trackers in first query mode. The setting identifies each training set as Meta labels it.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "AJ",
+          "definition": "Average Jaccard across point distance thresholds, accounting for visibility.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "δavg",
+          "definition": "Share of visible points within the distance threshold, averaged across thresholds.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "OA",
+          "definition": "Share of correct occlusion predictions.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "CoTracker3 (offline)",
+          "setting": "Kub+15k",
+          "values": [
+            64.7,
+            78.0,
+            89.4
+          ]
+        },
+        {
+          "label": "AllTracker",
+          "setting": "Kub+Mix",
+          "values": [
+            71.9,
+            83.4,
+            92.8
+          ]
+        },
+        {
+          "label": "CoWTracker",
+          "setting": "Kub",
+          "values": [
+            73.2,
+            83.4,
+            94.7
+          ]
+        },
+        {
+          "label": "CoWTracker2",
+          "model": "cowtracker2",
+          "setting": "Kub",
+          "values": [
+            74.1,
+            84.4,
+            94.8
+          ]
+        }
+      ]
+    }
+  ],
+  "seed-tts-eval": [
+    {
+      "key": "pokka-en",
+      "title": "English voice cloning at release",
+      "source": "https://huggingface.co/bgub/pokka/blob/88acecd66091767e1bfb22066b92aaf16bdbf902/docs/benchmarks.md",
+      "locator": "Section 3, English columns",
+      "retrieved": "2026-12-24",
+      "condition": "Pokka and Pokka Mini clone 200 unseen speakers per language using five-second prompts.",
+      "note": "The sample covers 200 speakers in this language. The publisher later rescored Mandarin with Paraformer.",
+      "columns": [
+        {
+          "name": "WER",
+          "definition": "Word error rate on the English sample.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "UTMOS22",
+          "definition": "Predicted naturalness of the synthesized speech.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "WavLM SIM",
+          "definition": "Cosine similarity between generated and reference speakers.",
+          "unit": "cosine similarity",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Pokka",
+          "model": "pokka-1-0",
+          "setting": "Q8, voice cloning",
+          "values": [
+            1.4,
+            4.083,
+            0.9305
+          ]
+        },
+        {
+          "label": "Pokka Mini",
+          "model": "pokka-mini-1-0",
+          "setting": "Q8, voice cloning",
+          "values": [
+            1.49,
+            3.882,
+            0.9172
+          ]
+        }
+      ]
+    },
+    {
+      "key": "pokka-zh",
+      "title": "Mandarin voice cloning at release",
+      "source": "https://huggingface.co/bgub/pokka/blob/88acecd66091767e1bfb22066b92aaf16bdbf902/docs/benchmarks.md",
+      "locator": "Section 3, Mandarin columns",
+      "retrieved": "2026-12-24",
+      "condition": "Pokka and Pokka Mini clone 200 unseen speakers per language using five-second prompts.",
+      "note": "The sample covers 200 speakers in this language. The publisher later rescored Mandarin with Paraformer.",
+      "columns": [
+        {
+          "name": "CER",
+          "definition": "Character error rate using the original Whisper transcription.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "UTMOS22",
+          "definition": "Predicted naturalness of the synthesized speech.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "WavLM SIM",
+          "definition": "Cosine similarity between generated and reference speakers.",
+          "unit": "cosine similarity",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Pokka",
+          "model": "pokka-1-0",
+          "setting": "Q8, voice cloning",
+          "values": [
+            6.26,
+            3.072,
+            0.9371
+          ]
+        },
+        {
+          "label": "Pokka Mini",
+          "model": "pokka-mini-1-0",
+          "setting": "Q8, voice cloning",
+          "values": [
+            5.79,
+            2.791,
+            0.9304
+          ]
+        }
+      ]
+    },
+    {
+      "key": "pokka-kokoro",
+      "title": "Fixed-voice reference at release",
+      "source": "https://huggingface.co/bgub/pokka/blob/88acecd66091767e1bfb22066b92aaf16bdbf902/docs/benchmarks.md",
+      "locator": "Section 3, Kokoro-82M row",
+      "retrieved": "2026-12-24",
+      "condition": "Kokoro reads the same 200 English and 200 Mandarin prompts with two built-in voices.",
+      "note": "Kokoro supplies a fixed-voice reference. The authors report no speaker similarity for this run.",
+      "columns": [
+        {
+          "name": "English WER",
+          "definition": "Word error rate using the af_heart voice.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "English UTMOS22",
+          "definition": "Predicted naturalness for English.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Mandarin CER",
+          "definition": "Original character error rate using the zf_xiaobei voice.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Mandarin UTMOS22",
+          "definition": "Predicted naturalness for Mandarin.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Kokoro-82M",
+          "model": "kokoro-82m",
+          "setting": "Fixed voices",
+          "values": [
+            1.91,
+            4.502,
+            4.87,
+            3.908
+          ]
+        }
+      ]
+    },
+    {
+      "key": "pokka-paraformer-cloning",
+      "title": "Mandarin with Paraformer, voice cloning",
+      "source": "https://huggingface.co/bgub/pokka/blob/b446ce463298e0b45565b8885c6ab5d74b5e141e/docs/benchmarks.md",
+      "locator": "Section 3, Mandarin CER and rescoring note",
+      "retrieved": "2026-12-24",
+      "condition": "The publisher rescored 200 Mandarin prompts with the benchmark’s Paraformer speech recognizer.",
+      "note": "The earlier release used Whisper. The transcriber changed the error rates on this sample.",
+      "displayDecimals": 2,
+      "columns": [
+        {
+          "name": "Mandarin CER",
+          "definition": "Character error rate under Paraformer.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Pokka",
+          "model": "pokka-1-0",
+          "setting": "Voice cloning",
+          "values": [
+            2.65
+          ]
+        },
+        {
+          "label": "Pokka Mini",
+          "model": "pokka-mini-1-0",
+          "setting": "Voice cloning",
+          "values": [
+            2.22
+          ]
+        }
+      ]
+    },
+    {
+      "key": "pokka-paraformer-fixed",
+      "title": "Mandarin with Paraformer, fixed voice",
+      "source": "https://huggingface.co/bgub/pokka/blob/b446ce463298e0b45565b8885c6ab5d74b5e141e/docs/benchmarks.md",
+      "locator": "Section 3, Mandarin CER and rescoring note",
+      "retrieved": "2026-12-24",
+      "condition": "The publisher rescored 200 Mandarin prompts with the benchmark’s Paraformer speech recognizer.",
+      "note": "The earlier release used Whisper. The transcriber changed the error rates on this sample.",
+      "displayDecimals": 2,
+      "columns": [
+        {
+          "name": "Mandarin CER",
+          "definition": "Character error rate under Paraformer.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Kokoro-82M",
+          "model": "kokoro-82m",
+          "setting": "Fixed voice",
+          "values": [
+            1.7
+          ]
+        }
+      ]
+    }
+  ],
+  "tap-vid": [
+    {
+      "key": "cowtracker2-davis",
+      "title": "DAVIS in first query mode",
+      "source": "https://huggingface.co/facebook/cowtracker2/blob/466dc512f52d47e603cdcd8963444b3fa4aca1f2/README.md",
+      "locator": "Results, DAVIS column",
+      "retrieved": "2026-12-24",
+      "condition": "Meta compares four trackers in first query mode. The setting identifies each training set as Meta labels it.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "AJ",
+          "definition": "Average Jaccard across point distance thresholds, accounting for visibility.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "δavg",
+          "definition": "Share of visible points within the distance threshold, averaged across thresholds.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "OA",
+          "definition": "Share of correct occlusion predictions.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "CoTracker3 (offline)",
+          "setting": "Kub+15k",
+          "values": [
+            64.4,
+            76.9,
+            91.2
+          ]
+        },
+        {
+          "label": "AllTracker",
+          "setting": "Kub+Mix",
+          "values": [
+            63.3,
+            76.3,
+            90.1
+          ]
+        },
+        {
+          "label": "CoWTracker",
+          "setting": "Kub",
+          "values": [
+            65.5,
+            78.0,
+            92.1
+          ]
+        },
+        {
+          "label": "CoWTracker2",
+          "model": "cowtracker2",
+          "setting": "Kub",
+          "values": [
+            70.0,
+            81.7,
+            93.5
+          ]
+        }
+      ]
+    },
+    {
+      "key": "cowtracker2-rgb-stacking",
+      "title": "RGB-Stacking in first query mode",
+      "source": "https://huggingface.co/facebook/cowtracker2/blob/466dc512f52d47e603cdcd8963444b3fa4aca1f2/README.md",
+      "locator": "Results, RGB-Stacking column",
+      "retrieved": "2026-12-24",
+      "condition": "Meta compares four trackers in first query mode. The setting identifies each training set as Meta labels it.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "AJ",
+          "definition": "Average Jaccard across point distance thresholds, accounting for visibility.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "δavg",
+          "definition": "Share of visible points within the distance threshold, averaged across thresholds.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "OA",
+          "definition": "Share of correct occlusion predictions.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "CoTracker3 (offline)",
+          "setting": "Kub+15k",
+          "values": [
+            74.3,
+            85.2,
+            92.4
+          ]
+        },
+        {
+          "label": "AllTracker",
+          "setting": "Kub+Mix",
+          "values": [
+            81.1,
+            90.0,
+            92.8
+          ]
+        },
+        {
+          "label": "CoWTracker",
+          "setting": "Kub",
+          "values": [
+            85.4,
+            92.8,
+            94.9
+          ]
+        },
+        {
+          "label": "CoWTracker2",
+          "model": "cowtracker2",
+          "setting": "Kub",
+          "values": [
+            87.7,
+            94.5,
+            96.1
+          ]
+        }
+      ]
+    },
+    {
+      "key": "cowtracker2-kinetics",
+      "title": "Kinetics in first query mode",
+      "source": "https://huggingface.co/facebook/cowtracker2/blob/466dc512f52d47e603cdcd8963444b3fa4aca1f2/README.md",
+      "locator": "Results, Kinetics column",
+      "retrieved": "2026-12-24",
+      "condition": "Meta compares four trackers in first query mode. The setting identifies each training set as Meta labels it.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "AJ",
+          "definition": "Average Jaccard across point distance thresholds, accounting for visibility.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "δavg",
+          "definition": "Share of visible points within the distance threshold, averaged across thresholds.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "OA",
+          "definition": "Share of correct occlusion predictions.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "CoTracker3 (offline)",
+          "setting": "Kub+15k",
+          "values": [
+            54.7,
+            67.8,
+            87.4
+          ]
+        },
+        {
+          "label": "AllTracker",
+          "setting": "Kub+Mix",
+          "values": [
+            59.1,
+            72.3,
+            90.3
+          ]
+        },
+        {
+          "label": "CoWTracker",
+          "setting": "Kub",
+          "values": [
+            60.9,
+            73.1,
+            91.5
+          ]
+        },
+        {
+          "label": "CoWTracker2",
+          "model": "cowtracker2",
+          "setting": "Kub",
+          "values": [
+            61.5,
+            74.4,
+            92.6
+          ]
+        }
+      ]
+    }
+  ],
   "agentic-cad-qa-mistral": [
     {
       "key": "mistral-5",
