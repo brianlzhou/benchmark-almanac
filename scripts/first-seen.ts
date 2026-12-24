@@ -151,6 +151,64 @@ const credits = new Map([
 // participant is a new observation. Never infer a rename from equal scores alone.
 type Identity = [entry: string, setting: string | null, harness: string | null];
 const corrections: [board: string, feed: string, before: Identity, after: Identity, score?: number][] = [];
+// GLEE contestant names do not establish a model identity.
+for (const [model, agent] of [
+  ['claude-2', '2'],
+  ['mistral-nemo', 'nemo'],
+  ['qwen3-30b-a3b-instruct-jul-2025', 'qwen3-30b-a3b-instruct-2507'],
+  ['qwen3-30b-a3b-thinking-jul-2025', 'qwen3-30b-a3b-thinking-2507'],
+  ['olmo-3-32b-think', 'olmo3-32b-think'],
+  ['claude-opus-5', 'opus 5'],
+  ['grok-4-6', 'grok 4.6'],
+  ['claude-opus-5-5', 'opus 5(5)'],
+] as const) corrections.push(['glee', 'https://glee-competition.com/leaderboard-snapshot/overall-all.json',
+  [model, null, agent], ['~' + agent, null, agent]]);
+// The local sync and main occur in both orders in git history. Only the same
+// measurements can return to their previous names during a backfill.
+corrections.push(['glee', 'https://glee-competition.com/leaderboard-snapshot/overall-all.json',
+  ['~2', null, '2'], ['claude-2', null, '2'], 1781.1]);
+const foodTruckFeed = 'https://foodtruckbench.com/';
+const gemmaOriginal: Identity = ['gemma-4-26b-a4b', 'median run; 30 days', null];
+const gemmaWarning: Identity = ['~Gemma 4 26B A4B ⚠️', 'median run; 30 days', null];
+const gemmaMarked: Identity = ['gemma-4-26b-a4b', 'median run; 30 days; source warning ⚠️', null];
+corrections.push(['foodtruck-bench', foodTruckFeed, gemmaOriginal, gemmaWarning]);
+corrections.push(['foodtruck-bench', foodTruckFeed, gemmaWarning, gemmaOriginal, 4386]);
+corrections.push(['foodtruck-bench', foodTruckFeed, gemmaWarning, gemmaMarked, 4386]);
+corrections.push(['foodtruck-bench', foodTruckFeed, gemmaOriginal, gemmaMarked, 4386]);
+
+// WildlifeBench kept seven OpenRouter measurements and published 14 main Kaggle results.
+const wildlife = 'wildlifebench-wildlife-knowledge';
+const wildlifeFeed = 'https://wildlifebench.org/data/wildlife-knowledge/results.json';
+const wildlifeSetting = 'Zero-shot, single pass';
+const wildlifeOriginals = [
+  ['muse-spark-1-3', 'max', 84.74],
+  ['gpt-6-1-sol', 'max', 83.46],
+  ['gemini-4-argon', 'high', 80.47],
+  ['grok-4-7', 'xhigh', 72.87],
+  ['qwen3-8-2-4t-a95b', 'xhigh', 63.5],
+  ['mistral-large-4', 'high', 60.75],
+  ['claude-haiku-5-5', 'max', 57.4],
+] as const;
+const wildlifeAdditions = [
+  ['gemini-4-neon', 'high', 85.67],
+  ['gpt-6-3-astra', 'high', 85.0],
+  ['gemini-3-8-flash', 'high', 82.87],
+  ['claude-opus-5-5', 'high', 81.88],
+  ['gpt-6-2-sol', 'high', 80.87],
+  ['gemini-4-hydrogen', 'high', 79.3],
+  ['claude-sonnet-5-5', 'high', 72.26],
+  ['~Gemini 3.1 Flash-Lite Preview *', 'high', 69.94],
+  ['gemini-3-5-flash-lite', 'high', 69.83],
+  ['gpt-6-luna', 'high', 68.6],
+  ['gpt-5-4-nano', 'high', 40.54],
+  ['gpt-oss-120b', 'high', 40.5],
+  ['gemma-4-31b-it', 'own', 36.57],
+  ['gemma-4-26b-a4b', 'own', 32.59],
+] as const;
+for (const [model, effort, score] of wildlifeAdditions) corrections.push([wildlife, wildlifeFeed,
+  [model, wildlifeSetting, null], [model, wildlifeSetting + '; Kaggle; reasoning ' + effort, null], model.startsWith('~') ? undefined : score]);
+for (const [model, effort, score] of wildlifeOriginals) corrections.push([wildlife, wildlifeFeed,
+  [model, wildlifeSetting, null], [model, wildlifeSetting + '; OpenRouter; reasoning ' + effort, null], score]);
 // MedBench reports an August 2024 release for this August 2025 evaluation.
 corrections.push(['medbench-opencompass-3',
   'https://medbench.opencompass.org.cn/api/v1/base/evaluation/list/v3 (periodId=3, evaluationType=1,3)',
@@ -1091,6 +1149,24 @@ function revisedKagglePosts(prev: Snapshot, cur: Snapshot, id: string, added: st
   return earlier === target.before;
 }
 
+// Only the complete, additive December 2026 transition qualifies.
+function wildlifeExpansion(prev: Snapshot, cur: Snapshot, added: string[]) {
+  if (cur.boards[wildlife]?.url !== 'https://wildlifebench.org/wildlife-knowledge/' ||
+      cur.boards[wildlife].feed !== wildlifeFeed || !sameSource(prev.boards[wildlife], cur.boards[wildlife]) ||
+      prev.perBoard.get(wildlife) !== 7 || cur.perBoard.get(wildlife) !== 21 || added.length !== 14) return false;
+  const annotated = !cur.entries.has(rowKey(wildlife, wildlifeOriginals[0][0], wildlifeSetting, null));
+  for (const [model, effort, score] of wildlifeOriginals) {
+    const old = rowKey(wildlife, model, wildlifeSetting, null);
+    const key = annotated ? rowKey(wildlife, model, wildlifeSetting + '; OpenRouter; reasoning ' + effort, null) : old;
+    const a = prev.annotated.get(old), b = cur.annotated.get(key);
+    if (!prev.entries.get(old) || !cur.entries.get(key) || !a || !b || a[4] !== score || !isDeepStrictEqual(a.slice(4), b.slice(4))) return false;
+  }
+  return wildlifeAdditions.every(([model, effort, score]) => {
+    const key = rowKey(wildlife, model, annotated ? wildlifeSetting + '; Kaggle; reasoning ' + effort : wildlifeSetting, null);
+    return added.includes(key) && cur.entries.get(key) && cur.annotated.get(key)?.[4] === score;
+  });
+}
+
 // The December 22 publications replaced a single Next.js release with a
 // two-release comparison and revised all nine SLE scores. Their earlier
 // results remain in dated tables. Only these complete transitions qualify.
@@ -1153,6 +1229,7 @@ export function newPosts(prev: Snapshot, cur: Snapshot, known: Pick<Set<string>,
   for (const [b, ks] of byBoard) {
     const before = prev.perBoard.get(b) ?? 0;
     if (ks.length >= MASS && ks.length > before / 2 &&
+        !(b === wildlife && wildlifeExpansion(prev, cur, ks)) &&
         !(b === 'procurement-bench-v1' && procurementExpansion(prev, cur, ks)) &&
         !revisedKagglePosts(prev, cur, b, ks) && !decemberRevision(prev, cur, b, ks)) mass.push(`${b} (${ks.length} of ${before})`);
     else rows.push(...ks);

@@ -19,8 +19,8 @@ const board: Leaderboard = {
     Python: { name: 'Python', group: 'Language' },
     JavaScript: { name: 'JavaScript', group: 'Language' },
     TypeScript: { name: 'TypeScript', group: 'Language' },
-    resolvedClassOnly: { name: 'Single class', group: 'Patch complexity' },
-    resolvedFuncOnly: { name: 'Single function', group: 'Patch complexity' },
+    resolvedClassOnly: { name: 'Class only', group: 'Patch complexity' },
+    resolvedFuncOnly: { name: 'Function only', group: 'Patch complexity' },
     resolvedMixed: { name: 'Mixed class and function', group: 'Patch complexity' },
     resolvedNone: { name: 'No class or function', group: 'Patch complexity' },
     resolvedSingleClass: { name: 'Single class', group: 'Patch complexity' },
@@ -89,7 +89,8 @@ const board: Leaderboard = {
           metrics[key] = value;
           if (column.startsWith('resolved_')) {
             const name = column.slice(9).replaceAll('_', ' ').replace(/func\b/, 'function');
-            board.parts![key] = {name, group: 'Patch complexity'};
+            // A class-only patch can touch more than one class. Keep the two columns distinct on both paths.
+            board.parts![key] ??= {name, group: 'Patch complexity'};
           }
         }
       }
