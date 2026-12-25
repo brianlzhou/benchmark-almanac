@@ -166945,6 +166945,412 @@
       "note": "This is one adult policy area. The authors do not give a combined score."
     }
   ],
+  "lightgenbench": [
+    {
+      "key": "v2-emissive-mask",
+      "title": "LightGenBench v2 · Emissive mask",
+      "source": "https://arxiv.org/html/2610.39038v2#S5.T2",
+      "locator": "LightGenBench v2, §§5.1–5.2, Table 2",
+      "retrieved": "2026-12-25",
+      "condition": "All four methods use the same training split. The authors select checkpoints on the validation split and average test results over five sampling seeds. Each asset contributes 50,000 sampled mesh points. Both masks use a threshold of 1/255.",
+      "note": "The authors revised the Hunyuan3D-Emission and SegviGen-Emission results in v2. The leaderboard keeps the v1 results.",
+      "columns": [
+        {
+          "name": "IoU",
+          "definition": "Intersection over union of the predicted and reference emissive masks.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Precision",
+          "definition": "Fraction of predicted emissive points that the reference marks as emissive.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Recall",
+          "definition": "Fraction of reference emissive points that the method detects.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "F1",
+          "definition": "Harmonic mean of precision and recall for the emissive mask.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "TEXGen-Emission",
+          "values": [
+            0.092,
+            0.135,
+            0.192,
+            0.159
+          ]
+        },
+        {
+          "label": "TRELLIS.2-Emission",
+          "values": [
+            0.271,
+            0.361,
+            0.487,
+            0.415
+          ]
+        },
+        {
+          "label": "Hunyuan3D-Emission",
+          "values": [
+            0.117,
+            0.154,
+            0.416,
+            0.225
+          ]
+        },
+        {
+          "label": "SegviGen-Emission",
+          "values": [
+            0.143,
+            0.188,
+            0.354,
+            0.246
+          ]
+        }
+      ],
+      "displayDecimals": 3
+    },
+    {
+      "key": "v2-emission-color",
+      "title": "LightGenBench v2 · Emission color",
+      "source": "https://arxiv.org/html/2610.39038v2#S5.T3",
+      "locator": "LightGenBench v2, §§5.1–5.4, Table 3",
+      "retrieved": "2026-12-25",
+      "condition": "All four methods use the same training split. The authors select checkpoints on the validation split and average test results over five sampling seeds. Mask covers reference emissive points. All covers all 50,000 sampled mesh points per asset.",
+      "note": "The authors revised the Hunyuan3D-Emission and SegviGen-Emission color results in v2.",
+      "columns": [
+        {
+          "name": "Mask MAE",
+          "definition": "Mean absolute error in emission color on reference emissive points.",
+          "unit": "MAE",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Mask PSNR",
+          "definition": "Peak signal-to-noise ratio for emission color on reference emissive points.",
+          "unit": "dB",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "All MAE",
+          "definition": "Mean absolute error in emission color on all sampled points.",
+          "unit": "MAE",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "All PSNR",
+          "definition": "Peak signal-to-noise ratio for emission color on all sampled points.",
+          "unit": "dB",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "TEXGen-Emission",
+          "values": [
+            0.318,
+            9.62,
+            0.025,
+            25.1
+          ]
+        },
+        {
+          "label": "TRELLIS.2-Emission",
+          "values": [
+            0.264,
+            11.07,
+            0.021,
+            26.81
+          ]
+        },
+        {
+          "label": "Hunyuan3D-Emission",
+          "values": [
+            0.311,
+            10.01,
+            0.022,
+            26.26
+          ]
+        },
+        {
+          "label": "SegviGen-Emission",
+          "values": [
+            0.298,
+            10.38,
+            0.047,
+            23.87
+          ]
+        }
+      ]
+    },
+    {
+      "key": "v2-user-study",
+      "title": "LightGenBench v2 · User study",
+      "source": "https://arxiv.org/html/2610.39038v2#S5.T4",
+      "locator": "LightGenBench v2, §5.3 and Table 4",
+      "retrieved": "2026-12-25",
+      "condition": "Each of 14 participants ranked the four methods on 53 assets by how plausible the emission looked.",
+      "note": "Table 4 gives a ± value beside each mean rank without naming the statistic. The user study values match v1.",
+      "columns": [
+        {
+          "name": "Mean rank",
+          "definition": "Average position assigned by participants. First place has rank 1.",
+          "unit": "rank",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Reported rank spread",
+          "definition": "Value following ± in the mean rank column. The table does not identify the statistic.",
+          "unit": "rank",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "First-place rate",
+          "definition": "Percentage of rankings in which participants placed the method first.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "TEXGen-Emission",
+          "values": [
+            3.22,
+            1.02,
+            10.1
+          ]
+        },
+        {
+          "label": "TRELLIS.2-Emission",
+          "values": [
+            1.46,
+            0.76,
+            67.2
+          ]
+        },
+        {
+          "label": "Hunyuan3D-Emission",
+          "values": [
+            2.5,
+            0.95,
+            14.3
+          ]
+        },
+        {
+          "label": "SegviGen-Emission",
+          "values": [
+            2.82,
+            0.89,
+            8.4
+          ]
+        }
+      ]
+    }
+  ],
+  "rsi4s-bench": [
+    {
+      "key": "v3-win-shares",
+      "title": "RSI4S-Bench v3 · Win shares for eight models",
+      "source": "https://arxiv.org/html/2612.10785v3#S4.T2",
+      "locator": "RSI4S-Bench v3, §3.4 and Table 2",
+      "retrieved": "2026-12-25",
+      "condition": "L3 and L4 each compare a model with the other seven across 48 projects. Ties count as half a win. L5 covers seven tasks in two transfer chains. Each domain gives equal weight to L3 and L4.",
+      "note": "The v3 comparison adds MiniMax-M4. The v1 leaderboard compares seven models. Compare percentages only within the same column and version.",
+      "columns": [
+        {
+          "name": "L3",
+          "definition": "Pairwise win share across 48 projects with the meta-agent fixed.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "L4",
+          "definition": "Pairwise win share across 48 projects with meta-agent changes allowed.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "L5 transfer",
+          "definition": "Win share for the seven tasks in the two transfer chains.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Life sciences (L3/L4 pooled)",
+          "definition": "Win share for life sciences with equal weight for L3 and L4.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Chemistry (L3/L4 pooled)",
+          "definition": "Win share for chemistry with equal weight for L3 and L4.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Materials science (L3/L4 pooled)",
+          "definition": "Win share for materials science with equal weight for L3 and L4.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Environment & energy (L3/L4 pooled)",
+          "definition": "Win share for environment and energy with equal weight for L3 and L4.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Medicine & public health (L3/L4 pooled)",
+          "definition": "Win share for medicine and public health with equal weight for L3 and L4.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini-4-Argon",
+          "model": "gemini-4-argon",
+          "values": [
+            83.8,
+            82.9,
+            67.3,
+            94.2,
+            78.0,
+            87.1,
+            79.6,
+            71.4
+          ]
+        },
+        {
+          "label": "Qwen4-Max",
+          "model": "qwen4-max",
+          "values": [
+            66.5,
+            67.3,
+            86.7,
+            61.2,
+            59.6,
+            77.0,
+            67.3,
+            80.2
+          ]
+        },
+        {
+          "label": "MiniMax-M4",
+          "model": "minimax-m4",
+          "values": [
+            60.1,
+            58.7,
+            55.4,
+            57.8,
+            57.4,
+            57.4,
+            57.1,
+            67.5
+          ]
+        },
+        {
+          "label": "Deepseek-4.1-Flash",
+          "model": "deepseek-v4-1-flash",
+          "values": [
+            47.5,
+            47.2,
+            51.0,
+            45.3,
+            44.0,
+            57.3,
+            59.2,
+            40.5
+          ]
+        },
+        {
+          "label": "Kimi-K3.1-Pro",
+          "model": "kimi-k3-1-pro",
+          "values": [
+            45.3,
+            45.5,
+            47.7,
+            45.3,
+            49.0,
+            50.2,
+            39.8,
+            42.9
+          ]
+        },
+        {
+          "label": "Qwen-3.8-Flash",
+          "model": "qwen3-8-flash",
+          "values": [
+            45.8,
+            41.0,
+            38.2,
+            39.7,
+            44.8,
+            39.6,
+            49.0,
+            46.0
+          ]
+        },
+        {
+          "label": "GLM-5.3-Flash",
+          "model": "glm-5-3-flash",
+          "values": [
+            35.8,
+            37.4,
+            24.1,
+            37.9,
+            35.1,
+            25.7,
+            39.8,
+            39.7
+          ]
+        },
+        {
+          "label": "Hunyuan-4",
+          "values": [
+            15.1,
+            19.9,
+            29.6,
+            18.5,
+            31.9,
+            5.7,
+            8.2,
+            11.9
+          ]
+        }
+      ],
+      "displayDecimals": 1
+    }
+  ],
   "audiogram": [
     {
       "key": "tasks",
