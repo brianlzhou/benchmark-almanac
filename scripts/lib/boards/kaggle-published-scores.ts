@@ -1,4 +1,4 @@
-// These three boards publish a numeric overall. The task display tag says
+// These boards publish a numeric overall. The task display tag says
 // "percentages" even for the BotBowl Elo rating. Keep the raw overall and units.
 import { isDeepStrictEqual } from 'node:util';
 import type { Leaderboard, LeaderboardRow } from '../../leaderboards/types.ts';
@@ -14,7 +14,7 @@ type Task = { slug: string; name: string; version: number; label: string };
 type Spec = {
   owner: string;
   slug: string;
-  kind: 'rating' | 'fraction';
+  kind: 'rating' | 'fraction' | 'points';
   tasks: Task[];
   headline: string;
   unrated?: readonly [string, string, string][];
@@ -43,6 +43,9 @@ export function kagglePublishedScores(spec: Spec): Leaderboard {
   const url = 'https://www.kaggle.com/benchmarks/' + spec.owner + '/' + spec.slug;
   const feed = kaggleFeed(spec.owner, spec.slug).replace('/leaderboard', '/versions/1/leaderboard');
   const multi = spec.tasks.length > 1;
+  // SVG drawing level reports a 100-point grade without an uncertainty interval.
+  const points = spec.kind === 'points';
+  if (points) requireKaggle(spec.tasks.length === 1, 'expected one graded task');
   const parts = multi ? Object.fromEntries(spec.tasks.map(t => [t.slug, {
     name: t.label, group: 'Task', unit: 'score', note: 'Version ' + t.version + '. Scores range from 0 to 1.',
   }])) : undefined;
@@ -89,16 +92,17 @@ export function kagglePublishedScores(spec: Spec): Leaderboard {
         continue;
       }
       const score = numeric(overall, false).value;
-      const fields = cells.map(c => numeric(c, !multi));
+      const fields = cells.map(c => numeric(c, !multi && !points));
       const values = fields.map(n => n.value);
-      requireKaggle(spec.kind === 'rating' || [score, ...values].every(v => v >= 0 && v <= 1), 'fraction outside 0 to 1');
+      if (points) requireKaggle(score >= 0 && score <= 100, 'grade outside 0 to 100');
+      if (spec.kind === 'fraction') requireKaggle([score, ...values].every(v => v >= 0 && v <= 1), 'fraction outside 0 to 1');
       // Some Doublets groups ran two days earlier. The last group dates the published overall.
       requireKaggle(timestamp(top) === cells.map(c => timestamp(c.result)).sort().at(-1), 'stale overall');
       requireKaggle(multi ? Math.abs(score - values.reduce((a, b) => a + b, 0) / values.length) <= 2 * Number.EPSILON
         : score === values[0], 'published overall disagrees with tasks');
       const result: LeaderboardRow = { model, score, date: top.evaluationDate.slice(0, 10), preserveSourceNumbers: true };
       if (multi) result.metrics = Object.fromEntries(spec.tasks.map((t, i) => [t.slug, values[i]]));
-      else {
+      else if (!points) {
         // Keep the printed half-width even when sync drops a zero-width interval.
         const ci = fields[0].confidenceInterval!;
         result.metrics = { ci };
