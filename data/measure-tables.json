@@ -714449,6 +714449,2753 @@
       "note": "These results cover text-only inputs. Figure 3 shows a separate video evaluation."
     }
   ],
+  "deca-bench": [
+    {
+      "key": "text-decisions-overall",
+      "title": "Text decision models · accuracy and consistency",
+      "source": "https://research.getbluejay.ai/benchmarks/deca/leaderboard",
+      "retrieved": "2026-12-24",
+      "locator": "DECA v1, text decision models, overall accuracy and model comparisons.",
+      "condition": "Each configuration answers 300 text questions, 33 or 34 per type. Each type carries equal weight. Failed requests count as wrong.",
+      "note": "The 95% intervals use 2,000 bootstrap samples within decision types. A pair passes only when both answers are correct. Bluejay ranks only the decision models in this group.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "Accuracy",
+          "definition": "Mean of the nine decision-type accuracies over all tries.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Lower bound",
+          "definition": "Lower endpoint of the 95% bootstrap interval for overall accuracy.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Upper bound",
+          "definition": "Upper endpoint of the 95% bootstrap interval for overall accuracy.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Pairs",
+          "definition": "Share of the 45 text contrast pairs with both answers correct.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Same answer",
+          "definition": "Percentage of questions with the same answer on every try. One try gives no repeatability measurement.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Trap rate",
+          "definition": "Share of incorrect choices that select the designated distractor.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini Decision 2",
+          "setting": "Decision model · hosted API · 5 tries",
+          "values": [
+            67.5579322638146,
+            62.49752426223014,
+            72.82630223806694,
+            51.11111111111111,
+            100,
+            87.62886597938144
+          ],
+          "model": "gemini-decision-2"
+        },
+        {
+          "label": "SubQ Snap 1.3",
+          "setting": "Decision model · hosted API · 5 tries",
+          "values": [
+            55.26836997425233,
+            49.57417310358487,
+            60.98237274707863,
+            24.444444444444443,
+            100,
+            92.53731343283582
+          ]
+        },
+        {
+          "label": "Liquid d1.3-ultra",
+          "setting": "Decision model · hosted API · 5 tries",
+          "values": [
+            54.28797781738959,
+            48.851257674787085,
+            59.97227173697762,
+            28.888888888888886,
+            100,
+            88.32116788321169
+          ],
+          "model": "d1-3-ultra"
+        },
+        {
+          "label": "Liquid d1.3",
+          "setting": "Decision model · hosted API · 5 tries",
+          "values": [
+            48.17587641117053,
+            42.68766092295504,
+            53.77302436125966,
+            15.555555555555555,
+            99.0,
+            84.42728442728443
+          ]
+        },
+        {
+          "label": "Gemini Decision 1",
+          "setting": "Decision model · hosted API · 5 tries",
+          "values": [
+            45.296098237274705,
+            39.90889285006932,
+            50.64369182016241,
+            8.88888888888889,
+            100,
+            89.63414634146342
+          ],
+          "model": "gemini-decision-1"
+        },
+        {
+          "label": "Nemotron 3.5 Decision 8B BF16",
+          "setting": "Decision model · self-hosted · 1 try",
+          "values": [
+            42.63220439691028,
+            37.264804911863735,
+            47.97979797979798,
+            15.555555555555555,
+            null,
+            87.2093023255814
+          ],
+          "model": "nemotron-3-5-decision-8b"
+        },
+        {
+          "label": "GPT-6 Luna Decisions",
+          "setting": "Decision model · hosted API · 5 tries",
+          "values": [
+            42.60249554367201,
+            37.30441671618142,
+            48.25708061002179,
+            11.11111111111111,
+            100,
+            82.55813953488372
+          ]
+        },
+        {
+          "label": "Nemotron 3.5 Decision 8B NVFP4",
+          "setting": "Decision model · self-hosted · 1 try",
+          "values": [
+            39.344424638542286,
+            34.00673400673401,
+            44.66230936819172,
+            6.666666666666667,
+            null,
+            85.71428571428571
+          ],
+          "model": "nemotron-3-5-decision-8b"
+        },
+        {
+          "label": "Microsoft Decision 1.1",
+          "setting": "Decision model · hosted API · 5 tries",
+          "values": [
+            38.97009308774015,
+            33.69974252327194,
+            44.3751237868885,
+            6.666666666666667,
+            99.66666666666669,
+            89.08296943231441
+          ],
+          "model": "microsoft-decision-1-1"
+        },
+        {
+          "label": "Jev 1.14",
+          "setting": "Decision model · hosted API · 5 tries",
+          "values": [
+            35.29015646662705,
+            30.28124381065557,
+            40.21192315309962,
+            2.2222222222222223,
+            88.66666666666667,
+            88.05355303810505
+          ],
+          "model": "jev-1-14-0"
+        },
+        {
+          "label": "DuplexJev-27B",
+          "setting": "Decision model · self-hosted · 5 tries",
+          "values": [
+            35.0069320657556,
+            29.718756189344425,
+            40.30501089324619,
+            8.88888888888889,
+            100,
+            90.25641025641026
+          ]
+        },
+        {
+          "label": "Smaug-Decisions 4B",
+          "setting": "Decision model · self-hosted · 5 tries",
+          "values": [
+            32.70944741532977,
+            27.421271538918596,
+            38.00752624282036,
+            0,
+            100,
+            82.67326732673267
+          ]
+        },
+        {
+          "label": "Clef-Omni",
+          "setting": "Decision model · self-hosted · 5 tries",
+          "values": [
+            31.689443454149334,
+            26.638938403644286,
+            36.7003367003367,
+            0,
+            100,
+            79.02439024390245
+          ]
+        },
+        {
+          "label": "Dialog-DCN-1 30B-A3B",
+          "setting": "Decision model · self-hosted · 5 tries",
+          "values": [
+            30.83580907110319,
+            25.912061794414736,
+            35.69023569023569,
+            0.4444444444444444,
+            92.66666666666666,
+            82.46628131021194
+          ]
+        },
+        {
+          "label": "Decibel-30B-A3B",
+          "setting": "Decision model · self-hosted · 1 try",
+          "values": [
+            30.075262428203605,
+            25.00495147553971,
+            35.08615567439097,
+            0,
+            null,
+            78.0952380952381
+          ]
+        },
+        {
+          "label": "Dialog-DCN-1 7B",
+          "setting": "Decision model · self-hosted · 5 tries",
+          "values": [
+            29.68904733610616,
+            24.6781540899188,
+            34.71974648445237,
+            0,
+            100,
+            69.66824644549763
+          ]
+        },
+        {
+          "label": "Liquid d1-Omni-2B",
+          "setting": "Decision model · self-hosted · 5 tries",
+          "values": [
+            28.66904337492573,
+            23.370964547435136,
+            33.93741334917805,
+            2.2222222222222223,
+            100,
+            74.29906542056075
+          ]
+        }
+      ]
+    },
+    {
+      "key": "text-decisions-types",
+      "title": "Text decision models · accuracy by decision type",
+      "source": "https://research.getbluejay.ai/benchmarks/deca/leaderboard",
+      "retrieved": "2026-12-24",
+      "locator": "DECA v1, text decision models, accuracy by decision type.",
+      "condition": "Each configuration answers 300 text questions, 33 or 34 per type. Each type carries equal weight. Failed requests count as wrong.",
+      "note": "The response format and the chance of guessing correctly vary by decision type. Compare systems within each type.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "Routing",
+          "definition": "Percentage of correct decisions in the routing category.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Model routing",
+          "definition": "Percentage of correct decisions in the model routing category.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Escalation",
+          "definition": "Percentage of correct decisions in the escalation category.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Next action",
+          "definition": "Percentage of correct decisions in the next action category.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Policy",
+          "definition": "Percentage of correct decisions in the policy category.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Conversation state",
+          "definition": "Percentage of correct decisions in the conversation state category.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Triage",
+          "definition": "Percentage of correct decisions in the triage category.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Evaluation",
+          "definition": "Percentage of correct decisions in the evaluation category.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Call ending",
+          "definition": "Percentage of correct decisions in the call ending category.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini Decision 2",
+          "setting": "Decision model · hosted API · 5 tries",
+          "values": [
+            85.29411764705883,
+            66.66666666666666,
+            76.47058823529412,
+            54.54545454545454,
+            57.57575757575758,
+            66.66666666666666,
+            51.51515151515151,
+            73.52941176470588,
+            75.75757575757576
+          ],
+          "model": "gemini-decision-2"
+        },
+        {
+          "label": "SubQ Snap 1.3",
+          "setting": "Decision model · hosted API · 5 tries",
+          "values": [
+            52.94117647058824,
+            54.54545454545454,
+            79.41176470588235,
+            45.45454545454546,
+            54.54545454545454,
+            51.51515151515151,
+            48.484848484848484,
+            52.94117647058824,
+            57.57575757575758
+          ]
+        },
+        {
+          "label": "Liquid d1.3-ultra",
+          "setting": "Decision model · hosted API · 5 tries",
+          "values": [
+            61.76470588235294,
+            60.60606060606061,
+            70.58823529411765,
+            48.484848484848484,
+            42.42424242424242,
+            63.63636363636364,
+            48.484848484848484,
+            44.11764705882353,
+            48.484848484848484
+          ],
+          "model": "d1-3-ultra"
+        },
+        {
+          "label": "Liquid d1.3",
+          "setting": "Decision model · hosted API · 5 tries",
+          "values": [
+            55.88235294117647,
+            57.57575757575758,
+            61.76470588235294,
+            42.42424242424242,
+            41.81818181818182,
+            36.96969696969697,
+            54.54545454545454,
+            34.11764705882353,
+            48.484848484848484
+          ]
+        },
+        {
+          "label": "Gemini Decision 1",
+          "setting": "Decision model · hosted API · 5 tries",
+          "values": [
+            55.88235294117647,
+            51.51515151515151,
+            50.0,
+            33.33333333333333,
+            42.42424242424242,
+            42.42424242424242,
+            36.36363636363637,
+            41.17647058823529,
+            54.54545454545454
+          ],
+          "model": "gemini-decision-1"
+        },
+        {
+          "label": "Nemotron 3.5 Decision 8B BF16",
+          "setting": "Decision model · self-hosted · 1 try",
+          "values": [
+            55.88235294117647,
+            39.39393939393939,
+            58.82352941176471,
+            39.39393939393939,
+            36.36363636363637,
+            48.484848484848484,
+            45.45454545454546,
+            23.52941176470588,
+            36.36363636363637
+          ],
+          "model": "nemotron-3-5-decision-8b"
+        },
+        {
+          "label": "GPT-6 Luna Decisions",
+          "setting": "Decision model · hosted API · 5 tries",
+          "values": [
+            32.35294117647059,
+            36.36363636363637,
+            61.76470588235294,
+            42.42424242424242,
+            39.39393939393939,
+            30.303030303030305,
+            39.39393939393939,
+            52.94117647058824,
+            48.484848484848484
+          ]
+        },
+        {
+          "label": "Nemotron 3.5 Decision 8B NVFP4",
+          "setting": "Decision model · self-hosted · 1 try",
+          "values": [
+            44.11764705882353,
+            39.39393939393939,
+            47.05882352941176,
+            36.36363636363637,
+            36.36363636363637,
+            45.45454545454546,
+            45.45454545454546,
+            23.52941176470588,
+            36.36363636363637
+          ],
+          "model": "nemotron-3-5-decision-8b"
+        },
+        {
+          "label": "Microsoft Decision 1.1",
+          "setting": "Decision model · hosted API · 5 tries",
+          "values": [
+            35.294117647058826,
+            36.36363636363637,
+            38.23529411764706,
+            36.36363636363637,
+            39.39393939393939,
+            47.87878787878787,
+            42.42424242424242,
+            32.35294117647059,
+            42.42424242424242
+          ],
+          "model": "microsoft-decision-1-1"
+        },
+        {
+          "label": "Jev 1.14",
+          "setting": "Decision model · hosted API · 5 tries",
+          "values": [
+            30.0,
+            32.72727272727273,
+            40.588235294117645,
+            37.57575757575757,
+            44.24242424242424,
+            24.848484848484848,
+            40.60606060606061,
+            28.23529411764706,
+            38.78787878787879
+          ],
+          "model": "jev-1-14-0"
+        },
+        {
+          "label": "DuplexJev-27B",
+          "setting": "Decision model · self-hosted · 5 tries",
+          "values": [
+            26.47058823529412,
+            51.51515151515151,
+            47.05882352941176,
+            33.33333333333333,
+            33.33333333333333,
+            27.27272727272727,
+            30.303030303030305,
+            29.411764705882355,
+            36.36363636363637
+          ]
+        },
+        {
+          "label": "Smaug-Decisions 4B",
+          "setting": "Decision model · self-hosted · 5 tries",
+          "values": [
+            17.647058823529413,
+            36.36363636363637,
+            44.11764705882353,
+            24.242424242424242,
+            33.33333333333333,
+            30.303030303030305,
+            45.45454545454546,
+            23.52941176470588,
+            39.39393939393939
+          ]
+        },
+        {
+          "label": "Clef-Omni",
+          "setting": "Decision model · self-hosted · 5 tries",
+          "values": [
+            20.58823529411765,
+            30.303030303030305,
+            47.05882352941176,
+            39.39393939393939,
+            36.36363636363637,
+            15.151515151515152,
+            42.42424242424242,
+            20.58823529411765,
+            33.33333333333333
+          ]
+        },
+        {
+          "label": "Dialog-DCN-1 30B-A3B",
+          "setting": "Decision model · self-hosted · 5 tries",
+          "values": [
+            21.176470588235297,
+            32.72727272727273,
+            45.88235294117647,
+            42.42424242424242,
+            29.09090909090909,
+            26.666666666666664,
+            36.96969696969697,
+            14.705882352941178,
+            27.87878787878788
+          ]
+        },
+        {
+          "label": "Decibel-30B-A3B",
+          "setting": "Decision model · self-hosted · 1 try",
+          "values": [
+            14.705882352941178,
+            33.33333333333333,
+            32.35294117647059,
+            39.39393939393939,
+            33.33333333333333,
+            24.242424242424242,
+            42.42424242424242,
+            20.58823529411765,
+            30.303030303030305
+          ]
+        },
+        {
+          "label": "Dialog-DCN-1 7B",
+          "setting": "Decision model · self-hosted · 5 tries",
+          "values": [
+            14.705882352941178,
+            30.303030303030305,
+            50.0,
+            27.27272727272727,
+            33.33333333333333,
+            15.151515151515152,
+            42.42424242424242,
+            17.647058823529413,
+            36.36363636363637
+          ]
+        },
+        {
+          "label": "Liquid d1-Omni-2B",
+          "setting": "Decision model · self-hosted · 5 tries",
+          "values": [
+            29.411764705882355,
+            30.303030303030305,
+            35.294117647058826,
+            18.181818181818183,
+            27.27272727272727,
+            21.212121212121215,
+            42.42424242424242,
+            20.58823529411765,
+            33.33333333333333
+          ]
+        }
+      ]
+    },
+    {
+      "key": "text-decisions-responses",
+      "title": "Text decision models · request outcomes",
+      "source": "https://research.getbluejay.ai/benchmarks/deca/leaderboard",
+      "retrieved": "2026-12-24",
+      "locator": "DECA v1, text decision models, repeated answers and request outcomes.",
+      "condition": "Each configuration answers 300 text questions, 33 or 34 per type. Each type carries equal weight. Failed requests count as wrong.",
+      "note": "Bluejay retains near ties in the primary score. The valid-answer comparison excludes failed requests where available.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "All tries correct",
+          "definition": "Share of questions the model answers correctly on every try.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Failed requests",
+          "definition": "Share of requests that fail, including invalid structured answers.",
+          "unit": "%",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "Near ties",
+          "definition": "Share of responses that Bluejay marks as near ties between options.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini Decision 2",
+          "setting": "Decision model · hosted API · 5 tries",
+          "values": [
+            67.66666666666666,
+            0,
+            0.6666666666666667
+          ],
+          "model": "gemini-decision-2"
+        },
+        {
+          "label": "SubQ Snap 1.3",
+          "setting": "Decision model · hosted API · 5 tries",
+          "values": [
+            55.33333333333333,
+            0,
+            0.33333333333333337
+          ]
+        },
+        {
+          "label": "Liquid d1.3-ultra",
+          "setting": "Decision model · hosted API · 5 tries",
+          "values": [
+            54.33333333333333,
+            0,
+            2.3333333333333335
+          ],
+          "model": "d1-3-ultra"
+        },
+        {
+          "label": "Liquid d1.3",
+          "setting": "Decision model · hosted API · 5 tries",
+          "values": [
+            47.66666666666667,
+            0,
+            0.7333333333333333
+          ]
+        },
+        {
+          "label": "Gemini Decision 1",
+          "setting": "Decision model · hosted API · 5 tries",
+          "values": [
+            45.33333333333333,
+            0,
+            3.333333333333333
+          ],
+          "model": "gemini-decision-1"
+        },
+        {
+          "label": "Nemotron 3.5 Decision 8B BF16",
+          "setting": "Decision model · self-hosted · 1 try",
+          "values": [
+            42.66666666666667,
+            0,
+            0
+          ],
+          "model": "nemotron-3-5-decision-8b"
+        },
+        {
+          "label": "GPT-6 Luna Decisions",
+          "setting": "Decision model · hosted API · 5 tries",
+          "values": [
+            42.66666666666667,
+            0,
+            1.0
+          ]
+        },
+        {
+          "label": "Nemotron 3.5 Decision 8B NVFP4",
+          "setting": "Decision model · self-hosted · 1 try",
+          "values": [
+            39.33333333333333,
+            0,
+            0.6666666666666667
+          ],
+          "model": "nemotron-3-5-decision-8b"
+        },
+        {
+          "label": "Microsoft Decision 1.1",
+          "setting": "Decision model · hosted API · 5 tries",
+          "values": [
+            38.666666666666664,
+            0,
+            4.0
+          ],
+          "model": "microsoft-decision-1-1"
+        },
+        {
+          "label": "Jev 1.14",
+          "setting": "Decision model · hosted API · 5 tries",
+          "values": [
+            31.333333333333336,
+            0,
+            2.7333333333333334
+          ],
+          "model": "jev-1-14-0"
+        },
+        {
+          "label": "DuplexJev-27B",
+          "setting": "Decision model · self-hosted · 5 tries",
+          "values": [
+            35.0,
+            0,
+            1.0
+          ]
+        },
+        {
+          "label": "Smaug-Decisions 4B",
+          "setting": "Decision model · self-hosted · 5 tries",
+          "values": [
+            32.666666666666664,
+            0,
+            2.3333333333333335
+          ]
+        },
+        {
+          "label": "Clef-Omni",
+          "setting": "Decision model · self-hosted · 5 tries",
+          "values": [
+            31.666666666666664,
+            0,
+            1.6666666666666665
+          ]
+        },
+        {
+          "label": "Dialog-DCN-1 30B-A3B",
+          "setting": "Decision model · self-hosted · 5 tries",
+          "values": [
+            28.66666666666667,
+            0,
+            2.466666666666667
+          ]
+        },
+        {
+          "label": "Decibel-30B-A3B",
+          "setting": "Decision model · self-hosted · 1 try",
+          "values": [
+            30.0,
+            0,
+            4.0
+          ]
+        },
+        {
+          "label": "Dialog-DCN-1 7B",
+          "setting": "Decision model · self-hosted · 5 tries",
+          "values": [
+            29.66666666666667,
+            0,
+            2.666666666666667
+          ]
+        },
+        {
+          "label": "Liquid d1-Omni-2B",
+          "setting": "Decision model · self-hosted · 5 tries",
+          "values": [
+            28.66666666666667,
+            0,
+            6.0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "text-decisions-timing",
+      "title": "Text decision models · latency and cost",
+      "source": "https://research.getbluejay.ai/benchmarks/deca/leaderboard",
+      "retrieved": "2026-12-24",
+      "locator": "DECA v1, text decision models, timing and cost measurements.",
+      "condition": "Bluejay times requests individually after warm-up. The timing sample can differ from the number of questions.",
+      "note": "Bluejay uses December 2026 API prices or the cost of rented hardware. These estimates describe the benchmark setup.",
+      "displayDecimals": 3,
+      "columns": [
+        {
+          "name": "Tries",
+          "definition": "Attempts per question.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Timed requests",
+          "definition": "Number of measurements in the latency sample.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Median latency",
+          "definition": "Median client time per decision after warm-up.",
+          "unit": "ms",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "P90 latency",
+          "definition": "90th percentile of client time per decision after warm-up.",
+          "unit": "ms",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "Cost per 1,000",
+          "definition": "Estimated US dollars per 1,000 decisions at the prices Bluejay used for this report.",
+          "unit": "USD",
+          "kind": "stat",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini Decision 2",
+          "setting": "Decision model · hosted API · 5 tries",
+          "values": [
+            5,
+            100,
+            134.60047000000054,
+            179.91268000000017,
+            0.30238733333333334
+          ],
+          "model": "gemini-decision-2"
+        },
+        {
+          "label": "SubQ Snap 1.3",
+          "setting": "Decision model · hosted API · 5 tries",
+          "values": [
+            5,
+            100,
+            194.20523199999985,
+            231.40962700000145,
+            0.11973173333333334
+          ]
+        },
+        {
+          "label": "Liquid d1.3-ultra",
+          "setting": "Decision model · hosted API · 5 tries",
+          "values": [
+            5,
+            100,
+            142.7918170000009,
+            179.12575200000092,
+            0.11557168
+          ],
+          "model": "d1-3-ultra"
+        },
+        {
+          "label": "Liquid d1.3",
+          "setting": "Decision model · hosted API · 5 tries",
+          "values": [
+            5,
+            100,
+            174.41700499999868,
+            229.41692499999888,
+            0.05503413333333333
+          ]
+        },
+        {
+          "label": "Gemini Decision 1",
+          "setting": "Decision model · hosted API · 5 tries",
+          "values": [
+            5,
+            100,
+            166.45105000000092,
+            224.79163100000045,
+            0.3041703333333334
+          ],
+          "model": "gemini-decision-1"
+        },
+        {
+          "label": "Nemotron 3.5 Decision 8B BF16",
+          "setting": "Decision model · self-hosted · 1 try",
+          "values": [
+            1,
+            100,
+            58.791392999999914,
+            93.8161949999996,
+            0.07386675425347232
+          ],
+          "model": "nemotron-3-5-decision-8b"
+        },
+        {
+          "label": "GPT-6 Luna Decisions",
+          "setting": "Decision model · hosted API · 5 tries",
+          "values": [
+            5,
+            100,
+            127.20137000000165,
+            183.8378059999997,
+            0.280826
+          ]
+        },
+        {
+          "label": "Nemotron 3.5 Decision 8B NVFP4",
+          "setting": "Decision model · self-hosted · 1 try",
+          "values": [
+            1,
+            100,
+            43.61037200000028,
+            84.25853500000002,
+            0.03833536836805528
+          ],
+          "model": "nemotron-3-5-decision-8b"
+        },
+        {
+          "label": "Microsoft Decision 1.1",
+          "setting": "Decision model · hosted API · 5 tries",
+          "values": [
+            5,
+            100,
+            166.88279300000096,
+            184.10194499999832,
+            0.12500432000000003
+          ],
+          "model": "microsoft-decision-1-1"
+        },
+        {
+          "label": "Jev 1.14",
+          "setting": "Decision model · hosted API · 5 tries",
+          "values": [
+            5,
+            100,
+            62.23194999999926,
+            84.20405999999936,
+            0.14910952
+          ],
+          "model": "jev-1-14-0"
+        },
+        {
+          "label": "DuplexJev-27B",
+          "setting": "Decision model · self-hosted · 5 tries",
+          "values": [
+            5,
+            100,
+            101.68060800000944,
+            123.22505800000272,
+            0.1212461375925926
+          ]
+        },
+        {
+          "label": "Smaug-Decisions 4B",
+          "setting": "Decision model · self-hosted · 5 tries",
+          "values": [
+            5,
+            100,
+            121.73863900000016,
+            135.62742899999947,
+            0.2038168088310185
+          ]
+        },
+        {
+          "label": "Clef-Omni",
+          "setting": "Decision model · self-hosted · 5 tries",
+          "values": [
+            5,
+            100,
+            240.3162859999952,
+            252.1847020000001,
+            0.3972774476099537
+          ]
+        },
+        {
+          "label": "Dialog-DCN-1 30B-A3B",
+          "setting": "Decision model · self-hosted · 5 tries",
+          "values": [
+            5,
+            100,
+            68.67270500000089,
+            107.94493299999974,
+            0.06203109711226852
+          ]
+        },
+        {
+          "label": "Decibel-30B-A3B",
+          "setting": "Decision model · self-hosted · 1 try",
+          "values": [
+            1,
+            100,
+            1482.7753929999972,
+            1572.7753559999655,
+            2.522564170509259
+          ]
+        },
+        {
+          "label": "Dialog-DCN-1 7B",
+          "setting": "Decision model · self-hosted · 5 tries",
+          "values": [
+            5,
+            100,
+            82.56127499999977,
+            125.31298700000004,
+            0.08977746131944464
+          ]
+        },
+        {
+          "label": "Liquid d1-Omni-2B",
+          "setting": "Decision model · self-hosted · 5 tries",
+          "values": [
+            5,
+            100,
+            78.58795000000285,
+            84.10340899999991,
+            0.02598976671875006
+          ]
+        }
+      ]
+    },
+    {
+      "key": "text-references-overall",
+      "title": "Text references · accuracy and consistency",
+      "source": "https://research.getbluejay.ai/benchmarks/deca/leaderboard",
+      "retrieved": "2026-12-24",
+      "locator": "DECA v1, text references, overall accuracy and model comparisons.",
+      "condition": "Each configuration answers 300 text questions, 33 or 34 per type. Each type carries equal weight. Failed requests count as wrong.",
+      "note": "The 95% intervals use 2,000 bootstrap samples within decision types. A pair passes only when both answers are correct. Bluejay reports these configurations separately from the decision model ranking.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "Accuracy",
+          "definition": "Mean of the nine decision-type accuracies over all tries.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Lower bound",
+          "definition": "Lower endpoint of the 95% bootstrap interval for overall accuracy.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Upper bound",
+          "definition": "Upper endpoint of the 95% bootstrap interval for overall accuracy.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Pairs",
+          "definition": "Share of the 45 text contrast pairs with both answers correct.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Same answer",
+          "definition": "Percentage of questions with the same answer on every try. One try gives no repeatability measurement.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Trap rate",
+          "definition": "Share of incorrect choices that select the designated distractor.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.1 Sol (high)",
+          "setting": "Reference · hosted API · 5 tries",
+          "values": [
+            99.53852247969897,
+            98.80768469003765,
+            100,
+            100,
+            99.33333333333331,
+            100
+          ],
+          "model": "gpt-6-1-sol"
+        },
+        {
+          "label": "GPT-6.1 Sol (low)",
+          "setting": "Reference · hosted API · 5 tries",
+          "values": [
+            98.595761536938,
+            97.585660526837,
+            99.46127946127946,
+            98.66666666666669,
+            97.0,
+            85.71428571428571
+          ],
+          "model": "gpt-6-1-sol"
+        },
+        {
+          "label": "gpt-oss-120b (medium)",
+          "setting": "Reference · hosted API · 5 tries",
+          "values": [
+            48.52644087938206,
+            43.60665478312537,
+            53.30758566052684,
+            25.77777777777778,
+            65.66666666666666,
+            83.3981841763943
+          ],
+          "model": "gpt-oss-120b"
+        },
+        {
+          "label": "gpt-oss-120b (low)",
+          "setting": "Reference · hosted API · 5 tries",
+          "values": [
+            40.26737967914439,
+            35.175282234105765,
+            45.00891265597149,
+            10.222222222222223,
+            73.0,
+            85.82589285714286
+          ],
+          "model": "gpt-oss-120b"
+        },
+        {
+          "label": "gpt-oss-20b (medium)",
+          "setting": "Reference · hosted API · 5 tries",
+          "values": [
+            36.37551990493167,
+            31.816201227965934,
+            41.13883937413349,
+            16.88888888888889,
+            50.0,
+            61.32075471698113
+          ],
+          "model": "gpt-oss-20b"
+        },
+        {
+          "label": "gpt-oss-20b (low)",
+          "setting": "Reference · hosted API · 5 tries",
+          "values": [
+            34.941572588631416,
+            30.15052485640721,
+            39.59199841552783,
+            12.88888888888889,
+            68.0,
+            72.1311475409836
+          ],
+          "model": "gpt-oss-20b"
+        }
+      ]
+    },
+    {
+      "key": "text-references-types",
+      "title": "Text references · accuracy by decision type",
+      "source": "https://research.getbluejay.ai/benchmarks/deca/leaderboard",
+      "retrieved": "2026-12-24",
+      "locator": "DECA v1, text references, accuracy by decision type.",
+      "condition": "Each configuration answers 300 text questions, 33 or 34 per type. Each type carries equal weight. Failed requests count as wrong.",
+      "note": "The response format and the chance of guessing correctly vary by decision type. Compare systems within each type.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "Routing",
+          "definition": "Percentage of correct decisions in the routing category.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Model routing",
+          "definition": "Percentage of correct decisions in the model routing category.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Escalation",
+          "definition": "Percentage of correct decisions in the escalation category.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Next action",
+          "definition": "Percentage of correct decisions in the next action category.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Policy",
+          "definition": "Percentage of correct decisions in the policy category.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Conversation state",
+          "definition": "Percentage of correct decisions in the conversation state category.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Triage",
+          "definition": "Percentage of correct decisions in the triage category.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Evaluation",
+          "definition": "Percentage of correct decisions in the evaluation category.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Call ending",
+          "definition": "Percentage of correct decisions in the call ending category.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.1 Sol (high)",
+          "setting": "Reference · hosted API · 5 tries",
+          "values": [
+            100,
+            100,
+            97.05882352941175,
+            100,
+            99.3939393939394,
+            100,
+            99.3939393939394,
+            100,
+            100
+          ],
+          "model": "gpt-6-1-sol"
+        },
+        {
+          "label": "GPT-6.1 Sol (low)",
+          "setting": "Reference · hosted API · 5 tries",
+          "values": [
+            100,
+            95.75757575757576,
+            97.05882352941175,
+            98.7878787878788,
+            97.57575757575756,
+            100,
+            98.18181818181819,
+            100,
+            100
+          ],
+          "model": "gpt-6-1-sol"
+        },
+        {
+          "label": "gpt-oss-120b (medium)",
+          "setting": "Reference · hosted API · 5 tries",
+          "values": [
+            45.88235294117647,
+            60.60606060606061,
+            62.35294117647059,
+            33.33333333333333,
+            56.36363636363636,
+            36.96969696969697,
+            36.96969696969697,
+            59.41176470588235,
+            44.84848484848485
+          ],
+          "model": "gpt-oss-120b"
+        },
+        {
+          "label": "gpt-oss-120b (low)",
+          "setting": "Reference · hosted API · 5 tries",
+          "values": [
+            32.94117647058823,
+            45.45454545454546,
+            51.76470588235295,
+            36.36363636363637,
+            48.484848484848484,
+            36.36363636363637,
+            39.39393939393939,
+            35.88235294117647,
+            35.75757575757576
+          ],
+          "model": "gpt-oss-120b"
+        },
+        {
+          "label": "gpt-oss-20b (medium)",
+          "setting": "Reference · hosted API · 5 tries",
+          "values": [
+            32.35294117647059,
+            44.84848484848485,
+            48.23529411764706,
+            19.39393939393939,
+            43.63636363636364,
+            31.51515151515152,
+            40.0,
+            35.88235294117647,
+            31.51515151515151
+          ],
+          "model": "gpt-oss-20b"
+        },
+        {
+          "label": "gpt-oss-20b (low)",
+          "setting": "Reference · hosted API · 5 tries",
+          "values": [
+            38.82352941176471,
+            44.84848484848485,
+            32.35294117647059,
+            26.666666666666664,
+            40.0,
+            40.0,
+            34.54545454545455,
+            31.176470588235293,
+            26.06060606060606
+          ],
+          "model": "gpt-oss-20b"
+        }
+      ]
+    },
+    {
+      "key": "text-references-responses",
+      "title": "Text references · request outcomes",
+      "source": "https://research.getbluejay.ai/benchmarks/deca/leaderboard",
+      "retrieved": "2026-12-24",
+      "locator": "DECA v1, text references, repeated answers and request outcomes.",
+      "condition": "Each configuration answers 300 text questions, 33 or 34 per type. Each type carries equal weight. Failed requests count as wrong.",
+      "note": "Bluejay retains near ties in the primary score. The valid-answer comparison excludes failed requests where available.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "All tries correct",
+          "definition": "Share of questions the model answers correctly on every try.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Failed requests",
+          "definition": "Share of requests that fail, including invalid structured answers.",
+          "unit": "%",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "Valid answers only",
+          "definition": "Accuracy on the valid answers alone where Bluejay reports that comparison.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.1 Sol (high)",
+          "setting": "Reference · hosted API · 5 tries",
+          "values": [
+            99.0,
+            0,
+            null
+          ],
+          "model": "gpt-6-1-sol"
+        },
+        {
+          "label": "GPT-6.1 Sol (low)",
+          "setting": "Reference · hosted API · 5 tries",
+          "values": [
+            96.66666666666669,
+            0,
+            null
+          ],
+          "model": "gpt-6-1-sol"
+        },
+        {
+          "label": "gpt-oss-120b (medium)",
+          "setting": "Reference · hosted API · 5 tries",
+          "values": [
+            33.666666666666664,
+            0.06666666666666667,
+            48.5657104736491
+          ],
+          "model": "gpt-oss-120b"
+        },
+        {
+          "label": "gpt-oss-120b (low)",
+          "setting": "Reference · hosted API · 5 tries",
+          "values": [
+            29.0,
+            0.4,
+            40.29451137884873
+          ],
+          "model": "gpt-oss-120b"
+        },
+        {
+          "label": "gpt-oss-20b (medium)",
+          "setting": "Reference · hosted API · 5 tries",
+          "values": [
+            19.666666666666664,
+            30.466666666666665,
+            43.81591562799617
+          ],
+          "model": "gpt-oss-20b"
+        },
+        {
+          "label": "gpt-oss-20b (low)",
+          "setting": "Reference · hosted API · 5 tries",
+          "values": [
+            24.333333333333336,
+            8.466666666666667,
+            35.83394027676621
+          ],
+          "model": "gpt-oss-20b"
+        }
+      ]
+    },
+    {
+      "key": "text-references-timing",
+      "title": "Text references · latency and cost",
+      "source": "https://research.getbluejay.ai/benchmarks/deca/leaderboard",
+      "retrieved": "2026-12-24",
+      "locator": "DECA v1, text references, timing and cost measurements.",
+      "condition": "Bluejay times requests individually after warm-up. The timing sample can differ from the number of questions.",
+      "note": "Bluejay uses December 2026 API prices or the cost of rented hardware. These estimates describe the benchmark setup.",
+      "displayDecimals": 3,
+      "columns": [
+        {
+          "name": "Tries",
+          "definition": "Attempts per question.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Timed requests",
+          "definition": "Number of measurements in the latency sample.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Median latency",
+          "definition": "Median client time per decision after warm-up.",
+          "unit": "ms",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "P90 latency",
+          "definition": "90th percentile of client time per decision after warm-up.",
+          "unit": "ms",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "Cost per 1,000",
+          "definition": "Estimated US dollars per 1,000 decisions at the prices Bluejay used for this report.",
+          "unit": "USD",
+          "kind": "stat",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.1 Sol (high)",
+          "setting": "Reference · hosted API · 5 tries",
+          "values": [
+            5,
+            100,
+            3074.3395550000514,
+            4664.316114000002,
+            6.192073333333333
+          ],
+          "model": "gpt-6-1-sol"
+        },
+        {
+          "label": "GPT-6.1 Sol (low)",
+          "setting": "Reference · hosted API · 5 tries",
+          "values": [
+            5,
+            100,
+            2388.7071700000033,
+            3336.791336000005,
+            5.767246666666667
+          ],
+          "model": "gpt-6-1-sol"
+        },
+        {
+          "label": "gpt-oss-120b (medium)",
+          "setting": "Reference · hosted API · 5 tries",
+          "values": [
+            5,
+            100,
+            762.0931020000086,
+            1362.5590760000036,
+            0.7052433
+          ],
+          "model": "gpt-oss-120b"
+        },
+        {
+          "label": "gpt-oss-120b (low)",
+          "setting": "Reference · hosted API · 5 tries",
+          "values": [
+            5,
+            98,
+            350.1282730000028,
+            626.8102599999992,
+            0.5119951300867245
+          ],
+          "model": "gpt-oss-120b"
+        },
+        {
+          "label": "gpt-oss-20b (medium)",
+          "setting": "Reference · hosted API · 5 tries",
+          "values": [
+            5,
+            67,
+            602.0785770000003,
+            1298.537496999998,
+            0.35960078125
+          ],
+          "model": "gpt-oss-20b"
+        },
+        {
+          "label": "gpt-oss-20b (low)",
+          "setting": "Reference · hosted API · 5 tries",
+          "values": [
+            5,
+            93,
+            307.99425900000085,
+            478.056046999999,
+            0.2435932952182952
+          ],
+          "model": "gpt-oss-20b"
+        }
+      ]
+    },
+    {
+      "key": "audio-decisions-overall",
+      "title": "Audio decision models · accuracy and consistency",
+      "source": "https://research.getbluejay.ai/benchmarks/deca/audio",
+      "retrieved": "2026-12-24",
+      "locator": "DECA v1, audio decision models, overall accuracy and model comparisons.",
+      "condition": "Each configuration answers 90 audio questions, ten per type. Each type carries equal weight. Failed requests count as wrong.",
+      "note": "The 95% intervals use 2,000 bootstrap samples within decision types. A pair passes only when both answers are correct. Bluejay ranks only the decision models in this group.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "Accuracy",
+          "definition": "Mean of the nine decision-type accuracies over all tries.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Lower bound",
+          "definition": "Lower endpoint of the 95% bootstrap interval for overall accuracy.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Upper bound",
+          "definition": "Upper endpoint of the 95% bootstrap interval for overall accuracy.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Words",
+          "definition": "Accuracy on 54 decisions that depend on the spoken words.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Sound",
+          "definition": "Accuracy on 36 decisions that depend on how the audio sounds.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Pairs",
+          "definition": "Share of the 18 audio contrast pairs with both answers correct.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Same answer",
+          "definition": "Percentage of questions with the same answer on every try. One try gives no repeatability measurement.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini Decision 2",
+          "setting": "Decision model · hosted API · 5 tries",
+          "values": [
+            70.0,
+            61.11111111111112,
+            77.77777777777779,
+            74.07407407407408,
+            63.88888888888888,
+            33.33333333333333,
+            100
+          ],
+          "model": "gemini-decision-2"
+        },
+        {
+          "label": "Gemini Decision 1",
+          "setting": "Decision model · hosted API · 5 tries",
+          "values": [
+            51.11111111111111,
+            41.11111111111111,
+            60.0,
+            53.70370370370371,
+            47.22222222222222,
+            11.11111111111111,
+            100
+          ],
+          "model": "gemini-decision-1"
+        },
+        {
+          "label": "Liquid d1.3-ultra",
+          "setting": "Decision model · hosted API · 5 tries",
+          "values": [
+            43.333333333333336,
+            34.44444444444444,
+            52.22222222222223,
+            33.33333333333333,
+            58.33333333333334,
+            22.22222222222222,
+            98.88888888888889
+          ],
+          "model": "d1-3-ultra"
+        },
+        {
+          "label": "DuplexJev-27B",
+          "setting": "Decision model · self-hosted · 5 tries",
+          "values": [
+            41.11111111111111,
+            33.33333333333333,
+            50.0,
+            35.18518518518518,
+            50.0,
+            5.555555555555555,
+            100
+          ]
+        },
+        {
+          "label": "Dialog-DCN-1 30B-A3B",
+          "setting": "Decision model · self-hosted · 5 tries",
+          "values": [
+            38.22222222222222,
+            30.44444444444444,
+            45.77777777777778,
+            31.11111111111111,
+            48.8888888888889,
+            8.88888888888889,
+            83.33333333333334
+          ]
+        },
+        {
+          "label": "Dialog-DCN-1 7B",
+          "setting": "Decision model · self-hosted · 5 tries",
+          "values": [
+            34.44444444444444,
+            25.555555555555554,
+            44.44444444444444,
+            29.62962962962963,
+            41.66666666666667,
+            11.11111111111111,
+            100
+          ]
+        },
+        {
+          "label": "Smaug-Decisions 4B",
+          "setting": "Decision model · self-hosted · 5 tries",
+          "values": [
+            34.44444444444444,
+            26.666666666666664,
+            43.333333333333336,
+            31.48148148148148,
+            38.88888888888889,
+            0,
+            100
+          ]
+        },
+        {
+          "label": "Decibel-30B-A3B",
+          "setting": "Decision model · self-hosted · 1 try",
+          "values": [
+            33.33333333333333,
+            24.444444444444443,
+            42.22222222222222,
+            27.77777777777778,
+            41.66666666666667,
+            5.555555555555555,
+            null
+          ]
+        },
+        {
+          "label": "Liquid d1.3",
+          "setting": "Decision model · hosted API · 5 tries",
+          "values": [
+            32.88888888888889,
+            25.333333333333336,
+            41.33333333333334,
+            24.814814814814817,
+            45.0,
+            6.666666666666667,
+            95.55555555555556
+          ]
+        },
+        {
+          "label": "Liquid d1-Omni-2B",
+          "setting": "Decision model · self-hosted · 5 tries",
+          "values": [
+            28.888888888888886,
+            21.11111111111111,
+            36.666666666666664,
+            20.37037037037037,
+            41.66666666666667,
+            0,
+            100
+          ]
+        },
+        {
+          "label": "Clef-Omni",
+          "setting": "Decision model · self-hosted · 5 tries",
+          "values": [
+            28.888888888888886,
+            21.11111111111111,
+            36.666666666666664,
+            22.22222222222222,
+            38.88888888888889,
+            0,
+            100
+          ]
+        }
+      ]
+    },
+    {
+      "key": "audio-decisions-types",
+      "title": "Audio decision models · accuracy by decision type",
+      "source": "https://research.getbluejay.ai/benchmarks/deca/audio",
+      "retrieved": "2026-12-24",
+      "locator": "DECA v1, audio decision models, accuracy by decision type.",
+      "condition": "Each configuration answers 90 audio questions, ten per type. Each type carries equal weight. Failed requests count as wrong.",
+      "note": "The response format and the chance of guessing correctly vary by decision type. Compare systems within each type.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "Routing",
+          "definition": "Percentage of correct decisions in the routing category.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Model routing",
+          "definition": "Percentage of correct decisions in the model routing category.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Escalation",
+          "definition": "Percentage of correct decisions in the escalation category.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Next action",
+          "definition": "Percentage of correct decisions in the next action category.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Policy",
+          "definition": "Percentage of correct decisions in the policy category.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Conversation state",
+          "definition": "Percentage of correct decisions in the conversation state category.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Triage",
+          "definition": "Percentage of correct decisions in the triage category.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Evaluation",
+          "definition": "Percentage of correct decisions in the evaluation category.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Call ending",
+          "definition": "Percentage of correct decisions in the call ending category.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini Decision 2",
+          "setting": "Decision model · hosted API · 5 tries",
+          "values": [
+            70.0,
+            50.0,
+            90.0,
+            50.0,
+            90.0,
+            90.0,
+            70.0,
+            60.0,
+            60.0
+          ],
+          "model": "gemini-decision-2"
+        },
+        {
+          "label": "Gemini Decision 1",
+          "setting": "Decision model · hosted API · 5 tries",
+          "values": [
+            50.0,
+            70.0,
+            50.0,
+            50.0,
+            50.0,
+            60.0,
+            60.0,
+            50.0,
+            20.0
+          ],
+          "model": "gemini-decision-1"
+        },
+        {
+          "label": "Liquid d1.3-ultra",
+          "setting": "Decision model · hosted API · 5 tries",
+          "values": [
+            30.0,
+            50.0,
+            50.0,
+            50.0,
+            30.0,
+            40.0,
+            60.0,
+            40.0,
+            40.0
+          ],
+          "model": "d1-3-ultra"
+        },
+        {
+          "label": "DuplexJev-27B",
+          "setting": "Decision model · self-hosted · 5 tries",
+          "values": [
+            40.0,
+            40.0,
+            50.0,
+            40.0,
+            50.0,
+            30.0,
+            50.0,
+            20.0,
+            50.0
+          ]
+        },
+        {
+          "label": "Dialog-DCN-1 30B-A3B",
+          "setting": "Decision model · self-hosted · 5 tries",
+          "values": [
+            30.0,
+            44.00000000000001,
+            42.0,
+            32.0,
+            50.0,
+            40.0,
+            40.0,
+            26.0,
+            40.0
+          ]
+        },
+        {
+          "label": "Dialog-DCN-1 7B",
+          "setting": "Decision model · self-hosted · 5 tries",
+          "values": [
+            30.0,
+            10.0,
+            60.0,
+            30.0,
+            30.0,
+            30.0,
+            30.0,
+            50.0,
+            40.0
+          ]
+        },
+        {
+          "label": "Smaug-Decisions 4B",
+          "setting": "Decision model · self-hosted · 5 tries",
+          "values": [
+            30.0,
+            30.0,
+            40.0,
+            20.0,
+            30.0,
+            30.0,
+            50.0,
+            40.0,
+            40.0
+          ]
+        },
+        {
+          "label": "Decibel-30B-A3B",
+          "setting": "Decision model · self-hosted · 1 try",
+          "values": [
+            30.0,
+            40.0,
+            50.0,
+            0,
+            30.0,
+            30.0,
+            40.0,
+            40.0,
+            40.0
+          ]
+        },
+        {
+          "label": "Liquid d1.3",
+          "setting": "Decision model · hosted API · 5 tries",
+          "values": [
+            30.0,
+            40.0,
+            36.0,
+            20.0,
+            27.999999999999996,
+            40.0,
+            42.0,
+            20.0,
+            40.0
+          ]
+        },
+        {
+          "label": "Liquid d1-Omni-2B",
+          "setting": "Decision model · self-hosted · 5 tries",
+          "values": [
+            30.0,
+            20.0,
+            40.0,
+            10.0,
+            40.0,
+            20.0,
+            20.0,
+            40.0,
+            40.0
+          ]
+        },
+        {
+          "label": "Clef-Omni",
+          "setting": "Decision model · self-hosted · 5 tries",
+          "values": [
+            30.0,
+            30.0,
+            50.0,
+            20.0,
+            30.0,
+            10.0,
+            30.0,
+            30.0,
+            30.0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "audio-decisions-business",
+      "title": "Audio decision models · accuracy by business",
+      "source": "https://research.getbluejay.ai/benchmarks/deca/audio",
+      "retrieved": "2026-12-24",
+      "locator": "DECA v1, audio decision models, accuracy by business.",
+      "condition": "The same 90 audio questions span four simulated businesses. Each column covers one business.",
+      "note": "Bluejay computes overall accuracy across the nine decision types. The business results describe a separate breakdown.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "Healthcare front desk",
+          "definition": "Accuracy for audio decisions in healthcare front desk.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Retail support",
+          "definition": "Accuracy for audio decisions in retail support.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Banking",
+          "definition": "Accuracy for audio decisions in banking.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Insurance claims",
+          "definition": "Accuracy for audio decisions in insurance claims.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini Decision 2",
+          "setting": "Decision model · hosted API · 5 tries",
+          "values": [
+            63.63636363636364,
+            68.18181818181819,
+            69.56521739130434,
+            78.2608695652174
+          ],
+          "model": "gemini-decision-2"
+        },
+        {
+          "label": "Gemini Decision 1",
+          "setting": "Decision model · hosted API · 5 tries",
+          "values": [
+            45.45454545454546,
+            50.0,
+            60.86956521739131,
+            47.82608695652174
+          ],
+          "model": "gemini-decision-1"
+        },
+        {
+          "label": "Liquid d1.3-ultra",
+          "setting": "Decision model · hosted API · 5 tries",
+          "values": [
+            36.36363636363637,
+            50.0,
+            39.1304347826087,
+            47.82608695652174
+          ],
+          "model": "d1-3-ultra"
+        },
+        {
+          "label": "DuplexJev-27B",
+          "setting": "Decision model · self-hosted · 5 tries",
+          "values": [
+            36.36363636363637,
+            40.90909090909091,
+            43.47826086956522,
+            43.47826086956522
+          ]
+        },
+        {
+          "label": "Dialog-DCN-1 30B-A3B",
+          "setting": "Decision model · self-hosted · 5 tries",
+          "values": [
+            33.63636363636363,
+            29.090909090909093,
+            43.47826086956522,
+            46.08695652173913
+          ]
+        },
+        {
+          "label": "Dialog-DCN-1 7B",
+          "setting": "Decision model · self-hosted · 5 tries",
+          "values": [
+            27.27272727272727,
+            31.81818181818182,
+            30.434782608695652,
+            47.82608695652174
+          ]
+        },
+        {
+          "label": "Smaug-Decisions 4B",
+          "setting": "Decision model · self-hosted · 5 tries",
+          "values": [
+            40.90909090909091,
+            31.81818181818182,
+            30.434782608695652,
+            34.78260869565217
+          ]
+        },
+        {
+          "label": "Decibel-30B-A3B",
+          "setting": "Decision model · self-hosted · 1 try",
+          "values": [
+            36.36363636363637,
+            27.27272727272727,
+            34.78260869565217,
+            34.78260869565217
+          ]
+        },
+        {
+          "label": "Liquid d1.3",
+          "setting": "Decision model · hosted API · 5 tries",
+          "values": [
+            27.27272727272727,
+            35.45454545454545,
+            33.91304347826087,
+            34.78260869565217
+          ]
+        },
+        {
+          "label": "Liquid d1-Omni-2B",
+          "setting": "Decision model · self-hosted · 5 tries",
+          "values": [
+            27.27272727272727,
+            31.81818181818182,
+            21.73913043478261,
+            34.78260869565217
+          ]
+        },
+        {
+          "label": "Clef-Omni",
+          "setting": "Decision model · self-hosted · 5 tries",
+          "values": [
+            13.636363636363635,
+            36.36363636363637,
+            26.08695652173913,
+            39.1304347826087
+          ]
+        }
+      ]
+    },
+    {
+      "key": "audio-decisions-timing",
+      "title": "Audio decision models · latency and cost",
+      "source": "https://research.getbluejay.ai/benchmarks/deca/audio",
+      "retrieved": "2026-12-24",
+      "locator": "DECA v1, audio decision models, timing and cost measurements.",
+      "condition": "Bluejay times requests individually after warm-up. The timing sample can differ from the number of questions.",
+      "note": "Bluejay uses December 2026 API prices or the cost of rented hardware. These estimates describe the benchmark setup.",
+      "displayDecimals": 3,
+      "columns": [
+        {
+          "name": "Tries",
+          "definition": "Attempts per question.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Timed requests",
+          "definition": "Number of measurements in the latency sample.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Median latency",
+          "definition": "Median client time per decision after warm-up.",
+          "unit": "ms",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "P90 latency",
+          "definition": "90th percentile of client time per decision after warm-up.",
+          "unit": "ms",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "Failed requests",
+          "definition": "Share of requests that failed.",
+          "unit": "%",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "Cost per 1,000",
+          "definition": "Estimated US dollars per 1,000 decisions at the prices Bluejay used for this report.",
+          "unit": "USD",
+          "kind": "stat",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini Decision 2",
+          "setting": "Decision model · hosted API · 5 tries",
+          "values": [
+            5,
+            76,
+            271.80150899999944,
+            432.23839299999867,
+            0,
+            0.37023777777777783
+          ],
+          "model": "gemini-decision-2"
+        },
+        {
+          "label": "Gemini Decision 1",
+          "setting": "Decision model · hosted API · 5 tries",
+          "values": [
+            5,
+            76,
+            256.6818630000007,
+            326.1014220000007,
+            0,
+            0.3718155555555556
+          ],
+          "model": "gemini-decision-1"
+        },
+        {
+          "label": "Liquid d1.3-ultra",
+          "setting": "Decision model · hosted API · 5 tries",
+          "values": [
+            5,
+            76,
+            353.5665409999993,
+            436.7979720000008,
+            0,
+            0.1243088
+          ],
+          "model": "d1-3-ultra"
+        },
+        {
+          "label": "DuplexJev-27B",
+          "setting": "Decision model · self-hosted · 5 tries",
+          "values": [
+            5,
+            90,
+            136.1063619999925,
+            213.47219800000516,
+            0,
+            0.12670601116898153
+          ]
+        },
+        {
+          "label": "Dialog-DCN-1 30B-A3B",
+          "setting": "Decision model · self-hosted · 5 tries",
+          "values": [
+            5,
+            90,
+            89.46352999999618,
+            128.99660500000465,
+            0,
+            0.08302266510416703
+          ]
+        },
+        {
+          "label": "Dialog-DCN-1 7B",
+          "setting": "Decision model · self-hosted · 5 tries",
+          "values": [
+            5,
+            90,
+            131.83972199999872,
+            182.4793650000007,
+            0,
+            0.1324770026234563
+          ]
+        },
+        {
+          "label": "Smaug-Decisions 4B",
+          "setting": "Decision model · self-hosted · 5 tries",
+          "values": [
+            5,
+            90,
+            206.73807699999713,
+            237.42261800001071,
+            0,
+            0.30272933219521597
+          ]
+        },
+        {
+          "label": "Decibel-30B-A3B",
+          "setting": "Decision model · self-hosted · 1 try",
+          "values": [
+            1,
+            90,
+            1653.362174999998,
+            1753.410946999999,
+            0,
+            2.698931884683641
+          ]
+        },
+        {
+          "label": "Liquid d1.3",
+          "setting": "Decision model · hosted API · 5 tries",
+          "values": [
+            5,
+            76,
+            387.85333299999536,
+            466.0527230000042,
+            0,
+            0.059194666666666666
+          ]
+        },
+        {
+          "label": "Liquid d1-Omni-2B",
+          "setting": "Decision model · self-hosted · 5 tries",
+          "values": [
+            5,
+            90,
+            145.93887399999517,
+            162.2560369999988,
+            0,
+            0.04986992515432111
+          ]
+        },
+        {
+          "label": "Clef-Omni",
+          "setting": "Decision model · self-hosted · 5 tries",
+          "values": [
+            5,
+            90,
+            318.7927960000003,
+            337.87442100000044,
+            0,
+            0.521348052989969
+          ]
+        }
+      ]
+    },
+    {
+      "key": "audio-references-overall",
+      "title": "Audio references · accuracy and consistency",
+      "source": "https://research.getbluejay.ai/benchmarks/deca/audio",
+      "retrieved": "2026-12-24",
+      "locator": "DECA v1, audio references, overall accuracy and model comparisons.",
+      "condition": "Each configuration answers 90 audio questions, ten per type. Each type carries equal weight. Failed requests count as wrong.",
+      "note": "The 95% intervals use 2,000 bootstrap samples within decision types. A pair passes only when both answers are correct. Bluejay reports these configurations separately from the decision model ranking.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "Accuracy",
+          "definition": "Mean of the nine decision-type accuracies over all tries.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Lower bound",
+          "definition": "Lower endpoint of the 95% bootstrap interval for overall accuracy.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Upper bound",
+          "definition": "Upper endpoint of the 95% bootstrap interval for overall accuracy.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Words",
+          "definition": "Accuracy on 54 decisions that depend on the spoken words.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Sound",
+          "definition": "Accuracy on 36 decisions that depend on how the audio sounds.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Pairs",
+          "definition": "Share of the 18 audio contrast pairs with both answers correct.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Same answer",
+          "definition": "Percentage of questions with the same answer on every try. One try gives no repeatability measurement.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Speech-to-text, then GPT-6.1 Sol (low)",
+          "setting": "Reference · hosted API · 5 tries",
+          "values": [
+            79.55555555555554,
+            76.0,
+            83.11111111111111,
+            98.14814814814817,
+            51.66666666666667,
+            10.0,
+            92.22222222222224
+          ]
+        },
+        {
+          "label": "Speech-to-text, then Liquid d1.3-ultra",
+          "setting": "Reference · hosted API · 5 tries",
+          "values": [
+            54.44444444444444,
+            45.77777777777778,
+            62.88888888888889,
+            58.88888888888889,
+            47.77777777777777,
+            7.777777777777778,
+            95.55555555555556
+          ]
+        },
+        {
+          "label": "gpt-audio-1.5",
+          "setting": "Reference · hosted API · 5 tries",
+          "values": [
+            36.44444444444444,
+            29.333333333333332,
+            43.55555555555556,
+            31.85185185185185,
+            43.333333333333336,
+            8.88888888888889,
+            62.22222222222222
+          ]
+        }
+      ]
+    },
+    {
+      "key": "audio-references-types",
+      "title": "Audio references · accuracy by decision type",
+      "source": "https://research.getbluejay.ai/benchmarks/deca/audio",
+      "retrieved": "2026-12-24",
+      "locator": "DECA v1, audio references, accuracy by decision type.",
+      "condition": "Each configuration answers 90 audio questions, ten per type. Each type carries equal weight. Failed requests count as wrong.",
+      "note": "The response format and the chance of guessing correctly vary by decision type. Compare systems within each type.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "Routing",
+          "definition": "Percentage of correct decisions in the routing category.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Model routing",
+          "definition": "Percentage of correct decisions in the model routing category.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Escalation",
+          "definition": "Percentage of correct decisions in the escalation category.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Next action",
+          "definition": "Percentage of correct decisions in the next action category.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Policy",
+          "definition": "Percentage of correct decisions in the policy category.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Conversation state",
+          "definition": "Percentage of correct decisions in the conversation state category.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Triage",
+          "definition": "Percentage of correct decisions in the triage category.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Evaluation",
+          "definition": "Percentage of correct decisions in the evaluation category.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Call ending",
+          "definition": "Percentage of correct decisions in the call ending category.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Speech-to-text, then GPT-6.1 Sol (low)",
+          "setting": "Reference · hosted API · 5 tries",
+          "values": [
+            80.0,
+            80.0,
+            80.0,
+            84.00000000000001,
+            90.0,
+            82.0,
+            72.0,
+            67.99999999999999,
+            80.0
+          ]
+        },
+        {
+          "label": "Speech-to-text, then Liquid d1.3-ultra",
+          "setting": "Reference · hosted API · 5 tries",
+          "values": [
+            50.0,
+            60.0,
+            70.0,
+            60.0,
+            67.99999999999999,
+            54.0,
+            40.0,
+            38.0,
+            50.0
+          ]
+        },
+        {
+          "label": "gpt-audio-1.5",
+          "setting": "Reference · hosted API · 5 tries",
+          "values": [
+            24.0,
+            40.0,
+            44.00000000000001,
+            16.0,
+            30.0,
+            40.0,
+            58.0,
+            34.0,
+            42.0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "audio-references-business",
+      "title": "Audio references · accuracy by business",
+      "source": "https://research.getbluejay.ai/benchmarks/deca/audio",
+      "retrieved": "2026-12-24",
+      "locator": "DECA v1, audio references, accuracy by business.",
+      "condition": "The same 90 audio questions span four simulated businesses. Each column covers one business.",
+      "note": "Bluejay computes overall accuracy across the nine decision types. The business results describe a separate breakdown.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "Healthcare front desk",
+          "definition": "Accuracy for audio decisions in healthcare front desk.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Retail support",
+          "definition": "Accuracy for audio decisions in retail support.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Banking",
+          "definition": "Accuracy for audio decisions in banking.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Insurance claims",
+          "definition": "Accuracy for audio decisions in insurance claims.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Speech-to-text, then GPT-6.1 Sol (low)",
+          "setting": "Reference · hosted API · 5 tries",
+          "values": [
+            81.81818181818181,
+            77.27272727272727,
+            75.65217391304347,
+            83.4782608695652
+          ]
+        },
+        {
+          "label": "Speech-to-text, then Liquid d1.3-ultra",
+          "setting": "Reference · hosted API · 5 tries",
+          "values": [
+            50.0,
+            47.27272727272727,
+            61.73913043478261,
+            58.26086956521739
+          ]
+        },
+        {
+          "label": "gpt-audio-1.5",
+          "setting": "Reference · hosted API · 5 tries",
+          "values": [
+            47.27272727272727,
+            25.45454545454545,
+            40.0,
+            33.04347826086956
+          ]
+        }
+      ]
+    },
+    {
+      "key": "audio-references-timing",
+      "title": "Audio references · latency and request outcomes",
+      "source": "https://research.getbluejay.ai/benchmarks/deca/audio",
+      "retrieved": "2026-12-24",
+      "locator": "DECA v1, audio references, timing and cost measurements.",
+      "condition": "Bluejay times requests individually after warm-up. The timing sample can differ from the number of questions.",
+      "note": "Bluejay omits costs for the audio references.",
+      "displayDecimals": 3,
+      "columns": [
+        {
+          "name": "Tries",
+          "definition": "Attempts per question.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Timed requests",
+          "definition": "Number of measurements in the latency sample.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Median latency",
+          "definition": "Median client time per decision after warm-up.",
+          "unit": "ms",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "P90 latency",
+          "definition": "90th percentile of client time per decision after warm-up.",
+          "unit": "ms",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "Failed requests",
+          "definition": "Share of requests that failed.",
+          "unit": "%",
+          "kind": "stat",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Speech-to-text, then GPT-6.1 Sol (low)",
+          "setting": "Reference · hosted API · 5 tries",
+          "values": [
+            5,
+            76,
+            3118.3693959999914,
+            4525.462570999991,
+            0
+          ]
+        },
+        {
+          "label": "Speech-to-text, then Liquid d1.3-ultra",
+          "setting": "Reference · hosted API · 5 tries",
+          "values": [
+            5,
+            76,
+            1019.4828049999956,
+            1345.919666999997,
+            0
+          ]
+        },
+        {
+          "label": "gpt-audio-1.5",
+          "setting": "Reference · hosted API · 5 tries",
+          "values": [
+            5,
+            76,
+            1177.116728000001,
+            1765.4220530000089,
+            0
+          ]
+        }
+      ]
+    }
+  ],
   "greatest-good-benchmark": [
     {
       "key": "paper-s5-t2",
