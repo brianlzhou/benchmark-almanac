@@ -1,5 +1,104 @@
 [
   {
+    "id": "rsibench-harness",
+    "name": "RSIBench (harness improvement)",
+    "category": "ai-rnd-rsi",
+    "subcategory": "rnd-ml-engineering",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents revise their own coding harness over five rounds. The researchers test the revisions on 50 held-out tasks across four domains.",
+    "org": "Yuxuan Zhang et al.",
+    "released": "2026-12-24",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.41450"
+    },
+    "access": "unknown",
+    "note": "Agents select revisions on 50 training tasks. Lift measures the change from each starting harness in percentage points. Terminal, SWE and Science run in Harbor. Environment Learning runs in SForge.",
+    "metric": "Held-out RSI lift (percentage points)",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.41450v1",
+      "https://arxiv.org/html/2612.41450v1#A3.SS1"
+    ],
+    "added": "2026-12-25",
+    "harnessScope": "agent-harness"
+  },
+  {
+    "id": "3dgameagentbench",
+    "name": "3DGameAgentBench",
+    "category": "coding",
+    "subcategory": "coding-projects",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Coding agents build 65 browser games across 529 requests. The judges check each final game against the requirements that still apply.",
+    "org": "3DGameAgentBench Team",
+    "released": "2026-12-24",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.41291",
+      "site": "https://3dgameagentbench.github.io/",
+      "leaderboard": "https://3dgameagentbench.github.io/#leaderboard",
+      "repo": "https://github.com/suyoumo/3DGameAgentBench"
+    },
+    "access": "unknown",
+    "note": "The authors fit each group of tests separately. Table 5 lists MiMo CLI for MiMo V2.6 Pro. The project leaderboard lists Mimo Desktop for the same scores.",
+    "metric": "Overall Module Score",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.41291v1",
+      "https://3dgameagentbench.github.io/",
+      "https://3dgameagentbench.github.io/assets/data/leaderboard-1.0.json",
+      "https://github.com/suyoumo/3DGameAgentBench"
+    ],
+    "added": "2026-12-25",
+    "harnessScope": "agent-harness"
+  },
+  {
+    "id": "quickgamebench",
+    "name": "QuickGameBench",
+    "category": "games-long-horizon",
+    "subcategory": "games-video-games",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents play 20 browser games with a keyboard and mouse. The game clock keeps running while the agent chooses an action.",
+    "org": "Hui Kang Tong et al.",
+    "released": "2026-12-23",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.40075",
+      "site": "https://quickgamebench.com/",
+      "leaderboard": "https://quickgamebench.com/#leaderboard",
+      "repo": "https://github.com/gstar-2026-team-project/QuickGameBench",
+      "dataset": "https://hub.harborframework.com/datasets/gstar-2026-team-project/quick-game-bench"
+    },
+    "access": "public",
+    "note": "Each AI system plays each game three times. Harbor runs API and local trials. The authors use Exam Mode for ChatGPT’s Skydive feature and for the five people who each play every game once.",
+    "metric": "Mean normalized performance",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.40075v1",
+      "https://quickgamebench.com/",
+      "https://quickgamebench.com/leaderboard/rows.json",
+      "https://github.com/gstar-2026-team-project/QuickGameBench",
+      "https://hub.harborframework.com/datasets/gstar-2026-team-project/quick-game-bench",
+      "https://arxiv.org/html/2612.40075v1#S3.SS2",
+      "https://arxiv.org/html/2612.40075v1#S4",
+      "https://openai.com/index/meet-skydive/"
+    ],
+    "added": "2026-12-25",
+    "harnessScope": "agent-harness",
+    "envId": "harbor",
+    "gymScope": "built-on",
+    "productScope": "mixed"
+  },
+  {
     "id": "lexbench-web-search",
     "name": "LexBench Web Search",
     "org": "Lexmount",
