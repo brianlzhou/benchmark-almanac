@@ -1733155,6 +1733155,45 @@
       ]
     }
   ],
+  "levelbench-100-5-2": [
+    {
+      "key": "strict-close-example",
+      "title": "Level’s reported result for Claude Fable 5.2",
+      "source": "https://levelcfo.com/benchmarks/agentic-accounting/",
+      "locator": "Level, December 16, 2026. The overview and the version 5.2.0 dataset card report the same result.",
+      "retrieved": "2026-12-25",
+      "displayDecimals": 1,
+      "condition": "Level gave each model the same 105 unseen month-end closes without assistance. A pass required correct balances, no changes to unaffected accounts and no unsupported entries.",
+      "note": "This example cites one result from Level. The linked comparison covers all 15 models. Pass rates for whole closes and accuracy on individual checks measure different outcomes.",
+      "columns": [
+        {
+          "name": "Full-close pass rate",
+          "definition": "Share of the 105 closes that met all three requirements.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Closes passed",
+          "definition": "Number of closes that met all three requirements.",
+          "unit": "closes",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Unassisted",
+          "values": [
+            42.9,
+            45
+          ]
+        }
+      ]
+    }
+  ],
   "web-ui-bench": [
     {
       "key": "published-code-statistics",
