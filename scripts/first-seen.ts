@@ -1361,6 +1361,25 @@ function duelLabAdditions(prev: Snapshot, cur: Snapshot): Set<string> | undefine
   return additions;
 }
 
+// Axis Spatial expanded the same SAREval table from nine entries to seventeen.
+// Require the original configurations and all eight arrivals before dating the expansion.
+function sarevalExpansion(prev: Snapshot, cur: Snapshot, added: string[]) {
+  const id = 'sareval-axis-spatial', url = 'https://www.axisspatial.com/arena/evaluations/sareval';
+  if (cur.boards[id]?.url !== url || cur.boards[id].feed !== url || !sameSource(prev.boards[id], cur.boards[id]) ||
+      prev.perBoard.get(id) !== 9 || cur.perBoard.get(id) !== 17 || added.length !== 8) return false;
+  const key = (model: string, setting: string) => rowKey(id, model, setting, null);
+  const prior = [
+    ...['low', 'medium', 'high', 'xhigh'].map(level => key('gemini-4-hydrogen', level)),
+    ...['nemotron-3-nano-omni-30b-a3b', 'nemotron-3-5-super-vl', 'step-5-preview'].map(model => key(model, 'Reasoning')),
+    key('minimax-m3-1-flash', 'max'), key('inkling-2-small', 'high'),
+  ];
+  const arrivals = ['claude-opus-5-5', 'claude-sonnet-5-5', 'mistral-large-4', 'claude-haiku-5-5',
+    'gemini-4-neon', 'claude-opus-5-6', 'claude-sonnet-5-6'].map(model => key(model, 'high'));
+  arrivals.push(key('kimi-k3-1-pro', 'max'));
+  return prior.every(k => prev.entries.get(k) && cur.entries.get(k)) &&
+    arrivals.every(k => added.includes(k) && cur.entries.get(k));
+}
+
 // Procurement Lab added six models to a nine-model table in one release.
 // Require the same nine original keys and the six new keys on the same feed.
 function procurementExpansion(prev: Snapshot, cur: Snapshot, added: string[]) {
@@ -1482,6 +1501,7 @@ export function newPosts(prev: Snapshot, cur: Snapshot, known: Pick<Set<string>,
   for (const [b, ks] of byBoard) {
     const before = prev.perBoard.get(b) ?? 0;
     if (ks.length >= MASS && ks.length > before / 2 &&
+        !(b === 'sareval-axis-spatial' && sarevalExpansion(prev, cur, ks)) &&
         !(b === wildlife && wildlifeExpansion(prev, cur, ks)) &&
         !(b === 'procurement-bench-v1' && procurementExpansion(prev, cur, ks)) &&
         !revisedKagglePosts(prev, cur, b, ks) && !decemberRevision(prev, cur, b, ks)) mass.push(`${b} (${ks.length} of ${before})`);
