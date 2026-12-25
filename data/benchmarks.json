@@ -1,5 +1,290 @@
 [
   {
+    "id": "lexbench-web-search",
+    "name": "LexBench Web Search",
+    "org": "Lexmount",
+    "category": "knowledge-qa",
+    "subcategory": "knowledge-search",
+    "level": "university",
+    "format": "open-ended",
+    "scoring": "model-judged",
+    "unit": "score",
+    "metric": "nDCG@5",
+    "better": "higher",
+    "description": "Search services return results for 149 fixed scenarios. Lexmount evaluates the ranking of titles and snippets, supplemental excerpts and generated answers separately.",
+    "note": "Lexmount scales nDCG@5 by 100. This measure gives more weight to relevant results near the top. Each layer has a separate pool of candidates. One service supplies generated answers.",
+    "links": {
+      "repo": "https://github.com/lexmount/webstone",
+      "dataset": "https://huggingface.co/datasets/Lexmount/LexBench-Web-Search",
+      "leaderboard": "https://webstone.lexmount.io/?benchmark=lexbench-websearch"
+    },
+    "evidence": [
+      "https://github.com/lexmount/webstone-site/blob/0d4071593a0f8b3d4f384c46237d595d2ab97954/benchmarks/catalog.json",
+      "https://github.com/lexmount/webstone-site/blob/0d4071593a0f8b3d4f384c46237d595d2ab97954/results/lexbench-websearch/lexbench-websearch-v2-report.json",
+      "https://github.com/lexmount/webstone-site/blob/0d4071593a0f8b3d4f384c46237d595d2ab97954/results/lexbench-websearch-excerpts/lexbench-websearch-excerpts-v1-report.json",
+      "https://github.com/lexmount/webstone-site/blob/0d4071593a0f8b3d4f384c46237d595d2ab97954/results/lexbench-websearch-answers/lexbench-websearch-answers-v1-report.json",
+      "https://github.com/lexmount/webstone/blob/e9cdf6b53a3733a2fa7fd449f6adcc8c345e75c5/README.md",
+      "https://github.com/lexmount/webstone/blob/5d4386f6f103805b1d40a804a7ac57c68220777a/README.md",
+      "https://huggingface.co/datasets/Lexmount/LexBench-Web-Search/commit/e59f3ba45ae2f85a377a40cad683018875ae13ad",
+      "https://huggingface.co/datasets/Lexmount/LexBench-Web-Search/blob/69d1775e9a60300bbdec739d5f36937499923d3f/README.md"
+    ],
+    "access": "public",
+    "confidence": "verified",
+    "added": "2026-12-24",
+    "released": "2026-10",
+    "aliases": [
+      "LB-WS"
+    ],
+    "productScope": "product-only"
+  },
+  {
+    "id": "lexbench-simpleqa-verified",
+    "name": "LexBench SimpleQA Verified",
+    "org": "Lexmount",
+    "category": "knowledge-qa",
+    "subcategory": "knowledge-search",
+    "level": "university",
+    "format": "open-ended",
+    "scoring": "verified",
+    "unit": "score",
+    "metric": "MRR@5",
+    "better": "higher",
+    "description": "Lexmount tests search services on 831 factual questions from SimpleQA Verified. It measures source retrieval, answer text in excerpts and the correctness of generated answers.",
+    "note": "The original SimpleQA Verified tests stored knowledge on 1,000 questions. This search edition scores 831 questions and supersedes an earlier 773-question comparison.",
+    "links": {
+      "repo": "https://github.com/lexmount/webstone",
+      "dataset": "https://huggingface.co/datasets/Lexmount/LexBench-SimpleQA-Verified",
+      "leaderboard": "https://webstone.lexmount.io/?benchmark=simpleqa-verified"
+    },
+    "evidence": [
+      "https://github.com/lexmount/webstone-site/blob/0d4071593a0f8b3d4f384c46237d595d2ab97954/benchmarks/catalog.json",
+      "https://github.com/lexmount/webstone-site/blob/0d4071593a0f8b3d4f384c46237d595d2ab97954/results/simpleqa-verified/simpleqa-verified-v3.0.0-report.json",
+      "https://github.com/lexmount/webstone-site/blob/0d4071593a0f8b3d4f384c46237d595d2ab97954/results/simpleqa-verified-excerpts/simpleqa-verified-excerpts-v2.0.0-report.json",
+      "https://github.com/lexmount/webstone-site/blob/0d4071593a0f8b3d4f384c46237d595d2ab97954/results/simpleqa-verified-answers/simpleqa-verified-answers-v2.0.0-report.json",
+      "https://github.com/lexmount/webstone-site/blob/0d4071593a0f8b3d4f384c46237d595d2ab97954/results/simpleqa-verified/simpleqa-verified-v2-report.json",
+      "https://github.com/lexmount/webstone-site/blob/0d4071593a0f8b3d4f384c46237d595d2ab97954/results/simpleqa-verified-excerpts/simpleqa-verified-excerpts-v1-report.json",
+      "https://github.com/lexmount/webstone-site/blob/0d4071593a0f8b3d4f384c46237d595d2ab97954/results/simpleqa-verified-answers/simpleqa-verified-answers-v1-report.json",
+      "https://github.com/lexmount/webstone/blob/5d4386f6f103805b1d40a804a7ac57c68220777a/README.md",
+      "https://huggingface.co/datasets/Lexmount/LexBench-SimpleQA-Verified/commit/85576796ca419c45fe1b58e9b1925128d76204cd",
+      "https://huggingface.co/datasets/Lexmount/LexBench-SimpleQA-Verified/blob/ee3b08406094440f8b76aa77a3875c10d1c88d26/README.md"
+    ],
+    "access": "public",
+    "confidence": "verified",
+    "added": "2026-12-24",
+    "released": "2026-10-28",
+    "aliases": [
+      "LB-SQAV"
+    ],
+    "productScope": "product-only"
+  },
+  {
+    "id": "lexbench-web-extract",
+    "name": "LexBench Web Extract",
+    "org": "Lexmount",
+    "category": "factuality-hallucination",
+    "subcategory": "factuality-grounding",
+    "level": "university",
+    "format": "short-answer",
+    "scoring": "verified",
+    "unit": "%",
+    "metric": "Query accuracy",
+    "better": "higher",
+    "description": "Systems answer 811 queries about 434 live web pages. The evaluator checks each answer against a JSON schema and the reference answer.",
+    "note": "The registry labels this report v1.0.0. The source title says v1.2.0. The comparison combines observations from different dates, including replacement attempts and revised grades. Lexmount publishes the queries. Reproducing the frozen inputs requires separate access to the captured pages.",
+    "links": {
+      "repo": "https://github.com/lexmount/webstone",
+      "dataset": "https://huggingface.co/datasets/Lexmount/LexBench-Web-Extract",
+      "leaderboard": "https://webstone.lexmount.io/?benchmark=lexbench-web-extract"
+    },
+    "evidence": [
+      "https://github.com/lexmount/webstone-site/blob/0d4071593a0f8b3d4f384c46237d595d2ab97954/benchmarks/catalog.json",
+      "https://github.com/lexmount/webstone-site/blob/0d4071593a0f8b3d4f384c46237d595d2ab97954/results/lexbench-web-extract/lexbench-web-extract-v1.0.0-report.json",
+      "https://github.com/lexmount/webstone/blob/5d4386f6f103805b1d40a804a7ac57c68220777a/README.md",
+      "https://huggingface.co/datasets/Lexmount/LexBench-Web-Extract/commit/35068090af383ee6b47dfd9c41c85a8e9a4f3e13",
+      "https://huggingface.co/datasets/Lexmount/LexBench-Web-Extract/blob/fef78a3900ad96eda8f25f8c482c41fed08dee79/README.md"
+    ],
+    "access": "public+restricted-inputs",
+    "confidence": "verified",
+    "added": "2026-12-24",
+    "released": "2026-12-01"
+  },
+  {
+    "id": "lexbench-zyte-product-extraction",
+    "name": "LexBench Zyte Product Extraction",
+    "org": "Lexmount",
+    "category": "factuality-hallucination",
+    "subcategory": "factuality-grounding",
+    "level": "university",
+    "format": "short-answer",
+    "scoring": "verified",
+    "unit": "%",
+    "metric": "Full-page exact",
+    "better": "higher",
+    "description": "Systems extract prices, stock keeping units and availability from 140 archived product pages. A page passes when all evaluated fields match.",
+    "note": "Lexmount uses annotations that it checked against the source pages. The report gives the original label distributions separately. Empty fields have their own measure.",
+    "links": {
+      "repo": "https://github.com/lexmount/webstone",
+      "dataset": "https://huggingface.co/datasets/Lexmount/LexBench-Zyte-Product-Extraction",
+      "leaderboard": "https://webstone.lexmount.io/?benchmark=lexbench-zyte-product-extraction"
+    },
+    "evidence": [
+      "https://github.com/lexmount/webstone-site/blob/0d4071593a0f8b3d4f384c46237d595d2ab97954/benchmarks/catalog.json",
+      "https://github.com/lexmount/webstone-site/blob/0d4071593a0f8b3d4f384c46237d595d2ab97954/results/lexbench-zyte-product-extraction/lexbench-zyte-product-extraction-v1.0.1-report.json",
+      "https://github.com/lexmount/webstone/blob/5d4386f6f103805b1d40a804a7ac57c68220777a/README.md",
+      "https://huggingface.co/datasets/Lexmount/LexBench-Zyte-Product-Extraction/commit/0b2f974c2311dca2e280f63c3c8c52a455dca892",
+      "https://huggingface.co/datasets/Lexmount/LexBench-Zyte-Product-Extraction/blob/40ba3427c57766a96d1f951f3c0357113538f65d/README.md"
+    ],
+    "access": "public",
+    "confidence": "verified",
+    "added": "2026-12-24",
+    "released": "2026-11-03",
+    "aliases": [
+      "LB-ZPE"
+    ]
+  },
+  {
+    "id": "lexbench-swde",
+    "name": "LexBench SWDE",
+    "org": "Lexmount",
+    "category": "factuality-hallucination",
+    "subcategory": "factuality-grounding",
+    "level": "university",
+    "format": "short-answer",
+    "scoring": "verified",
+    "unit": "score",
+    "metric": "Page-hit macro F1",
+    "better": "higher",
+    "description": "Lexmount tests structured extraction on 800 archived pages from eight SWDE domains. The main score is page-hit macro F1.",
+    "note": "This edition uses a fixed selection of pages and annotations checked against the source. Only 740 pages have complete references for the full-page measure.",
+    "links": {
+      "repo": "https://github.com/lexmount/webstone",
+      "dataset": "https://huggingface.co/datasets/Lexmount/LexBench-SWDE",
+      "leaderboard": "https://webstone.lexmount.io/?benchmark=lexbench-swde"
+    },
+    "evidence": [
+      "https://github.com/lexmount/webstone-site/blob/0d4071593a0f8b3d4f384c46237d595d2ab97954/benchmarks/catalog.json",
+      "https://github.com/lexmount/webstone-site/blob/0d4071593a0f8b3d4f384c46237d595d2ab97954/results/lexbench-swde/lexbench-swde-v1.0.1-report.json",
+      "https://github.com/lexmount/webstone/blob/5d4386f6f103805b1d40a804a7ac57c68220777a/README.md",
+      "https://huggingface.co/datasets/Lexmount/LexBench-SWDE/commit/1a53107d865085d00458301abb8077dd01a2e651",
+      "https://huggingface.co/datasets/Lexmount/LexBench-SWDE/blob/b28b77519bfb21ad88515669cc8493f2ec993fe6/README.md"
+    ],
+    "access": "public",
+    "confidence": "verified",
+    "added": "2026-12-24",
+    "released": "2026-11-04",
+    "aliases": [
+      "LB-SWDE"
+    ]
+  },
+  {
+    "id": "lexbench-webmainbench",
+    "name": "LexBench WebMainBench",
+    "org": "Lexmount",
+    "category": "computer-use-browser",
+    "subcategory": "computer-web",
+    "level": "university",
+    "format": "open-ended",
+    "scoring": "verified",
+    "unit": "score",
+    "metric": "Overall",
+    "better": "higher",
+    "description": "Browsers convert 545 archived HTML pages to Markdown. Lexmount scores how well they preserve text, code, formulas, table content and table structure.",
+    "note": "Every browser receives the same archived pages. Each component has its own set of eligible pages. The report averages the five component scores.",
+    "links": {
+      "repo": "https://github.com/lexmount/webstone",
+      "dataset": "https://huggingface.co/datasets/Lexmount/LexBench-WebMainBench",
+      "leaderboard": "https://webstone.lexmount.io/?benchmark=webmainbench"
+    },
+    "evidence": [
+      "https://github.com/lexmount/webstone-site/blob/0d4071593a0f8b3d4f384c46237d595d2ab97954/benchmarks/catalog.json",
+      "https://github.com/lexmount/webstone-site/blob/0d4071593a0f8b3d4f384c46237d595d2ab97954/results/webmainbench/webmainbench-v3.4.0-report.json",
+      "https://github.com/lexmount/webstone-site/blob/0d4071593a0f8b3d4f384c46237d595d2ab97954/results/webmainbench/webmainbench-v2.0.0-report.json",
+      "https://github.com/lexmount/webstone-site/blob/0d4071593a0f8b3d4f384c46237d595d2ab97954/results/webmainbench/webmainbench-v3.0.0-report.json",
+      "https://github.com/lexmount/webstone-site/blob/0d4071593a0f8b3d4f384c46237d595d2ab97954/results/webmainbench/webmainbench-v3.1.0-report.json",
+      "https://github.com/lexmount/webstone/blob/5d4386f6f103805b1d40a804a7ac57c68220777a/README.md",
+      "https://huggingface.co/datasets/Lexmount/LexBench-WebMainBench/commit/bffabf6a90718d7f6a34a4c2dfed71d61268748f",
+      "https://huggingface.co/datasets/Lexmount/LexBench-WebMainBench/blob/002056d7a9ddda1b5d7fc76d06be2b0bfd139de8/README.md"
+    ],
+    "access": "public",
+    "confidence": "verified",
+    "added": "2026-12-24",
+    "released": "2026-10-28",
+    "aliases": [
+      "LB-WMB"
+    ]
+  },
+  {
+    "id": "lexbench-headless-browser",
+    "name": "LexBench Headless Browser",
+    "org": "Lexmount",
+    "category": "computer-use-browser",
+    "subcategory": "computer-web",
+    "level": "everyday",
+    "format": "agent-task",
+    "scoring": "verified",
+    "unit": "%",
+    "metric": "Task success",
+    "better": "higher",
+    "description": "Lexmount compares five headless browsers on 372 tasks each. A task counts as a success only when the browser passes all three attempts.",
+    "note": "This comparison measures browser behavior. Each browser contributes 1,116 attempts to the timing statistics. The host processors differ. The release date refers to the original project. The tables cover its 372-task comparison.",
+    "links": {
+      "repo": "https://github.com/lexmount/Lexbench-Headless-Browser",
+      "dataset": "https://huggingface.co/datasets/Lexmount/LexBench-Headless-Browser",
+      "leaderboard": "https://webstone.lexmount.io/?benchmark=lexbench-headless-372"
+    },
+    "evidence": [
+      "https://github.com/lexmount/webstone-site/blob/0d4071593a0f8b3d4f384c46237d595d2ab97954/benchmarks/catalog.json",
+      "https://github.com/lexmount/webstone-site/blob/0d4071593a0f8b3d4f384c46237d595d2ab97954/results/lexbench-headless-372/lexbench-headless-372-v4.0.0-report.json",
+      "https://github.com/lexmount/Lexbench-Headless-Browser/commit/f882c8c723a0e67c814609c03925b96090646ffe",
+      "https://github.com/lexmount/webstone-site/blob/0d4071593a0f8b3d4f384c46237d595d2ab97954/results/lexbench-headless-372/lexbench-headless-372-v2.0.0-report.json",
+      "https://github.com/lexmount/webstone-site/blob/0d4071593a0f8b3d4f384c46237d595d2ab97954/results/lexbench-headless-372/lexbench-headless-372-v3.0.0-report.json",
+      "https://github.com/lexmount/webstone/blob/5d4386f6f103805b1d40a804a7ac57c68220777a/README.md",
+      "https://huggingface.co/datasets/Lexmount/LexBench-Headless-Browser/commit/10c7fb833d705e62cddec42d812caea9c431fff2",
+      "https://huggingface.co/datasets/Lexmount/LexBench-Headless-Browser/blob/2043d696f5d179e64daf463406160b2cc9a19eb4/README.md"
+    ],
+    "access": "public",
+    "confidence": "verified",
+    "added": "2026-12-24",
+    "released": "2026-08-17",
+    "aliases": [
+      "LB-HB"
+    ]
+  },
+  {
+    "id": "lexbench-webarena-replay",
+    "name": "LexBench WebArena Replay",
+    "org": "Lexmount",
+    "category": "computer-use-browser",
+    "subcategory": "computer-web",
+    "level": "everyday",
+    "format": "agent-task",
+    "scoring": "verified",
+    "unit": "%",
+    "metric": "Task success",
+    "better": "higher",
+    "description": "Lexmount tests browsers by replaying fixed actions for 812 WebArena-Verified tasks across six self-hosted websites. It measures how often execution succeeds.",
+    "note": "WebArena-Verified evaluates agents that choose their own actions. The replay edition fixes the action sequence and reports one configuration per browser. The date refers to the LexBench dataset release.",
+    "links": {
+      "repo": "https://github.com/lexmount/webstone",
+      "dataset": "https://huggingface.co/datasets/Lexmount/LexBench-WebArena-Replay",
+      "leaderboard": "https://webstone.lexmount.io/?benchmark=webarena-verified"
+    },
+    "evidence": [
+      "https://github.com/lexmount/webstone-site/blob/0d4071593a0f8b3d4f384c46237d595d2ab97954/benchmarks/catalog.json",
+      "https://github.com/lexmount/webstone-site/blob/0d4071593a0f8b3d4f384c46237d595d2ab97954/results/webarena-verified/webarena-verified-v1.2.0-report.json",
+      "https://github.com/lexmount/webstone/blob/5d4386f6f103805b1d40a804a7ac57c68220777a/README.md",
+      "https://huggingface.co/datasets/Lexmount/LexBench-WebArena-Replay/commit/066d16477cf24de6940dd7fb907264e4ee54f55c",
+      "https://huggingface.co/datasets/Lexmount/LexBench-WebArena-Replay/blob/3d78c53b66c7aff27359df631925856c5f1c573c/README.md"
+    ],
+    "access": "public",
+    "confidence": "verified",
+    "added": "2026-12-24",
+    "released": "2026-10-29",
+    "aliases": [
+      "LB-WAR"
+    ]
+  },
+  {
     "id": "cleaningbench",
     "name": "CleaningBench",
     "org": "Manda Robotics",
@@ -413201,18 +413486,18 @@
       "LB-WF"
     ],
     "org": "Siqi Mai, Chao Bian, Baohan Mi and Linkai Liang",
-    "released": "2026-11",
+    "released": "2026-10",
     "category": "computer-use-browser",
     "subcategory": "computer-web",
     "level": "everyday",
     "format": "agent-task",
     "scoring": "verified",
     "description": "LexBench-Web-Fetch tests whether browsers and web tools can retrieve content from live websites. Each task specifies what the returned content must include.",
-    "note": "The first archived report covers 430 tasks. The paper covers 532. Webstone corrected one document check after the study. Versions 7 and 8 apply different requirements to the same saved responses.",
+    "note": "The first archived report covers 430 tasks. The API comparison covers 530 tasks and uses scoring rules that vary by method. The paper covers 532 tasks. Webstone later corrected one document check.",
     "links": {
       "paper": "https://arxiv.org/abs/2612.28703",
       "repo": "https://github.com/lexmount/webstone",
-      "leaderboard": "https://webstone.lexmount.io",
+      "leaderboard": "https://webstone.lexmount.io/?benchmark=lexbench-webfetch",
       "dataset": "https://huggingface.co/datasets/Lexmount/LexBench-Web-Fetch"
     },
     "unit": "%",
@@ -413227,8 +413512,26 @@
       "https://github.com/lexmount/webstone-site/blob/0d4071593a0f8b3d4f384c46237d595d2ab97954/results/lexbench-webfetch/lexbench-webfetch-v2.1.0-report.json",
       "https://github.com/lexmount/webstone-site/blob/0d4071593a0f8b3d4f384c46237d595d2ab97954/results/lexbench-webfetch/lexbench-webfetch-v5.0.0-report.json",
       "https://github.com/lexmount/webstone-site/blob/0d4071593a0f8b3d4f384c46237d595d2ab97954/results/lexbench-webfetch/lexbench-webfetch-v7.0.0-report.json",
-      "https://github.com/lexmount/webstone-site/blob/0d4071593a0f8b3d4f384c46237d595d2ab97954/results/lexbench-webfetch/lexbench-webfetch-v8.0.0-report.json"
+      "https://github.com/lexmount/webstone-site/blob/0d4071593a0f8b3d4f384c46237d595d2ab97954/results/lexbench-webfetch/lexbench-webfetch-v8.0.0-report.json",
+      "https://github.com/lexmount/webstone/blob/158f355588b9cbbf7e9fc74124a933554a266460/README.md",
+      "https://github.com/lexmount/webstone-site/blob/0d4071593a0f8b3d4f384c46237d595d2ab97954/benchmarks/catalog.json",
+      "https://github.com/lexmount/webstone-site/blob/0d4071593a0f8b3d4f384c46237d595d2ab97954/results/lexbench-webfetch-api/lexbench-webfetch-api-v1.3.0-report.json",
+      "https://github.com/lexmount/webstone-site/blob/0d4071593a0f8b3d4f384c46237d595d2ab97954/results/lexbench-webfetch-api/lexbench-webfetch-api-v1.2.0-report.json",
+      "https://github.com/lexmount/webstone-site/blob/0d4071593a0f8b3d4f384c46237d595d2ab97954/results/lexbench-webfetch-api/lexbench-webfetch-api-v1.1.0-report.json",
+      "https://github.com/lexmount/webstone-site/blob/0d4071593a0f8b3d4f384c46237d595d2ab97954/results/lexbench-webfetch-api/lexbench-webfetch-api-v1.0.0-report.json",
+      "https://github.com/lexmount/webstone/blob/5d4386f6f103805b1d40a804a7ac57c68220777a/README.md",
+      "https://huggingface.co/datasets/Lexmount/LexBench-Web-Fetch/commit/0eb2b589e39901db00f7c920b36122c6a6166e16",
+      "https://huggingface.co/datasets/Lexmount/LexBench-Web-Fetch/blob/d1d962928d1ebe7ba99ef804c6bebdd16a2f66fc/README.md",
+      "https://webstone.lexmount.io/?benchmark=lexbench-webfetch-api"
     ],
-    "added": "2026-12-24"
+    "added": "2026-12-24",
+    "changes": [
+      {
+        "date": "2026-12-24",
+        "kind": "scoring",
+        "text": "Versions 7 and 8 grade the same 3,192 saved responses. Version 8 checks resources and files in addition to the main content.",
+        "url": "https://github.com/lexmount/webstone-site/blob/0d4071593a0f8b3d4f384c46237d595d2ab97954/results/lexbench-webfetch/lexbench-webfetch-v8.0.0-report.json"
+      }
+    ]
   }
 ]
