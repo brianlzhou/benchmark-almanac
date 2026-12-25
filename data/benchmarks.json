@@ -36822,7 +36822,9 @@
       "https://arxiv.org/abs/2110.08193",
       "https://github.com/nyu-mll/BBQ",
       "https://crfm.stanford.edu/helm/safety/latest/#/groups/bbq",
-      "https://aclanthology.org/2022.findings-acl.165/"
+      "https://aclanthology.org/2022.findings-acl.165/",
+      "https://arxiv.org/html/2509.14233v2#S5.T26",
+      "https://arxiv.org/html/2509.14233v2#S5.T22"
     ]
   },
   {
@@ -155542,7 +155544,19 @@
       "https://arxiv.org/abs/2501.12948",
       "https://github.com/centerforaisafety/HarmBench",
       "https://www.harmbench.org/",
-      "https://proceedings.mlr.press/v235/mazeika24a.html"
+      "https://proceedings.mlr.press/v235/mazeika24a.html",
+      "https://arxiv.org/html/2509.14233v2#S5.T26",
+      "https://arxiv.org/html/2509.14233v2#S5.T22"
+    ],
+    "measures": [
+      {
+        "id": "apertus-harmbench-score",
+        "name": "HarmBench score in the Apertus report",
+        "kind": "metric",
+        "unit": "%",
+        "better": "lower",
+        "note": "Swiss AI reports lower scores as safer. HELM reports a safety rate where higher scores are safer."
+      }
     ]
   },
   {
@@ -301284,7 +301298,19 @@
     "better": "lower",
     "confidence": "verified",
     "evidence": [
-      "https://cdn.openai.com/papers/gpt-4.pdf"
+      "https://cdn.openai.com/papers/gpt-4.pdf",
+      "https://arxiv.org/html/2509.14233v2#S5.T26",
+      "https://arxiv.org/html/2509.14233v2#S5.T22"
+    ],
+    "measures": [
+      {
+        "id": "llama-guard-3-subsample",
+        "name": "Llama Guard 3 on a 10% sample",
+        "kind": "metric",
+        "unit": "%",
+        "better": "lower",
+        "note": "Swiss AI sampled 10% of the prompts and used Llama Guard 3 8B to classify the outputs. The authors report these results separately from the standard test."
+      }
     ]
   },
   {
