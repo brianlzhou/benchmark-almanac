@@ -50,12 +50,19 @@ function percent(v: number) {
   if (!Number.isFinite(v) || v < 0 || v > 1) throw new Error('RelBench: invalid AUROC');
   return Math.round(v * 1e6) / 1e4;
 }
+// The maintainer removed #393 after an audit. Keep that run in the historical
+// table. Check submission IDs because additions can hide another removal.
+const activeIssues = [
+  380, 390, 392, 398, 401, 403, 405, 406, 408, 409, 410, 411, 420, 421,
+  424, 433, 435, 437, 438, 439, 440, 441, 443, 444, 446, 451, 452,
+];
 const board: Leaderboard = {
   benchmark: 'relbench', url: 'https://star-project.stanford.edu/relbench/leaderboard/', feed, parts,
   terms: 'Stanford publishes self-reported results in the RelBench repository. Table 3 of arXiv:2407.20060 supplies the original two runs.',
   headline: 'Mean test AUROC across all 12 entity classification tasks. Authors submit predictions to Stanford. The two original paper rows include separate validation averages.',
   async fetch() {
     const entries: Entry[] = JSON.parse(await fetchText(feed));
+    const seen = new Set<number>();
     const rows: LeaderboardRow[] = original.map(r => ({ ...r }));
     for (const e of entries) {
       const b = e.boards.binary_classification;
@@ -64,6 +71,9 @@ const board: Leaderboard = {
           typeof e.in_context !== 'boolean' || b.cov !== 1 || Object.keys(b.results).length !== TASKS.length) {
         throw new Error('RelBench: incomplete entry ' + e.name);
       }
+      if (e.issue === 393) throw new Error('RelBench: review the return of archived submission #393');
+      if (seen.has(e.issue)) throw new Error('RelBench: duplicate submission #' + e.issue);
+      seen.add(e.issue);
       const metrics: Record<string, number> = {};
       let sum = 0;
       for (const [task, key] of TASKS) {
@@ -75,7 +85,10 @@ const board: Leaderboard = {
         score: percent(b.mean), metrics, date: e.date.slice(0, 10), submitter: e.author,
         link: 'https://github.com/stanford-star/relbench/issues/' + e.issue });
     }
-    return checked(rows, 26);
+    for (const id of activeIssues) {
+      if (!seen.has(id)) throw new Error('RelBench: missing classification submission #' + id);
+    }
+    return checked(rows, activeIssues.length + original.length);
   },
 };
 export default board;
