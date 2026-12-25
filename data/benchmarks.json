@@ -177613,6 +177613,53 @@
     "added": "2026-11-01"
   },
   {
+    "id": "inworld-vibe",
+    "name": "Inworld VIBE",
+    "aliases": [
+      "Voice Isolation Benchmark and Evals"
+    ],
+    "version": "v0",
+    "description": "Systems isolate a voice in noisy audio. One test measures noise removal and voice preservation. Another measures how well systems remove room reverberation.",
+    "org": "Inworld",
+    "released": "2026-11-18",
+    "links": {
+      "site": "https://inworld.ai/blog/introducing-voice-isolator",
+      "repo": "https://github.com/inworld-ai/voice-isolator",
+      "leaderboard": "https://github.com/inworld-ai/voice-isolator/blob/main/bench/README.md"
+    },
+    "access": "private",
+    "note": "Inworld runs both tests on 5,502 private items across 77 conditions. It used these scores to choose its own checkpoints. It tested the other systems as released. Both scores range from 0 to 1. Inworld counts gaps under 0.03 as ties.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Full-band denoising score",
+    "confidence": "verified",
+    "evidence": [
+      "https://inworld.ai/blog/introducing-voice-isolator",
+      "https://github.com/inworld-ai/voice-isolator/blob/cf61bfb874c7d1dfdda11b4a5b1ea1a67fc84a45/bench/README.md",
+      "https://github.com/inworld-ai/voice-isolator/blob/cf61bfb874c7d1dfdda11b4a5b1ea1a67fc84a45/src/inworld/voice_isolation/registry.py#L19-L123",
+      "https://github.com/inworld-ai/voice-isolator/releases/tag/v1.5.0",
+      "https://huggingface.co/inworld/voice-isolator",
+      "https://huggingface.co/inworld/voice-isolator-v1.5",
+      "https://raw.githubusercontent.com/inworld-ai/voice-isolator/cf61bfb874c7d1dfdda11b4a5b1ea1a67fc84a45/docs/assets/board-light.svg",
+      "https://raw.githubusercontent.com/inworld-ai/voice-isolator/cf61bfb874c7d1dfdda11b4a5b1ea1a67fc84a45/docs/assets/board-restoration-light.svg"
+    ],
+    "added": "2026-12-25",
+    "category": "audio-video",
+    "subcategory": "audio-speech",
+    "format": "prediction",
+    "scoring": "verified",
+    "measures": [
+      {
+        "id": "restoration",
+        "name": "Full-band restoration score",
+        "kind": "metric",
+        "unit": "score",
+        "better": "higher",
+        "note": "Recovery of the dry voice from speech recorded in a reverberant room."
+      }
+    ]
+  },
+  {
     "id": "ioi-2025",
     "name": "IOI 2025",
     "aliases": [

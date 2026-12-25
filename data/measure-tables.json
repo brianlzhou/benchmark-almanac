@@ -16269,6 +16269,140 @@
       ]
     }
   ],
+  "inworld-vibe": [
+    {
+      "key": "v0-full-band-denoising",
+      "title": "Inworld VIBE v0 full-band denoising",
+      "source": "https://raw.githubusercontent.com/inworld-ai/voice-isolator/cf61bfb874c7d1dfdda11b4a5b1ea1a67fc84a45/docs/assets/board-light.svg",
+      "retrieved": "2026-12-25",
+      "locator": "Full-band denoising chart, all seven systems on the December 22 release.",
+      "condition": "The denoising score averages three measures. They test noise removal, voice preservation and sound quality on full-band audio.",
+      "note": "Inworld counts differences under 0.03 as ties. An asterisk marks a streaming system. Both boards use the same test set.",
+      "displayDecimals": 3,
+      "columns": [
+        {
+          "name": "Denoising score",
+          "definition": "Published denoising score, averaged over the Removes, Keeps and Sounds parts.",
+          "unit": "0–1",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Inworld Voice Isolator v1.5",
+          "values": [
+            0.774
+          ],
+          "model": "inworld-voice-isolator-v1-5"
+        },
+        {
+          "label": "Inworld Voice Isolator v1",
+          "values": [
+            0.768
+          ],
+          "model": "inworld-voice-isolator-v1"
+        },
+        {
+          "label": "Inworld Voice Isolator v1 realtime*",
+          "setting": "streaming",
+          "values": [
+            0.718
+          ],
+          "model": "inworld-voice-isolator-v1-realtime"
+        },
+        {
+          "label": "ClearerVoice MossFormer2_SE_48K",
+          "values": [
+            0.695
+          ]
+        },
+        {
+          "label": "resemble-enhance",
+          "values": [
+            0.646
+          ]
+        },
+        {
+          "label": "FastEnhancer-L 48k*",
+          "setting": "streaming",
+          "values": [
+            0.589
+          ]
+        },
+        {
+          "label": "DeepFilterNet3*",
+          "setting": "streaming",
+          "values": [
+            0.51
+          ]
+        }
+      ]
+    },
+    {
+      "key": "v0-full-band-restoration",
+      "title": "Inworld VIBE v0 full-band restoration",
+      "source": "https://raw.githubusercontent.com/inworld-ai/voice-isolator/cf61bfb874c7d1dfdda11b4a5b1ea1a67fc84a45/docs/assets/board-restoration-light.svg",
+      "retrieved": "2026-12-25",
+      "locator": "Full-band restoration chart, all seven systems on the December 22 release.",
+      "condition": "The restoration score measures how closely a system recovers the original dry voice from a recording with room reverberation.",
+      "note": "Inworld counts differences under 0.03 as ties. An asterisk marks a streaming system. Both boards use the same test set.",
+      "displayDecimals": 3,
+      "columns": [
+        {
+          "name": "Restoration score",
+          "definition": "Published restoration score for the Restores part, which is the room axis.",
+          "unit": "0–1",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "NVIDIA NemotronLabs RE-USE-laughter",
+          "values": [
+            0.938
+          ]
+        },
+        {
+          "label": "NVIDIA NemotronLabs RE-USE",
+          "values": [
+            0.937
+          ]
+        },
+        {
+          "label": "UniPASE",
+          "values": [
+            0.872
+          ]
+        },
+        {
+          "label": "GAP-URGENet",
+          "values": [
+            0.592
+          ]
+        },
+        {
+          "label": "URGENT 2026 FlowSE baseline",
+          "values": [
+            0.431
+          ]
+        },
+        {
+          "label": "URGENT 2026 BSRNN baseline",
+          "values": [
+            0.299
+          ]
+        },
+        {
+          "label": "Smule Renaissance Small",
+          "values": [
+            0.204
+          ]
+        }
+      ]
+    }
+  ],
   "speechdecisionbench": [
     {
       "key": "full",
