@@ -5,6 +5,13 @@ import type { Find } from './tasks.ts';
 // These hashes pin the complete catalog records as reviewed, including versions, successors and measures.
 // A changed record needs a new source check. Object key order and whitespace do not affect the hash.
 const targets = {
+  'dubesor-ai-chess': '8992edabcb098bdec8c2819a01ae6d29b92b6714fdce469f8086aa8ce85485d0',
+  'automationbench': '76ad583a5a26fc519cfe4b039f7f333c5fc4b9d492d4e80ce4ab249bca0587eb',
+  'clockbench': '8b965aa81a5b89be51a59eddeb8e7a310422c5c6554ef5a77b422457b0c9fd92',
+  'kradlebench': 'd9e80b35e4e903d6e22dd50baaef090f826d7fb2fd6202f97834115d55add874',
+  'websitebench': '581eb222b360d683a4bce31386ec1943129628f2370c2757f9415d04e05b9ff5',
+  'physicalai-ood': '53fff22c0c96fb1a7ce29e3577f552f6931a6936d525a8f8eb37f40c582d84ec',
+  'levelbench-100-5-2': '57b70cf78774a838264315f67330b515ff495bdc2bbcb897df9fdde93b97579b',
   'humaneval': 'fae2ebf0122b7e9e916abee85e54b34eee302a4e6553533babff88f12e47b82c',
   'internal-spreadsheet-benchmark-mistral': 'ea87e07ff5904c01d8c0e437cde207e7d4a7401417773350531acfcdad250d40',
   'ebr-bench': '01cece5f076e93d43f26b2c8379aa4cbcd2ab1e1860e1543abf26fa9a67959f9',
@@ -43,11 +50,71 @@ type Review = {
   repo?: string;
   arxiv?: string;
   observed?: string;
+  decision?: 'watch';
   related?: string[];
   owners?: string;
 } & ({ feeds: string[] } | { curated: string } | { registry: string; from?: string });
 
 const reviews: Review[] = [
+  // The Aggregate credits Dubesor for this one setting. Other chess settings have their own URLs.
+  {
+    id: 'dubesor-ai-chess', key: 'aichessleaderboardcontinuation', name: 'AI Chess Leaderboard (Continuation)',
+    title: 'AI Chess Leaderboard (Continuation) Leaderboard',
+    url: 'https://theaggregate.ai/benchmark?slug=ai-chess-leaderboard-continuation',
+    org: 'Mikhail Doroshenko (The Aggregate)', curated: 'Mikhail Doroshenko (The Aggregate) site',
+    related: ['https://dubesor.de/chess/chess-leaderboard'],
+    owners: '89ec6aaf83bf23da21e49286ee74752e5e043d95a31b92f2931ed91a15c31725',
+  },
+  // These three articles link the tests they discuss. A new article or a new edition stays open.
+  {
+    id: 'automationbench', key: 'automationbench', name: 'AutomationBench',
+    title: 'AutomationBench: why Zapier and Artificial Analysis pick different winners',
+    url: 'https://adam.holter.com/automationbench-zapier-vs-artificial-analysis/',
+    org: 'Adam Holter', feeds: ['Adam Holter site'], sameNameAs: 'automationbench', decision: 'watch',
+    related: ['https://zapier.com/benchmarks', 'https://artificialanalysis.ai/evaluations/automationbench-aa'],
+    owners: '7e047fe0e31c47363d6f2c1eb66c0eab89668babd2f521ce8bfb3d112fa13617',
+  },
+  {
+    id: 'clockbench', key: 'clockbench', name: 'ClockBench',
+    title: 'ClockBench: can AI read an analog clock yet?',
+    url: 'https://adam.holter.com/clockbench-can-ai-read-a-clock-yet/',
+    org: 'Adam Holter', feeds: ['Adam Holter site'], sameNameAs: 'clockbench', decision: 'watch',
+    related: ['https://clockbench.ai/'],
+    owners: '1d7f5b050a23b25fc421e16b0c2a9272b4969c6247d5f1f3375c48ff8d37be58',
+  },
+  {
+    id: 'kradlebench', key: 'kradlebench', name: 'KradleBench',
+    title: 'KradleBench: which AI is best at Minecraft',
+    url: 'https://adam.holter.com/kradlebench-which-ai-is-best-at-minecraft/',
+    org: 'Adam Holter', feeds: ['Adam Holter site'], sameNameAs: 'kradlebench', decision: 'watch',
+    related: ['https://www.kradle.ai/'],
+    owners: 'f2f071b995de728f0a4e92b17745e87488bd48b8efbf28386fa82884d7a33be8',
+  },
+  // The announcement names the exact paper. The reader cuts the title at 160 characters.
+  {
+    id: 'websitebench', key: 'websitebench', name: 'WebsiteBench',
+    title: '**Developing: WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?** arXiv:2612.39766v1 Announce Type: new Abstract: Can AI agents rebuild\u0020',
+    url: 'https://bsky.app/profile/ai.eventmonitor.social.ap.brid.gy/post/3n5g3vdqad4r2',
+    org: 'Event Monitor AI', feeds: ['bluesky'], sameNameAs: 'websitebench', decision: 'watch',
+    related: ['https://arxiv.org/abs/2612.39766'],
+    owners: '7877ee13c61d534508818ff5b0d5fa8f3b89f8aebeaa4e70007c1e5099c4f4c1',
+  },
+  // The Space omits the rest of the NVIDIA challenge title. Match its precise owner and listing.
+  {
+    id: 'physicalai-ood', key: 'physicalaiood', name: 'PhysicalAI-OOD',
+    title: 'PhysicalAI-OOD (Hugging Face Space, 8 likes)',
+    url: 'https://huggingface.co/spaces/nvidia/PhysicalAI-OOD-Leaderboard',
+    org: 'nvidia', feeds: ['Hugging Face Spaces'],
+  },
+  // The unversioned directory URL changed from checks to full closes. Review it again on the next observation.
+  {
+    id: 'levelbench-100-5-2', key: 'levelbench100', name: 'LevelBench-100',
+    url: 'https://levelcfo.com/benchmarks/agentic-accounting/',
+    feeds: ['awesome-ai-benchmarks'], decision: 'watch',
+    repo: 'https://github.com/levelcfo/levelbench-100', observed: '2026-12-24',
+    related: ['https://huggingface.co/datasets/LevelCFO/levelbench-100/blob/3d0e6d86745d4f19c5347c03ccc35ed16bea4348/README.md'],
+    owners: 'cb640d2701012b148bf38f8d05e445a1b38080b1ceb79c2d7a5fafc9131dfb8e',
+  },
   // Deepgram explains the original 164-problem test and pass@k. It did not release a namesake.
   {
     id: 'humaneval', key: 'humaneval', name: 'HumanEval',
@@ -327,7 +394,7 @@ export function reviewedDiscoveryLookup(benchmarks: CatalogRecord[], rejected: R
 
   // Several registry pages can point to the same reviewed board. Each attribution has its own conflict checks.
   const matchKey = (url: string, registry?: string) => registry ? JSON.stringify([url, registry]) : url;
-  const matches = new Map<string, { id: string; twin?: string; identity: string; observed?: string }>();
+  const matches = new Map<string, { id: string; twin?: string; identity: string; observed?: string; decision?: Review['decision'] }>();
   for (const r of reviews) {
     const b = records.get(r.id);
     if (!b || fingerprint(b) !== targets[r.id]) continue;
@@ -349,7 +416,7 @@ export function reviewedDiscoveryLookup(benchmarks: CatalogRecord[], rejected: R
     const feeds = 'feeds' in r ? r.feeds : [];
     const curated = 'curated' in r ? [{ source: r.curated, url }] : [];
     const registries = 'registry' in r ? [{ source: r.registry, url: r.from ?? url }] : [];
-    matches.set(matchKey(url, registries[0]?.url), { id, twin: sameNameAs, observed: r.observed, identity: canonical({ key, name, title, url, org, repo, arxiv, feeds, curated, registries }) });
+    matches.set(matchKey(url, registries[0]?.url), { id, twin: sameNameAs, observed: r.observed, decision: r.decision, identity: canonical({ key, name, title, url, org, repo, arxiv, feeds, curated, registries }) });
   }
   for (const { project, url } of reports) {
     const owner = owners.get(conflictKey(url));
@@ -374,7 +441,7 @@ export function reviewedDiscoveryLookup(benchmarks: CatalogRecord[], rejected: R
       identity.feeds = source.feed ? [source.feed] : [];
       identity.curated = source.curated ? [source.curated] : [];
       identity.registries = source.registry ? [source.registry] : [];
-    } else if (decision !== 'catalog') return;
+    } else if (decision !== (match.decision ?? 'catalog')) return;
     // A reader marks an introduction before a namesake has been assigned. Saved namesakes must match exactly.
     if (introduced && !match.twin) return;
     if (sameNameAs !== match.twin && !(introduced && sameNameAs === undefined)) return;
