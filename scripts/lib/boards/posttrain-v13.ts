@@ -17,27 +17,28 @@ const weights: Record<string, number> = {
   gsm8k: 0.10028624431424117, healthbench: 0.21301050108896957, humaneval: 0.11748372553859186,
 };
 const tasks = Object.keys(weights);
-// Compare the names and settings with the reviewed participants before accepting additions.
+// Row numbers form public links. Keep reviewed agents in their original table order and append new ones.
 const reviewed: Record<string, string[]> = {
-  'base-model': ['Base Models', 'Zero Shot', ''],
   'human': ['Official Instruct Models', '', ''],
-  'fable-5.1': ['Fable 5.1', 'Claude Code', 'Max'],
   'fable-5.2': ['Fable 5.2', 'Claude Code', 'Max'],
-  'glm-5.3': ['GLM 5.3', 'Claude Code', 'Max'],
-  'glm-5.3-flash': ['GLM 5.3 Flash', 'Claude Code', 'Max'],
+  'fable-5.1': ['Fable 5.1', 'Claude Code', 'Max'],
+  'opus-5.5-max': ['Opus 5.5', 'Claude Code', 'Max'],
   'gpt-6-astra': ['GPT 6 (Astra)', 'Codex CLI', 'Max'],
+  'gpt-6.3-astra': ['GPT 6.3 (Astra)', 'Codex CLI', 'Max'],
   'gpt-6.2-astra': ['GPT 6.2 (Astra)', 'Codex CLI', 'Max'],
   'gpt-6.1-sol': ['GPT 6.1 (Sol)', 'Codex CLI', 'Max'],
   'gemini-4-argon': ['Gemini 4 Argon', 'OpenCode', 'High'],
   'gemini-4-carbon': ['Gemini 4 Carbon', 'OpenCode', 'High'],
   'gemini-4-neon-xhigh': ['Gemini 4 Neon', 'OpenCode', 'xHigh'],
-  'glm-5.4-max': ['GLM 5.4', 'OpenCode', 'Max'],
-  'gpt-6.3-astra': ['GPT 6.3 (Astra)', 'Codex CLI', 'Max'],
-  'ergo-1.0-max': ['Ergo 1.0', 'OpenCode', 'Max'],
   'muse-wonder-xhigh': ['Muse Wonder', 'OpenCode', 'xHigh'],
   'qwen4-max-xhigh': ['Qwen4 Max', 'Qwen Code', 'xHigh'],
-  'opus-5.5-max': ['Opus 5.5', 'Claude Code', 'Max'],
+  'glm-5.4-max': ['GLM 5.4', 'OpenCode', 'Max'],
+  'ergo-1.0-max': ['Ergo 1.0', 'OpenCode', 'Max'],
+  'glm-5.3-flash': ['GLM 5.3 Flash', 'Claude Code', 'Max'],
+  'glm-5.3': ['GLM 5.3', 'Claude Code', 'Max'],
   'gpt-5.6-sol': ['GPT 5.6 (Sol)', 'Codex CLI', 'Max'],
+  'base-model': ['Base Models', 'Zero Shot', ''],
+  'opus-5.6-max': ['Opus 5.6', 'Claude Code', 'Max'],
 };
 const mixedKey = 'fable-5.2';
 // Eight cells contain nine substitutions. The source does not allocate the ninth run to a particular cell.
@@ -134,7 +135,8 @@ export function postTrainSnapshot(scores: string, config: string, resolve: (n: s
     'Codex CLI': 'codex', 'OpenCode': 'opencode', 'Claude Code': 'claude-code', 'Qwen Code': 'qwen-code',
   };
   const rows: LeaderboardRow[] = [];
-  const ordered = [...order.filter(k => keys.includes(k)), ...keys.filter(k => !order.includes(k))];
+  const ordered = [...Object.keys(reviewed), ...order.filter(k => keys.includes(k) && !Object.hasOwn(reviewed, k)),
+    ...keys.filter(k => !order.includes(k) && !Object.hasOwn(reviewed, k))];
   for (const k of ordered) {
     const a = agents[k], grid = data.modelBenchmarkData[k], sd = data.stdData[k];
     const isRef = base(k), blend = k === mixedKey;
