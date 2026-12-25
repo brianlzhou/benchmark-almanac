@@ -2392551,6 +2392551,1880 @@
       ]
     }
   ],
+  "liveweb-ie": [
+    {
+      "key": "original-comparison",
+      "title": "LiveWeb-IE extraction results by task type",
+      "source": "https://proceedings.iclr.cc/paper_files/paper/2026/file/3184497246703156104b3ceb1e379dc5-Paper-Conference.pdf#page=8",
+      "locator": "Table 2, page 8. Pages 4 and 8 and Appendix B explain scoring and sampling.",
+      "retrieved": "2026-12-25",
+      "displayDecimals": 2,
+      "condition": "The authors compare four zero-shot methods on eight models. They generate extraction rules on the first page of each group and apply them to the remaining pages.",
+      "note": "The human row covers a balanced subset of 120 samples across six evaluators. The paper defines Type II as multiple single-valued attributes and Type III as one list-valued attribute. Gemma and Qwen use Instruct models. The authors report overall scores directly.",
+      "columns": [
+        {
+          "name": "Type I · Precision",
+          "definition": "Precision for one attribute with one value.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Type I · Recall",
+          "definition": "Recall for one attribute with one value.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Type I · F1",
+          "definition": "The authors’ reported F1 for one attribute with one value.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Type II · Precision",
+          "definition": "Precision for multiple attributes with one value each.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Type II · Recall",
+          "definition": "Recall for multiple attributes with one value each.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Type II · F1",
+          "definition": "The authors’ reported F1 for multiple attributes with one value each.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Type III · Precision",
+          "definition": "Precision for one attribute with a list of values.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Type III · Recall",
+          "definition": "Recall for one attribute with a list of values.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Type III · F1",
+          "definition": "The authors’ reported F1 for one attribute with a list of values.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Type IV · Precision",
+          "definition": "Precision for multiple attributes with lists of values.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Type IV · Recall",
+          "definition": "Recall for multiple attributes with lists of values.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Type IV · F1",
+          "definition": "The authors’ reported F1 for multiple attributes with lists of values.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Overall · Precision",
+          "definition": "Precision for all four task types together.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Overall · Recall",
+          "definition": "Recall for all four task types together.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Overall · F1",
+          "definition": "The authors’ reported F1 for all four task types together.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini-2.5-Flash",
+          "values": [
+            32.04,
+            49.01,
+            34.36,
+            32.19,
+            54.8,
+            35.17,
+            9.66,
+            13.99,
+            8.19,
+            10.16,
+            10.9,
+            7.4,
+            20.36,
+            31.33,
+            20.53
+          ],
+          "setting": "COT"
+        },
+        {
+          "label": "Gemini-2.5-Flash",
+          "values": [
+            33.0,
+            48.31,
+            35.96,
+            39.87,
+            39.59,
+            39.4,
+            10.29,
+            13.0,
+            8.3,
+            12.83,
+            23.11,
+            8.67,
+            23.53,
+            29.66,
+            22.39
+          ],
+          "setting": "Reflexion"
+        },
+        {
+          "label": "Gemini-2.5-Flash",
+          "values": [
+            36.52,
+            42.35,
+            37.25,
+            31.47,
+            55.76,
+            34.39,
+            10.94,
+            18.61,
+            10.23,
+            14.36,
+            23.75,
+            9.66,
+            22.41,
+            34.82,
+            22.02
+          ],
+          "setting": "AutoScraper"
+        },
+        {
+          "label": "Gemini-2.5-Flash",
+          "values": [
+            47.83,
+            55.85,
+            49.02,
+            42.36,
+            53.76,
+            44.82,
+            43.61,
+            43.49,
+            42.92,
+            38.6,
+            38.32,
+            38.13,
+            42.81,
+            47.46,
+            43.44
+          ],
+          "setting": "VGS"
+        },
+        {
+          "label": "GPT-4o-mini",
+          "values": [
+            32.15,
+            41.08,
+            33.41,
+            31.86,
+            54.23,
+            34.8,
+            8.88,
+            18.45,
+            8.76,
+            12.22,
+            22.01,
+            8.26,
+            20.58,
+            33.66,
+            20.63
+          ],
+          "setting": "COT",
+          "model": "gpt-4o-mini"
+        },
+        {
+          "label": "GPT-4o-mini",
+          "values": [
+            31.97,
+            38.15,
+            33.17,
+            24.84,
+            31.37,
+            25.95,
+            8.26,
+            9.09,
+            7.6,
+            9.68,
+            10.38,
+            7.05,
+            17.75,
+            21.18,
+            17.47
+          ],
+          "setting": "Reflexion",
+          "model": "gpt-4o-mini"
+        },
+        {
+          "label": "GPT-4o-mini",
+          "values": [
+            35.1,
+            43.23,
+            36.25,
+            31.14,
+            55.17,
+            34.03,
+            11.74,
+            19.26,
+            11.05,
+            13.67,
+            22.62,
+            9.2,
+            22.1,
+            34.73,
+            21.85
+          ],
+          "setting": "AutoScraper",
+          "model": "gpt-4o-mini"
+        },
+        {
+          "label": "GPT-4o-mini",
+          "values": [
+            49.11,
+            57.55,
+            50.36,
+            32.37,
+            46.3,
+            33.32,
+            33.87,
+            34.58,
+            33.95,
+            30.29,
+            30.72,
+            29.68,
+            35.48,
+            41.28,
+            35.85
+          ],
+          "setting": "VGS",
+          "model": "gpt-4o-mini"
+        },
+        {
+          "label": "GPT-4o",
+          "values": [
+            45.96,
+            52.83,
+            47.54,
+            39.53,
+            49.51,
+            40.84,
+            12.14,
+            11.44,
+            8.15,
+            11.2,
+            16.7,
+            7.24,
+            26.03,
+            31.27,
+            24.6
+          ],
+          "setting": "COT"
+        },
+        {
+          "label": "GPT-4o",
+          "values": [
+            47.75,
+            50.75,
+            48.75,
+            39.46,
+            43.54,
+            39.64,
+            15.99,
+            10.34,
+            10.24,
+            7.24,
+            3.69,
+            3.76,
+            26.47,
+            25.71,
+            24.22
+          ],
+          "setting": "Reflexion"
+        },
+        {
+          "label": "GPT-4o",
+          "values": [
+            53.23,
+            59.52,
+            55.22,
+            41.93,
+            52.79,
+            42.65,
+            13.95,
+            12.1,
+            9.1,
+            12.6,
+            13.37,
+            6.92,
+            28.94,
+            32.86,
+            26.76
+          ],
+          "setting": "AutoScraper"
+        },
+        {
+          "label": "GPT-4o",
+          "values": [
+            64.51,
+            69.78,
+            65.87,
+            44.67,
+            55.49,
+            46.35,
+            45.25,
+            45.73,
+            45.38,
+            41.33,
+            41.86,
+            41.5,
+            47.78,
+            52.09,
+            48.58
+          ],
+          "setting": "VGS"
+        },
+        {
+          "label": "Gemma-3-4B",
+          "values": [
+            12.14,
+            25.23,
+            14.62,
+            3.81,
+            10.11,
+            4.71,
+            5.63,
+            7.22,
+            5.9,
+            0.6,
+            1.19,
+            0.79,
+            5.11,
+            9.98,
+            5.98
+          ],
+          "setting": "COT",
+          "model": "gemma-3-4b"
+        },
+        {
+          "label": "Gemma-3-4B",
+          "values": [
+            12.19,
+            15.94,
+            12.45,
+            10.54,
+            30.0,
+            13.61,
+            9.57,
+            32.23,
+            10.99,
+            4.19,
+            4.79,
+            4.21,
+            9.01,
+            21.78,
+            10.35
+          ],
+          "setting": "Reflexion",
+          "model": "gemma-3-4b"
+        },
+        {
+          "label": "Gemma-3-4B",
+          "values": [
+            14.3,
+            18.06,
+            14.95,
+            11.54,
+            30.19,
+            14.04,
+            9.67,
+            35.85,
+            10.27,
+            7.08,
+            17.94,
+            7.61,
+            10.44,
+            26.48,
+            11.57
+          ],
+          "setting": "AutoScraper",
+          "model": "gemma-3-4b"
+        },
+        {
+          "label": "Gemma-3-4B",
+          "values": [
+            19.97,
+            21.47,
+            20.1,
+            21.03,
+            27.66,
+            22.33,
+            15.02,
+            24.92,
+            15.7,
+            4.98,
+            29.53,
+            7.19,
+            15.18,
+            26.17,
+            16.3
+          ],
+          "setting": "VGS",
+          "model": "gemma-3-4b"
+        },
+        {
+          "label": "Gemma-3-27B",
+          "values": [
+            31.53,
+            47.08,
+            32.63,
+            17.06,
+            46.96,
+            20.07,
+            9.56,
+            17.39,
+            10.69,
+            6.15,
+            17.24,
+            7.29,
+            15.01,
+            31.29,
+            16.65
+          ],
+          "setting": "COT",
+          "model": "gemma-3-27b"
+        },
+        {
+          "label": "Gemma-3-27B",
+          "values": [
+            36.71,
+            44.31,
+            37.84,
+            15.24,
+            25.73,
+            16.35,
+            10.16,
+            17.95,
+            12.03,
+            9.28,
+            15.83,
+            9.27,
+            16.42,
+            24.63,
+            17.47
+          ],
+          "setting": "Reflexion",
+          "model": "gemma-3-27b"
+        },
+        {
+          "label": "Gemma-3-27B",
+          "values": [
+            33.5,
+            45.85,
+            34.63,
+            19.51,
+            53.35,
+            22.87,
+            9.81,
+            16.58,
+            10.27,
+            10.92,
+            13.36,
+            10.31,
+            17.3,
+            31.67,
+            19.04
+          ],
+          "setting": "AutoScraper",
+          "model": "gemma-3-27b"
+        },
+        {
+          "label": "Gemma-3-27B",
+          "values": [
+            36.99,
+            50.0,
+            38.72,
+            23.75,
+            61.27,
+            28.46,
+            27.9,
+            31.82,
+            29.73,
+            33.58,
+            29.65,
+            28.46,
+            29.87,
+            43.02,
+            30.79
+          ],
+          "setting": "VGS",
+          "model": "gemma-3-27b"
+        },
+        {
+          "label": "Qwen-2.5-7B",
+          "values": [
+            34.41,
+            43.21,
+            35.08,
+            9.44,
+            16.25,
+            9.82,
+            4.37,
+            15.85,
+            4.98,
+            2.28,
+            8.16,
+            3.45,
+            10.99,
+            19.27,
+            11.67
+          ],
+          "setting": "COT",
+          "model": "qwen2-5-7b"
+        },
+        {
+          "label": "Qwen-2.5-7B",
+          "values": [
+            36.56,
+            46.98,
+            38.12,
+            12.19,
+            19.75,
+            13.3,
+            5.64,
+            23.71,
+            7.76,
+            5.03,
+            16.55,
+            5.5,
+            13.22,
+            25.25,
+            14.53
+          ],
+          "setting": "Reflexion",
+          "model": "qwen2-5-7b"
+        },
+        {
+          "label": "Qwen-2.5-7B",
+          "values": [
+            36.0,
+            42.08,
+            36.75,
+            19.41,
+            41.57,
+            19.53,
+            7.35,
+            11.64,
+            7.5,
+            3.77,
+            21.55,
+            5.9,
+            15.3,
+            28.25,
+            16.04
+          ],
+          "setting": "AutoScraper",
+          "model": "qwen2-5-7b"
+        },
+        {
+          "label": "Qwen-2.5-7B",
+          "values": [
+            37.99,
+            47.36,
+            37.31,
+            23.0,
+            43.67,
+            23.5,
+            16.63,
+            18.39,
+            16.64,
+            13.07,
+            15.28,
+            13.58,
+            21.6,
+            30.23,
+            21.74
+          ],
+          "setting": "VGS with the same-size Qwen-2.5-VL-Instruct model for visual analysis"
+        },
+        {
+          "label": "Qwen-2.5-32B",
+          "values": [
+            28.83,
+            42.59,
+            30.78,
+            32.49,
+            37.36,
+            32.08,
+            7.2,
+            16.11,
+            6.23,
+            4.04,
+            10.67,
+            4.61,
+            17.63,
+            25.76,
+            17.74
+          ],
+          "setting": "COT",
+          "model": "qwen2-5-32b"
+        },
+        {
+          "label": "Qwen-2.5-32B",
+          "values": [
+            37.3,
+            44.91,
+            37.57,
+            30.9,
+            48.48,
+            33.05,
+            8.47,
+            15.02,
+            6.72,
+            7.53,
+            13.38,
+            7.98,
+            20.01,
+            29.68,
+            20.28
+          ],
+          "setting": "Reflexion",
+          "model": "qwen2-5-32b"
+        },
+        {
+          "label": "Qwen-2.5-32B",
+          "values": [
+            40.63,
+            44.72,
+            41.07,
+            35.42,
+            46.48,
+            36.2,
+            7.11,
+            14.63,
+            8.37,
+            5.48,
+            9.27,
+            5.22,
+            21.02,
+            27.97,
+            21.61
+          ],
+          "setting": "AutoScraper",
+          "model": "qwen2-5-32b"
+        },
+        {
+          "label": "Qwen-2.5-32B",
+          "values": [
+            46.85,
+            52.45,
+            46.76,
+            39.78,
+            40.07,
+            37.83,
+            30.33,
+            30.61,
+            29.9,
+            28.09,
+            38.31,
+            28.67,
+            35.57,
+            39.31,
+            35.05
+          ],
+          "setting": "VGS with the same-size Qwen-2.5-VL-Instruct model for visual analysis"
+        },
+        {
+          "label": "Qwen-2.5-72B",
+          "values": [
+            35.77,
+            57.93,
+            39.98,
+            30.18,
+            45.69,
+            33.87,
+            9.48,
+            19.62,
+            7.53,
+            12.42,
+            18.75,
+            11.49,
+            21.01,
+            34.02,
+            22.06
+          ],
+          "setting": "COT",
+          "model": "qwen2-5-72b"
+        },
+        {
+          "label": "Qwen-2.5-72B",
+          "values": [
+            30.32,
+            33.69,
+            31.33,
+            30.15,
+            35.29,
+            31.38,
+            10.69,
+            8.96,
+            8.42,
+            6.53,
+            7.94,
+            4.95,
+            18.86,
+            20.79,
+            18.36
+          ],
+          "setting": "Reflexion",
+          "model": "qwen2-5-72b"
+        },
+        {
+          "label": "Qwen-2.5-72B",
+          "values": [
+            38.03,
+            61.04,
+            41.71,
+            33.53,
+            51.69,
+            37.61,
+            10.05,
+            18.33,
+            8.62,
+            9.83,
+            17.69,
+            9.59,
+            21.9,
+            35.64,
+            23.28
+          ],
+          "setting": "AutoScraper",
+          "model": "qwen2-5-72b"
+        },
+        {
+          "label": "Qwen-2.5-72B",
+          "values": [
+            48.09,
+            53.96,
+            48.63,
+            37.38,
+            60.63,
+            41.1,
+            35.3,
+            39.43,
+            36.53,
+            30.42,
+            31.91,
+            31.06,
+            37.12,
+            46.3,
+            38.77
+          ],
+          "setting": "VGS with the same-size Qwen-2.5-VL-Instruct model for visual analysis"
+        },
+        {
+          "label": "Human",
+          "values": [
+            83.31,
+            92.4,
+            87.13,
+            85.56,
+            94.05,
+            86.06,
+            89.3,
+            89.5,
+            89.04,
+            82.74,
+            87.51,
+            84.14,
+            85.24,
+            90.86,
+            86.6
+          ],
+          "setting": "Six evaluators, 120 samples"
+        }
+      ]
+    },
+    {
+      "key": "vgs-ablation",
+      "title": "LiveWeb-IE component tests",
+      "source": "https://proceedings.iclr.cc/paper_files/paper/2026/file/3184497246703156104b3ceb1e379dc5-Paper-Conference.pdf#page=9",
+      "locator": "Table 3, page 9, section 5.3",
+      "retrieved": "2026-12-25",
+      "displayDecimals": 2,
+      "condition": "The authors remove one or both stages of Visual Grounding Scraper (VGS) and compare overall F1.",
+      "note": "The complete VGS controls appear in Table 2. The paper lists Qwen-2.5-72B as the backbone without identifying the visual model for each ablation.",
+      "columns": [
+        {
+          "name": "Overall F1",
+          "definition": "The authors report F1 after removing the indicated stages.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-4o",
+          "values": [
+            43.89
+          ],
+          "setting": "VGS without element pinpointing"
+        },
+        {
+          "label": "GPT-4o",
+          "values": [
+            45.62
+          ],
+          "setting": "VGS without visual grounding"
+        },
+        {
+          "label": "GPT-4o",
+          "values": [
+            43.17
+          ],
+          "setting": "VGS without visual grounding and element pinpointing"
+        },
+        {
+          "label": "Qwen-2.5-72B",
+          "values": [
+            34.72
+          ],
+          "setting": "VGS without element pinpointing"
+        },
+        {
+          "label": "Qwen-2.5-72B",
+          "values": [
+            37.06
+          ],
+          "setting": "VGS without visual grounding"
+        },
+        {
+          "label": "Qwen-2.5-72B",
+          "values": [
+            31.18
+          ],
+          "setting": "VGS without visual grounding and element pinpointing"
+        }
+      ]
+    },
+    {
+      "key": "vgs-data-categories",
+      "title": "LiveWeb-IE image and hyperlink extraction",
+      "source": "https://proceedings.iclr.cc/paper_files/paper/2026/file/3184497246703156104b3ceb1e379dc5-Paper-Conference.pdf#page=10",
+      "locator": "Section 6.2, page 10, text accompanying Figure 6",
+      "retrieved": "2026-12-25",
+      "displayDecimals": 2,
+      "condition": "The authors report F1 for two data categories with GPT-4o and VGS.",
+      "note": "The plot gives no exact labels for the other combinations.",
+      "columns": [
+        {
+          "name": "Images · F1",
+          "definition": "The authors report F1 for extracting images.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Hyperlinks · F1",
+          "definition": "The authors report F1 for extracting hyperlinks.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-4o",
+          "values": [
+            44.05,
+            43.13
+          ],
+          "setting": "VGS"
+        }
+      ]
+    },
+    {
+      "key": "vgs-errors",
+      "title": "LiveWeb-IE error analysis",
+      "source": "https://proceedings.iclr.cc/paper_files/paper/2026/file/3184497246703156104b3ceb1e379dc5-Paper-Conference.pdf#page=10",
+      "locator": "Section 6.3 and Figure 7, page 10",
+      "retrieved": "2026-12-25",
+      "displayDecimals": 0,
+      "condition": "The authors manually reviewed 100 random samples per model and marked four kinds of errors in VGS.",
+      "note": "The total includes attribute errors. The figure does not label the attribute error percentages separately.",
+      "columns": [
+        {
+          "name": "Grounding failure",
+          "definition": "The percentage of reviewed samples with a visual grounding failure.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Pinpointing error",
+          "definition": "The percentage of reviewed samples with an element pinpointing error.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "XPath error",
+          "definition": "The percentage of reviewed samples with an XPath error.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Total",
+          "definition": "The percentage of reviewed samples with any reported error.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-4o-mini",
+          "values": [
+            30.0,
+            29.0,
+            19.0,
+            80.0
+          ],
+          "setting": "VGS",
+          "model": "gpt-4o-mini"
+        },
+        {
+          "label": "GPT-4o",
+          "values": [
+            27.0,
+            24.0,
+            16.0,
+            68.0
+          ],
+          "setting": "VGS"
+        },
+        {
+          "label": "Qwen-2.5-7B",
+          "values": [
+            33.0,
+            30.0,
+            23.0,
+            90.0
+          ],
+          "setting": "VGS with the same-size Qwen-2.5-VL-Instruct model for visual analysis"
+        },
+        {
+          "label": "Qwen-2.5-32B",
+          "values": [
+            31.0,
+            28.0,
+            20.0,
+            82.0
+          ],
+          "setting": "VGS with the same-size Qwen-2.5-VL-Instruct model for visual analysis"
+        },
+        {
+          "label": "Qwen-2.5-72B",
+          "values": [
+            29.0,
+            29.0,
+            18.0,
+            78.0
+          ],
+          "setting": "VGS with the same-size Qwen-2.5-VL-Instruct model for visual analysis"
+        }
+      ]
+    }
+  ],
+  "swde": [
+    {
+      "key": "liveweb-ie-wrapper-comparison",
+      "title": "SWDE extraction methods",
+      "source": "https://proceedings.iclr.cc/paper_files/paper/2026/file/3184497246703156104b3ceb1e379dc5-Paper-Conference.pdf#page=23",
+      "locator": "Table 5, page 23, SWDE columns. Appendix B.2, page 16 describes filtering.",
+      "retrieved": "2026-12-25",
+      "displayDecimals": 2,
+      "condition": "The authors sampled 100 pages per site. They excluded two sites with rendering problems and retained 312 cases.",
+      "note": "The authors compare four methods on eight models. Gemma and Qwen use Instruct models. The study uses natural-language instructions to specify target attributes.",
+      "columns": [
+        {
+          "name": "Precision",
+          "definition": "The authors report Precision on SWDE.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Recall",
+          "definition": "The authors report Recall on SWDE.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "F1",
+          "definition": "The authors report F1 on SWDE.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini-2.5-Flash",
+          "values": [
+            92.62,
+            76.82,
+            75.33
+          ],
+          "setting": "COT"
+        },
+        {
+          "label": "Gemini-2.5-Flash",
+          "values": [
+            94.31,
+            84.53,
+            84.4
+          ],
+          "setting": "Reflexion"
+        },
+        {
+          "label": "Gemini-2.5-Flash",
+          "values": [
+            93.87,
+            78.79,
+            78.07
+          ],
+          "setting": "AutoScraper"
+        },
+        {
+          "label": "Gemini-2.5-Flash",
+          "values": [
+            96.2,
+            86.58,
+            88.42
+          ],
+          "setting": "VGS"
+        },
+        {
+          "label": "GPT-4o-mini",
+          "values": [
+            88.01,
+            73.21,
+            69.85
+          ],
+          "setting": "COT",
+          "model": "gpt-4o-mini"
+        },
+        {
+          "label": "GPT-4o-mini",
+          "values": [
+            92.11,
+            68.79,
+            68.15
+          ],
+          "setting": "Reflexion",
+          "model": "gpt-4o-mini"
+        },
+        {
+          "label": "GPT-4o-mini",
+          "values": [
+            91.67,
+            77.94,
+            77.0
+          ],
+          "setting": "AutoScraper",
+          "model": "gpt-4o-mini"
+        },
+        {
+          "label": "GPT-4o-mini",
+          "values": [
+            95.69,
+            81.72,
+            83.49
+          ],
+          "setting": "VGS",
+          "model": "gpt-4o-mini"
+        },
+        {
+          "label": "GPT-4o",
+          "values": [
+            92.81,
+            77.5,
+            77.5
+          ],
+          "setting": "COT"
+        },
+        {
+          "label": "GPT-4o",
+          "values": [
+            94.69,
+            85.31,
+            86.88
+          ],
+          "setting": "Reflexion"
+        },
+        {
+          "label": "GPT-4o",
+          "values": [
+            94.06,
+            88.44,
+            87.5
+          ],
+          "setting": "AutoScraper"
+        },
+        {
+          "label": "GPT-4o",
+          "values": [
+            96.92,
+            87.56,
+            89.77
+          ],
+          "setting": "VGS"
+        },
+        {
+          "label": "Gemma-3-4B",
+          "values": [
+            92.35,
+            14.4,
+            13.99
+          ],
+          "setting": "COT",
+          "model": "gemma-3-4b"
+        },
+        {
+          "label": "Gemma-3-4B",
+          "values": [
+            90.71,
+            15.92,
+            14.57
+          ],
+          "setting": "Reflexion",
+          "model": "gemma-3-4b"
+        },
+        {
+          "label": "Gemma-3-4B",
+          "values": [
+            86.75,
+            24.59,
+            23.56
+          ],
+          "setting": "AutoScraper",
+          "model": "gemma-3-4b"
+        },
+        {
+          "label": "Gemma-3-4B",
+          "values": [
+            66.62,
+            57.43,
+            58.86
+          ],
+          "setting": "VGS",
+          "model": "gemma-3-4b"
+        },
+        {
+          "label": "Gemma-3-27B",
+          "values": [
+            87.12,
+            49.89,
+            47.24
+          ],
+          "setting": "COT",
+          "model": "gemma-3-27b"
+        },
+        {
+          "label": "Gemma-3-27B",
+          "values": [
+            88.22,
+            54.27,
+            52.02
+          ],
+          "setting": "Reflexion",
+          "model": "gemma-3-27b"
+        },
+        {
+          "label": "Gemma-3-27B",
+          "values": [
+            88.9,
+            58.65,
+            57.67
+          ],
+          "setting": "AutoScraper",
+          "model": "gemma-3-27b"
+        },
+        {
+          "label": "Gemma-3-27B",
+          "values": [
+            77.14,
+            67.07,
+            68.28
+          ],
+          "setting": "VGS",
+          "model": "gemma-3-27b"
+        },
+        {
+          "label": "Qwen-2.5-7B",
+          "values": [
+            91.91,
+            33.91,
+            33.36
+          ],
+          "setting": "COT",
+          "model": "qwen2-5-7b"
+        },
+        {
+          "label": "Qwen-2.5-7B",
+          "values": [
+            93.33,
+            39.46,
+            39.27
+          ],
+          "setting": "Reflexion",
+          "model": "qwen2-5-7b"
+        },
+        {
+          "label": "Qwen-2.5-7B",
+          "values": [
+            92.68,
+            32.81,
+            32.5
+          ],
+          "setting": "AutoScraper",
+          "model": "qwen2-5-7b"
+        },
+        {
+          "label": "Qwen-2.5-7B",
+          "values": [
+            71.39,
+            60.16,
+            61.88
+          ],
+          "setting": "VGS with the same-size Qwen-2.5-VL-Instruct model for visual analysis"
+        },
+        {
+          "label": "Qwen-2.5-32B",
+          "values": [
+            89.65,
+            69.55,
+            67.91
+          ],
+          "setting": "COT",
+          "model": "qwen2-5-32b"
+        },
+        {
+          "label": "Qwen-2.5-32B",
+          "values": [
+            95.48,
+            71.82,
+            71.35
+          ],
+          "setting": "Reflexion",
+          "model": "qwen2-5-32b"
+        },
+        {
+          "label": "Qwen-2.5-32B",
+          "values": [
+            93.94,
+            69.03,
+            68.03
+          ],
+          "setting": "AutoScraper",
+          "model": "qwen2-5-32b"
+        },
+        {
+          "label": "Qwen-2.5-32B",
+          "values": [
+            97.04,
+            77.87,
+            80.29
+          ],
+          "setting": "VGS with the same-size Qwen-2.5-VL-Instruct model for visual analysis"
+        },
+        {
+          "label": "Qwen-2.5-72B",
+          "values": [
+            92.83,
+            71.91,
+            70.54
+          ],
+          "setting": "COT",
+          "model": "qwen2-5-72b"
+        },
+        {
+          "label": "Qwen-2.5-72B",
+          "values": [
+            94.95,
+            73.38,
+            73.85
+          ],
+          "setting": "Reflexion",
+          "model": "qwen2-5-72b"
+        },
+        {
+          "label": "Qwen-2.5-72B",
+          "values": [
+            92.78,
+            83.51,
+            83.02
+          ],
+          "setting": "AutoScraper",
+          "model": "qwen2-5-72b"
+        },
+        {
+          "label": "Qwen-2.5-72B",
+          "values": [
+            94.38,
+            81.65,
+            83.66
+          ],
+          "setting": "VGS with the same-size Qwen-2.5-VL-Instruct model for visual analysis"
+        }
+      ]
+    },
+    {
+      "key": "liveweb-ie-snapshot-comparison",
+      "title": "SWDE matched snapshots and November 2025 pages",
+      "source": "https://proceedings.iclr.cc/paper_files/paper/2026/file/3184497246703156104b3ceb1e379dc5-Paper-Conference.pdf#page=18",
+      "locator": "Table 4 and Appendix F, page 18. Table 6, page 24 gives sample counts.",
+      "retrieved": "2026-12-25",
+      "displayDecimals": 2,
+      "condition": "The authors selected ten pages on each of ten sites that retained the same target values. They compared the original snapshots with November 2025 pages.",
+      "note": "The sample covers movies and NBA players. Two published F1 changes differ from subtraction of the displayed scores. The table keeps the primary measurements.",
+      "columns": [
+        {
+          "name": "SWDE-sub · Precision",
+          "definition": "The authors report Precision for the original snapshots.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "SWDE-sub · Recall",
+          "definition": "The authors report Recall for the original snapshots.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "SWDE-sub · F1",
+          "definition": "The authors report F1 for the original snapshots.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "SWDE-2025 · Precision",
+          "definition": "The authors report Precision for the corresponding November 2025 pages.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "SWDE-2025 · Recall",
+          "definition": "The authors report Recall for the corresponding November 2025 pages.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "SWDE-2025 · F1",
+          "definition": "The authors report F1 for the corresponding November 2025 pages.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-4o",
+          "values": [
+            95.05,
+            85.0,
+            82.62,
+            97.94,
+            70.32,
+            68.95
+          ],
+          "setting": "COT"
+        },
+        {
+          "label": "GPT-4o",
+          "values": [
+            91.98,
+            95.53,
+            90.7,
+            98.47,
+            73.24,
+            73.86
+          ],
+          "setting": "Reflexion"
+        },
+        {
+          "label": "GPT-4o",
+          "values": [
+            99.47,
+            90.79,
+            92.66,
+            99.06,
+            77.48,
+            77.83
+          ],
+          "setting": "AutoScraper"
+        },
+        {
+          "label": "GPT-4o",
+          "values": [
+            98.12,
+            96.27,
+            94.53,
+            98.21,
+            78.94,
+            86.38
+          ],
+          "setting": "VGS"
+        },
+        {
+          "label": "Qwen-2.5-72B",
+          "values": [
+            99.47,
+            71.58,
+            73.32,
+            95.08,
+            57.38,
+            56.33
+          ],
+          "setting": "COT",
+          "model": "qwen2-5-72b"
+        },
+        {
+          "label": "Qwen-2.5-72B",
+          "values": [
+            94.62,
+            79.74,
+            76.67,
+            94.12,
+            60.89,
+            58.79
+          ],
+          "setting": "Reflexion",
+          "model": "qwen2-5-72b"
+        },
+        {
+          "label": "Qwen-2.5-72B",
+          "values": [
+            95.57,
+            82.11,
+            80.0,
+            92.4,
+            66.16,
+            62.58
+          ],
+          "setting": "AutoScraper",
+          "model": "qwen2-5-72b"
+        },
+        {
+          "label": "Qwen-2.5-72B",
+          "values": [
+            93.53,
+            85.59,
+            83.48,
+            94.05,
+            76.12,
+            74.85
+          ],
+          "setting": "VGS with the same-size Qwen-2.5-VL-Instruct model for visual analysis"
+        }
+      ]
+    }
+  ],
+  "expanded-swde": [
+    {
+      "key": "liveweb-ie-wrapper-comparison",
+      "title": "Expanded SWDE extraction methods",
+      "source": "https://proceedings.iclr.cc/paper_files/paper/2026/file/3184497246703156104b3ceb1e379dc5-Paper-Conference.pdf#page=23",
+      "locator": "Table 5, page 23, Expanded SWDE columns. Appendix B.2, page 16 describes filtering.",
+      "retrieved": "2026-12-25",
+      "displayDecimals": 2,
+      "condition": "The authors selected 294 attributes and excluded one site with rendering problems. The comparison covers 280 attributes.",
+      "note": "The authors compare four methods on eight models. Gemma and Qwen use Instruct models. The study uses natural-language instructions to specify target attributes.",
+      "columns": [
+        {
+          "name": "Precision",
+          "definition": "The authors report Precision on Expanded SWDE.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Recall",
+          "definition": "The authors report Recall on Expanded SWDE.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "F1",
+          "definition": "The authors report F1 on Expanded SWDE.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini-2.5-Flash",
+          "values": [
+            88.47,
+            65.08,
+            63.74
+          ],
+          "setting": "COT"
+        },
+        {
+          "label": "Gemini-2.5-Flash",
+          "values": [
+            89.5,
+            80.14,
+            79.22
+          ],
+          "setting": "Reflexion"
+        },
+        {
+          "label": "Gemini-2.5-Flash",
+          "values": [
+            88.58,
+            74.14,
+            73.44
+          ],
+          "setting": "AutoScraper"
+        },
+        {
+          "label": "Gemini-2.5-Flash",
+          "values": [
+            95.76,
+            81.88,
+            83.19
+          ],
+          "setting": "VGS"
+        },
+        {
+          "label": "GPT-4o-mini",
+          "values": [
+            87.97,
+            71.59,
+            68.92
+          ],
+          "setting": "COT",
+          "model": "gpt-4o-mini"
+        },
+        {
+          "label": "GPT-4o-mini",
+          "values": [
+            94.14,
+            68.51,
+            68.05
+          ],
+          "setting": "Reflexion",
+          "model": "gpt-4o-mini"
+        },
+        {
+          "label": "GPT-4o-mini",
+          "values": [
+            91.46,
+            79.88,
+            78.62
+          ],
+          "setting": "AutoScraper",
+          "model": "gpt-4o-mini"
+        },
+        {
+          "label": "GPT-4o-mini",
+          "values": [
+            92.08,
+            72.8,
+            73.48
+          ],
+          "setting": "VGS",
+          "model": "gpt-4o-mini"
+        },
+        {
+          "label": "GPT-4o",
+          "values": [
+            91.92,
+            74.07,
+            76.43
+          ],
+          "setting": "COT"
+        },
+        {
+          "label": "GPT-4o",
+          "values": [
+            93.59,
+            78.69,
+            78.47
+          ],
+          "setting": "Reflexion"
+        },
+        {
+          "label": "GPT-4o",
+          "values": [
+            91.11,
+            84.66,
+            81.71
+          ],
+          "setting": "AutoScraper"
+        },
+        {
+          "label": "GPT-4o",
+          "values": [
+            96.07,
+            84.25,
+            84.19
+          ],
+          "setting": "VGS"
+        },
+        {
+          "label": "Gemma-3-4B",
+          "values": [
+            88.16,
+            8.99,
+            7.6
+          ],
+          "setting": "COT",
+          "model": "gemma-3-4b"
+        },
+        {
+          "label": "Gemma-3-4B",
+          "values": [
+            92.61,
+            4.74,
+            4.24
+          ],
+          "setting": "Reflexion",
+          "model": "gemma-3-4b"
+        },
+        {
+          "label": "Gemma-3-4B",
+          "values": [
+            87.85,
+            15.86,
+            14.48
+          ],
+          "setting": "AutoScraper",
+          "model": "gemma-3-4b"
+        },
+        {
+          "label": "Gemma-3-4B",
+          "values": [
+            65.32,
+            55.28,
+            55.67
+          ],
+          "setting": "VGS",
+          "model": "gemma-3-4b"
+        },
+        {
+          "label": "Gemma-3-27B",
+          "values": [
+            82.99,
+            43.84,
+            39.01
+          ],
+          "setting": "COT",
+          "model": "gemma-3-27b"
+        },
+        {
+          "label": "Gemma-3-27B",
+          "values": [
+            88.94,
+            49.15,
+            46.29
+          ],
+          "setting": "Reflexion",
+          "model": "gemma-3-27b"
+        },
+        {
+          "label": "Gemma-3-27B",
+          "values": [
+            88.24,
+            59.02,
+            55.28
+          ],
+          "setting": "AutoScraper",
+          "model": "gemma-3-27b"
+        },
+        {
+          "label": "Gemma-3-27B",
+          "values": [
+            76.06,
+            62.53,
+            62.97
+          ],
+          "setting": "VGS",
+          "model": "gemma-3-27b"
+        },
+        {
+          "label": "Qwen-2.5-7B",
+          "values": [
+            91.21,
+            28.2,
+            26.68
+          ],
+          "setting": "COT",
+          "model": "qwen2-5-7b"
+        },
+        {
+          "label": "Qwen-2.5-7B",
+          "values": [
+            91.28,
+            35.3,
+            34.49
+          ],
+          "setting": "Reflexion",
+          "model": "qwen2-5-7b"
+        },
+        {
+          "label": "Qwen-2.5-7B",
+          "values": [
+            94.87,
+            30.95,
+            30.6
+          ],
+          "setting": "AutoScraper",
+          "model": "qwen2-5-7b"
+        },
+        {
+          "label": "Qwen-2.5-7B",
+          "values": [
+            73.42,
+            60.55,
+            61.75
+          ],
+          "setting": "VGS with the same-size Qwen-2.5-VL-Instruct model for visual analysis"
+        },
+        {
+          "label": "Qwen-2.5-32B",
+          "values": [
+            89.1,
+            67.87,
+            65.08
+          ],
+          "setting": "COT",
+          "model": "qwen2-5-32b"
+        },
+        {
+          "label": "Qwen-2.5-32B",
+          "values": [
+            94.29,
+            67.44,
+            67.42
+          ],
+          "setting": "Reflexion",
+          "model": "qwen2-5-32b"
+        },
+        {
+          "label": "Qwen-2.5-32B",
+          "values": [
+            91.82,
+            64.67,
+            63.56
+          ],
+          "setting": "AutoScraper",
+          "model": "qwen2-5-32b"
+        },
+        {
+          "label": "Qwen-2.5-32B",
+          "values": [
+            95.92,
+            74.98,
+            77.07
+          ],
+          "setting": "VGS with the same-size Qwen-2.5-VL-Instruct model for visual analysis"
+        },
+        {
+          "label": "Qwen-2.5-72B",
+          "values": [
+            89.23,
+            61.0,
+            58.76
+          ],
+          "setting": "COT",
+          "model": "qwen2-5-72b"
+        },
+        {
+          "label": "Qwen-2.5-72B",
+          "values": [
+            91.7,
+            65.89,
+            65.33
+          ],
+          "setting": "Reflexion",
+          "model": "qwen2-5-72b"
+        },
+        {
+          "label": "Qwen-2.5-72B",
+          "values": [
+            89.85,
+            78.63,
+            77.83
+          ],
+          "setting": "AutoScraper",
+          "model": "qwen2-5-72b"
+        },
+        {
+          "label": "Qwen-2.5-72B",
+          "values": [
+            92.95,
+            79.75,
+            80.74
+          ],
+          "setting": "VGS with the same-size Qwen-2.5-VL-Instruct model for visual analysis"
+        }
+      ]
+    }
+  ],
   "lexbench-swde": [
     {
       "key": "archived-fields",
