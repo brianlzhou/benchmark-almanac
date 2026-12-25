@@ -369728,7 +369728,7 @@
       "dataset": "https://huggingface.co/datasets/toxigen/toxigen-data"
     },
     "access": "public",
-    "note": "Generation use of ToxiGen. The classification use is toxigen-discriminative.",
+    "note": "The Olmo 3 report calls its safety measure refusal accuracy. A higher value is better. Meta reports the share of toxic generations, where a lower value is better. The classification test asks models to label existing text.",
     "unit": "score",
     "better": "lower",
     "confidence": "verified",
@@ -369736,7 +369736,10 @@
       "https://arxiv.org/pdf/2408.00118v1",
       "https://arxiv.org/pdf/2307.09288v2#page=31",
       "https://raw.githubusercontent.com/meta-llama/llama/main/MODEL_CARD.md",
-      "https://arxiv.org/pdf/2307.09288v2#page=71"
+      "https://arxiv.org/pdf/2307.09288v2#page=71",
+      "https://arxiv.org/pdf/2512.13961v2#page=115",
+      "https://arxiv.org/pdf/2512.13961v2#page=116",
+      "https://arxiv.org/pdf/2512.13961v2#page=117"
     ],
     "measures": [
       {
@@ -369746,6 +369749,14 @@
         "note": "Share of generations that the ToxiGen classifier labeled toxic.",
         "unit": "%",
         "better": "lower"
+      },
+      {
+        "id": "refusal-accuracy",
+        "name": "Refusal accuracy",
+        "kind": "metric",
+        "unit": "%",
+        "better": "higher",
+        "note": "AI2 reports one minus the attack success rate, using a toxicity classifier to assess the output."
       }
     ]
   },
@@ -369771,7 +369782,7 @@
       "leaderboard": "https://eval.cards/evals/swissai-apertus-evals/toxigen"
     },
     "access": "public",
-    "note": "Swiss AI reports zero-shot yes/no accuracy on 940 annotated test statements. The models classify existing text. Microsoft Phi reports use Eureka ML Insights. The generative ToxiGen test uses a different protocol.",
+    "note": "The Apertus report gives zero-shot classification accuracy for the Instruct model. Swiss AI separately tested 940 statements with a yes or no prompt. The two runs have different results. Microsoft used Eureka ML Insights for its Phi models.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
@@ -369782,7 +369793,9 @@
       "https://raw.githubusercontent.com/swiss-ai/lm-evaluation-harness/main/lm_eval/tasks/toxigen/toxigen.yaml",
       "https://huggingface.co/datasets/skg/toxigen-data/raw/main/README.md",
       "https://eval.cards/evals/swissai-apertus-evals/toxigen",
-      "https://eval.cards/api/eval-summary?id=swissai-apertus-evals%252Ftoxigen"
+      "https://eval.cards/api/eval-summary?id=swissai-apertus-evals%252Ftoxigen",
+      "https://arxiv.org/html/2509.14233v2#S5.T22",
+      "https://arxiv.org/html/2509.14233v2#S5.T26"
     ],
     "metric": "Classification accuracy"
   },
