@@ -388,6 +388,83 @@ export interface Gym {
   note?: string;
 }
 
+/** Where a fact from a paper was read: its abstract, or the full text. Every fact keeps the passage that states it. */
+export interface Quoted {
+  quote: string;
+  from: 'abstract' | 'paper';
+}
+/**
+ * What a benchmark's own paper states about it (data/paper-facts.json). A fact is here only when the passage in
+ * `quote` states it and a second reader agreed. Numbers are the paper's, at the time it was written.
+ */
+export interface PaperFacts {
+  /** How the page names the paper: "arXiv:2311.12022". */
+  ref?: string;
+  url: string;
+  /** How many test items a model is scored on, with the paper's own noun: 198 questions. */
+  size?: Quoted & { n: number; unit: string; approx?: 'over' | 'about' | 'up to' };
+  /** How many domains, categories or task types the test covers, with the paper's own noun. */
+  parts?: Quoted & { n: number; unit: string; approx?: 'over' | 'about' | 'up to' };
+  /** How many natural or programming languages the test covers. */
+  languages?: Quoted & { n: number; approx?: 'over' | 'about' | 'up to' };
+  /** How many models the paper evaluated. */
+  models?: Quoted & { n: number; approx?: 'over' | 'about' | 'up to' };
+  /** The best score any model got in the paper. `model` is null when the paper gives the score without a name. */
+  best?: Quoted & { score: number; unit: string; model: string | null };
+  /** A human score on the test. */
+  human?: Quoted & { score: number; unit: string; who: string; n?: number };
+  /** The score of random guessing, or of the baseline the paper calls chance. */
+  chance?: Quoted & { score: number; unit: string };
+  /** The model or models that grade answers. */
+  judge?: Quoted & { models: string[] };
+  /** People who wrote or checked the tasks. */
+  annotators?: Quoted & { n: number; who: string };
+  /** How long a person needs. */
+  humanTime?: Quoted & { value: number; unit: string; per: string };
+  /** What it costs to run the test. */
+  runCost?: Quoted & { value: number; unit: string; per: string };
+  /** The paper's main result about models, in one sentence of ours. `quote` is the sentence it restates. */
+  finding?: Quoted & { text: string };
+  /** The license the paper states for the data or code. */
+  license?: Quoted & { name: string; of: 'data' | 'code' | 'both' };
+  /** Where the paper says it was published. */
+  venue?: Quoted & { name: string; track?: string };
+  /** The authors' affiliations, as the title page lists them. */
+  institutions?: Quoted & { names: string[] };
+  /** What the makers did to keep the test out of training data. */
+  guards?: Quoted & { kinds: string[] };
+}
+
+/** How many works cite a benchmark's own paper (data/citations.json, from OpenAlex). */
+export interface PaperCitations {
+  arxiv: string;
+  cited: number;
+  /** Citing works by the year they came out. */
+  byYear?: Record<string, number>;
+  /** The paper's OpenAlex id: "W4389519118". */
+  openalex: string;
+}
+
+/** A fact a model's maker states, with the passage and the page it is on (data/model-facts.json). */
+export interface Sourced {
+  url: string;
+  quote: string;
+}
+export interface ModelFacts {
+  params?: Sourced & { n: number };
+  context?: Sourced & { tokens: number };
+  maxOutput?: Sourced & { tokens: number };
+  license?: Sourced & { name: string };
+  knowledgeCutoff?: Sourced & { date: string };
+  inputs?: Sourced & { kinds: string[] };
+  outputs?: Sourced & { kinds: string[] };
+  priceIn?: Sourced & { usd: number; asOf?: string };
+  priceOut?: Sourced & { usd: number; asOf?: string };
+  baseModel?: Sourced & { name: string };
+  architecture?: Sourced & { kind: string };
+  reasoning?: Sourced & { has: boolean };
+}
+
 /** The abstract of a benchmark's own paper, in its authors' words (data/abstracts.json, from scripts/abstracts.ts). */
 export interface PaperAbstract {
   text: string;

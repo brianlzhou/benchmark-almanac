@@ -479,6 +479,65 @@ for (const [id, a] of Object.entries(abstracts)) {
   if (!/^\d{4}-\d\d-\d\d$/.test(a.fetched ?? '')) fail(`abstract ${id}: bad fetch date ${a.fetched}`);
 }
 
+// facts read from papers and makers' pages (data/paper-facts.json, data/citations.json, data/model-facts.json): each
+// names a known record, carries the passage it was read from, and stays inside plain ranges
+{
+  const opt = <T>(name: string, fallback: T): T => (existsSync(dataPath(name)) ? readJson<T>(dataPath(name)) : fallback);
+  type Fact = Record<string, unknown> & { quote?: string; from?: string; url?: string };
+  const COUNTS = new Set(['size', 'parts', 'languages', 'models', 'annotators']);
+  const SCORES = new Set(['best', 'human', 'chance']);
+  const PAPER_KEYS = new Set([...COUNTS, ...SCORES, 'judge', 'humanTime', 'runCost', 'finding', 'license', 'venue', 'institutions', 'guards']);
+  const APPROX = new Set(['over', 'about', 'up to']);
+  const paperFacts = opt<{ benchmarks: Record<string, Record<string, unknown>> }>('paper-facts.json', { benchmarks: {} }).benchmarks;
+  for (const [id, rec] of Object.entries(paperFacts)) {
+    if (!benchIds.has(id)) fail(`paper-facts ${id}: unknown benchmark`);
+    if (!/^https?:\/\//.test(String(rec.url ?? ''))) fail(`paper-facts ${id}: no paper url`);
+    const keys = Object.keys(rec).filter((k) => k !== 'ref' && k !== 'url');
+    if (!keys.length) fail(`paper-facts ${id}: no facts`);
+    for (const k of keys) {
+      const f = rec[k] as Fact;
+      const at = `paper-facts ${id}.${k}`;
+      if (!PAPER_KEYS.has(k)) fail(`${at}: unknown fact`);
+      if (typeof f?.quote !== 'string' || f.quote.trim().length < 8) fail(`${at}: no quote`);
+      if (f?.from !== 'abstract' && f?.from !== 'paper') fail(`${at}: from must be abstract or paper`);
+      if (COUNTS.has(k) && !(Number.isInteger(f.n) && (f.n as number) >= 1)) fail(`${at}: n must be a whole number above zero`);
+      if ((k === 'size' || k === 'parts') && !(typeof f.unit === 'string' && f.unit.trim())) fail(`${at}: no unit`);
+      if (f?.approx !== undefined && !APPROX.has(f.approx as string)) fail(`${at}: unknown approx ${f.approx}`);
+      if (SCORES.has(k)) {
+        if (typeof f.score !== 'number' || !Number.isFinite(f.score)) fail(`${at}: score must be a number`);
+        if (typeof f.unit !== 'string' || !f.unit) fail(`${at}: no unit`);
+        if (f.unit === '%' && ((f.score as number) < 0 || (f.score as number) > 100)) fail(`${at}: percent outside 0 to 100`);
+      }
+      if (k === 'best' && f.model !== null && typeof f.model !== 'string') fail(`${at}: model must be a name or null`);
+      if (k === 'finding' && !(typeof f.text === 'string' && f.text.length >= 20)) fail(`${at}: no text`);
+      if (k === 'finding' && typeof f.text === 'string' && BRITISH.test(f.text)) warn.push(`${at}: British spelling`);
+    }
+  }
+  const citations = opt<{ retrieved?: string; benchmarks: Record<string, { arxiv?: string; cited?: number; openalex?: string; byYear?: Record<string, number> }> }>('citations.json', { benchmarks: {} });
+  if (Object.keys(citations.benchmarks).length && !/^\d{4}-\d\d-\d\d$/.test(citations.retrieved ?? '')) fail('citations: no retrieved date');
+  for (const [id, c] of Object.entries(citations.benchmarks)) {
+    if (!benchIds.has(id)) fail(`citations ${id}: unknown benchmark`);
+    if (!/^\d{4}\.\d{4,5}$/.test(c.arxiv ?? '')) fail(`citations ${id}: bad arXiv id ${c.arxiv}`);
+    if (!Number.isInteger(c.cited) || (c.cited as number) < 0) fail(`citations ${id}: cited must be a whole number`);
+    if (!/^W\d+$/.test(c.openalex ?? '')) fail(`citations ${id}: bad OpenAlex id ${c.openalex}`);
+    for (const [y, n] of Object.entries(c.byYear ?? {})) if (!/^\d{4}$/.test(y) || !Number.isInteger(n) || n < 0) fail(`citations ${id}: bad year count ${y}`);
+  }
+  const MODEL_KEYS = new Set(['params', 'context', 'maxOutput', 'license', 'knowledgeCutoff', 'inputs', 'outputs', 'priceIn', 'priceOut', 'baseModel', 'architecture', 'reasoning']);
+  const modelFacts = opt<{ models: Record<string, Record<string, Fact>> }>('model-facts.json', { models: {} }).models;
+  for (const [id, rec] of Object.entries(modelFacts)) {
+    if (!modelIds.has(id)) fail(`model-facts ${id}: unknown model`);
+    for (const [k, f] of Object.entries(rec)) {
+      const at = `model-facts ${id}.${k}`;
+      if (!MODEL_KEYS.has(k)) fail(`${at}: unknown fact`);
+      if (typeof f?.quote !== 'string' || !f.quote.trim()) fail(`${at}: no quote`);
+      if (!/^https?:\/\//.test(f?.url ?? '')) fail(`${at}: no source url`);
+      if (k === 'params' && !(Number.isInteger(f.n) && (f.n as number) > 0)) fail(`${at}: n must be a whole number above zero`);
+      if ((k === 'context' || k === 'maxOutput') && !(Number.isInteger(f.tokens) && (f.tokens as number) > 0)) fail(`${at}: tokens must be a whole number above zero`);
+      if (k === 'knowledgeCutoff' && !/^\d{4}-\d{2}(-\d{2})?$/.test(String(f.date ?? ''))) fail(`${at}: bad date`);
+    }
+  }
+}
+
 // data/reviewed.json keeps both lists alphabetical (added by id, rejected by name), so two pull requests that each
 // add an entry change different lines of the file instead of the same first or last line
 const reviewed = readJson<{ added: { id: string }[]; rejected: { name: string; date: string }[] }>(dataPath('reviewed.json'));
