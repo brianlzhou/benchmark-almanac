@@ -187,3 +187,80 @@ test('two editorial labels require the reviewed source, title and complete owner
   assert.deepEqual(discoveryQueue([intro, chart], catalog, [{ name: 'Other', url: article }]).ready, [intro]);
   assert.deepEqual(discoveryQueue([chart], catalog.filter((b) => b.id !== 'internal-frontend-benchmark-mistral'), []).ready, [chart]);
 });
+
+const decemberReviews = readJson<{ rejected: { name: string; url?: string }[] }>(dataPath('reviewed.json')).rejected;
+
+test('an article resolves only the reviewed watch entry, with the original publisher, name and sources', () => {
+  const articles = [
+    ['automationbench', 'AutomationBench', 'AutomationBench: why Zapier and Artificial Analysis pick different winners',
+      'https://adam.holter.com/automationbench-zapier-vs-artificial-analysis/'],
+    ['clockbench', 'ClockBench', 'ClockBench: can AI read an analog clock yet?',
+      'https://adam.holter.com/clockbench-can-ai-read-a-clock-yet/'],
+    ['kradlebench', 'KradleBench', 'KradleBench: which AI is best at Minecraft',
+      'https://adam.holter.com/kradlebench-which-ai-is-best-at-minecraft/'],
+    ['websitebench', 'WebsiteBench',
+      '**Developing: WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?** arXiv:2612.39766v1 Announce Type: new Abstract: Can AI agents rebuild websites?'.slice(0, 160),
+      'https://bsky.app/profile/ai.eventmonitor.social.ap.brid.gy/post/3n5g3vdqad4r2'],
+  ];
+  for (const [id, name, title, url] of articles) {
+    const [org, feed] = id === 'websitebench' ? ['Event Monitor AI', 'bluesky'] : ['Adam Holter', 'Adam Holter site'];
+    const lead = { key: id, name, title, url, org, introduced: true };
+    assert.equal(knownFind(lead, { feed }), id);
+    assert.equal(knownFind(lead, { feed: 'Other' }), undefined);
+    assert.equal(knownFind({ ...lead, title: title + ' 2.0' }, { feed }), undefined);
+    const f: Candidate = { ...saved, key: id, name, title, url, org, feeds: [feed], curated: [], decision: 'watch', sameNameAs: id };
+    assert.equal(knownOnRecheck(f), id);
+    assert.equal(knownOnRecheck({ ...f, sameNameAs: 'another' }), undefined);
+    const open = [{ url: url + '?edition=2' }, { title: title + ' update' }, { org: 'Other' }, { feeds: [feed, 'second'] },
+      { repo: 'https://example.org/repo' }].map((change) => ({ ...f, ...change }));
+    for (const item of open) assert.equal(knownOnRecheck(item), undefined);
+    const promoted = { ...f, decision: 'catalog' as const };
+    assert.equal(knownOnRecheck(promoted), undefined);
+    assert.deepEqual(discoveryQueue([f, ...open, promoted], catalog, decemberReviews), { ready: [promoted], watch: open });
+    assert.deepEqual(discoveryQueue([f], catalog.filter((b) => b.id !== id), decemberReviews).watch, [f]);
+    const moved = catalog.map((b) => b.id === id ? { ...b, successor: 'new-edition' } : b);
+    assert.deepEqual(discoveryQueue([f], moved, decemberReviews).watch, [f]);
+    const extra = { name: 'Different work', url: id === 'websitebench' ? 'https://arxiv.org/pdf/2612.39766v2' : url };
+    assert.deepEqual(discoveryQueue([f], catalog, [...decemberReviews, extra]).watch, [f]);
+  }
+});
+
+test('a chess mirror and a shortened Space title match just their own settings', () => {
+  const name = 'AI Chess Leaderboard (Continuation)';
+  const org = 'Mikhail Doroshenko (The Aggregate)';
+  const chess = { key: 'aichessleaderboardcontinuation', name, title: name + ' Leaderboard', org,
+    url: 'https://theaggregate.ai/benchmark?slug=ai-chess-leaderboard-continuation' };
+  const curated = { source: org + ' site', url: chess.url };
+  const space = { key: 'physicalaiood', name: 'PhysicalAI-OOD', title: 'PhysicalAI-OOD (Hugging Face Space, 8 likes)',
+    url: 'https://huggingface.co/spaces/nvidia/PhysicalAI-OOD-Leaderboard', org: 'nvidia' };
+  const feed = 'Hugging Face Spaces';
+  assert.equal(knownFind(chess, { curated }), 'dubesor-ai-chess');
+  assert.equal(knownFind(space, { feed }), 'physicalai-ood');
+  const mirror = { ...saved, ...chess, curated: [curated] };
+  const listing = { ...saved, ...space, curated: [], feeds: [feed] };
+  assert.equal(knownOnRecheck(mirror), 'dubesor-ai-chess');
+  assert.equal(knownOnRecheck(listing), 'physicalai-ood');
+  const other = chess.url.replace('continuation', 'blitz');
+  const open = [{ ...mirror, url: other, curated: [{ ...curated, url: other }] }, { ...listing, org: 'Other' },
+    { ...listing, feeds: ['Other'] }, { ...listing, title: space.title + ' 2' }];
+  for (const item of open) assert.equal(knownOnRecheck(item), undefined);
+  assert.deepEqual(discoveryQueue([mirror, listing, ...open], catalog, decemberReviews).ready, open);
+  for (const f of [mirror, listing]) {
+    const extra = { name: 'Other', url: f.url };
+    assert.deepEqual(discoveryQueue([f], catalog, [...decemberReviews, extra]).ready, [f]);
+  }
+});
+
+test('a later listing at the LevelBench URL reopens even with the same title', () => {
+  const lead = { key: 'levelbench100', name: 'LevelBench-100', title: 'LevelBench-100',
+    url: 'https://levelcfo.com/benchmarks/agentic-accounting/', repo: 'https://github.com/levelcfo/levelbench-100' };
+  const feed = 'awesome-ai-benchmarks';
+  const f: Candidate = { ...saved, ...lead, org: undefined, first: '2026-12-24', last: '2026-12-24',
+    decision: 'watch', feeds: [feed], curated: [] };
+  assert.equal(knownOnRecheck(f), 'levelbench-100-5-2');
+  assert.equal(knownFind(lead, { feed }), undefined);
+  const open = [{ ...f, last: '2026-12-25' }, { ...f, repo: undefined }, { ...f, feeds: ['Other'] }];
+  for (const item of open) assert.equal(knownOnRecheck(item), undefined);
+  assert.deepEqual(discoveryQueue([f, ...open], catalog, decemberReviews).watch, open);
+  assert.deepEqual(discoveryQueue([f], catalog.filter((b) => b.id !== 'levelbench-100-5'), decemberReviews).watch, [f]);
+});
