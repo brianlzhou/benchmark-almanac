@@ -784996,6 +784996,510 @@
       ]
     }
   ],
+  "ifc-bench-vg": [
+    {
+      "source": "https://arxiv.org/html/2612.29801v1#S6.T7",
+      "locator": "Table 7, Section 6.1.1. All rows use the same 500 Test references.",
+      "retrieved": "2026-12-25",
+      "condition": "The authors compared 12 systems on the same 500 descriptions. Each Qwen3-VL size used native pointing, Set-of-Mark and ReferBIM without calibration.",
+      "columns": [
+        {
+          "name": "Exact selection accuracy",
+          "definition": "Share of the 500 Test references where the predicted IFC GlobalId set exactly equals the target set.",
+          "unit": "share",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Delta versus native",
+          "definition": "Percentage-point difference from native grounding at the same model scale.",
+          "unit": "percentage points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Zero-target accuracy",
+          "definition": "Exact accuracy on references whose correct answer is abstention.",
+          "unit": "share",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Single-target accuracy",
+          "definition": "Exact accuracy on references with one target element.",
+          "unit": "share",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Multi-target accuracy",
+          "definition": "Exact set accuracy on references with multiple target elements.",
+          "unit": "share",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Symbolic-only",
+          "values": [
+            0.576,
+            null,
+            0.979,
+            0.449,
+            0.651
+          ],
+          "setting": "Symbolic candidate formation only"
+        },
+        {
+          "label": "Qwen3-VL 4B",
+          "values": [
+            0.69,
+            0.0,
+            0.771,
+            0.751,
+            0.238
+          ],
+          "setting": "Neural-only native grounding"
+        },
+        {
+          "label": "Qwen3-VL 4B",
+          "values": [
+            0.638,
+            -5.2,
+            0.448,
+            0.751,
+            0.317
+          ],
+          "setting": "Neural-only Set-of-Mark grounding"
+        },
+        {
+          "label": "Qwen3-VL 4B",
+          "values": [
+            0.86,
+            17.0,
+            0.969,
+            0.877,
+            0.603
+          ],
+          "setting": "ReferBIM framework"
+        },
+        {
+          "label": "Qwen3-VL 32B",
+          "values": [
+            0.638,
+            0.0,
+            0.438,
+            0.762,
+            0.27
+          ],
+          "setting": "Neural-only native grounding"
+        },
+        {
+          "label": "Qwen3-VL 32B",
+          "values": [
+            0.724,
+            8.6,
+            0.458,
+            0.824,
+            0.587
+          ],
+          "setting": "Neural-only Set-of-Mark grounding"
+        },
+        {
+          "label": "Qwen3-VL 32B",
+          "values": [
+            0.876,
+            23.8,
+            0.969,
+            0.891,
+            0.651
+          ],
+          "setting": "ReferBIM framework"
+        },
+        {
+          "label": "Qwen3-VL 235B-A22B-Instruct",
+          "values": [
+            0.696,
+            0.0,
+            0.667,
+            0.789,
+            0.238
+          ],
+          "setting": "Neural-only native grounding, hosted FP8",
+          "model": "qwen3-vl-235b-a22b-instruct"
+        },
+        {
+          "label": "Qwen3-VL 235B-A22B-Instruct",
+          "values": [
+            0.71,
+            1.4,
+            0.302,
+            0.853,
+            0.556
+          ],
+          "setting": "Neural-only Set-of-Mark grounding, hosted FP8",
+          "model": "qwen3-vl-235b-a22b-instruct"
+        },
+        {
+          "label": "Qwen3-VL 235B-A22B-Instruct",
+          "values": [
+            0.894,
+            19.8,
+            0.969,
+            0.903,
+            0.73
+          ],
+          "setting": "ReferBIM framework, hosted FP8"
+        },
+        {
+          "label": "CLIP ViT-B/32",
+          "values": [
+            0.19,
+            null,
+            0.052,
+            0.264,
+            0.0
+          ],
+          "setting": "Neural-only CLIP control"
+        },
+        {
+          "label": "CLIP ViT-B/32",
+          "values": [
+            0.686,
+            null,
+            0.969,
+            0.674,
+            0.317
+          ],
+          "setting": "Neuro-symbolic CLIP control"
+        }
+      ],
+      "note": "The authors ran 4B locally in four bits, 32B locally in bfloat16 and 235B on a hosted service in FP8. ReferBIM uses a hosted DeepSeek-V4-Flash parser and building geometry to narrow the choices.",
+      "key": "grounding-comparison",
+      "title": "Element selection without calibration",
+      "displayDecimals": 3
+    },
+    {
+      "key": "calibrated-4b",
+      "title": "ReferBIM after calibration",
+      "source": "https://arxiv.org/html/2612.29801v1#S6.T8",
+      "locator": "Table 8a, Section 6.2.1. The authors give all four denominators.",
+      "retrieved": "2026-12-25",
+      "condition": "The authors set the decision threshold on a separate calibration split, then tested the 4B system on the same 500 descriptions.",
+      "note": "The system got 415 of 500 right. It scored 94 of 96 when it had to abstain, 283 of 341 for one target and 38 of 63 for multiple targets. The authors calculate coverage and accuracy on selections using only the first two groups.",
+      "displayDecimals": 3,
+      "columns": [
+        {
+          "name": "Exact selection accuracy",
+          "definition": "Share of the 500 Test references where the predicted IFC GlobalId set exactly equals the target set.",
+          "unit": "share",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Zero-target accuracy",
+          "definition": "Exact accuracy on references whose correct answer is abstention.",
+          "unit": "share",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Single-target accuracy",
+          "definition": "Exact accuracy on references with one target element.",
+          "unit": "share",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Multi-target accuracy",
+          "definition": "Exact set accuracy on references with multiple target elements.",
+          "unit": "share",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Coverage",
+          "definition": "Share of the 437 zero- or single-target descriptions for which the system returned a selection.",
+          "unit": "share",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Accuracy on selections",
+          "definition": "Share of those 320 selections that matched the target set exactly.",
+          "unit": "share",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen3-VL 4B",
+          "setting": "ReferBIM after calibration",
+          "values": [
+            0.83,
+            0.979,
+            0.83,
+            0.603,
+            0.732,
+            0.884
+          ]
+        }
+      ]
+    },
+    {
+      "key": "calibrated-latency",
+      "title": "Time to select elements after parsing",
+      "condition": "The authors timed the calibrated 4B system on two GPUs. The measurements exclude the request to the hosted parser.",
+      "locator": "Table 8b, Section 6.2.1. Section 5.2.2 defines the timing interval.",
+      "source": "https://arxiv.org/html/2612.29801v1#S6.T8",
+      "retrieved": "2026-12-25",
+      "displayDecimals": 3,
+      "columns": [
+        {
+          "name": "Descriptions",
+          "definition": "Number of test descriptions that took this path.",
+          "unit": "descriptions",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Server GPU",
+          "definition": "Median time on the server GPU.",
+          "unit": "seconds",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Laptop GPU",
+          "definition": "Median time on the RTX 4060 laptop GPU with 8 GB of memory.",
+          "unit": "seconds",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "ReferBIM with Qwen3-VL 4B",
+          "setting": "No visual assessment",
+          "values": [
+            100,
+            0.005,
+            0.07
+          ]
+        },
+        {
+          "label": "ReferBIM with Qwen3-VL 4B",
+          "setting": "One candidate",
+          "values": [
+            158,
+            0.091,
+            0.8
+          ]
+        },
+        {
+          "label": "ReferBIM with Qwen3-VL 4B",
+          "setting": "Multiple candidates",
+          "values": [
+            242,
+            0.218,
+            2.315
+          ]
+        }
+      ]
+    },
+    {
+      "key": "calibrated-buildings",
+      "title": "Accuracy across the nine test buildings",
+      "source": "https://arxiv.org/html/2612.29801v1#S6.T9",
+      "retrieved": "2026-12-25",
+      "displayDecimals": 3,
+      "locator": "Table 9a, Section 6.2.3.",
+      "condition": "The authors tested the calibrated 4B system on nine buildings outside the development and calibration splits. Each row covers one building.",
+      "columns": [
+        {
+          "name": "Descriptions",
+          "definition": "Number of test descriptions for the building.",
+          "kind": "stat",
+          "unit": "descriptions",
+          "better": null
+        },
+        {
+          "name": "Exact selection accuracy",
+          "definition": "Share of descriptions with an exact match, including correct abstentions.",
+          "kind": "score",
+          "unit": "share",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "ReferBIM with Qwen3-VL 4B",
+          "setting": "Dental clinic",
+          "values": [
+            70,
+            0.743
+          ]
+        },
+        {
+          "label": "ReferBIM with Qwen3-VL 4B",
+          "setting": "Fantasy residential building 1",
+          "values": [
+            62,
+            0.823
+          ]
+        },
+        {
+          "label": "ReferBIM with Qwen3-VL 4B",
+          "setting": "Fantasy office building 3",
+          "values": [
+            61,
+            0.836
+          ]
+        },
+        {
+          "label": "ReferBIM with Qwen3-VL 4B",
+          "setting": "Fantasy hotel 2",
+          "values": [
+            68,
+            0.838
+          ]
+        },
+        {
+          "label": "ReferBIM with Qwen3-VL 4B",
+          "setting": "FZK House",
+          "values": [
+            45,
+            0.844
+          ]
+        },
+        {
+          "label": "ReferBIM with Qwen3-VL 4B",
+          "setting": "WBDG office",
+          "values": [
+            65,
+            0.846
+          ]
+        },
+        {
+          "label": "ReferBIM with Qwen3-VL 4B",
+          "setting": "AC20",
+          "values": [
+            59,
+            0.847
+          ]
+        },
+        {
+          "label": "ReferBIM with Qwen3-VL 4B",
+          "setting": "Smiley West",
+          "values": [
+            58,
+            0.862
+          ]
+        },
+        {
+          "label": "ReferBIM with Qwen3-VL 4B",
+          "setting": "Sixty5",
+          "values": [
+            12,
+            0.917
+          ]
+        }
+      ]
+    },
+    {
+      "key": "calibrated-conditions",
+      "title": "Accuracy by description and distractors",
+      "source": "https://arxiv.org/html/2612.29801v1#S6.T9",
+      "retrieved": "2026-12-25",
+      "displayDecimals": 3,
+      "locator": "Table 9b, Section 6.2.3.",
+      "condition": "These groups overlap. The authors separate descriptions with one target from those with several. The test has no multi-target descriptions in the last group.",
+      "columns": [
+        {
+          "name": "One target",
+          "definition": "Number of descriptions with one target.",
+          "kind": "stat",
+          "unit": "descriptions",
+          "better": null
+        },
+        {
+          "name": "Single-target accuracy",
+          "definition": "Share of correct selections among descriptions with one target.",
+          "kind": "score",
+          "unit": "share",
+          "better": "higher"
+        },
+        {
+          "name": "Multiple targets",
+          "definition": "Number of descriptions with several targets.",
+          "kind": "stat",
+          "unit": "descriptions",
+          "better": null
+        },
+        {
+          "name": "Multi-target accuracy",
+          "definition": "Share of exact matches among descriptions with several targets.",
+          "kind": "score",
+          "unit": "share",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "ReferBIM with Qwen3-VL 4B",
+          "setting": "Independent of the view",
+          "values": [
+            78,
+            0.846,
+            28,
+            0.75
+          ]
+        },
+        {
+          "label": "ReferBIM with Qwen3-VL 4B",
+          "setting": "Dependent on the view",
+          "values": [
+            263,
+            0.825,
+            35,
+            0.486
+          ]
+        },
+        {
+          "label": "ReferBIM with Qwen3-VL 4B",
+          "setting": "No distractor of the same class",
+          "values": [
+            87,
+            0.862,
+            31,
+            0.774
+          ]
+        },
+        {
+          "label": "ReferBIM with Qwen3-VL 4B",
+          "setting": "At least one distractor of the same class",
+          "values": [
+            254,
+            0.819,
+            32,
+            0.438
+          ]
+        },
+        {
+          "label": "ReferBIM with Qwen3-VL 4B",
+          "setting": "At least one reference to another element",
+          "values": [
+            48,
+            0.729,
+            0,
+            null
+          ]
+        }
+      ]
+    }
+  ],
   "ifbench": [
     {
       "key": "viridian-sft-comparison",
