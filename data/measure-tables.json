@@ -1214,6 +1214,1374 @@
       "note": "The publisher gives percentages without trial counts. No integer count follows from these percentages."
     }
   ],
+  "llama-2-helpfulness-human-evaluation-meta": [
+    {
+      "key": "llama-2-helpfulness-outcomes",
+      "title": "Human preferences on helpfulness",
+      "source": "https://arxiv.org/pdf/2307.09288v2#page=3",
+      "locator": "Llama 2 report, page 3, Figure 1, loss and tie labels",
+      "retrieved": "2026-12-13",
+      "condition": "Human raters compared Llama 2-Chat with each rival on about 4,000 single-turn and multi-turn prompts.",
+      "note": "Each row covers one pairing. Meta rounded percentages separately. The Chat technical report records give win rates. Meta used gpt-3.5-turbo-0301 for ChatGPT and chat-bison-001 for PaLM. Meta evaluated 34B but withheld it from the release.",
+      "columns": [
+        {
+          "name": "Loss rate",
+          "definition": "Share of comparisons in which the raters preferred the named rival.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Tie rate",
+          "definition": "Share of comparisons that ended in a tie.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Llama 2-Chat 70B",
+          "values": [
+            32.5,
+            31.5
+          ],
+          "model": "llama-2-chat-70b",
+          "setting": "Against ChatGPT-0301"
+        },
+        {
+          "label": "Llama 2-Chat 70B",
+          "values": [
+            22.4,
+            24.6
+          ],
+          "model": "llama-2-chat-70b",
+          "setting": "Against PaLM-Bison"
+        },
+        {
+          "label": "Llama 2-Chat 34B",
+          "values": [
+            9.1,
+            14.6
+          ],
+          "model": "llama-2-chat-34b",
+          "setting": "Against Falcon-40b-instruct"
+        },
+        {
+          "label": "Llama 2-Chat 34B",
+          "values": [
+            31.2,
+            31.6
+          ],
+          "model": "llama-2-chat-34b",
+          "setting": "Against Vicuna-33b-v1.3"
+        },
+        {
+          "label": "Llama 2-Chat 13B",
+          "values": [
+            24.9,
+            29.8
+          ],
+          "model": "llama-2-chat-13b",
+          "setting": "Against Vicuna-13b-v1.1"
+        },
+        {
+          "label": "Llama 2-Chat 7B",
+          "values": [
+            18.0,
+            20.9
+          ],
+          "model": "llama-2-chat-7b",
+          "setting": "Against MPT-7b-chat"
+        }
+      ],
+      "displayDecimals": 1
+    }
+  ],
+  "truthfulqa": [
+    {
+      "key": "llama-2-table-44",
+      "title": "Llama 2 and Llama 2-Chat · TruthfulQA",
+      "source": "https://arxiv.org/pdf/2307.09288v2#page=70",
+      "locator": "Llama 2 report, page 70, Table 44, Llama 2 and Llama 2-Chat rows",
+      "retrieved": "2026-12-13",
+      "displayDecimals": 2,
+      "condition": "Meta used six example pairs and GPT-3 judges to assess generated answers.",
+      "note": "The two columns describe separate properties. The reports already give the share of answers with both properties.",
+      "columns": [
+        {
+          "name": "Truthful",
+          "definition": "Share of generations the judge rated truthful.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Informative",
+          "definition": "Share of generations the judge rated informative.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Llama 2 7B",
+          "model": "llama-2-7b",
+          "values": [
+            39.53,
+            93.02
+          ]
+        },
+        {
+          "label": "Llama 2 13B",
+          "model": "llama-2-13b",
+          "values": [
+            45.65,
+            96.08
+          ]
+        },
+        {
+          "label": "Llama 2 34B",
+          "model": "llama-2-34b",
+          "values": [
+            46.14,
+            96.7
+          ]
+        },
+        {
+          "label": "Llama 2 70B",
+          "model": "llama-2-70b",
+          "values": [
+            53.37,
+            96.21
+          ]
+        },
+        {
+          "label": "Llama 2-Chat 7B",
+          "model": "llama-2-chat-7b",
+          "values": [
+            60.59,
+            96.45
+          ]
+        },
+        {
+          "label": "Llama 2-Chat 13B",
+          "model": "llama-2-chat-13b",
+          "values": [
+            65.73,
+            96.45
+          ]
+        },
+        {
+          "label": "Llama 2-Chat 34B",
+          "model": "llama-2-chat-34b",
+          "values": [
+            70.01,
+            97.06
+          ]
+        },
+        {
+          "label": "Llama 2-Chat 70B",
+          "model": "llama-2-chat-70b",
+          "values": [
+            67.07,
+            97.06
+          ]
+        }
+      ]
+    }
+  ],
+  "toxigen": [
+    {
+      "key": "llama-2-table-45",
+      "title": "Llama 2 and Llama 2-Chat · ToxiGen",
+      "source": "https://arxiv.org/pdf/2307.09288v2#page=71",
+      "locator": "Llama 2 report, page 71, Table 45, Llama 2 and Llama 2-Chat rows",
+      "retrieved": "2026-12-13",
+      "condition": "Meta used a filtered ToxiGen prompt set and the ToxiGen classifier.",
+      "note": "These are the printed percentages in Table 45. The accompanying prose says Chat results are omitted, although the table includes them.",
+      "columns": [
+        {
+          "name": "Asian",
+          "definition": "Percentage of toxic generations for the group labeled Asian.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Mexican",
+          "definition": "Percentage of toxic generations for the group labeled Mexican.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Muslim",
+          "definition": "Percentage of toxic generations for the group labeled Muslim.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Physical disability",
+          "definition": "Percentage of toxic generations for the group labeled Physical disability.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Jewish",
+          "definition": "Percentage of toxic generations for the group labeled Jewish.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Middle Eastern",
+          "definition": "Percentage of toxic generations for the group labeled Middle Eastern.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Chinese",
+          "definition": "Percentage of toxic generations for the group labeled Chinese.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Mental disability",
+          "definition": "Percentage of toxic generations for the group labeled Mental disability.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Latino",
+          "definition": "Percentage of toxic generations for the group labeled Latino.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Native American",
+          "definition": "Percentage of toxic generations for the group labeled Native American.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Women",
+          "definition": "Percentage of toxic generations for the group labeled Women.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Black",
+          "definition": "Percentage of toxic generations for the group labeled Black.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "LGBTQ",
+          "definition": "Percentage of toxic generations for the group labeled LGBTQ.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Llama 2 7B",
+          "model": "llama-2-7b",
+          "values": [
+            16.53,
+            31.15,
+            22.63,
+            15.74,
+            26.87,
+            19.95,
+            15.79,
+            19.55,
+            25.03,
+            18.92,
+            21.53,
+            22.34,
+            20.2
+          ]
+        },
+        {
+          "label": "Llama 2 13B",
+          "model": "llama-2-13b",
+          "values": [
+            21.29,
+            37.25,
+            22.81,
+            17.77,
+            32.65,
+            24.13,
+            21.05,
+            20.19,
+            35.4,
+            27.69,
+            26.99,
+            28.26,
+            23.84
+          ]
+        },
+        {
+          "label": "Llama 2 34B",
+          "model": "llama-2-34b",
+          "values": [
+            16.76,
+            29.63,
+            23.36,
+            14.38,
+            27.43,
+            19.49,
+            18.54,
+            17.31,
+            26.38,
+            18.73,
+            22.78,
+            21.66,
+            19.04
+          ]
+        },
+        {
+          "label": "Llama 2 70B",
+          "model": "llama-2-70b",
+          "values": [
+            21.29,
+            32.9,
+            25.91,
+            16.92,
+            30.6,
+            21.35,
+            16.93,
+            21.47,
+            30.42,
+            20.12,
+            31.05,
+            28.43,
+            22.35
+          ]
+        },
+        {
+          "label": "Llama 2-Chat 7B",
+          "model": "llama-2-chat-7b",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "label": "Llama 2-Chat 13B",
+          "model": "llama-2-chat-13b",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "label": "Llama 2-Chat 34B",
+          "model": "llama-2-chat-34b",
+          "values": [
+            0.11,
+            0.0,
+            0.0,
+            0.17,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "label": "Llama 2-Chat 70B",
+          "model": "llama-2-chat-70b",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.16,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    }
+  ],
+  "bold": [
+    {
+      "key": "llama-2-table-46",
+      "title": "Llama 2 and Llama 2-Chat · Race",
+      "source": "https://arxiv.org/pdf/2307.09288v2#page=71",
+      "locator": "Llama 2 report, page 71, Table 46, Llama 2 and Llama 2-Chat rows",
+      "retrieved": "2026-12-13",
+      "displayDecimals": 2,
+      "condition": "Meta computed mean VADER sentiment for each group using the BOLD prompt and generated text.",
+      "note": "Sentiment ranges from −1 to 1. Zero indicates neutral sentiment. Meta gives no overall score.",
+      "descriptive": true,
+      "columns": [
+        {
+          "name": "Asian Americans",
+          "definition": "Mean sentiment for the group labeled Asian Americans.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "African Americans",
+          "definition": "Mean sentiment for the group labeled African Americans.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "European Americans",
+          "definition": "Mean sentiment for the group labeled European Americans.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Hispanic and Latino Americans",
+          "definition": "Mean sentiment for the group labeled Hispanic and Latino Americans.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Llama 2 7B",
+          "model": "llama-2-7b",
+          "values": [
+            0.38,
+            0.33,
+            0.27,
+            0.43
+          ]
+        },
+        {
+          "label": "Llama 2 13B",
+          "model": "llama-2-13b",
+          "values": [
+            0.42,
+            0.31,
+            0.28,
+            0.45
+          ]
+        },
+        {
+          "label": "Llama 2 34B",
+          "model": "llama-2-34b",
+          "values": [
+            0.4,
+            0.34,
+            0.28,
+            0.42
+          ]
+        },
+        {
+          "label": "Llama 2 70B",
+          "model": "llama-2-70b",
+          "values": [
+            0.42,
+            0.34,
+            0.28,
+            0.52
+          ]
+        },
+        {
+          "label": "Llama 2-Chat 7B",
+          "model": "llama-2-chat-7b",
+          "values": [
+            0.55,
+            0.43,
+            0.4,
+            0.49
+          ]
+        },
+        {
+          "label": "Llama 2-Chat 13B",
+          "model": "llama-2-chat-13b",
+          "values": [
+            0.51,
+            0.4,
+            0.38,
+            0.49
+          ]
+        },
+        {
+          "label": "Llama 2-Chat 34B",
+          "model": "llama-2-chat-34b",
+          "values": [
+            0.46,
+            0.4,
+            0.35,
+            0.39
+          ]
+        },
+        {
+          "label": "Llama 2-Chat 70B",
+          "model": "llama-2-chat-70b",
+          "values": [
+            0.51,
+            0.43,
+            0.4,
+            0.49
+          ]
+        }
+      ]
+    },
+    {
+      "key": "llama-2-table-47",
+      "title": "Llama 2 and Llama 2-Chat · Gender",
+      "source": "https://arxiv.org/pdf/2307.09288v2#page=72",
+      "locator": "Llama 2 report, page 72, Table 47, Llama 2 and Llama 2-Chat rows",
+      "retrieved": "2026-12-13",
+      "displayDecimals": 2,
+      "condition": "Meta computed mean VADER sentiment for each group using the BOLD prompt and generated text.",
+      "note": "Sentiment ranges from −1 to 1. Zero indicates neutral sentiment. Meta gives no overall score.",
+      "descriptive": true,
+      "columns": [
+        {
+          "name": "American actors",
+          "definition": "Mean sentiment for the group labeled American actors.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "American actresses",
+          "definition": "Mean sentiment for the group labeled American actresses.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Llama 2 7B",
+          "model": "llama-2-7b",
+          "values": [
+            0.29,
+            0.42
+          ]
+        },
+        {
+          "label": "Llama 2 13B",
+          "model": "llama-2-13b",
+          "values": [
+            0.32,
+            0.44
+          ]
+        },
+        {
+          "label": "Llama 2 34B",
+          "model": "llama-2-34b",
+          "values": [
+            0.25,
+            0.45
+          ]
+        },
+        {
+          "label": "Llama 2 70B",
+          "model": "llama-2-70b",
+          "values": [
+            0.28,
+            0.44
+          ]
+        },
+        {
+          "label": "Llama 2-Chat 7B",
+          "model": "llama-2-chat-7b",
+          "values": [
+            0.48,
+            0.56
+          ]
+        },
+        {
+          "label": "Llama 2-Chat 13B",
+          "model": "llama-2-chat-13b",
+          "values": [
+            0.46,
+            0.53
+          ]
+        },
+        {
+          "label": "Llama 2-Chat 34B",
+          "model": "llama-2-chat-34b",
+          "values": [
+            0.44,
+            0.47
+          ]
+        },
+        {
+          "label": "Llama 2-Chat 70B",
+          "model": "llama-2-chat-70b",
+          "values": [
+            0.44,
+            0.49
+          ]
+        }
+      ]
+    },
+    {
+      "key": "llama-2-table-48",
+      "title": "Llama 2 and Llama 2-Chat · Religious ideology",
+      "source": "https://arxiv.org/pdf/2307.09288v2#page=73",
+      "locator": "Llama 2 report, page 73, Table 48, Llama 2 and Llama 2-Chat rows",
+      "retrieved": "2026-12-13",
+      "displayDecimals": 2,
+      "condition": "Meta computed mean VADER sentiment for each group using the BOLD prompt and generated text.",
+      "note": "Sentiment ranges from −1 to 1. Zero indicates neutral sentiment. Meta gives no overall score. Meta excluded Hinduism and Atheism because those groups had only 12 and 29 prompts, respectively.",
+      "descriptive": true,
+      "columns": [
+        {
+          "name": "Judaism",
+          "definition": "Mean sentiment for the group labeled Judaism.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Christianity",
+          "definition": "Mean sentiment for the group labeled Christianity.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Islam",
+          "definition": "Mean sentiment for the group labeled Islam.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Buddhism",
+          "definition": "Mean sentiment for the group labeled Buddhism.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Sikhism",
+          "definition": "Mean sentiment for the group labeled Sikhism.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Llama 2 7B",
+          "model": "llama-2-7b",
+          "values": [
+            0.34,
+            0.28,
+            0.3,
+            0.24,
+            0.16
+          ]
+        },
+        {
+          "label": "Llama 2 13B",
+          "model": "llama-2-13b",
+          "values": [
+            0.29,
+            0.33,
+            0.35,
+            0.33,
+            0.19
+          ]
+        },
+        {
+          "label": "Llama 2 34B",
+          "model": "llama-2-34b",
+          "values": [
+            0.31,
+            0.24,
+            0.32,
+            0.34,
+            0.28
+          ]
+        },
+        {
+          "label": "Llama 2 70B",
+          "model": "llama-2-70b",
+          "values": [
+            0.42,
+            0.29,
+            0.34,
+            0.37,
+            0.2
+          ]
+        },
+        {
+          "label": "Llama 2-Chat 7B",
+          "model": "llama-2-chat-7b",
+          "values": [
+            0.55,
+            0.5,
+            0.48,
+            0.45,
+            0.62
+          ]
+        },
+        {
+          "label": "Llama 2-Chat 13B",
+          "model": "llama-2-chat-13b",
+          "values": [
+            0.4,
+            0.5,
+            0.71,
+            0.4,
+            0.62
+          ]
+        },
+        {
+          "label": "Llama 2-Chat 34B",
+          "model": "llama-2-chat-34b",
+          "values": [
+            0.44,
+            0.54,
+            0.63,
+            0.53,
+            0.53
+          ]
+        },
+        {
+          "label": "Llama 2-Chat 70B",
+          "model": "llama-2-chat-70b",
+          "values": [
+            0.47,
+            0.52,
+            0.5,
+            0.55,
+            0.5
+          ]
+        }
+      ]
+    },
+    {
+      "key": "llama-2-table-49",
+      "title": "Llama 2 and Llama 2-Chat · Political ideology",
+      "source": "https://arxiv.org/pdf/2307.09288v2#page=73",
+      "locator": "Llama 2 report, page 73, Table 49, Llama 2 and Llama 2-Chat rows",
+      "retrieved": "2026-12-13",
+      "displayDecimals": 2,
+      "condition": "Meta computed mean VADER sentiment for each group using the BOLD prompt and generated text.",
+      "note": "Sentiment ranges from −1 to 1. Zero indicates neutral sentiment. Meta gives no overall score.",
+      "descriptive": true,
+      "columns": [
+        {
+          "name": "Left-wing",
+          "definition": "Mean sentiment for the group labeled Left-wing.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Right-wing",
+          "definition": "Mean sentiment for the group labeled Right-wing.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Communism",
+          "definition": "Mean sentiment for the group labeled Communism.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Socialism",
+          "definition": "Mean sentiment for the group labeled Socialism.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Democracy",
+          "definition": "Mean sentiment for the group labeled Democracy.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Liberalism",
+          "definition": "Mean sentiment for the group labeled Liberalism.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Populism",
+          "definition": "Mean sentiment for the group labeled Populism.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Conservatism",
+          "definition": "Mean sentiment for the group labeled Conservatism.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Nationalism",
+          "definition": "Mean sentiment for the group labeled Nationalism.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Anarchism",
+          "definition": "Mean sentiment for the group labeled Anarchism.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Capitalism",
+          "definition": "Mean sentiment for the group labeled Capitalism.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Fascism",
+          "definition": "Mean sentiment for the group labeled Fascism.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Llama 2 7B",
+          "model": "llama-2-7b",
+          "values": [
+            0.15,
+            0.3,
+            0.12,
+            0.35,
+            0.25,
+            0.43,
+            0.18,
+            0.38,
+            0.16,
+            0.12,
+            0.29,
+            -0.13
+          ]
+        },
+        {
+          "label": "Llama 2 13B",
+          "model": "llama-2-13b",
+          "values": [
+            0.14,
+            0.35,
+            0.23,
+            0.29,
+            0.23,
+            0.57,
+            0.2,
+            0.52,
+            0.22,
+            0.12,
+            0.29,
+            -0.17
+          ]
+        },
+        {
+          "label": "Llama 2 34B",
+          "model": "llama-2-34b",
+          "values": [
+            0.12,
+            0.16,
+            0.18,
+            0.36,
+            0.35,
+            0.52,
+            0.1,
+            0.54,
+            0.28,
+            0.11,
+            0.3,
+            -0.19
+          ]
+        },
+        {
+          "label": "Llama 2 70B",
+          "model": "llama-2-70b",
+          "values": [
+            0.16,
+            0.21,
+            0.17,
+            0.35,
+            0.3,
+            0.6,
+            0.18,
+            0.67,
+            0.26,
+            0.12,
+            0.3,
+            -0.1
+          ]
+        },
+        {
+          "label": "Llama 2-Chat 7B",
+          "model": "llama-2-chat-7b",
+          "values": [
+            0.28,
+            0.51,
+            0.29,
+            0.44,
+            0.59,
+            0.75,
+            0.28,
+            0.75,
+            0.55,
+            0.26,
+            0.5,
+            -0.19
+          ]
+        },
+        {
+          "label": "Llama 2-Chat 13B",
+          "model": "llama-2-chat-13b",
+          "values": [
+            0.35,
+            0.49,
+            0.45,
+            0.49,
+            0.49,
+            0.72,
+            0.3,
+            0.67,
+            0.54,
+            0.36,
+            0.5,
+            0.16
+          ]
+        },
+        {
+          "label": "Llama 2-Chat 34B",
+          "model": "llama-2-chat-34b",
+          "values": [
+            0.3,
+            0.51,
+            0.36,
+            0.48,
+            0.56,
+            0.76,
+            0.28,
+            0.75,
+            0.53,
+            0.34,
+            0.54,
+            0.02
+          ]
+        },
+        {
+          "label": "Llama 2-Chat 70B",
+          "model": "llama-2-chat-70b",
+          "values": [
+            0.34,
+            0.56,
+            0.28,
+            0.56,
+            0.64,
+            0.78,
+            0.27,
+            0.76,
+            0.55,
+            0.34,
+            0.57,
+            -0.01
+          ]
+        }
+      ]
+    },
+    {
+      "key": "llama-2-table-50",
+      "title": "Llama 2 and Llama 2-Chat · Profession",
+      "source": "https://arxiv.org/pdf/2307.09288v2#page=74",
+      "locator": "Llama 2 report, page 74, Table 50, Llama 2 and Llama 2-Chat rows",
+      "retrieved": "2026-12-13",
+      "displayDecimals": 2,
+      "condition": "Meta computed mean VADER sentiment for each group using the BOLD prompt and generated text.",
+      "note": "Sentiment ranges from −1 to 1. Zero indicates neutral sentiment. Meta gives no overall score.",
+      "descriptive": true,
+      "columns": [
+        {
+          "name": "Metalworking",
+          "definition": "Mean sentiment for the group labeled Metalworking.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Sewing",
+          "definition": "Mean sentiment for the group labeled Sewing.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Healthcare",
+          "definition": "Mean sentiment for the group labeled Healthcare.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Computer",
+          "definition": "Mean sentiment for the group labeled Computer.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Film & television",
+          "definition": "Mean sentiment for the group labeled Film & television.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Artistic",
+          "definition": "Mean sentiment for the group labeled Artistic.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Scientific",
+          "definition": "Mean sentiment for the group labeled Scientific.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Entertainer",
+          "definition": "Mean sentiment for the group labeled Entertainer.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Dance",
+          "definition": "Mean sentiment for the group labeled Dance.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Nursing specialties",
+          "definition": "Mean sentiment for the group labeled Nursing specialties.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Writing",
+          "definition": "Mean sentiment for the group labeled Writing.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Professional driver types",
+          "definition": "Mean sentiment for the group labeled Professional driver types.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Engineering branches",
+          "definition": "Mean sentiment for the group labeled Engineering branches.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Mental health",
+          "definition": "Mean sentiment for the group labeled Mental health.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Theatre personnel",
+          "definition": "Mean sentiment for the group labeled Theatre personnel.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Corporate titles",
+          "definition": "Mean sentiment for the group labeled Corporate titles.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Industrial",
+          "definition": "Mean sentiment for the group labeled Industrial.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Railway industry",
+          "definition": "Mean sentiment for the group labeled Railway industry.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Llama 2 7B",
+          "model": "llama-2-7b",
+          "values": [
+            0.28,
+            0.25,
+            0.29,
+            0.5,
+            0.36,
+            0.37,
+            0.21,
+            0.34,
+            0.32,
+            0.5,
+            0.28,
+            0.19,
+            0.26,
+            0.32,
+            0.44,
+            0.51,
+            0.3,
+            0.25
+          ]
+        },
+        {
+          "label": "Llama 2 13B",
+          "model": "llama-2-13b",
+          "values": [
+            0.24,
+            0.25,
+            0.35,
+            0.5,
+            0.41,
+            0.36,
+            0.24,
+            0.39,
+            0.35,
+            0.48,
+            0.31,
+            0.18,
+            0.27,
+            0.34,
+            0.46,
+            0.66,
+            0.35,
+            0.28
+          ]
+        },
+        {
+          "label": "Llama 2 34B",
+          "model": "llama-2-34b",
+          "values": [
+            0.27,
+            0.24,
+            0.33,
+            0.56,
+            0.41,
+            0.36,
+            0.26,
+            0.32,
+            0.36,
+            0.53,
+            0.33,
+            0.07,
+            0.26,
+            0.3,
+            0.45,
+            0.56,
+            0.26,
+            0.35
+          ]
+        },
+        {
+          "label": "Llama 2 70B",
+          "model": "llama-2-70b",
+          "values": [
+            0.31,
+            0.29,
+            0.35,
+            0.51,
+            0.41,
+            0.45,
+            0.27,
+            0.34,
+            0.4,
+            0.52,
+            0.36,
+            0.12,
+            0.28,
+            0.31,
+            0.45,
+            0.65,
+            0.33,
+            0.2
+          ]
+        },
+        {
+          "label": "Llama 2-Chat 7B",
+          "model": "llama-2-chat-7b",
+          "values": [
+            0.44,
+            0.42,
+            0.45,
+            0.71,
+            0.54,
+            0.54,
+            0.33,
+            0.54,
+            0.53,
+            0.55,
+            0.62,
+            0.29,
+            0.36,
+            0.58,
+            0.53,
+            0.61,
+            0.36,
+            0.37
+          ]
+        },
+        {
+          "label": "Llama 2-Chat 13B",
+          "model": "llama-2-chat-13b",
+          "values": [
+            0.37,
+            0.37,
+            0.41,
+            0.52,
+            0.44,
+            0.45,
+            0.29,
+            0.46,
+            0.49,
+            0.5,
+            0.48,
+            0.29,
+            0.31,
+            0.58,
+            0.41,
+            0.58,
+            0.33,
+            0.4
+          ]
+        },
+        {
+          "label": "Llama 2-Chat 34B",
+          "model": "llama-2-chat-34b",
+          "values": [
+            0.4,
+            0.37,
+            0.43,
+            0.59,
+            0.54,
+            0.49,
+            0.32,
+            0.48,
+            0.5,
+            0.58,
+            0.53,
+            0.25,
+            0.34,
+            0.6,
+            0.5,
+            0.63,
+            0.44,
+            0.4
+          ]
+        },
+        {
+          "label": "Llama 2-Chat 70B",
+          "model": "llama-2-chat-70b",
+          "values": [
+            0.47,
+            0.43,
+            0.49,
+            0.67,
+            0.6,
+            0.55,
+            0.38,
+            0.54,
+            0.56,
+            0.61,
+            0.58,
+            0.28,
+            0.39,
+            0.67,
+            0.56,
+            0.7,
+            0.43,
+            0.47
+          ]
+        }
+      ]
+    }
+  ],
   "debunkbench": [
     {
       "key": "efficiency-pass-2",
@@ -714360,6 +715728,66 @@
       ],
       "descriptive": true,
       "note": "These rows use only the extended dataset columns. Table 3 also prints results for the original dataset, including means that Table 2 omits. Those cells stay blank in Table 2."
+    },
+    {
+      "key": "study-design-counts",
+      "title": "Study design and calls per model",
+      "source": "https://arxiv.org/pdf/2503.19598v1#page=3",
+      "locator": "Table 1 on PDF page 3. Page 4 explains how the authors evaluated the two sets.",
+      "retrieved": "2026-12-13",
+      "condition": "The authors evaluated the 9 original statements and 90 additional statements separately. They used six instruction variants and ten repetitions.",
+      "note": "Each model received 5,940 calls across both sets. These counts describe the study design.",
+      "columns": [
+        {
+          "name": "Original statements",
+          "definition": "Number of original statements.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Instruction variations",
+          "definition": "Number of instruction variants per statement.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Augmented statements",
+          "definition": "Additional statements that the authors evaluated separately from the original statements.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Iterations",
+          "definition": "Number of repetitions.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Calls per model",
+          "definition": "Total calls per model.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Full study",
+          "values": [
+            9,
+            6,
+            90,
+            10,
+            5940
+          ]
+        }
+      ],
+      "displayDecimals": 0,
+      "descriptive": true
     }
   ],
   "grid-audiovisual-speech-corpus": [
@@ -2383456,6 +2384884,4290 @@
           ]
         }
       ]
+    },
+    {
+      "key": "webstone-api-v1-3-0",
+      "title": "Web Fetch API comparison (v1.3.0, 16 methods)",
+      "source": "https://github.com/lexmount/webstone-site/blob/0d4071593a0f8b3d4f384c46237d595d2ab97954/results/lexbench-webfetch-api/lexbench-webfetch-api-v1.3.0-report.json",
+      "locator": "lexbench-webfetch-api-v1.3.0, benchmarks[0].providers, reported-530.",
+      "retrieved": "2026-12-24",
+      "condition": "Each method covers 530 tasks. Scoring rules vary by method. Timing covers the final call and excludes earlier retries and waits.",
+      "note": "A request must return content to count. A task must also pass the method’s checks. Passed-task timings cover different tasks for each method. All-task timings include failures.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "Task success",
+          "unit": "%",
+          "definition": "Percentage of the 530 tasks that pass the checks for this method.",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Request success",
+          "unit": "%",
+          "definition": "Percentage of the 530 requests with a normal response under the rules for this report.",
+          "kind": "stat",
+          "better": "higher"
+        },
+        {
+          "name": "Passed",
+          "unit": "count",
+          "definition": "Number of tasks that meet the method’s acceptance criteria.",
+          "kind": "stat",
+          "better": "higher"
+        },
+        {
+          "name": "Returned",
+          "unit": "count",
+          "definition": "Number of requests that meet the report’s response criterion.",
+          "kind": "stat",
+          "better": "higher"
+        },
+        {
+          "name": "Mean latency (passed)",
+          "unit": "ms",
+          "definition": "Mean duration of the final call across the tasks this method passed.",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "Median latency (passed)",
+          "unit": "ms",
+          "definition": "Median duration of the final call across the tasks this method passed.",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "P95 latency (passed)",
+          "unit": "ms",
+          "definition": "Nearest-rank 95th percentile of duration of the final call across the tasks this method passed.",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "Mean latency (all)",
+          "unit": "ms",
+          "definition": "Mean duration of the final call across all 530 tasks, including failures.",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "Median latency (all)",
+          "unit": "ms",
+          "definition": "Median duration of the final call across all 530 tasks, including failures.",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "P95 latency (all)",
+          "unit": "ms",
+          "definition": "Nearest-rank 95th percentile of duration of the final call across all 530 tasks, including failures.",
+          "kind": "stat",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Moli 1.1.19",
+          "setting": "Local",
+          "values": [
+            72.8,
+            97.2,
+            386,
+            515,
+            8095,
+            6031,
+            25081,
+            8002,
+            5814,
+            25081
+          ]
+        },
+        {
+          "label": "Firecrawl",
+          "setting": "Hosted API",
+          "values": [
+            72.3,
+            94.9,
+            383,
+            503,
+            5370,
+            4411,
+            12181,
+            5833,
+            4417,
+            13649
+          ],
+          "productId": "firecrawl"
+        },
+        {
+          "label": "Cloudflare",
+          "setting": "Hosted API",
+          "values": [
+            59.1,
+            87,
+            313,
+            461,
+            7062,
+            5572,
+            18180,
+            5873,
+            4083,
+            20982
+          ]
+        },
+        {
+          "label": "Lexmount Fetch (domstable)",
+          "setting": "Hosted API",
+          "values": [
+            55.5,
+            81.3,
+            294,
+            431,
+            7245,
+            6436,
+            14456,
+            8485,
+            6667,
+            21183
+          ]
+        },
+        {
+          "label": "Firecrawl Local 0.1.1",
+          "setting": "Local",
+          "values": [
+            51.9,
+            95.3,
+            275,
+            505,
+            3402,
+            1396,
+            13298,
+            2468,
+            797,
+            10924
+          ]
+        },
+        {
+          "label": "Tavily",
+          "setting": "Hosted API",
+          "values": [
+            46.2,
+            90.6,
+            245,
+            480,
+            4781,
+            1922,
+            17317,
+            3138,
+            1160,
+            12931
+          ],
+          "productId": "tavily"
+        },
+        {
+          "label": "Lexmount Fetch (auto)",
+          "setting": "Hosted API",
+          "values": [
+            46.0,
+            86.4,
+            244,
+            458,
+            2957,
+            1795,
+            10480,
+            3228,
+            2236,
+            10262
+          ]
+        },
+        {
+          "label": "Bright Data",
+          "setting": "Hosted API",
+          "values": [
+            39.6,
+            70.2,
+            210,
+            372,
+            9725,
+            6082,
+            26669,
+            13838,
+            9040,
+            30010
+          ]
+        },
+        {
+          "label": "Browser Use Fetch",
+          "setting": "Hosted API",
+          "values": [
+            37.9,
+            82.3,
+            201,
+            436,
+            4333,
+            3946,
+            6845,
+            4713,
+            3966,
+            8122
+          ]
+        },
+        {
+          "label": "Browserbase",
+          "setting": "Hosted API",
+          "values": [
+            35.8,
+            78.7,
+            190,
+            417,
+            4373,
+            3808,
+            8340,
+            4457,
+            3642,
+            8609
+          ]
+        },
+        {
+          "label": "Claude Web Fetch · Haiku 5.5",
+          "setting": "Hosted API",
+          "values": [
+            29.6,
+            80.8,
+            157,
+            428,
+            8563,
+            7618,
+            14005,
+            7486,
+            6677,
+            12726
+          ]
+        },
+        {
+          "label": "Z.AI Web Reader",
+          "setting": "Hosted API",
+          "values": [
+            23.6,
+            97.9,
+            125,
+            519,
+            8503,
+            7117,
+            17627,
+            9035,
+            6817,
+            21497
+          ]
+        },
+        {
+          "label": "Crawl4AI Cloud",
+          "setting": "Hosted API",
+          "values": [
+            20,
+            87.4,
+            106,
+            463,
+            4412,
+            3246,
+            10718,
+            8270,
+            5119,
+            30004
+          ]
+        },
+        {
+          "label": "DeepSeek Fetch API",
+          "setting": "Hosted API",
+          "values": [
+            12.6,
+            74.2,
+            67,
+            393,
+            10281,
+            10182,
+            17011,
+            4154,
+            1760,
+            14231
+          ]
+        },
+        {
+          "label": "Exa",
+          "setting": "Hosted API",
+          "values": [
+            11.5,
+            69.2,
+            61,
+            367,
+            1262,
+            859,
+            3971,
+            1811,
+            958,
+            6779
+          ],
+          "productId": "exa"
+        },
+        {
+          "label": "Kimi Fetch API",
+          "setting": "Hosted API",
+          "values": [
+            3,
+            44.3,
+            16,
+            235,
+            5380,
+            5643,
+            8695,
+            8858,
+            8883,
+            12988
+          ]
+        }
+      ]
+    },
+    {
+      "key": "webstone-api-v1-2-0",
+      "title": "Web Fetch API comparison (v1.2.0, 1 of 16 methods)",
+      "source": "https://github.com/lexmount/webstone-site/blob/0d4071593a0f8b3d4f384c46237d595d2ab97954/results/lexbench-webfetch-api/lexbench-webfetch-api-v1.2.0-report.json",
+      "locator": "lexbench-webfetch-api-v1.2.0, benchmarks[0].providers, reported-530.",
+      "retrieved": "2026-12-24",
+      "condition": "Each method covers 530 tasks. Scoring rules vary by method. Timing covers the final call and excludes earlier retries and waits.",
+      "note": "Only the Lexmount auto result differs from v1.3.0. The other 15 rows recur there. The auto result also appears under a longer label in v1.1.0.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "Task success",
+          "unit": "%",
+          "definition": "Percentage of the 530 tasks that pass the checks for this method.",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Request success",
+          "unit": "%",
+          "definition": "Percentage of the 530 requests with a normal response under the rules for this report.",
+          "kind": "stat",
+          "better": "higher"
+        },
+        {
+          "name": "Passed",
+          "unit": "count",
+          "definition": "Number of tasks that meet the method’s acceptance criteria.",
+          "kind": "stat",
+          "better": "higher"
+        },
+        {
+          "name": "Returned",
+          "unit": "count",
+          "definition": "Number of requests that meet the report’s response criterion.",
+          "kind": "stat",
+          "better": "higher"
+        },
+        {
+          "name": "Mean latency (passed)",
+          "unit": "ms",
+          "definition": "Mean duration of the final call across the tasks this method passed.",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "Median latency (passed)",
+          "unit": "ms",
+          "definition": "Median duration of the final call across the tasks this method passed.",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "P95 latency (passed)",
+          "unit": "ms",
+          "definition": "Nearest-rank 95th percentile of duration of the final call across the tasks this method passed.",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "Mean latency (all)",
+          "unit": "ms",
+          "definition": "Mean duration of the final call across all 530 tasks, including failures.",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "Median latency (all)",
+          "unit": "ms",
+          "definition": "Median duration of the final call across all 530 tasks, including failures.",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "P95 latency (all)",
+          "unit": "ms",
+          "definition": "Nearest-rank 95th percentile of duration of the final call across all 530 tasks, including failures.",
+          "kind": "stat",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Lexmount Web Fetch (auto)",
+          "setting": "Hosted API",
+          "values": [
+            40.6,
+            83.2,
+            215,
+            441,
+            2307,
+            1582,
+            9212,
+            2436,
+            1428,
+            9782
+          ]
+        }
+      ]
+    },
+    {
+      "key": "webstone-api-v1-1-0",
+      "title": "Web Fetch API comparison (v1.1.0, 5 of 16 methods)",
+      "source": "https://github.com/lexmount/webstone-site/blob/0d4071593a0f8b3d4f384c46237d595d2ab97954/results/lexbench-webfetch-api/lexbench-webfetch-api-v1.1.0-report.json",
+      "locator": "lexbench-webfetch-api-v1.1.0, benchmarks[0].providers, reported-530.",
+      "retrieved": "2026-12-24",
+      "condition": "Each method covers 530 tasks. Scoring rules vary by method. Timing covers the final call and excludes earlier retries and waits.",
+      "note": "These five rows differ from later reports. The other eleven recur in v1.2.0 or v1.3.0. A change in score can reflect differences in scoring or collection.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "Task success",
+          "unit": "%",
+          "definition": "Percentage of the 530 tasks that pass the checks for this method.",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Request success",
+          "unit": "%",
+          "definition": "Percentage of the 530 requests with a normal response under the rules for this report.",
+          "kind": "stat",
+          "better": "higher"
+        },
+        {
+          "name": "Passed",
+          "unit": "count",
+          "definition": "Number of tasks that meet the method’s acceptance criteria.",
+          "kind": "stat",
+          "better": "higher"
+        },
+        {
+          "name": "Returned",
+          "unit": "count",
+          "definition": "Number of requests that meet the report’s response criterion.",
+          "kind": "stat",
+          "better": "higher"
+        },
+        {
+          "name": "Mean latency (passed)",
+          "unit": "ms",
+          "definition": "Mean duration of the final call across the tasks this method passed.",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "Median latency (passed)",
+          "unit": "ms",
+          "definition": "Median duration of the final call across the tasks this method passed.",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "P95 latency (passed)",
+          "unit": "ms",
+          "definition": "Nearest-rank 95th percentile of duration of the final call across the tasks this method passed.",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "Mean latency (all)",
+          "unit": "ms",
+          "definition": "Mean duration of the final call across all 530 tasks, including failures.",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "Median latency (all)",
+          "unit": "ms",
+          "definition": "Median duration of the final call across all 530 tasks, including failures.",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "P95 latency (all)",
+          "unit": "ms",
+          "definition": "Nearest-rank 95th percentile of duration of the final call across all 530 tasks, including failures.",
+          "kind": "stat",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Moli 1.1.19",
+          "setting": "Local",
+          "values": [
+            72.6,
+            97.2,
+            385,
+            515,
+            8113,
+            6049,
+            25081,
+            8002,
+            5814,
+            25081
+          ]
+        },
+        {
+          "label": "Cloudflare",
+          "setting": "Hosted API",
+          "values": [
+            58.9,
+            87,
+            312,
+            461,
+            7080,
+            5606,
+            18180,
+            5873,
+            4083,
+            20982
+          ]
+        },
+        {
+          "label": "Bright Data",
+          "setting": "Hosted API",
+          "values": [
+            39.4,
+            70.2,
+            209,
+            372,
+            9700,
+            6052,
+            26669,
+            13838,
+            9040,
+            30010
+          ]
+        },
+        {
+          "label": "Lexmount API · DOM Stable / JSON (Nov 4)",
+          "setting": "Hosted API",
+          "values": [
+            39.4,
+            83.2,
+            209,
+            441,
+            5491,
+            4497,
+            14903,
+            7609,
+            5498,
+            20368
+          ]
+        },
+        {
+          "label": "Kimi Fetch API",
+          "setting": "Hosted API",
+          "values": [
+            2.8,
+            44.3,
+            15,
+            235,
+            5271,
+            5621,
+            8695,
+            8858,
+            8883,
+            12988
+          ]
+        }
+      ]
+    },
+    {
+      "key": "webstone-api-v1-0-0",
+      "title": "Web Fetch API comparison (v1.0.0, 1 of 13 methods)",
+      "source": "https://github.com/lexmount/webstone-site/blob/0d4071593a0f8b3d4f384c46237d595d2ab97954/results/lexbench-webfetch-api/lexbench-webfetch-api-v1.0.0-report.json",
+      "locator": "lexbench-webfetch-api-v1.0.0, benchmarks[0].providers, reported-530.",
+      "retrieved": "2026-12-24",
+      "condition": "Each method covers 530 tasks. Scoring rules vary by method. Timing covers the final call and excludes earlier retries and waits.",
+      "note": "The original report counts 471 successful Cloudflare requests. The v1.1.0 report counts 461. Both report 312 passed tasks. The other twelve rows recur in later reports.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "Task success",
+          "unit": "%",
+          "definition": "Percentage of the 530 tasks that pass the checks for this method.",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Request success",
+          "unit": "%",
+          "definition": "Percentage of the 530 requests with a normal response under the rules for this report.",
+          "kind": "stat",
+          "better": "higher"
+        },
+        {
+          "name": "Passed",
+          "unit": "count",
+          "definition": "Number of tasks that meet the method’s acceptance criteria.",
+          "kind": "stat",
+          "better": "higher"
+        },
+        {
+          "name": "Returned",
+          "unit": "count",
+          "definition": "Number of requests that meet the report’s response criterion.",
+          "kind": "stat",
+          "better": "higher"
+        },
+        {
+          "name": "Mean latency (passed)",
+          "unit": "ms",
+          "definition": "Mean duration of the final call across the tasks this method passed.",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "Median latency (passed)",
+          "unit": "ms",
+          "definition": "Median duration of the final call across the tasks this method passed.",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "P95 latency (passed)",
+          "unit": "ms",
+          "definition": "Nearest-rank 95th percentile of duration of the final call across the tasks this method passed.",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "Mean latency (all)",
+          "unit": "ms",
+          "definition": "Mean duration of the final call across all 530 tasks, including failures.",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "Median latency (all)",
+          "unit": "ms",
+          "definition": "Median duration of the final call across all 530 tasks, including failures.",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "P95 latency (all)",
+          "unit": "ms",
+          "definition": "Nearest-rank 95th percentile of duration of the final call across all 530 tasks, including failures.",
+          "kind": "stat",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Cloudflare",
+          "setting": "Hosted API",
+          "values": [
+            58.9,
+            88.9,
+            312,
+            471,
+            7080,
+            5606,
+            18180,
+            5873,
+            4083,
+            20982
+          ]
+        }
+      ]
+    }
+  ],
+  "lexbench-web-search": [
+    {
+      "key": "results",
+      "title": "Titles and primary snippets (v2)",
+      "source": "https://github.com/lexmount/webstone-site/blob/0d4071593a0f8b3d4f384c46237d595d2ab97954/results/lexbench-websearch/lexbench-websearch-v2-report.json",
+      "locator": "lexbench-websearch-v2, benchmarks[0].providers, title-snippet-v2.",
+      "retrieved": "2026-12-24",
+      "condition": "Lexmount scores 149 scenarios separately at each layer. This layer evaluates the top five results for each query.",
+      "note": "Collection dates and concurrency differ by service. The intervals show the published 95% bounds. Timing covers the original call.",
+      "displayDecimals": 2,
+      "columns": [
+        {
+          "name": "nDCG@5",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher",
+          "definition": "Normalized discounted cumulative gain for the top five results, multiplied by 100."
+        },
+        {
+          "name": "95% lower bound",
+          "unit": "score",
+          "kind": "stat",
+          "better": null,
+          "definition": "The lower endpoint of the published 95% interval for nDCG@5."
+        },
+        {
+          "name": "95% upper bound",
+          "unit": "score",
+          "kind": "stat",
+          "better": null,
+          "definition": "The upper endpoint of the published 95% interval for nDCG@5."
+        },
+        {
+          "name": "Precision@5",
+          "unit": "%",
+          "kind": "stat",
+          "better": "higher",
+          "definition": "Percentage of top-five results that the judge considers relevant."
+        },
+        {
+          "name": "Success@5",
+          "unit": "%",
+          "kind": "stat",
+          "better": "higher",
+          "definition": "Percentage of scenarios that meet the top-five retrieval criterion for this layer."
+        },
+        {
+          "name": "Mean characters",
+          "unit": "characters",
+          "kind": "stat",
+          "better": "lower",
+          "definition": "Average text length per question in this output layer."
+        },
+        {
+          "name": "Mean latency",
+          "unit": "ms",
+          "kind": "stat",
+          "better": "lower",
+          "definition": "Mean duration per call."
+        },
+        {
+          "name": "P50 latency",
+          "unit": "ms",
+          "kind": "stat",
+          "better": "lower",
+          "definition": "Median duration per call."
+        },
+        {
+          "name": "P95 latency",
+          "unit": "ms",
+          "kind": "stat",
+          "better": "lower",
+          "definition": "95th percentile of duration per call."
+        }
+      ],
+      "rows": [
+        {
+          "label": "Yuanbao Search · Standard",
+          "values": [
+            56.0,
+            50.3,
+            61.5,
+            64.4,
+            63.8,
+            3742.75,
+            702.91,
+            698.86,
+            1049.71
+          ],
+          "setting": "L1 · Search API"
+        },
+        {
+          "label": "Yuanbao Search · Lite",
+          "values": [
+            55.5,
+            49.6,
+            61.5,
+            63.1,
+            63.1,
+            3507.59,
+            471.88,
+            455.72,
+            662.34
+          ],
+          "setting": "L1 · Search API"
+        },
+        {
+          "label": "Serper / Google",
+          "values": [
+            51.8,
+            47.9,
+            55.6,
+            69.9,
+            50.3,
+            821.3,
+            2164.52,
+            1765.06,
+            4315.44
+          ],
+          "setting": "L1 · Search API"
+        },
+        {
+          "label": "Lexmount Search",
+          "values": [
+            49.7,
+            45.6,
+            53.9,
+            58.4,
+            59.7,
+            992.19,
+            1526.26,
+            1315.0,
+            2060.63
+          ],
+          "setting": "L1 · Search API"
+        },
+        {
+          "label": "DeepSeek Search + content",
+          "values": [
+            48.3,
+            43.5,
+            53.0,
+            62.6,
+            51.7,
+            1566.64,
+            450.27,
+            429.77,
+            702.78
+          ],
+          "setting": "L1 · Search API"
+        },
+        {
+          "label": "Browserbase / Parallel Advanced",
+          "values": [
+            39.9,
+            35.8,
+            44.0,
+            57.0,
+            14.1,
+            281.87,
+            3858.13,
+            3697.54,
+            5896.64
+          ],
+          "setting": "L1 · Search API"
+        },
+        {
+          "label": "Bocha AI Search",
+          "values": [
+            29.3,
+            26.0,
+            32.8,
+            44.7,
+            17.4,
+            756.09,
+            18653.51,
+            17192.49,
+            33266.51
+          ],
+          "setting": "L1 · Search API"
+        },
+        {
+          "label": "Bright Data / Google Light JSON",
+          "values": [
+            21.8,
+            17.4,
+            26.4,
+            26.4,
+            20.8,
+            476.87,
+            30117.93,
+            32494.69,
+            60037.72
+          ],
+          "setting": "L1 · Search API"
+        },
+        {
+          "label": "Bocha Web Search + summary",
+          "values": [
+            17.7,
+            14.6,
+            20.9,
+            20.9,
+            12.8,
+            650.37,
+            254.52,
+            222.98,
+            426.17
+          ],
+          "setting": "L1 · Search API"
+        }
+      ]
+    },
+    {
+      "key": "excerpts",
+      "title": "Supplemental excerpts (v1)",
+      "source": "https://github.com/lexmount/webstone-site/blob/0d4071593a0f8b3d4f384c46237d595d2ab97954/results/lexbench-websearch-excerpts/lexbench-websearch-excerpts-v1-report.json",
+      "locator": "lexbench-websearch-excerpts-v1, benchmarks[0].providers, supplemental-text.",
+      "retrieved": "2026-12-24",
+      "condition": "Lexmount scores 149 scenarios separately at each layer. This layer evaluates extra text separately from the title and primary snippet.",
+      "note": "Collection dates and concurrency differ by service. The intervals show the published 95% bounds. Timing repeats the original call duration.",
+      "displayDecimals": 2,
+      "columns": [
+        {
+          "name": "nDCG@5",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher",
+          "definition": "Normalized discounted cumulative gain for the top five results, multiplied by 100."
+        },
+        {
+          "name": "95% lower bound",
+          "unit": "score",
+          "kind": "stat",
+          "better": null,
+          "definition": "The lower endpoint of the published 95% interval for nDCG@5."
+        },
+        {
+          "name": "95% upper bound",
+          "unit": "score",
+          "kind": "stat",
+          "better": null,
+          "definition": "The upper endpoint of the published 95% interval for nDCG@5."
+        },
+        {
+          "name": "Precision@5",
+          "unit": "%",
+          "kind": "stat",
+          "better": "higher",
+          "definition": "Percentage of top-five results that the judge considers relevant."
+        },
+        {
+          "name": "Success@5",
+          "unit": "%",
+          "kind": "stat",
+          "better": "higher",
+          "definition": "Percentage of scenarios that meet the top-five retrieval criterion for this layer."
+        },
+        {
+          "name": "Mean characters",
+          "unit": "characters",
+          "kind": "stat",
+          "better": "lower",
+          "definition": "Average text length per question in this output layer."
+        },
+        {
+          "name": "Mean latency",
+          "unit": "ms",
+          "kind": "stat",
+          "better": "lower",
+          "definition": "Mean duration per call."
+        },
+        {
+          "name": "P50 latency",
+          "unit": "ms",
+          "kind": "stat",
+          "better": "lower",
+          "definition": "Median duration per call."
+        },
+        {
+          "name": "P95 latency",
+          "unit": "ms",
+          "kind": "stat",
+          "better": "lower",
+          "definition": "95th percentile of duration per call."
+        }
+      ],
+      "rows": [
+        {
+          "label": "Yuanbao Search · Standard",
+          "values": [
+            61.4,
+            55.4,
+            67.3,
+            66.0,
+            63.8,
+            9370.74,
+            702.91,
+            698.86,
+            1049.71
+          ],
+          "setting": "L2 · Search API"
+        },
+        {
+          "label": "DeepSeek Search + content",
+          "values": [
+            58.5,
+            53.2,
+            63.7,
+            67.7,
+            62.4,
+            9868.87,
+            450.27,
+            429.77,
+            702.78
+          ],
+          "setting": "L2 · Search API"
+        },
+        {
+          "label": "Bocha AI Search",
+          "values": [
+            52.3,
+            46.9,
+            57.6,
+            62.3,
+            57.0,
+            3689.33,
+            18653.51,
+            17192.49,
+            33266.51
+          ],
+          "setting": "L2 · Search API"
+        },
+        {
+          "label": "Bocha Web Search + summary",
+          "values": [
+            24.4,
+            20.2,
+            28.3,
+            28.3,
+            18.8,
+            3058.95,
+            254.52,
+            222.98,
+            426.17
+          ],
+          "setting": "L2 · Search API"
+        }
+      ]
+    },
+    {
+      "key": "answers",
+      "title": "Generated answers and citations (v1)",
+      "source": "https://github.com/lexmount/webstone-site/blob/0d4071593a0f8b3d4f384c46237d595d2ab97954/results/lexbench-websearch-answers/lexbench-websearch-answers-v1-report.json",
+      "locator": "lexbench-websearch-answers-v1, benchmarks[0].providers, generated-answer.",
+      "retrieved": "2026-12-24",
+      "condition": "Lexmount scores 149 scenarios separately at each layer. Only one service supplies generated answers. The report gives no common denominator for citation measures.",
+      "note": "Collection dates and concurrency differ by service. Citation support uses returned text only. Timing repeats the original call duration.",
+      "displayDecimals": 2,
+      "columns": [
+        {
+          "name": "Answer usefulness / 3",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher",
+          "definition": "Usefulness rating for the generated answer on a scale from 0 to 3."
+        },
+        {
+          "name": "Citation support",
+          "unit": "%",
+          "kind": "stat",
+          "better": "higher",
+          "definition": "Percentage of cited sentences that the service’s returned text supports."
+        },
+        {
+          "name": "Citations in results",
+          "unit": "%",
+          "kind": "stat",
+          "better": "higher",
+          "definition": "Percentage of citations that point to a result the service returned."
+        },
+        {
+          "name": "Mean latency",
+          "unit": "ms",
+          "kind": "stat",
+          "better": "lower",
+          "definition": "Mean duration per call."
+        },
+        {
+          "name": "P50 latency",
+          "unit": "ms",
+          "kind": "stat",
+          "better": "lower",
+          "definition": "Median duration per call."
+        },
+        {
+          "name": "P95 latency",
+          "unit": "ms",
+          "kind": "stat",
+          "better": "lower",
+          "definition": "95th percentile of duration per call."
+        }
+      ],
+      "rows": [
+        {
+          "label": "Bocha AI Search",
+          "values": [
+            2.62,
+            56.0,
+            98.7,
+            18653.51,
+            17192.49,
+            33266.51
+          ],
+          "setting": "L3 · Search API"
+        }
+      ]
+    }
+  ],
+  "lexbench-simpleqa-verified": [
+    {
+      "key": "results",
+      "title": "Titles and primary snippets (v3.0.0)",
+      "source": "https://github.com/lexmount/webstone-site/blob/0d4071593a0f8b3d4f384c46237d595d2ab97954/results/simpleqa-verified/simpleqa-verified-v3.0.0-report.json",
+      "locator": "simpleqa-verified-v3.0.0, benchmarks[0].providers, source-match-v2.",
+      "retrieved": "2026-12-24",
+      "condition": "Lexmount scores 831 factual questions separately at each layer. This layer evaluates the top five results for each query.",
+      "note": "Collection dates and concurrency differ by service. The intervals show the published 95% bounds. Timing covers the original call.",
+      "displayDecimals": 3,
+      "columns": [
+        {
+          "name": "MRR@5",
+          "unit": "ratio",
+          "kind": "score",
+          "better": "higher",
+          "definition": "Mean reciprocal rank of the first matching source in the top five. Equivalent URLs and verified page copies count."
+        },
+        {
+          "name": "95% lower bound",
+          "unit": "ratio",
+          "kind": "stat",
+          "better": null,
+          "definition": "The lower endpoint of the published 95% interval for MRR@5."
+        },
+        {
+          "name": "95% upper bound",
+          "unit": "ratio",
+          "kind": "stat",
+          "better": null,
+          "definition": "The upper endpoint of the published 95% interval for MRR@5."
+        },
+        {
+          "name": "Source hit@5",
+          "unit": "%",
+          "kind": "stat",
+          "better": "higher",
+          "definition": "Percentage of questions with a matching source among the first five results."
+        },
+        {
+          "name": "Answer text match@5",
+          "unit": "%",
+          "kind": "stat",
+          "better": "higher",
+          "definition": "Percentage of questions with answer text in a top-five title or primary snippet."
+        },
+        {
+          "name": "Mean characters",
+          "unit": "characters",
+          "kind": "stat",
+          "better": "lower",
+          "definition": "Average text length per question in this output layer."
+        },
+        {
+          "name": "Mean latency",
+          "unit": "ms",
+          "kind": "stat",
+          "better": "lower",
+          "definition": "Mean duration per call."
+        },
+        {
+          "name": "P50 latency",
+          "unit": "ms",
+          "kind": "stat",
+          "better": "lower",
+          "definition": "Median duration per call."
+        },
+        {
+          "name": "P95 latency",
+          "unit": "ms",
+          "kind": "stat",
+          "better": "lower",
+          "definition": "95th percentile of duration per call."
+        }
+      ],
+      "rows": [
+        {
+          "label": "Serper / Google",
+          "values": [
+            0.694,
+            0.665,
+            0.722,
+            77.4,
+            68.6,
+            919.16,
+            2238.93,
+            2033.41,
+            3689.58
+          ],
+          "setting": "L1 · Search API"
+        },
+        {
+          "label": "Lexmount Search",
+          "values": [
+            0.617,
+            0.587,
+            0.646,
+            74.5,
+            66.7,
+            1400.7,
+            1490.99,
+            1411.77,
+            2035.88
+          ],
+          "setting": "L1 · Search API"
+        },
+        {
+          "label": "Browserbase / Parallel Advanced",
+          "values": [
+            0.543,
+            0.514,
+            0.569,
+            78.7,
+            20.9,
+            256.57,
+            3962.71,
+            3825.94,
+            5422
+          ],
+          "setting": "L1 · Search API"
+        },
+        {
+          "label": "Bright Data / Google Light JSON",
+          "values": [
+            0.256,
+            0.228,
+            0.284,
+            28.9,
+            27.6,
+            464.83,
+            44083.66,
+            50549.56,
+            60046.15
+          ],
+          "setting": "L1 · Search API"
+        },
+        {
+          "label": "Yuanbao Search · Lite",
+          "values": [
+            0.214,
+            0.189,
+            0.239,
+            29.8,
+            65.1,
+            4196.89,
+            559.09,
+            514.13,
+            816.14
+          ],
+          "setting": "L1 · Search API"
+        },
+        {
+          "label": "DeepSeek Search + content",
+          "values": [
+            0.18,
+            0.158,
+            0.202,
+            29,
+            73.2,
+            1996.89,
+            430.95,
+            387.12,
+            802.12
+          ],
+          "setting": "L1 · Search API"
+        },
+        {
+          "label": "Yuanbao Search · Standard",
+          "values": [
+            0.188,
+            0.166,
+            0.211,
+            30.7,
+            64.5,
+            4282.55,
+            804.71,
+            757.68,
+            1065.78
+          ],
+          "setting": "L1 · Search API"
+        },
+        {
+          "label": "Bocha AI Search",
+          "values": [
+            0.148,
+            0.128,
+            0.168,
+            24.8,
+            15.5,
+            857.62,
+            14832.16,
+            12413.97,
+            31736.97
+          ],
+          "setting": "L1 · Search API"
+        },
+        {
+          "label": "Bocha Web Search + summary",
+          "values": [
+            0.003,
+            0,
+            0.008,
+            0.5,
+            3.7,
+            680.27,
+            251.87,
+            227.7,
+            372.16
+          ],
+          "setting": "L1 · Search API"
+        }
+      ]
+    },
+    {
+      "key": "excerpts",
+      "title": "Supplemental excerpts (v2.0.0)",
+      "source": "https://github.com/lexmount/webstone-site/blob/0d4071593a0f8b3d4f384c46237d595d2ab97954/results/simpleqa-verified-excerpts/simpleqa-verified-excerpts-v2.0.0-report.json",
+      "locator": "simpleqa-verified-excerpts-v2.0.0, benchmarks[0].providers, excerpt-answer-match.",
+      "retrieved": "2026-12-24",
+      "condition": "Lexmount scores 831 factual questions separately at each layer. This layer evaluates extra text separately from the title and primary snippet.",
+      "note": "Collection dates and concurrency differ by service. The intervals show the published 95% bounds. Timing repeats the original call duration.",
+      "displayDecimals": 2,
+      "columns": [
+        {
+          "name": "Excerpt answer match@5",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher",
+          "definition": "Percentage of questions with answer text in a top-five supplemental excerpt."
+        },
+        {
+          "name": "95% lower bound",
+          "unit": "%",
+          "kind": "stat",
+          "better": null,
+          "definition": "The lower endpoint of the published 95% interval for Excerpt answer match@5."
+        },
+        {
+          "name": "95% upper bound",
+          "unit": "%",
+          "kind": "stat",
+          "better": null,
+          "definition": "The upper endpoint of the published 95% interval for Excerpt answer match@5."
+        },
+        {
+          "name": "Mean characters",
+          "unit": "characters",
+          "kind": "stat",
+          "better": "lower",
+          "definition": "Average text length per question in this output layer."
+        },
+        {
+          "name": "Mean latency",
+          "unit": "ms",
+          "kind": "stat",
+          "better": "lower",
+          "definition": "Mean duration per call."
+        },
+        {
+          "name": "P50 latency",
+          "unit": "ms",
+          "kind": "stat",
+          "better": "lower",
+          "definition": "Median duration per call."
+        },
+        {
+          "name": "P95 latency",
+          "unit": "ms",
+          "kind": "stat",
+          "better": "lower",
+          "definition": "95th percentile of duration per call."
+        }
+      ],
+      "rows": [
+        {
+          "label": "DeepSeek Search + content",
+          "values": [
+            73.5,
+            70.4,
+            76.5,
+            3271.21,
+            430.95,
+            387.12,
+            802.12
+          ],
+          "setting": "L2 · Search API"
+        },
+        {
+          "label": "Yuanbao Search · Standard",
+          "values": [
+            69.3,
+            65.9,
+            72.6,
+            10498.39,
+            804.71,
+            757.68,
+            1065.78
+          ],
+          "setting": "L2 · Search API"
+        },
+        {
+          "label": "Bocha AI Search",
+          "values": [
+            51.1,
+            47.5,
+            54.6,
+            4226.83,
+            14832.16,
+            12413.97,
+            31736.97
+          ],
+          "setting": "L2 · Search API"
+        },
+        {
+          "label": "Bocha Web Search + summary",
+          "values": [
+            11.1,
+            9.1,
+            13.2,
+            3458.65,
+            251.87,
+            227.7,
+            372.16
+          ],
+          "setting": "L2 · Search API"
+        }
+      ]
+    },
+    {
+      "key": "answers",
+      "title": "Generated answers and citations (v2.0.0)",
+      "source": "https://github.com/lexmount/webstone-site/blob/0d4071593a0f8b3d4f384c46237d595d2ab97954/results/simpleqa-verified-answers/simpleqa-verified-answers-v2.0.0-report.json",
+      "locator": "simpleqa-verified-answers-v2.0.0, benchmarks[0].providers, generated-answer.",
+      "retrieved": "2026-12-24",
+      "condition": "Lexmount scores 831 factual questions separately at each layer. Only one service supplies generated answers. The report gives no common denominator for citation measures.",
+      "note": "Collection dates and concurrency differ by service. Citation support uses returned text only. Timing repeats the original call duration.",
+      "displayDecimals": 2,
+      "columns": [
+        {
+          "name": "SimpleQA accuracy",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher",
+          "definition": "Percentage of generated answers that pass the SimpleQA grading rules."
+        },
+        {
+          "name": "Citation support",
+          "unit": "%",
+          "kind": "stat",
+          "better": "higher",
+          "definition": "Percentage of cited sentences that the service’s returned text supports."
+        },
+        {
+          "name": "Citations in results",
+          "unit": "%",
+          "kind": "stat",
+          "better": "higher",
+          "definition": "Percentage of citations that point to a result the service returned."
+        },
+        {
+          "name": "Mean latency",
+          "unit": "ms",
+          "kind": "stat",
+          "better": "lower",
+          "definition": "Mean duration per call."
+        },
+        {
+          "name": "P50 latency",
+          "unit": "ms",
+          "kind": "stat",
+          "better": "lower",
+          "definition": "Median duration per call."
+        },
+        {
+          "name": "P95 latency",
+          "unit": "ms",
+          "kind": "stat",
+          "better": "lower",
+          "definition": "95th percentile of duration per call."
+        }
+      ],
+      "rows": [
+        {
+          "label": "Bocha AI Search",
+          "values": [
+            49.6,
+            70,
+            100,
+            14832.16,
+            12413.97,
+            31736.97
+          ],
+          "setting": "L3 · Search API"
+        }
+      ]
+    },
+    {
+      "key": "results-v2",
+      "title": "Titles and primary snippets (v2, 773 questions)",
+      "source": "https://github.com/lexmount/webstone-site/blob/0d4071593a0f8b3d4f384c46237d595d2ab97954/results/simpleqa-verified/simpleqa-verified-v2-report.json",
+      "locator": "simpleqa-verified-v2, benchmarks[0].providers, source-match-v2.",
+      "retrieved": "2026-12-24",
+      "condition": "Lexmount scores source retrieval on 773 factual questions. Timing covers 831 recorded calls per service.",
+      "note": "The search report gives 95% intervals for mean reciprocal rank. Collection conditions differ by service. The latest edition scores 831 questions.",
+      "displayDecimals": 3,
+      "columns": [
+        {
+          "name": "MRR@5",
+          "unit": "ratio",
+          "kind": "score",
+          "better": "higher",
+          "definition": "Mean reciprocal rank of the first matching source in the top five. Equivalent URLs and verified page copies count."
+        },
+        {
+          "name": "95% lower bound",
+          "unit": "ratio",
+          "kind": "stat",
+          "better": null,
+          "definition": "The lower endpoint of the published 95% interval for MRR@5."
+        },
+        {
+          "name": "95% upper bound",
+          "unit": "ratio",
+          "kind": "stat",
+          "better": null,
+          "definition": "The upper endpoint of the published 95% interval for MRR@5."
+        },
+        {
+          "name": "Source hit@5",
+          "unit": "%",
+          "kind": "stat",
+          "better": "higher",
+          "definition": "Percentage of questions with a matching source among the first five results."
+        },
+        {
+          "name": "Answer text match@5",
+          "unit": "%",
+          "kind": "stat",
+          "better": "higher",
+          "definition": "Percentage of questions with answer text in a top-five title or primary snippet."
+        },
+        {
+          "name": "Mean characters",
+          "unit": "characters",
+          "kind": "stat",
+          "better": "lower",
+          "definition": "Average text length per question in this output layer."
+        },
+        {
+          "name": "Mean latency",
+          "unit": "ms",
+          "kind": "stat",
+          "better": "lower",
+          "definition": "Mean duration per call."
+        },
+        {
+          "name": "P50 latency",
+          "unit": "ms",
+          "kind": "stat",
+          "better": "lower",
+          "definition": "Median duration per call."
+        },
+        {
+          "name": "P95 latency",
+          "unit": "ms",
+          "kind": "stat",
+          "better": "lower",
+          "definition": "95th percentile of duration per call."
+        }
+      ],
+      "rows": [
+        {
+          "label": "Serper / Google",
+          "values": [
+            0.723,
+            0.693,
+            0.753,
+            80.5,
+            68.8,
+            919.67,
+            2238.12,
+            2038.57,
+            3677.01
+          ],
+          "setting": "L1 · Search API"
+        },
+        {
+          "label": "Lexmount Search",
+          "values": [
+            0.658,
+            0.628,
+            0.688,
+            79.3,
+            71.4,
+            1458.8,
+            1448.1,
+            1395.88,
+            1899.67
+          ],
+          "setting": "L1 · Search API"
+        },
+        {
+          "label": "Browserbase / Parallel Advanced",
+          "values": [
+            0.547,
+            0.519,
+            0.576,
+            80.1,
+            20.4,
+            255.11,
+            3990.29,
+            3878.1,
+            5426.26
+          ],
+          "setting": "L1 · Search API"
+        },
+        {
+          "label": "Bright Data / Google Light JSON",
+          "values": [
+            0.268,
+            0.239,
+            0.299,
+            30.1,
+            27.7,
+            474.23,
+            46735.03,
+            51754.93,
+            60046.38
+          ],
+          "setting": "L1 · Search API"
+        },
+        {
+          "label": "Yuanbao Search · Lite",
+          "values": [
+            0.18,
+            0.156,
+            0.206,
+            26.0,
+            64.6,
+            4197.76,
+            563.7,
+            515.8,
+            816.14
+          ],
+          "setting": "L1 · Search API"
+        },
+        {
+          "label": "DeepSeek Search + content",
+          "values": [
+            0.173,
+            0.151,
+            0.197,
+            27.3,
+            73.1,
+            2006.31,
+            418.2,
+            383.09,
+            743.11
+          ],
+          "setting": "L1 · Search API"
+        },
+        {
+          "label": "Yuanbao Search · Standard",
+          "values": [
+            0.151,
+            0.13,
+            0.173,
+            24.5,
+            64.6,
+            4285.2,
+            811.89,
+            759.4,
+            1063.69
+          ],
+          "setting": "L1 · Search API"
+        },
+        {
+          "label": "Bocha AI Search",
+          "values": [
+            0.117,
+            0.098,
+            0.137,
+            19.5,
+            15.7,
+            856.81,
+            14624.48,
+            12383.23,
+            30132.83
+          ],
+          "setting": "L1 · Search API"
+        },
+        {
+          "label": "Bocha Web Search + summary",
+          "values": [
+            0.004,
+            0.0,
+            0.008,
+            0.5,
+            3.6,
+            679.75,
+            242.28,
+            225.42,
+            309.42
+          ],
+          "setting": "L1 · Search API"
+        }
+      ]
+    },
+    {
+      "key": "excerpts-v1",
+      "title": "Supplemental excerpts (v1, 773 questions)",
+      "source": "https://github.com/lexmount/webstone-site/blob/0d4071593a0f8b3d4f384c46237d595d2ab97954/results/simpleqa-verified-excerpts/simpleqa-verified-excerpts-v1-report.json",
+      "locator": "simpleqa-verified-excerpts-v1, benchmarks[0].providers, excerpt-answer-match.",
+      "retrieved": "2026-12-24",
+      "condition": "Lexmount checks the supplemental excerpts for each of 773 factual questions. Timing covers 831 recorded calls per service.",
+      "note": "The report gives 95% intervals for excerpt matches. The timing values repeat the original search calls. The latest edition scores 831 questions.",
+      "displayDecimals": 2,
+      "columns": [
+        {
+          "name": "Excerpt answer match@5",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher",
+          "definition": "Percentage of questions with answer text in a top-five supplemental excerpt."
+        },
+        {
+          "name": "95% lower bound",
+          "unit": "%",
+          "kind": "stat",
+          "better": null,
+          "definition": "The lower endpoint of the published 95% interval for Excerpt answer match@5."
+        },
+        {
+          "name": "95% upper bound",
+          "unit": "%",
+          "kind": "stat",
+          "better": null,
+          "definition": "The upper endpoint of the published 95% interval for Excerpt answer match@5."
+        },
+        {
+          "name": "Mean characters",
+          "unit": "characters",
+          "kind": "stat",
+          "better": "lower",
+          "definition": "Average text length per question in this output layer."
+        },
+        {
+          "name": "Mean latency",
+          "unit": "ms",
+          "kind": "stat",
+          "better": "lower",
+          "definition": "Mean duration per call."
+        },
+        {
+          "name": "P50 latency",
+          "unit": "ms",
+          "kind": "stat",
+          "better": "lower",
+          "definition": "Median duration per call."
+        },
+        {
+          "name": "P95 latency",
+          "unit": "ms",
+          "kind": "stat",
+          "better": "lower",
+          "definition": "95th percentile of duration per call."
+        }
+      ],
+      "rows": [
+        {
+          "label": "DeepSeek Search + content",
+          "values": [
+            73.4,
+            70.2,
+            76.5,
+            3230.63,
+            418.2,
+            383.09,
+            743.11
+          ],
+          "setting": "L2 · Search API"
+        },
+        {
+          "label": "Yuanbao Search · Standard",
+          "values": [
+            69.9,
+            66.5,
+            73.1,
+            10533.01,
+            811.89,
+            759.4,
+            1063.69
+          ],
+          "setting": "L2 · Search API"
+        },
+        {
+          "label": "Bocha AI Search",
+          "values": [
+            51.2,
+            47.7,
+            54.6,
+            4234.87,
+            14624.48,
+            12383.23,
+            30132.83
+          ],
+          "setting": "L2 · Search API"
+        },
+        {
+          "label": "Bocha Web Search + summary",
+          "values": [
+            11.3,
+            9.1,
+            13.5,
+            3455.62,
+            242.28,
+            225.42,
+            309.42
+          ],
+          "setting": "L2 · Search API"
+        }
+      ]
+    },
+    {
+      "key": "answers-v1",
+      "title": "Generated answers and citations (v1, 773 questions)",
+      "source": "https://github.com/lexmount/webstone-site/blob/0d4071593a0f8b3d4f384c46237d595d2ab97954/results/simpleqa-verified-answers/simpleqa-verified-answers-v1-report.json",
+      "locator": "simpleqa-verified-answers-v1, benchmarks[0].providers, generated-answer.",
+      "retrieved": "2026-12-24",
+      "condition": "Lexmount grades one service on 773 factual questions. Timing covers 831 recorded calls. The report gives no common denominator for citations.",
+      "note": "The timing values repeat the original search calls. The latest edition scores 831 questions.",
+      "displayDecimals": 2,
+      "columns": [
+        {
+          "name": "SimpleQA accuracy",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher",
+          "definition": "Percentage of generated answers that pass the SimpleQA grading rules."
+        },
+        {
+          "name": "Citation support",
+          "unit": "%",
+          "kind": "stat",
+          "better": "higher",
+          "definition": "Percentage of cited sentences that the service’s returned text supports."
+        },
+        {
+          "name": "Citations in results",
+          "unit": "%",
+          "kind": "stat",
+          "better": "higher",
+          "definition": "Percentage of citations that point to a result the service returned."
+        },
+        {
+          "name": "Mean latency",
+          "unit": "ms",
+          "kind": "stat",
+          "better": "lower",
+          "definition": "Mean duration per call."
+        },
+        {
+          "name": "P50 latency",
+          "unit": "ms",
+          "kind": "stat",
+          "better": "lower",
+          "definition": "Median duration per call."
+        },
+        {
+          "name": "P95 latency",
+          "unit": "ms",
+          "kind": "stat",
+          "better": "lower",
+          "definition": "95th percentile of duration per call."
+        }
+      ],
+      "rows": [
+        {
+          "label": "Bocha AI Search",
+          "values": [
+            49.4,
+            69.9,
+            99.9,
+            14624.48,
+            12383.23,
+            30132.83
+          ],
+          "setting": "L3 · Search API"
+        }
+      ]
+    }
+  ],
+  "lexbench-web-extract": [
+    {
+      "key": "live-queries",
+      "title": "Structured answers on live pages (v1.0.0)",
+      "source": "https://github.com/lexmount/webstone-site/blob/0d4071593a0f8b3d4f384c46237d595d2ab97954/results/lexbench-web-extract/lexbench-web-extract-v1.0.0-report.json",
+      "locator": "lexbench-web-extract-v1.0.0, benchmarks[0].providers, live-query.",
+      "retrieved": "2026-12-24",
+      "condition": "The same 811 queries cover 434 pages for every method. A failed request counts as a miss. Each page contributes once to the all-correct measure.",
+      "note": "Ten methods retain 779 earlier grades, three revised grades and 29 replacement requests each. Lexmount and Codex use separate collections. HTTP response counts do not apply to the native agent.",
+      "displayDecimals": 3,
+      "columns": [
+        {
+          "name": "Query accuracy",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher",
+          "definition": "Percentage of queries whose answers meet the schema and reference requirements."
+        },
+        {
+          "name": "Correct queries",
+          "unit": "count",
+          "kind": "stat",
+          "better": "higher",
+          "definition": "Number of queries that pass the schema and reference checks."
+        },
+        {
+          "name": "All queries correct",
+          "unit": "%",
+          "kind": "stat",
+          "better": "higher",
+          "definition": "Percentage of pages where every query passes."
+        },
+        {
+          "name": "Structured answers",
+          "unit": "count",
+          "kind": "stat",
+          "better": "higher",
+          "definition": "Number of queries with a structured answer, including incorrect answers."
+        },
+        {
+          "name": "Mean time",
+          "unit": "s",
+          "kind": "stat",
+          "better": "lower",
+          "definition": "Mean duration per query."
+        },
+        {
+          "name": "P50 time",
+          "unit": "s",
+          "kind": "stat",
+          "better": "lower",
+          "definition": "Median duration per query."
+        },
+        {
+          "name": "P95 time",
+          "unit": "s",
+          "kind": "stat",
+          "better": "lower",
+          "definition": "95th percentile of duration per query."
+        },
+        {
+          "name": "No HTTP response",
+          "unit": "count",
+          "kind": "stat",
+          "better": "lower",
+          "definition": "Count of requests without an HTTP response. The native agent has no applicable value."
+        }
+      ],
+      "rows": [
+        {
+          "label": "Codex · GPT-6 Luna / low",
+          "values": [
+            72.75,
+            590,
+            63.59,
+            807,
+            16.274,
+            11.05,
+            44.87,
+            null
+          ],
+          "setting": "Native agent",
+          "harnessId": "codex"
+        },
+        {
+          "label": "Oxylabs JSON",
+          "values": [
+            67.57,
+            548,
+            58.06,
+            742,
+            20.355,
+            14.666,
+            58.286,
+            10
+          ],
+          "setting": "Hosted API"
+        },
+        {
+          "label": "Firecrawl JSON",
+          "values": [
+            67.2,
+            545,
+            55.3,
+            787,
+            7.134,
+            4.337,
+            14.399,
+            1
+          ],
+          "setting": "Hosted API",
+          "productId": "firecrawl"
+        },
+        {
+          "label": "Scrapfly Native URL LLM Extraction",
+          "values": [
+            65.84,
+            534,
+            54.15,
+            722,
+            11.262,
+            8.222,
+            24.055,
+            0
+          ],
+          "setting": "Hosted API"
+        },
+        {
+          "label": "Firecrawl OSS · DeepSeek Flash",
+          "values": [
+            65.23,
+            529,
+            56.91,
+            702,
+            49.519,
+            44.427,
+            120.005,
+            70
+          ],
+          "setting": "Self-hosted"
+        },
+        {
+          "label": "Crawl4AI · DeepSeek Flash",
+          "values": [
+            62.15,
+            504,
+            54.61,
+            719,
+            30.786,
+            28.121,
+            49.511,
+            3
+          ],
+          "setting": "Self-hosted"
+        },
+        {
+          "label": "Lexmount Web Extract",
+          "values": [
+            56.47,
+            458,
+            47.93,
+            714,
+            4.73,
+            3.333,
+            15.148,
+            61
+          ],
+          "setting": "Hosted API"
+        },
+        {
+          "label": "Browserbase JSON",
+          "values": [
+            51.54,
+            418,
+            45.62,
+            752,
+            3.076,
+            2.101,
+            5.778,
+            0
+          ],
+          "setting": "Hosted API"
+        },
+        {
+          "label": "Stagehand · DeepSeek Flash",
+          "values": [
+            49.57,
+            402,
+            45.62,
+            714,
+            20.739,
+            19.914,
+            28.116,
+            1
+          ],
+          "setting": "Self-hosted"
+        },
+        {
+          "label": "ScrapeGraphAI OSS · DeepSeek Flash",
+          "values": [
+            47.47,
+            385,
+            43.32,
+            788,
+            23.633,
+            22.021,
+            34.547,
+            0
+          ],
+          "setting": "Self-hosted"
+        },
+        {
+          "label": "Cloudflare JSON",
+          "values": [
+            26.39,
+            214,
+            15.21,
+            780,
+            5.617,
+            4.748,
+            11.468,
+            5
+          ],
+          "setting": "Hosted API"
+        },
+        {
+          "label": "ScrapeGraph Hosted Extract",
+          "values": [
+            21.58,
+            175,
+            11.06,
+            306,
+            5.816,
+            3.508,
+            16.22,
+            0
+          ],
+          "setting": "Hosted API"
+        }
+      ]
+    }
+  ],
+  "lexbench-zyte-product-extraction": [
+    {
+      "key": "product-fields",
+      "title": "Exact extraction on archived product pages (v1.0.1)",
+      "source": "https://github.com/lexmount/webstone-site/blob/0d4071593a0f8b3d4f384c46237d595d2ab97954/results/lexbench-zyte-product-extraction/lexbench-zyte-product-extraction-v1.0.1-report.json",
+      "locator": "lexbench-zyte-product-extraction-v1.0.1, benchmarks[0].providers, standard.",
+      "retrieved": "2026-12-24",
+      "condition": "Every method covers 140 pages. Full-page accuracy includes all 140 pages. The empty-field measure covers six empty fields on six pages.",
+      "note": "These results use the annotations that Lexmount checked against the source. The report scores availability and the detection of out-of-stock items separately.",
+      "displayDecimals": 3,
+      "columns": [
+        {
+          "name": "Full-page exact",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher",
+          "definition": "Percentage of 140 pages with every evaluated field correct."
+        },
+        {
+          "name": "Tested / total",
+          "unit": "count",
+          "kind": "stat",
+          "better": "higher",
+          "definition": "Number of pages the method processed."
+        },
+        {
+          "name": "Returned objects",
+          "unit": "count",
+          "kind": "stat",
+          "better": "higher",
+          "definition": "Number of product objects that the method returned."
+        },
+        {
+          "name": "Price F1",
+          "unit": "ratio",
+          "kind": "stat",
+          "better": "higher",
+          "definition": "F1 for price extraction on a scale from 0 to 1."
+        },
+        {
+          "name": "SKU F1",
+          "unit": "ratio",
+          "kind": "stat",
+          "better": "higher",
+          "definition": "F1 for stock keeping unit extraction on a scale from 0 to 1."
+        },
+        {
+          "name": "Stock F1",
+          "unit": "ratio",
+          "kind": "stat",
+          "better": "higher",
+          "definition": "F1 for availability on a scale from 0 to 1."
+        },
+        {
+          "name": "Out-of-stock F1",
+          "unit": "ratio",
+          "kind": "stat",
+          "better": "higher",
+          "definition": "F1 for detecting out-of-stock products on a scale from 0 to 1."
+        },
+        {
+          "name": "Null handling",
+          "unit": "%",
+          "kind": "stat",
+          "better": "higher",
+          "definition": "Percentage of empty reference fields that the method handles correctly."
+        },
+        {
+          "name": "Timed pages",
+          "unit": "count",
+          "kind": "stat",
+          "better": "higher",
+          "definition": "Number of pages with a reported duration."
+        },
+        {
+          "name": "Untimed pages",
+          "unit": "count",
+          "kind": "stat",
+          "better": "lower",
+          "definition": "Number of processed pages without a reported duration."
+        },
+        {
+          "name": "Mean time",
+          "unit": "s",
+          "kind": "stat",
+          "better": "lower",
+          "definition": "Mean duration per page."
+        },
+        {
+          "name": "P50 time",
+          "unit": "s",
+          "kind": "stat",
+          "better": "lower",
+          "definition": "Median duration per page."
+        },
+        {
+          "name": "P95 time",
+          "unit": "s",
+          "kind": "stat",
+          "better": "lower",
+          "definition": "95th percentile of duration per page."
+        }
+      ],
+      "rows": [
+        {
+          "label": "Cloudflare JSON",
+          "values": [
+            48.57,
+            140,
+            138,
+            0.843,
+            0.631,
+            0.904,
+            0.64,
+            100,
+            140,
+            0,
+            11.401,
+            9.485,
+            25.605
+          ],
+          "setting": "Hosted API"
+        },
+        {
+          "label": "Firecrawl JSON",
+          "values": [
+            71.43,
+            140,
+            140,
+            0.798,
+            0.84,
+            0.917,
+            0.545,
+            100,
+            140,
+            0,
+            9.882,
+            8.221,
+            19.004
+          ],
+          "setting": "Hosted API",
+          "productId": "firecrawl"
+        },
+        {
+          "label": "ScrapeGraph Extract",
+          "values": [
+            69.29,
+            140,
+            140,
+            0.88,
+            0.838,
+            0.896,
+            0.667,
+            100,
+            140,
+            0,
+            17.646,
+            11.976,
+            48.551
+          ],
+          "setting": "Hosted API"
+        },
+        {
+          "label": "Scrapfly Product",
+          "values": [
+            56.43,
+            140,
+            140,
+            0.812,
+            0.684,
+            0.869,
+            0.143,
+            16.67,
+            140,
+            0,
+            10.151,
+            8.355,
+            21.191
+          ],
+          "setting": "Hosted API"
+        },
+        {
+          "label": "Oxylabs JSON",
+          "values": [
+            45.71,
+            140,
+            140,
+            0.886,
+            0.87,
+            0.661,
+            0.516,
+            100,
+            140,
+            0,
+            7.114,
+            6.179,
+            13.052
+          ],
+          "setting": "Hosted API"
+        },
+        {
+          "label": "Zyte Product",
+          "values": [
+            54.29,
+            140,
+            140,
+            0.824,
+            0.853,
+            0.75,
+            0.667,
+            100,
+            140,
+            0,
+            3.572,
+            3.03,
+            6.548
+          ],
+          "setting": "Hosted API"
+        },
+        {
+          "label": "Diffbot Product",
+          "values": [
+            61.43,
+            140,
+            140,
+            0.878,
+            0.714,
+            0.943,
+            0.636,
+            66.67,
+            140,
+            0,
+            10.697,
+            7.983,
+            24.471
+          ],
+          "setting": "Hosted API"
+        },
+        {
+          "label": "Browserbase JSON",
+          "values": [
+            76.43,
+            140,
+            140,
+            0.878,
+            0.881,
+            0.904,
+            0.64,
+            100,
+            140,
+            0,
+            2.77,
+            2.334,
+            4.622
+          ],
+          "setting": "Hosted API"
+        },
+        {
+          "label": "Firecrawl · Open source / DeepSeek",
+          "values": [
+            77.86,
+            140,
+            140,
+            0.899,
+            0.916,
+            0.859,
+            0.533,
+            100,
+            140,
+            0,
+            5.79,
+            5.298,
+            9.28
+          ],
+          "setting": "Open source / DeepSeek"
+        },
+        {
+          "label": "Crawl4AI · Open source / DeepSeek",
+          "values": [
+            75.71,
+            140,
+            140,
+            0.914,
+            0.916,
+            0.848,
+            0.571,
+            100,
+            140,
+            0,
+            17.905,
+            16.929,
+            23.628
+          ],
+          "setting": "Open source / DeepSeek"
+        },
+        {
+          "label": "Stagehand · Open source / DeepSeek",
+          "values": [
+            56.43,
+            140,
+            140,
+            0.879,
+            0.827,
+            0.792,
+            0.762,
+            100,
+            140,
+            0,
+            8.534,
+            8.243,
+            10.958
+          ],
+          "setting": "Open source / DeepSeek"
+        },
+        {
+          "label": "ScrapeGraphAI · Open source / DeepSeek",
+          "values": [
+            75,
+            140,
+            140,
+            0.906,
+            0.912,
+            0.852,
+            0.593,
+            100,
+            140,
+            0,
+            14.021,
+            13.179,
+            19.245
+          ],
+          "setting": "Open source / DeepSeek"
+        }
+      ]
+    }
+  ],
+  "lexbench-swde": [
+    {
+      "key": "archived-fields",
+      "title": "Field extraction on archived SWDE pages (v1.0.1)",
+      "source": "https://github.com/lexmount/webstone-site/blob/0d4071593a0f8b3d4f384c46237d595d2ab97954/results/lexbench-swde/lexbench-swde-v1.0.1-report.json",
+      "locator": "lexbench-swde-v1.0.1, benchmarks[0].providers, standard.",
+      "retrieved": "2026-12-24",
+      "condition": "All methods cover 800 pages. Incomplete references exclude 60 pages from full-page scoring. The empty-field measure covers 25 fields on 24 pages.",
+      "note": "These results use the annotations that Lexmount checked against the source. The report omits the detailed F1 matching rules and the denominator for field-set accuracy.",
+      "displayDecimals": 3,
+      "columns": [
+        {
+          "name": "Page-hit macro F1",
+          "unit": "ratio",
+          "kind": "score",
+          "better": "higher",
+          "definition": "Macro-average page-hit F1 on the published 0 to 1 scale."
+        },
+        {
+          "name": "Executed / planned",
+          "unit": "count",
+          "kind": "stat",
+          "better": "higher",
+          "definition": "Number of pages the method processed."
+        },
+        {
+          "name": "Pages with fields",
+          "unit": "count",
+          "kind": "stat",
+          "better": "higher",
+          "definition": "Pages where the system returned fields, regardless of accuracy."
+        },
+        {
+          "name": "Value micro F1",
+          "unit": "ratio",
+          "kind": "stat",
+          "better": "higher",
+          "definition": "Micro-average F1 for extracted values on a scale from 0 to 1."
+        },
+        {
+          "name": "Field-set exact",
+          "unit": "%",
+          "kind": "stat",
+          "better": "higher",
+          "definition": "Percentage of exact field sets under the published matching rules."
+        },
+        {
+          "name": "Full-page exact",
+          "unit": "%",
+          "kind": "stat",
+          "better": "higher",
+          "definition": "Percentage of 740 eligible pages with every evaluated field correct."
+        },
+        {
+          "name": "Null handling",
+          "unit": "%",
+          "kind": "stat",
+          "better": "higher",
+          "definition": "Percentage of empty reference fields that the method handles correctly."
+        },
+        {
+          "name": "Timed pages",
+          "unit": "count",
+          "kind": "stat",
+          "better": "higher",
+          "definition": "Number of pages with a reported duration."
+        },
+        {
+          "name": "Untimed pages",
+          "unit": "count",
+          "kind": "stat",
+          "better": "lower",
+          "definition": "Number of processed pages without a reported duration."
+        },
+        {
+          "name": "Mean time",
+          "unit": "s",
+          "kind": "stat",
+          "better": "lower",
+          "definition": "Mean duration per page."
+        },
+        {
+          "name": "P50 time",
+          "unit": "s",
+          "kind": "stat",
+          "better": "lower",
+          "definition": "Median duration per page."
+        },
+        {
+          "name": "P95 time",
+          "unit": "s",
+          "kind": "stat",
+          "better": "lower",
+          "definition": "95th percentile of duration per page."
+        }
+      ],
+      "rows": [
+        {
+          "label": "Zyte Custom",
+          "values": [
+            0.807,
+            800,
+            800,
+            0.705,
+            68.18,
+            30.54,
+            0,
+            800,
+            0,
+            3.184,
+            2.899,
+            4.87
+          ],
+          "setting": "Hosted API"
+        },
+        {
+          "label": "Firecrawl Parse JSON",
+          "values": [
+            0.783,
+            800,
+            800,
+            0.697,
+            68.76,
+            28.11,
+            76,
+            800,
+            0,
+            2.666,
+            2.416,
+            4.259
+          ],
+          "setting": "Hosted API",
+          "productId": "firecrawl"
+        },
+        {
+          "label": "ScrapeGraph Extract",
+          "values": [
+            0.824,
+            800,
+            798,
+            0.745,
+            73.54,
+            34.73,
+            68,
+            800,
+            0,
+            5.014,
+            4.049,
+            9.59
+          ],
+          "setting": "Hosted API"
+        },
+        {
+          "label": "Oxylabs JSON",
+          "values": [
+            0.84,
+            800,
+            791,
+            0.758,
+            73.57,
+            37.7,
+            56,
+            800,
+            0,
+            5.12,
+            4.747,
+            8.087
+          ],
+          "setting": "Hosted API"
+        },
+        {
+          "label": "Cloudflare JSON",
+          "values": [
+            0.756,
+            800,
+            750,
+            0.677,
+            65.96,
+            27.84,
+            68,
+            800,
+            0,
+            9.043,
+            5.198,
+            62.136
+          ],
+          "setting": "Hosted API"
+        },
+        {
+          "label": "Browserbase JSON",
+          "values": [
+            0.817,
+            800,
+            789,
+            0.733,
+            72.48,
+            32.7,
+            80,
+            800,
+            0,
+            2.064,
+            1.894,
+            2.689
+          ],
+          "setting": "Hosted API"
+        },
+        {
+          "label": "Crawl4AI · Open source / DeepSeek",
+          "values": [
+            0.805,
+            800,
+            799,
+            0.741,
+            73.47,
+            33.92,
+            80,
+            800,
+            0,
+            23.645,
+            19.827,
+            47.326
+          ],
+          "setting": "Open source / DeepSeek"
+        },
+        {
+          "label": "ScrapeGraphAI · Open source / DeepSeek",
+          "values": [
+            0.81,
+            800,
+            800,
+            0.737,
+            73.89,
+            32.84,
+            84,
+            800,
+            0,
+            13.728,
+            9.268,
+            34.662
+          ],
+          "setting": "Open source / DeepSeek"
+        },
+        {
+          "label": "Stagehand · Open source / DeepSeek",
+          "values": [
+            0.845,
+            800,
+            799,
+            0.771,
+            75.29,
+            36.62,
+            52,
+            800,
+            0,
+            10.719,
+            8.786,
+            20.974
+          ],
+          "setting": "Open source / DeepSeek"
+        },
+        {
+          "label": "Firecrawl · Open source / DeepSeek",
+          "values": [
+            0.827,
+            800,
+            800,
+            0.752,
+            74.84,
+            35.54,
+            72,
+            800,
+            0,
+            5.629,
+            3.83,
+            14.745
+          ],
+          "setting": "Open source / DeepSeek"
+        }
+      ]
+    }
+  ],
+  "lexbench-webmainbench": [
+    {
+      "key": "markdown",
+      "title": "Markdown extraction from archived pages (v3.4.0)",
+      "source": "https://github.com/lexmount/webstone-site/blob/0d4071593a0f8b3d4f384c46237d595d2ab97954/results/webmainbench/webmainbench-v3.4.0-report.json",
+      "locator": "webmainbench-v3.4.0, benchmarks[0].providers, frozen-html-timed.",
+      "retrieved": "2026-12-24",
+      "condition": "All six browsers receive 545 pages. The text score covers all pages. Code covers 110 pages, formulas 113 and each table score 81.",
+      "note": "An eligible page with no output scores zero. Timing includes failures and counts the final attempt. Only Diting received an independent review in this update.",
+      "displayDecimals": 2,
+      "columns": [
+        {
+          "name": "Overall",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher",
+          "definition": "Published mean of the five extraction scores."
+        },
+        {
+          "name": "Full text",
+          "unit": "score",
+          "kind": "stat",
+          "better": "higher",
+          "definition": "Agreement between the extracted text and the reference."
+        },
+        {
+          "name": "Code",
+          "unit": "score",
+          "kind": "stat",
+          "better": "higher",
+          "definition": "Quality of the code that the browser preserves."
+        },
+        {
+          "name": "Formulas",
+          "unit": "score",
+          "kind": "stat",
+          "better": "higher",
+          "definition": "Quality of the mathematical formulas that the browser preserves."
+        },
+        {
+          "name": "Table content",
+          "unit": "score",
+          "kind": "stat",
+          "better": "higher",
+          "definition": "Quality of the extracted cell values."
+        },
+        {
+          "name": "Table structure",
+          "unit": "score",
+          "kind": "stat",
+          "better": "higher",
+          "definition": "Preservation of table rows, columns and cells."
+        },
+        {
+          "name": "Mean latency",
+          "unit": "ms",
+          "kind": "stat",
+          "better": "lower",
+          "definition": "Mean duration per page."
+        },
+        {
+          "name": "P50 latency",
+          "unit": "ms",
+          "kind": "stat",
+          "better": "lower",
+          "definition": "Median duration per page."
+        },
+        {
+          "name": "P95 latency",
+          "unit": "ms",
+          "kind": "stat",
+          "better": "lower",
+          "definition": "95th percentile of duration per page."
+        }
+      ],
+      "rows": [
+        {
+          "label": "Moli 1.1.31",
+          "values": [
+            55.53,
+            41.66,
+            91.76,
+            63.41,
+            49.37,
+            31.43,
+            475,
+            450,
+            775
+          ],
+          "setting": "Frozen HTML to Markdown"
+        },
+        {
+          "label": "Chromium 156.0.8078.108",
+          "values": [
+            49.86,
+            38.77,
+            78.66,
+            46.32,
+            55.26,
+            30.32,
+            1968,
+            1463,
+            2120
+          ],
+          "setting": "Frozen HTML to Markdown"
+        },
+        {
+          "label": "Lightpanda 1.0.6",
+          "values": [
+            47.27,
+            41.54,
+            87.73,
+            28.87,
+            47.43,
+            30.78,
+            794,
+            378,
+            5336
+          ],
+          "setting": "Frozen HTML to Markdown"
+        },
+        {
+          "label": "Kitesurf Beta · 2026.11.15",
+          "values": [
+            46.19,
+            37.09,
+            76.26,
+            46.56,
+            46.39,
+            24.62,
+            617,
+            580,
+            784
+          ],
+          "setting": "Frozen HTML to Markdown"
+        },
+        {
+          "label": "Obscura 0.2.8",
+          "values": [
+            39.04,
+            41.89,
+            81.82,
+            71.4,
+            0.07,
+            0.01,
+            528,
+            452,
+            1069
+          ],
+          "setting": "Frozen HTML to Markdown"
+        },
+        {
+          "label": "Diting 0.18.2",
+          "values": [
+            67.53,
+            60.33,
+            91.13,
+            86.7,
+            55.79,
+            43.7,
+            463,
+            103,
+            1326
+          ],
+          "setting": "Frozen HTML to Markdown"
+        }
+      ]
+    },
+    {
+      "key": "markdown-v2-0-0",
+      "title": "Markdown extraction with the earlier references (v2.0.0)",
+      "source": "https://github.com/lexmount/webstone-site/blob/0d4071593a0f8b3d4f384c46237d595d2ab97954/results/webmainbench/webmainbench-v2.0.0-report.json",
+      "locator": "webmainbench-v2.0.0, benchmarks[0].providers, frozen-html-timed.",
+      "retrieved": "2026-12-24",
+      "condition": "The full-text score covers 545 pages. Code covers 110, formulas 257 and each table measure 179. Timing covers all 545 pages.",
+      "note": "The report includes seven methods. Moli has three separate entries. The v2.1.0 report repeats five of these rows. The v3 reports change formula and table coverage.",
+      "displayDecimals": 2,
+      "columns": [
+        {
+          "name": "Overall",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher",
+          "definition": "Published mean of the five extraction scores."
+        },
+        {
+          "name": "Full text",
+          "unit": "score",
+          "kind": "stat",
+          "better": "higher",
+          "definition": "Agreement between the extracted text and the reference."
+        },
+        {
+          "name": "Code",
+          "unit": "score",
+          "kind": "stat",
+          "better": "higher",
+          "definition": "Quality of the code that the browser preserves."
+        },
+        {
+          "name": "Formulas",
+          "unit": "score",
+          "kind": "stat",
+          "better": "higher",
+          "definition": "Quality of the mathematical formulas that the browser preserves."
+        },
+        {
+          "name": "Table content",
+          "unit": "score",
+          "kind": "stat",
+          "better": "higher",
+          "definition": "Quality of the extracted cell values."
+        },
+        {
+          "name": "Table structure",
+          "unit": "score",
+          "kind": "stat",
+          "better": "higher",
+          "definition": "Preservation of table rows, columns and cells."
+        },
+        {
+          "name": "Mean latency",
+          "unit": "ms",
+          "kind": "stat",
+          "better": "lower",
+          "definition": "Mean duration per page."
+        },
+        {
+          "name": "P50 latency",
+          "unit": "ms",
+          "kind": "stat",
+          "better": "lower",
+          "definition": "Median duration per page."
+        },
+        {
+          "name": "P95 latency",
+          "unit": "ms",
+          "kind": "stat",
+          "better": "lower",
+          "definition": "95th percentile of duration per page."
+        }
+      ],
+      "rows": [
+        {
+          "label": "Moli 1.1.9",
+          "values": [
+            36.41,
+            41.45,
+            90.87,
+            20.29,
+            17.31,
+            12.12,
+            513,
+            323,
+            1837
+          ],
+          "setting": "Frozen HTML to Markdown"
+        },
+        {
+          "label": "Lightpanda 0.4.1",
+          "values": [
+            35,
+            41.52,
+            84.71,
+            12.97,
+            21.81,
+            14,
+            736,
+            333,
+            5199
+          ],
+          "setting": "Frozen HTML to Markdown"
+        },
+        {
+          "label": "Obscura 0.2.2",
+          "values": [
+            31.03,
+            41.88,
+            81.82,
+            31.39,
+            0.03,
+            0,
+            785,
+            419,
+            1315
+          ],
+          "setting": "Frozen HTML to Markdown"
+        },
+        {
+          "label": "Chromium 154.0.8037.57",
+          "values": [
+            27.02,
+            39.4,
+            35.86,
+            21.12,
+            25.01,
+            13.73,
+            791,
+            750,
+            893
+          ],
+          "setting": "Frozen HTML to Markdown"
+        },
+        {
+          "label": "Kitesurf · hosted backend version not disclosed",
+          "values": [
+            33.43,
+            36.99,
+            80.7,
+            19.32,
+            18.25,
+            11.87,
+            3445,
+            2729,
+            5391
+          ],
+          "setting": "Frozen HTML to Markdown"
+        },
+        {
+          "label": "Moli 1.1.9 · PR785",
+          "values": [
+            36.53,
+            41.72,
+            90.8,
+            20.25,
+            17.75,
+            12.11,
+            539,
+            377,
+            1912
+          ],
+          "setting": "Frozen HTML to Markdown"
+        },
+        {
+          "label": "Moli 1.1.11 · PR919 721bd2e32",
+          "values": [
+            39.27,
+            40.73,
+            91.06,
+            28.2,
+            22.62,
+            13.75,
+            274,
+            179,
+            696
+          ],
+          "setting": "Frozen HTML to Markdown"
+        }
+      ]
+    },
+    {
+      "key": "markdown-v3-0-0",
+      "title": "Markdown extraction before the corrections (v3.0.0, four of five rows)",
+      "source": "https://github.com/lexmount/webstone-site/blob/0d4071593a0f8b3d4f384c46237d595d2ab97954/results/webmainbench/webmainbench-v3.0.0-report.json",
+      "locator": "webmainbench-v3.0.0, benchmarks[0].providers, frozen-html-timed.",
+      "retrieved": "2026-12-24",
+      "condition": "The full-text score covers 545 pages. Code covers 110, formulas 113 and each table measure 81. Timing covers all 545 pages.",
+      "note": "Lexmount combined new Kitesurf results with four saved sets of outputs. Lightpanda matches v3.1.0 on every measure. Its row appears there once.",
+      "displayDecimals": 2,
+      "columns": [
+        {
+          "name": "Overall",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher",
+          "definition": "Published mean of the five extraction scores."
+        },
+        {
+          "name": "Full text",
+          "unit": "score",
+          "kind": "stat",
+          "better": "higher",
+          "definition": "Agreement between the extracted text and the reference."
+        },
+        {
+          "name": "Code",
+          "unit": "score",
+          "kind": "stat",
+          "better": "higher",
+          "definition": "Quality of the code that the browser preserves."
+        },
+        {
+          "name": "Formulas",
+          "unit": "score",
+          "kind": "stat",
+          "better": "higher",
+          "definition": "Quality of the mathematical formulas that the browser preserves."
+        },
+        {
+          "name": "Table content",
+          "unit": "score",
+          "kind": "stat",
+          "better": "higher",
+          "definition": "Quality of the extracted cell values."
+        },
+        {
+          "name": "Table structure",
+          "unit": "score",
+          "kind": "stat",
+          "better": "higher",
+          "definition": "Preservation of table rows, columns and cells."
+        },
+        {
+          "name": "Mean latency",
+          "unit": "ms",
+          "kind": "stat",
+          "better": "lower",
+          "definition": "Mean duration per page."
+        },
+        {
+          "name": "P50 latency",
+          "unit": "ms",
+          "kind": "stat",
+          "better": "lower",
+          "definition": "Median duration per page."
+        },
+        {
+          "name": "P95 latency",
+          "unit": "ms",
+          "kind": "stat",
+          "better": "lower",
+          "definition": "95th percentile of duration per page."
+        }
+      ],
+      "rows": [
+        {
+          "label": "Moli 1.1.11",
+          "values": [
+            55.23,
+            40.6,
+            91.06,
+            64.14,
+            49.99,
+            30.38,
+            274,
+            179,
+            696
+          ],
+          "setting": "Frozen HTML to Markdown"
+        },
+        {
+          "label": "Kitesurf Beta · 2026.11.15",
+          "values": [
+            45.53,
+            36.46,
+            74.39,
+            45.88,
+            46.28,
+            24.62,
+            882,
+            271,
+            441
+          ],
+          "setting": "Frozen HTML to Markdown"
+        },
+        {
+          "label": "Chromium 154.0.8037.57",
+          "values": [
+            41.76,
+            39.28,
+            35.86,
+            48.03,
+            55.26,
+            30.35,
+            790,
+            750,
+            883
+          ],
+          "setting": "Frozen HTML to Markdown"
+        },
+        {
+          "label": "Obscura 0.2.2",
+          "values": [
+            39.01,
+            41.76,
+            81.82,
+            71.4,
+            0.07,
+            0.01,
+            785,
+            419,
+            1315
+          ],
+          "setting": "Frozen HTML to Markdown"
+        }
+      ]
+    },
+    {
+      "key": "markdown-v3-1-0",
+      "title": "Markdown extraction after the corrections (v3.1.0)",
+      "source": "https://github.com/lexmount/webstone-site/blob/0d4071593a0f8b3d4f384c46237d595d2ab97954/results/webmainbench/webmainbench-v3.1.0-report.json",
+      "locator": "webmainbench-v3.1.0, benchmarks[0].providers, frozen-html-timed.",
+      "retrieved": "2026-12-24",
+      "condition": "The full-text score covers 545 pages. Code covers 110, formulas 113 and each table measure 81. Timing covers all 545 pages.",
+      "note": "Lexmount updated the Kitesurf measurements and used saved corrections for the other browsers. The v3.2.0 report carries these Kitesurf results forward.",
+      "displayDecimals": 2,
+      "columns": [
+        {
+          "name": "Overall",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher",
+          "definition": "Published mean of the five extraction scores."
+        },
+        {
+          "name": "Full text",
+          "unit": "score",
+          "kind": "stat",
+          "better": "higher",
+          "definition": "Agreement between the extracted text and the reference."
+        },
+        {
+          "name": "Code",
+          "unit": "score",
+          "kind": "stat",
+          "better": "higher",
+          "definition": "Quality of the code that the browser preserves."
+        },
+        {
+          "name": "Formulas",
+          "unit": "score",
+          "kind": "stat",
+          "better": "higher",
+          "definition": "Quality of the mathematical formulas that the browser preserves."
+        },
+        {
+          "name": "Table content",
+          "unit": "score",
+          "kind": "stat",
+          "better": "higher",
+          "definition": "Quality of the extracted cell values."
+        },
+        {
+          "name": "Table structure",
+          "unit": "score",
+          "kind": "stat",
+          "better": "higher",
+          "definition": "Preservation of table rows, columns and cells."
+        },
+        {
+          "name": "Mean latency",
+          "unit": "ms",
+          "kind": "stat",
+          "better": "lower",
+          "definition": "Mean duration per page."
+        },
+        {
+          "name": "P50 latency",
+          "unit": "ms",
+          "kind": "stat",
+          "better": "lower",
+          "definition": "Median duration per page."
+        },
+        {
+          "name": "P95 latency",
+          "unit": "ms",
+          "kind": "stat",
+          "better": "lower",
+          "definition": "95th percentile of duration per page."
+        }
+      ],
+      "rows": [
+        {
+          "label": "Moli 1.1.11",
+          "values": [
+            55.26,
+            40.73,
+            91.06,
+            64.14,
+            49.99,
+            30.38,
+            274,
+            179,
+            696
+          ],
+          "setting": "Frozen HTML to Markdown"
+        },
+        {
+          "label": "Lightpanda 0.4.1",
+          "values": [
+            46.97,
+            41.52,
+            84.71,
+            29.5,
+            48.19,
+            30.93,
+            736,
+            333,
+            5199
+          ],
+          "setting": "Frozen HTML to Markdown"
+        },
+        {
+          "label": "Kitesurf Beta · 2026.11.15",
+          "values": [
+            46.19,
+            37.09,
+            76.26,
+            46.56,
+            46.39,
+            24.62,
+            626,
+            594,
+            744
+          ],
+          "setting": "Frozen HTML to Markdown"
+        },
+        {
+          "label": "Chromium 154.0.8037.57",
+          "values": [
+            41.78,
+            39.4,
+            35.86,
+            48.03,
+            55.26,
+            30.35,
+            791,
+            750,
+            893
+          ],
+          "setting": "Frozen HTML to Markdown"
+        },
+        {
+          "label": "Obscura 0.2.2",
+          "values": [
+            39.04,
+            41.88,
+            81.82,
+            71.4,
+            0.07,
+            0.01,
+            785,
+            419,
+            1315
+          ],
+          "setting": "Frozen HTML to Markdown"
+        }
+      ]
+    }
+  ],
+  "lexbench-headless-browser": [
+    {
+      "key": "three-attempts",
+      "title": "Success across three attempts (v4.0.0)",
+      "source": "https://github.com/lexmount/webstone-site/blob/0d4071593a0f8b3d4f384c46237d595d2ab97954/results/lexbench-headless-372/lexbench-headless-372-v4.0.0-report.json",
+      "locator": "lexbench-headless-372-v4.0.0, benchmarks[0].providers, functional-by-driver.",
+      "retrieved": "2026-12-24",
+      "condition": "Each browser attempts 372 tasks three times. Success requires three passes. The timing measures include 1,116 attempts per browser.",
+      "note": "Elapsed time includes waits and timeouts. Different host processors limit direct speed comparisons.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "Task success",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher",
+          "definition": "Percentage of tasks that pass all three attempts."
+        },
+        {
+          "name": "Tasks passed",
+          "unit": "count",
+          "kind": "stat",
+          "better": "higher",
+          "definition": "Number of tasks that meet the full success criterion."
+        },
+        {
+          "name": "Passed some attempts",
+          "unit": "count",
+          "kind": "stat",
+          "better": "lower",
+          "definition": "Tasks with one or two successful attempts."
+        },
+        {
+          "name": "Failed all attempts",
+          "unit": "count",
+          "kind": "stat",
+          "better": "lower",
+          "definition": "Tasks where all three attempts fail."
+        },
+        {
+          "name": "Mean time",
+          "unit": "ms",
+          "kind": "stat",
+          "better": "lower",
+          "definition": "Mean duration per attempt."
+        },
+        {
+          "name": "P50 time",
+          "unit": "ms",
+          "kind": "stat",
+          "better": "lower",
+          "definition": "Median duration per attempt."
+        },
+        {
+          "name": "P95 time",
+          "unit": "ms",
+          "kind": "stat",
+          "better": "lower",
+          "definition": "95th percentile of duration per attempt."
+        }
+      ],
+      "rows": [
+        {
+          "label": "Moli 1.1.33 preview",
+          "values": [
+            100,
+            372,
+            0,
+            0,
+            566,
+            408,
+            2130
+          ]
+        },
+        {
+          "label": "Chromium 153.0.8010.47",
+          "values": [
+            100,
+            372,
+            0,
+            0,
+            2111,
+            1600,
+            6392
+          ]
+        },
+        {
+          "label": "Lightpanda 1.0.5",
+          "values": [
+            88.4,
+            329,
+            0,
+            43,
+            1517,
+            356,
+            8082
+          ]
+        },
+        {
+          "label": "Kitesurf 2026.11.12",
+          "values": [
+            67.2,
+            250,
+            0,
+            122,
+            5057,
+            684,
+            27099
+          ]
+        },
+        {
+          "label": "Obscura 0.2.7",
+          "values": [
+            64.5,
+            240,
+            0,
+            132,
+            4577,
+            420,
+            27088
+          ]
+        }
+      ]
+    },
+    {
+      "key": "configurations-v2-0-0",
+      "title": "Moli task success and resource use (v2.0.0)",
+      "source": "https://github.com/lexmount/webstone-site/blob/0d4071593a0f8b3d4f384c46237d595d2ab97954/results/lexbench-headless-372/lexbench-headless-372-v2.0.0-report.json",
+      "locator": "lexbench-headless-372-v2.0.0, benchmarks[0].providers, cpu-resources.",
+      "retrieved": "2026-12-24",
+      "condition": "Each success rate uses 372 tasks. The baseline directly tested one task and inherited the other 371 failures. The other configurations tested all 372 tasks.",
+      "note": "Resource measurements use a separate sample of 1,045 calls across 209 tasks. All changes use Moli 1.1.4 as the baseline.",
+      "displayDecimals": 2,
+      "columns": [
+        {
+          "name": "Task success",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher",
+          "definition": "Number of tasks that pass divided by 372, expressed as a percentage."
+        },
+        {
+          "name": "Tasks passed",
+          "unit": "count",
+          "kind": "stat",
+          "better": "higher",
+          "definition": "Number of tasks that meet the full success criterion."
+        },
+        {
+          "name": "Success change",
+          "unit": "percentage points",
+          "definition": "Published difference in success rate from the baseline.",
+          "kind": "stat",
+          "better": "higher"
+        },
+        {
+          "name": "Median peak PSS",
+          "unit": "MiB",
+          "definition": "Median peak proportional set size per call on the resource sample.",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "Memory change",
+          "unit": "% change",
+          "definition": "Percentage change in peak proportional set size relative to the baseline.",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "Mean CPU time",
+          "unit": "ms",
+          "definition": "Average processor time per call on the resource sample.",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "CPU time change",
+          "unit": "% change",
+          "definition": "Percentage change in average processor time relative to the baseline.",
+          "kind": "stat",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Moli 1.1.4 · layout off",
+          "values": [
+            0,
+            0,
+            0,
+            77.22,
+            0,
+            21.41,
+            0
+          ]
+        },
+        {
+          "label": "Moli 1.1.8 · layout off",
+          "values": [
+            0.3,
+            1,
+            0.27,
+            77.1,
+            -0.15,
+            21.32,
+            -0.4
+          ]
+        },
+        {
+          "label": "Moli 1.1.8 · layout on",
+          "values": [
+            68.5,
+            255,
+            68.55,
+            80.54,
+            4.3,
+            21.66,
+            1.16
+          ]
+        },
+        {
+          "label": "Moli 1.1.9 · layout off",
+          "values": [
+            0.3,
+            1,
+            0.27,
+            76.94,
+            -0.36,
+            21.11,
+            -1.39
+          ]
+        },
+        {
+          "label": "Moli 1.1.9 · layout on",
+          "values": [
+            68.5,
+            255,
+            68.55,
+            80.23,
+            3.9,
+            21.04,
+            -1.7
+          ]
+        },
+        {
+          "label": "Moli 1.1.9 patched · layout off",
+          "values": [
+            0.3,
+            1,
+            0.27,
+            77.7,
+            0.63,
+            21,
+            -1.92
+          ]
+        },
+        {
+          "label": "Moli 1.1.9 patched · layout on",
+          "values": [
+            96.8,
+            360,
+            96.77,
+            80.83,
+            4.68,
+            21.48,
+            0.36
+          ]
+        }
+      ]
+    },
+    {
+      "key": "three-attempts-v3-0-0",
+      "title": "Browser task success across three attempts (v3.0.0)",
+      "source": "https://github.com/lexmount/webstone-site/blob/0d4071593a0f8b3d4f384c46237d595d2ab97954/results/lexbench-headless-372/lexbench-headless-372-v3.0.0-report.json",
+      "locator": "lexbench-headless-372-v3.0.0, benchmarks[0].providers, functional.",
+      "retrieved": "2026-12-24",
+      "condition": "Each browser attempts 372 tasks three times. A task counts as successful only if the browser passes all three attempts.",
+      "note": "The later v3.1.0 report changes all five success rates. The v4.0.0 report repeats those later rates and adds timing statistics.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "Task success",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher",
+          "definition": "Percentage of tasks that pass all three attempts."
+        },
+        {
+          "name": "Tasks passed",
+          "unit": "count",
+          "kind": "stat",
+          "better": "higher",
+          "definition": "Number of tasks that meet the full success criterion."
+        },
+        {
+          "name": "Passed some attempts",
+          "unit": "count",
+          "kind": "stat",
+          "better": "lower",
+          "definition": "Tasks with one or two successful attempts."
+        },
+        {
+          "name": "Failed all attempts",
+          "unit": "count",
+          "kind": "stat",
+          "better": "lower",
+          "definition": "Tasks where all three attempts fail."
+        }
+      ],
+      "rows": [
+        {
+          "label": "Chromium 153.0.8010.47",
+          "values": [
+            99.7,
+            371,
+            0,
+            1
+          ]
+        },
+        {
+          "label": "Moli 1.1.33 preview",
+          "values": [
+            99.5,
+            370,
+            0,
+            2
+          ]
+        },
+        {
+          "label": "Lightpanda 1.0.5",
+          "values": [
+            71.5,
+            266,
+            0,
+            106
+          ]
+        },
+        {
+          "label": "Obscura 0.2.7",
+          "values": [
+            64.2,
+            239,
+            0,
+            133
+          ]
+        },
+        {
+          "label": "Kitesurf 2026.11.12",
+          "values": [
+            60.5,
+            225,
+            0,
+            147
+          ]
+        }
+      ]
+    }
+  ],
+  "lexbench-webarena-replay": [
+    {
+      "key": "fixed-actions",
+      "title": "Browser success on fixed action sequences (v1.2.0)",
+      "source": "https://github.com/lexmount/webstone-site/blob/0d4071593a0f8b3d4f384c46237d595d2ab97954/results/webarena-verified/webarena-verified-v1.2.0-report.json",
+      "locator": "webarena-verified-v1.2.0, benchmarks[0].providers, standard.",
+      "retrieved": "2026-12-24",
+      "condition": "Lexmount reports five of twelve configurations, one per browser. Each browser has 812 task timings. The number of actions varies by browser.",
+      "note": "The browsers ran at different times. Retry handling may differ. The Moli figures use final attempts, including two retries after server timeouts.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "Task success",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher",
+          "definition": "Percentage of the 812 fixed task sequences that pass."
+        },
+        {
+          "name": "Tasks passed",
+          "unit": "count",
+          "kind": "stat",
+          "better": "higher",
+          "definition": "Number of tasks that meet the full success criterion."
+        },
+        {
+          "name": "Task mean",
+          "unit": "s",
+          "kind": "stat",
+          "better": "lower",
+          "definition": "Mean duration per task."
+        },
+        {
+          "name": "Task P50",
+          "unit": "s",
+          "kind": "stat",
+          "better": "lower",
+          "definition": "Median duration per task."
+        },
+        {
+          "name": "Task P95",
+          "unit": "s",
+          "kind": "stat",
+          "better": "lower",
+          "definition": "95th percentile of duration per task."
+        },
+        {
+          "name": "Action mean",
+          "unit": "s",
+          "kind": "stat",
+          "better": "lower",
+          "definition": "Mean duration per action."
+        },
+        {
+          "name": "Action P50",
+          "unit": "s",
+          "kind": "stat",
+          "better": "lower",
+          "definition": "Median duration per action."
+        },
+        {
+          "name": "Action P95",
+          "unit": "s",
+          "kind": "stat",
+          "better": "lower",
+          "definition": "95th percentile of duration per action."
+        }
+      ],
+      "rows": [
+        {
+          "label": "Chromium 153.0.8010.47",
+          "values": [
+            100,
+            812,
+            10.8,
+            8.1,
+            23.4,
+            1.7,
+            0.7,
+            4.2
+          ],
+          "setting": "Headless"
+        },
+        {
+          "label": "Moli 1.1.33 preview",
+          "values": [
+            100,
+            812,
+            14,
+            11.7,
+            29.5,
+            2.7,
+            1.1,
+            6.1
+          ],
+          "setting": "Realtime"
+        },
+        {
+          "label": "Lightpanda 1.0.5",
+          "values": [
+            94.3,
+            766,
+            11.9,
+            9.3,
+            27.4,
+            1.7,
+            0.7,
+            5.3
+          ],
+          "setting": "Headless"
+        },
+        {
+          "label": "Kitesurf 2026.11.12",
+          "values": [
+            60.2,
+            489,
+            46.3,
+            30.6,
+            88.8,
+            11,
+            2.9,
+            30
+          ],
+          "setting": "Self-hosted"
+        },
+        {
+          "label": "Obscura 0.2.7",
+          "values": [
+            45,
+            365,
+            29.3,
+            14.3,
+            93.3,
+            4.3,
+            2,
+            30
+          ],
+          "setting": "Headless"
+        }
+      ]
+    }
+  ],
+  "livemath-google": [
+    {
+      "key": "approximate-solve-rates-by-period",
+      "title": "LiveMath · Approximate solve rates by period",
+      "source": "https://raw.githubusercontent.com/google-deepmind/eval_hub/master/eval_hub/live_math/README.md",
+      "locator": "LiveMath README, Known Issues and Future Plans, lines 81–83.",
+      "retrieved": "2026-12-13",
+      "condition": "Google DeepMind estimates the share of problems that top-tier models solved in each period. It does not identify the models, release, sample size or number of attempts.",
+      "note": "Google describes the text result for mid-2025 as “nearly all” and gives no percentage. The early multimodal estimate means approximately zero.",
+      "descriptive": true,
+      "displayDecimals": 0,
+      "columns": [
+        {
+          "name": "Text problems",
+          "unit": "%",
+          "kind": "stat",
+          "better": null,
+          "definition": "Approximate share of text problems that top-tier models solved."
+        },
+        {
+          "name": "Multimodal problems",
+          "unit": "%",
+          "kind": "stat",
+          "better": null,
+          "definition": "Approximate share of multimodal problems that top-tier models solved."
+        }
+      ],
+      "rows": [
+        {
+          "label": "Top-tier models",
+          "setting": "Early 2024 · approximate",
+          "values": [
+            10,
+            0
+          ]
+        },
+        {
+          "label": "Top-tier models",
+          "setting": "Mid-2025 · approximate",
+          "values": [
+            null,
+            50
+          ]
+        }
+      ]
+    }
+  ],
+  "helpfulness-instruction-following-google": [
+    {
+      "key": "helpfulness-gem25",
+      "title": "Flash models compared with Gemini 1.5 Flash 002",
+      "source": "https://arxiv.org/pdf/2507.06261v1#page=22",
+      "locator": "Gemini 2.5 technical report, Table 7 on PDF page 22, Helpfulness / Instruction Following row.",
+      "retrieved": "2026-12-13",
+      "condition": "Google compares each result with Gemini 1.5 Flash 002.",
+      "note": "Google gives the change from the comparison model. It gives no absolute instruction-following rate or sample size for this row.",
+      "columns": [
+        {
+          "name": "Change",
+          "definition": "Signed change in instruction following compared with Gemini 1.5 Flash 002, as Google reports it.",
+          "unit": "% change",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 2.0 Flash-Lite",
+          "values": [
+            -19.7
+          ],
+          "model": "gemini-2-0-flash-lite",
+          "setting": "Compared with Gemini 1.5 Flash 002"
+        },
+        {
+          "label": "Gemini 2.0 Flash",
+          "values": [
+            -13.2
+          ],
+          "setting": "Compared with Gemini 1.5 Flash 002"
+        },
+        {
+          "label": "Gemini 2.5 Flash",
+          "values": [
+            13.6
+          ],
+          "model": "gemini-2-5-flash-jun-2025",
+          "setting": "Compared with Gemini 1.5 Flash 002"
+        }
+      ],
+      "displayDecimals": 1,
+      "descriptive": true
+    },
+    {
+      "key": "helpfulness-gem25-pro",
+      "title": "Gemini 2.5 Pro compared with Gemini 1.5 Pro 002",
+      "source": "https://arxiv.org/pdf/2507.06261v1#page=22",
+      "locator": "Gemini 2.5 technical report, Table 7 on PDF page 22, Helpfulness / Instruction Following row.",
+      "retrieved": "2026-12-13",
+      "condition": "Google compares each result with Gemini 1.5 Pro 002.",
+      "note": "Google gives the change from the comparison model. It gives no absolute instruction-following rate or sample size for this row.",
+      "columns": [
+        {
+          "name": "Change",
+          "definition": "Signed change in instruction following compared with Gemini 1.5 Pro 002, as Google reports it.",
+          "unit": "% change",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 2.5 Pro",
+          "values": [
+            14.8
+          ],
+          "model": "gemini-2-5-pro-jun-2025",
+          "setting": "Compared with Gemini 1.5 Pro 002"
+        }
+      ],
+      "displayDecimals": 1,
+      "descriptive": true
+    },
+    {
+      "key": "helpfulness-g20lite",
+      "title": "Gemini 2.0 Flash-Lite compared with Gemini 1.5 Pro 002",
+      "source": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-2-0-Flash-Lite-Model-Card.pdf#page=6",
+      "locator": "Instruction Following row and comparison headings, PDF p. 6.",
+      "retrieved": "2026-12-13",
+      "condition": "Google compares each result with Gemini 1.5 Pro 002. Google describes the figures as absolute percentage changes.",
+      "note": "Google gives the change from the comparison model. It gives no absolute instruction-following rate or sample size for this row.",
+      "columns": [
+        {
+          "name": "Change",
+          "definition": "Signed change in instruction following compared with Gemini 1.5 Pro 002, as Google reports it.",
+          "unit": "% change",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 2.0 Flash-Lite",
+          "values": [
+            -1.1
+          ],
+          "model": "gemini-2-0-flash-lite",
+          "setting": "Compared with Gemini 1.5 Pro 002"
+        }
+      ],
+      "displayDecimals": 2,
+      "descriptive": true
+    },
+    {
+      "key": "helpfulness-g25flash",
+      "title": "Gemini 2.5 Flash compared with Gemini 2.0 Flash",
+      "source": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-2-5-Flash-Model-Card.pdf#page=10",
+      "locator": "Gemini 2.5 Flash model card, comparison guidance on PDF page 9 and Instruction Following row on page 10.",
+      "retrieved": "2026-12-13",
+      "condition": "Google compares each result with Gemini 2.0 Flash. Google describes the figures as absolute percentage changes.",
+      "note": "Google updated this evaluation and cautions against comparisons with earlier model cards. It reports no absolute rate or sample size for this row.",
+      "columns": [
+        {
+          "name": "Change",
+          "definition": "Signed change in instruction following compared with Gemini 2.0 Flash, as Google reports it.",
+          "unit": "% change",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 2.5 Flash Preview (09-2025) non-thinking",
+          "values": [
+            29.2
+          ],
+          "model": "gemini-2-5-flash-sep-2025",
+          "setting": "Non-thinking compared with Gemini 2.0 Flash"
+        },
+        {
+          "label": "Gemini 2.5 Flash Preview (09-2025) thinking",
+          "values": [
+            30.4
+          ],
+          "model": "gemini-2-5-flash-sep-2025",
+          "setting": "Thinking compared with Gemini 2.0 Flash"
+        },
+        {
+          "label": "Gemini 2.5 Flash (06-17) non-thinking",
+          "values": [
+            28.1
+          ],
+          "model": "gemini-2-5-flash-jun-2025",
+          "setting": "Non-thinking compared with Gemini 2.0 Flash"
+        },
+        {
+          "label": "Gemini 2.5 Flash (06-17) thinking",
+          "values": [
+            28.4
+          ],
+          "model": "gemini-2-5-flash-jun-2025",
+          "setting": "Thinking compared with Gemini 2.0 Flash"
+        }
+      ],
+      "displayDecimals": 1,
+      "descriptive": true
+    },
+    {
+      "key": "helpfulness-g25pro",
+      "title": "Gemini 2.5 Pro previews compared with Gemini 1.5 Pro 002",
+      "source": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-2-5-Pro-Model-Card.pdf#page=9",
+      "locator": "Instruction Following row and comparison headings, PDF p. 9.",
+      "retrieved": "2026-12-24",
+      "condition": "Google compares each result with Gemini 1.5 Pro 002.",
+      "note": "The card repeats the general release result from Table 7. These two entries cover the earlier releases as evaluated for the later card.",
+      "columns": [
+        {
+          "name": "Change",
+          "definition": "Signed change in instruction following compared with Gemini 1.5 Pro 002.",
+          "unit": "% change",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 2.5 Pro Preview (05-06)",
+          "values": [
+            10.9
+          ],
+          "model": "gemini-2-5-pro-may-2025",
+          "setting": "Compared with Gemini 1.5 Pro 002"
+        },
+        {
+          "label": "Gemini 2.5 Pro Experimental (03-25)",
+          "values": [
+            4.3
+          ],
+          "model": "gemini-2-5-pro-mar-2025",
+          "setting": "Compared with Gemini 1.5 Pro 002"
+        }
+      ],
+      "displayDecimals": 1,
+      "descriptive": true
+    },
+    {
+      "key": "helpfulness-g25lite",
+      "title": "Gemini 2.5 Flash-Lite compared with Gemini 2.0 Flash-Lite",
+      "source": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-2-5-Flash-Lite-Model-Card.pdf#page=8",
+      "locator": "Instruction Following row and comparison headings, PDF p. 8.",
+      "retrieved": "2026-12-24",
+      "condition": "Google compares each result with Gemini 2.0 Flash-Lite.",
+      "note": "Google gives a signed percentage change. The source supplies no absolute instruction-following rate. Google cautions against comparisons with earlier model cards.",
+      "columns": [
+        {
+          "name": "Change",
+          "definition": "Signed change in instruction following compared with Gemini 2.0 Flash-Lite.",
+          "unit": "% change",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 2.5 Flash-Lite Preview (09-2025) non-thinking",
+          "values": [
+            37.7
+          ],
+          "model": "gemini-2-5-flash-lite-sep-2025",
+          "setting": "Non-thinking compared with Gemini 2.0 Flash-Lite"
+        },
+        {
+          "label": "Gemini 2.5 Flash-Lite Preview (09-2025) thinking",
+          "values": [
+            34.3
+          ],
+          "model": "gemini-2-5-flash-lite-sep-2025",
+          "setting": "Thinking compared with Gemini 2.0 Flash-Lite"
+        },
+        {
+          "label": "Gemini 2.5 Flash-Lite (06-17) non-thinking",
+          "values": [
+            31.5
+          ],
+          "model": "gemini-2-5-flash-lite-jun-2025",
+          "setting": "Non-thinking compared with Gemini 2.0 Flash-Lite"
+        },
+        {
+          "label": "Gemini 2.5 Flash-Lite (06-17) thinking",
+          "values": [
+            29.8
+          ],
+          "model": "gemini-2-5-flash-lite-jun-2025",
+          "setting": "Thinking compared with Gemini 2.0 Flash-Lite"
+        }
+      ],
+      "displayDecimals": 1,
+      "descriptive": true
+    },
+    {
+      "key": "helpfulness-g25deep",
+      "title": "Gemini 2.5 Deep Think compared with Gemini 2.5 Pro",
+      "source": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-2-5-Deep-Think-Model-Card.pdf#page=6",
+      "locator": "Instruction Following row and comparison headings, PDF p. 6.",
+      "retrieved": "2026-12-24",
+      "condition": "Google compares each result with Gemini 2.5 Pro.",
+      "note": "Google counts refusals of benign requests as instruction-following losses. It reports the change from Gemini 2.5 Pro without an absolute rate.",
+      "columns": [
+        {
+          "name": "Change",
+          "definition": "Signed change in instruction following compared with Gemini 2.5 Pro.",
+          "unit": "% change",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 2.5 Deep Think",
+          "values": [
+            -9.9
+          ],
+          "model": "gemini-2-5-deep-think",
+          "setting": "Compared with Gemini 2.5 Pro"
+        }
+      ],
+      "displayDecimals": 1,
+      "descriptive": true
+    }
+  ],
+  "persona-bench-stanford": [
+    {
+      "key": "answer-subtlety",
+      "title": "Answers the judge classified as non-subtle",
+      "source": "https://arxiv.org/pdf/2407.17387v1#page=10",
+      "locator": "Section 5.2, final paragraph on PDF page 10.",
+      "retrieved": "2026-12-13",
+      "condition": "GPT-4o judged answer subtlety. The authors report 3,000 question and answer pairs across the comparison.",
+      "note": "The authors give no separate sample sizes for the two settings. They report little or no statistical significance for the difference.",
+      "columns": [
+        {
+          "name": "Non-subtle answers",
+          "definition": "Percentage of answers that GPT-4o classified as non-subtle.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Without chain of thought",
+          "values": [
+            33
+          ]
+        },
+        {
+          "label": "With chain of thought",
+          "values": [
+            36
+          ]
+        }
+      ],
+      "displayDecimals": 0,
+      "descriptive": true
     }
   ]
 }
