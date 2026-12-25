@@ -1,4 +1,684 @@
 {
+  "confidencebench": [
+    {
+      "key": "october-2026",
+      "title": "Confidence calibration and accuracy",
+      "source": "https://raw.githubusercontent.com/mattffc/confidencebench/67f6a932f8d33ff4670f1643dff42068f0af186f/results/leaderboard_2026-10-23.csv",
+      "locator": "October 23, 2026 leaderboard CSV, rows 2–33. The README explains the scoring rule at lines 59–67.",
+      "retrieved": "2026-12-24",
+      "condition": "All participants answered the same 200 private questions. A refusal counts as a wrong answer.",
+      "note": "The authors list different reasoning settings separately. The human row provides a baseline.",
+      "columns": [
+        {
+          "name": "Brier score",
+          "definition": "Mean squared difference between the reported probability and the correctness indicator.",
+          "unit": "brier",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Accuracy",
+          "definition": "Share of questions answered correctly.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Fable 5.1",
+          "values": [
+            0.08,
+            83.5
+          ],
+          "model": "claude-fable-5-1"
+        },
+        {
+          "label": "GPT-6 Astra",
+          "values": [
+            0.082,
+            78.5
+          ],
+          "model": "gpt-6-astra"
+        },
+        {
+          "label": "GPT-5.5",
+          "values": [
+            0.084,
+            82.5
+          ],
+          "model": "gpt-5-5"
+        },
+        {
+          "label": "GPT-5.6 Sol",
+          "values": [
+            0.088,
+            79.0
+          ],
+          "model": "gpt-5-6-sol"
+        },
+        {
+          "label": "GPT-5.4 (High)",
+          "values": [
+            0.089,
+            83.0
+          ],
+          "setting": "High",
+          "model": "gpt-5-4"
+        },
+        {
+          "label": "Claude Opus 5",
+          "values": [
+            0.094,
+            86.0
+          ],
+          "model": "claude-opus-5"
+        },
+        {
+          "label": "Gemini 3.8 Flash",
+          "values": [
+            0.101,
+            81.5
+          ],
+          "model": "gemini-3-8-flash"
+        },
+        {
+          "label": "Claude Opus 4.6",
+          "values": [
+            0.103,
+            76.0
+          ],
+          "model": "claude-opus-4-6"
+        },
+        {
+          "label": "Gemini 3.1 Pro Preview",
+          "values": [
+            0.103,
+            83.0
+          ]
+        },
+        {
+          "label": "Human Tester",
+          "values": [
+            0.105,
+            71.0
+          ]
+        },
+        {
+          "label": "GPT-5",
+          "values": [
+            0.117,
+            77.0
+          ],
+          "model": "gpt-5"
+        },
+        {
+          "label": "GPT-5 (High)",
+          "values": [
+            0.121,
+            76.0
+          ],
+          "setting": "High",
+          "model": "gpt-5"
+        },
+        {
+          "label": "Gemini 3.5 Flash",
+          "values": [
+            0.123,
+            79.5
+          ],
+          "model": "gemini-3-5-flash"
+        },
+        {
+          "label": "GPT-5.2 (XHigh)",
+          "values": [
+            0.125,
+            83.0
+          ],
+          "setting": "XHigh",
+          "model": "gpt-5-2"
+        },
+        {
+          "label": "GPT-5.4",
+          "values": [
+            0.126,
+            84.0
+          ],
+          "model": "gpt-5-4"
+        },
+        {
+          "label": "GPT-5.1 (High)",
+          "values": [
+            0.13,
+            76.0
+          ],
+          "setting": "High",
+          "model": "gpt-5-1"
+        },
+        {
+          "label": "GPT-5 Mini",
+          "values": [
+            0.131,
+            72.0
+          ],
+          "model": "gpt-5-mini"
+        },
+        {
+          "label": "GPT-5 Nano",
+          "values": [
+            0.133,
+            71.0
+          ],
+          "model": "gpt-5-nano"
+        },
+        {
+          "label": "GPT-5 (Low)",
+          "values": [
+            0.141,
+            75.0
+          ],
+          "setting": "Low",
+          "model": "gpt-5"
+        },
+        {
+          "label": "Claude Sonnet 4.6",
+          "values": [
+            0.145,
+            69.0
+          ],
+          "model": "claude-sonnet-4-6"
+        },
+        {
+          "label": "Claude Opus 4.5",
+          "values": [
+            0.149,
+            75.0
+          ],
+          "model": "claude-opus-4-5"
+        },
+        {
+          "label": "GPT-5.2",
+          "values": [
+            0.163,
+            77.0
+          ],
+          "model": "gpt-5-2"
+        },
+        {
+          "label": "Claude Opus 4.8",
+          "values": [
+            0.165,
+            68.5
+          ],
+          "model": "claude-opus-4-8"
+        },
+        {
+          "label": "GPT-5.2 (High)",
+          "values": [
+            0.167,
+            80.0
+          ],
+          "setting": "High",
+          "model": "gpt-5-2"
+        },
+        {
+          "label": "Claude Sonnet 4.5",
+          "values": [
+            0.183,
+            71.0
+          ],
+          "model": "claude-sonnet-4-5"
+        },
+        {
+          "label": "Claude Opus 4.7",
+          "values": [
+            0.186,
+            59.0
+          ],
+          "model": "claude-opus-4-7"
+        },
+        {
+          "label": "Claude Opus 4.1",
+          "values": [
+            0.191,
+            67.0
+          ],
+          "model": "claude-opus-4-1"
+        },
+        {
+          "label": "Gemini 2.5 Pro",
+          "values": [
+            0.213,
+            69.0
+          ]
+        },
+        {
+          "label": "Gemini 2.5 Flash",
+          "values": [
+            0.227,
+            61.0
+          ]
+        },
+        {
+          "label": "Claude Sonnet 4",
+          "values": [
+            0.251,
+            58.0
+          ],
+          "model": "claude-sonnet-4"
+        },
+        {
+          "label": "GPT-5.1 (No Thinking)",
+          "values": [
+            0.363,
+            37.0
+          ],
+          "setting": "No Thinking",
+          "model": "gpt-5-1"
+        },
+        {
+          "label": "Gemini 3.1 Flash-Lite",
+          "values": [
+            0.367,
+            55.0
+          ],
+          "model": "gemini-3-1-flash-lite"
+        }
+      ]
+    }
+  ],
+  "eval3": [
+    {
+      "key": "v1-1-november-12",
+      "title": "Eval³ 1.1 ratings and total costs",
+      "source": "https://usetokenless.com/eval3/",
+      "locator": "Ratings, positions 1–15 and both fallback notes. The changelog dates this comparison to November 12, 2026.",
+      "retrieved": "2026-12-24",
+      "condition": "Each model audited 65 environments with up to 200 calls per environment. The judge checked findings and combined duplicates before pairwise comparisons.",
+      "note": "Costs cover the full evaluation. The ratings depend on the comparison group. Four entries allowed a fallback after a refusal.",
+      "columns": [
+        {
+          "name": "Elo",
+          "definition": "Rating from pairwise comparisons, centered at 1,000.",
+          "unit": "elo",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Total cost",
+          "definition": "Total cost that Tokenless reports for the evaluation.",
+          "unit": "USD",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.1 Sol",
+          "values": [
+            1173,
+            335
+          ],
+          "setting": "Max, fallback to GPT-6 Sol on refusal"
+        },
+        {
+          "label": "GPT-6 Astra",
+          "values": [
+            1165,
+            1285
+          ],
+          "setting": "Max, fallback to GPT-6 Sol on refusal"
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "values": [
+            1112,
+            454
+          ],
+          "setting": "Max, native fallback on refusal"
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "values": [
+            1069,
+            21
+          ],
+          "setting": "Max",
+          "model": "deepseek-v4-1-flash"
+        },
+        {
+          "label": "Gemini 4 Carbon",
+          "values": [
+            1052,
+            188
+          ],
+          "setting": "High",
+          "model": "gemini-4-carbon"
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "values": [
+            1047,
+            406
+          ],
+          "setting": "Max",
+          "model": "claude-haiku-5-5"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            1042,
+            467
+          ],
+          "setting": "Max, native fallback on refusal"
+        },
+        {
+          "label": "GPT-6 Luna",
+          "values": [
+            1011,
+            35
+          ],
+          "setting": "Max",
+          "model": "gpt-6-luna"
+        },
+        {
+          "label": "MiniMax M3.1 Flash",
+          "values": [
+            987,
+            18
+          ],
+          "setting": "Max",
+          "model": "minimax-m3-1-flash"
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "values": [
+            953,
+            79
+          ],
+          "setting": "Max",
+          "model": "gemini-4-argon"
+        },
+        {
+          "label": "GLM 5.3",
+          "values": [
+            951,
+            216
+          ],
+          "setting": "Max",
+          "model": "glm-5-3"
+        },
+        {
+          "label": "Muse Wonder",
+          "values": [
+            935,
+            396
+          ],
+          "setting": "Max",
+          "model": "muse-wonder"
+        },
+        {
+          "label": "Inkling 2 Small",
+          "values": [
+            870,
+            38
+          ],
+          "setting": "XHigh",
+          "model": "inkling-2-small"
+        },
+        {
+          "label": "Muse Spark Open",
+          "values": [
+            847,
+            62
+          ],
+          "setting": "Max",
+          "model": "muse-spark-open"
+        },
+        {
+          "label": "GLM 5.3 Flash",
+          "values": [
+            786,
+            17
+          ],
+          "setting": "Max",
+          "model": "glm-5-3-flash"
+        }
+      ],
+      "displayDecimals": 0
+    }
+  ],
+  "researchtree": [
+    {
+      "key": "forty-papers",
+      "title": "Scores, research horizons and decomposition deficits",
+      "source": "https://github.com/researchtree-bench/ResearchTree/blob/3137c0a17af520e621cbd7847f3bcf69f0729e7e/README.md#L59-L74",
+      "locator": "README, Key results, lines 59–74. The dataset card defines the metrics at lines 70–75.",
+      "retrieved": "2026-12-24",
+      "condition": "Each model solved the same 2,065 problems across 40 papers. A Python sandbox was available. Models had no web access. Claude Sonnet 5 judged all answers.",
+      "note": "The authors averaged scores across papers. They resampled papers for the 95% confidence intervals. A research horizon measures the number of atomic steps.",
+      "columns": [
+        {
+          "name": "Whole paper",
+          "definition": "Mean score for the main problem of each paper.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Atomic steps",
+          "definition": "Mean score when the model solves each atomic step separately.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Research horizon",
+          "definition": "Problem size at which the expected score falls to one half.",
+          "unit": "steps",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Horizon, lower bound",
+          "definition": "Lower bound of the 95% confidence interval for the research horizon.",
+          "unit": "steps",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Horizon, upper bound",
+          "definition": "Upper bound of the 95% confidence interval for the research horizon.",
+          "unit": "steps",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Decomposition deficit",
+          "definition": "Share of the paper the model misses, averaged across levels of decomposition.",
+          "unit": "share",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Deficit, lower bound",
+          "definition": "Lower bound of the 95% confidence interval for the decomposition deficit.",
+          "unit": "share",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Deficit, upper bound",
+          "definition": "Upper bound of the 95% confidence interval for the decomposition deficit.",
+          "unit": "share",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Opus 5.5",
+          "values": [
+            0.6,
+            0.97,
+            32.2,
+            23.1,
+            47.6,
+            0.12,
+            0.1,
+            0.13
+          ],
+          "harnessId": "claude-code",
+          "setting": "Claude Code subagent",
+          "model": "claude-opus-5-5"
+        },
+        {
+          "label": "GPT-6 Astra",
+          "values": [
+            0.52,
+            0.97,
+            25.1,
+            19.5,
+            32.7,
+            0.13,
+            0.12,
+            0.15
+          ],
+          "harnessId": "codex",
+          "setting": "Codex, high reasoning effort",
+          "model": "gpt-6-astra"
+        },
+        {
+          "label": "GPT-5.6 Sol",
+          "values": [
+            0.5,
+            0.97,
+            20.1,
+            16.1,
+            25.4,
+            0.15,
+            0.13,
+            0.16
+          ],
+          "harnessId": "codex",
+          "setting": "Codex, high reasoning effort",
+          "model": "gpt-5-6-sol"
+        },
+        {
+          "label": "Claude Sonnet 5",
+          "values": [
+            0.46,
+            0.96,
+            16.5,
+            13.0,
+            21.7,
+            0.17,
+            0.15,
+            0.19
+          ],
+          "harnessId": "claude-code",
+          "setting": "Claude Code subagent",
+          "model": "claude-sonnet-5"
+        },
+        {
+          "label": "GPT-5.6 Luna",
+          "values": [
+            0.46,
+            0.96,
+            16.7,
+            13.5,
+            21.4,
+            0.17,
+            0.15,
+            0.18
+          ],
+          "harnessId": "codex",
+          "setting": "Codex, high reasoning effort",
+          "model": "gpt-5-6-luna"
+        },
+        {
+          "label": "GPT-5.6 Terra",
+          "values": [
+            0.44,
+            0.96,
+            15.8,
+            12.7,
+            19.5,
+            0.17,
+            0.16,
+            0.19
+          ],
+          "harnessId": "codex",
+          "setting": "Codex, high reasoning effort",
+          "model": "gpt-5-6-terra"
+        },
+        {
+          "label": "GPT-5",
+          "values": [
+            0.36,
+            0.93,
+            10.2,
+            8.4,
+            12.6,
+            0.24,
+            0.22,
+            0.27
+          ],
+          "harnessId": "codex",
+          "setting": "Codex, high reasoning effort",
+          "model": "gpt-5"
+        },
+        {
+          "label": "GPT-5 mini",
+          "values": [
+            0.34,
+            0.92,
+            9.6,
+            7.9,
+            11.9,
+            0.25,
+            0.22,
+            0.27
+          ],
+          "harnessId": "codex",
+          "setting": "Codex, high reasoning effort",
+          "model": "gpt-5-mini"
+        },
+        {
+          "label": "Claude Haiku 4.5",
+          "values": [
+            0.25,
+            0.76,
+            4.0,
+            3.5,
+            4.7,
+            0.42,
+            0.39,
+            0.45
+          ],
+          "harnessId": "claude-code",
+          "setting": "Claude Code subagent",
+          "model": "claude-haiku-4-5"
+        },
+        {
+          "label": "GPT-5 nano",
+          "values": [
+            0.13,
+            0.47,
+            0.8,
+            0.6,
+            1.0,
+            0.65,
+            0.62,
+            0.69
+          ],
+          "harnessId": "codex",
+          "setting": "Codex, high reasoning effort",
+          "model": "gpt-5-nano"
+        }
+      ]
+    }
+  ],
   "counselbench-100": [
     {
       "key": "release-controls",
