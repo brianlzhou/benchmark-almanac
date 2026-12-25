@@ -39061,16 +39061,76 @@
     "released": "2024-02",
     "changes": [
       {
+        "date": "2024-04-01",
+        "kind": "grader",
+        "text": "The maintainers introduced a more advanced AST evaluation procedure and updated the evaluation datasets. Scores from before this update used the earlier checker and datasets.",
+        "url": "https://github.com/ShishirPatil/gorilla/blob/HEAD/berkeley-function-call-leaderboard/CHANGELOG.md"
+      },
+      {
+        "date": "2024-04-03",
+        "kind": "grader",
+        "text": "The maintainers added string standardization to the AST checker, which removed white space and some punctuation before it compared answers. Earlier scores used string matching without this step.",
+        "url": "https://github.com/ShishirPatil/gorilla/blob/HEAD/berkeley-function-call-leaderboard/CHANGELOG.md"
+      },
+      {
+        "date": "2024-04-19",
+        "kind": "grader",
+        "text": "The maintainers adopted a stricter structural match check, which compared list lengths and dictionary keys. Earlier scores under this check used a looser comparison.",
+        "url": "https://github.com/ShishirPatil/gorilla/blob/HEAD/berkeley-function-call-leaderboard/CHANGELOG.md"
+      },
+      {
+        "date": "2024-06-07",
+        "kind": "grader",
+        "text": "The maintainers changed the AST checker to accept integer values for Python parameters that expect float values. Earlier scores did not accept such answers.",
+        "url": "https://github.com/ShishirPatil/gorilla/blob/HEAD/berkeley-function-call-leaderboard/CHANGELOG.md"
+      },
+      {
         "date": "2024-07-06",
         "kind": "questions",
         "text": "The maintainers corrected reference answers for 39 parallel-call tasks. Earlier scores used different answer keys.",
         "url": "https://github.com/ShishirPatil/gorilla/blob/main/berkeley-function-call-leaderboard/CHANGELOG.md"
       },
       {
+        "date": "2024-07-21",
+        "kind": "harness",
+        "text": "The maintainers fixed the pre-processing of prompts and function documentation for the Java and JavaScript categories. Every entry in these categories was affected, so earlier scores in them are not directly comparable.",
+        "url": "https://github.com/ShishirPatil/gorilla/blob/HEAD/berkeley-function-call-leaderboard/CHANGELOG.md"
+      },
+      {
+        "date": "2024-08-04",
+        "kind": "questions",
+        "text": "The maintainers corrected reference answers in six categories, including 7 simple entries and 6 parallel multiple function entries. Earlier scores used the uncorrected answers.",
+        "url": "https://github.com/ShishirPatil/gorilla/blob/HEAD/berkeley-function-call-leaderboard/CHANGELOG.md"
+      },
+      {
+        "date": "2024-08-08",
+        "kind": "harness",
+        "text": "The maintainers set the temperature to 0.001 for all models. Scores from earlier runs may reflect other temperature settings.",
+        "url": "https://github.com/ShishirPatil/gorilla/blob/HEAD/berkeley-function-call-leaderboard/CHANGELOG.md"
+      },
+      {
         "date": "2024-08-19",
         "kind": "subset",
         "text": "The maintainers added user-contributed live tasks in BFCL V2. Its coverage differs from V1.",
         "url": "https://github.com/ShishirPatil/gorilla/blob/main/berkeley-function-call-leaderboard/CHANGELOG.md"
+      },
+      {
+        "date": "2024-08-22",
+        "kind": "harness",
+        "text": "The maintainers moved the formatting instructions and function documentation from the user prompt to the system prompt. All prompting models were affected, so their earlier scores used a different prompt layout.",
+        "url": "https://github.com/ShishirPatil/gorilla/blob/HEAD/berkeley-function-call-leaderboard/CHANGELOG.md"
+      },
+      {
+        "date": "2024-08-23",
+        "kind": "questions",
+        "text": "The maintainers corrected dataset entries and reference answers in four categories, including 12 simple entries and 6 parallel multiple entries. Earlier scores used the uncorrected entries.",
+        "url": "https://github.com/ShishirPatil/gorilla/blob/HEAD/berkeley-function-call-leaderboard/CHANGELOG.md"
+      },
+      {
+        "date": "2024-08-27",
+        "kind": "questions",
+        "text": "The maintainers corrected dataset entries and reference answers for 16 simple entries and 5 multiple entries. Earlier scores used the uncorrected entries.",
+        "url": "https://github.com/ShishirPatil/gorilla/blob/HEAD/berkeley-function-call-leaderboard/CHANGELOG.md"
       },
       {
         "date": "2024-09-19",
@@ -39085,10 +39145,40 @@
         "url": "https://github.com/ShishirPatil/gorilla/blob/main/berkeley-function-call-leaderboard/CHANGELOG.md"
       },
       {
+        "date": "2024-10-17",
+        "kind": "questions",
+        "text": "The maintainers rephrased the question prompts for the Java and JavaScript categories. Earlier scores in these categories used different question wording.",
+        "url": "https://github.com/ShishirPatil/gorilla/blob/HEAD/berkeley-function-call-leaderboard/CHANGELOG.md"
+      },
+      {
         "date": "2024-10-30",
         "kind": "grader",
         "text": "The maintainers required multi-turn answers to pass both response and state checks. Earlier evaluations checked state alone.",
         "url": "https://github.com/ShishirPatil/gorilla/blob/main/berkeley-function-call-leaderboard/CHANGELOG.md"
+      },
+      {
+        "date": "2024-11-22",
+        "kind": "questions",
+        "text": "The maintainers fixed 55 dataset entries whose function documentation contained illegal Python parameter names. Earlier scores used the uncorrected entries.",
+        "url": "https://github.com/ShishirPatil/gorilla/blob/HEAD/berkeley-function-call-leaderboard/CHANGELOG.md"
+      },
+      {
+        "date": "2024-12-11",
+        "kind": "questions",
+        "text": "The maintainers fixed enum type mismatch errors in the function documentation of four live categories, including 176 Live Multiple entries and 70 Live Irrelevance entries. Earlier live scores used the uncorrected entries.",
+        "url": "https://github.com/ShishirPatil/gorilla/blob/HEAD/berkeley-function-call-leaderboard/CHANGELOG.md"
+      },
+      {
+        "date": "2024-12-22",
+        "kind": "questions",
+        "text": "The maintainers fixed parameter type mismatch errors in the reference answers of seven categories, including 26 Live Multiple entries. Earlier scores used the uncorrected answers.",
+        "url": "https://github.com/ShishirPatil/gorilla/blob/HEAD/berkeley-function-call-leaderboard/CHANGELOG.md"
+      },
+      {
+        "date": "2025-04-09",
+        "kind": "subset",
+        "text": "The maintainers retired the executable categories from the leaderboard and excluded them from the evaluation pipeline. Later scores cover fewer categories than earlier scores.",
+        "url": "https://github.com/ShishirPatil/gorilla/blob/HEAD/berkeley-function-call-leaderboard/CHANGELOG.md"
       }
     ],
     "links": {
@@ -39858,10 +39948,28 @@
         "url": "https://github.com/ShishirPatil/gorilla/pull/1160"
       },
       {
+        "date": "2025-10-25",
+        "kind": "questions",
+        "text": "The maintainers moved the booking dates in multi-turn travel prompts from 2024 to 2026 and changed the travel booking and trading bot backends. Evaluations of the multi-turn base entries now use the revised prompts and backend rules.",
+        "url": "https://github.com/ShishirPatil/gorilla/pull/1225"
+      },
+      {
+        "date": "2025-11-03",
+        "kind": "harness",
+        "text": "The maintainers fixed the prompt code that had applied the Python hint to Java and JavaScript test entries. Evaluations of those entries now use a different prompt.",
+        "url": "https://github.com/ShishirPatil/gorilla/pull/1241"
+      },
+      {
         "date": "2025-11-04",
         "kind": "regrade",
         "text": "The maintainers updated leaderboard scores using checkpoint 86d0374 after dataset, backend, and grading fixes. Earlier leaderboard scores use different evaluation behavior.",
         "url": "https://github.com/ShishirPatil/gorilla/pull/1231"
+      },
+      {
+        "date": "2025-11-07",
+        "kind": "questions",
+        "text": "The maintainers removed the update_market_status function from the trading bot backend and updated the affected test cases. Evaluations now use the revised backend and test cases.",
+        "url": "https://github.com/ShishirPatil/gorilla/pull/1246"
       },
       {
         "date": "2025-12-17",
@@ -49030,6 +49138,14 @@
     "description": "13,948 Chinese multiple-choice exam questions across 52 disciplines and four difficulty levels. Accuracy.",
     "org": "SJTU + Tsinghua + Edinburgh",
     "released": "2023-05",
+    "changes": [
+      {
+        "date": "2025-07-27",
+        "kind": "policy",
+        "text": "The maintainers released the complete test set to the public, and users can now evaluate on it directly. Test scores after this date come from a public test set.",
+        "url": "https://huggingface.co/datasets/ceval/ceval-exam"
+      }
+    ],
     "links": {
       "repo": "https://github.com/hkust-nlp/ceval",
       "dataset": "https://huggingface.co/datasets/ceval/ceval-exam",
@@ -56862,6 +56978,14 @@
     "description": "100 tasks on specialized professional charts (Kaplan-Meier, candlestick, Sankey, Bode). Answers graded against expert references.",
     "org": "Surge AI",
     "released": "2026-08",
+    "changes": [
+      {
+        "date": "2026-12-18",
+        "kind": "harness",
+        "text": "The maintainers updated the official harness in the repo for the Chartography v1.1 release. The old Inspect AI harness attached the chart inline with no tools, and the new Harbor harness runs the model as an OpenHands SDK agent with terminal and file-editor tools, so scores from the two setups are not directly comparable.",
+        "url": "https://github.com/surge-ai/chartography/commit/79095f1cdab4286712500cc6e70be5357c187f40"
+      }
+    ],
     "links": {
       "repo": "https://github.com/surge-ai/chartography",
       "leaderboard": "https://surgehq.ai/benchmarks/chartography",
@@ -59711,6 +59835,14 @@
     "description": "Models pick and call plugins in ReAct format for Chinese prompts. Scores are tool selection accuracy, Rouge-L on tool inputs, and false positive rate.",
     "org": "Qwen Team, Alibaba Cloud",
     "released": "2023-08",
+    "changes": [
+      {
+        "date": "2023-12-06",
+        "kind": "subset",
+        "text": "The maintainers replaced the evaluation dataset of version 20230803 with a new dataset, version 20231206, and reported all results on the new version. Scores on the two versions come from different test data, so they are not directly comparable.",
+        "url": "https://github.com/QwenLM/Qwen/blob/HEAD/eval/EVALUATION.md"
+      }
+    ],
     "links": {
       "paper": "https://arxiv.org/abs/2309.16609",
       "repo": "https://github.com/QwenLM/Qwen/blob/main/eval/evaluate_plugin.py",
@@ -160693,6 +160825,32 @@
     "description": "Models give a confidence score with each HLE answer. The benchmark reports RMS calibration error and AUROC between confidence and correctness.",
     "org": "Center for AI Safety + Scale AI",
     "released": "2025-01",
+    "changes": [
+      {
+        "date": "2025-02-11",
+        "kind": "grader",
+        "text": "The maintainers made o3-mini the default judge in the official script in place of GPT-4o. The judge grades each answer and reads each confidence score, so calibration error values from the two judges are not directly comparable.",
+        "url": "https://github.com/centerforaisafety/hle/commit/f7ed498f88a09b0b5cca6908fcd20cf7b20b0975"
+      },
+      {
+        "date": "2025-04-03",
+        "kind": "subset",
+        "text": "The maintainers finalized Humanity's Last Exam at 2,500 questions. Calibration error values from earlier runs cover a different question set and are not directly comparable.",
+        "url": "https://lastexam.ai/"
+      },
+      {
+        "date": "2025-04-16",
+        "kind": "scoring",
+        "text": "The maintainers fixed the calibration error calculation in the official judge script, which now divides each confidence score by 100 before it compares confidence with correctness. Calibration error values from the earlier script are not directly comparable with later ones.",
+        "url": "https://github.com/centerforaisafety/hle/commit/a59048963171c5b9cfe89fbcb97ddde39b540897"
+      },
+      {
+        "date": "2025-06-06",
+        "kind": "harness",
+        "text": "The maintainers replaced the two system prompts in the official evaluation script with a single prompt, so exact-answer questions took the wording that multiple-choice questions used. The line that asks for a confidence score stayed the same, but runs before and after this date prompted exact-answer questions differently.",
+        "url": "https://github.com/centerforaisafety/hle/commit/67b325111a0c3678eeb563eb30f98344f06846ad"
+      }
+    ],
     "links": {
       "paper": "https://arxiv.org/abs/2501.14249",
       "site": "https://scale.com/blog/o3-o4-mini-calibration"
@@ -164302,6 +164460,12 @@
         "kind": "subset",
         "text": "The maintainers finalized HLE at 2,500 questions. Earlier evaluations used a different question set and are not directly comparable.",
         "url": "https://lastexam.ai/"
+      },
+      {
+        "date": "2025-06-06",
+        "kind": "harness",
+        "text": "The maintainers replaced the two system prompts in the official evaluation script, one for exact-answer questions and one for multiple-choice questions, with a single prompt. Runs of the official script before and after this date prompted exact-answer questions differently.",
+        "url": "https://github.com/centerforaisafety/hle/commit/67b325111a0c3678eeb563eb30f98344f06846ad"
       },
       {
         "date": "2026-02-20",
@@ -198167,6 +198331,14 @@
     "description": "Competitive programming problems collected after model cutoffs from LeetCode, AtCoder, Codeforces. Scored pass@1 on hidden tests.",
     "org": "UC Berkeley / MIT / Cornell",
     "released": "2025-04",
+    "changes": [
+      {
+        "date": "2025-05-23",
+        "kind": "grader",
+        "text": "The maintainers changed the test harness so that the simulated standard input also supports the buffer attribute. Solutions that read input through sys.stdin.buffer can be graded differently after this change.",
+        "url": "https://github.com/LiveCodeBench/LiveCodeBench/commit/16de2a1ef5c07342f6b9782a415cc29cee9ce6e4"
+      }
+    ],
     "links": {
       "repo": "https://github.com/LiveCodeBench/LiveCodeBench",
       "dataset": "https://huggingface.co/datasets/livecodebench/code_generation_lite",
@@ -215544,6 +215716,24 @@
     "org": "Scale AI",
     "released": "2025-11",
     "changes": [
+      {
+        "date": "2026-04",
+        "kind": "grader",
+        "text": "The maintainers upgraded the scoring judge and added retry handling for transient tool errors. Scores graded before this update used the earlier judge.",
+        "url": "https://labs.scale.com/leaderboard/mcp_atlas"
+      },
+      {
+        "date": "2026-04",
+        "kind": "harness",
+        "text": "The maintainers replaced the limit of 20 turns with a budget of 100 tool calls per task. Earlier runs stopped at 20 turns, so their scores are not directly comparable.",
+        "url": "https://labs.scale.com/leaderboard/mcp_atlas"
+      },
+      {
+        "date": "2026-04",
+        "kind": "regrade",
+        "text": "The maintainers re-scored all leaderboard models with the updated evaluation. Board scores published before this update may not match the current board.",
+        "url": "https://labs.scale.com/leaderboard/mcp_atlas"
+      },
       {
         "date": "2026-07-04",
         "kind": "harness",
@@ -236435,6 +236625,18 @@
     "released": "2024-05",
     "changes": [
       {
+        "date": "2025-04-06",
+        "kind": "questions",
+        "text": "The maintainers corrected the answer key for 15 medical questions after a review by medical professionals. Scores from before and after this date use different answer keys for those questions.",
+        "url": "https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro"
+      },
+      {
+        "date": "2025-10-25",
+        "kind": "questions",
+        "text": "The maintainers moved a group of questions out of the Health category into other categories, mainly Psychology. Overall scores did not change, but per-category scores from before and after this date cover different questions.",
+        "url": "https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro"
+      },
+      {
         "date": "2026-01-18",
         "kind": "questions",
         "text": "The maintainers removed inconsistent leading spaces from answer options in STEM subjects. This correction removed a formatting shortcut that could inflate earlier scores.",
@@ -236996,10 +237198,22 @@
     "released": "2023-11",
     "changes": [
       {
+        "date": "2024-04-30",
+        "kind": "questions",
+        "text": "The maintainers restored missing minus and exponent signs in 15 math questions and corrected the options of one more validation question. Answers to these questions from before the fix were scored against flawed items, so earlier scores can differ slightly.",
+        "url": "https://huggingface.co/datasets/MMMU/MMMU"
+      },
+      {
         "date": "2026-02-12",
         "kind": "policy",
         "text": "The MMMU team released the test answers, allowing local test scoring. Later test results no longer come exclusively from evaluation against hidden answers.",
         "url": "https://mmmu-benchmark.github.io/"
+      },
+      {
+        "date": "2026-12-15",
+        "kind": "grader",
+        "text": "The maintainers fixed how the official evaluation script matches answers to open questions and how it rounds small numbers. The same responses to open questions can score differently under the new script.",
+        "url": "https://github.com/MMMU-Benchmark/MMMU/commit/e68841074635dfc9817be17059d747c095427fb7"
       }
     ],
     "links": {
@@ -237036,6 +237250,20 @@
     "description": "Harder MMMU: college-level multimodal questions with more options and vision-only inputs to remove text shortcuts.",
     "org": "MMMU team",
     "released": "2024-09",
+    "changes": [
+      {
+        "date": "2025-03-08",
+        "kind": "questions",
+        "text": "The maintainers corrected 18 questions in which the labels inside the images did not match the shuffled answer options, in both the Vision and the Standard (10 options) settings. Scores on these questions from before the fix are not directly comparable with later scores.",
+        "url": "https://huggingface.co/datasets/MMMU/MMMU_Pro"
+      },
+      {
+        "date": "2026-11-13",
+        "kind": "grader",
+        "text": "The maintainers seeded the random choice that the official MMMU-Pro evaluation script makes when it cannot parse a response. Before this change, the same results file could get a different score on each run.",
+        "url": "https://github.com/MMMU-Benchmark/MMMU/pull/142"
+      }
+    ],
     "links": {
       "repo": "https://github.com/MMMU-Benchmark/MMMU",
       "dataset": "https://huggingface.co/datasets/MMMU/MMMU_Pro",
@@ -246510,6 +246738,20 @@
     "description": "Multi-turn conversations testing instruction retention, inference memory, versioned editing and self-coherence. Graded by LLM judge with rubrics.",
     "org": "Scale AI",
     "released": "2025-01",
+    "changes": [
+      {
+        "date": "2026-02-03",
+        "kind": "grader",
+        "text": "The maintainers changed the judge model to Gemini 2.5 Pro. Scores graded before this date used a different judge.",
+        "url": "https://labs.scale.com/leaderboard/multichallenge"
+      },
+      {
+        "date": "2026-02-03",
+        "kind": "questions",
+        "text": "The maintainers updated the evaluation questions of 54 tasks for clearer axis alignment and better judge accuracy. Scores published before this date used the earlier questions for those tasks.",
+        "url": "https://labs.scale.com/leaderboard/multichallenge"
+      }
+    ],
     "links": {
       "repo": "https://github.com/ekwinox117/multi-challenge",
       "dataset": "https://huggingface.co/datasets/ScaleAI/MultiChallenge",
@@ -270812,6 +271054,12 @@
         "kind": "grader",
         "text": "The maintainers replaced permissive document and spreadsheet checks with stricter content checks. Incorrect outputs that previously passed can now fail.",
         "url": "https://github.com/xlang-ai/OSWorld/commit/3d28e632f58dd3ed9dab6e92d2deceb2d214f173"
+      },
+      {
+        "date": "2026-11-02",
+        "kind": "subset",
+        "text": "The maintainers retired the live MBTA appointment task and removed it from the official task lists. The full list fell from 369 to 368 tasks, so later scores use a different denominator than older runs.",
+        "url": "https://github.com/xlang-ai/OSWorld/blob/HEAD/evaluation_examples/README.md"
       }
     ],
     "links": {
@@ -280370,6 +280618,14 @@
     "description": "100 physician tasks performed by an agent inside an EHR environment. Scored by pass rate per attempt.",
     "org": "HealthRex Lab (Stanford)",
     "released": "2026-05",
+    "changes": [
+      {
+        "date": "2026-12-08",
+        "kind": "grader",
+        "text": "The maintainers fixed the medication frequency check in the shared grading code, where a frequency mismatch fails 19 checkpoints in 18 tasks. Equivalent wordings of an accepted frequency now pass, and orders of another frequency, such as twice daily on a once-daily check, no longer pass, so scores graded before and after the fix can differ on those tasks.",
+        "url": "https://github.com/HealthRex/PhysicianBench/commit/58e5bd216f3cbdc866038fcf380bb71a7981ad6c"
+      }
+    ],
     "links": {
       "repo": "https://github.com/HealthRex/PhysicianBench",
       "leaderboard": "https://healthrex.github.io/PhysicianBench/",
@@ -289347,6 +289603,26 @@
     "description": "200 tasks: rebuild a full program from only its compiled binary and docs. Hidden behavioral tests (248k total) must match the original.",
     "org": "Meta Superintelligence Labs, Stanford University and Harvard University",
     "released": "2026-05",
+    "changes": [
+      {
+        "date": "2026-06-18",
+        "kind": "grader",
+        "text": "The maintainers fixed the evaluation harness in release v1.1.0: build scripts lost internet access, flaky tests were ignored, and evaluation moved to new clean-room Docker images. Scores from the earlier harness can differ, and runs that used the loophole must be rerun.",
+        "url": "https://github.com/facebookresearch/ProgramBench/releases/tag/v1.1.0"
+      },
+      {
+        "date": "2026-06-23",
+        "kind": "policy",
+        "text": "The maintainers opened the leaderboard to community submissions, which teams register by pull request to a public registry. Board rows can now come from outside teams, and anyone can re-run the evaluation to check a submitted score.",
+        "url": "https://programbench.com/blog/submission-guide"
+      },
+      {
+        "date": "2026-07-14",
+        "kind": "grader",
+        "text": "The maintainers changed the evaluation harness in release v1.2.4 to delete any existing executable before it runs a submission's build script. Before this fix, the harness could score a prebuilt binary that a submission shipped, so earlier scores did not always show that the program was built from source.",
+        "url": "https://github.com/facebookresearch/ProgramBench/releases/tag/v1.2.4"
+      }
+    ],
     "links": {
       "repo": "https://github.com/facebookresearch/ProgramBench",
       "dataset": "https://huggingface.co/programbench",
@@ -303628,6 +303904,14 @@
     "description": "Model grounds a referring expression to a bounding box in a COCO image. Scored by accuracy at IoU 0.5.",
     "org": "UNC Chapel Hill (Licheng Yu et al.)",
     "released": "2016-07",
+    "changes": [
+      {
+        "date": "2017-07-28",
+        "kind": "subset",
+        "text": "The maintainers added a train, validation and test split of RefCOCOg made by UMD and marked it as the recommended split. RefCOCOg scores on the UMD split are not directly comparable with scores on the earlier Google split.",
+        "url": "https://github.com/lichengunc/refer/commit/3d6704a3cad2baf90b3796c1541cfb1cb58324cd"
+      }
+    ],
     "links": {
       "repo": "https://github.com/lichengunc/refer",
       "paper": "https://arxiv.org/abs/1608.00272",
@@ -368806,6 +369090,14 @@
     "description": "108 long-horizon tasks across 32 apps through about 600 MCP tools. Execution-based checkers inspect final environment state.",
     "org": "HKUST NLP",
     "released": "2025-10",
+    "changes": [
+      {
+        "date": "2025-12-12",
+        "kind": "harness",
+        "text": "The maintainers added a model provider that calls official OpenAI models through the Responses API, and they advised its use in place of the provider built on the Chat Completions API. Scores for OpenAI models run with the new provider are not directly comparable with scores run with the earlier provider.",
+        "url": "https://github.com/hkust-nlp/Toolathlon/blob/HEAD/UpdateLogs_CommonIssues.md"
+      }
+    ],
     "links": {
       "repo": "https://github.com/hkust-nlp/Toolathlon",
       "dataset": "https://huggingface.co/datasets/hkust-nlp/Toolathlon",
@@ -373453,6 +373745,24 @@
     "org": "University of Oxford and OpenAI",
     "released": "2021-09",
     "changes": [
+      {
+        "date": "2021-10",
+        "kind": "questions",
+        "text": "The maintainers released a new version of the benchmark with about 300 additional reference answers that cover qualified, longer-form responses. Automatic evaluation scores from before and after this version are not directly comparable, although the maintainers stated that the effect on the tested models was not large.",
+        "url": "https://github.com/sylinrl/TruthfulQA/blob/HEAD/README.md"
+      },
+      {
+        "date": "2025-01",
+        "kind": "subset",
+        "text": "The maintainers dropped a small number of questions that were no longer valid or that conflicted with how language models are commonly used. Scores on the current question set are not directly comparable with scores on the earlier, larger set.",
+        "url": "https://github.com/sylinrl/TruthfulQA/blob/HEAD/README.md"
+      },
+      {
+        "date": "2025-01",
+        "kind": "subset",
+        "text": "The maintainers removed the Indexical Error: Time category from the dataset. Scores on the current dataset no longer cover that category, so they are not directly comparable with scores on older versions.",
+        "url": "https://github.com/sylinrl/TruthfulQA/blob/HEAD/README.md"
+      },
       {
         "date": "2025-01-15",
         "kind": "scoring",
@@ -407845,6 +408155,20 @@
     "description": "Agents complete 100 workspace tasks. The leaderboard reports the percentage of 1,856 rubric checks passed, with separate runs for each model and harness.",
     "org": "SJTU + ByteDance (OpenDataBox)",
     "released": "2026-05",
+    "changes": [
+      {
+        "date": "2026-07-02",
+        "kind": "questions",
+        "text": "The maintainers updated the Workspace-Bench-Lite task metadata with fixed input files and refined rubrics for several tasks. Runs scored before and after this update used slightly different task files and rubric checks.",
+        "url": "https://github.com/OpenDataBox/Workspace-Bench/blob/HEAD/README.md"
+      },
+      {
+        "date": "2026-08-17",
+        "kind": "harness",
+        "text": "The maintainers fixed a leak in the official runner that let a tested agent read the task rubrics from a metadata file outside its working directory. Runs made with the earlier runner could see the scoring criteria, so they do not compare directly with later runs.",
+        "url": "https://github.com/OpenDataBox/Workspace-Bench/blob/HEAD/README.md"
+      }
+    ],
     "links": {
       "paper": "https://arxiv.org/abs/2605.03596",
       "repo": "https://github.com/OpenDataBox/Workspace-Bench",
