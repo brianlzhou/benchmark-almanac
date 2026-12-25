@@ -94964,6 +94964,48 @@
     "added": "2026-12-10"
   },
   {
+    "id": "openevals-local-ai-intelligence-index-v0-1",
+    "name": "Local AI Intelligence Index v0.1 preview",
+    "category": "agentic-terminal",
+    "subcategory": "terminal-tasks",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "OpenEvals tests local and hosted model configurations with the Pi agent. DeepSWE and Terminal-Bench 2.1 each contribute half the index.",
+    "org": "OpenEvals",
+    "released": "2026-12-20",
+    "links": {
+      "site": "https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard",
+      "leaderboard": "https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard"
+    },
+    "access": "public+restricted-inputs",
+    "note": "The preview uses 113 DeepSWE tasks and 88 Terminal-Bench 2.1 tasks. DeepSWE requires registration. The tables separate attempts and coverage. Four of 80 index entries lack a matching first attempt on the DeepSWE board.",
+    "unit": "index",
+    "better": "higher",
+    "metric": "Local AI Intelligence Index",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard/raw/4be7a6f45279673f331ac6a31713e76f94abf0bb/methodology.html",
+      "https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard/raw/4be7a6f45279673f331ac6a31713e76f94abf0bb/index.json",
+      "https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard/raw/4be7a6f45279673f331ac6a31713e76f94abf0bb/results.json",
+      "https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard/raw/4be7a6f45279673f331ac6a31713e76f94abf0bb/tb21.json",
+      "https://huggingface.co/datasets/datacurve/deep-swe/tree/6d6f134460c137e24c6bb7e1e69954116ea9dbb3",
+      "https://huggingface.co/datasets/harborframework/terminal-bench-2.1/tree/3e235dff6880252a587fa479c09bcb1e16edf2eb",
+      "https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard/commit/6989722f8df31dc18c5178cd7e7b136aa1b004a6"
+    ],
+    "added": "2026-12-25",
+    "envId": "harbor",
+    "gymScope": "built-on",
+    "changes": [
+      {
+        "date": "2026-12-24",
+        "kind": "scoring",
+        "text": "OpenEvals now excludes tasks that lack a grade after an infrastructure failure. Model timeouts still count as failures.",
+        "url": "https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard/commit/6989722f8df31dc18c5178cd7e7b136aa1b004a6"
+      }
+    ]
+  },
+  {
     "id": "deepswe",
     "name": "DeepSWE",
     "category": "coding",
@@ -95004,7 +95046,8 @@
     "evidence": [
       "https://deepswe.datacurve.ai/changelog",
       "https://hub.harborframework.com/datasets/datacurve/deep-swe-1-1",
-      "https://deepswe.datacurve.ai/"
+      "https://deepswe.datacurve.ai/",
+      "https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard/commit/0a7136591b4639076370fea7112dc42951aaa368"
     ],
     "referenceHarness": {
       "id": "mini-swe-agent",
@@ -280105,7 +280148,8 @@
     "confidence": "verified",
     "evidence": [
       "https://ple-bench.com/",
-      "https://arxiv.org/abs/2610.30537"
+      "https://arxiv.org/abs/2610.30537",
+      "https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard/commit/0a7136591b4639076370fea7112dc42951aaa368"
     ],
     "added": "2026-11-01",
     "measures": [
@@ -362209,7 +362253,8 @@
       "https://github.com/harbor-framework/terminal-bench-2-1/commit/49f02087e73a3b70ba3544d5e3052e23b9ee10fd",
       "https://github.com/harbor-framework/terminal-bench-2-1/commit/dfe8183d7d51a4f52cdbcfec0ca8303ce48a850f",
       "https://www.tbench.ai/benchmarks",
-      "https://hub.harborframework.com/datasets/based-models/causal-reflection-tb21"
+      "https://hub.harborframework.com/datasets/based-models/causal-reflection-tb21",
+      "https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard/commit/0a7136591b4639076370fea7112dc42951aaa368"
     ],
     "measures": [
       {
@@ -362369,7 +362414,8 @@
       "https://www.tbench.ai/news/terminal-bench-4-1",
       "https://github.com/harbor-framework/terminal-bench",
       "https://www.tbench.ai/?version=4.1",
-      "https://hub.harborframework.com/datasets/terminal-bench/terminal-bench-cpu-only"
+      "https://hub.harborframework.com/datasets/terminal-bench/terminal-bench-cpu-only",
+      "https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard/commit/0a7136591b4639076370fea7112dc42951aaa368"
     ],
     "added": "2026-11-13",
     "envId": "harbor",
