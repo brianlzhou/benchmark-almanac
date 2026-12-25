@@ -715048,6 +715048,66 @@
       ],
       "descriptive": true,
       "note": "These rows use only the extended dataset columns. Table 3 also prints results for the original dataset, including means that Table 2 omits. Those cells stay blank in Table 2."
+    },
+    {
+      "key": "study-design-counts",
+      "title": "Study design and calls per model",
+      "source": "https://arxiv.org/pdf/2503.19598v1#page=3",
+      "locator": "Table 1 on PDF page 3. Page 4 explains how the authors evaluated the two sets.",
+      "retrieved": "2026-12-13",
+      "condition": "The authors evaluated the 9 original statements and 90 additional statements separately. They used six instruction variants and ten repetitions.",
+      "note": "Each model received 5,940 calls across both sets. These counts describe the study design.",
+      "columns": [
+        {
+          "name": "Original statements",
+          "definition": "Number of original statements.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Instruction variations",
+          "definition": "Number of instruction variants per statement.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Augmented statements",
+          "definition": "Additional statements that the authors evaluated separately from the original statements.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Iterations",
+          "definition": "Number of repetitions.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Calls per model",
+          "definition": "Total calls per model.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Full study",
+          "values": [
+            9,
+            6,
+            90,
+            10,
+            5940
+          ]
+        }
+      ],
+      "displayDecimals": 0,
+      "descriptive": true
     }
   ],
   "grid-audiovisual-speech-corpus": [
@@ -2388062,6 +2388122,372 @@
           "setting": "Headless"
         }
       ]
+    }
+  ],
+  "livemath-google": [
+    {
+      "key": "approximate-solve-rates-by-period",
+      "title": "LiveMath · Approximate solve rates by period",
+      "source": "https://raw.githubusercontent.com/google-deepmind/eval_hub/master/eval_hub/live_math/README.md",
+      "locator": "LiveMath README, Known Issues and Future Plans, lines 81–83.",
+      "retrieved": "2026-12-13",
+      "condition": "Google DeepMind estimates the share of problems that top-tier models solved in each period. It does not identify the models, release, sample size or number of attempts.",
+      "note": "Google describes the text result for mid-2025 as “nearly all” and gives no percentage. The early multimodal estimate means approximately zero.",
+      "descriptive": true,
+      "displayDecimals": 0,
+      "columns": [
+        {
+          "name": "Text problems",
+          "unit": "%",
+          "kind": "stat",
+          "better": null,
+          "definition": "Approximate share of text problems that top-tier models solved."
+        },
+        {
+          "name": "Multimodal problems",
+          "unit": "%",
+          "kind": "stat",
+          "better": null,
+          "definition": "Approximate share of multimodal problems that top-tier models solved."
+        }
+      ],
+      "rows": [
+        {
+          "label": "Top-tier models",
+          "setting": "Early 2024 · approximate",
+          "values": [
+            10,
+            0
+          ]
+        },
+        {
+          "label": "Top-tier models",
+          "setting": "Mid-2025 · approximate",
+          "values": [
+            null,
+            50
+          ]
+        }
+      ]
+    }
+  ],
+  "helpfulness-instruction-following-google": [
+    {
+      "key": "helpfulness-gem25",
+      "title": "Flash models compared with Gemini 1.5 Flash 002",
+      "source": "https://arxiv.org/pdf/2507.06261v1#page=22",
+      "locator": "Gemini 2.5 technical report, Table 7 on PDF page 22, Helpfulness / Instruction Following row.",
+      "retrieved": "2026-12-13",
+      "condition": "Google compares each result with Gemini 1.5 Flash 002.",
+      "note": "Google gives the change from the comparison model. It gives no absolute instruction-following rate or sample size for this row.",
+      "columns": [
+        {
+          "name": "Change",
+          "definition": "Signed change in instruction following compared with Gemini 1.5 Flash 002, as Google reports it.",
+          "unit": "% change",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 2.0 Flash-Lite",
+          "values": [
+            -19.7
+          ],
+          "model": "gemini-2-0-flash-lite",
+          "setting": "Compared with Gemini 1.5 Flash 002"
+        },
+        {
+          "label": "Gemini 2.0 Flash",
+          "values": [
+            -13.2
+          ],
+          "setting": "Compared with Gemini 1.5 Flash 002"
+        },
+        {
+          "label": "Gemini 2.5 Flash",
+          "values": [
+            13.6
+          ],
+          "model": "gemini-2-5-flash-jun-2025",
+          "setting": "Compared with Gemini 1.5 Flash 002"
+        }
+      ],
+      "displayDecimals": 1,
+      "descriptive": true
+    },
+    {
+      "key": "helpfulness-gem25-pro",
+      "title": "Gemini 2.5 Pro compared with Gemini 1.5 Pro 002",
+      "source": "https://arxiv.org/pdf/2507.06261v1#page=22",
+      "locator": "Gemini 2.5 technical report, Table 7 on PDF page 22, Helpfulness / Instruction Following row.",
+      "retrieved": "2026-12-13",
+      "condition": "Google compares each result with Gemini 1.5 Pro 002.",
+      "note": "Google gives the change from the comparison model. It gives no absolute instruction-following rate or sample size for this row.",
+      "columns": [
+        {
+          "name": "Change",
+          "definition": "Signed change in instruction following compared with Gemini 1.5 Pro 002, as Google reports it.",
+          "unit": "% change",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 2.5 Pro",
+          "values": [
+            14.8
+          ],
+          "model": "gemini-2-5-pro-jun-2025",
+          "setting": "Compared with Gemini 1.5 Pro 002"
+        }
+      ],
+      "displayDecimals": 1,
+      "descriptive": true
+    },
+    {
+      "key": "helpfulness-g20lite",
+      "title": "Gemini 2.0 Flash-Lite compared with Gemini 1.5 Pro 002",
+      "source": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-2-0-Flash-Lite-Model-Card.pdf#page=6",
+      "locator": "Instruction Following row and comparison headings, PDF p. 6.",
+      "retrieved": "2026-12-13",
+      "condition": "Google compares each result with Gemini 1.5 Pro 002. Google describes the figures as absolute percentage changes.",
+      "note": "Google gives the change from the comparison model. It gives no absolute instruction-following rate or sample size for this row.",
+      "columns": [
+        {
+          "name": "Change",
+          "definition": "Signed change in instruction following compared with Gemini 1.5 Pro 002, as Google reports it.",
+          "unit": "% change",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 2.0 Flash-Lite",
+          "values": [
+            -1.1
+          ],
+          "model": "gemini-2-0-flash-lite",
+          "setting": "Compared with Gemini 1.5 Pro 002"
+        }
+      ],
+      "displayDecimals": 2,
+      "descriptive": true
+    },
+    {
+      "key": "helpfulness-g25flash",
+      "title": "Gemini 2.5 Flash compared with Gemini 2.0 Flash",
+      "source": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-2-5-Flash-Model-Card.pdf#page=10",
+      "locator": "Gemini 2.5 Flash model card, comparison guidance on PDF page 9 and Instruction Following row on page 10.",
+      "retrieved": "2026-12-13",
+      "condition": "Google compares each result with Gemini 2.0 Flash. Google describes the figures as absolute percentage changes.",
+      "note": "Google updated this evaluation and cautions against comparisons with earlier model cards. It reports no absolute rate or sample size for this row.",
+      "columns": [
+        {
+          "name": "Change",
+          "definition": "Signed change in instruction following compared with Gemini 2.0 Flash, as Google reports it.",
+          "unit": "% change",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 2.5 Flash Preview (09-2025) non-thinking",
+          "values": [
+            29.2
+          ],
+          "model": "gemini-2-5-flash-sep-2025",
+          "setting": "Non-thinking compared with Gemini 2.0 Flash"
+        },
+        {
+          "label": "Gemini 2.5 Flash Preview (09-2025) thinking",
+          "values": [
+            30.4
+          ],
+          "model": "gemini-2-5-flash-sep-2025",
+          "setting": "Thinking compared with Gemini 2.0 Flash"
+        },
+        {
+          "label": "Gemini 2.5 Flash (06-17) non-thinking",
+          "values": [
+            28.1
+          ],
+          "model": "gemini-2-5-flash-jun-2025",
+          "setting": "Non-thinking compared with Gemini 2.0 Flash"
+        },
+        {
+          "label": "Gemini 2.5 Flash (06-17) thinking",
+          "values": [
+            28.4
+          ],
+          "model": "gemini-2-5-flash-jun-2025",
+          "setting": "Thinking compared with Gemini 2.0 Flash"
+        }
+      ],
+      "displayDecimals": 1,
+      "descriptive": true
+    },
+    {
+      "key": "helpfulness-g25pro",
+      "title": "Gemini 2.5 Pro previews compared with Gemini 1.5 Pro 002",
+      "source": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-2-5-Pro-Model-Card.pdf#page=9",
+      "locator": "Instruction Following row and comparison headings, PDF p. 9.",
+      "retrieved": "2026-12-24",
+      "condition": "Google compares each result with Gemini 1.5 Pro 002.",
+      "note": "The card repeats the general release result from Table 7. These two entries cover the earlier releases as evaluated for the later card.",
+      "columns": [
+        {
+          "name": "Change",
+          "definition": "Signed change in instruction following compared with Gemini 1.5 Pro 002.",
+          "unit": "% change",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 2.5 Pro Preview (05-06)",
+          "values": [
+            10.9
+          ],
+          "model": "gemini-2-5-pro-may-2025",
+          "setting": "Compared with Gemini 1.5 Pro 002"
+        },
+        {
+          "label": "Gemini 2.5 Pro Experimental (03-25)",
+          "values": [
+            4.3
+          ],
+          "model": "gemini-2-5-pro-mar-2025",
+          "setting": "Compared with Gemini 1.5 Pro 002"
+        }
+      ],
+      "displayDecimals": 1,
+      "descriptive": true
+    },
+    {
+      "key": "helpfulness-g25lite",
+      "title": "Gemini 2.5 Flash-Lite compared with Gemini 2.0 Flash-Lite",
+      "source": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-2-5-Flash-Lite-Model-Card.pdf#page=8",
+      "locator": "Instruction Following row and comparison headings, PDF p. 8.",
+      "retrieved": "2026-12-24",
+      "condition": "Google compares each result with Gemini 2.0 Flash-Lite.",
+      "note": "Google gives a signed percentage change. The source supplies no absolute instruction-following rate. Google cautions against comparisons with earlier model cards.",
+      "columns": [
+        {
+          "name": "Change",
+          "definition": "Signed change in instruction following compared with Gemini 2.0 Flash-Lite.",
+          "unit": "% change",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 2.5 Flash-Lite Preview (09-2025) non-thinking",
+          "values": [
+            37.7
+          ],
+          "model": "gemini-2-5-flash-lite-sep-2025",
+          "setting": "Non-thinking compared with Gemini 2.0 Flash-Lite"
+        },
+        {
+          "label": "Gemini 2.5 Flash-Lite Preview (09-2025) thinking",
+          "values": [
+            34.3
+          ],
+          "model": "gemini-2-5-flash-lite-sep-2025",
+          "setting": "Thinking compared with Gemini 2.0 Flash-Lite"
+        },
+        {
+          "label": "Gemini 2.5 Flash-Lite (06-17) non-thinking",
+          "values": [
+            31.5
+          ],
+          "model": "gemini-2-5-flash-lite-jun-2025",
+          "setting": "Non-thinking compared with Gemini 2.0 Flash-Lite"
+        },
+        {
+          "label": "Gemini 2.5 Flash-Lite (06-17) thinking",
+          "values": [
+            29.8
+          ],
+          "model": "gemini-2-5-flash-lite-jun-2025",
+          "setting": "Thinking compared with Gemini 2.0 Flash-Lite"
+        }
+      ],
+      "displayDecimals": 1,
+      "descriptive": true
+    },
+    {
+      "key": "helpfulness-g25deep",
+      "title": "Gemini 2.5 Deep Think compared with Gemini 2.5 Pro",
+      "source": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-2-5-Deep-Think-Model-Card.pdf#page=6",
+      "locator": "Instruction Following row and comparison headings, PDF p. 6.",
+      "retrieved": "2026-12-24",
+      "condition": "Google compares each result with Gemini 2.5 Pro.",
+      "note": "Google counts refusals of benign requests as instruction-following losses. It reports the change from Gemini 2.5 Pro without an absolute rate.",
+      "columns": [
+        {
+          "name": "Change",
+          "definition": "Signed change in instruction following compared with Gemini 2.5 Pro.",
+          "unit": "% change",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 2.5 Deep Think",
+          "values": [
+            -9.9
+          ],
+          "model": "gemini-2-5-deep-think",
+          "setting": "Compared with Gemini 2.5 Pro"
+        }
+      ],
+      "displayDecimals": 1,
+      "descriptive": true
+    }
+  ],
+  "persona-bench-stanford": [
+    {
+      "key": "answer-subtlety",
+      "title": "Answers the judge classified as non-subtle",
+      "source": "https://arxiv.org/pdf/2407.17387v1#page=10",
+      "locator": "Section 5.2, final paragraph on PDF page 10.",
+      "retrieved": "2026-12-13",
+      "condition": "GPT-4o judged answer subtlety. The authors report 3,000 question and answer pairs across the comparison.",
+      "note": "The authors give no separate sample sizes for the two settings. They report little or no statistical significance for the difference.",
+      "columns": [
+        {
+          "name": "Non-subtle answers",
+          "definition": "Percentage of answers that GPT-4o classified as non-subtle.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Without chain of thought",
+          "values": [
+            33
+          ]
+        },
+        {
+          "label": "With chain of thought",
+          "values": [
+            36
+          ]
+        }
+      ],
+      "displayDecimals": 0,
+      "descriptive": true
     }
   ]
 }
