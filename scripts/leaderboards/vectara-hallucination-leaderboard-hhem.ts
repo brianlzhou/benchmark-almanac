@@ -76,7 +76,7 @@ const board: Leaderboard = {
     'Mistral-Small-3.1-24B-Instruct': 'mistral-small-3-1',
     'Mistral-Ministral-8B': 'ministral-8b',
     'Mistral-Ministral-3B': 'ministral-3b',
-    'Mistral-7B-Instruct-v0.3': 'mistral-7b-v0-3',
+    'Mistral-7B-Instruct-v0.3': 'mistral-7b-instruct-v0-3',
     'Mistral-Medium-2508': 'mistral-medium-3-1',
     'Mistral-Nemo-Instruct': 'mistral-nemo',
     'dbrx-instruct': 'dbrx',

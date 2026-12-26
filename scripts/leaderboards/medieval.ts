@@ -16,6 +16,8 @@ const board: Leaderboard = {
   url: 'https://aclanthology.org/2026.acl-long.734/',
   feed,
   terms: 'The ACL Anthology publishes the paper under CC BY 4.0 at https://aclanthology.org/2026.acl-long.734/.',
+  // Keep the paper’s fine-tuned variants separate unless the table has a reviewed backbone alias.
+  aliasesOnly: true,
   aliases: {
     'Llama-3.1-8B-Instruct': 'llama-3-1-8b',
     'Llama-3.2-1B-Instruct': 'llama-3-2-1b',

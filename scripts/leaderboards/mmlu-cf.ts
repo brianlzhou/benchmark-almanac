@@ -35,7 +35,7 @@ const board: Leaderboard = {
     'Llama-2-7B-chat': 'llama-2-7b',
     'Mixtral-8x22B-instruct': 'mixtral-8x22b',
     'Mixtral-8x7B-instruct-v0.1': 'mixtral-8x7b',
-    'Mistral-7B-instruct-v0.3': 'mistral-7b-v0-3',
+    'Mistral-7B-instruct-v0.3': 'mistral-7b-instruct-v0-3',
     'Qwen2.5-32B-instruct': 'qwen2-5-32b',
     'Qwen2.5-14B-instruct': 'qwen2-5-14b',
     'Qwen2.5-7B-instruct': 'qwen2-5-7b',

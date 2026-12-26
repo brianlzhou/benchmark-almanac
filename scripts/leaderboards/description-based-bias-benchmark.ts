@@ -32,7 +32,7 @@ export default {
     'Llama-3.2-11B': 'llama-3-2-11b',
     'Llama-3.2-3B': 'llama-3-2-3b',
     'Llama-3.1-8B': 'llama-3-1-8b',
-    'Mistral-7B-v0.3': 'mistral-7b-v0-3',
+    'Mistral-7B-v0.3': 'mistral-7b-instruct-v0-3',
     'Qwen-2.5-7B': 'qwen2-5-7b',
   },
   async fetch(): Promise<LeaderboardRow[]> {

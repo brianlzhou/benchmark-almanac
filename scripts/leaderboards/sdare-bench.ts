@@ -36,7 +36,7 @@ export default {
     'DeepSeek-V3.1': 'deepseek-v3-1',
     'GLM-4.7': 'glm-4-7-flash',
     'Mistral-24B': 'mistral-small-3',
-    'Mistral-7B': 'mistral-7b-v0-3',
+    'Mistral-7B': 'mistral-7b-instruct-v0-3',
     Nemotron: 'nemotron-3-super',
     'Phi-4': 'phi-4',
     'Qwen2.5-72B': 'qwen2-5-72b',

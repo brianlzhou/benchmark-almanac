@@ -89,7 +89,7 @@ export const EQBENCH_ALIASES: Record<string, string> = {
   'mistralai/Ministral-3-14B-Instruct-2512': 'ministral-3-14b',
   'mistralai/Mistral-Nemo-Instruct-2407': 'mistral-nemo',
   'mistralai/Pixtral-Large-Instruct-2411': 'pixtral-large',
-  'mistralai/Mistral-7B-Instruct-v0.3': 'mistral-7b-v0-3',
+  'mistralai/Mistral-7B-Instruct-v0.3': 'mistral-7b-instruct-v0-3',
   'mistralai/Mixtral-8x22B-Instruct-v0.1': 'mixtral-8x22b',
   'mistralai/Mixtral-8x7B-Instruct-v0.1': 'mixtral-8x7b',
   // plain Kimi-K2-Instruct is the July 2025 release, and the 0905 update is named separately

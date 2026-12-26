@@ -67,7 +67,7 @@ export const BCB_ALIASES: Record<string, string> = {
   'Mistral-Large-Instruct-2407': 'mistral-large-2-jul-2024',
   'Mistral-Small-Instruct-2409': 'mistral-small-v24-09',
   'Mistral-Small-24B-Instruct-2501': 'mistral-small-3',
-  'Mistral-7B-Instruct-v0.3': 'mistral-7b-v0-3',
+  'Mistral-7B-Instruct-v0.3': 'mistral-7b-instruct-v0-3',
   'Mistral-Nemo-12B-Instruct': 'mistral-nemo',
   'Mixtral-8x22B-Instruct': 'mixtral-8x22b',
   'Llama-3-70B-Instruct': 'llama-3-70b',

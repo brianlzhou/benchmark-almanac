@@ -45,7 +45,7 @@ export default {
     'DeepSeek-R1-Distill-Qwen-1.5B': 'deepseek-r1-distill-qwen-1-5b',
     'Phi-3-mini-128k-instruct': 'phi-3-mini-128k-instruct',
     'Phi-3.5-mini': 'phi-3-5-mini',
-    'Mistral-7B-Instruct-v0.3': 'mistral-7b-v0-3',
+    'Mistral-7B-Instruct-v0.3': 'mistral-7b-instruct-v0-3',
     'Qwen2.5-7B-Instruct': 'qwen2-5-7b',
     'Llama 3.1 8B': 'llama-3-1-8b',
     'DeepSeek-R1-Distill-Qwen-14B': 'deepseek-r1-distill-qwen-14b',

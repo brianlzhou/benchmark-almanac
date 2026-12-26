@@ -23,7 +23,7 @@ const MODEL_META: Record<string, { name: string; open: boolean; params?: number 
   'llama3-70b': { name: 'Llama-3.1-70B', open: true, params: 70 },
   phi4: { name: 'Phi-4', open: true, params: 14 },
   'qwen-7b': { name: 'Qwen-2.5-7B', open: true, params: 7 },
-  'mistral-7b': { name: 'Mistral-7B-v0.3', open: true, params: 7 },
+  'mistral-7b': { name: 'Mistral-7B (version unspecified)', open: true, params: 7 },
   'llama3-8b': { name: 'Llama-3.1-8B', open: true, params: 8 },
 };
 

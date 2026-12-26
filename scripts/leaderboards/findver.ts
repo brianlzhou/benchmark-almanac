@@ -21,7 +21,7 @@ const board: Leaderboard = {
   aliases: {
     'Gemma-7B': 'gemma-7b',
     'GLM-4-9b': 'glm-4-9b-chat',
-    'Mistral-7B-v3': 'mistral-7b-v0-3',
+    'Mistral-7B-v3': 'mistral-7b-instruct-v0-3',
     'Mixtral-8x22B': 'mixtral-8x22b',
     'Qwen2-72B': 'qwen2-72b',
     'Yi-1.5-34B': 'yi-1-5-34b',

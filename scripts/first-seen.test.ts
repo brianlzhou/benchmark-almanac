@@ -22,6 +22,109 @@ function ledger(...rows: Ledger['rows']): Ledger {
   return { about: '', since, updated: first, boards: {}, columns: [], rows };
 }
 
+test('Mistral v0.3 attribution carries the original HELM day only for the reviewed Instruct run', () => {
+  const base = 'mistral-7b-v0-3', instruct = 'mistral-7b-instruct-v0-3';
+  const release = '2024-05-22', prior = '2023-09-27', board = 'legalbench';
+  const a: Row = [board, base, null, null, 33.1, prior, null, 9, { latency: 0.48872 }, { source: 'helm' }];
+  const b = a.with(1, instruct).with(5, release) as Row;
+  const view = (rows: Row[], date = release, secondary = source.feed, root = source.url, others: Row[] = []) =>
+    snapshot({ boards: { [board]: { ...source, url: root, sources: { helm: { ...source, feed: secondary } } } }, rows, others },
+      [{ id: base, released: date }, { id: instruct, released: release }]);
+  const start = view([a], prior), end = view([b]);
+  const data = ledger([board, base, null, null, first]);
+  assert.deepEqual(updateLedger(data, start, end, day).rows, []);
+  assert.deepEqual(data.rows, [[board, base, null, null, first], [board, instruct, null, null, first]]);
+  assert.deepEqual(updateLedger(ledger(), end, start, day, start.annotated).rows, []);
+  assert.deepEqual(updateLedger(ledger(), end, start, day, view([b]).annotated).rows, [key(a)]);
+  for (const s of [
+    view([a, a], prior), view([a], release), view([a], prior, 'another feed'), view([a], prior, source.feed, 'another page'),
+    view([a.with(4, 31) as Row], prior), view([a.with(9, { source: 'helm', run: first }) as Row], prior),
+    view([a], prior, source.feed, source.url, [[board, instruct, null, null, 33.1, null, null, 9, { latency: 0.48872 }, { source: 'helm' }]]),
+  ]) assert.deepEqual(newPosts(s, end, new Set()).rows, [key(b)]);
+  for (const changed of [
+    b.with(5, prior), b.with(4, 33.2), b.with(6, 1), b.with(7, 10), b.with(8, { latency: 0.49 }),
+    b.with(2, 'zero-shot'), b.with(3, 'other'), b.with(9, { source: 'helm', link: 'new' }), b.with(9, {}),
+  ]) assert.deepEqual(newPosts(start, view([changed as Row]), new Set()).rows, [key(changed as Row)]);
+  assert.deepEqual(newPosts(start, view([a, b]), new Set()).rows, [key(b)]);
+  assert.deepEqual(newPosts(start, view([b, b]), new Set()).rows, [key(b)]);
+});
+
+test('Open Portuguese restores the owner of only one of two equal scores without borrowing a date', () => {
+  const base = 'mistral-7b-v0-3', instruct = 'mistral-7b-instruct-v0-3', fork = 'MaziyarPanahi/Mistral-7B-v0.3';
+  const board = 'open-portuguese-llm-leaderboard', prior = '2023-09-27', release = '2024-05-22';
+  const root = 'https://huggingface.co/datasets/eduagarcia-temp/llm_pt_leaderboard_raw_results/tree/main/';
+  const a: Row = [board, base, 'bfloat16', null, 62.05, prior, null, null, { evalTime: 3751.7 },
+    { run: release, link: root + 'mistralai/Mistral-7B-v0.3', params: 7.25 }];
+  const b: Row = [board, base, 'bfloat16', null, 62.05, prior, null, null, { evalTime: 3837.5 },
+    { run: '2024-05-26', link: root + fork, params: 7.25 }];
+  const kept = a.with(5, release) as Row;
+  const restored = b.with(1, fork).with(5, '2024-05-26').with(9, { link: root + fork, params: 7.25 }) as Row;
+  const view = (rows: Row[], others: Row[] = []) => snapshot({ boards: { [board]: source }, rows, others },
+    [{ id: base, released: others.length ? release : prior }, { id: instruct, released: release }]);
+  const end = view([kept], [restored]), pending = [rowKey(board, '~' + fork, 'bfloat16', null)];
+  for (const rows of [[a, b], [b, a]]) {
+    const data = ledger([board, base, 'bfloat16', null, first]);
+    assert.deepEqual(updateLedger(data, view(rows), end, day).rows, []);
+    assert.equal(data.rows.length, 1);
+  }
+  for (const rows of [[a], [b], [b, b], [a, b, b], [a.with(8, { evalTime: 3800 }) as Row, b]]) {
+    assert.deepEqual(newPosts(view(rows), end, new Set()).rows, pending);
+  }
+  for (const next of [
+    view([], [restored]), view([kept, kept], [restored]), view([kept], [restored, restored]),
+    view([kept], [restored.with(5, release) as Row]), view([kept], [restored.with(9, { link: root + 'other' }) as Row]),
+    view([kept], [restored.with(8, { evalTime: 3751.7 }) as Row]),
+  ]) assert.deepEqual(newPosts(view([a, b]), next, new Set()).rows, pending);
+});
+
+test('an unlisted Mistral v0.3 fork must retain its repository link and run details', () => {
+  const board = 'open-ita-llm-leaderboard', base = 'mistral-7b-v0-3', fork = 'MaziyarPanahi/Mistral-7B-v0.3';
+  const prior = '2023-09-27', release = '2024-05-22';
+  const a: Row = [board, base, 'bfloat16', null, 51.49, prior, null, null, { mmluIt: 52.05 }, { link: 'https://huggingface.co/' + fork }];
+  const b = a.with(1, fork).with(5, null) as Row;
+  const view = (rows: Row[], others: Row[]) => snapshot({ boards: { [board]: source }, rows, others },
+    [{ id: base, released: others.length ? release : prior }, { id: 'mistral-7b-instruct-v0-3', released: release }]);
+  const start = view([a], []), end = view([], [b]), data = ledger([board, base, 'bfloat16', null, first]);
+  assert.deepEqual(updateLedger(data, start, end, day).rows, []);
+  assert.deepEqual(data.rows[1], [board, '~' + fork, 'bfloat16', null, first]);
+  for (const changed of [b.with(5, release), b.with(9, {}), b.with(8, { mmluIt: 55 })]) {
+    assert.deepEqual(newPosts(start, view([], [changed as Row]), new Set()).rows, [rowKey(board, '~' + fork, 'bfloat16', null)]);
+  }
+});
+
+test('a published label with no Mistral version keeps its old observation, including a missing date', () => {
+  const base = 'mistral-7b-v0-3', board = 'pheb', name = 'Mistral-7B (version unspecified)';
+  const release = '2024-05-22', prior = '2023-09-27';
+  const a: Row = [board, base, 'CoT', null, 53.6, prior, null, null];
+  const b: Row = [board, name, 'CoT', null, 53.6, null, null, null];
+  const view = (rows: Row[], others: Row[]) => snapshot({ boards: { [board]: source }, rows, others },
+    [{ id: base, released: others.length ? release : prior }, { id: 'mistral-7b-instruct-v0-3', released: release }]);
+  const start = view([a], []), data = ledger();
+  assert.deepEqual(updateLedger(data, start, view([], [b]), day).rows, []);
+  assert.deepEqual(data.rows, []);
+  for (const row of [b.with(4, 55), b.with(5, release), b.with(1, 'Mistral-7B'), b.with(2, 'zero-shot')]) {
+    assert.equal(newPosts(start, view([], [row as Row]), new Set()).rows.length, 1);
+  }
+});
+
+test('three MERA runs with one chat-template label need their own submission links', () => {
+  const label = 'Mistral-7B-Instruct-v0.3', model = 'mistral-7b-instruct-v0-3';
+  const feed = 'https://mera.a-ai.ru/en/text/leaderboard/1.0', mode = 'generative-scoring, chat template';
+  const release = '2024-05-22', models = [{ id: model, name: label, released: release }];
+  const view = (rows: Row[], others: Row[] = []) => snapshot({ boards: { mera: { url: feed, feed } }, rows, others }, models);
+  const old: Row[] = [0.348, 0.358, 0.339].map((score, i) => [
+    'mera', label, mode, null, score, null, null, null, { accuracy: 0.123 },
+    { link: 'https://mera.a-ai.ru/ru/text/submits/' + (11257 + i) },
+  ]);
+  const next = old.map((r, i) => r.with(1, model).with(2, mode + ', submission ' + (11257 + i)).with(5, release) as Row);
+  const original = view([], old), data = ledger(['mera', '~' + label, mode, null, first]);
+  assert.deepEqual(updateLedger(data, original, view(next.toReversed()), day).rows, []);
+  assert.equal(data.rows.length, 1);
+  assert.equal(newPosts(view([], old.slice(1)), view(next), new Set()).rows.length, 3);
+  for (const entry of [next[0].with(9, next[1][9]), next[0].with(4, 0.34), next[0].with(8, { accuracy: 0.12 })])
+    assert.equal(newPosts(original, view(next.with(0, entry as Row)), new Set()).rows.length, 3);
+});
+
 test('EBench relinks the two TeX labels only when the published Test scores agree', () => {
   const feed = 'https://arxiv.org/html/2606.18239';
   const url = feed + '#S5.T2';

@@ -48,7 +48,7 @@ const board: Leaderboard = {
     'Claude-3-5-Sonnet': 'claude-3-5-sonnet-october-2024',
     'Meta-Llama-3.1-70B-Instruct': 'llama-3-1-70b',
     'Meta-Llama-3.1-8B-Instruct': 'llama-3-1-8b',
-    'Mistral-7B-Instruct-v0.3': 'mistral-7b-v0-3',
+    'Mistral-7B-Instruct-v0.3': 'mistral-7b-instruct-v0-3',
   },
   async fetch() {
     const table = [...(await fetchText(PAGE)).matchAll(/<table\b[\s\S]*?<\/table>/g)][1]?.[0];

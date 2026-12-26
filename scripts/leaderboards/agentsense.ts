@@ -48,7 +48,7 @@ export default {
     'Qwen2.5-7B-Instruct': 'qwen2-5-7b',
     'Qwen2.5-14B-Instruct': 'qwen2-5-14b',
     'Qwen2.5-72B-Instruct': 'qwen2-5-72b',
-    'Mistral-7B-Instruct-v0.3': 'mistral-7b-v0-3',
+    'Mistral-7B-Instruct-v0.3': 'mistral-7b-instruct-v0-3',
   },
   async fetch(): Promise<LeaderboardRow[]> {
     const text = await pdfText(PDF_URL);

@@ -56,7 +56,7 @@ const board: Leaderboard = {
     "Llama-3.2-3B-Instruct": "llama-3-2-3b",
     "Qwen2.5-0.5B-Instruct": "qwen2-5-0-5b",
     "Gemma-3-1b-it": "gemma-3-1b",
-    "Mistral-7B-Instruct-v0.3": "mistral-7b-v0-3",
+    "Mistral-7B-Instruct-v0.3": "mistral-7b-instruct-v0-3",
     "Llama-3.2-1B-Instruct": "llama-3-2-1b"
 },
   parts: { mtu: 'Music Theory Understanding', mgk: 'Music General Knowledge', mc: 'Music Continuation' },
