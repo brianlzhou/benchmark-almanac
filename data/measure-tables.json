@@ -560841,8 +560841,7 @@
           ],
           "setting": "E2H-Winogrande"
         }
-      ],
-      "descriptive": true
+      ]
     },
     {
       "key": "judge",
@@ -560892,8 +560891,7 @@
           ],
           "setting": "Winogrande"
         }
-      ],
-      "descriptive": true
+      ]
     },
     {
       "key": "correlation",
@@ -560930,8 +560928,1420 @@
             0.164
           ]
         }
+      ]
+    },
+    {
+      "key": "leins-codeforces-200",
+      "title": "E2H-Codeforces on 200 evaluation items",
+      "source": "https://arxiv.org/html/2608.00685v1",
+      "retrieved": "2026-12-26",
+      "locator": "Leins et al. (2026), Appendix F, Table 8, PDF page 20. See Sections 3.1 through 3.6 for sampling and scoring. Appendix C, Table 3 identifies the models.",
+      "condition": "Each method used the same 200 evaluation items from E2H-Codeforces. The authors sampled by difficulty and rating uncertainty. Code must pass all supplied tests. The authors optimized the prompts with GEPA using a separate training split.",
+      "note": "Leins et al. report pass@1 for each model and method. Output-limit failures count as incorrect. The intervals use whole-item bootstrap samples. The study gives no overall Easy2Hard-Bench score.",
+      "columns": [
+        {
+          "name": "Accuracy",
+          "definition": "Percentage of evaluation items solved correctly in one attempt.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Accuracy lower bound",
+          "definition": "Lower end of the reported 95% confidence interval for accuracy.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Accuracy upper bound",
+          "definition": "Upper end of the reported 95% confidence interval for accuracy.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Weighted tokens per correct answer",
+          "definition": "The study counts all attempts and weights output and reasoning tokens four times as much as input tokens.",
+          "unit": "tokens",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Token lower bound",
+          "definition": "Lower end of the reported 95% confidence interval for weighted tokens per correct answer.",
+          "unit": "tokens",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Token upper bound",
+          "definition": "Upper end of the reported 95% confidence interval for weighted tokens per correct answer.",
+          "unit": "tokens",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Relative token use",
+          "definition": "Weighted tokens per correct answer divided by the task-only value for the same model and subset.",
+          "unit": "ratio",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Ratio lower bound",
+          "definition": "Lower end of the reported 95% confidence interval for relative token use.",
+          "unit": "ratio",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Ratio upper bound",
+          "definition": "Upper end of the reported 95% confidence interval for relative token use.",
+          "unit": "ratio",
+          "kind": "stat",
+          "better": null
+        }
       ],
-      "descriptive": true
+      "rows": [
+        {
+          "label": "deepseek-ai/DeepSeek-V4-Flash",
+          "setting": "Task-only (high reasoning effort)",
+          "values": [
+            60.0,
+            53.0,
+            67.0,
+            63448,
+            50676,
+            78831,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "model": "deepseek-v4-flash"
+        },
+        {
+          "label": "deepseek-ai/DeepSeek-V4-Flash",
+          "setting": "Chain of thought (high reasoning effort)",
+          "values": [
+            70.0,
+            63.5,
+            76.5,
+            56700,
+            46442,
+            68986,
+            0.89,
+            0.78,
+            1.03
+          ],
+          "model": "deepseek-v4-flash"
+        },
+        {
+          "label": "deepseek-ai/DeepSeek-V4-Flash",
+          "setting": "Self-Refine (high reasoning effort)",
+          "values": [
+            72.5,
+            66.0,
+            78.5,
+            109027,
+            89055,
+            133050,
+            1.72,
+            1.51,
+            1.95
+          ],
+          "model": "deepseek-v4-flash"
+        },
+        {
+          "label": "deepseek-ai/DeepSeek-V4-Flash",
+          "setting": "Best of 3 (high reasoning effort)",
+          "values": [
+            66.0,
+            59.5,
+            72.5,
+            217353,
+            176364,
+            267289,
+            3.43,
+            3.03,
+            3.89
+          ],
+          "model": "deepseek-v4-flash"
+        },
+        {
+          "label": "deepseek-ai/DeepSeek-V4-Flash",
+          "setting": "Debate (high reasoning effort)",
+          "values": [
+            69.5,
+            63.0,
+            76.0,
+            210583,
+            172517,
+            256962,
+            3.32,
+            2.91,
+            3.79
+          ],
+          "model": "deepseek-v4-flash"
+        },
+        {
+          "label": "google/gemma-4-26B-A4B-it",
+          "setting": "Task-only",
+          "values": [
+            74.5,
+            68.5,
+            80.5,
+            57142,
+            50853,
+            64667,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "model": "gemma-4-26b-a4b"
+        },
+        {
+          "label": "google/gemma-4-26B-A4B-it",
+          "setting": "Chain of thought",
+          "values": [
+            69.5,
+            63.0,
+            76.0,
+            88645,
+            72548,
+            109232,
+            1.55,
+            1.31,
+            1.84
+          ],
+          "model": "gemma-4-26b-a4b"
+        },
+        {
+          "label": "google/gemma-4-26B-A4B-it",
+          "setting": "Self-Refine",
+          "values": [
+            74.5,
+            68.5,
+            80.5,
+            181073,
+            155508,
+            215594,
+            3.17,
+            2.86,
+            3.55
+          ],
+          "model": "gemma-4-26b-a4b"
+        },
+        {
+          "label": "google/gemma-4-26B-A4B-it",
+          "setting": "Best of 3",
+          "values": [
+            72.5,
+            66.0,
+            78.5,
+            255684,
+            229094,
+            288941,
+            4.47,
+            4.1,
+            4.9
+          ],
+          "model": "gemma-4-26b-a4b"
+        },
+        {
+          "label": "google/gemma-4-26B-A4B-it",
+          "setting": "Debate",
+          "values": [
+            74.0,
+            67.5,
+            80.0,
+            294238,
+            258461,
+            337743,
+            5.15,
+            4.78,
+            5.57
+          ],
+          "model": "gemma-4-26b-a4b"
+        },
+        {
+          "label": "zai-org/GLM-4.7-Flash",
+          "setting": "Task-only",
+          "values": [
+            49.0,
+            42.0,
+            56.0,
+            261377,
+            207293,
+            332276,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "model": "glm-4-7-flash"
+        },
+        {
+          "label": "zai-org/GLM-4.7-Flash",
+          "setting": "Chain of thought",
+          "values": [
+            38.5,
+            32.0,
+            45.5,
+            256298,
+            199960,
+            334060,
+            0.98,
+            0.79,
+            1.22
+          ],
+          "model": "glm-4-7-flash"
+        },
+        {
+          "label": "zai-org/GLM-4.7-Flash",
+          "setting": "Self-Refine",
+          "values": [
+            50.0,
+            43.0,
+            57.0,
+            498143,
+            396445,
+            632264,
+            1.91,
+            1.58,
+            2.3
+          ],
+          "model": "glm-4-7-flash"
+        },
+        {
+          "label": "zai-org/GLM-4.7-Flash",
+          "setting": "Best of 3",
+          "values": [
+            56.5,
+            49.5,
+            63.0,
+            801885,
+            656827,
+            990135,
+            3.07,
+            2.65,
+            3.55
+          ],
+          "model": "glm-4-7-flash"
+        },
+        {
+          "label": "zai-org/GLM-4.7-Flash",
+          "setting": "Debate",
+          "values": [
+            37.0,
+            30.0,
+            43.5,
+            850633,
+            671959,
+            1102147,
+            3.25,
+            2.66,
+            4.03
+          ],
+          "model": "glm-4-7-flash"
+        },
+        {
+          "label": "Qwen/Qwen3.6-35B-A3B-FP8",
+          "setting": "Task-only",
+          "values": [
+            66.5,
+            60.0,
+            73.0,
+            182593,
+            156780,
+            213485,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "model": "qwen-3-6-35b-a3b"
+        },
+        {
+          "label": "Qwen/Qwen3.6-35B-A3B-FP8",
+          "setting": "Chain of thought",
+          "values": [
+            65.5,
+            58.5,
+            72.0,
+            154054,
+            129388,
+            184543,
+            0.84,
+            0.74,
+            0.96
+          ],
+          "model": "qwen-3-6-35b-a3b"
+        },
+        {
+          "label": "Qwen/Qwen3.6-35B-A3B-FP8",
+          "setting": "Self-Refine",
+          "values": [
+            66.0,
+            59.5,
+            72.5,
+            257994,
+            218567,
+            305966,
+            1.41,
+            1.27,
+            1.57
+          ],
+          "model": "qwen-3-6-35b-a3b"
+        },
+        {
+          "label": "Qwen/Qwen3.6-35B-A3B-FP8",
+          "setting": "Best of 3",
+          "values": [
+            67.5,
+            61.0,
+            74.0,
+            516287,
+            449732,
+            595899,
+            2.83,
+            2.58,
+            3.09
+          ],
+          "model": "qwen-3-6-35b-a3b"
+        },
+        {
+          "label": "Qwen/Qwen3.6-35B-A3B-FP8",
+          "setting": "Debate",
+          "values": [
+            68.0,
+            61.5,
+            74.5,
+            474897,
+            408839,
+            557005,
+            2.6,
+            2.34,
+            2.89
+          ],
+          "model": "qwen-3-6-35b-a3b"
+        },
+        {
+          "label": "nvidia/gpt-oss-puzzle-88B",
+          "setting": "Task-only",
+          "values": [
+            58.0,
+            51.0,
+            65.0,
+            37024,
+            29370,
+            46669,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "label": "nvidia/gpt-oss-puzzle-88B",
+          "setting": "Chain of thought",
+          "values": [
+            64.0,
+            57.5,
+            70.5,
+            32856,
+            27015,
+            40090,
+            0.89,
+            0.76,
+            1.04
+          ]
+        },
+        {
+          "label": "nvidia/gpt-oss-puzzle-88B",
+          "setting": "Self-Refine",
+          "values": [
+            67.5,
+            61.0,
+            74.0,
+            72802,
+            58104,
+            90667,
+            1.97,
+            1.66,
+            2.32
+          ]
+        },
+        {
+          "label": "nvidia/gpt-oss-puzzle-88B",
+          "setting": "Best of 3",
+          "values": [
+            66.0,
+            59.5,
+            72.5,
+            123230,
+            102486,
+            148285,
+            3.33,
+            2.91,
+            3.81
+          ]
+        },
+        {
+          "label": "nvidia/gpt-oss-puzzle-88B",
+          "setting": "Debate",
+          "values": [
+            70.0,
+            63.5,
+            76.5,
+            130888,
+            110057,
+            155927,
+            3.54,
+            3.04,
+            4.1
+          ]
+        }
+      ]
+    },
+    {
+      "key": "leins-lichess-200",
+      "title": "E2H-Lichess on 200 evaluation items",
+      "source": "https://arxiv.org/html/2608.00685v1",
+      "retrieved": "2026-12-26",
+      "locator": "Leins et al. (2026), Appendix F, Table 9, PDF page 21. See Sections 3.1 through 3.6 for sampling and scoring. Appendix C, Table 3 identifies the models.",
+      "condition": "Each method used the same 200 evaluation items from E2H-Lichess. The authors sampled by difficulty and rating uncertainty. The parsed answer must exactly match the reference. The authors optimized the prompts with GEPA using a separate training split.",
+      "note": "Leins et al. report pass@1 for each model and method. Output-limit failures count as incorrect. The intervals use whole-item bootstrap samples. The study gives no overall Easy2Hard-Bench score.",
+      "columns": [
+        {
+          "name": "Accuracy",
+          "definition": "Percentage of evaluation items solved correctly in one attempt.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Accuracy lower bound",
+          "definition": "Lower end of the reported 95% confidence interval for accuracy.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Accuracy upper bound",
+          "definition": "Upper end of the reported 95% confidence interval for accuracy.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Weighted tokens per correct answer",
+          "definition": "The study counts all attempts and weights output and reasoning tokens four times as much as input tokens.",
+          "unit": "tokens",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Token lower bound",
+          "definition": "Lower end of the reported 95% confidence interval for weighted tokens per correct answer.",
+          "unit": "tokens",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Token upper bound",
+          "definition": "Upper end of the reported 95% confidence interval for weighted tokens per correct answer.",
+          "unit": "tokens",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Relative token use",
+          "definition": "Weighted tokens per correct answer divided by the task-only value for the same model and subset.",
+          "unit": "ratio",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Ratio lower bound",
+          "definition": "Lower end of the reported 95% confidence interval for relative token use.",
+          "unit": "ratio",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Ratio upper bound",
+          "definition": "Upper end of the reported 95% confidence interval for relative token use.",
+          "unit": "ratio",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "deepseek-ai/DeepSeek-V4-Flash",
+          "setting": "Task-only (high reasoning effort)",
+          "values": [
+            42.0,
+            35.0,
+            49.0,
+            225183,
+            185799,
+            278523,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "model": "deepseek-v4-flash"
+        },
+        {
+          "label": "deepseek-ai/DeepSeek-V4-Flash",
+          "setting": "Chain of thought (high reasoning effort)",
+          "values": [
+            50.5,
+            43.5,
+            57.5,
+            185510,
+            156083,
+            223735,
+            0.82,
+            0.7,
+            0.97
+          ],
+          "model": "deepseek-v4-flash"
+        },
+        {
+          "label": "deepseek-ai/DeepSeek-V4-Flash",
+          "setting": "Self-Refine (high reasoning effort)",
+          "values": [
+            47.5,
+            40.5,
+            54.5,
+            633122,
+            518788,
+            779534,
+            2.81,
+            2.34,
+            3.37
+          ],
+          "model": "deepseek-v4-flash"
+        },
+        {
+          "label": "deepseek-ai/DeepSeek-V4-Flash",
+          "setting": "Best of 3 (high reasoning effort)",
+          "values": [
+            46.5,
+            40.0,
+            53.5,
+            774616,
+            648892,
+            941308,
+            3.44,
+            2.92,
+            4.01
+          ],
+          "model": "deepseek-v4-flash"
+        },
+        {
+          "label": "deepseek-ai/DeepSeek-V4-Flash",
+          "setting": "Debate (high reasoning effort)",
+          "values": [
+            44.0,
+            37.0,
+            50.5,
+            889996,
+            740873,
+            1093724,
+            3.95,
+            3.33,
+            4.67
+          ],
+          "model": "deepseek-v4-flash"
+        },
+        {
+          "label": "google/gemma-4-26B-A4B-it",
+          "setting": "Task-only",
+          "values": [
+            33.5,
+            27.0,
+            40.0,
+            467421,
+            344487,
+            639927,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "model": "gemma-4-26b-a4b"
+        },
+        {
+          "label": "google/gemma-4-26B-A4B-it",
+          "setting": "Chain of thought",
+          "values": [
+            31.0,
+            24.5,
+            37.5,
+            843592,
+            633614,
+            1147410,
+            1.8,
+            1.34,
+            2.46
+          ],
+          "model": "gemma-4-26b-a4b"
+        },
+        {
+          "label": "google/gemma-4-26B-A4B-it",
+          "setting": "Self-Refine",
+          "values": [
+            34.5,
+            28.0,
+            41.0,
+            662449,
+            501243,
+            899207,
+            1.42,
+            1.05,
+            1.91
+          ],
+          "model": "gemma-4-26b-a4b"
+        },
+        {
+          "label": "google/gemma-4-26B-A4B-it",
+          "setting": "Best of 3",
+          "values": [
+            43.0,
+            36.0,
+            50.0,
+            1015592,
+            798676,
+            1303091,
+            2.17,
+            1.67,
+            2.82
+          ],
+          "model": "gemma-4-26b-a4b"
+        },
+        {
+          "label": "google/gemma-4-26B-A4B-it",
+          "setting": "Debate",
+          "values": [
+            37.0,
+            30.0,
+            43.5,
+            1328866,
+            1025086,
+            1768367,
+            2.84,
+            2.21,
+            3.66
+          ],
+          "model": "gemma-4-26b-a4b"
+        },
+        {
+          "label": "zai-org/GLM-4.7-Flash",
+          "setting": "Task-only",
+          "values": [
+            5.0,
+            2.0,
+            8.0,
+            2653007,
+            1598669,
+            6081422,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "model": "glm-4-7-flash"
+        },
+        {
+          "label": "zai-org/GLM-4.7-Flash",
+          "setting": "Chain of thought",
+          "values": [
+            3.0,
+            1.0,
+            5.5,
+            4432704,
+            2343823,
+            13686754,
+            1.67,
+            0.61,
+            5.85
+          ],
+          "model": "glm-4-7-flash"
+        },
+        {
+          "label": "zai-org/GLM-4.7-Flash",
+          "setting": "Self-Refine",
+          "values": [
+            3.0,
+            1.0,
+            5.5,
+            15599188,
+            8383170,
+            47584239,
+            5.88,
+            2.2,
+            20.07
+          ],
+          "model": "glm-4-7-flash"
+        },
+        {
+          "label": "zai-org/GLM-4.7-Flash",
+          "setting": "Best of 3",
+          "values": [
+            3.5,
+            1.0,
+            6.0,
+            13143909,
+            7339854,
+            44895079,
+            4.95,
+            2.02,
+            14.08
+          ],
+          "model": "glm-4-7-flash"
+        },
+        {
+          "label": "zai-org/GLM-4.7-Flash",
+          "setting": "Debate",
+          "values": [
+            3.5,
+            1.0,
+            6.0,
+            15336457,
+            8698859,
+            52364064,
+            5.78,
+            2.21,
+            18.17
+          ],
+          "model": "glm-4-7-flash"
+        },
+        {
+          "label": "Qwen/Qwen3.6-35B-A3B-FP8",
+          "setting": "Task-only",
+          "values": [
+            20.0,
+            14.5,
+            25.5,
+            185344,
+            140968,
+            263236,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "model": "qwen-3-6-35b-a3b"
+        },
+        {
+          "label": "Qwen/Qwen3.6-35B-A3B-FP8",
+          "setting": "Chain of thought",
+          "values": [
+            27.0,
+            21.0,
+            33.5,
+            161080,
+            126601,
+            213164,
+            0.87,
+            0.65,
+            1.14
+          ],
+          "model": "qwen-3-6-35b-a3b"
+        },
+        {
+          "label": "Qwen/Qwen3.6-35B-A3B-FP8",
+          "setting": "Self-Refine",
+          "values": [
+            24.0,
+            18.0,
+            30.0,
+            286497,
+            220728,
+            389582,
+            1.55,
+            1.19,
+            1.95
+          ],
+          "model": "qwen-3-6-35b-a3b"
+        },
+        {
+          "label": "Qwen/Qwen3.6-35B-A3B-FP8",
+          "setting": "Best of 3",
+          "values": [
+            22.5,
+            16.5,
+            28.5,
+            539536,
+            417003,
+            737403,
+            2.91,
+            2.21,
+            3.8
+          ],
+          "model": "qwen-3-6-35b-a3b"
+        },
+        {
+          "label": "Qwen/Qwen3.6-35B-A3B-FP8",
+          "setting": "Debate",
+          "values": [
+            24.0,
+            18.0,
+            30.0,
+            554802,
+            436384,
+            744392,
+            2.99,
+            2.31,
+            3.79
+          ],
+          "model": "qwen-3-6-35b-a3b"
+        },
+        {
+          "label": "nvidia/gpt-oss-puzzle-88B",
+          "setting": "Task-only",
+          "values": [
+            47.0,
+            40.0,
+            54.0,
+            124511,
+            102928,
+            153549,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "label": "nvidia/gpt-oss-puzzle-88B",
+          "setting": "Chain of thought",
+          "values": [
+            43.5,
+            36.5,
+            50.5,
+            141864,
+            116627,
+            176844,
+            1.14,
+            1.02,
+            1.28
+          ]
+        },
+        {
+          "label": "nvidia/gpt-oss-puzzle-88B",
+          "setting": "Self-Refine",
+          "values": [
+            44.5,
+            37.5,
+            51.5,
+            447084,
+            363439,
+            560338,
+            3.59,
+            3.24,
+            3.98
+          ]
+        },
+        {
+          "label": "nvidia/gpt-oss-puzzle-88B",
+          "setting": "Best of 3",
+          "values": [
+            49.5,
+            42.5,
+            56.5,
+            392882,
+            329154,
+            479693,
+            3.16,
+            2.83,
+            3.48
+          ]
+        },
+        {
+          "label": "nvidia/gpt-oss-puzzle-88B",
+          "setting": "Debate",
+          "values": [
+            51.0,
+            44.0,
+            58.0,
+            489426,
+            409269,
+            594538,
+            3.93,
+            3.53,
+            4.35
+          ]
+        }
+      ]
+    },
+    {
+      "key": "leins-amc-200",
+      "title": "E2H-AMC on 200 evaluation items",
+      "source": "https://arxiv.org/html/2608.00685v1",
+      "retrieved": "2026-12-26",
+      "locator": "Leins et al. (2026), Appendix F, Table 10, PDF page 21. See Sections 3.1 through 3.6 for sampling and scoring. Appendix C, Table 3 identifies the models.",
+      "condition": "Each method used the same 200 evaluation items from E2H-AMC. The authors sampled by difficulty and rating uncertainty. The parsed answer must exactly match the reference. The authors used hand-written prompts for AMC.",
+      "note": "Leins et al. report pass@1 for each model and method. Output-limit failures count as incorrect. The intervals use whole-item bootstrap samples. The study gives no overall Easy2Hard-Bench score.",
+      "columns": [
+        {
+          "name": "Accuracy",
+          "definition": "Percentage of evaluation items solved correctly in one attempt.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Accuracy lower bound",
+          "definition": "Lower end of the reported 95% confidence interval for accuracy.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Accuracy upper bound",
+          "definition": "Upper end of the reported 95% confidence interval for accuracy.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Weighted tokens per correct answer",
+          "definition": "The study counts all attempts and weights output and reasoning tokens four times as much as input tokens.",
+          "unit": "tokens",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Token lower bound",
+          "definition": "Lower end of the reported 95% confidence interval for weighted tokens per correct answer.",
+          "unit": "tokens",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Token upper bound",
+          "definition": "Upper end of the reported 95% confidence interval for weighted tokens per correct answer.",
+          "unit": "tokens",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Relative token use",
+          "definition": "Weighted tokens per correct answer divided by the task-only value for the same model and subset.",
+          "unit": "ratio",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Ratio lower bound",
+          "definition": "Lower end of the reported 95% confidence interval for relative token use.",
+          "unit": "ratio",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Ratio upper bound",
+          "definition": "Upper end of the reported 95% confidence interval for relative token use.",
+          "unit": "ratio",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "deepseek-ai/DeepSeek-V4-Flash",
+          "setting": "Task-only (high reasoning effort)",
+          "values": [
+            93.0,
+            89.5,
+            96.0,
+            51139,
+            38294,
+            66175,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "model": "deepseek-v4-flash"
+        },
+        {
+          "label": "deepseek-ai/DeepSeek-V4-Flash",
+          "setting": "Chain of thought (high reasoning effort)",
+          "values": [
+            92.0,
+            88.0,
+            95.5,
+            61445,
+            46605,
+            79223,
+            1.2,
+            1.09,
+            1.34
+          ],
+          "model": "deepseek-v4-flash"
+        },
+        {
+          "label": "deepseek-ai/DeepSeek-V4-Flash",
+          "setting": "Self-Refine (high reasoning effort)",
+          "values": [
+            95.0,
+            92.0,
+            98.0,
+            105142,
+            77038,
+            139407,
+            2.06,
+            1.74,
+            2.38
+          ],
+          "model": "deepseek-v4-flash"
+        },
+        {
+          "label": "deepseek-ai/DeepSeek-V4-Flash",
+          "setting": "Best of 3 (high reasoning effort)",
+          "values": [
+            94.5,
+            91.0,
+            97.5,
+            185347,
+            144499,
+            232293,
+            3.62,
+            3.26,
+            4.03
+          ],
+          "model": "deepseek-v4-flash"
+        },
+        {
+          "label": "deepseek-ai/DeepSeek-V4-Flash",
+          "setting": "Debate (high reasoning effort)",
+          "values": [
+            93.5,
+            90.0,
+            96.5,
+            179000,
+            133689,
+            233730,
+            3.5,
+            3.13,
+            3.89
+          ],
+          "model": "deepseek-v4-flash"
+        },
+        {
+          "label": "google/gemma-4-26B-A4B-it",
+          "setting": "Task-only",
+          "values": [
+            90.5,
+            86.5,
+            94.5,
+            72296,
+            55469,
+            92275,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "model": "gemma-4-26b-a4b"
+        },
+        {
+          "label": "google/gemma-4-26B-A4B-it",
+          "setting": "Chain of thought",
+          "values": [
+            81.5,
+            76.0,
+            86.5,
+            126806,
+            95346,
+            164949,
+            1.75,
+            1.37,
+            2.26
+          ],
+          "model": "gemma-4-26b-a4b"
+        },
+        {
+          "label": "google/gemma-4-26B-A4B-it",
+          "setting": "Self-Refine",
+          "values": [
+            88.5,
+            84.0,
+            92.5,
+            169645,
+            129262,
+            217756,
+            2.35,
+            1.83,
+            3.0
+          ],
+          "model": "gemma-4-26b-a4b"
+        },
+        {
+          "label": "google/gemma-4-26B-A4B-it",
+          "setting": "Best of 3",
+          "values": [
+            88.0,
+            83.5,
+            92.5,
+            358775,
+            291831,
+            434989,
+            4.96,
+            4.13,
+            6.04
+          ],
+          "model": "gemma-4-26b-a4b"
+        },
+        {
+          "label": "google/gemma-4-26B-A4B-it",
+          "setting": "Debate",
+          "values": [
+            92.5,
+            88.5,
+            96.0,
+            359564,
+            287479,
+            442465,
+            4.97,
+            4.14,
+            6.03
+          ],
+          "model": "gemma-4-26b-a4b"
+        },
+        {
+          "label": "zai-org/GLM-4.7-Flash",
+          "setting": "Task-only",
+          "values": [
+            88.0,
+            83.5,
+            92.0,
+            80188,
+            62137,
+            101146,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "model": "glm-4-7-flash"
+        },
+        {
+          "label": "zai-org/GLM-4.7-Flash",
+          "setting": "Chain of thought",
+          "values": [
+            87.5,
+            83.0,
+            92.0,
+            85498,
+            67945,
+            106086,
+            1.07,
+            0.95,
+            1.2
+          ],
+          "model": "glm-4-7-flash"
+        },
+        {
+          "label": "zai-org/GLM-4.7-Flash",
+          "setting": "Self-Refine",
+          "values": [
+            88.5,
+            84.0,
+            92.5,
+            177634,
+            137064,
+            227232,
+            2.22,
+            1.91,
+            2.57
+          ],
+          "model": "glm-4-7-flash"
+        },
+        {
+          "label": "zai-org/GLM-4.7-Flash",
+          "setting": "Best of 3",
+          "values": [
+            90.0,
+            85.5,
+            94.0,
+            288924,
+            234782,
+            352831,
+            3.6,
+            3.27,
+            4.02
+          ],
+          "model": "glm-4-7-flash"
+        },
+        {
+          "label": "zai-org/GLM-4.7-Flash",
+          "setting": "Debate",
+          "values": [
+            78.0,
+            72.5,
+            83.5,
+            288724,
+            240757,
+            345951,
+            3.6,
+            3.09,
+            4.23
+          ],
+          "model": "glm-4-7-flash"
+        },
+        {
+          "label": "Qwen/Qwen3.6-35B-A3B-FP8",
+          "setting": "Task-only",
+          "values": [
+            89.5,
+            85.0,
+            93.5,
+            106985,
+            92818,
+            123074,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "model": "qwen-3-6-35b-a3b"
+        },
+        {
+          "label": "Qwen/Qwen3.6-35B-A3B-FP8",
+          "setting": "Chain of thought",
+          "values": [
+            92.5,
+            88.5,
+            96.0,
+            102565,
+            90403,
+            115830,
+            0.96,
+            0.9,
+            1.02
+          ],
+          "model": "qwen-3-6-35b-a3b"
+        },
+        {
+          "label": "Qwen/Qwen3.6-35B-A3B-FP8",
+          "setting": "Self-Refine",
+          "values": [
+            91.5,
+            87.5,
+            95.0,
+            194616,
+            163538,
+            230438,
+            1.82,
+            1.67,
+            1.98
+          ],
+          "model": "qwen-3-6-35b-a3b"
+        },
+        {
+          "label": "Qwen/Qwen3.6-35B-A3B-FP8",
+          "setting": "Best of 3",
+          "values": [
+            93.0,
+            89.0,
+            96.5,
+            323402,
+            286603,
+            364327,
+            3.02,
+            2.85,
+            3.2
+          ],
+          "model": "qwen-3-6-35b-a3b"
+        },
+        {
+          "label": "Qwen/Qwen3.6-35B-A3B-FP8",
+          "setting": "Debate",
+          "values": [
+            93.0,
+            89.0,
+            96.5,
+            279302,
+            244831,
+            318335,
+            2.61,
+            2.46,
+            2.78
+          ],
+          "model": "qwen-3-6-35b-a3b"
+        },
+        {
+          "label": "nvidia/gpt-oss-puzzle-88B",
+          "setting": "Task-only",
+          "values": [
+            85.5,
+            80.5,
+            90.0,
+            26027,
+            20330,
+            33009,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "label": "nvidia/gpt-oss-puzzle-88B",
+          "setting": "Chain of thought",
+          "values": [
+            86.0,
+            81.0,
+            90.5,
+            23694,
+            18985,
+            29205,
+            0.91,
+            0.81,
+            1.03
+          ]
+        },
+        {
+          "label": "nvidia/gpt-oss-puzzle-88B",
+          "setting": "Self-Refine",
+          "values": [
+            85.5,
+            80.5,
+            90.0,
+            61502,
+            45498,
+            80922,
+            2.36,
+            2.07,
+            2.65
+          ]
+        },
+        {
+          "label": "nvidia/gpt-oss-puzzle-88B",
+          "setting": "Best of 3",
+          "values": [
+            87.0,
+            82.0,
+            91.5,
+            99146,
+            79578,
+            122713,
+            3.81,
+            3.45,
+            4.22
+          ]
+        },
+        {
+          "label": "nvidia/gpt-oss-puzzle-88B",
+          "setting": "Debate",
+          "values": [
+            88.5,
+            84.0,
+            92.5,
+            105160,
+            84278,
+            130380,
+            4.04,
+            3.7,
+            4.42
+          ]
+        }
+      ]
     }
   ],
   "ec2-bench": [
