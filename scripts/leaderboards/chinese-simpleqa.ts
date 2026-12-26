@@ -1,4 +1,4 @@
-// Chinese SimpleQA. The project page on livingfuturelab.github.io carries the leaderboard as a static HTML
+// Chinese SimpleQA. The project page on ath-mgenlab.github.io carries the leaderboard as a static HTML
 // table: Models | CO (correct) | NA (not attempted) | IN (incorrect) | CGA (correct given attempted) |
 // F-score | six topic columns. The paper ranks by F-score, the harmonic mean of CO and CGA (0 to 100), so
 // that is the score. Rows that only name a group ("Closed-Source Large Language Models") are skipped. The
@@ -8,7 +8,7 @@ import type { Leaderboard, LeaderboardRow } from './types.ts';
 import { fetchText } from '../lib/util.ts';
 import { num, tables } from '../lib/html.ts';
 
-const URL = 'https://livingfuturelab.github.io/ChineseSimpleQA/';
+const URL = 'https://ath-mgenlab.github.io/ChineseSimpleQA/';
 const PAPER_DATE = '2024-11-11';
 
 const board: Leaderboard = {
