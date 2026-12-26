@@ -310459,12 +310459,12 @@
     "gift-eval": {
       "url": "https://huggingface.co/spaces/Salesforce/GIFT-Eval",
       "feed": "https://salesforce-gift-eval.hf.space/config",
-      "terms": "The Space lists apache-2.0 for its repository. https://huggingface.co/spaces/Salesforce/GIFT-Eval/blob/main/README.md",
-      "headline": "Mean MASE rank over dataset, horizon and frequency combinations. The publisher rounds ranks of 100 or more to two significant digits.",
-      "retrieved": "2026-12-23",
+      "terms": "Salesforce publishes aggregate results in its public Space. The README lists Apache-2.0 and states that the release is for research purposes only. https://huggingface.co/spaces/Salesforce/GIFT-Eval/blob/main/README.md",
+      "headline": "Mean MASE rank across dataset, horizon and frequency combinations. Lower ranks lead within each test leakage group. The ranking includes all replication categories.",
+      "retrieved": "2026-12-26",
       "rows": 1,
       "unmatched": [
-        "Acto-Agent-1",
+        "Acto-Agent-1.1",
         "Albert",
         "AugmentedFormer",
         "AugmentedFormer-Plus",
@@ -310475,6 +310475,7 @@
         "Axiomorph-Chronos2-v1",
         "Axiomorph-TiRex2-v1",
         "Axiomorph-TimesFM2.5-v1",
+        "Bora-Agent-v1",
         "CHARM",
         "CalendarResidualLEAR-v2",
         "CastStar",
@@ -310519,6 +310520,7 @@
         "Granite-timeseries-ensemble-r1-probabilistic",
         "HART-36M",
         "HCR",
+        "IJON-0.0",
         "IK-QuadTSFM",
         "Kairos_10m",
         "Kairos_23m",
@@ -310533,7 +310535,7 @@
         "LiteSpecFormer",
         "LongSeer-v1.0",
         "MADI-ST-v1",
-        "MADI-ST-v2",
+        "MADI-ST-v4",
         "Metamorph1.0",
         "Metamorph1.0-4.5M",
         "Migas-1.0",
@@ -310546,7 +310548,9 @@
         "Moirai_small",
         "Morpheus-2.0",
         "N-BEATS",
+        "NX-HEB-C3-DM-v4",
         "Naive",
+        "NiTSFM",
         "Nring-Sampled-0.121pctPerEpoch-30epoch",
         "OpenTSLM-TeeMoE",
         "PCFM",
@@ -310556,7 +310560,8 @@
         "PERSONA-AI-T4",
         "PSK-Base",
         "PSK-Full",
-        "PatchFM",
+        "PatchFM-1",
+        "PatchFM-2",
         "PatchTST",
         "PatchTST-FM-r1",
         "Prism",
@@ -310604,7 +310609,9 @@
         "Tafsut-Synth",
         "Taichu-TimeSeries-Agent",
         "Taichu-TimeSeries-Agent-v2",
+        "Taichu-TimeSeries-Chongzhi",
         "TempoPFN",
+        "Ternix-Forecast-Agent",
         "TiRex",
         "TiRex-2-Pretrained",
         "TiRex-2-Zeroshot",
@@ -310633,6 +310640,7 @@
         "Toto-2.0-FnF",
         "Toto_Open_Base_1.0",
         "TurkForecast-FM-Chronos2-LoRA-v1",
+        "Utopia-1.0-Base",
         "VISIT-1.0",
         "VISIT-2.0",
         "ValBestSingle-cmtt",
@@ -310668,23 +310676,23 @@
         "xLSTM-Mixer"
       ],
       "parts": {
-        "Econ/Fin (CRPS)": {
-          "name": "Econ/Fin (CRPS)",
-          "group": "Domain",
-          "better": "lower"
-        },
         "Econ/Fin (MASE)": {
           "name": "Econ/Fin (MASE)",
           "group": "Domain",
           "better": "lower"
         },
-        "Econ/Fin (Rank)": {
-          "name": "Econ/Fin (Rank)",
+        "Econ/Fin (MASE_Rank)": {
+          "name": "Econ/Fin (MASE rank)",
           "group": "Domain",
           "better": "lower"
         },
-        "Energy (CRPS)": {
-          "name": "Energy (CRPS)",
+        "Econ/Fin (CRPS)": {
+          "name": "Econ/Fin (CRPS)",
+          "group": "Domain",
+          "better": "lower"
+        },
+        "Econ/Fin (Rank)": {
+          "name": "Econ/Fin (CRPS rank)",
           "group": "Domain",
           "better": "lower"
         },
@@ -310693,13 +310701,18 @@
           "group": "Domain",
           "better": "lower"
         },
-        "Energy (Rank)": {
-          "name": "Energy (Rank)",
+        "Energy (MASE_Rank)": {
+          "name": "Energy (MASE rank)",
           "group": "Domain",
           "better": "lower"
         },
-        "Healthcare (CRPS)": {
-          "name": "Healthcare (CRPS)",
+        "Energy (CRPS)": {
+          "name": "Energy (CRPS)",
+          "group": "Domain",
+          "better": "lower"
+        },
+        "Energy (Rank)": {
+          "name": "Energy (CRPS rank)",
           "group": "Domain",
           "better": "lower"
         },
@@ -310708,13 +310721,18 @@
           "group": "Domain",
           "better": "lower"
         },
-        "Healthcare (Rank)": {
-          "name": "Healthcare (Rank)",
+        "Healthcare (MASE_Rank)": {
+          "name": "Healthcare (MASE rank)",
           "group": "Domain",
           "better": "lower"
         },
-        "Nature (CRPS)": {
-          "name": "Nature (CRPS)",
+        "Healthcare (CRPS)": {
+          "name": "Healthcare (CRPS)",
+          "group": "Domain",
+          "better": "lower"
+        },
+        "Healthcare (Rank)": {
+          "name": "Healthcare (CRPS rank)",
           "group": "Domain",
           "better": "lower"
         },
@@ -310723,13 +310741,18 @@
           "group": "Domain",
           "better": "lower"
         },
-        "Nature (Rank)": {
-          "name": "Nature (Rank)",
+        "Nature (MASE_Rank)": {
+          "name": "Nature (MASE rank)",
           "group": "Domain",
           "better": "lower"
         },
-        "Sales (CRPS)": {
-          "name": "Sales (CRPS)",
+        "Nature (CRPS)": {
+          "name": "Nature (CRPS)",
+          "group": "Domain",
+          "better": "lower"
+        },
+        "Nature (Rank)": {
+          "name": "Nature (CRPS rank)",
           "group": "Domain",
           "better": "lower"
         },
@@ -310738,13 +310761,18 @@
           "group": "Domain",
           "better": "lower"
         },
-        "Sales (Rank)": {
-          "name": "Sales (Rank)",
+        "Sales (MASE_Rank)": {
+          "name": "Sales (MASE rank)",
           "group": "Domain",
           "better": "lower"
         },
-        "Transport (CRPS)": {
-          "name": "Transport (CRPS)",
+        "Sales (CRPS)": {
+          "name": "Sales (CRPS)",
+          "group": "Domain",
+          "better": "lower"
+        },
+        "Sales (Rank)": {
+          "name": "Sales (CRPS rank)",
           "group": "Domain",
           "better": "lower"
         },
@@ -310753,13 +310781,18 @@
           "group": "Domain",
           "better": "lower"
         },
-        "Transport (Rank)": {
-          "name": "Transport (Rank)",
+        "Transport (MASE_Rank)": {
+          "name": "Transport (MASE rank)",
           "group": "Domain",
           "better": "lower"
         },
-        "Web/CloudOps (CRPS)": {
-          "name": "Web/CloudOps (CRPS)",
+        "Transport (CRPS)": {
+          "name": "Transport (CRPS)",
+          "group": "Domain",
+          "better": "lower"
+        },
+        "Transport (Rank)": {
+          "name": "Transport (CRPS rank)",
           "group": "Domain",
           "better": "lower"
         },
@@ -310768,14 +310801,19 @@
           "group": "Domain",
           "better": "lower"
         },
-        "Web/CloudOps (Rank)": {
-          "name": "Web/CloudOps (Rank)",
+        "Web/CloudOps (MASE_Rank)": {
+          "name": "Web/CloudOps (MASE rank)",
           "group": "Domain",
           "better": "lower"
         },
-        "Daily (CRPS)": {
-          "name": "Daily (CRPS)",
-          "group": "Frequency",
+        "Web/CloudOps (CRPS)": {
+          "name": "Web/CloudOps (CRPS)",
+          "group": "Domain",
+          "better": "lower"
+        },
+        "Web/CloudOps (Rank)": {
+          "name": "Web/CloudOps (CRPS rank)",
+          "group": "Domain",
           "better": "lower"
         },
         "Daily (MASE)": {
@@ -310783,13 +310821,18 @@
           "group": "Frequency",
           "better": "lower"
         },
-        "Daily (Rank)": {
-          "name": "Daily (Rank)",
+        "Daily (MASE_Rank)": {
+          "name": "Daily (MASE rank)",
           "group": "Frequency",
           "better": "lower"
         },
-        "Hourly (CRPS)": {
-          "name": "Hourly (CRPS)",
+        "Daily (CRPS)": {
+          "name": "Daily (CRPS)",
+          "group": "Frequency",
+          "better": "lower"
+        },
+        "Daily (Rank)": {
+          "name": "Daily (CRPS rank)",
           "group": "Frequency",
           "better": "lower"
         },
@@ -310798,13 +310841,18 @@
           "group": "Frequency",
           "better": "lower"
         },
-        "Hourly (Rank)": {
-          "name": "Hourly (Rank)",
+        "Hourly (MASE_Rank)": {
+          "name": "Hourly (MASE rank)",
           "group": "Frequency",
           "better": "lower"
         },
-        "Minutely (CRPS)": {
-          "name": "Minutely (CRPS)",
+        "Hourly (CRPS)": {
+          "name": "Hourly (CRPS)",
+          "group": "Frequency",
+          "better": "lower"
+        },
+        "Hourly (Rank)": {
+          "name": "Hourly (CRPS rank)",
           "group": "Frequency",
           "better": "lower"
         },
@@ -310813,13 +310861,18 @@
           "group": "Frequency",
           "better": "lower"
         },
-        "Minutely (Rank)": {
-          "name": "Minutely (Rank)",
+        "Minutely (MASE_Rank)": {
+          "name": "Minutely (MASE rank)",
           "group": "Frequency",
           "better": "lower"
         },
-        "Monthly (CRPS)": {
-          "name": "Monthly (CRPS)",
+        "Minutely (CRPS)": {
+          "name": "Minutely (CRPS)",
+          "group": "Frequency",
+          "better": "lower"
+        },
+        "Minutely (Rank)": {
+          "name": "Minutely (CRPS rank)",
           "group": "Frequency",
           "better": "lower"
         },
@@ -310828,13 +310881,18 @@
           "group": "Frequency",
           "better": "lower"
         },
-        "Monthly (Rank)": {
-          "name": "Monthly (Rank)",
+        "Monthly (MASE_Rank)": {
+          "name": "Monthly (MASE rank)",
           "group": "Frequency",
           "better": "lower"
         },
-        "Quarterly (CRPS)": {
-          "name": "Quarterly (CRPS)",
+        "Monthly (CRPS)": {
+          "name": "Monthly (CRPS)",
+          "group": "Frequency",
+          "better": "lower"
+        },
+        "Monthly (Rank)": {
+          "name": "Monthly (CRPS rank)",
           "group": "Frequency",
           "better": "lower"
         },
@@ -310843,13 +310901,18 @@
           "group": "Frequency",
           "better": "lower"
         },
-        "Quarterly (Rank)": {
-          "name": "Quarterly (Rank)",
+        "Quarterly (MASE_Rank)": {
+          "name": "Quarterly (MASE rank)",
           "group": "Frequency",
           "better": "lower"
         },
-        "Secondly (CRPS)": {
-          "name": "Secondly (CRPS)",
+        "Quarterly (CRPS)": {
+          "name": "Quarterly (CRPS)",
+          "group": "Frequency",
+          "better": "lower"
+        },
+        "Quarterly (Rank)": {
+          "name": "Quarterly (CRPS rank)",
           "group": "Frequency",
           "better": "lower"
         },
@@ -310858,13 +310921,18 @@
           "group": "Frequency",
           "better": "lower"
         },
-        "Secondly (Rank)": {
-          "name": "Secondly (Rank)",
+        "Secondly (MASE_Rank)": {
+          "name": "Secondly (MASE rank)",
           "group": "Frequency",
           "better": "lower"
         },
-        "Weekly (CRPS)": {
-          "name": "Weekly (CRPS)",
+        "Secondly (CRPS)": {
+          "name": "Secondly (CRPS)",
+          "group": "Frequency",
+          "better": "lower"
+        },
+        "Secondly (Rank)": {
+          "name": "Secondly (CRPS rank)",
           "group": "Frequency",
           "better": "lower"
         },
@@ -310873,13 +310941,18 @@
           "group": "Frequency",
           "better": "lower"
         },
-        "Weekly (Rank)": {
-          "name": "Weekly (Rank)",
+        "Weekly (MASE_Rank)": {
+          "name": "Weekly (MASE rank)",
           "group": "Frequency",
           "better": "lower"
         },
-        "Yearly (CRPS)": {
-          "name": "Yearly (CRPS)",
+        "Weekly (CRPS)": {
+          "name": "Weekly (CRPS)",
+          "group": "Frequency",
+          "better": "lower"
+        },
+        "Weekly (Rank)": {
+          "name": "Weekly (CRPS rank)",
           "group": "Frequency",
           "better": "lower"
         },
@@ -310888,14 +310961,19 @@
           "group": "Frequency",
           "better": "lower"
         },
-        "Yearly (Rank)": {
-          "name": "Yearly (Rank)",
+        "Yearly (MASE_Rank)": {
+          "name": "Yearly (MASE rank)",
           "group": "Frequency",
           "better": "lower"
         },
-        "long (CRPS)": {
-          "name": "long (CRPS)",
-          "group": "Term Length",
+        "Yearly (CRPS)": {
+          "name": "Yearly (CRPS)",
+          "group": "Frequency",
+          "better": "lower"
+        },
+        "Yearly (Rank)": {
+          "name": "Yearly (CRPS rank)",
+          "group": "Frequency",
           "better": "lower"
         },
         "long (MASE)": {
@@ -310903,13 +310981,18 @@
           "group": "Term Length",
           "better": "lower"
         },
-        "long (Rank)": {
-          "name": "long (Rank)",
+        "long (MASE_Rank)": {
+          "name": "long (MASE rank)",
           "group": "Term Length",
           "better": "lower"
         },
-        "medium (CRPS)": {
-          "name": "medium (CRPS)",
+        "long (CRPS)": {
+          "name": "long (CRPS)",
+          "group": "Term Length",
+          "better": "lower"
+        },
+        "long (Rank)": {
+          "name": "long (CRPS rank)",
           "group": "Term Length",
           "better": "lower"
         },
@@ -310918,13 +311001,18 @@
           "group": "Term Length",
           "better": "lower"
         },
-        "medium (Rank)": {
-          "name": "medium (Rank)",
+        "medium (MASE_Rank)": {
+          "name": "medium (MASE rank)",
           "group": "Term Length",
           "better": "lower"
         },
-        "short (CRPS)": {
-          "name": "short (CRPS)",
+        "medium (CRPS)": {
+          "name": "medium (CRPS)",
+          "group": "Term Length",
+          "better": "lower"
+        },
+        "medium (Rank)": {
+          "name": "medium (CRPS rank)",
           "group": "Term Length",
           "better": "lower"
         },
@@ -310933,14 +311021,19 @@
           "group": "Term Length",
           "better": "lower"
         },
-        "short (Rank)": {
-          "name": "short (Rank)",
+        "short (MASE_Rank)": {
+          "name": "short (MASE rank)",
           "group": "Term Length",
           "better": "lower"
         },
-        "multivariate (CRPS)": {
-          "name": "multivariate (CRPS)",
-          "group": "Variate Type",
+        "short (CRPS)": {
+          "name": "short (CRPS)",
+          "group": "Term Length",
+          "better": "lower"
+        },
+        "short (Rank)": {
+          "name": "short (CRPS rank)",
+          "group": "Term Length",
           "better": "lower"
         },
         "multivariate (MASE)": {
@@ -310948,13 +311041,18 @@
           "group": "Variate Type",
           "better": "lower"
         },
-        "multivariate (Rank)": {
-          "name": "multivariate (Rank)",
+        "multivariate (MASE_Rank)": {
+          "name": "multivariate (MASE rank)",
           "group": "Variate Type",
           "better": "lower"
         },
-        "univariate (CRPS)": {
-          "name": "univariate (CRPS)",
+        "multivariate (CRPS)": {
+          "name": "multivariate (CRPS)",
+          "group": "Variate Type",
+          "better": "lower"
+        },
+        "multivariate (Rank)": {
+          "name": "multivariate (CRPS rank)",
           "group": "Variate Type",
           "better": "lower"
         },
@@ -310963,32 +311061,38 @@
           "group": "Variate Type",
           "better": "lower"
         },
+        "univariate (MASE_Rank)": {
+          "name": "univariate (MASE rank)",
+          "group": "Variate Type",
+          "better": "lower"
+        },
+        "univariate (CRPS)": {
+          "name": "univariate (CRPS)",
+          "group": "Variate Type",
+          "better": "lower"
+        },
         "univariate (Rank)": {
-          "name": "univariate (Rank)",
+          "name": "univariate (CRPS rank)",
           "group": "Variate Type",
           "better": "lower"
         }
       },
       "stats": {
         "MASE": {
-          "name": "Mean absolute scaled error",
+          "name": "Mean absolute scaled error relative to Seasonal Naive",
           "unit": "score",
           "better": "lower"
         },
         "CRPS": {
-          "name": "Continuous ranked probability score",
+          "name": "Continuous ranked probability score relative to Seasonal Naive",
           "unit": "score",
           "better": "lower"
         },
         "CRPS_Rank": {
-          "name": "Mean CRPS rank across datasets",
+          "name": "Mean CRPS rank across tasks",
           "unit": "count",
           "better": "lower"
         }
-      },
-      "failed": {
-        "date": "2026-12-26",
-        "error": "Review published leaderboard: GIFT-Eval tables"
       }
     },
     "gift-eval-ctx": {
