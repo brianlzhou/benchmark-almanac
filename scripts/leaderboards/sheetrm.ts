@@ -1,12 +1,12 @@
-import { createHash } from 'node:crypto';
+import { checkedArticle } from '../lib/boards/checked-arxiv-article.ts';
 import { publishedArxiv, publishedRows } from '../lib/boards/published-arxiv.ts';
-import { paperHtml, paperChartRows } from '../lib/boards/arxiv-throttled.ts';
+import { paperChartRows } from '../lib/boards/arxiv-throttled.ts';
 import type { Leaderboard } from './types.ts';
 
 // Include the model list, protocol notes and captions in the source check.
 const source: Parameters<typeof publishedArxiv>[0] = {
   benchmark: 'sheetrm',
-  paper: '2403.03636',
+  paper: '2403.03636v3',
   terms:
     'Results from Table 2, Table 4, Table 5, Table 12 of arXiv:2403.03636. The paper lists the arXiv.org perpetual non-exclusive license. Figure 4 on PDF page 7, Figure 11 on page 17, Table 13 and Appendix E supply additional backbone, error and cost results.',
   headline:
@@ -112,11 +112,7 @@ const paper = publishedArxiv(source);
 const board: Leaderboard = {
   ...paper,
   async fetch() {
-    const html = await paperHtml(paper.feed);
-    if (
-      createHash('sha256').update(html).digest('hex') !== 'd63743480465eea73ee5a0105fc74c20968347233e43b1ee3e485181fbcc3bc7'
-    )
-      throw Error('The paper changed. Review the model labels, settings and results.');
+    const html = await checkedArticle(paper.feed, '4b69551e6fe21a96bfb5e71f137c1cbaad0183c4d2a2dccc5aa456ff871c0495');
     const rows = publishedRows(html, source.blocks);
     if (rows.length !== 16) throw Error('Unexpected paper row count');
 
@@ -153,7 +149,7 @@ const board: Leaderboard = {
       row.metrics = { ...row.metrics, ...entry };
     }
     const chart = await paperChartRows(
-      'https://arxiv.org/pdf/2403.03636',
+      'https://arxiv.org/pdf/2403.03636v3',
       'bcb0613d82626793ff5f8729a0a8521228adf3fa72c0bc49a1728473b1613c31',
       [
         {
