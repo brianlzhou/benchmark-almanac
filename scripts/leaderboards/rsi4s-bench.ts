@@ -2,8 +2,9 @@ import { publishedArxiv } from '../lib/boards/published-arxiv.ts';
 
 export default publishedArxiv({
   benchmark: 'rsi4s-bench',
-  paper: '2612.10785',
-  terms: 'Results from Table 2 of arXiv:2612.10785. The paper lists the arXiv.org perpetual non-exclusive license.',
+  // Later editions change the model pool and the pairwise win shares.
+  paper: '2612.10785v1',
+  terms: 'Results from Table 2 of arXiv:2612.10785v1. The paper lists the arXiv.org perpetual non-exclusive license.',
   headline:
     'Table 2 reports pairwise win share across all 48 projects separately for L3 and L4. Domain scores pool both levels. L5 covers seven transfer tasks.',
   aliases: { 'Deepseek-4.1-Flash': 'deepseek-v4-1-flash' },
