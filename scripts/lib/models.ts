@@ -129,6 +129,13 @@ export function makeResolver(extra: Record<string, string> = {}) {
     // A full alias above can identify one. A bare alias after dropping its owner cannot.
     const repo = raw.trim().match(/^([\w.-]+)\/(.+)$/);
     if (repo && repo[1].toLowerCase() !== 'mistralai' && /^(?:mistral)?7b(?:instruct)?v03/.test(key(repo[2]))) return null;
+    // Other Hub owners use identical filenames for their own fine-tunes.
+    if (repo) {
+      const owner = repo[1].toLowerCase(), name = key(repo[2]);
+      if ((name === 'falcon40binstruct' && owner !== 'tiiuae') ||
+          (name === 'mpt30binstruct' && owner !== 'mosaicml') ||
+          (name === 'codedavinci002' && owner !== 'openai')) return null;
+    }
     // Stripping a publisher from "Anthropic Deep Research" or "google/deep-research"
     // would credit OpenAI's product with a different publisher's result.
     const productName = raw.trim().replace(/^[\w.-]+\//, '').replace(MAKER, '');

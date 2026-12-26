@@ -140,6 +140,19 @@ test('Deep Research retains its publisher before model matching strips prefixes'
   assert.equal(resolve('Anthropic Claude Opus 4')?.id, 'claude-opus-4');
 });
 
+test('HELM Classic model names keep the edition and publisher', () => {
+  for (const [name, owner, base, baseId] of [
+    ['mpt-30b-instruct', 'mosaicml', 'MPT-30B', 'mpt-30b'],
+    ['falcon-40b-instruct', 'tiiuae', 'Falcon-40B', 'falcon-40b'],
+    ['code-davinci-002', 'openai', 'text-davinci-002', 'davinci-002'],
+  ]) {
+    assert.equal(resolve(name)?.id, name);
+    assert.equal(resolve(owner + '/' + name)?.id, name);
+    assert.equal(resolve('other/' + name), null);
+    assert.equal(resolve(base)?.id, baseId);
+  }
+});
+
 test('Mistral 7B v0.3 separates base, Instruct and third-party checkpoints', () => {
   const instruct = 'Mistral-7B-Instruct-v0.3';
   const base = 'Mistral-7B-v0.3';
