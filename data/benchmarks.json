@@ -1959,18 +1959,54 @@
     "released": "2026-10",
     "links": {
       "repo": "https://github.com/ArtificialAnalysis/Stirrup",
-      "site": "https://artificialanalysis.ai/articles/aa-3d",
-      "leaderboard": "https://artificialanalysis.ai/evaluations/aa-3d"
+      "site": "https://artificialanalysis.ai/articles/aa-3d"
     },
     "access": "private",
-    "note": "Version 1.0 has 55 briefs across seven domains. Runs use the Stirrup agent harness. Artificial Analysis allows reuse of only its index numbers, so link only.",
+    "note": "The original edition used 55 public briefs and an offline sandbox. The live leaderboard now covers version 2. Its ratings use a different scale.",
     "unit": "elo",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
-      "https://artificialanalysis.ai/evaluations/aa-3d"
+      "https://artificialanalysis.ai/evaluations/aa-3d",
+      "https://artificialanalysis.ai/articles/aa-3d",
+      "https://artificialanalysis.ai/methodology/aa-3d"
     ],
-    "added": "2026-11-01"
+    "added": "2026-11-01",
+    "successor": "aa-3d-v2",
+    "family": "aa-3d"
+  },
+  {
+    "id": "aa-3d-v2",
+    "name": "AA-3D v2",
+    "aliases": [
+      "AA-3D v2 Interactive 3D Experience Benchmark"
+    ],
+    "category": "coding",
+    "subcategory": "coding-frontend",
+    "level": "expert",
+    "scoring": "preference",
+    "format": "agent-task",
+    "version": "2",
+    "description": "Agents use the Stirrup harness to build interactive 3D scenes from written briefs. People try two scenes and vote for one.",
+    "org": "Artificial Analysis",
+    "links": {
+      "site": "https://artificialanalysis.ai/methodology/aa-3d",
+      "leaderboard": "https://artificialanalysis.ai/evaluations/aa-3d",
+      "repo": "https://github.com/ArtificialAnalysis/Stirrup"
+    },
+    "access": "public+private-holdout",
+    "note": "Version 2 adds GPU and internet access. It combines public and private tasks. Its Elo ratings cannot be compared with version 1.",
+    "unit": "elo",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://artificialanalysis.ai/methodology/aa-3d",
+      "https://x.com/ArtificialAnlys/status/2133298630434103791",
+      "https://www.xitter.gq/ArtificialAnlys/status/2133298630434103791"
+    ],
+    "added": "2026-12-26",
+    "family": "aa-3d",
+    "released": "2026-12-16"
   },
   {
     "id": "aa-analystagent",
@@ -50082,6 +50118,37 @@
       "https://arxiv.org/html/2306.08480"
     ],
     "added": "2026-11-20"
+  },
+  {
+    "id": "can-it-click",
+    "name": "Can It Click?",
+    "aliases": [
+      "Can It Click? runs",
+      "PC Place Can It Click?"
+    ],
+    "category": "computer-use-browser",
+    "subcategory": "computer-grounding",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "version": "1, layout 1",
+    "description": "Agents use a mouse and keyboard to hit fixed or moving targets on a screen. PC Place reports points by level for two separate setups.",
+    "org": "PC Place",
+    "released": "2026-12",
+    "links": {
+      "site": "https://pc.place/tools/can-it-click",
+      "dataset": "https://huggingface.co/datasets/pcplace/can-it-click-runs"
+    },
+    "access": "public",
+    "note": "PC Place counted 62 of 65 runs. Claude Code had a shell. GPT used only the computer tool. Compare models within one setup and level. PC Place publishes these results under CC BY 4.0 at pc.place/tools/can-it-click. We split the published values by level.",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/datasets/pcplace/can-it-click-runs/blob/a0a3b794945e05abbba6d934e8e6a0871005b7fe/README.md#L43-L104",
+      "https://huggingface.co/datasets/pcplace/can-it-click-runs/blob/a0a3b794945e05abbba6d934e8e6a0871005b7fe/README.md#L145-L149",
+      "https://huggingface.co/spaces/pcplace/can-it-click",
+      "https://creativecommons.org/licenses/by/4.0/"
+    ],
+    "added": "2026-12-26"
   },
   {
     "id": "canitedit",
@@ -343158,6 +343225,40 @@
     "added": "2026-11-20"
   },
   {
+    "id": "spof-bench-mini",
+    "name": "SPOF-Bench Mini",
+    "aliases": [
+      "SPOF-Bench v0.7 Mini",
+      "SPOF-Bench Mini on Kaggle"
+    ],
+    "category": "economic-work",
+    "subcategory": "work-business",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "version": "0.7 Mini",
+    "description": "Agents look for hidden dependencies before committing capital. This Kaggle edition uses 12 paired risk games with eight rounds each.",
+    "org": "Universal Artificial Intelligence Research Institute (UAIRI)",
+    "released": "2026-12",
+    "links": {
+      "leaderboard": "https://www.kaggle.com/benchmarks/zidanzhu/spof-bench-mini",
+      "repo": "https://github.com/UAIRI/SPOF-Bench"
+    },
+    "access": "public",
+    "note": "Kaggle ranks the raw overall score. Its 12 games differ from the full board’s 64 games. Kaggle reports interval widths without a confidence level.",
+    "unit": "score",
+    "metric": "Kaggle overall score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://www.kaggle.com/benchmarks/zidanzhu/spof-bench-mini",
+      "https://www.kaggle.com/api/v1/benchmarks/zidanzhu/spof-bench-mini/leaderboard",
+      "https://github.com/UAIRI/SPOF-Bench/blob/c0d7d77d3b8da5a282de449286ce0ebb1047f3d5/README.md#L214"
+    ],
+    "added": "2026-12-26",
+    "family": "spof-bench"
+  },
+  {
     "id": "spof-bench-v0-7",
     "name": "SPOF-Bench v0.7",
     "aliases": [
@@ -343200,7 +343301,9 @@
         "unit": "score",
         "note": "Acceptance of genuine backups minus plain acceptance of false backups."
       }
-    ]
+    ],
+    "family": "spof-bench",
+    "version": "0.7"
   },
   {
     "id": "spokenwoz",
@@ -370322,6 +370425,41 @@
         "kind": "part"
       }
     ]
+  },
+  {
+    "id": "tonemoon-open-video-localization",
+    "name": "Tonemoon Open Video Localization Benchmark",
+    "aliases": [
+      "Tonemoon Open Video Localization Benchmark v4.1.0",
+      "Tonemoon ESOcast subtitle translation"
+    ],
+    "category": "multilingual",
+    "subcategory": "multilingual-translation",
+    "level": "university",
+    "scoring": "verified",
+    "format": "open-ended",
+    "version": "4.1.0",
+    "description": "Systems translate English captions into Spanish and Portuguese for three astronomy videos. Tonemoon checks subtitle layout, reading speed and text overlap. A separate test evaluates English speech recognition on one video.",
+    "org": "Tonemoon",
+    "released": "2026-12",
+    "links": {
+      "site": "https://tonemoon.com/benchmarks",
+      "leaderboard": "https://tonemoon.com/benchmarks",
+      "dataset": "https://huggingface.co/datasets/tonemoon/open-video-localization-benchmark"
+    },
+    "access": "public",
+    "note": "Publish-ready measures layout and reading pace. Tonemoon gave its harness a glossary and let it split cues. Standalone models kept fixed timestamps. Tonemoon v4.1.0 uses ESOcast 77, 32 and 35 captions © European Southern Observatory (ESO), CC BY 4.0. Tonemoon normalized captions and used AI for transcription, translation and retiming. We reformatted the results. ESO does not endorse this work.",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/datasets/tonemoon/open-video-localization-benchmark/blob/f1c035843a3f6c6eda354a17318689215d3ed191/README.md#L114-L149",
+      "https://huggingface.co/datasets/tonemoon/open-video-localization-benchmark/blob/f1c035843a3f6c6eda354a17318689215d3ed191/README.md#L171-L235",
+      "https://huggingface.co/datasets/tonemoon/open-video-localization-benchmark/blob/f1c035843a3f6c6eda354a17318689215d3ed191/README.md#L322-L330",
+      "https://creativecommons.org/licenses/by/4.0/",
+      "https://www.eso.org/public/videos/eso1538a/",
+      "https://www.eso.org/public/videos/eso1122a/",
+      "https://www.eso.org/public/videos/eso1134a/"
+    ],
+    "added": "2026-12-26"
   },
   {
     "id": "tool-use-prompt-injection-anthropic",

@@ -245,6 +245,14 @@ test('a chess mirror and a shortened Space title match just their own settings',
     { ...listing, feeds: ['Other'] }, { ...listing, title: space.title + ' 2' }];
   for (const item of open) assert.equal(knownOnRecheck(item), undefined);
   assert.deepEqual(discoveryQueue([mirror, listing, ...open], catalog, decemberReviews).ready, open);
+  const chessClaims = (url: string) =>
+    discoveryQueue([mirror], catalog, [...decemberReviews, { name: 'Another listing', url }]).ready;
+  assert.deepEqual(chessClaims(other), []);
+  const route = chess.url.split('?')[0];
+  for (const url of [route, chess.url + '&ref=feed', chess.url + '#scores', other + '&slug=ai-chess-leaderboard-continuation',
+    route + '?ref=feed&slug=ai%2Dchess-leaderboard-continuation', route + '?slug=']) {
+    assert.deepEqual(chessClaims(url), [mirror]);
+  }
   for (const f of [mirror, listing]) {
     const extra = { name: 'Other', url: f.url };
     assert.deepEqual(discoveryQueue([f], catalog, [...decemberReviews, extra]).ready, [f]);
