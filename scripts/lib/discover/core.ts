@@ -190,9 +190,9 @@ export function knownFind(c: Lookup, how?: How): string | undefined {
 /** Saved findings omit the introduction flag. Restore it for a fresh name check unless a source review
  *  needs the original namesake, which a different edition can change. */
 export function knownOnRecheck(c: Candidate): string | undefined {
-  if (!c.sameNameAs) return knownFind(c);
   const twin = reviewedNamesake(c);
-  if (twin) return c.sameNameAs === twin ? knownFind(c) : undefined;
+  if (twin && c.sameNameAs !== twin) return undefined;
+  if (twin || !c.sameNameAs) return knownFind(c);
   return knownFind({ ...c, sameNameAs: undefined, introduced: true });
 }
 /** The cataloged record a find shares its name with, when the find is a different test. */

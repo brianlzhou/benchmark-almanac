@@ -272,3 +272,69 @@ test('a later listing at the LevelBench URL reopens even with the same title', (
   assert.deepEqual(discoveryQueue([f, ...open], catalog, decemberReviews).watch, open);
   assert.deepEqual(discoveryQueue([f], catalog.filter((b) => b.id !== 'levelbench-100-5'), decemberReviews).watch, [f]);
 });
+
+test('the Polymath listing identifies the ML study without taking over RSI-Eval', () => {
+  const from = { source: 'Fireworks SII', url: 'https://fireworks.ai/specialized-intelligence-index/benchmarks/rsi/rsi-eval' };
+  const finding = {
+    key: 'rsieval', name: 'RSI-Eval', url: 'https://rsieval.ai/', org: 'Polymath',
+    title: '25 ML engineering tasks spanning pre-training, post-training, and inference optimization. Each task begins with a working baseline and challenges the agent to i',
+  };
+  const candidate = { ...saved, ...finding, sameNameAs: 'rsieval', curated: [], registries: [from] };
+  assert.equal(knownFind({ ...finding, introduced: true }, { registry: from }), 'polymath-rsi-eval');
+  assert.equal(knownOnRecheck(candidate), 'polymath-rsi-eval');
+  assert.equal(knownFind({ name: 'RSI-Eval' }), 'rsieval');
+  const open = [
+    { title: 'RSI-Eval 2' }, { sameNameAs: 'another' }, { sameNameAs: undefined }, { registries: [{ ...from, url: from.url + '-other' }] },
+    { repo: 'https://github.com/other/project' },
+  ].map(change => ({ ...candidate, ...change }));
+  for (const changed of open) assert.equal(knownOnRecheck(changed), undefined);
+  assert.deepEqual(discoveryQueue([candidate, ...open], catalog, decemberReviews).ready, open);
+  const ambiguous = [...decemberReviews, { name: 'Other study', url: from.url }];
+  assert.deepEqual(discoveryQueue([candidate], catalog, ambiguous).ready, [candidate]);
+});
+
+test('an index or guide resolves only with its exact publisher, title, sources and URL owners', () => {
+  const cases: [string, string, string, string, string?][] = [
+    ['ai', 'AI', 'Snorkel AI', 'https://snorkel.ai/leaderboard/', 'AI Leaderboard: Frontier LLM Benchmark Rankings'],
+    ['llmevaluationmetrics', 'LLM evaluation metrics', 'Perplexity', 'https://www.perplexity.ai/hub/blog/llm-evaluation-metrics', 'LLM evaluation metrics: what to measure, when, and why'],
+    ['aibenchmarksandllmleaderboards', 'AI Benchmarks and LLM Leaderboards', 'Vals AI', 'https://www.vals.ai/benchmarks'],
+    ['taktilelabs', 'Taktile Labs', 'Taktile Labs', 'https://labs.taktile.com/benchmarks'],
+    ['arcprize', 'ARC Prize', 'ARC Prize Foundation', 'https://arcprize.org/leaderboard'],
+  ];
+  for (const [key, name, org, url, title = name] of cases) {
+    const lead = { key, name, title, org, url };
+    const source = org + ' site';
+    const feeds = key === 'arcprize' ? [source] : [];
+    const candidate = { ...saved, ...lead, feeds, curated: [{ source, url }] };
+    assert.equal(knownOnRecheck(candidate), 'left-out:' + url);
+    if (!feeds.length) assert.equal(knownFind(lead, { curated: { source, url } }), 'left-out:' + url);
+    assert.notEqual(knownFind({ name }), 'left-out:' + url);
+    const open = [
+      { name: name + ' 2' }, { title: 'A new edition' }, { org: 'Another group' }, { url: url + '/new' },
+      { dataset: 'https://example.org/data' }, { feeds: ['Another source'] }, { curated: [] },
+    ].map(change => ({ ...candidate, ...change }));
+    assert.deepEqual(discoveryQueue([candidate, ...open], catalog, decemberReviews).ready, open);
+    const conflict = [...decemberReviews, { name: 'Another study', url: url + '?edition=2' }];
+    assert.deepEqual(discoveryQueue([candidate], catalog, conflict).ready, [candidate]);
+  }
+});
+
+test('robotics, sheep herding and KYBench matches stop when the edition or owner changes', () => {
+  for (const [id, key, name, title, org, url] of [
+    ['embodied-olympics', 'realtimerobotagent', 'Real-Time Robot Agent', 'Real-Time Robot Agent Leaderboard',
+      'Northwestern University, Stanford University and Carnegie Mellon University', 'https://embodied-olympics.embodied-first-exam.ai/leaderboard/'],
+    ['baanchmark', 'baa', 'baa-benchmark', 'BAAnchmark', 'Dubovsky Labs', 'https://dubovskylabs.com/baa-benchmark/'],
+    ['kybench-adverse-media', 'kybench', 'kybench', 'Taktile Labs', 'Taktile Labs', 'https://labs.taktile.com/benchmarks/kybench'],
+  ]) {
+    const lead = { key, name, title, org, url };
+    const source = { source: org + ' site', url };
+    const candidate = { ...saved, ...lead, curated: [source] };
+    assert.equal(knownFind(lead, { curated: source }), id);
+    assert.equal(knownOnRecheck(candidate), id);
+    const changed = { ...candidate, title: title + ' 2027' };
+    const record = catalog.find(b => b.id === id)!;
+    assert.deepEqual(discoveryQueue([candidate, changed], [record], []).ready, [changed]);
+    assert.deepEqual(discoveryQueue([candidate], [{ ...record, version: '2027' }], []).ready, [candidate]);
+    assert.deepEqual(discoveryQueue([candidate], [record, { ...record, id: 'another' }], []).ready, [candidate]);
+  }
+});

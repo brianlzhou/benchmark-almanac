@@ -5,6 +5,10 @@ import type { Find } from './tasks.ts';
 // These hashes pin the complete catalog records as reviewed, including versions, successors and measures.
 // A changed record needs a new source check. Object key order and whitespace do not affect the hash.
 const targets = {
+  'embodied-olympics': '36f9af82ad561250ebe1cf7e66d36ece0c30c1c3c5c650f1da57fd5b63e688f8',
+  'polymath-rsi-eval': 'ee560984942bfabfc4f14097332aa1827c50f53222b135676576edf4eea28f32',
+  'baanchmark': '3eacfc52d3127b0994a8d082420d87b3bcd2434e43c4a801512557d669869d9f',
+  'kybench-adverse-media': 'c35ffb1b03d392e1dff677ae6051017ed984c2bcdf8d2aa76eb254afb4bbfcc1',
   'dubesor-ai-chess': '8992edabcb098bdec8c2819a01ae6d29b92b6714fdce469f8086aa8ce85485d0',
   'automationbench': '76ad583a5a26fc519cfe4b039f7f333c5fc4b9d492d4e80ce4ab249bca0587eb',
   'clockbench': '8b965aa81a5b89be51a59eddeb8e7a310422c5c6554ef5a77b422457b0c9fd92',
@@ -56,6 +60,33 @@ type Review = {
 } & ({ feeds: string[] } | { curated: string } | { registry: string; from?: string });
 
 const reviews: Review[] = [
+  // A short title is only an alias on the exact page that supplied it. Polymath's RSI-Eval
+  // differs from the remote-sensing test. KYBench has more than one published task count.
+  {
+    id: 'embodied-olympics', key: 'realtimerobotagent', name: 'Real-Time Robot Agent',
+    title: 'Real-Time Robot Agent Leaderboard',
+    url: 'https://embodied-olympics.embodied-first-exam.ai/leaderboard/', org: 'Northwestern University, Stanford University and Carnegie Mellon University',
+    curated: 'Northwestern University, Stanford University and Carnegie Mellon University site',
+  },
+  {
+    id: 'polymath-rsi-eval', key: 'rsieval', name: 'RSI-Eval',
+    title: '25 ML engineering tasks spanning pre-training, post-training, and inference optimization. Each task begins with a working baseline and challenges the agent to i',
+    url: 'https://rsieval.ai/', org: 'Polymath',
+    registry: 'Fireworks SII', sameNameAs: 'rsieval',
+    from: 'https://fireworks.ai/specialized-intelligence-index/benchmarks/rsi/rsi-eval',
+  },
+  {
+    id: 'baanchmark', key: 'baa', name: 'baa-benchmark',
+    title: 'BAAnchmark',
+    url: 'https://dubovskylabs.com/baa-benchmark/', org: 'Dubovsky Labs',
+    curated: 'Dubovsky Labs site',
+  },
+  {
+    id: 'kybench-adverse-media', key: 'kybench', name: 'kybench',
+    title: 'Taktile Labs',
+    url: 'https://labs.taktile.com/benchmarks/kybench', org: 'Taktile Labs',
+    curated: 'Taktile Labs site',
+  },
   // The Aggregate credits Dubesor for this one setting. Other chess settings have their own URLs.
   {
     id: 'dubesor-ai-chess', key: 'aichessleaderboardcontinuation', name: 'AI Chess Leaderboard (Continuation)',
@@ -330,6 +361,38 @@ const reviews: Review[] = [
   },
 ];
 
+// Directories and a metrics guide can have generic titles such as “AI”. Match the exact
+// discovery and its known URL owners. Individual studies at other URLs stay open.
+const listings: { key: string; name: string; title?: string; url: string; org: string; alsoFeed?: boolean; owners: string[] }[] = [
+  {
+    key: 'aibenchmarksandllmleaderboards', name: 'AI Benchmarks and LLM Leaderboards',
+    org: 'Vals AI', url: 'https://www.vals.ai/benchmarks',
+    owners: ['immigration-bench'],
+  },
+  {
+    key: 'arcprize', name: 'ARC Prize',
+    org: 'ARC Prize Foundation', url: 'https://arcprize.org/leaderboard',
+    alsoFeed: true, owners: ['arc-agi', 'arc-agi-2', 'arc-agi-3'],
+  },
+  {
+    key: 'taktilelabs', name: 'Taktile Labs',
+    org: 'Taktile Labs', url: 'https://labs.taktile.com/benchmarks',
+    owners: ['claimsbench', 'finspread-bench'],
+  },
+  {
+    key: 'llmevaluationmetrics', name: 'LLM evaluation metrics',
+    title: 'LLM evaluation metrics: what to measure, when, and why',
+    org: 'Perplexity', url: 'https://www.perplexity.ai/hub/blog/llm-evaluation-metrics',
+    owners: [],
+  },
+  {
+    key: 'ai', name: 'AI',
+    title: 'AI Leaderboard: Frontier LLM Benchmark Rankings',
+    org: 'Snorkel AI', url: 'https://snorkel.ai/leaderboard/',
+    owners: [],
+  },
+];
+
 // These four project reports already have individual rejections. Neither their names nor other
 // projects on the same host inherit those decisions.
 const reports = ['SWE-bench/SWE-bench', 'JudgmentLabs/judgeval', 'cynepiaadmin/cocoindex', 'harbor-framework/terminal-bench']
@@ -374,6 +437,7 @@ export function reviewedDiscoveryLookup(benchmarks: CatalogRecord[], rejected: R
   // Shared URLs and publisher redirects require the complete, reviewed ownership of every cited URL.
   // A new owner, a competing rejection or a change to one of the records reopens the finding.
   const related = new Map<string, Set<CatalogRecord | Rejection>>();
+  for (const r of listings) related.set(conflictKey(r.url), new Set());
   for (const r of reviews) {
     if (r.related) for (const url of [r.url, ...(r.repo ? [r.repo] : []), ...r.related]) related.set(conflictKey(url), new Set());
     if (r.repo) wanted.add(conflictKey(r.repo));
@@ -431,6 +495,14 @@ export function reviewedDiscoveryLookup(benchmarks: CatalogRecord[], rejected: R
     const curated = 'curated' in r ? [{ source: r.curated, url }] : [];
     const registries = 'registry' in r ? [{ source: r.registry, url: r.from ?? url }] : [];
     matches.set(matchKey(url, registries[0]?.url), { id, twin: sameNameAs, observed: r.observed, decision: r.decision, identity: canonical({ key, name, title, url, org, repo, arxiv, feeds, curated, registries }) });
+  }
+  for (const { key, name, title = name, org, url, alsoFeed, owners } of listings) {
+    const claims = [...related.get(conflictKey(url))!];
+    const ids = claims.map(r => 'id' in r ? r.id : null).sort();
+    if (canonical(ids) !== canonical(owners)) continue;
+    const source = org + ' site';
+    const identity = canonical({ key, name, title, url, org, feeds: alsoFeed ? [source] : [], curated: [{ source, url }], registries: [] });
+    if (!matches.has(url)) matches.set(url, { id: 'left-out:' + url, identity });
   }
   for (const { project, url } of reports) {
     const owner = owners.get(conflictKey(url));

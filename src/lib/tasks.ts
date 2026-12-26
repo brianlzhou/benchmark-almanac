@@ -8,7 +8,7 @@
 import { pausedBoard, pausedURL } from './source-pauses.ts';
 import { REPO } from './criteria.ts';
 import { spaceLookup } from './hf-spaces.ts';
-import { reviewedDiscoveryLookup } from './reviewed-discoveries.ts';
+import { reviewedDiscoveryLookup, reviewedNamesake } from './reviewed-discoveries.ts';
 import { reviewedLinkLookup } from './discovery-links.ts';
 import { TASK_ACCESS, type Benchmark, type Model } from './types.ts';
 
@@ -177,6 +177,10 @@ export function discoveryQueue<T extends Find>(finds: T[], benchmarks: Benchmark
   const open = finds.filter((f) => {
     const key = discoveryNameKey(f.name);
     if (left.has(key) || (f.arxiv && papers.has(f.arxiv))) return false;
+    // A known title can name two different tests. Recheck a changed or missing
+    // namesake before matching the title to the unrelated record.
+    const twin = reviewedNamesake(f);
+    if (twin && f.sameNameAs !== twin) return true;
     if (ids.get(key)?.some((id) => id !== f.sameNameAs)) return false;
     return !knownSpace(f) && !knownLink(f) && !reviewed(f);
   });
