@@ -63,7 +63,7 @@ const reviews: Review[] = [
     url: 'https://theaggregate.ai/benchmark?slug=ai-chess-leaderboard-continuation',
     org: 'Mikhail Doroshenko (The Aggregate)', curated: 'Mikhail Doroshenko (The Aggregate) site',
     related: ['https://dubesor.de/chess/chess-leaderboard'],
-    owners: '89ec6aaf83bf23da21e49286ee74752e5e043d95a31b92f2931ed91a15c31725',
+    owners: 'de2a9db96775d9b475532347ecc85e95175c0b9a0f1c9c948cefdcbbf83bcfe2',
   },
   // These three articles link the tests they discuss. A new article or a new edition stays open.
   {
@@ -347,9 +347,17 @@ type Incoming = Partial<Find> & { first?: string; last?: string; score?: number;
 const canonical = (x: unknown) => JSON.stringify(x, (_, v) =>
   v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, v[k]])) : v);
 
+const aggregateRoute = 'theaggregate.ai/benchmark';
+
 // Variants of a link can veto a match, never establish one.
 function conflictKey(url: string) {
   const path = url.toLowerCase().replace(/^https?:\/\/(www\.)?/, '').split(/[?#]/)[0].replace(/\/+$/, '').replace(/\.git$/, '');
+  // The Aggregate gives every leaderboard the same path. Only the slug identifies a board.
+  if (path === aggregateRoute) {
+    const query = url.split('#', 1)[0].match(/\?(.*)/)?.[1];
+    const slugs = new URLSearchParams(query?.toLowerCase()).getAll('slug');
+    if (slugs.length === 1 && /^[a-z0-9-]+$/.test(slugs[0])) return path + '?slug=' + slugs[0];
+  }
   const paper = path.match(/^(?:arxiv\.org\/(?:abs|pdf|html)|huggingface\.co\/papers)\/(\d{4}\.\d{4,5})(?:v\d+)?(?:\.pdf)?$/);
   return paper ? 'paper:' + paper[1] : path;
 }
@@ -382,6 +390,12 @@ export function reviewedDiscoveryLookup(benchmarks: CatalogRecord[], rejected: R
     const key = conflictKey(url);
     // Each rejection counts separately, even when a caller passes the same object twice.
     if (related.has(key)) related.get(key)!.add('id' in record ? record : { ...record });
+    // An absent or ambiguous slug cannot rule out a competing claim on a reviewed board.
+    if (key === aggregateRoute) {
+      for (const [route, claims] of related) {
+        if (route.startsWith(aggregateRoute + '?slug=')) claims.add('id' in record ? record : { ...record });
+      }
+    }
     if (!wanted.has(key)) return;
     // One benchmark can list the same URL in several fields. Each rejection is an independent claim.
     const repeatedLink = 'id' in record && owners.get(key) === record;
