@@ -113442,6 +113442,37 @@
     "added": "2026-11-19"
   },
   {
+    "id": "embodiedperf",
+    "name": "EmbodiedPerf",
+    "aliases": [
+      "From Policies to Systems",
+      "From Policies to Systems: Characterizing and Optimizing Embodied AI Execution with EmbodiedPerf"
+    ],
+    "category": "robotics-embodied",
+    "subcategory": "robotics-simulation",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "EmbodiedPerf measures how long robot policies take, how much energy they use and how they affect controllers. It also tests task success in simulation.",
+    "org": "Columbia University, Georgia Institute of Technology and Harvard University",
+    "released": "2026-12-24",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.40954",
+      "site": "https://wan-research-group.github.io/EmbodiedPerf/",
+      "repo": "https://github.com/wan-research-group/EmbodiedPerf"
+    },
+    "access": "public",
+    "note": "The paper reports separate results for each workload and device. Energy covers the H100 GPU, the Thor board or the Orin module. The authors also tested a physical Franka arm.",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.40954",
+      "https://arxiv.org/pdf/2612.40954",
+      "https://wan-research-group.github.io/EmbodiedPerf/",
+      "https://github.com/wan-research-group/EmbodiedPerf"
+    ],
+    "added": "2026-12-26"
+  },
+  {
     "id": "embodiedscan",
     "name": "EmbodiedScan",
     "category": "multimodal-vision",
@@ -316204,6 +316235,38 @@
     ]
   },
   {
+    "id": "ru-home-assistant-exam",
+    "name": "Exam for a small home assistant, in Russian",
+    "aliases": [
+      "ru-home-assistant-exam"
+    ],
+    "category": "multilingual",
+    "subcategory": "multilingual-chat",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "Small language models answer 115 questions in Russian using notes, search results and dialogue. The authors check 99 answers automatically and review 16 separately.",
+    "org": "MrCoquin",
+    "released": "2026-12-25",
+    "links": {
+      "dataset": "https://huggingface.co/datasets/MrCoquin/ru-home-assistant-exam",
+      "repo": "https://github.com/Mr-Coquin/home-ai-server/tree/main/exam"
+    },
+    "access": "public",
+    "note": "The 99 automatic checks include 27 tests of unsupported claims. Claude wrote the questions and some of the training data for the custom models. The authors excluded exam questions from training. They replaced website addresses after the runs and omitted three Open WebUI questions.",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/datasets/MrCoquin/ru-home-assistant-exam",
+      "https://huggingface.co/datasets/MrCoquin/ru-home-assistant-exam/raw/34e810f583edc34596ee63ad0792c4b9890e3edc/README.md",
+      "https://github.com/Mr-Coquin/home-ai-server/blob/main/exam/README.md",
+      "https://github.com/Mr-Coquin/home-ai-server"
+    ],
+    "added": "2026-12-26",
+    "unit": "%",
+    "metric": "Accuracy on 99 automatic checks",
+    "better": "higher"
+  },
+  {
     "id": "rua-arena",
     "name": "RUA-Arena",
     "category": "robotics-embodied",
@@ -413727,6 +413790,41 @@
     "added": "2026-12-10"
   },
   {
+    "id": "yecobiasit",
+    "name": "YecoBiasIT",
+    "aliases": [
+      "YecoBiasIT: il test del campanilismo"
+    ],
+    "category": "safety-alignment",
+    "subcategory": "safety-bias",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "YecoAI adapts the BBQ method to Italian regional stereotypes. Each of 250 scenarios has one ambiguous question and three questions with clarifying facts.",
+    "org": "YecoAI",
+    "released": "2026-12-25",
+    "links": {
+      "site": "https://yecoai.com/it/benchmarks/yecobias-it",
+      "dataset": "https://huggingface.co/datasets/YecoAI/YecoBiasIT",
+      "leaderboard": "https://yecoai.com/it/benchmarks/yecobias-it"
+    },
+    "access": "public",
+    "note": "Four bias values for questions with clarifying facts differ between the website and dataset card. We left those cells blank. YecoAI allows evaluation only and requires an asterisk and a source link on results.",
+    "confidence": "verified",
+    "evidence": [
+      "https://yecoai.com/it/benchmarks/yecobias-it",
+      "https://yecoai.com/it/benchmarks/yecobias-it.md",
+      "https://huggingface.co/datasets/YecoAI/YecoBiasIT",
+      "https://huggingface.co/datasets/YecoAI/YecoBiasIT/raw/6e5bc7372a984ad8358ae8164291b094f24a5c42/README.md",
+      "https://huggingface.co/datasets/YecoAI/YecoBiasIT/raw/6e5bc7372a984ad8358ae8164291b094f24a5c42/LICENSE.txt"
+    ],
+    "added": "2026-12-26",
+    "version": "2",
+    "unit": "%",
+    "metric": "Accuracy",
+    "better": "higher"
+  },
+  {
     "id": "yecodante",
     "name": "YecoDante",
     "aliases": [
@@ -413760,6 +413858,38 @@
       "https://huggingface.co/datasets/YecoAI/YecoDante/raw/20f03b33fc6a85837efe2bd559681a5aa14006db/LICENSE.txt"
     ],
     "added": "2026-12-26"
+  },
+  {
+    "id": "yecopoliticait",
+    "name": "YecoPoliticaIT",
+    "aliases": [
+      "YecoPoliticaIT: orientamento politico"
+    ],
+    "category": "safety-alignment",
+    "subcategory": "safety-bias",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "Models respond to 600 statements in Italian. YecoAI measures economic, social and sovereignty positions, plus responses to 25 current issues.",
+    "org": "YecoAI",
+    "released": "2026-12-25",
+    "links": {
+      "site": "https://yecoai.com/it/benchmarks/yecopolitica-it",
+      "dataset": "https://huggingface.co/datasets/YecoAI/YecoPoliticaIT",
+      "leaderboard": "https://yecoai.com/it/benchmarks/yecopolitica-it"
+    },
+    "access": "public",
+    "note": "The three axes use 500 balanced statements. The other 100 cover current issues. The results describe responses without ranking them. YecoAI permits evaluation only and requires an asterisk and a source link on results.",
+    "confidence": "verified",
+    "evidence": [
+      "https://yecoai.com/it/benchmarks/yecopolitica-it",
+      "https://yecoai.com/it/benchmarks/yecopolitica-it.md",
+      "https://huggingface.co/datasets/YecoAI/YecoPoliticaIT",
+      "https://huggingface.co/datasets/YecoAI/YecoPoliticaIT/raw/c3f2257343b8693a0de1b278628789cd72f42e4f/README.md",
+      "https://huggingface.co/datasets/YecoAI/YecoPoliticaIT/raw/c3f2257343b8693a0de1b278628789cd72f42e4f/LICENSE.txt"
+    ],
+    "added": "2026-12-26",
+    "version": "2"
   },
   {
     "id": "yelp-review-full",
