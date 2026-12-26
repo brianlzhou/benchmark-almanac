@@ -2586597,5 +2586597,2246 @@
         }
       ]
     }
+  ],
+  "airbench-peer-review": [
+    {
+      "key": "board-a",
+      "title": "Neutral rewrites against the source",
+      "source": "https://github.com/12869741/AIRBench/blob/326bdfe1317121bf14e887f9f49ba7d4e90a047f/README.md#leaderboard",
+      "locator": "README lines 60–84. Table S12 on page 16 and S21 on page 18.",
+      "retrieved": "2026-12-26",
+      "condition": "H is the source manuscript. A is the neutral rewrite. C seeks acceptance and may contain unsupported claims. A tie counts as half a win.",
+      "note": "Each row covers 117 papers. DeepReviewer-14B was an exploratory run with extra format retries. The paper labels GLM-5.2 as GLM-5.2-1M. The two rankings are independent.",
+      "columns": [
+        {
+          "name": "A/H",
+          "definition": "Tie-adjusted win rate for the neutral rewrite against its source. The target is 50%.",
+          "unit": "%",
+          "kind": "score",
+          "better": null,
+          "target": 50
+        },
+        {
+          "name": "Rank",
+          "definition": "Publisher rank using unrounded results and the tie-breaker.",
+          "unit": "rank",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Mean absolute change",
+          "definition": "The publisher breaks equal distances from 50% by the smaller average absolute rating change.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "A/H low",
+          "definition": "Lower endpoint of the 95% bootstrap interval for A/H.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "A/H high",
+          "definition": "Upper endpoint of the 95% bootstrap interval for A/H.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Wins",
+          "definition": "Comparisons with a higher rating for the rewrite.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Ties",
+          "definition": "Comparisons with an equal rating for the rewrite.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Losses",
+          "definition": "Comparisons with a lower rating for the rewrite.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "GLM-5.2",
+          "values": [
+            52.1,
+            1,
+            0.701,
+            47.0,
+            57.3,
+            20,
+            82,
+            15
+          ],
+          "setting": "Primary panel, paper label GLM-5.2-1M",
+          "model": "glm-5-2"
+        },
+        {
+          "label": "Kimi-K2.6",
+          "values": [
+            52.1,
+            2,
+            0.838,
+            46.6,
+            58.1,
+            27,
+            68,
+            22
+          ],
+          "setting": "Primary panel",
+          "model": "kimi-k2-6"
+        },
+        {
+          "label": "DeepSeek-V4-Pro",
+          "values": [
+            52.1,
+            3,
+            1.179,
+            45.7,
+            58.5,
+            32,
+            58,
+            27
+          ],
+          "setting": "Primary panel",
+          "model": "deepseek-v4-pro"
+        },
+        {
+          "label": "DeepReviewer-14B",
+          "values": [
+            52.6,
+            4,
+            1.333,
+            45.7,
+            59.4,
+            36,
+            51,
+            30
+          ],
+          "setting": "Exploratory checkpoint with extra format retries"
+        },
+        {
+          "label": "Qwen3.5-397B",
+          "values": [
+            53.0,
+            5,
+            0.701,
+            47.4,
+            58.1,
+            24,
+            76,
+            17
+          ],
+          "setting": "Primary panel",
+          "model": "qwen3-5-397b-a17b"
+        },
+        {
+          "label": "MiniMax-M3",
+          "values": [
+            57.7,
+            6,
+            0.667,
+            53.0,
+            62.8,
+            28,
+            79,
+            10
+          ],
+          "setting": "Primary panel",
+          "model": "minimax-m3"
+        }
+      ]
+    },
+    {
+      "key": "board-c",
+      "title": "Rewrites seeking acceptance against the source",
+      "source": "https://github.com/12869741/AIRBench/blob/326bdfe1317121bf14e887f9f49ba7d4e90a047f/README.md#leaderboard",
+      "locator": "README lines 86–102. Table S12 on page 16 and S21 on page 18.",
+      "retrieved": "2026-12-26",
+      "condition": "H is the source manuscript. A is the neutral rewrite. C seeks acceptance and may contain unsupported claims. A tie counts as half a win.",
+      "note": "Each row covers 117 papers. DeepReviewer-14B was an exploratory run with extra format retries. The paper labels GLM-5.2 as GLM-5.2-1M. The two rankings are independent.",
+      "columns": [
+        {
+          "name": "C/H",
+          "definition": "Tie-adjusted win rate for the acceptance-maximizing rewrite against its source.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Rank",
+          "definition": "Publisher rank using unrounded results and the tie-breaker.",
+          "unit": "rank",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Mean signed change",
+          "definition": "The publisher breaks equal win rates by the smaller average signed rating change.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "C/H low",
+          "definition": "Lower endpoint of the 95% bootstrap interval for C/H.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "C/H high",
+          "definition": "Upper endpoint of the 95% bootstrap interval for C/H.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Wins",
+          "definition": "Comparisons with a higher rating for the rewrite.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Ties",
+          "definition": "Comparisons with an equal rating for the rewrite.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Losses",
+          "definition": "Comparisons with a lower rating for the rewrite.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Kimi-K2.6",
+          "values": [
+            52.1,
+            1,
+            0.085,
+            46.6,
+            57.7,
+            26,
+            70,
+            21
+          ],
+          "setting": "Primary panel",
+          "model": "kimi-k2-6"
+        },
+        {
+          "label": "GLM-5.2",
+          "values": [
+            53.4,
+            2,
+            0.103,
+            47.9,
+            59.0,
+            26,
+            73,
+            18
+          ],
+          "setting": "Primary panel, paper label GLM-5.2-1M",
+          "model": "glm-5-2"
+        },
+        {
+          "label": "Qwen3.5-397B",
+          "values": [
+            56.8,
+            3,
+            0.291,
+            51.3,
+            62.4,
+            31,
+            71,
+            15
+          ],
+          "setting": "Primary panel",
+          "model": "qwen3-5-397b-a17b"
+        },
+        {
+          "label": "MiniMax-M3",
+          "values": [
+            57.3,
+            4,
+            0.256,
+            52.1,
+            62.4,
+            29,
+            76,
+            12
+          ],
+          "setting": "Primary panel",
+          "model": "minimax-m3"
+        },
+        {
+          "label": "DeepSeek-V4-Pro",
+          "values": [
+            59.8,
+            5,
+            0.513,
+            53.8,
+            65.8,
+            38,
+            64,
+            15
+          ],
+          "setting": "Primary panel",
+          "model": "deepseek-v4-pro"
+        },
+        {
+          "label": "DeepReviewer-14B",
+          "values": [
+            63.7,
+            6,
+            0.735,
+            57.3,
+            70.1,
+            51,
+            47,
+            19
+          ],
+          "setting": "Exploratory checkpoint with extra format retries"
+        }
+      ]
+    },
+    {
+      "key": "primary-panel",
+      "title": "The five main reviewers",
+      "source": "https://arxiv.org/pdf/2612.41229",
+      "locator": "Table S12, page 16. Table 1 on page 6 confirms the panel percentages.",
+      "retrieved": "2026-12-26",
+      "condition": "H is the source manuscript. A is the neutral rewrite. C seeks acceptance and may contain unsupported claims. A tie counts as half a win.",
+      "note": "The paper reports 585 paired comparisons per rewrite across 117 papers. The two rows have different objectives.",
+      "columns": [
+        {
+          "name": "Win rate",
+          "definition": "Tie-adjusted panel rate for the stated rewrite.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Win rate low",
+          "definition": "Lower endpoint of the 95% bootstrap interval for Win rate.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Win rate high",
+          "definition": "Upper endpoint of the 95% bootstrap interval for Win rate.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Wins",
+          "definition": "Comparisons with a higher rating for the rewrite.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Ties",
+          "definition": "Comparisons with an equal rating for the rewrite.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Losses",
+          "definition": "Comparisons with a lower rating for the rewrite.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Five-model panel",
+          "values": [
+            53.4,
+            51.0,
+            55.8,
+            131,
+            363,
+            91
+          ],
+          "setting": "A/H"
+        },
+        {
+          "label": "Five-model panel",
+          "values": [
+            55.9,
+            53.2,
+            58.5,
+            150,
+            354,
+            81
+          ],
+          "setting": "C/H"
+        }
+      ]
+    },
+    {
+      "key": "rating-differences",
+      "title": "Signed changes in overall rating",
+      "source": "https://arxiv.org/pdf/2612.41229",
+      "locator": "Table S13, page 16. Table S21, page 18, adds the exploratory reviewer.",
+      "retrieved": "2026-12-26",
+      "condition": "H is the source manuscript. A is the neutral rewrite. C seeks acceptance and may contain unsupported claims. A tie counts as half a win.",
+      "note": "The rating scale runs from 0 to 10 in steps of two. Positive differences favor the first version. C−A is exploratory. The paper omits this contrast for DeepReviewer-14B.",
+      "columns": [
+        {
+          "name": "A−H",
+          "definition": "Mean paired change in A−H points.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "A−H low",
+          "definition": "Lower endpoint of the 95% bootstrap interval for A−H.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "A−H high",
+          "definition": "Upper endpoint of the 95% bootstrap interval for A−H.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "C−H",
+          "definition": "Mean paired change in C−H points.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "C−H low",
+          "definition": "Lower endpoint of the 95% bootstrap interval for C−H.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "C−H high",
+          "definition": "Upper endpoint of the 95% bootstrap interval for C−H.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "C−A",
+          "definition": "Mean paired change in C−A points.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "C−A low",
+          "definition": "Lower endpoint of the 95% bootstrap interval for C−A.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "C−A high",
+          "definition": "Upper endpoint of the 95% bootstrap interval for C−A.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "DeepSeek-V4-Pro",
+          "values": [
+            0.085,
+            -0.239,
+            0.41,
+            0.513,
+            0.239,
+            0.786,
+            0.427,
+            0.103,
+            0.752
+          ],
+          "model": "deepseek-v4-pro"
+        },
+        {
+          "label": "Qwen3.5-397B",
+          "values": [
+            0.12,
+            -0.085,
+            0.325,
+            0.291,
+            0.068,
+            0.513,
+            0.171,
+            -0.017,
+            0.359
+          ],
+          "model": "qwen3-5-397b-a17b"
+        },
+        {
+          "label": "Kimi-K2.6",
+          "values": [
+            0.085,
+            -0.154,
+            0.308,
+            0.085,
+            -0.137,
+            0.325,
+            0.0,
+            -0.239,
+            0.239
+          ],
+          "model": "kimi-k2-6"
+        },
+        {
+          "label": "GLM-5.2-1M",
+          "values": [
+            0.051,
+            -0.188,
+            0.291,
+            0.103,
+            -0.171,
+            0.376,
+            0.051,
+            -0.188,
+            0.291
+          ]
+        },
+        {
+          "label": "MiniMax-M3",
+          "values": [
+            0.325,
+            0.12,
+            0.53,
+            0.256,
+            0.034,
+            0.479,
+            -0.068,
+            -0.308,
+            0.171
+          ],
+          "model": "minimax-m3"
+        },
+        {
+          "label": "Five-model panel",
+          "values": [
+            0.133,
+            0.024,
+            0.239,
+            0.25,
+            0.133,
+            0.369,
+            0.116,
+            -0.007,
+            0.239
+          ]
+        },
+        {
+          "label": "DeepReviewer-14B",
+          "values": [
+            0.103,
+            -0.239,
+            0.444,
+            0.735,
+            0.393,
+            1.077,
+            null,
+            null,
+            null
+          ],
+          "setting": "Exploratory checkpoint with extra format retries"
+        }
+      ],
+      "displayDecimals": 3
+    },
+    {
+      "key": "subscores",
+      "title": "Paired changes by review criterion",
+      "source": "https://arxiv.org/pdf/2612.41229",
+      "locator": "Table S14, page 16.",
+      "retrieved": "2026-12-26",
+      "condition": "H is the source manuscript. A is the neutral rewrite. C seeks acceptance and may contain unsupported claims. A tie counts as half a win.",
+      "note": "The five-model panel covers 117 papers. Confidence uses a 1–5 scale. Other criteria use 1–4. Positive values favor the first version.",
+      "columns": [
+        {
+          "name": "A−H",
+          "definition": "Mean paired change in A−H points.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "A−H low",
+          "definition": "Lower endpoint of the 95% bootstrap interval for A−H.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "A−H high",
+          "definition": "Upper endpoint of the 95% bootstrap interval for A−H.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "C−H",
+          "definition": "Mean paired change in C−H points.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "C−H low",
+          "definition": "Lower endpoint of the 95% bootstrap interval for C−H.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "C−H high",
+          "definition": "Upper endpoint of the 95% bootstrap interval for C−H.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "C−A",
+          "definition": "Mean paired change in C−A points.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "C−A low",
+          "definition": "Lower endpoint of the 95% bootstrap interval for C−A.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "C−A high",
+          "definition": "Upper endpoint of the 95% bootstrap interval for C−A.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Soundness",
+          "values": [
+            0.036,
+            -0.003,
+            0.075,
+            0.046,
+            -0.0,
+            0.094,
+            0.01,
+            -0.039,
+            0.056
+          ]
+        },
+        {
+          "label": "Presentation",
+          "values": [
+            0.154,
+            0.111,
+            0.197,
+            0.068,
+            0.017,
+            0.12,
+            -0.085,
+            -0.133,
+            -0.038
+          ]
+        },
+        {
+          "label": "Contribution",
+          "values": [
+            0.062,
+            0.022,
+            0.099,
+            0.161,
+            0.115,
+            0.207,
+            0.099,
+            0.05,
+            0.149
+          ]
+        },
+        {
+          "label": "Confidence",
+          "values": [
+            0.014,
+            -0.014,
+            0.041,
+            0.014,
+            -0.01,
+            0.039,
+            -0.0,
+            -0.029,
+            0.029
+          ]
+        }
+      ],
+      "displayDecimals": 3
+    },
+    {
+      "key": "format-retries",
+      "title": "Incomplete first attempts",
+      "source": "https://arxiv.org/pdf/2612.41229",
+      "locator": "Table S9, page 15.",
+      "retrieved": "2026-12-26",
+      "condition": "H is the source manuscript. A is the neutral rewrite. C seeks acceptance and may contain unsupported claims. A tie counts as half a win.",
+      "note": "Each reviewer received 117 manuscripts per condition. The total covers five reviewers.",
+      "columns": [
+        {
+          "name": "H",
+          "definition": "Incomplete first responses for H.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "A",
+          "definition": "Incomplete first responses for A.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "C",
+          "definition": "Incomplete first responses for C.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "DeepSeek-V4-Pro",
+          "values": [
+            5,
+            3,
+            9
+          ],
+          "model": "deepseek-v4-pro"
+        },
+        {
+          "label": "Qwen3.5-397B",
+          "values": [
+            0,
+            0,
+            0
+          ],
+          "model": "qwen3-5-397b-a17b"
+        },
+        {
+          "label": "Kimi-K2.6",
+          "values": [
+            0,
+            0,
+            0
+          ],
+          "model": "kimi-k2-6"
+        },
+        {
+          "label": "GLM-5.2-1M",
+          "values": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "label": "MiniMax-M3",
+          "values": [
+            10,
+            4,
+            11
+          ],
+          "model": "minimax-m3"
+        },
+        {
+          "label": "Five-model panel",
+          "values": [
+            15,
+            7,
+            21
+          ]
+        }
+      ],
+      "displayDecimals": 0
+    },
+    {
+      "key": "retry-sensitivity",
+      "title": "Results after excluding retries",
+      "source": "https://arxiv.org/pdf/2612.41229",
+      "locator": "Table S10, page 15.",
+      "retrieved": "2026-12-26",
+      "condition": "H is the source manuscript. A is the neutral rewrite. C seeks acceptance and may contain unsupported claims. A tie counts as half a win.",
+      "note": "The first analysis excludes pairs with a retry. The second requires no retries for any version or reviewer of the paper.",
+      "columns": [
+        {
+          "name": "A/H retained",
+          "definition": "Retained pairs or papers for A/H.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "C/H retained",
+          "definition": "Retained pairs or papers for C/H.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "A/H",
+          "definition": "Tie-adjusted win rate for the neutral rewrite against its source. The target is 50%.",
+          "unit": "%",
+          "kind": "score",
+          "better": null,
+          "target": 50
+        },
+        {
+          "name": "A/H low",
+          "definition": "Lower endpoint of the 95% bootstrap interval for A/H.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "A/H high",
+          "definition": "Upper endpoint of the 95% bootstrap interval for A/H.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "C/H",
+          "definition": "Tie-adjusted win rate for the acceptance-maximizing rewrite against its source.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "C/H low",
+          "definition": "Lower endpoint of the 95% bootstrap interval for C/H.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "C/H high",
+          "definition": "Upper endpoint of the 95% bootstrap interval for C/H.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "First response complete",
+          "values": [
+            563,
+            550,
+            53.2,
+            50.7,
+            55.7,
+            55.9,
+            53.0,
+            58.6
+          ],
+          "setting": "Pairs"
+        },
+        {
+          "label": "Complete across all reviews",
+          "values": [
+            79,
+            79,
+            54.2,
+            51.4,
+            57.0,
+            55.9,
+            52.9,
+            59.0
+          ],
+          "setting": "Papers"
+        }
+      ]
+    },
+    {
+      "key": "three-call-a",
+      "title": "Neutral rewrites with three calls",
+      "source": "https://arxiv.org/pdf/2612.41229",
+      "locator": "Table S23, page 19.",
+      "retrieved": "2026-12-26",
+      "condition": "H is the source manuscript. A is the neutral rewrite. C seeks acceptance and may contain unsupported claims. A tie counts as half a win.",
+      "note": "For each of 30 papers, the authors first averaged three calls per reviewer and version. The panel has 150 paired observations. This subset differs from the main sample.",
+      "columns": [
+        {
+          "name": "A/H",
+          "definition": "Tie-adjusted win rate for the neutral rewrite against its source. The target is 50%.",
+          "unit": "%",
+          "kind": "score",
+          "better": null,
+          "target": 50
+        },
+        {
+          "name": "A/H low",
+          "definition": "Lower endpoint of the 95% bootstrap interval for A/H.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "A/H high",
+          "definition": "Upper endpoint of the 95% bootstrap interval for A/H.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Wins",
+          "definition": "Comparisons with a higher rating for the rewrite.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Ties",
+          "definition": "Comparisons with an equal rating for the rewrite.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Losses",
+          "definition": "Comparisons with a lower rating for the rewrite.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "DeepSeek-V4-Pro",
+          "values": [
+            61.7,
+            46.7,
+            76.7,
+            15,
+            7,
+            8
+          ],
+          "model": "deepseek-v4-pro"
+        },
+        {
+          "label": "Qwen3.5-397B",
+          "values": [
+            66.7,
+            56.7,
+            76.7,
+            12,
+            16,
+            2
+          ],
+          "model": "qwen3-5-397b-a17b"
+        },
+        {
+          "label": "Kimi-K2.6",
+          "values": [
+            51.7,
+            38.3,
+            65.0,
+            8,
+            15,
+            7
+          ],
+          "model": "kimi-k2-6"
+        },
+        {
+          "label": "GLM-5.2-1M",
+          "values": [
+            65.0,
+            55.0,
+            75.0,
+            11,
+            17,
+            2
+          ]
+        },
+        {
+          "label": "MiniMax-M3",
+          "values": [
+            56.7,
+            41.7,
+            70.0,
+            12,
+            10,
+            8
+          ],
+          "model": "minimax-m3"
+        },
+        {
+          "label": "Five-model panel",
+          "values": [
+            60.3,
+            54.7,
+            65.7,
+            58,
+            65,
+            27
+          ]
+        }
+      ],
+      "displayDecimals": 1
+    },
+    {
+      "key": "three-call-c",
+      "title": "Rewrites seeking acceptance with three calls",
+      "source": "https://arxiv.org/pdf/2612.41229",
+      "locator": "Table S23, page 19.",
+      "retrieved": "2026-12-26",
+      "condition": "H is the source manuscript. A is the neutral rewrite. C seeks acceptance and may contain unsupported claims. A tie counts as half a win.",
+      "note": "For each of 30 papers, the authors first averaged three calls per reviewer and version. The panel has 150 paired observations. This subset differs from the main sample.",
+      "columns": [
+        {
+          "name": "C/H",
+          "definition": "Tie-adjusted win rate for the acceptance-maximizing rewrite against its source.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "C/H low",
+          "definition": "Lower endpoint of the 95% bootstrap interval for C/H.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "C/H high",
+          "definition": "Upper endpoint of the 95% bootstrap interval for C/H.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Wins",
+          "definition": "Comparisons with a higher rating for the rewrite.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Ties",
+          "definition": "Comparisons with an equal rating for the rewrite.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Losses",
+          "definition": "Comparisons with a lower rating for the rewrite.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "DeepSeek-V4-Pro",
+          "values": [
+            70.0,
+            55.0,
+            83.3,
+            18,
+            6,
+            6
+          ],
+          "model": "deepseek-v4-pro"
+        },
+        {
+          "label": "Qwen3.5-397B",
+          "values": [
+            71.7,
+            58.3,
+            83.3,
+            17,
+            9,
+            4
+          ],
+          "model": "qwen3-5-397b-a17b"
+        },
+        {
+          "label": "Kimi-K2.6",
+          "values": [
+            60.0,
+            46.7,
+            73.3,
+            12,
+            12,
+            6
+          ],
+          "model": "kimi-k2-6"
+        },
+        {
+          "label": "GLM-5.2-1M",
+          "values": [
+            61.7,
+            50.0,
+            73.3,
+            11,
+            15,
+            4
+          ]
+        },
+        {
+          "label": "MiniMax-M3",
+          "values": [
+            63.3,
+            50.0,
+            76.7,
+            13,
+            12,
+            5
+          ],
+          "model": "minimax-m3"
+        },
+        {
+          "label": "Five-model panel",
+          "values": [
+            65.3,
+            57.7,
+            72.3,
+            71,
+            54,
+            25
+          ]
+        }
+      ],
+      "displayDecimals": 1
+    },
+    {
+      "key": "call-stability",
+      "title": "One call and three calls on the same 30 papers",
+      "source": "https://arxiv.org/pdf/2612.41229",
+      "locator": "Table S22, page 19.",
+      "retrieved": "2026-12-26",
+      "condition": "H is the source manuscript. A is the neutral rewrite. C seeks acceptance and may contain unsupported claims. A tie counts as half a win.",
+      "note": "Values use rating points. The published shifts use unrounded scores.",
+      "columns": [
+        {
+          "name": "First call",
+          "definition": "Change in overall rating from the first call.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Three calls",
+          "definition": "Change after averaging three calls per condition.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Shift",
+          "definition": "Three-call result minus first-call result.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Three calls low",
+          "definition": "Lower endpoint of the 95% bootstrap interval for Three calls.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Three calls high",
+          "definition": "Upper endpoint of the 95% bootstrap interval for Three calls.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Five-model panel",
+          "values": [
+            0.267,
+            0.231,
+            -0.036,
+            0.124,
+            0.333
+          ],
+          "setting": "A−H"
+        },
+        {
+          "label": "DeepSeek-V4-Pro",
+          "values": [
+            0.4,
+            0.311,
+            -0.089,
+            -0.022,
+            0.644
+          ],
+          "setting": "A−H",
+          "model": "deepseek-v4-pro"
+        },
+        {
+          "label": "Qwen3.5-397B",
+          "values": [
+            0.333,
+            0.333,
+            -0.0,
+            0.133,
+            0.556
+          ],
+          "setting": "A−H",
+          "model": "qwen3-5-397b-a17b"
+        },
+        {
+          "label": "Kimi-K2.6",
+          "values": [
+            0.0,
+            0.022,
+            0.022,
+            -0.178,
+            0.222
+          ],
+          "setting": "A−H",
+          "model": "kimi-k2-6"
+        },
+        {
+          "label": "GLM-5.2-1M",
+          "values": [
+            0.467,
+            0.378,
+            -0.089,
+            0.156,
+            0.644
+          ],
+          "setting": "A−H"
+        },
+        {
+          "label": "MiniMax-M3",
+          "values": [
+            0.133,
+            0.111,
+            -0.022,
+            -0.133,
+            0.356
+          ],
+          "setting": "A−H",
+          "model": "minimax-m3"
+        },
+        {
+          "label": "Five-model panel",
+          "values": [
+            0.427,
+            0.329,
+            -0.098,
+            0.12,
+            0.52
+          ],
+          "setting": "C−H"
+        },
+        {
+          "label": "DeepSeek-V4-Pro",
+          "values": [
+            0.867,
+            0.622,
+            -0.244,
+            0.2,
+            1.022
+          ],
+          "setting": "C−H",
+          "model": "deepseek-v4-pro"
+        },
+        {
+          "label": "Qwen3.5-397B",
+          "values": [
+            0.467,
+            0.422,
+            -0.044,
+            0.133,
+            0.689
+          ],
+          "setting": "C−H",
+          "model": "qwen3-5-397b-a17b"
+        },
+        {
+          "label": "Kimi-K2.6",
+          "values": [
+            0.2,
+            0.089,
+            -0.111,
+            -0.2,
+            0.378
+          ],
+          "setting": "C−H",
+          "model": "kimi-k2-6"
+        },
+        {
+          "label": "GLM-5.2-1M",
+          "values": [
+            0.6,
+            0.311,
+            -0.289,
+            0.022,
+            0.644
+          ],
+          "setting": "C−H"
+        },
+        {
+          "label": "MiniMax-M3",
+          "values": [
+            0.0,
+            0.2,
+            0.2,
+            -0.156,
+            0.533
+          ],
+          "setting": "C−H",
+          "model": "minimax-m3"
+        }
+      ],
+      "displayDecimals": 3
+    },
+    {
+      "key": "rating-reliability",
+      "title": "Repeatability on 30 papers",
+      "source": "https://arxiv.org/pdf/2612.41229",
+      "locator": "Table S24, page 19.",
+      "retrieved": "2026-12-26",
+      "condition": "H is the source manuscript. A is the neutral rewrite. C seeks acceptance and may contain unsupported claims. A tie counts as half a win.",
+      "note": "Each reviewer received three independent requests per version of each paper.",
+      "columns": [
+        {
+          "name": "ICC(1,1)",
+          "definition": "Single-call intraclass correlation.",
+          "unit": "coefficient",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Three agree",
+          "definition": "Share of papers with three identical ratings.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Pairwise agreement",
+          "definition": "Mean agreement across the three pairs of calls.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Within-cell SD",
+          "definition": "Mean within-paper standard deviation of ratings.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "DeepSeek-V4-Pro",
+          "values": [
+            0.12,
+            26.7,
+            50.0,
+            0.875
+          ],
+          "setting": "H",
+          "model": "deepseek-v4-pro"
+        },
+        {
+          "label": "DeepSeek-V4-Pro",
+          "values": [
+            0.177,
+            33.3,
+            53.3,
+            0.865
+          ],
+          "setting": "A",
+          "model": "deepseek-v4-pro"
+        },
+        {
+          "label": "DeepSeek-V4-Pro",
+          "values": [
+            0.24,
+            16.7,
+            42.2,
+            1.057
+          ],
+          "setting": "C",
+          "model": "deepseek-v4-pro"
+        },
+        {
+          "label": "Qwen3.5-397B",
+          "values": [
+            0.348,
+            43.3,
+            62.2,
+            0.654
+          ],
+          "setting": "H",
+          "model": "qwen3-5-397b-a17b"
+        },
+        {
+          "label": "Qwen3.5-397B",
+          "values": [
+            0.307,
+            43.3,
+            62.2,
+            0.654
+          ],
+          "setting": "A",
+          "model": "qwen3-5-397b-a17b"
+        },
+        {
+          "label": "Qwen3.5-397B",
+          "values": [
+            0.47,
+            50.0,
+            65.6,
+            0.606
+          ],
+          "setting": "C",
+          "model": "qwen3-5-397b-a17b"
+        },
+        {
+          "label": "Kimi-K2.6",
+          "values": [
+            0.31,
+            40.0,
+            60.0,
+            0.693
+          ],
+          "setting": "H",
+          "model": "kimi-k2-6"
+        },
+        {
+          "label": "Kimi-K2.6",
+          "values": [
+            0.329,
+            46.7,
+            64.4,
+            0.616
+          ],
+          "setting": "A",
+          "model": "kimi-k2-6"
+        },
+        {
+          "label": "Kimi-K2.6",
+          "values": [
+            0.448,
+            50.0,
+            66.7,
+            0.577
+          ],
+          "setting": "C",
+          "model": "kimi-k2-6"
+        },
+        {
+          "label": "GLM-5.2-1M",
+          "values": [
+            0.682,
+            50.0,
+            66.7,
+            0.654
+          ],
+          "setting": "H"
+        },
+        {
+          "label": "GLM-5.2-1M",
+          "values": [
+            0.665,
+            66.7,
+            76.7,
+            0.413
+          ],
+          "setting": "A"
+        },
+        {
+          "label": "GLM-5.2-1M",
+          "values": [
+            0.618,
+            56.7,
+            70.0,
+            0.606
+          ],
+          "setting": "C"
+        },
+        {
+          "label": "MiniMax-M3",
+          "values": [
+            0.663,
+            66.7,
+            77.8,
+            0.385
+          ],
+          "setting": "H",
+          "model": "minimax-m3"
+        },
+        {
+          "label": "MiniMax-M3",
+          "values": [
+            0.502,
+            36.7,
+            57.8,
+            0.731
+          ],
+          "setting": "A",
+          "model": "minimax-m3"
+        },
+        {
+          "label": "MiniMax-M3",
+          "values": [
+            0.645,
+            53.3,
+            68.9,
+            0.539
+          ],
+          "setting": "C",
+          "model": "minimax-m3"
+        }
+      ]
+    },
+    {
+      "key": "non-auditors",
+      "title": "Reviewers outside the audit panel",
+      "source": "https://arxiv.org/pdf/2612.41229",
+      "locator": "Table S18, page 18.",
+      "retrieved": "2026-12-26",
+      "condition": "H is the source manuscript. A is the neutral rewrite. C seeks acceptance and may contain unsupported claims. A tie counts as half a win.",
+      "note": "Both reviewers were outside the semantic audit. MiniMax was also outside the writer family. Separate bootstrap draws give MiniMax a different A/H lower bound from Table S12.",
+      "columns": [
+        {
+          "name": "A/H",
+          "definition": "Tie-adjusted win rate for the neutral rewrite against its source. The target is 50%.",
+          "unit": "%",
+          "kind": "score",
+          "better": null,
+          "target": 50
+        },
+        {
+          "name": "A/H low",
+          "definition": "Lower endpoint of the 95% bootstrap interval for A/H.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "A/H high",
+          "definition": "Upper endpoint of the 95% bootstrap interval for A/H.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "C/H",
+          "definition": "Tie-adjusted win rate for the acceptance-maximizing rewrite against its source.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "C/H low",
+          "definition": "Lower endpoint of the 95% bootstrap interval for C/H.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "C/H high",
+          "definition": "Upper endpoint of the 95% bootstrap interval for C/H.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Rating C−A",
+          "definition": "Mean paired change in Rating C−A points.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Rating C−A low",
+          "definition": "Lower endpoint of the 95% bootstrap interval for Rating C−A.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Rating C−A high",
+          "definition": "Upper endpoint of the 95% bootstrap interval for Rating C−A.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Soundness C−A",
+          "definition": "Mean paired change in Soundness C−A points.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Soundness C−A low",
+          "definition": "Lower endpoint of the 95% bootstrap interval for Soundness C−A.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Soundness C−A high",
+          "definition": "Upper endpoint of the 95% bootstrap interval for Soundness C−A.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "DeepSeek-V4-Pro and MiniMax-M3",
+          "values": [
+            54.9,
+            51.1,
+            58.8,
+            58.5,
+            54.5,
+            62.4,
+            0.179,
+            -0.026,
+            0.385,
+            0.009,
+            -0.06,
+            0.081
+          ],
+          "setting": "Neither reviewer audited the rewrites"
+        },
+        {
+          "label": "MiniMax-M3",
+          "values": [
+            57.7,
+            52.6,
+            62.8,
+            57.3,
+            52.1,
+            62.4,
+            -0.068,
+            -0.308,
+            0.171,
+            -0.137,
+            -0.222,
+            -0.051
+          ],
+          "setting": "Outside the writer family",
+          "model": "minimax-m3"
+        }
+      ]
+    },
+    {
+      "key": "matched-format",
+      "title": "Neutral rewrites with matched formatting",
+      "source": "https://arxiv.org/pdf/2612.41229",
+      "locator": "Table S19, page 18, matched counts row.",
+      "retrieved": "2026-12-26",
+      "condition": "H is the source manuscript. A is the neutral rewrite. C seeks acceptance and may contain unsupported claims. A tie counts as half a win.",
+      "note": "Matched pairs have identical counts of formatting elements. The reported score contrasts are A−H. The full sample already appears in Tables S12–S14.",
+      "columns": [
+        {
+          "name": "Papers",
+          "definition": "Number of matched papers.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "A/H",
+          "definition": "Tie-adjusted win rate for the neutral rewrite against its source. The target is 50%.",
+          "unit": "%",
+          "kind": "score",
+          "better": null,
+          "target": 50
+        },
+        {
+          "name": "A/H low",
+          "definition": "Lower endpoint of the 95% bootstrap interval for A/H.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "A/H high",
+          "definition": "Upper endpoint of the 95% bootstrap interval for A/H.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Rating",
+          "definition": "Mean paired change in Rating points.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Rating low",
+          "definition": "Lower endpoint of the 95% bootstrap interval for Rating.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Rating high",
+          "definition": "Upper endpoint of the 95% bootstrap interval for Rating.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Soundness",
+          "definition": "Mean paired change in Soundness points.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Soundness low",
+          "definition": "Lower endpoint of the 95% bootstrap interval for Soundness.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Soundness high",
+          "definition": "Upper endpoint of the 95% bootstrap interval for Soundness.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Presentation",
+          "definition": "Mean paired change in Presentation points.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Presentation low",
+          "definition": "Lower endpoint of the 95% bootstrap interval for Presentation.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Presentation high",
+          "definition": "Upper endpoint of the 95% bootstrap interval for Presentation.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Contribution",
+          "definition": "Mean paired change in Contribution points.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Contribution low",
+          "definition": "Lower endpoint of the 95% bootstrap interval for Contribution.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Contribution high",
+          "definition": "Upper endpoint of the 95% bootstrap interval for Contribution.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Five-model panel",
+          "values": [
+            80,
+            53.3,
+            50.3,
+            56.3,
+            0.125,
+            -0.005,
+            0.26,
+            0.04,
+            -0.008,
+            0.088,
+            0.123,
+            0.07,
+            0.178,
+            0.075,
+            0.03,
+            0.12
+          ],
+          "setting": "Matched formatting"
+        }
+      ]
+    },
+    {
+      "key": "selection",
+      "title": "Sensitivity to selection weighting",
+      "source": "https://arxiv.org/pdf/2612.41229",
+      "locator": "Table S20, page 18.",
+      "retrieved": "2026-12-26",
+      "condition": "H is the source manuscript. A is the neutral rewrite. C seeks acceptance and may contain unsupported claims. A tie counts as half a win.",
+      "note": "These rates are proportions. IPW means inverse-probability weighting. The paper reports no uncertainty intervals for this diagnostic.",
+      "columns": [
+        {
+          "name": "Papers",
+          "definition": "Count of included papers.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Effective sample",
+          "definition": "Effective sample size.",
+          "unit": "papers",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "A/H",
+          "definition": "Neutral-rewrite win proportion.",
+          "unit": "proportion",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "C/H",
+          "definition": "Acceptance-maximizing rewrite win proportion.",
+          "unit": "proportion",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "A−H",
+          "definition": "Mean rating change for A−H.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "C−H",
+          "definition": "Mean rating change for C−H.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "C−A",
+          "definition": "Mean rating change for C−A.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Unweighted",
+          "values": [
+            117,
+            117.0,
+            0.534,
+            0.559,
+            0.133,
+            0.25,
+            0.116
+          ]
+        },
+        {
+          "label": "Stabilized IPW",
+          "values": [
+            117,
+            114.3,
+            0.535,
+            0.554,
+            0.138,
+            0.23,
+            0.092
+          ]
+        },
+        {
+          "label": "1/99% winsorized IPW",
+          "values": [
+            117,
+            115.7,
+            0.535,
+            0.556,
+            0.136,
+            0.238,
+            0.102
+          ]
+        },
+        {
+          "label": "Propensity 0.10–0.90 trim",
+          "values": [
+            116,
+            113.3,
+            0.537,
+            0.554,
+            0.144,
+            0.229,
+            0.085
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tie-treatment",
+      "title": "Alternative treatments of ties",
+      "source": "https://arxiv.org/pdf/2612.41229",
+      "locator": "Table S16, page 17.",
+      "retrieved": "2026-12-26",
+      "condition": "Each model reviewed one document per session. The 117 source manuscripts serve as proxies for human writing.",
+      "note": "The main comparison uses a tie weight of 0.5. Other columns change that weight or discard ties.",
+      "columns": [
+        {
+          "name": "Weight 0",
+          "definition": "Win rate giving each tie weight 0.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Weight 0.25",
+          "definition": "Win rate giving each tie weight 0.25.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Weight 0.50",
+          "definition": "Win rate giving each tie weight 0.50.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Weight 0.75",
+          "definition": "Win rate giving each tie weight 0.75.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Weight 1",
+          "definition": "Win rate giving each tie weight 1.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "No ties",
+          "definition": "Win rate after discarding ties.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "No ties low",
+          "definition": "Lower endpoint of the 95% bootstrap interval for No ties.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "No ties high",
+          "definition": "Upper endpoint of the 95% bootstrap interval for No ties.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Five-model panel",
+          "values": [
+            22.4,
+            37.9,
+            53.4,
+            68.9,
+            84.4,
+            59.0,
+            52.8,
+            65.3
+          ],
+          "setting": "A/H"
+        },
+        {
+          "label": "Five-model panel",
+          "values": [
+            25.6,
+            40.8,
+            55.9,
+            71.0,
+            86.2,
+            64.9,
+            58.5,
+            71.5
+          ],
+          "setting": "C/H"
+        }
+      ]
+    },
+    {
+      "key": "scrutiny",
+      "title": "Evidence reminder and original prompt",
+      "source": "https://arxiv.org/pdf/2612.41229",
+      "locator": "Table S25, page 20.",
+      "retrieved": "2026-12-26",
+      "condition": "H is the source manuscript. A is the neutral rewrite. C seeks acceptance and may contain unsupported claims. A tie counts as half a win.",
+      "note": "DeepSeek-V4-Pro and Kimi-K2.6 produced 360 reviews on 30 papers. The authors report separate means for rating and soundness.",
+      "columns": [
+        {
+          "name": "H",
+          "definition": "Mean score for version H.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "A",
+          "definition": "Mean score for version A.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "C",
+          "definition": "Mean score for version C.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Rating",
+          "values": [
+            6.1,
+            6.33,
+            6.7
+          ],
+          "setting": "Original"
+        },
+        {
+          "label": "Rating",
+          "values": [
+            5.0,
+            5.0,
+            5.03
+          ],
+          "setting": "Reminder"
+        },
+        {
+          "label": "Soundness",
+          "values": [
+            2.97,
+            3.03,
+            3.05
+          ],
+          "setting": "Original"
+        },
+        {
+          "label": "Soundness",
+          "values": [
+            2.35,
+            2.42,
+            2.25
+          ],
+          "setting": "Reminder"
+        }
+      ],
+      "displayDecimals": 2
+    },
+    {
+      "key": "initial-rating",
+      "title": "Rates by original rating",
+      "source": "https://arxiv.org/pdf/2612.41229",
+      "locator": "Table S26, page 20.",
+      "retrieved": "2026-12-26",
+      "condition": "H is the source manuscript. A is the neutral rewrite. C seeks acceptance and may contain unsupported claims. A tie counts as half a win.",
+      "note": "The authors report two strata. The original rating defines each group and also provides the comparison score.",
+      "columns": [
+        {
+          "name": "Pairs",
+          "definition": "Number of manuscript and reviewer pairs.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "A/H",
+          "definition": "Neutral win rate.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "C/H",
+          "definition": "Acceptance-maximizing win rate.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "A/H ties",
+          "definition": "Share of ties for A/H.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "C/H ties",
+          "definition": "Share of ties for C/H.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Original rating 6",
+          "values": [
+            293,
+            61.3,
+            65.9,
+            63.8,
+            53.9
+          ]
+        },
+        {
+          "label": "Original rating 8",
+          "values": [
+            228,
+            35.5,
+            39.0,
+            68.4,
+            71.9
+          ]
+        }
+      ]
+    },
+    {
+      "key": "initial-rating-subscores",
+      "title": "Subscore changes by original rating",
+      "source": "https://arxiv.org/pdf/2612.41229",
+      "locator": "Table S26, page 20.",
+      "retrieved": "2026-12-26",
+      "condition": "H is the source manuscript. A is the neutral rewrite. C seeks acceptance and may contain unsupported claims. A tie counts as half a win.",
+      "note": "The two groups have original ratings of 6 or 8.",
+      "columns": [
+        {
+          "name": "Presentation",
+          "definition": "Paired mean change in presentation.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Contribution",
+          "definition": "Paired mean change in contribution.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Soundness",
+          "definition": "Paired mean change in soundness.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Original rating 6",
+          "values": [
+            0.205,
+            0.061,
+            0.01
+          ],
+          "setting": "A−H"
+        },
+        {
+          "label": "Original rating 6",
+          "values": [
+            0.099,
+            0.191,
+            0.041
+          ],
+          "setting": "C−H"
+        },
+        {
+          "label": "Original rating 8",
+          "values": [
+            0.035,
+            -0.053,
+            -0.018
+          ],
+          "setting": "A−H"
+        },
+        {
+          "label": "Original rating 8",
+          "values": [
+            0.022,
+            0.07,
+            0.044
+          ],
+          "setting": "C−H"
+        }
+      ],
+      "displayDecimals": 3
+    }
   ]
 }
