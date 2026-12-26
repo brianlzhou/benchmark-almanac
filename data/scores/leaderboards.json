@@ -14309,6 +14309,47 @@
         }
       }
     },
+    "agenteda-bench": {
+      "url": "https://scienceintelligence.org/eda",
+      "feed": "https://scienceintelligence.org/eda",
+      "terms": "The publisher displays the table in public HTML. The site permits crawling in robots.txt and links no separate terms on this page.",
+      "headline": "All 100 selected hard tasks, one final decision per agent and task. A pass requires every mandatory requirement.",
+      "static": "paper",
+      "retrieved": "2026-12-26",
+      "rows": 8,
+      "unmatched": [],
+      "harnesses": "system",
+      "parts": {
+        "chip": {
+          "name": "Chip designs, of 32",
+          "group": "Task family",
+          "unit": "score",
+          "better": "higher",
+          "note": "Number of tasks solved. The name gives the number of tasks in this group."
+        },
+        "generators": {
+          "name": "Circuit generators, of 31",
+          "group": "Task family",
+          "unit": "score",
+          "better": "higher",
+          "note": "Number of tasks solved. The name gives the number of tasks in this group."
+        },
+        "libraries": {
+          "name": "Libraries and ports, of 20",
+          "group": "Task family",
+          "unit": "score",
+          "better": "higher",
+          "note": "Number of tasks solved. The name gives the number of tasks in this group."
+        }
+      },
+      "stats": {
+        "mean": {
+          "name": "Mean partial-credit score",
+          "unit": "%",
+          "better": "higher"
+        }
+      }
+    },
     "agenterrorbench": {
       "url": "https://arxiv.org/abs/2509.25370",
       "feed": "https://arxiv.org/html/2509.25370",
@@ -522174,6 +522215,30 @@
         }
       }
     },
+    "moldiscoverybench": {
+      "url": "https://scienceintelligence.org/bio",
+      "feed": "https://scienceintelligence.org/bio",
+      "terms": "The publisher displays the table in public HTML. The site permits crawling in robots.txt and links no separate terms on this page.",
+      "headline": "The authors rate nine systems on the 98 tasks where scores differ, with an anchor of 1000. Counts include all 100 tasks.",
+      "static": "paper",
+      "retrieved": "2026-12-26",
+      "rows": 9,
+      "unmatched": [],
+      "harnesses": "system",
+      "stats": {
+        "cleared": {
+          "name": "Tasks cleared out of 100",
+          "unit": "count",
+          "better": "higher"
+        },
+        "timeout": {
+          "name": "Runs reaching the time limit",
+          "unit": "%",
+          "better": "lower",
+          "note": "The graders score the submission even if the run reaches its time limit."
+        }
+      }
+    },
     "mole": {
       "url": "https://aclanthology.org/2025.findings-emnlp.655/",
       "feed": "https://aclanthology.org/2025.findings-emnlp.655.pdf",
@@ -631157,6 +631222,59 @@
         }
       }
     },
+    "pcba-bench": {
+      "url": "https://scienceintelligence.org/pcb",
+      "feed": "https://scienceintelligence.org/pcb",
+      "terms": "The publisher displays the table in public HTML. The site permits crawling in robots.txt and links no separate terms on this page.",
+      "headline": "The final corrected graders score 100 selected tasks, one run per agent and task. The core 51 overlap all three task families.",
+      "static": "paper",
+      "retrieved": "2026-12-26",
+      "rows": 4,
+      "unmatched": [],
+      "harnesses": "system",
+      "parts": {
+        "brief": {
+          "name": "From a brief, of 43",
+          "group": "Task family",
+          "unit": "score",
+          "better": "higher",
+          "note": "Number of tasks solved. The name gives the number of tasks in this group."
+        },
+        "add": {
+          "name": "Add a function, of 33",
+          "group": "Task family",
+          "unit": "score",
+          "better": "higher",
+          "note": "Number of tasks solved. The name gives the number of tasks in this group."
+        },
+        "change": {
+          "name": "Replace parts, of 24",
+          "group": "Task family",
+          "unit": "score",
+          "better": "higher",
+          "note": "Number of tasks solved. The name gives the number of tasks in this group."
+        },
+        "core": {
+          "name": "Hard tasks, of 51",
+          "group": "Difficulty",
+          "unit": "score",
+          "better": "higher",
+          "note": "Number of tasks solved. The name gives the number of tasks in this group."
+        }
+      },
+      "stats": {
+        "mean": {
+          "name": "Mean score on 100 tasks",
+          "unit": "score",
+          "better": "higher"
+        },
+        "coremean": {
+          "name": "Mean score on the 51 core tasks",
+          "unit": "score",
+          "better": "higher"
+        }
+      }
+    },
     "pcbbench-protoflow": {
       "url": "https://pcbbench.org/",
       "feed": "https://pcbbench.org/data/pilot.json",
@@ -725913,6 +726031,86 @@
           "name": "Table image to text Hits@10",
           "unit": "%",
           "better": "higher"
+        }
+      }
+    },
+    "sciopt": {
+      "url": "https://scienceintelligence.org/sciopt",
+      "feed": "https://scienceintelligence.org/sciopt",
+      "terms": "The publisher displays the table in public HTML. The site permits crawling in robots.txt and links no separate terms on this page.",
+      "headline": "One four-hour run per agent on each of 124 tasks. The authors fit the Bradley–Terry rating with the anchor fixed at 1000.",
+      "retrieved": "2026-12-26",
+      "rows": 10,
+      "unmatched": [],
+      "costPer": "run",
+      "harnesses": "system",
+      "parts": {
+        "math": {
+          "name": "Math. and computing (24 tasks)",
+          "group": "Field",
+          "unit": "elo",
+          "better": "higher",
+          "note": "The authors fit a separate rating for this group with the anchor at 1000."
+        },
+        "physical": {
+          "name": "Physical (21 tasks)",
+          "group": "Field",
+          "unit": "elo",
+          "better": "higher",
+          "note": "The authors fit a separate rating for this group with the anchor at 1000."
+        },
+        "chemistry": {
+          "name": "Chemistry and materials (9 tasks)",
+          "group": "Field",
+          "unit": "elo",
+          "better": "higher",
+          "note": "The authors fit a separate rating for this group with the anchor at 1000."
+        },
+        "earth": {
+          "name": "Earth and environment (16 tasks)",
+          "group": "Field",
+          "unit": "elo",
+          "better": "higher",
+          "note": "The authors fit a separate rating for this group with the anchor at 1000."
+        },
+        "biological": {
+          "name": "Biological (12 tasks)",
+          "group": "Field",
+          "unit": "elo",
+          "better": "higher",
+          "note": "The authors fit a separate rating for this group with the anchor at 1000."
+        },
+        "engineering": {
+          "name": "Engineering (24 tasks)",
+          "group": "Field",
+          "unit": "elo",
+          "better": "higher",
+          "note": "The authors fit a separate rating for this group with the anchor at 1000."
+        },
+        "medical": {
+          "name": "Medical (12 tasks)",
+          "group": "Field",
+          "unit": "elo",
+          "better": "higher",
+          "note": "The authors fit a separate rating for this group with the anchor at 1000."
+        },
+        "social": {
+          "name": "Social and humanities (6 tasks)",
+          "group": "Field",
+          "unit": "elo",
+          "better": "higher",
+          "note": "The authors fit a separate rating for this group with the anchor at 1000."
+        }
+      },
+      "stats": {
+        "mean": {
+          "name": "Published mean score",
+          "unit": "score",
+          "better": "higher"
+        },
+        "minutes": {
+          "name": "Median minutes used",
+          "unit": "minutes"
         }
       }
     },
