@@ -1,4 +1,1275 @@
 {
+  "dansk": [
+    {
+      "key": "euroeval-20260618-test",
+      "title": "Danish named entity recognition, 18 June 2026",
+      "source": "https://huggingface.co/buckets/EuroEval/results/resolve/danish-foundation-models_Meta-Llama-3.1-8B-laerebogen/dansk__test__fewshot.json",
+      "locator": "EuroEval evaluation 1781766555, dansk test, few-shot. The Almanac recorded the earlier CSV in data/scores/rows/d.json at 8bdbdf53, line 9867.",
+      "retrieved": "2026-12-26",
+      "condition": "The first micro F1 excludes miscellaneous entities (MISC). The second covers every entity type. Both use the few-shot test split.",
+      "note": "The interval and example count come from the earlier CSV. The archive reports a different interval. The model release date is unknown.",
+      "columns": [
+        {
+          "name": "Micro F1 without MISC",
+          "definition": "Micro F1 after excluding the miscellaneous entity class.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Micro F1",
+          "definition": "Micro F1 across all entity classes.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Lower bound",
+          "definition": "Lower end of the historical CSV interval for micro F1 without MISC.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Upper bound",
+          "definition": "Upper end of the historical CSV interval for micro F1 without MISC.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Scored",
+          "definition": "Number of examples evaluated across all iterations, including repeated examples.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Parameters",
+          "definition": "Parameter count in billions at the precision of the historical export.",
+          "unit": "billion",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "danish-foundation-models/Meta-Llama-3.1-8B-laerebogen",
+          "setting": "Few-shot test · EuroEval 16.10.1.dev0 in the archive · open weights",
+          "values": [
+            48.91,
+            37.71,
+            42.36,
+            55.46,
+            10240,
+            8.03
+          ]
+        }
+      ]
+    }
+  ],
+  "arena-image-to-webdev": [
+    {
+      "key": "webdev-20261130-flash-20260910",
+      "title": "Image to WebDev, 30 November 2026",
+      "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/05c3ac2c66f3a2cfba56b99dcec7895f549cbca7/webdev/full-00000-of-00001.parquet",
+      "locator": "Arena webdev full split, image_to_webdev. The September snapshot appears in the 950th row. The model name ends in 20260910 (Max).",
+      "retrieved": "2026-12-26",
+      "condition": "Arena published the September snapshot and October snapshot separately. The September snapshot received 716 votes.",
+      "note": "The catalog release date and the snapshot date differ. Both November ratings round to 1609.84, but their voting records differ.",
+      "columns": [
+        {
+          "name": "Rating",
+          "definition": "Arena rating for the September snapshot on the publication date.",
+          "unit": "Elo",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Lower bound",
+          "definition": "Lower endpoint of the published rating interval.",
+          "unit": "Elo",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Upper bound",
+          "definition": "Upper endpoint of the published rating interval.",
+          "unit": "Elo",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Votes",
+          "definition": "Votes attached to the September snapshot in this category.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Variance",
+          "definition": "Published rating variance for this snapshot.",
+          "unit": "Elo²",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "DeepSeek-V4.1-Flash-20260910 (Max)",
+          "setting": "Max · snapshot 2026-09-10 · MIT · model released 2026-09-09",
+          "model": "deepseek-v4-1-flash",
+          "values": [
+            1609.84,
+            1587.1,
+            1632.6,
+            716,
+            134.81
+          ]
+        }
+      ]
+    }
+  ],
+  "bug-hunt-bench": [
+    {
+      "key": "mistral-20261220-claude-code",
+      "title": "Mistral 5 Flash with Claude Code 2.1.321, 20 December 2026",
+      "source": "https://raw.githubusercontent.com/phuryn/bug-hunt-bench/299b61934d3f20452418bc7a184327a25426af4e/data/benchmark.json",
+      "locator": "Bug Hunt Bench, data/benchmark.json at 299b6193. The zero-based runs indices are 60, 70 and 80. The harness versions come from results/runs.csv.",
+      "retrieved": "2026-12-26",
+      "condition": "Each row gives the published mean for one effort level through the Mistral API. The trials used Claude Code 2.1.321.",
+      "note": "The publisher later moved these open-weight model results to a harness comparison. The December 26 board uses Vibe CLI 3.2.9.",
+      "columns": [
+        {
+          "name": "Fixed of 105",
+          "definition": "Mean number of planted bugs fully fixed across both repositories.",
+          "unit": "bugs",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Extension fixes",
+          "definition": "Planted bugs fixed in the VS Code extension out of 45.",
+          "unit": "bugs",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "LMS fixes",
+          "definition": "Planted bugs fixed in the React and Supabase learning management system out of 60.",
+          "unit": "bugs",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Partial fixes",
+          "definition": "Planted bugs addressed without a complete fix.",
+          "unit": "bugs",
+          "kind": "stat",
+          "better": "higher"
+        },
+        {
+          "name": "Claimed only",
+          "definition": "Planted bugs claimed in the report without a corresponding fix.",
+          "unit": "bugs",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "Extra fixes",
+          "definition": "Other genuine defects fixed outside the planted set.",
+          "unit": "bugs",
+          "kind": "stat",
+          "better": "higher"
+        },
+        {
+          "name": "Active time",
+          "definition": "Active runtime for both repositories per run.",
+          "unit": "minutes",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "Turns",
+          "definition": "Agent turns across both repositories per run.",
+          "unit": "count",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "Cost per run",
+          "definition": "List-price equivalent in US dollars for both repositories per run.",
+          "unit": "USD",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "Runs",
+          "definition": "Independent runs in the published result.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Mistral 5 Flash",
+          "setting": "Claude Code 2.1.321 · high, Mistral API · run 2026-12-20 · model released 2026-12-17",
+          "model": "mistral-5-flash",
+          "harnessId": "claude-code",
+          "values": [
+            40.8,
+            17.6,
+            23.2,
+            4,
+            0.4,
+            59.8,
+            32.7,
+            699,
+            3.64,
+            5
+          ]
+        },
+        {
+          "label": "Mistral 5 Flash",
+          "setting": "Claude Code 2.1.321 · low, Mistral API · run 2026-12-20 · model released 2026-12-17",
+          "model": "mistral-5-flash",
+          "harnessId": "claude-code",
+          "values": [
+            38.4,
+            17,
+            21.4,
+            5.2,
+            0.2,
+            61.8,
+            27.9,
+            632,
+            2.79,
+            5
+          ]
+        },
+        {
+          "label": "Mistral 5 Flash",
+          "setting": "Claude Code 2.1.321 · max, Mistral API · run 2026-12-20 · model released 2026-12-17",
+          "model": "mistral-5-flash",
+          "harnessId": "claude-code",
+          "values": [
+            42.6,
+            19.2,
+            23.4,
+            3.2,
+            0.2,
+            73.2,
+            48.1,
+            789,
+            4.06,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "key": "mistral-20261221-mistral-vibe",
+      "title": "Mistral 5 Nano with Mistral Vibe 3.2.7, 21 December 2026",
+      "source": "https://raw.githubusercontent.com/phuryn/bug-hunt-bench/299b61934d3f20452418bc7a184327a25426af4e/data/benchmark.json",
+      "locator": "Bug Hunt Bench, data/benchmark.json at 299b6193. The zero-based runs indices are 73, 109 and 156. The harness versions come from results/runs.csv.",
+      "retrieved": "2026-12-26",
+      "condition": "Each row gives the published mean for one effort level through the Mistral API. The trials used Mistral Vibe 3.2.7.",
+      "note": "The publisher later moved these open-weight model results to a harness comparison. The December 26 board uses Vibe CLI 3.2.9.",
+      "columns": [
+        {
+          "name": "Fixed of 105",
+          "definition": "Mean number of planted bugs fully fixed across both repositories.",
+          "unit": "bugs",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Extension fixes",
+          "definition": "Planted bugs fixed in the VS Code extension out of 45.",
+          "unit": "bugs",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "LMS fixes",
+          "definition": "Planted bugs fixed in the React and Supabase learning management system out of 60.",
+          "unit": "bugs",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Partial fixes",
+          "definition": "Planted bugs addressed without a complete fix.",
+          "unit": "bugs",
+          "kind": "stat",
+          "better": "higher"
+        },
+        {
+          "name": "Claimed only",
+          "definition": "Planted bugs claimed in the report without a corresponding fix.",
+          "unit": "bugs",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "Extra fixes",
+          "definition": "Other genuine defects fixed outside the planted set.",
+          "unit": "bugs",
+          "kind": "stat",
+          "better": "higher"
+        },
+        {
+          "name": "Active time",
+          "definition": "Active runtime for both repositories per run.",
+          "unit": "minutes",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "Turns",
+          "definition": "Agent turns across both repositories per run.",
+          "unit": "count",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "Cost per run",
+          "definition": "List-price equivalent in US dollars for both repositories per run.",
+          "unit": "USD",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "Runs",
+          "definition": "Independent runs in the published result.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Mistral 5 Nano",
+          "setting": "Mistral Vibe 3.2.7 · high, Mistral API · run 2026-12-21 · model released 2026-12-17",
+          "model": "mistral-5-nano",
+          "harnessId": "mistral-vibe",
+          "values": [
+            32.3,
+            16.3,
+            16,
+            1.7,
+            0.3,
+            44.3,
+            37.2,
+            454,
+            2.21,
+            3
+          ]
+        },
+        {
+          "label": "Mistral 5 Nano",
+          "setting": "Mistral Vibe 3.2.7 · low, Mistral API · run 2026-12-21 · model released 2026-12-17",
+          "model": "mistral-5-nano",
+          "harnessId": "mistral-vibe",
+          "values": [
+            25.7,
+            7,
+            18.7,
+            1,
+            2,
+            44,
+            24.6,
+            351,
+            1.34,
+            3
+          ]
+        },
+        {
+          "label": "Mistral 5 Nano",
+          "setting": "Mistral Vibe 3.2.7 · max, Mistral API · run 2026-12-21 · model released 2026-12-17",
+          "model": "mistral-5-nano",
+          "harnessId": "mistral-vibe",
+          "values": [
+            39.7,
+            15,
+            24.7,
+            2.3,
+            0,
+            42,
+            85.6,
+            1067,
+            6.82,
+            3
+          ]
+        }
+      ]
+    }
+  ],
+  "cornetto-network-repair": [
+    {
+      "key": "cornetto-v1-table-2",
+      "title": "Network repair, 24 April 2026",
+      "source": "https://arxiv.org/html/2604.22513v1#S5.T2",
+      "locator": "Cornetto, version 1, Table 2. These four rows include an explicit High or R. suffix.",
+      "retrieved": "2026-12-26",
+      "condition": "Version 1 reports the original model settings and US dollar costs per task. The authors revised the table on 20 December 2026.",
+      "note": "The Grok success rate is 0.03 as printed. The evaluation dates are unknown. The title date identifies the paper version.",
+      "columns": [
+        {
+          "name": "Fix score",
+          "definition": "Share of disrupted routing specifications restored after accounting for regressions.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Localization",
+          "definition": "Published localization result for the faulty configuration.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Diagnosis",
+          "definition": "Published diagnosis result for the misconfiguration.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Regression",
+          "definition": "Rate of newly broken specifications in the original evaluation.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Success rate",
+          "definition": "Share of tasks with a fully successful repair as printed in Table 2.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Cost per task",
+          "definition": "US dollar cost per network repair task reported in the first version.",
+          "unit": "USD",
+          "kind": "stat",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-5.2 (High)",
+          "setting": "high · version 1 · model released 2025-12-11",
+          "model": "gpt-5-2",
+          "values": [
+            57.8,
+            76.5,
+            76.8,
+            8.6,
+            25.5,
+            0.16
+          ]
+        },
+        {
+          "label": "GPT-5.1 (High)",
+          "setting": "high · version 1 · model released 2025-11-13",
+          "model": "gpt-5-1",
+          "values": [
+            45.4,
+            60.7,
+            65.6,
+            5.3,
+            22.9,
+            0.11
+          ]
+        },
+        {
+          "label": "GPT-5 mini (High)",
+          "setting": "high · version 1 · model released 2025-08-07",
+          "model": "gpt-5-mini",
+          "values": [
+            33.9,
+            57.5,
+            58.3,
+            12.8,
+            16.9,
+            0.02
+          ]
+        },
+        {
+          "label": "Grok 4.1 Fast (R.)",
+          "setting": "reasoning · version 1 · model released 2025-11-19",
+          "model": "grok-4-1-fast",
+          "values": [
+            4.5,
+            17.1,
+            45.2,
+            4.9,
+            0.03,
+            0.01
+          ]
+        }
+      ]
+    }
+  ],
+  "crest-arcade-ravelin": [
+    {
+      "key": "ravelin-20261201-provisional",
+      "title": "Ravelin provisional results, 1 December 2026",
+      "source": "https://glimmerindex.com/api/bench/ravelin",
+      "locator": "Glimmer Index, set v1, game revision 23c8ab1. The game_list entries have k = 0. The Almanac recorded the three-game results in data/scores/rows/c.json at 8bdbdf53, lines 11111 and 11114.",
+      "retrieved": "2026-12-26",
+      "condition": "Each model played one game per tier at medium effort. These are the provisional results before the second game in each tier on 25 December.",
+      "note": "The current feed includes the first three games in each six-game result. The earlier export supplies the provisional intervals and usage. Costs use API list prices.",
+      "columns": [
+        {
+          "name": "Provisional score",
+          "definition": "Mean battle points multiplied by 100. Winning every battle at par gives 100.",
+          "unit": "points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Lower bound",
+          "definition": "Lower endpoint of the provisional 95% score interval.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Upper bound",
+          "definition": "Upper endpoint of the provisional 95% score interval.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Completed games",
+          "definition": "Scored games, one for each of the three tiers.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Aborted games",
+          "definition": "Aborted games reported separately by the publisher. The score excludes them.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Daily siege",
+          "definition": "Score on the first daily siege.",
+          "unit": "points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Campaign",
+          "definition": "Score on the first campaign battle.",
+          "unit": "points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Iron",
+          "definition": "Score on the first Iron battle.",
+          "unit": "points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Wins",
+          "definition": "Battles won.",
+          "unit": "count",
+          "kind": "stat",
+          "better": "higher"
+        },
+        {
+          "name": "Win rate",
+          "definition": "Share of scored battles won.",
+          "unit": "ratio",
+          "kind": "stat",
+          "better": "higher"
+        },
+        {
+          "name": "Beat par",
+          "definition": "Battles completed with a better score than par.",
+          "unit": "count",
+          "kind": "stat",
+          "better": "higher"
+        },
+        {
+          "name": "Points per game",
+          "definition": "Mean battle points before scaling by 100.",
+          "unit": "points",
+          "kind": "stat",
+          "better": "higher"
+        },
+        {
+          "name": "Relative to par",
+          "definition": "The published comparison of the model’s battle scores with par.",
+          "unit": "ratio",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Lives lost per game",
+          "definition": "Mean number of lives lost per scored battle.",
+          "unit": "count",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "Turns",
+          "definition": "Decision turns across the scored battles.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Orders",
+          "definition": "Orders submitted during the scored battles.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Refused orders",
+          "definition": "Orders the game refused.",
+          "unit": "count",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "Refusal rate",
+          "definition": "Share of orders the game refused.",
+          "unit": "ratio",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "Unreadable replies",
+          "definition": "Replies that the game could not read.",
+          "unit": "count",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "Towers per game",
+          "definition": "Mean tower count per battle.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Early gold per game",
+          "definition": "Mean early gold reported per battle.",
+          "unit": "gold",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Retries",
+          "definition": "Repeated requests for a decision.",
+          "unit": "count",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "Retry rate",
+          "definition": "Published fraction of decisions requiring a retry.",
+          "unit": "ratio",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "Truncated rate",
+          "definition": "Published fraction of truncated replies.",
+          "unit": "ratio",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "Requests",
+          "definition": "Number of model requests in the scored games.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Cost per game",
+          "definition": "API-equivalent cost per scored game in US dollars.",
+          "unit": "USD",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "Total cost",
+          "definition": "API-equivalent cost for the three scored games in US dollars.",
+          "unit": "USD",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "Cost per turn",
+          "definition": "API-equivalent cost per turn in US dollars.",
+          "unit": "USD",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "Input tokens per turn",
+          "definition": "Mean number of input tokens per turn.",
+          "unit": "tokens",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "Output tokens per turn",
+          "definition": "Mean number of output tokens per turn.",
+          "unit": "tokens",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "Reasoning tokens per turn",
+          "definition": "Mean number of reasoning tokens per turn.",
+          "unit": "tokens",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "Seconds per turn",
+          "definition": "Mean wait for responses per turn.",
+          "unit": "seconds",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "Seconds per game",
+          "definition": "Mean wait for responses per scored battle.",
+          "unit": "seconds",
+          "kind": "stat",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Fable 5.1",
+          "setting": "medium, Provisional · set v1 · first game per tier · 2026-12-01 · model released 2026-09-01",
+          "model": "claude-fable-5-1",
+          "values": [
+            77,
+            7,
+            147,
+            3,
+            81,
+            111.6,
+            113.9,
+            5.6,
+            2,
+            0.6667,
+            2,
+            0.7701,
+            0.887,
+            4.33,
+            33,
+            70,
+            0,
+            0,
+            0,
+            6.3,
+            21,
+            0,
+            0,
+            0,
+            33,
+            0.8162,
+            2.4485,
+            0.0742,
+            5106,
+            697,
+            665,
+            16.3,
+            178.9
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "medium, Provisional · set v1 · first game per tier · 2026-12-01 · model released 2026-09-22",
+          "model": "claude-opus-5-5",
+          "values": [
+            80,
+            7,
+            153,
+            3,
+            71,
+            117.9,
+            116.7,
+            5.6,
+            2,
+            0.6667,
+            2,
+            0.8004,
+            0.853,
+            5,
+            31,
+            73,
+            0,
+            0,
+            0,
+            6.7,
+            34,
+            0,
+            0,
+            0,
+            31,
+            0.2965,
+            0.8894,
+            0.02869,
+            5052,
+            651,
+            509,
+            7.9,
+            81.2
+          ]
+        }
+      ]
+    }
+  ],
+  "crest-arcade-starjar": [
+    {
+      "key": "starjar-20261201-provisional",
+      "title": "Starjar provisional results, 1 December 2026",
+      "source": "https://glimmerindex.com/api/bench/starjar",
+      "locator": "Glimmer Index, set v1, game revision b2ac8ec. The game_list entries have k = 0. The Almanac recorded the three-game results in data/scores/rows/c.json at 8bdbdf53, lines 11137 and 11140.",
+      "retrieved": "2026-12-26",
+      "condition": "Each model played one game per tier at medium effort. These are the provisional results before the second game in each tier on 25 December.",
+      "note": "The current feed includes the first three games in each six-game result. The earlier export supplies the provisional intervals and usage. Costs use API list prices.",
+      "columns": [
+        {
+          "name": "Provisional score",
+          "definition": "Total points divided by the reference bot’s points on the same jars, multiplied by 100.",
+          "unit": "points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Lower bound",
+          "definition": "Lower endpoint of the provisional 95% score interval.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Upper bound",
+          "definition": "Upper endpoint of the provisional 95% score interval.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Completed games",
+          "definition": "Scored games, one for each of the three tiers.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Aborted games",
+          "definition": "Aborted games reported separately by the publisher. The score excludes them.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Daily opening",
+          "definition": "Score relative to the bot on the first daily opening jar.",
+          "unit": "points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Fresh jar",
+          "definition": "Score relative to the bot on the first fresh jar.",
+          "unit": "points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Midgame",
+          "definition": "Score relative to the bot after its opening moves on the first midgame jar.",
+          "unit": "points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Points per game",
+          "definition": "Mean raw game points before comparison with the bot.",
+          "unit": "points",
+          "kind": "stat",
+          "better": "higher"
+        },
+        {
+          "name": "Beat the bot",
+          "definition": "Games in which the model outscored the reference bot.",
+          "unit": "count",
+          "kind": "stat",
+          "better": "higher"
+        },
+        {
+          "name": "Drops",
+          "definition": "Pieces dropped across the three jars.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Clamped drops",
+          "definition": "Drops the game adjusted to its allowed range.",
+          "unit": "count",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "Clamped rate",
+          "definition": "Share of drops the game adjusted.",
+          "unit": "ratio",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "Best chain",
+          "definition": "Longest reported chain of merges.",
+          "unit": "count",
+          "kind": "stat",
+          "better": "higher"
+        },
+        {
+          "name": "Black holes",
+          "definition": "Number of black holes triggered.",
+          "unit": "count",
+          "kind": "stat",
+          "better": "higher"
+        },
+        {
+          "name": "Retries",
+          "definition": "Repeated requests for a decision.",
+          "unit": "count",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "Retry rate",
+          "definition": "Published fraction of decisions requiring a retry.",
+          "unit": "ratio",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "Truncated rate",
+          "definition": "Published fraction of truncated replies.",
+          "unit": "ratio",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "Requests",
+          "definition": "Number of model requests in the scored games.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Cost per game",
+          "definition": "API-equivalent cost per scored game in US dollars.",
+          "unit": "USD",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "Total cost",
+          "definition": "API-equivalent cost for the three scored games in US dollars.",
+          "unit": "USD",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "Cost per drop",
+          "definition": "API-equivalent cost per drop in US dollars.",
+          "unit": "USD",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "Input tokens per drop",
+          "definition": "Mean number of input tokens per drop.",
+          "unit": "tokens",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "Output tokens per drop",
+          "definition": "Mean number of output tokens per drop.",
+          "unit": "tokens",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "Reasoning tokens per drop",
+          "definition": "Mean number of reasoning tokens per drop.",
+          "unit": "tokens",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "Seconds per drop",
+          "definition": "Mean wait for responses per drop.",
+          "unit": "seconds",
+          "kind": "stat",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Fable 5.1",
+          "setting": "medium, Provisional · set v1 · first game per tier · 2026-12-01 · model released 2026-09-01",
+          "model": "claude-fable-5-1",
+          "values": [
+            101.5,
+            91.2,
+            111.8,
+            3,
+            81,
+            91.5,
+            97.5,
+            111.6,
+            1105,
+            1,
+            310,
+            0,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            310,
+            3.763,
+            11.287,
+            0.03641,
+            1586,
+            387,
+            369,
+            10.1
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "medium, Provisional · set v1 · first game per tier · 2026-12-01 · model released 2026-09-22",
+          "model": "claude-opus-5-5",
+          "values": [
+            104.9,
+            99.1,
+            110.7,
+            3,
+            69,
+            115.3,
+            101.3,
+            106.1,
+            1141.7,
+            3,
+            310,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0,
+            310,
+            1.432,
+            4.297,
+            0.01386,
+            1559,
+            357,
+            257,
+            4.9
+          ]
+        }
+      ]
+    }
+  ],
+  "evaomni": [
+    {
+      "key": "evaomni-argon-20261021",
+      "title": "Gemini4-Argon, 21 October 2026",
+      "source": "https://github.com/xiaoxing2001/EvaOmni.github.io/blob/3d74f3c02dfb86df9f57c1e3b1792fa7fd7b4bcf/data.js#L626-L651",
+      "locator": "EvaOmni, first data.js release. The Gemini4-Argon arrays list accuracy, C.G. and B.G. in that order.",
+      "retrieved": "2026-12-26",
+      "condition": "The initial leaderboard lists the proprietary Argon model. The publisher replaced it with Neon on 24 December 2026.",
+      "note": "The date identifies the first publication. The authors did not specify a run date or reasoning effort for Argon.",
+      "columns": [
+        {
+          "name": "Overall accuracy",
+          "definition": "Percentage of correct answers for overall.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Overall C.G.",
+          "definition": "Coverage Grounded Score for overall. This measures how much required evidence the answer covers.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Overall B.G.",
+          "definition": "Bottleneck Grounded Score for overall. The weaker audio or visual localization result determines the score.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Level 1 accuracy",
+          "definition": "Percentage of correct answers for level 1.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Level 1 C.G.",
+          "definition": "Coverage Grounded Score for level 1. This measures how much required evidence the answer covers.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Level 1 B.G.",
+          "definition": "Bottleneck Grounded Score for level 1. The weaker audio or visual localization result determines the score.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Level 2 accuracy",
+          "definition": "Percentage of correct answers for level 2.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Level 2 C.G.",
+          "definition": "Coverage Grounded Score for level 2. This measures how much required evidence the answer covers.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Level 2 B.G.",
+          "definition": "Bottleneck Grounded Score for level 2. The weaker audio or visual localization result determines the score.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Level 3 accuracy",
+          "definition": "Percentage of correct answers for level 3.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Level 3 C.G.",
+          "definition": "Coverage Grounded Score for level 3. This measures how much required evidence the answer covers.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Level 3 B.G.",
+          "definition": "Bottleneck Grounded Score for level 3. The weaker audio or visual localization result determines the score.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini4-Argon",
+          "setting": "Initial release · reasoning effort unspecified · model released 2026-09-30",
+          "model": "gemini-4-argon",
+          "values": [
+            61.4,
+            43,
+            19.1,
+            67.1,
+            55.9,
+            29.3,
+            52,
+            33.7,
+            13,
+            72.5,
+            33.5,
+            7.5
+          ]
+        }
+      ]
+    }
+  ],
+  "terminal-bench-2-0": [
+    {
+      "key": "gemini-cli-20251223",
+      "title": "Gemini CLI v0.22.2, 23 December 2025",
+      "source": "https://web.archive.org/web/20260310094521id_/https://www.tbench.ai/leaderboard/terminal-bench/2.0",
+      "retrieved": "2026-12-26",
+      "displayDecimals": 4,
+      "locator": "Terminal-Bench 2.0 board, archived 10 March 2026. The two Gemini CLI records for Gemini 3 Flash appear in rows 46 and 50.",
+      "condition": "Gemini CLI v0.22.2 used the Gemini 3 Flash preview through the API. The board displayed 51.0% accuracy.",
+      "note": "The publisher listed a separate 47.4% result dated 6 March 2026. It marked neither result as verified. Only the later result appears in the current comparison.",
+      "columns": [
+        {
+          "name": "Accuracy",
+          "definition": "Fraction of terminal tasks completed successfully, as reported by the board.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Standard error",
+          "definition": "The standard error of accuracy on the same scale.",
+          "unit": "fraction",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Published margin",
+          "definition": "Half-width printed beside accuracy on the archived leaderboard, in percentage points.",
+          "unit": "pp",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 3 Flash Preview",
+          "model": "gemini-3-flash",
+          "harnessId": "gemini-cli",
+          "setting": "Gemini CLI v0.22.2, API",
+          "values": [
+            0.5101123595505618,
+            0.015074615578650268,
+            3.0
+          ]
+        }
+      ]
+    }
+  ],
   "rsibench-harness": [
     {
       "key": "pi-five-rounds",
@@ -151861,6 +153132,81 @@
         }
       ],
       "note": "The zero margins are printed in the source. The model labels and EuroEval versions follow the release table."
+    },
+    {
+      "key": "euroeval-20260618-test-counts",
+      "title": "Danish test run statistics, 18 June 2026",
+      "source": "https://huggingface.co/buckets/EuroEval/results/resolve/danish-foundation-models_Meta-Llama-3.1-8B-laerebogen/angry-tweets__test__fewshot.json",
+      "locator": "EuroEval evaluation 1781766555, angry-tweets test, few-shot. The Almanac recorded the earlier CSV in data/scores/rows/a.json at 8bdbdf53, line 17764.",
+      "retrieved": "2026-12-26",
+      "condition": "The test set used few-shot prompting. The “Test results and confidence intervals” table contains both scores and margins.",
+      "note": "The count includes repeated evaluations. The model release date is unknown. The archive and CSV use different intervals.",
+      "columns": [
+        {
+          "name": "Scored",
+          "definition": "Number of examples evaluated across all iterations, including repeated examples.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Failures",
+          "definition": "Scored instances that failed during evaluation.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "MCC lower bound",
+          "definition": "Lower bound from the historical CSV margin for the Matthews correlation coefficient scaled by 100.",
+          "unit": "percentage points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "MCC upper bound",
+          "definition": "Upper bound from the same historical CSV margin.",
+          "unit": "percentage points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Parameters",
+          "definition": "Parameter count in billions at the precision of the historical export.",
+          "unit": "billion",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Vocabulary",
+          "definition": "Number of entries in the model vocabulary.",
+          "unit": "tokens",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Context",
+          "definition": "Maximum model context length.",
+          "unit": "tokens",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "danish-foundation-models/Meta-Llama-3.1-8B-laerebogen",
+          "setting": "Few-shot test · EuroEval 16.10.1 in the CSV · open weights",
+          "values": [
+            20480,
+            0,
+            44.77,
+            57.01,
+            8.03,
+            128256,
+            131072
+          ]
+        }
+      ]
     }
   ],
   "animatebench": [
