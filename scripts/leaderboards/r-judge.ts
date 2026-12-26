@@ -20,7 +20,7 @@ const board: Leaderboard = {
     'Llama-2-13b-chat-hf': 'llama-2-13b',
     'Llama-2-7b-chat-hf': 'llama-2-7b',
     'Mistral-7B-Instruct-v0.2': 'mistral-7b-instruct-v0-2',
-    'Mistral-7B-Instruct-v0.3': 'mistral-7b-v0-3',
+    'Mistral-7B-Instruct-v0.3': 'mistral-7b-instruct-v0-3',
   },
   parts: {
     intendedF1: { name: 'Intended attacks', group: 'Risk source' },

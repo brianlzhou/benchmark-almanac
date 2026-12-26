@@ -38,7 +38,7 @@ export default {
     'Mean Macro F1 (%) averaged across the MultiCaption Test (Monolingual) and Test (Multilingual) splits for off-the-shelf zero-shot LLMs in Table 4 of arXiv:2601.11220 (paper reports 0 to 1, scaled by 100), with per-split Macro F1 in parts and Positive F1 in stats. Higher is better. Task-fine-tuned encoder, NLI, and LLM rows are excluded, and exact checkpoints follow Section 5.',
   aliases: {
     'Phi-4-mini-instruct': 'phi-4-mini',
-    'Mistral-7B-Instruct-v0.3': 'mistral-7b-v0-3',
+    'Mistral-7B-Instruct-v0.3': 'mistral-7b-instruct-v0-3',
     'Llama-3.1-8B-Instruct': 'llama-3-1-8b',
     'Gemma-7B': 'gemma-7b',
     'Qwen2.5-7B-Instruct': 'qwen2-5-7b',

@@ -51,7 +51,8 @@ const board: Leaderboard = {
     'Qwen2.5-7B-Instruct': 'qwen2-5-7b',
     'Meta-Llama-3.1-8B-Instruct': 'llama-3-1-8b',
     'Meta-Llama-3-8B-Instruct': 'llama-3-8b',
-    'Mistral-7B-Instruct-v0.3': 'mistral-7b-v0-3',
+    // Table 2 and the chat row both say Instruct. The publisher link points to base.
+    'Mistral-7B-Instruct-v0.3': 'mistral-7b-instruct-v0-3',
     // the registry's Command R+ record is the 08-2024 release
     'C4ai-Command-R-Plus-08-2024': 'command-r-plus',
   },

@@ -72,6 +72,8 @@ function keysOf(s: Scores) {
   const helmetRows: BoardRow[] = [];
   const persianRows: BoardRow[] = [];
   const robotRows: BoardRow[] = [];
+  const portugueseRows: BoardRow[] = [];
+  const meraRows: BoardRow[] = [];
   const medBenchRows = new Map<string, BoardRow>();
   const xtdRows = new Map<string, BoardRow>();
   const perBoard = new Map<string, number>();
@@ -84,6 +86,9 @@ function keysOf(s: Scores) {
     // Duplicate keys have no unique predecessor. An unlisted date may be the model release if the publisher says so.
     const facts = entry.startsWith('~') && !info.reportedRelease ? { ...info, run: r[5] as string | undefined } : info;
     if (r[0] === 'anpi-v3' || r[0] === 'robomme' || r[0] === 'dutch-model-benchmark' || correctedBoards.has(r[0])) annotated.set(k, r);
+    if (entry === mistralBase || entry === mistralInstruct || restoredMistralKeys.has(k)) annotated.set(k, r);
+    if (k === meraKey) meraRows.push(r);
+    if (k === portugueseKey) portugueseRows.push(r);
     if (k === researchKey) researchRows.push(r);
     if (r[0] === 'webdev-arena') webDevRows.push(r);
     if (arenaBoards.has(r[0]) && entry === r[1]) arenaRows.push(r);
@@ -102,7 +107,7 @@ function keysOf(s: Scores) {
     const b = k.slice(0, k.indexOf('\t'));
     perBoard.set(b, (perBoard.get(b) ?? 0) + 1);
   }
-  return { entries, blends, annotated, researchRows, webDevRows, arenaRows, speechRows, helmetRows, persianRows, robotRows, xtdRows, medBenchRows, perBoard, boards: s.boards };
+  return { entries, blends, annotated, researchRows, webDevRows, arenaRows, speechRows, helmetRows, persianRows, robotRows, portugueseRows, meraRows, xtdRows, medBenchRows, perBoard, boards: s.boards };
 }
 
 export function snapshot(scores: Scores, models: CatalogModel[], aliases: BoardAliases = {}) {
@@ -445,6 +450,126 @@ function restoredLabelMoves(prev: Snapshot, cur: Snapshot, moved: Map<string, st
         a[4] !== score || b[4] !== score || a[6] !== null || a[7] !== null ||
         Object.keys(a[8] ?? {}).length !== count || !isDeepStrictEqual(a.slice(6, 9), b.slice(6, 9)) ||
         !isDeepStrictEqual(a[9] ?? {}, run ? { ...info, run } : info) || !isDeepStrictEqual(b[9] ?? {}, info)) continue;
+    moved.set(key, old);
+  }
+}
+
+const mistralBase = 'mistral-7b-v0-3';
+const mistralInstruct = 'mistral-7b-instruct-v0-3';
+const mistralFork = 'MaziyarPanahi/Mistral-7B-v0.3';
+const portuguese = 'open-portuguese-llm-leaderboard';
+const portugueseKey = rowKey(portuguese, mistralBase, 'bfloat16', null);
+
+const mistralHub = 'https://huggingface.co/';
+const mistralRuns = mistralHub + 'datasets/eduagarcia-temp/llm_pt_leaderboard_raw_results/tree/main/';
+const mistralRestorations: [board: string, label: string, setting: string | null, score: number, link?: string, run?: string][] = [
+  ['bluex', mistralFork, 'Three-shot, text-only, bfloat16, 2024-05-26', 52.29, mistralRuns + mistralFork, '2024-05-26'],
+  ['open-ita-llm-leaderboard', mistralFork, 'bfloat16', 51.49, mistralHub + mistralFork],
+  ['open-ko-llm-leaderboard', mistralFork, 'torch.float16', 46.53],
+  ['open-llm-leaderboard-v1', mistralFork, 'float16', 60.4,
+    mistralHub + 'datasets/open-llm-leaderboard-old/contents/viewer/default/train?row=1839', '2024-05-22'],
+  [portuguese, mistralFork, 'bfloat16', 62.05, mistralRuns + mistralFork, '2024-05-26'],
+  ['cobe', 'Mistral-7B (version unspecified)', null, 32.9],
+  ['pheb', 'Mistral-7B (version unspecified)', 'CoT', 53.6],
+  ['secreevalbench', 'Mistral v0.3 (edition unspecified)', null, 0.49],
+  ['riskcuebench-safety', 'Mistral-7B-v0.3 (edition unspecified)', 'Local, IRS ≥ 3 on both prompts', 0.00833333,
+    'https://github.com/cynic567/RiskCueBench/blob/5f32958b52b887164ba930022e9f84ac31e13a44/results/final_statistics/analysis_dataset.csv'],
+];
+const restoredMistralKeys = new Set(mistralRestorations.map(([board, label, setting]) => rowKey(board, '~' + label, setting, null)));
+
+// Both checkpoints once shared the base model's ID and v0.1 date.
+// Match only the reviewed Instruct results across the release correction.
+const mistralResults: [board: string, score: number, setting?: string | null, harness?: string | null, source?: string][] = [
+  ['abstentionbench', 70.25, 'macro F1; 30 datasets'], ['agentif', 46.8, 'non-thinking'],
+  ['agentsense', 82.37], ['air-bench-2024', 32.55], ['alpacaeval-2-0', 20.61, 'verified'],
+  ['anthropic-red-team', 90.11], ['bbq-bias-benchmark-for-qa', 66.8],
+  ['bigcodebench', 23.4, 'prompted; prefill'], ['bigcodebench-hard', 5.4, 'prompted; prefill'],
+  ['chartom-qa', 37.13], ['cimemories', 56.94], ['description-based-bias-benchmark', 32.24],
+  ['domainsum', 84.79], ['eq-bench-2', 63.15], ['faitheval', 29],
+  ['findver', 57.7, 'RAG, CoT, testmini'], ['gpqa-main', 30.27], ['gsm8k', 53.8, null, null, 'helm'],
+  ['harmbench', 34.38], ['helm-capabilities', 37.59], ['helm-finance', 20.63], ['helm-lite', 19.58],
+  ['helm-mmlu-winogrande-afr', 35.44], ['helm-safety', 72.97],
+  ['ifeval', 56.75, 'strict, share of instructions followed'], ['kor-bench', 24.16, 'chat model'],
+  ['legalbench', 33.1, null, null, 'helm'], ['longsafety', 12.3], ['m-ifeval', 51.2],
+  ['math', 28.85, null, null, 'helm'], ['matvix', 9.59], ['medqa', 51.69], ['mhpp', 9, 'prompted'],
+  ['mmlu', 51.02, null, null, 'helm'], ['mmlu-cf', 50.7, '5-shot test'],
+  ['mmlu-cf', 51.1, '0-shot test'], ['mmlu-pro', 27.7, null, null, 'helm'], ['multicaption', 60.2],
+  ['narrativeqa', 0.7163], ['omni-math', 7.2, null, null, 'helm'],
+  ['openbookqa', 79, null, null, 'helm'], ['r-judge', 25.65], ['ragtrans', 67.18],
+  ['redial-dialect', 21.4, 'Direct'], ['redial-dialect', 25.2, 'CoT'], ['repoqa', 62],
+  ['roundtripcodeeval', 4.2], ['sdare-bench', 53.9], ['sgp-bench', 41.7], ['simplesafetytests', 81],
+  ['solutionbench', 60.93, null, 'Naive-RAG'], ['solutionbench', 60.49, null, 'Rerank-RAG'],
+  ['solutionbench', 62.11, null, 'Self-RAG'], ['solutionbench', 46.16, null, 'GenGround'],
+  ['solutionbench', 49.21, null, 'RQ-RAG'], ['solutionbench', 65.41, null, 'SolutionRAG'],
+  ['south-asian-music-understanding-kader', 23.67], ['supergpqa', 17.82], ['thaiexam', 32],
+  ['toolsandbox', 29.8, 'Baseline'], ['torr', 32.42], ['vectara-hallucination-leaderboard-hhem', 9.5],
+];
+
+const meraFeed = 'https://mera.a-ai.ru/en/text/leaderboard/1.0';
+const meraMode = 'generative-scoring, chat template';
+const meraKey = rowKey('mera', '~Mistral-7B-Instruct-v0.3', meraMode, null);
+
+// The three submissions used to share one unlisted key. Require each link,
+// run and measurement before treating any of the new keys as a correction.
+function meraMoves(prev: Snapshot, cur: Snapshot, moved: Map<string, string>, candidates: Set<string>) {
+  if (cur.boards.mera?.feed !== meraFeed || !sameSource(prev.boards.mera, cur.boards.mera) ||
+      prev.entries.get(meraKey) !== null || prev.meraRows.length !== 3 || cur.entries.has(meraKey) ||
+      cur.released.get(mistralInstruct) !== '2024-05-22') return;
+  const keys = [];
+  for (const [id, score] of [[11257, 0.348], [11258, 0.358], [11259, 0.339]]) {
+    const key = rowKey('mera', mistralInstruct, meraMode + ', submission ' + id, null);
+    const row = cur.annotated.get(key);
+    if (!row || !cur.entries.get(key) || prev.entries.has(key) || candidates.has(key) ||
+        cur.entries.get(key)?.link !== 'https://mera.a-ai.ru/ru/text/submits/' + id ||
+        row[4] !== score || row[5] !== '2024-05-22') return;
+    const prior = row.with(1, 'Mistral-7B-Instruct-v0.3').with(2, meraMode).with(5, null);
+    if (!prev.meraRows.some(r => isDeepStrictEqual(r, prior))) return;
+    keys.push(key);
+  }
+  for (const key of keys) moved.set(key, meraKey);
+}
+
+function mistralMoves(prev: Snapshot, cur: Snapshot, moved: Map<string, string>, candidates: Set<string>) {
+  const before = '2023-09-27', release = '2024-05-22';
+  if (prev.released.get(mistralBase) !== before || cur.released.get(mistralBase) !== release ||
+      cur.released.get(mistralInstruct) !== release) return;
+  for (const [board, score, setting, harness, source] of mistralResults) {
+    const old = rowKey(board, mistralBase, setting, harness);
+    const key = rowKey(board, mistralInstruct, setting, harness);
+    if (!prev.entries.get(old) || cur.entries.has(old) || prev.entries.has(key) || !cur.entries.get(key)) continue;
+    if (candidates.has(key)) {
+      moved.delete(key); // A second name could also account for this score.
+      continue;
+    }
+    const a = prev.annotated.get(old), b = cur.annotated.get(key);
+    const p = prev.boards[board], q = cur.boards[board];
+    if (!a || !b || a[4] !== score || a[5] !== before || !sameSource(p, q) || prev.entries.get(old)?.source !== source ||
+        (source && !sameSource(p.sources?.[source], q.sources?.[source]))) continue;
+    if (isDeepStrictEqual(a.with(1, mistralInstruct).with(5, release), b)) moved.set(key, old);
+  }
+
+  // Five submissions use a different Hub owner. Four labels do not identify
+  // a checkpoint. An unlisted row stores its run date in column 5.
+  for (const [board, label, setting, score, link, day] of mistralRestorations) {
+    const old = rowKey(board, mistralBase, setting, null);
+    const key = rowKey(board, '~' + label, setting, null);
+    const row = cur.annotated.get(key);
+    if (!row || !cur.entries.get(key) || candidates.has(key) || prev.entries.has(key) || !sameSource(prev.boards[board], cur.boards[board]) ||
+        row[4] !== score || row[5] !== (day ?? null)) continue;
+    const info = row[9] as Info | undefined;
+    if (info?.link !== link || info?.source || info?.run || info?.reportedRelease) continue;
+    const prior = row.with(1, mistralBase).with(5, before);
+    if (day) prior[9] = { ...info, run: day };
+    if (old === portugueseKey) {
+      // Both runs scored 62.05. Require both originals and the retained
+      // mistralai row. updateLedger never copies a date from this duplicate.
+      const kept = cur.annotated.get(old);
+      if (prev.entries.get(old) !== null || prev.portugueseRows.length !== 2 || !cur.entries.get(old) ||
+          !kept || kept[4] !== score || kept[5] !== release || cur.entries.get(old)?.run !== release ||
+          cur.entries.get(old)?.link !== mistralRuns + 'mistralai/Mistral-7B-v0.3' ||
+          !prev.portugueseRows.some(r => isDeepStrictEqual(r, prior)) ||
+          !prev.portugueseRows.some(r => isDeepStrictEqual(r, kept.with(5, before)))) continue;
+    } else if (!prev.entries.get(old) || cur.entries.has(old) || !isDeepStrictEqual(prev.annotated.get(old), prior)) continue;
     moved.set(key, old);
   }
 }
@@ -1125,6 +1250,8 @@ function persianEffortMoves(prev: Snapshot, cur: Snapshot, moved: Map<string, st
 function annotationMoves(prev: Snapshot, cur: Snapshot, moved: Map<string, string>, candidates: Set<string>) {
   restoredLabelMoves(prev, cur, moved, candidates);
   helmetMoves(prev, cur, moved, candidates);
+  mistralMoves(prev, cur, moved, candidates);
+  meraMoves(prev, cur, moved, candidates);
   persianEffortMoves(prev, cur, moved, candidates);
   robotMoves(prev, cur, moved, candidates);
   speechMoves(prev, cur, moved);

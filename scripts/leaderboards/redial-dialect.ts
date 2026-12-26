@@ -52,7 +52,7 @@ export default {
     'Llama-3-70B-Instruct': 'llama-3-70b',
     'Llama-3-8B-Instruct': 'llama-3-8b',
     'Mixtral-8x7B-Instruct-v0.1': 'mixtral-8x7b-instruct-v0-1',
-    'Mistral-7B-Instruct-v0.3': 'mistral-7b-v0-3',
+    'Mistral-7B-Instruct-v0.3': 'mistral-7b-instruct-v0-3',
     'Phi-3-medium-128k-instruct': 'phi-3-medium-128k-instruct',
     'Phi-3-mini-128k-instruct': 'phi-3-mini-128k-instruct',
   },

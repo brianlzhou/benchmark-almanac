@@ -28,7 +28,7 @@ export default {
     'GPT-3.5-Turbo-1106': 'gpt-3-5-turbo-nov-2023',
     'Llama-3.1-8B-Instruct': 'llama-3-1-8b',
     'Qwen2-7B-Instruct': 'qwen2-7b-instruct',
-    'Mistral-7B-Instruct-v0.3': 'mistral-7b-v0-3',
+    'Mistral-7B-Instruct-v0.3': 'mistral-7b-instruct-v0-3',
   },
   async fetch(): Promise<LeaderboardRow[]> {
     const text = await pdfText(PDF_URL);

@@ -16,7 +16,7 @@ const board: Leaderboard = {
   feed: FEED,
   terms: PAPER_TERMS,
   stats: { completeness: { name: 'Completeness', unit: '%', better: 'higher' } },
-  aliases: {"Mistal-7B Instruct v0.3": "mistral-7b-v0-3", "Claude-4 Sonnet": "claude-sonnet-4", "Llama-3.3 70B Instruct": "llama-3-3-70b", "Qwen-3 32B": "qwen3-32b"},
+  aliases: {"Mistal-7B Instruct v0.3": "mistral-7b-instruct-v0-3", "Claude-4 Sonnet": "claude-sonnet-4", "Llama-3.3 70B Instruct": "llama-3-3-70b", "Qwen-3 32B": "qwen3-32b"},
   async fetch() {
     const tables = inlinePaperTables(await paperHtml(FEED));
     const table = tables.find(t => t[0]?.[0] === "Model" && t[0]?.[1] === "{\\mathsf{Violation@5}} \\downarrow" && t[0]?.[2] === "{\\mathsf{Completeness}} \\uparrow");

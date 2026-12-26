@@ -54,7 +54,7 @@ const board: Leaderboard = {
     'llama-4-scout-17b-16e-instruct': 'llama-4-scout',
     'mixtral-8x22b-instruct-v0.1': 'mixtral-8x22b',
     'mixtral-8x7b-instruct-v0.1': 'mixtral-8x7b',
-    'mistral-7b-instruct-v0.3': 'mistral-7b-v0-3',
+    'mistral-7b-instruct-v0.3': 'mistral-7b-instruct-v0-3',
     'mistral-small-2501': 'mistral-small-3',
     'mistral-large-2407': 'mistral-large-2-jul-2024',
     'gemini-1.0-pro-002': 'gemini-1-0-pro',

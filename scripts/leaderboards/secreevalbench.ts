@@ -33,7 +33,7 @@ const rows: LeaderboardRow[] = [
     },
   },
   {
-    model: 'Mistral 7B v0.3',
+    model: 'Mistral v0.3 (edition unspecified)',
     score: 0.49,
     metrics: {
       sequenceMean: 0.51,

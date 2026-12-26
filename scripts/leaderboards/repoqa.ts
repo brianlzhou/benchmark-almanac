@@ -23,7 +23,7 @@ const board: Leaderboard = {
     'Meta-Llama-3-8B-Instruct': 'llama-3-8b',
     'Mixtral-8x22B-Instruct-v0.1': 'mixtral-8x22b',
     'Mixtral-8x7B-Instruct-v0.1': 'mixtral-8x7b',
-    'Mistral-7B-Instruct-v0.3': 'mistral-7b-v0-3',
+    'Mistral-7B-Instruct-v0.3': 'mistral-7b-instruct-v0-3',
     'DeepSeek-V2-Chat': 'deepseek-v2-moe-236b-may-2024',
     'gpt-3.5-turbo-0125': 'gpt-3-5-turbo-jan-2024',
     'CodeLlama-34b-Instruct-hf': 'codellama-34b-instruct',

@@ -29,7 +29,7 @@ export default {
     'o1-2024-12-17': 'o1',
     'QwQ-32B-Preview': 'qwq-32b-preview',
     'Qwen2.5-7B-Instruct': 'qwen2-5-7b',
-    'Mistral-7B-Instruct-v0.3': 'mistral-7b-v0-3',
+    'Mistral-7B-Instruct-v0.3': 'mistral-7b-instruct-v0-3',
     'Llama-3.1-8B-Instruct': 'llama-3-1-8b',
     'Qwen2.5-3B-Instruct': 'qwen2-5-3b',
     'Qwen2.5-0.5B-Instruct': 'qwen2-5-0-5b',

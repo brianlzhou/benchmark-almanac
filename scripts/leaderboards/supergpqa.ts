@@ -52,7 +52,7 @@ const board: Leaderboard = {
     'gemma-2-9b-it': 'gemma-2-9b',
     'Mixtral-8x22B-Instruct-v0.1': 'mixtral-8x22b',
     'Mixtral-8x7B-Instruct-v0.1': 'mixtral-8x7b',
-    'Mistral-7B-Instruct-v0.3': 'mistral-7b-v0-3',
+    'Mistral-7B-Instruct-v0.3': 'mistral-7b-instruct-v0-3',
     'Mistral-Small-Instruct-2409': 'mistral-small-v24-09',
     'QwQ-preview': 'qwq-32b-preview',
     'Yi-1.5-34B-Chat': 'yi-1-5-34b',

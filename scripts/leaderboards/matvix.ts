@@ -27,7 +27,7 @@ export default {
     'Claude-3-Haiku': 'claude-3-haiku',
     'Qwen2.5-VL-7B-Instruct': 'qwen2-5-vl-7b',
     'Qwen2.5-VL-72B-Instruct': 'qwen2-5-vl-72b',
-    'Mistral-7B-Instruct-v0.3': 'mistral-7b-v0-3',
+    'Mistral-7B-Instruct-v0.3': 'mistral-7b-instruct-v0-3',
     'Mixtral-8x22B-Instruct-v0.1': 'mixtral-8x22b',
     'Llama-3.2-11B-Vision-Instruct-Turbo': 'llama-3-2-11b',
   },

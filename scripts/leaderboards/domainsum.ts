@@ -21,7 +21,7 @@ export default {
   headline:
     'Mean zero-shot BERTScore F1 (0 to 100 scale) across all 15 datasets spanning Genre Shift, Style Shift, and Topic Shift in Table 2 of the DomainSum paper (NAACL 2025 Findings), with two-shot BERTScore, zero-shot and two-shot ROUGE, and per-shift zero-shot BERTScore in parts. Higher is better. Exact open-weight checkpoints follow Section 4, and undated GPT-4o mini is guarded.',
   aliases: {
-    'Mistral-7B-Instruct-v0.3': 'mistral-7b-v0-3',
+    'Mistral-7B-Instruct-v0.3': 'mistral-7b-instruct-v0-3',
     'Gemma1.1-7B-Instruct': 'gemma-1-1-7b-it',
     'Llama3.1-8B-Instruct': 'llama-3-1-8b',
     'Llama3.1-70B-Instruct': 'llama-3-1-70b-instruct',

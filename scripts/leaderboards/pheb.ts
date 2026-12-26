@@ -17,7 +17,6 @@ const board: Leaderboard = {
     'Gemma 3-12B': 'gemma-3-12b',
     'Qwen 2.5-7B': 'qwen2-5-7b',
     'Qwen 3-8B': 'qwen3-8b',
-    'Mistral-7B': 'mistral-7b-v0-3',
     'Ministral-8B': 'ministral-8b',
   },
   async fetch(): Promise<LeaderboardRow[]> {
@@ -30,7 +29,9 @@ const board: Leaderboard = {
     for (const line of text.slice(start, caption).split('\n')) {
       const m = line.trim().match(/^([A-Za-z][A-Za-z0-9 .-]+?)\s+(\d+\.\d+)\s+(\d+\.\d+)\s+(\d+\.\d+)\s+(\d+\.\d+)\s+(\d+\.\d+)\s+(\d+\.\d+)\s+(\d+\.\d+)\s+(\d+\.\d+)\s+(\d+\.\d+)\s+(\d+\.\d+)\s+(\d+\.\d+)$/);
       if (!m) continue;
-      rows.push({ model: m[1].trim(), setting: 'CoT', score: Number(m[7]) });
+      const name = m[1].trim();
+      // Table 3 says instruction-tuned but gives no Mistral version.
+      rows.push({ model: name === 'Mistral-7B' ? name + ' (version unspecified)' : name, setting: 'CoT', score: Number(m[7]) });
     }
     return checked(rows, 10);
   },
