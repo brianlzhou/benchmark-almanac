@@ -1,4 +1,4 @@
-// OpenNLI 0.3.2. The Space's applyScore() replaces only the headline with calibrated Brier skill.
+// OpenNLI 0.3.6. The Space's applyScore() replaces only the headline with calibrated Brier skill.
 // The category and dataset columns still show accuracy. A board update date is not a model run date.
 import { isDeepStrictEqual } from 'node:util';
 import type { MeasureColumn, MeasureRow, MeasureTable, MeasureTables } from '../../src/lib/measure-tables.ts';
@@ -51,6 +51,7 @@ interface Feed {
   updated: string;
   skill_method: string;
   speed_method: string;
+  contamination_rule: string;
   n_sets: number;
   dropped_sets: string[];
   categories: { key: Category; name: string; sets: string[] }[];
@@ -90,9 +91,15 @@ const breakdown: MeasureColumn[] = [
 
 export function openNliSnapshot(body: string, retrieved: string): { rows: LeaderboardRow[]; tables: MeasureTables } {
   const d: Feed = JSON.parse(body);
-  check(d.edition === '0.3.2' && d.skill_method === 'brier_calibrated' && d.speed_method.startsWith('speedtest.py v2:'), 'edition or method');
-  check(/^\d{4}-\d\d-\d\d$/.test(d.updated) && d.updated >= '2026-12-21' && new Date(d.updated).toISOString().startsWith(d.updated), 'update date');
-  check(d.n_sets === 53 && d.dropped_sets.length === 0 && d.categories.length === 5 && d.models.length >= 57, 'edition coverage');
+  // The publisher changed the weights of AbsoluteZero-v2-l and -xl in 0.3.4 and 0.3.5.
+  // The scoring rules and all 53 datasets match the pooled 0.3.2 edition.
+  check(d.edition === '0.3.6' && d.skill_method === 'brier_calibrated' &&
+    d.speed_method === 'speedtest.py v2: pre-tokenized forward pass, bs 128 (halved on OOM), median of 5 timed rounds, ' +
+      'idle GPU (short = MNLI pairs); decision models: same rows and batch size, ' +
+      'request rendering + tokenization untimed, vendor\'s own batched path' &&
+    d.contamination_rule === 'flagged cells: min(raw, mean(z-score, kNN-3) imputation from clean cells); sets with < 8 clean models dropped', 'edition or method');
+  check(/^\d{4}-\d\d-\d\d$/.test(d.updated) && d.updated >= '2026-12-26' && new Date(d.updated).toISOString().startsWith(d.updated), 'update date');
+  check(d.n_sets === 53 && d.dropped_sets.length === 0 && d.categories.length === 5 && d.models.length >= 59, 'edition coverage');
   const categoryKeys = Object.keys(openNliSets);
   const setKeys = Object.values(openNliSets).flatMap(v => v.split(' '));
   check(isDeepStrictEqual(d.categories.map(c => c.key).sort(), [...categoryKeys].sort()), 'categories');
@@ -173,6 +180,7 @@ export function openNliSnapshot(body: string, retrieved: string): { rows: Leader
       speedBatchSize: count(m.speed_bs), parameterCount: count(m.params),
     });
     if (m.throughput_shared_n !== undefined) {
+      check(m.throughput_shared_n >= 2, 'shared throughput count');
       metrics.throughputSharedN = count(m.throughput_shared_n);
       shared++;
     }
@@ -181,8 +189,8 @@ export function openNliSnapshot(body: string, retrieved: string): { rows: Leader
       params: +(m.params / 1e9).toFixed(4), submitter: m.org, link: 'https://huggingface.co/' + m.id, metrics,
     });
   }
-  // Two earlier revisions also say 0.3.2. Neither reports the backbone measurement counts.
-  check(shared >= 41 && flagged.length >= 24, 'shared measurements or contamination coverage');
+  // Two backbone groups each report two contributing measurements across three models.
+  check(shared >= 44 && flagged.length >= 24, 'shared measurements or contamination coverage');
   return { rows, tables: { [ID]: tables } };
 }
 
