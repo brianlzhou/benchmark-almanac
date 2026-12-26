@@ -139,3 +139,22 @@ test('Deep Research retains its publisher before model matching strips prefixes'
   assert.equal(resolve('OpenAI o4-mini Deep Research')?.id, 'o4-mini-deep-research');
   assert.equal(resolve('Anthropic Claude Opus 4')?.id, 'claude-opus-4');
 });
+
+test('Mistral 7B v0.3 separates base, Instruct and third-party checkpoints', () => {
+  const instruct = 'Mistral-7B-Instruct-v0.3';
+  const base = 'Mistral-7B-v0.3';
+  for (const prefix of ['', 'mistralai/']) {
+    assert.equal(resolve(prefix + instruct)?.id, 'mistral-7b-instruct-v0-3');
+    assert.equal(resolve(prefix + base)?.id, 'mistral-7b-v0-3');
+  }
+  assert.equal(resolve('Mistral-7B')?.id, 'mistral-7b-v0-1');
+  assert.equal(resolve('Mistral-7B-Instruct')?.id, 'mistral-7b-instruct-v0-1');
+  const local = makeResolver({ [instruct]: 'mistral-7b-instruct-v0-3', [base]: 'mistral-7b-v0-3' });
+  for (const name of [base, instruct, 'Mistral7BInstructv0.3', 'Mistral 7B Instruct v0.3', 'mistral-7b-instruct-v0-3']) {
+    assert.equal(resolve('MaziyarPanahi/' + name), null);
+    assert.equal(local('other/' + name + ' (high)'), null);
+  }
+  const reviewed = makeResolver({ ['specific/' + instruct]: 'mistral-7b-instruct-v0-3' });
+  assert.equal(reviewed('specific/' + instruct)?.id, 'mistral-7b-instruct-v0-3');
+  assert.equal(reviewed('unreviewed/' + instruct), null);
+});
