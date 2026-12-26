@@ -2,6 +2,9 @@
 // The site’s AI citation policy does not clearly cover this catalog’s scheduled imports.
 export function pausedHost(host: string): boolean {
   const h = host.toLowerCase().replace(/\.+$/, '');
+  // Speko restricts scraping. The terms cover benchmark services.
+  // https://speko.com/terms-of-service (checked 2026-12-26)
+  if (h === 'speko.com' || h === 'www.speko.com') return true;
   // https://www.llm-jokes-arena.com/terms §3 prohibits automated traffic.
   if (h === 'llm-jokes-arena.com' || h.endsWith('.llm-jokes-arena.com')) return true;
   // Section 4(e) of https://www.hw-bench.com/terms requires prior written permission for automated reads.
@@ -66,6 +69,8 @@ function articleService(id: string, feed?: string): boolean {
 export function pausedURL(url?: string): boolean {
   if (!url || !URL.canParse(url)) return false;
   const { hostname, pathname } = new URL(url);
+  // https://plotlightstudios.com/robots.txt excludes the PlotPoints API. Keep the public leaderboard.
+  if (hostname.replace(/\.+$/, '') === 'plotlightstudios.com' && /^\/api\/plotpoints(?:\/|$)/.test(pathname)) return true;
   if (hostname.replace(/\.+$/, '') === 'pmc.ncbi.nlm.nih.gov' && /^\/articles(?:\/|$)/.test(pathname)) return true;
   // Both direct CursorBench readers record restrictions on automated extraction.
   if (/^(?:www\.)?cursor\.com$/.test(hostname.replace(/\.+$/, '')) &&
