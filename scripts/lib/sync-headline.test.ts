@@ -211,6 +211,61 @@ function scopedFixture(t: TestContext) {
   return { root, put, read, text, save, run };
 }
 
+test('--local loads only registered files and leaves other boards and global timestamps intact', t => {
+  const { put, read, text, save, run } = scopedFixture(t);
+  put('scripts/lib/local-boards.ts', "export const LOCAL_BOARDS = { alias: 'Local reader' };");
+  put('scripts/leaderboards/unrelated.ts', "throw new Error('loaded an unrelated reader');");
+  const fixed = '"fixed": { "headline":"Keep this label", "retrieved":"2001-01-01" }';
+  const neighbor = '{"rows":[["fixed","example",null,null,3.1200,null]],"others":[]}';
+  save('leaderboards', `{"retrieved":"2001-01-01","boards":{${fixed},"dynamic":{"host":"Original"}},"columns":[]}`);
+  save('rows/f', neighbor);
+  save('field-review', '{"updated":"2001-01-01","boards":{"fixed":[{"field":"preserve"}]}}');
+  const before = text('leaderboards');
+  assert.doesNotMatch(run(['--local', '--dry']), /unrelated reader/);
+  assert.equal(text('leaderboards'), before);
+  assert.doesNotMatch(run(['--local']), /unrelated reader/);
+  const after = read('leaderboards');
+  assert.equal(after.retrieved, '2001-01-01');
+  assert.equal(after.boards.dynamic.local, true);
+  assert.equal(after.boards.dynamic.host, 'Updated');
+  assert.equal(read('rows/d').rows[0][4], 8);
+  assert.equal(read('field-review').updated, '2001-01-01');
+  assert.equal(read('field-review').boards.fixed[0].field, 'preserve');
+  assert.ok(text('leaderboards').includes(fixed));
+  assert.equal(text('rows/f'), neighbor);
+  for (const mode of ['--parts-only', '--rematch']) {
+    run(['--local', mode]);
+    assert.ok(text('leaderboards').includes(fixed));
+    assert.equal(text('rows/f'), neighbor);
+  }
+});
+
+test('--local retains failed or paused reads and checks file names even when a benchmark ID matches', t => {
+  const { put, read, text, save, run } = scopedFixture(t);
+  const old = { host: 'Original', retrieved: '2001-01-01', local: true };
+  save('leaderboards', JSON.stringify({ retrieved: old.retrieved, boards: { dynamic: old }, columns: [] }));
+  const shard = '{"rows":[["dynamic","example",null,null,3.120,null]],"others":[]}';
+  save('rows/d', shard);
+  // The alias reader serves the dynamic benchmark. A missing dynamic.ts is still a configuration error.
+  put('scripts/lib/local-boards.ts', "export const LOCAL_BOARDS = { alias: 'one', dynamic: 'two' };");
+  const before = text('leaderboards');
+  assert.match(run(['--local'], false, 1), /No importer for: dynamic/);
+  assert.equal(text('leaderboards'), before);
+  put('scripts/lib/local-boards.ts', "export const LOCAL_BOARDS = { alias: 'one' };");
+  run(['--local'], true);
+  const { failed, ...kept } = read('leaderboards').boards.dynamic;
+  assert.equal(failed.error, 'unavailable');
+  assert.deepEqual(kept, old);
+  assert.equal(text('rows/d'), shard);
+  put('scripts/leaderboards/alias.ts', `export default {
+    benchmark: 'dynamic', url: 'https://voicearena.com/archive', async fetch() { throw new Error('paused'); }
+  };`);
+  const stopped = text('leaderboards');
+  assert.match(run(['--local']), /paused pending permission/);
+  assert.equal(text('leaderboards'), stopped);
+  assert.equal(text('rows/d'), shard);
+});
+
 test('--only preserves raw neighboring entries, manual matches, stale files and global dates', t => {
   const { put, read, text, save, run } = scopedFixture(t);
   const old = '2001-01-01';

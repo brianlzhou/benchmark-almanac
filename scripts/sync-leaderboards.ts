@@ -91,10 +91,13 @@ const arg = (k: string) => {
 // importer, so a new declaration shows without fetching anything
 const partsOnly = process.argv.includes('--parts-only');
 const rematch = process.argv.includes('--rematch');
-const scoped = process.argv.includes('--only') ? (arg('--only') ?? '').split(',') : undefined;
-if (scoped && (scoped.some(id => !id || id.startsWith('--')) || process.argv.includes('--local')))
+const local = process.argv.includes('--local');
+const requested = process.argv.includes('--only') ? (arg('--only') ?? '').split(',') : undefined;
+if (requested && (local || requested.some(id => !id || id.startsWith('--'))))
   throw new Error('Use --only id,id or --local');
-const only = scoped ?? (partsOnly || rematch ? [] : process.argv.includes('--local') ? Object.keys(LOCAL_BOARDS) : undefined);
+// A local run is a targeted update, including for offline rematches and metadata refreshes.
+const scoped = local ? Object.keys(LOCAL_BOARDS) : requested;
+const only = scoped ?? (partsOnly || rematch ? [] : undefined);
 const dry = process.argv.includes('--dry');
 
 const clean = (s: string | undefined) => s?.replace(/\s+/g, ' ').trim() || undefined;
@@ -317,7 +320,10 @@ function readsStaticToday(id: string, retrieved: string | undefined): boolean {
 }
 
 const dir = join(ROOT, 'scripts', 'leaderboards');
-const files = readdirSync(dir).filter((f) => f.endsWith('.ts') && f !== 'types.ts');
+// Local boards are registered by file name. Skip unrelated modules before import so
+// a dependency used only by a remote reader cannot break the maintainer's run.
+const files = readdirSync(dir).filter(f => f.endsWith('.ts') && f !== 'types.ts' &&
+  (!local || Object.hasOwn(LOCAL_BOARDS, f.slice(0, -3))));
 let failed = 0;
 const paused = new Set(Object.keys(store.boards).filter((id) => pausedBoard(store.boards[id], id)));
 const seen = new Set<string>();
@@ -336,7 +342,8 @@ for (const f of files) {
     failed++;
     continue;
   }
-  seen.add(board.benchmark).add(f.replace(/\.ts$/, ''));
+  seen.add(f.slice(0, -3));
+  if (!local) seen.add(board.benchmark);
   // Register the importer first. Skip even the metadata refresh and offline rematch
   // so a pause preserves the entire last read, including any earlier failure.
   if (pausedBoard(board) || paused.has(board.benchmark)) {
