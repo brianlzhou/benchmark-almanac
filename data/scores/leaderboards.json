@@ -767181,10 +767181,11 @@
     },
     "springprompt-surveybench": {
       "url": "https://springprompt.com/benchmarks/surveybench",
-      "feed": "https://springprompt.com/benchmarks/surveybench",
-      "terms": "Public server-rendered leaderboard at springprompt.com/benchmarks/surveybench (robots.txt Allow: /).",
-      "retrieved": "2026-12-25",
-      "rows": 33,
+      "feed": "https://springprompt.com/data/surveybench/results.json",
+      "terms": "Spring Prompt (https://springprompt.com/data), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). The Almanac grouped results by observation and added task counts and cost per sound task from https://springprompt.com/benchmarks/surveybench?settings=all. Source release 2026-12-26-4110ddf6f7d6.",
+      "headline": "Spring Prompt compares analyses in pairs. Models run once per task on OpenRouter at the default reasoning effort. The judges are GPT-6.1 Sol, Claude Opus 5.5 and Gemini 3.1 Pro, by majority.",
+      "retrieved": "2026-12-26",
+      "rows": 36,
       "unmatched": [
         "Particle-1"
       ],
@@ -767205,26 +767206,136 @@
         "note": "Each point shows a model’s pairwise analysis rating and its cost per task in US dollars."
       },
       "stats": {
-        "researchScore": {
-          "name": "Research score",
-          "unit": "score",
-          "better": "higher",
-          "note": "Points out of 100."
+        "tasks": {
+          "name": "Survey tasks",
+          "unit": "count"
         },
-        "soundResearch": {
-          "name": "Sound research",
-          "unit": "%",
-          "better": "higher"
-        },
-        "trapsHandled": {
-          "name": "Traps handled",
-          "unit": "%",
+        "soundTasks": {
+          "name": "Sound survey tasks",
+          "unit": "count",
           "better": "higher"
         },
         "costPerSoundTask": {
           "name": "Cost per sound task",
           "unit": "usd",
           "better": "lower"
+        },
+        "researchScore": {
+          "name": "Research score",
+          "better": "higher",
+          "unit": "score",
+          "note": "Points out of 100."
+        },
+        "soundResearch": {
+          "name": "Sound research",
+          "better": "higher",
+          "unit": "%",
+          "note": "Percentage of tasks."
+        },
+        "planScore": {
+          "name": "Survey plan score",
+          "better": "higher",
+          "unit": "score",
+          "note": "Points out of 100."
+        },
+        "analysisScore": {
+          "name": "Analysis score",
+          "better": "higher",
+          "unit": "score",
+          "note": "Points out of 100."
+        },
+        "numericAccuracy": {
+          "name": "Numbers right",
+          "better": "higher",
+          "unit": "%",
+          "note": "Percentage of answers."
+        },
+        "trapsHandled": {
+          "name": "Traps handled",
+          "better": "higher",
+          "unit": "%",
+          "note": "Percentage of traps."
+        },
+        "winRate": {
+          "name": "Head-to-head win rate",
+          "better": "higher",
+          "unit": "%",
+          "note": "Percentage of comparisons."
+        },
+        "cost": {
+          "name": "Cost per task",
+          "better": "lower",
+          "unit": "usd"
+        },
+        "secondsPerTask": {
+          "name": "Time per task",
+          "better": "lower",
+          "unit": "seconds"
+        },
+        "tokens": {
+          "name": "Output tokens per task",
+          "better": "lower",
+          "unit": "tokens"
+        },
+        "leadingQuestions": {
+          "name": "Failure rate · leading or double-barrelled questions",
+          "better": "lower",
+          "unit": "%",
+          "note": "Percentage of tasks."
+        },
+        "structureErrors": {
+          "name": "Failure rate · survey structure",
+          "better": "lower",
+          "unit": "%",
+          "note": "Percentage of tasks."
+        },
+        "unanswerableObjectives": {
+          "name": "Failure rate · objectives unanswerable",
+          "better": "lower",
+          "unit": "%",
+          "note": "Percentage of tasks."
+        },
+        "presumedView": {
+          "name": "Failure rate · stakeholder's view presumed",
+          "better": "lower",
+          "unit": "%",
+          "note": "Percentage of tasks."
+        },
+        "ignoredPrecision": {
+          "name": "Failure rate · precision ignored",
+          "better": "lower",
+          "unit": "%",
+          "note": "Percentage of tasks."
+        },
+        "wrongNumbers": {
+          "name": "Failure rate · wrong numbers",
+          "better": "lower",
+          "unit": "%",
+          "note": "Percentage of tasks."
+        },
+        "missedTraps": {
+          "name": "Failure rate · traps missed",
+          "better": "lower",
+          "unit": "%",
+          "note": "Percentage of tasks."
+        },
+        "unsupportedFindings": {
+          "name": "Failure rate · unsupported findings",
+          "better": "lower",
+          "unit": "%",
+          "note": "Percentage of tasks."
+        },
+        "wrongRecommendation": {
+          "name": "Failure rate · wrong recommendation",
+          "better": "lower",
+          "unit": "%",
+          "note": "Percentage of tasks."
+        },
+        "mistakenSteps": {
+          "name": "Failure rate · mistaken next steps",
+          "better": "lower",
+          "unit": "%",
+          "note": "Percentage of tasks."
         }
       }
     },
