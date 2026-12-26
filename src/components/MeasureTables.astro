@@ -1,5 +1,5 @@
 ---
-import { isScoredTable, measureRowAnchor, type MeasureTable } from '../lib/measure-tables.ts';
+import { isScoredTable, measurePresentation, measureRowAnchor, type MeasureTable } from '../lib/measure-tables.ts';
 import { harnessById, productById } from '../lib/data.ts';
 import { harnessPrefix } from '../lib/measure-participants.ts';
 import { featuredIds } from '../lib/routes.ts';
@@ -11,6 +11,7 @@ interface Props {
 }
 const { tables, hasOverall, compact } = Astro.props;
 const scored = tables.some(isScoredTable);
+const display = tables.map(measurePresentation);
 ---
 
 <section id="measure-tables" class="mt" aria-labelledby="measure-tables-title">
@@ -31,8 +32,8 @@ const scored = tables.some(isScoredTable);
       </summary>
       <!-- A fragment inside the disclosure opens it even with scripts disabled. -->
       <div class="context" id={compact ? 'results-' + table.key : undefined}>
-        <p>{table.condition} {table.note}</p>
-        <div class="citation"><a href={table.source}>{table.locator}</a><time datetime={table.retrieved}>Read {table.retrieved}</time></div>
+        <p>{table.condition} {display[i].note}</p>
+        <div class="citation"><a href={table.source}>{display[i].locator}</a><time datetime={table.retrieved}>Read {table.retrieved}</time></div>
       </div>
       <div class="table-wrap" role="region" aria-label={table.title} tabindex="0">
         <table class="t" aria-label={table.title}>
@@ -68,9 +69,9 @@ const scored = tables.some(isScoredTable);
                     )}
                   </th>
                   {r.values.map((value, j) => (
-                    <td class="r num" title={value !== null && table.displayDecimals !== undefined ? String(value) + (table.columns[j].unit === '%' ? '%' : '') : undefined}>
+                    <td class="r num" title={value !== null && table.displayDecimals !== undefined ? String(value) + display[i].suffixes[j] : undefined}>
                       {value === null ? <span class="muted" aria-label="No value">—</span> :
-                        (table.displayDecimals === undefined ? String(value) : value.toFixed(table.displayDecimals)) + (table.columns[j].unit === '%' ? '%' : '')}
+                        (table.displayDecimals === undefined ? String(value) : value.toFixed(table.displayDecimals)) + display[i].suffixes[j]}
                     </td>
                   ))}
                 </tr>

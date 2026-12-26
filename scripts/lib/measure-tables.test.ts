@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { checkHarnessComparison, checkMeasureTables, harnessForMeasure, measureRowAnchor, parseMeasureTables, isScoredTable, matchesCatalogPaper, taskScoreSource, type MeasureTables } from '../../src/lib/measure-tables.ts';
+import { checkHarnessComparison, checkMeasureTables, harnessForMeasure, measurePresentation, measureRowAnchor, parseMeasureTables, isScoredTable, matchesCatalogPaper, taskScoreSource, type MeasureTables } from '../../src/lib/measure-tables.ts';
 
 test('a second benchmark key cannot hide an earlier set of tables', () => {
   const source = String.raw`{"demo":[{"key":"a"}], "d\u0065mo": [{"key":"b"}]}`;
@@ -298,4 +298,22 @@ test('named harness participants require a descriptive comparison with distinct 
   assert.throws(() => checkHarnessComparison(record, tables, ids, true));
   tables.demo[0].rows[0].model = 'demo';
   assert.throws(() => checkHarnessComparison(record, tables, ids, false));
+});
+
+test('a linked score note survives export and marks percentages and selected statistics', () => {
+  const t = structuredClone(ok.demo[0]);
+  t.note = 'One run. * ' + t.source;
+  const before = structuredClone(t);
+  assert.deepEqual(measurePresentation(t), { note: 'One run.', locator: '* Table 1', suffixes: ['%*', ''] });
+  assert.deepEqual(t, before);
+  t.note = '* ' + t.source;
+  t.locator = '* Table 1';
+  t.columns[1].name += '*';
+  assert.deepEqual(measurePresentation(t), { note: '', locator: '* Table 1', suffixes: ['%*', '*'] });
+});
+test('unmarked tables and notes about another source retain their ordinary display', () => {
+  const t = ok.demo[0];
+  for (const note of [undefined, 'No change.', '* ' + t.source + '0', 'See ' + t.source]) {
+    assert.deepEqual(measurePresentation({ ...t, note }), { note, locator: t.locator, suffixes: ['%', ''] });
+  }
 });

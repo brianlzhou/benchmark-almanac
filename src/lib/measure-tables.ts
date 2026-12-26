@@ -40,6 +40,19 @@ export interface MeasureTable {
 }
 export type MeasureTables = Record<string, MeasureTable[]>;
 
+// A trailing "* <source URL>" keeps the credit with each exported row. The page
+// shows that URL once as a linked note in the same disclosure as the marked values.
+export function measurePresentation({ source, locator, note, columns }: MeasureTable) {
+  const credit = '* ' + source;
+  const marked = note === credit || !!note?.endsWith(' ' + credit);
+  return {
+    note: marked ? note?.slice(0, -credit.length).trimEnd() : note,
+    locator: marked && !locator.startsWith('* ') ? '* ' + locator : locator,
+    suffixes: columns.map(c => (c.unit === '%' ? '%' : '') +
+      (marked && (c.kind === 'score' || c.name.endsWith('*')) ? '*' : '')),
+  };
+}
+
 /** The row number is one-based in links and zero-based in the table array. */
 export function measureRowAnchor(key: string, index: number): string {
   return 'measure-' + key + '-row-' + (index + 1);
