@@ -221932,6 +221932,301 @@
           ]
         }
       ]
+    },
+    {
+      "key": "legacy-image-five-jobs",
+      "title": "Historical blind grading · five image jobs",
+      "source": "https://www.bibimodel.com/data/v1/leaderboard.json",
+      "locator": "legacyBlindImageRankings, testedJobs = 5. Fields blindVisual, reliabilityPct and avgUsableCostUsd.",
+      "retrieved": "2026-12-26",
+      "condition": "BiBi tested all five jobs for each model. These figures summarize the historical blind grades across those jobs.",
+      "note": "BiBi lists a separate cost for a usable image across the jobs. The v2.0 ranking reports a typical price. BiBi Model AI Benchmark Lab, 26 December 2026. CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). https://www.bibimodel.com/leaderboard/",
+      "columns": [
+        {
+          "name": "Blind quality",
+          "definition": "BiBi reports one blind visual rating across the tested image jobs.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "stat"
+        },
+        {
+          "name": "Reliability",
+          "definition": "BiBi reports one reliability percentage across the tested image jobs.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "stat"
+        },
+        {
+          "name": "Average cost per usable image",
+          "definition": "BiBi reports this average in US dollars for the tested jobs.",
+          "unit": "USD",
+          "better": "lower",
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT Image 2.5",
+          "values": [
+            68,
+            98,
+            0.03
+          ]
+        },
+        {
+          "label": "Seedream 5.0 Pro",
+          "values": [
+            63,
+            95,
+            0.076
+          ],
+          "model": "seedream-5-0-pro"
+        },
+        {
+          "label": "Nano Banana 2.1",
+          "values": [
+            64,
+            92,
+            0.08
+          ],
+          "model": "gemini-nano-banana-2-1"
+        },
+        {
+          "label": "Grok Image 2.0",
+          "values": [
+            62,
+            100,
+            0.105
+          ],
+          "model": "grok-imagine-image-2-0"
+        },
+        {
+          "label": "FLUX 3 Image",
+          "values": [
+            59,
+            97,
+            0.112
+          ]
+        },
+        {
+          "label": "Ideogram 4.5",
+          "values": [
+            52,
+            74,
+            0.122
+          ],
+          "model": "ideogram-4-5"
+        }
+      ]
+    },
+    {
+      "key": "legacy-image-three-jobs",
+      "title": "Historical blind grading · three image jobs",
+      "source": "https://www.bibimodel.com/data/v1/leaderboard.json",
+      "locator": "legacyBlindImageRankings, Recraft V4.1, testedJobs = 3.",
+      "retrieved": "2026-12-26",
+      "condition": "BiBi tested Recraft V4.1 on posters, social covers and character sheets. The other models completed five jobs.",
+      "note": "Only Recraft V4.1 has this three-job summary. Its score covers a different set of jobs from the five-job ranking. BiBi Model AI Benchmark Lab, 26 December 2026. CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). https://www.bibimodel.com/leaderboard/",
+      "columns": [
+        {
+          "name": "Three-job BiBi Score",
+          "definition": "BiBi reports this score for the three jobs it tested.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Blind quality",
+          "definition": "BiBi reports one blind visual rating across the tested image jobs.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "stat"
+        },
+        {
+          "name": "Reliability",
+          "definition": "BiBi reports one reliability percentage across the tested image jobs.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "stat"
+        },
+        {
+          "name": "Average cost per usable image",
+          "definition": "BiBi reports this average in US dollars for the tested jobs.",
+          "unit": "USD",
+          "better": "lower",
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Recraft V4.1",
+          "values": [
+            50,
+            42,
+            80,
+            0.181
+          ]
+        }
+      ]
+    },
+    {
+      "key": "image-objective-rounds-3-4",
+      "title": "Rounds 3–4 · objective image checks",
+      "source": "https://www.bibimodel.com/leaderboard/#lb-img-r3r4",
+      "locator": "R3–R4 Objective File Checks, Next-gen image lab. The JSON feed calls this table objectiveImageRankings.",
+      "retrieved": "2026-12-26",
+      "condition": "BiBi reports the percentage of checks each model passed. The two mean columns separate models by the suites they completed.",
+      "note": "A blank indicates an untested suite or an inapplicable mean. Nano Banana 2.1 completed only the try-on suite. BiBi Model AI Benchmark Lab, 26 December 2026. CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). https://www.bibimodel.com/leaderboard/",
+      "columns": [
+        {
+          "name": "Stickers",
+          "definition": "The sticker suite checks the alpha channel for transparency.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Cover text",
+          "definition": "The cover suite checks whether text matches the brief exactly.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Data charts",
+          "definition": "The chart suite checks the values in bar and pie charts.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Icons",
+          "definition": "The icon suite includes transparency checks.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Virtual try-on",
+          "definition": "The virtual try-on suite checks adherence to the brief.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Five-suite mean",
+          "definition": "BiBi reports this mean pass rate for models that completed all five suites.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Four-suite mean",
+          "definition": "BiBi reports this mean pass rate for models that completed all suites except virtual try-on.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT Image 2.6 Sunburst",
+          "setting": "5 of 5 suites",
+          "values": [
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            null
+          ],
+          "model": "gpt-image-2-6-sunburst"
+        },
+        {
+          "label": "Seedream 5.5",
+          "setting": "5 of 5 suites",
+          "values": [
+            17,
+            90,
+            100,
+            80,
+            100,
+            77.4,
+            null
+          ],
+          "model": "seedream-5-5"
+        },
+        {
+          "label": "Seedream 5.0 Pro",
+          "setting": "5 of 5 suites",
+          "values": [
+            0,
+            90,
+            90,
+            70,
+            100,
+            70,
+            null
+          ],
+          "model": "seedream-5-0-pro"
+        },
+        {
+          "label": "Qwen Image 3.0",
+          "setting": "4 of 5 suites",
+          "values": [
+            0,
+            90,
+            90,
+            70,
+            null,
+            null,
+            62.5
+          ]
+        },
+        {
+          "label": "MiniMax H3 Image",
+          "setting": "4 of 5 suites",
+          "values": [
+            0,
+            83,
+            40,
+            80,
+            null,
+            null,
+            50.8
+          ],
+          "model": "minimax-h3-image"
+        },
+        {
+          "label": "Kling Image 4.0",
+          "setting": "4 of 5 suites",
+          "values": [
+            0,
+            80,
+            40,
+            70,
+            null,
+            null,
+            47.5
+          ],
+          "model": "kling-image-4-0"
+        },
+        {
+          "label": "Nano Banana 2.1",
+          "setting": "1 of 5 suites",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            100,
+            null,
+            null
+          ],
+          "model": "gemini-nano-banana-2-1"
+        }
+      ]
     }
   ],
   "bibi-model-video": [
@@ -222156,6 +222451,181 @@
         }
       ],
       "note": "BiBi reports audio ratings only for models that produced sound. Audio does not contribute to the BiBi Score."
+    },
+    {
+      "key": "legacy-video-diagnostics",
+      "title": "Historical video diagnostics · audio and face lock",
+      "source": "https://www.bibimodel.com/data/v1/leaderboard.json",
+      "locator": "legacyBlindVideoRankings, audioScore and faceLockPct.",
+      "retrieved": "2026-12-26",
+      "condition": "BiBi reports these diagnostics alongside its historical results for human clips and product ads. Four of seven models have audio scores.",
+      "note": "The feed gives no audio scale or face-lock denominator. BiBi reports separate audio ratings for each job on a 1–10 scale. BiBi Model AI Benchmark Lab, 26 December 2026. CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). https://www.bibimodel.com/leaderboard/",
+      "columns": [
+        {
+          "name": "Audio score",
+          "definition": "BiBi reports one audio score per model when available.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Face lock",
+          "definition": "BiBi reports one face-lock percentage per model.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "MiniMax H3",
+          "values": [
+            58,
+            67
+          ],
+          "model": "minimax-h3"
+        },
+        {
+          "label": "Gemini Omni 1.1 Flash",
+          "values": [
+            59,
+            52
+          ],
+          "model": "gemini-omni-1-1-flash"
+        },
+        {
+          "label": "Wan 3.0",
+          "values": [
+            null,
+            61
+          ],
+          "model": "wan3-0"
+        },
+        {
+          "label": "Grok Video 1.5",
+          "values": [
+            58,
+            64
+          ],
+          "model": "grok-imagine-video-1-5"
+        },
+        {
+          "label": "Kling 4.0",
+          "values": [
+            52,
+            65
+          ],
+          "model": "kling-4-0"
+        },
+        {
+          "label": "Seedance 2.5",
+          "values": [
+            null,
+            63
+          ],
+          "model": "dreamina-seedance-2-5"
+        },
+        {
+          "label": "FLUX 3 Video",
+          "values": [
+            null,
+            61
+          ],
+          "model": "flux-3-video"
+        }
+      ]
+    },
+    {
+      "key": "legacy-video-objective",
+      "title": "Historical video results · four objective checks",
+      "source": "https://www.bibimodel.com/data/v1/leaderboard.json",
+      "locator": "legacyBlindVideoRankings, objective and objectiveMeanPct. Four models have all four results.",
+      "retrieved": "2026-12-26",
+      "condition": "BiBi reports four objective results and a mean percentage for each model shown here. It lists no objective results for the other three models.",
+      "note": "BiBi labels only the mean as a percentage. It gives no round number for these video results. BiBi Model AI Benchmark Lab, 26 December 2026. CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). https://www.bibimodel.com/leaderboard/",
+      "columns": [
+        {
+          "name": "Objective mean",
+          "definition": "BiBi reports this mean percentage across the four objective results.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Anime",
+          "definition": "BiBi reports this value under objective.anime in its historical video summary.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Motion",
+          "definition": "BiBi reports this value under objective.motion in its historical video summary.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "UGC",
+          "definition": "BiBi reports this value under objective.ugc in its historical video summary.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Explainer",
+          "definition": "BiBi reports this value under objective.explainer in its historical video summary.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "MiniMax H3",
+          "values": [
+            88,
+            79,
+            80,
+            93,
+            100
+          ],
+          "model": "minimax-h3"
+        },
+        {
+          "label": "Wan 3.0",
+          "values": [
+            93,
+            79,
+            93,
+            100,
+            100
+          ],
+          "model": "wan3-0"
+        },
+        {
+          "label": "Kling 4.0",
+          "values": [
+            94.8,
+            93,
+            93,
+            93,
+            100
+          ],
+          "model": "kling-4-0"
+        },
+        {
+          "label": "Seedance 2.5",
+          "values": [
+            85,
+            86,
+            87,
+            87,
+            80
+          ],
+          "model": "dreamina-seedance-2-5"
+        }
+      ]
     }
   ],
   "bible-accuracy-benchmark-youversion": [
