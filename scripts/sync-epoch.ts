@@ -9,6 +9,7 @@ import { join } from 'node:path';
 import { dataPath, readJson, writeJson, key, slug, parseCsv, today } from './lib/util.ts';
 import { epochNamedClaim, epochReleaseDate, arcRunSetting, epochModelOverride, epochSetting, epochScoreColumn, epochSecondaryMetrics, epochBenchmarkOverride, epochRecord, futureSearchScore, retainsFutureSearch, researchName, researchFile } from './lib/epoch-mapping.ts';
 import { proofBenchEdition, proofFile, proofSource, retainsProofRuns, type ProofShard } from './lib/epoch-proofbench.ts';
+import { classicModels, classicSource, retainClassic } from './lib/epoch-helm-classic.ts';
 import { liveBenchCopies, type LiveBenchShard } from './lib/epoch-livebench.ts';
 import { provenance, excludedEpochFeed, type Via, type EpochRow } from './lib/epoch-provenance.ts';
 import { isTerminal, terminalName, terminalFile, terminalExpected, terminalCopy, retainsTerminal, type TerminalShard } from './lib/epoch-terminal-bench.ts';
@@ -240,6 +241,7 @@ const terminalCopies: EpochRow[] = [];
 let expectedTerminal = 0;
 // Unmarked ProofBench runs can only be placed after resolving each model.
 const proofCopies: EpochRow[] = [];
+const classic = new Map<string, EpochRow[]>([['boolq', []], ['gsm8k', []]]);
 const proofShard = readJson<ProofShard>(dataPath('scores', 'rows', 'p.json'));
 let proofExpected = 0;
 // per benchmark, how many rows came from each kind of source, printed at the end for a person to check
@@ -331,7 +333,11 @@ for (const m of [...bmeta, ...Object.keys(FILE_GUESS).filter((n) => !bmeta.some(
     const raws = data.map((r) => Number(r[col])).filter((v) => Number.isFinite(v));
     if (raws.length && Math.max(...raws) * scale > 1.5) scale /= 100;
   }
+  const copies = classic.get(b.id);
+  const classicIds = copies && classicModels(b.id, f, col, scale, data, models);
   for (const r of data) {
+    const helm = copies && classicSource(b.id, r);
+    if (helm && !classicIds) continue;
     if (r['AA model slug'] || Object.values(r).some((v) => /artificial ?analysis/i.test(v))) {
       skip('Artificial Analysis rows');
       continue;
@@ -345,7 +351,8 @@ for (const m of [...bmeta, ...Object.keys(FILE_GUESS).filter((n) => !bmeta.some(
       skip('unknown model version');
       continue;
     }
-    const override = claim ? { id: claim.model } : epochModelOverride(ename, r['Model version']);
+    const exact = claim?.model ?? classicIds?.get(r.id);
+    const override = exact ? { id: exact } : epochModelOverride(ename, r['Model version']);
     const model = override && 'unmatched' in override ? undefined
       : override && 'id' in override ? models.find((m) => m.id === override.id)
       : modelFor(mm.model_group);
@@ -389,6 +396,13 @@ for (const m of [...bmeta, ...Object.keys(FILE_GUESS).filter((n) => !bmeta.some(
       proofCopies.push(output);
       continue;
     }
+    if (helm) {
+      if (model && via === 'board' && from === 'Stanford HELM') {
+        copies.push(output);
+        rows.push(output); // Preserve the CSV order among equal model and release keys.
+      }
+      continue;
+    }
     (model ? rows : others).push(output);
     const vc = viaCount.get(target.id) ?? viaCount.set(target.id, {}).get(target.id)!;
     vc[via] = (vc[via] ?? 0) + 1;
@@ -404,6 +418,23 @@ for (const m of [...bmeta, ...Object.keys(FILE_GUESS).filter((n) => !bmeta.some(
     in_eci: m.in_eci === 'True',
   };
   if (ename === 'ForecastBench' || ename === 'BTF-3') b.better = 'lower';
+}
+
+for (const [id, incoming] of classic) {
+  const matches = (r: EpochRow) => r[0] === id && r[7] === 'board' && r[8] === 'Stanford HELM';
+  const known = prior.rows.filter(matches), unlisted = (prior.others ?? []).filter(matches);
+  const fresh = !unlisted.length && retainClassic(known, incoming);
+  const selected = fresh ? incoming : known;
+  if (!fresh) {
+    for (let i = rows.length - 1; i >= 0; i--) if (matches(rows[i])) rows.splice(i, 1);
+    rows.push(...known);
+    others.push(...unlisted);
+    skip(id + ' HELM Classic needs review, kept the previous copies');
+    console.warn('::warning::Kept prior HELM Classic results for ' + id + '. Check versions and source coverage.');
+  }
+  const count = viaCount.get(id) ?? {};
+  count.board = (count.board ?? 0) + selected.length + unlisted.length;
+  viaCount.set(id, count);
 }
 
 const priorTerminal = prior.rows.filter(isTerminal);
