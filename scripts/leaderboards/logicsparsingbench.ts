@@ -1,5 +1,5 @@
 import type { Leaderboard } from './types.ts';
-import { paperChartRows } from '../lib/boards/arxiv-throttled.ts';
+import { checkedArticleRows } from '../lib/boards/checked-arxiv-article.ts';
 import { completePaperScores, type PaperComponents } from '../lib/boards/complete-paper-scores.ts';
 
 // Table 1 #S3.T1.5.1, HTML L414–834, Overall Edit EN and ZH (columns 3–4). Sections 3.1–3.3, L368–371, L402 and L888. Table 2 L952.
@@ -408,8 +408,8 @@ const rows: PaperComponents[] = [
 
 const board: Leaderboard = {
   benchmark: 'logicsparsingbench',
-  url: 'https://arxiv.org/abs/2509.19760',
-  feed: 'https://arxiv.org/html/2509.19760',
+  url: 'https://arxiv.org/abs/2509.19760v1',
+  feed: 'https://arxiv.org/html/2509.19760v1',
   terms: 'Results from arXiv:2509.19760.',
   static: 'paper',
   headline:
@@ -444,9 +444,9 @@ const board: Leaderboard = {
     handwriting: { name: 'Handwriting edit distance, both languages', unit: 'score', better: 'lower' },
   },
   async fetch() {
-    return paperChartRows(
+    return checkedArticleRows(
       board.feed,
-      '4ac3571dd1f283ef9099c85d207ebe883cb807ada32d1a70a841ba9a753250de',
+      '3f64f40a5e75c573c3b7d4c7ef6aeb52b749a092ad867c0ff0d807ced11a6eb4',
       completePaperScores(rows, { kind: 'mean', keys: ['en', 'zh'] }),
     );
   },

@@ -1,5 +1,5 @@
 import type { Leaderboard } from './types.ts';
-import { paperChartRows } from '../lib/boards/arxiv-throttled.ts';
+import { checkedArticleRows } from '../lib/boards/checked-arxiv-article.ts';
 import { completePaperScores, type PaperComponents } from '../lib/boards/complete-paper-scores.ts';
 
 // §§3.1–3.2, 4.1. Tables 1–5 (S3.T1, S4.T2, S4.T3, S4.T4, S4.T5).
@@ -8,7 +8,7 @@ const rows: PaperComponents[] = [
     model: 'GPT-4o (20240513)',
     setting: 'One-shot, 128K context window',
     open: false,
-    link: 'https://arxiv.org/html/2410.02115#S4.T3',
+    link: 'https://arxiv.org/html/2410.02115v2#S4.T3',
     metrics: {
       singlePrecision: 32.05,
       singleRecall: 38.12,
@@ -49,7 +49,7 @@ const rows: PaperComponents[] = [
     model: 'Claude-3.5-Sonnet (20240620)',
     setting: 'One-shot, 200K context window',
     open: false,
-    link: 'https://arxiv.org/html/2410.02115#S4.T3',
+    link: 'https://arxiv.org/html/2410.02115v2#S4.T3',
     metrics: {
       singlePrecision: 38.7,
       singleRecall: 37.79,
@@ -90,7 +90,7 @@ const rows: PaperComponents[] = [
     model: 'o1-mini',
     setting: 'One-shot, 128K context window',
     open: false,
-    link: 'https://arxiv.org/html/2410.02115#S4.T3',
+    link: 'https://arxiv.org/html/2410.02115v2#S4.T3',
     metrics: {
       singlePrecision: 29.83,
       singleRecall: 35.33,
@@ -131,7 +131,7 @@ const rows: PaperComponents[] = [
     model: 'Qwen2.5-3B-Instruct',
     setting: 'One-shot, 128K with YaRN from 32K context window',
     open: true,
-    link: 'https://arxiv.org/html/2410.02115#S4.T3',
+    link: 'https://arxiv.org/html/2410.02115v2#S4.T3',
     metrics: {
       singlePrecision: 7.13,
       singleRecall: 5.83,
@@ -173,7 +173,7 @@ const rows: PaperComponents[] = [
     model: 'Phi-3.5-mini-instruct',
     setting: 'One-shot, 128K context window',
     open: true,
-    link: 'https://arxiv.org/html/2410.02115#S4.T3',
+    link: 'https://arxiv.org/html/2410.02115v2#S4.T3',
     metrics: {
       singlePrecision: 21.06,
       singleRecall: 20.46,
@@ -215,7 +215,7 @@ const rows: PaperComponents[] = [
     model: 'Llama-3.1-8B-Instruct',
     setting: 'One-shot, 128K context window',
     open: true,
-    link: 'https://arxiv.org/html/2410.02115#S4.T3',
+    link: 'https://arxiv.org/html/2410.02115v2#S4.T3',
     metrics: {
       singlePrecision: 22.68,
       singleRecall: 24.73,
@@ -257,7 +257,7 @@ const rows: PaperComponents[] = [
     model: 'GLM-4-9B-Chat',
     setting: 'One-shot, 128K context window',
     open: true,
-    link: 'https://arxiv.org/html/2410.02115#S4.T3',
+    link: 'https://arxiv.org/html/2410.02115v2#S4.T3',
     metrics: {
       singlePrecision: 29.0,
       singleRecall: 28.66,
@@ -299,7 +299,7 @@ const rows: PaperComponents[] = [
     model: 'Mistral-NeMo-Instruct-2407',
     setting: 'One-shot, 128K context window',
     open: true,
-    link: 'https://arxiv.org/html/2410.02115#S4.T3',
+    link: 'https://arxiv.org/html/2410.02115v2#S4.T3',
     metrics: {
       singlePrecision: 4.34,
       singleRecall: 3.68,
@@ -341,7 +341,7 @@ const rows: PaperComponents[] = [
     model: 'Qwen2-57B-A14B-Instruct',
     setting: 'One-shot, 128K with YaRN from 32K context window',
     open: true,
-    link: 'https://arxiv.org/html/2410.02115#S4.T3',
+    link: 'https://arxiv.org/html/2410.02115v2#S4.T3',
     metrics: {
       singlePrecision: 4.9,
       singleRecall: 3.43,
@@ -384,7 +384,7 @@ const rows: PaperComponents[] = [
     model: 'Llama-3.1-70B-Instruct',
     setting: 'One-shot, 128K context window',
     open: true,
-    link: 'https://arxiv.org/html/2410.02115#S4.T3',
+    link: 'https://arxiv.org/html/2410.02115v2#S4.T3',
     metrics: {
       singlePrecision: 25.89,
       singleRecall: 26.89,
@@ -426,7 +426,7 @@ const rows: PaperComponents[] = [
     model: 'Llama3-ChatQA-2-70B',
     setting: 'One-shot, 128K context window',
     open: true,
-    link: 'https://arxiv.org/html/2410.02115#S4.T3',
+    link: 'https://arxiv.org/html/2410.02115v2#S4.T3',
     metrics: {
       singlePrecision: 21.75,
       singleRecall: 22.54,
@@ -468,8 +468,8 @@ const rows: PaperComponents[] = [
 
 const board: Leaderboard = {
   benchmark: 'l-citeeval',
-  url: 'https://arxiv.org/abs/2410.02115',
-  feed: 'https://arxiv.org/html/2410.02115',
+  url: 'https://arxiv.org/abs/2410.02115v2',
+  feed: 'https://arxiv.org/html/2410.02115v2',
   terms: 'Results from arXiv:2410.02115.',
   static: 'paper',
   headline:
@@ -583,9 +583,9 @@ const board: Leaderboard = {
     activeParams: { name: 'Active parameters', unit: 'billions' },
   },
   async fetch() {
-    return paperChartRows(
+    return checkedArticleRows(
       board.feed,
-      '55cceaa0c5795b05765a99a3ca19d72bd217907410125918a7e845cd17300021',
+      '0d25f3b312bdf7e1fd32623af04152787e7fd210524a350e1cb63cd5e7446ec4',
       completePaperScores(rows, {
         kind: 'mean',
         keys: ['singleF1', 'dialogueF1', 'needleF1', 'multiF1', 'summaryF1', 'starsF1'],

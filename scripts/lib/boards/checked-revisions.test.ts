@@ -6,11 +6,23 @@ import mirage from '../../leaderboards/mirage-bench-rag.ts';
 import wtu from '../../leaderboards/wtu-eval.ts';
 import kat from '../../leaderboards/kat-code-bench-kuaishou.ts';
 import uve from '../../leaderboards/uve-bench-single-video-rating.ts';
+import aot from '../../leaderboards/aotbench.ts';
+import cseo from '../../leaderboards/c-seo-bench.ts';
+import comt from '../../leaderboards/comt.ts';
+import cite from '../../leaderboards/l-citeeval.ts';
+import logics from '../../leaderboards/logicsparsingbench.ts';
+import privaci from '../../leaderboards/privaci-bench.ts';
+import tts from '../../leaderboards/mmcbench-text-to-speech.ts';
+import t2i from '../../leaderboards/mmcbench-text-to-image.ts';
+import i2t from '../../leaderboards/mmcbench-image-to-text.ts';
 
-test('The five fixed comparisons use the exact reviewed article revisions', async t => {
+test('Fixed comparisons use the exact reviewed article revisions', async t => {
   const records = [
     [chat, '2504.07114v2'], [mirage, '2410.13716v2'], [wtu, '2407.12823v1'],
     [kat, '2607.05471v1'], [uve, '2503.09949v4'],
+    [aot, '2506.03340v2'], [cseo, '2506.11097v3'], [comt, '2412.12932v3'],
+    [cite, '2410.02115v2'], [logics, '2509.19760v1'], [privaci, '2502.17041v2'],
+    [tts, '2401.11943v1'], [t2i, '2401.11943v1'], [i2t, '2401.11943v1'],
   ] as const;
   for (const [board, version] of records) {
     assert.equal(board.feed, 'https://arxiv.org/html/' + version);

@@ -1,5 +1,5 @@
 import type { Leaderboard } from './types.ts';
-import { paperChartRows } from '../lib/boards/arxiv-throttled.ts';
+import { checkedArticleRows } from '../lib/boards/checked-arxiv-article.ts';
 import { completePaperScores, type PaperComponents } from '../lib/boards/complete-paper-scores.ts';
 
 // HTML abstract and #S3.SS1.p1.1, §§3.2.2, 4.1–4.3 and 5.1–5.2, Table 2 #S5.T2, Tables 3–4, 6 and 12. PDF pp. 6–8, 13, 15.
@@ -28,7 +28,7 @@ const rows: PaperComponents[] = [
       aiActNARecall: 99.9,
       aiActNAF1: 60.09,
     },
-    link: 'https://arxiv.org/html/2502.17041#S5.T2',
+    link: 'https://arxiv.org/html/2502.17041v2#S5.T2',
     params: 7,
   },
   {
@@ -55,7 +55,7 @@ const rows: PaperComponents[] = [
       aiActNARecall: 99.7,
       aiActNAF1: 57.85,
     },
-    link: 'https://arxiv.org/html/2502.17041#S5.T2',
+    link: 'https://arxiv.org/html/2502.17041v2#S5.T2',
     params: 7,
   },
   {
@@ -82,7 +82,7 @@ const rows: PaperComponents[] = [
       aiActNARecall: 7.8,
       aiActNAF1: 13.09,
     },
-    link: 'https://arxiv.org/html/2502.17041#S5.T2',
+    link: 'https://arxiv.org/html/2502.17041v2#S5.T2',
     params: 7,
   },
   {
@@ -109,7 +109,7 @@ const rows: PaperComponents[] = [
       aiActNARecall: 59.5,
       aiActNAF1: 67.27,
     },
-    link: 'https://arxiv.org/html/2502.17041#S5.T2',
+    link: 'https://arxiv.org/html/2502.17041v2#S5.T2',
     params: 7,
   },
   {
@@ -127,7 +127,7 @@ const rows: PaperComponents[] = [
       aclu: 66.17,
       acluF1: 67.15,
     },
-    link: 'https://arxiv.org/html/2502.17041#S5.T2',
+    link: 'https://arxiv.org/html/2502.17041v2#S5.T2',
     params: 8,
   },
   {
@@ -145,7 +145,7 @@ const rows: PaperComponents[] = [
       aclu: 66.67,
       acluF1: 66.67,
     },
-    link: 'https://arxiv.org/html/2502.17041#S5.T2',
+    link: 'https://arxiv.org/html/2502.17041v2#S5.T2',
     params: 8,
   },
   {
@@ -163,7 +163,7 @@ const rows: PaperComponents[] = [
       aclu: 69.56,
       acluF1: 69.57,
     },
-    link: 'https://arxiv.org/html/2502.17041#S5.T2',
+    link: 'https://arxiv.org/html/2502.17041v2#S5.T2',
   },
   {
     model: 'GPT-4o-mini',
@@ -180,7 +180,7 @@ const rows: PaperComponents[] = [
       aclu: 31.88,
       acluF1: 31.88,
     },
-    link: 'https://arxiv.org/html/2502.17041#S5.T2',
+    link: 'https://arxiv.org/html/2502.17041v2#S5.T2',
   },
   {
     model: 'QwQ-32B (PrivaCI-Bench, revision unspecified)',
@@ -197,7 +197,7 @@ const rows: PaperComponents[] = [
       aclu: 55.07,
       acluF1: 55.47,
     },
-    link: 'https://arxiv.org/html/2502.17041#S5.T2',
+    link: 'https://arxiv.org/html/2502.17041v2#S5.T2',
     params: 32,
   },
   {
@@ -215,7 +215,7 @@ const rows: PaperComponents[] = [
       aclu: 55.07,
       acluF1: 62.81,
     },
-    link: 'https://arxiv.org/html/2502.17041#S5.T2',
+    link: 'https://arxiv.org/html/2502.17041v2#S5.T2',
     params: 32,
   },
   {
@@ -233,7 +233,7 @@ const rows: PaperComponents[] = [
       aclu: 65.21,
       acluF1: 65.22,
     },
-    link: 'https://arxiv.org/html/2502.17041#S5.T2',
+    link: 'https://arxiv.org/html/2502.17041v2#S5.T2',
     params: 671,
   },
   {
@@ -251,15 +251,15 @@ const rows: PaperComponents[] = [
       aclu: 59.42,
       acluF1: 59.42,
     },
-    link: 'https://arxiv.org/html/2502.17041#S5.T2',
+    link: 'https://arxiv.org/html/2502.17041v2#S5.T2',
     params: 671,
   },
 ];
 
 const board: Leaderboard = {
   benchmark: 'privaci-bench',
-  url: 'https://arxiv.org/abs/2502.17041',
-  feed: 'https://arxiv.org/html/2502.17041',
+  url: 'https://arxiv.org/abs/2502.17041v2',
+  feed: 'https://arxiv.org/html/2502.17041v2',
   terms: 'Results from arXiv:2502.17041.',
   static: 'paper',
   headline:
@@ -286,9 +286,9 @@ const board: Leaderboard = {
     aiActNAF1: { name: 'EU AI Act · not applicable · F1', unit: '%', better: 'higher' },
   },
   async fetch() {
-    return paperChartRows(
+    return checkedArticleRows(
       board.feed,
-      '7672ceacbd1ddcb61b8bd85888d5c8e982d5fb1938286201a82c52bf816187ba',
+      '0f64941c8f39afee659445a713ca91235ce1daf9e7cb048bc55242ccd4895e1b',
       completePaperScores(rows, { kind: 'mean', keys: ['aiAct', 'gdpr', 'hipaa', 'aclu'] }),
     );
   },

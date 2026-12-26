@@ -112,3 +112,28 @@ test('the audited RSI price-basis update carries the GLM day but never masks a c
     }
   }
 });
+
+test('L-CiteEval carries Qwen’s first day across the reviewed article pin only for an unchanged result', () => {
+  const id = 'l-citeeval', name = 'Qwen2.5-3B-Instruct', model = 'qwen2-5-3b-instruct';
+  const setting = 'One-shot, 128K with YaRN from 32K context window';
+  const url = 'https://arxiv.org/abs/2410.02115', feed = 'https://arxiv.org/html/2410.02115';
+  const day = '2024-09-19', models = [{ id: model, name, released: day }];
+  const info = { link: feed + '#S4.T3', params: 3, open: true };
+  const row: Row = [id, name, setting, null, 7.85, null, null, null, { singleF1: 6 }, info];
+  const pinned = { ...info, link: feed + 'v2#S4.T3' };
+  const next: Row = [id, model, setting, null, 7.85, day, null, null, row[8], pinned];
+  const before = snapshot({ boards: { [id]: { url, feed } }, rows: [], others: [row] }, models);
+  const snap = (r: Row, revision = 'v2') =>
+    snapshot({ boards: { [id]: { url: url + revision, feed: feed + revision } }, rows: [r] }, models);
+  const data = ledger([id, '~' + name, setting, null, first]);
+  assert.deepEqual(updateLedger(data, before, snap(next), today).rows, []);
+  assert.deepEqual(data.rows[1], [id, model, setting, null, first]);
+  assert.equal(newPosts(before, snap(next, 'v3'), new Set()).rows.length, 1);
+  assert.equal(newPosts(before, snap([id, model, 'Zero-shot', null, ...next.slice(4)]), new Set()).rows.length, 1);
+  for (const [column, value] of [[4, 7.86], [5, '2024-09-20'], [8, { singleF1: 7 }],
+    [9, { ...pinned, link: feed + 'v2#S4.T4' }], [9, { ...pinned, params: 7 }]] as const) {
+    const changed = structuredClone(next);
+    changed[column] = value;
+    assert.equal(newPosts(before, snap(changed), new Set()).rows.length, 1);
+  }
+});
