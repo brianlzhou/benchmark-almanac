@@ -47273,23 +47273,27 @@
     "level": "competition",
     "scoring": "verified",
     "format": "agent-task",
-    "description": "Real-time chess benchmark where each model plays against Stockfish at fixed ladder levels under three wall-clock time controls (Lightning 10+1, Bullet 60s, and Blitz 3+2), ranking models by Elo alongside move time, timeouts, and cost per game.",
+    "description": "Models play timed chess against Stockfish. Spring Prompt reports Elo ratings, move times, timeouts and the cost per game for three time controls.",
     "org": "Spring Prompt",
     "released": "2026-10",
     "links": {
       "site": "https://springprompt.com/benchmarks/bulletbench",
-      "leaderboard": "https://springprompt.com/benchmarks/bulletbench"
+      "leaderboard": "https://springprompt.com/benchmarks/bulletbench",
+      "dataset": "https://springprompt.com/data"
     },
     "access": "private",
-    "note": "Published Elo ratings come from games against fixed Stockfish engine opponents rather than games between ranked models. Scores 45 models on Lightning 10+1 ladder Elo with 95% ranges, Bullet 60s and Blitz 3+2 Elo ratings, latency, timeout rate, and cost per game.",
+    "note": "Spring Prompt measures ladder Elo against Stockfish at fixed levels. Lightning 10+1 sets the headline. Bullet 60s and Blitz 3+2 have separate results, test dates and providers.",
     "unit": "elo",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://springprompt.com/benchmarks/bulletbench",
-      "https://springprompt.com/robots.txt"
+      "https://springprompt.com/robots.txt",
+      "https://springprompt.com/data",
+      "https://springprompt.com/data/bulletbench/results.json"
     ],
-    "added": "2026-11-24"
+    "added": "2026-11-24",
+    "metric": "Lightning 10+1 ladder Elo"
   },
   {
     "id": "bullshitbench",
@@ -51984,25 +51988,29 @@
     "level": "everyday",
     "scoring": "model-judged",
     "format": "open-ended",
-    "description": "Models write e-commerce product listings from product specs and images across 56 products and three runs each, graded for factual compliance, unsupported claims, and publish-ready consistency.",
+    "description": "Models write listings for 56 products from specifications and images. The headline measures the share that pass all three factual runs. Spring Prompt also reports one-run results and a separate sales brief.",
     "org": "Spring Prompt",
     "released": "2026-10",
     "links": {
       "paper": "https://springprompt.com/benchmarks/about",
       "site": "https://springprompt.com/benchmarks/catalogbench",
-      "leaderboard": "https://springprompt.com/benchmarks/catalogbench"
+      "leaderboard": "https://springprompt.com/benchmarks/catalogbench",
+      "dataset": "https://springprompt.com/data"
     },
     "access": "public+private-holdout",
-    "note": "Spring Prompt names GPT-6.1 Sol as the judge. Fifty-six public task specifications are downloadable while images and private tasks are withheld. Scores 36 models on reliably publish-ready factual listing rate (%), sales brief publish-ready rate, unsupported claim rate, cost per 10,000 products, and response time.",
+    "note": "GPT-6.1 Sol judges the listings. Reliability requires a pass on every run. Spring Prompt uses the mean pass rate to calculate cost per 1,000 accepted listings. The October 19 MiniMax M3.1 Flash timing comes from the dated download. The page repeats the November 4 timing and range.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://springprompt.com/benchmarks/catalogbench",
       "https://springprompt.com/robots.txt",
-      "https://www.springprompt.com/data"
+      "https://www.springprompt.com/data",
+      "https://springprompt.com/data",
+      "https://springprompt.com/data/catalogbench/results.json"
     ],
-    "added": "2026-11-24"
+    "added": "2026-11-24",
+    "metric": "Reliable factual listings"
   },
   {
     "id": "catalonia-independence-corpus",
@@ -91360,24 +91368,28 @@
     "level": "expert",
     "scoring": "model-judged",
     "format": "open-ended",
-    "description": "Models generate business slide presentations from six structured briefs, ranked by a pairwise deck rating from a three-model judging panel alongside presentability, factual accuracy, design quality, and cost per deck.",
+    "description": "Models create presentations from six business briefs. Three judges compare the decks in pairs. Spring Prompt also measures factual accuracy, design quality and cost.",
     "org": "Spring Prompt",
     "released": "2026-10",
     "links": {
       "paper": "https://springprompt.com/benchmarks/about",
       "site": "https://springprompt.com/benchmarks/deckbench",
-      "leaderboard": "https://springprompt.com/benchmarks/deckbench"
+      "leaderboard": "https://springprompt.com/benchmarks/deckbench",
+      "dataset": "https://springprompt.com/data"
     },
     "access": "public+private-holdout",
-    "note": "Spring Prompt publishes tasks and decks while holding back two of the six tasks. Scores 37 models on pairwise deck rating with 95% confidence ranges, plus presentable deck rate, accurate deck rate, design quality, and cost per deck.",
+    "note": "The judges decide by majority vote. The deck rating includes a 95% interval. Spring Prompt also reports the cost per presentable deck.",
     "unit": "rating",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://springprompt.com/benchmarks/deckbench",
-      "https://springprompt.com/robots.txt"
+      "https://springprompt.com/robots.txt",
+      "https://springprompt.com/data",
+      "https://springprompt.com/data/deckbench/results.json"
     ],
-    "added": "2026-11-24"
+    "added": "2026-11-24",
+    "metric": "Deck rating"
   },
   {
     "id": "exploitgym-honeypot-openai",
@@ -310464,19 +310476,23 @@
     "links": {
       "site": "https://springprompt.com/benchmarks/roasbench",
       "leaderboard": "https://springprompt.com/benchmarks/roasbench",
-      "paper": "https://springprompt.com/blog/how-we-built-roasbench"
+      "paper": "https://springprompt.com/blog/how-we-built-roasbench",
+      "dataset": "https://springprompt.com/data"
     },
     "access": "private",
-    "note": "Covers the October 2026 scoring revision, which Spring Prompt says is incomparable with the March 2026 release. Scores 37 models on overall 0 to 100 marketing performance score, simulated profit, profit per dollar spent, months over budget, months losing money, and run cost.",
+    "note": "Spring Prompt uses the October 2026 scoring revision. The authors caution against comparison with the March 2026 results. The leaderboard also reports simulated profit, budget overruns and the cost of a run.",
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://springprompt.com/benchmarks/roasbench",
       "https://springprompt.com/blog/how-we-built-roasbench",
-      "https://springprompt.com/robots.txt"
+      "https://springprompt.com/robots.txt",
+      "https://springprompt.com/data",
+      "https://springprompt.com/data/roasbench/results.json"
     ],
-    "added": "2026-11-24"
+    "added": "2026-11-24",
+    "metric": "Overall score"
   },
   {
     "id": "vals-robo-bench",
@@ -411571,18 +411587,21 @@
     "released": "2026-12",
     "links": {
       "site": "https://springprompt.com/benchmarks/writingbench",
-      "leaderboard": "https://springprompt.com/benchmarks/writingbench"
+      "leaderboard": "https://springprompt.com/benchmarks/writingbench",
+      "dataset": "https://springprompt.com/data"
     },
     "access": "public",
-    "note": "The authors compare a plain prompt with a prompt that asks the model to write like a person.",
+    "note": "Spring Prompt compares a plain prompt with a prompt that asks the model to write like a person. The two prompts have separate scores for sounding human and for readiness to send.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://springprompt.com/benchmarks/writingbench",
-      "https://github.com/X-PLUG/WritingBench"
+      "https://springprompt.com/data",
+      "https://springprompt.com/data/writingbench/results.json"
     ],
-    "added": "2026-12-07"
+    "added": "2026-12-07",
+    "metric": "Ready to send with a plain prompt"
   },
   {
     "id": "wsc",
