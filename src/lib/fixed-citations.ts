@@ -348,6 +348,7 @@ export const reportSources = new Map<string, string>([
   ['spatial-intelligence-index', 'https://www.axisspatial.com/blog/geospatial-ai-benchmark#first-results'],
   ['specdecode-rl', 'https://github.com/semioz/specdecode-rl#results'],
   ['speko-s2s-20-turn', 'https://speko.com/blog/gpt-realtime-2-1-mini-best-value'],
+  ['stagehand-model-scorecard', 'https://tokenspend.dev/evals/stagehand'],
   ['stationerybench-robocurve', 'https://openai.robocurve.org/stationerybench/'],
   ['step-swe-bench', 'https://static.stepfun.com/blog/step-3.7-flash/'],
   ['success-detection-google', 'https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-robotics-er-2/'],
