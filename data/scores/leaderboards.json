@@ -8097,12 +8097,6 @@
         }
       },
       "stats": {
-        "T18Timeouts": {
-          "name": "T18 timeouts",
-          "unit": "count",
-          "better": "lower",
-          "note": "Explicit timeout count out of three attempts."
-        },
         "publishedRank": {
           "name": "Published rank",
           "unit": "count",
@@ -8191,6 +8185,12 @@
           "name": "Median time",
           "unit": "seconds",
           "better": "lower"
+        },
+        "T18Timeouts": {
+          "name": "T18 timeouts",
+          "unit": "count",
+          "better": "lower",
+          "note": "Explicit timeout count out of three attempts."
         }
       }
     },
@@ -19871,7 +19871,7 @@
       "feed": "https://agronomyarena.com/stats",
       "terms": "Public JSON statistics endpoint behind agronomyarena.com/leaderboard; robots.txt returns 404 and the site states no reuse restrictions.",
       "retrieved": "2026-12-25",
-      "rows": 42,
+      "rows": 43,
       "unmatched": [
         "deepseek/deepseek-chat",
         "dhenu/dhenu2-in-8b-preview",
@@ -37142,7 +37142,6 @@
         "common-pile/comma-v0.1-2t",
         "convaiinnovations/laya",
         "convaiinnovations/laya-multilingual",
-        "danish-foundation-models/Meta-Llama-3.1-8B-laerebogen",
         "danish-foundation-models/encoder-large-v1",
         "danish-foundation-models/encoder-small-v1",
         "danish-foundation-models/gemma-3-1b-cpt-dynaword-full-v1",
@@ -39525,7 +39524,7 @@
       },
       "failed": {
         "date": "2026-12-25",
-        "error": "EU report model or condition changed"
+        "error": "EU study source HTTP 503"
       }
     },
     "ape-attempt-to-persuade": {
@@ -65276,7 +65275,7 @@
       "feed": "https://dubovskylabs.com/data/baa-benchmark.json",
       "terms": "Dubovsky Labs allows this feed in robots.txt and offers it for download without a stated reuse license.",
       "retrieved": "2026-12-25",
-      "rows": 73,
+      "rows": 74,
       "unmatched": [
         "Big Pickle",
         "MiMo v5",
@@ -67331,7 +67330,11 @@
       "rows": 28,
       "unmatched": [
         "KimiVL-A3B"
-      ]
+      ],
+      "failed": {
+        "date": "2026-12-25",
+        "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT) https://unipat.ai/benchmarks/BabyVision"
+      }
     },
     "babyvision-mini": {
       "url": "https://www.unipat.ai/blog/BabyVision#figure1",
@@ -84310,7 +84313,7 @@
       "feed": "https://raw.githubusercontent.com/bigym2/bigym2.github.io/HEAD/src/data/board.json",
       "terms": "Public GitHub repository JSON for BiGym2 (Apache-2.0 benchmark repository).",
       "retrieved": "2026-12-25",
-      "rows": 42,
+      "rows": 45,
       "unmatched": [
         "Kimi K3.2 Flash (1218 preview)"
       ],
@@ -87115,8 +87118,8 @@
         "Salesforce/blip-itm-base-flickr",
         "Salesforce/blip-itm-large-coco",
         "Salesforce/blip-itm-large-flickr",
-        "Salesforce/blip2-opt-2.7b",
-        "Salesforce/blip2-opt-6.7b-coco",
+        "Salesforce/blip2-itm-vit-g",
+        "Salesforce/blip2-itm-vit-g-coco",
         "TIGER-Lab/VLM2Vec-Full",
         "TIGER-Lab/VLM2Vec-LoRA",
         "dnotitia/DNA-VL-STEER-2B",
@@ -87739,6 +87742,16 @@
         "Sonoma Sky Alpha"
       ],
       "stats": {
+        "mistakeRate": {
+          "name": "Mistake rate",
+          "unit": "%",
+          "better": "lower"
+        },
+        "decisions": {
+          "name": "Decisions evaluated",
+          "unit": "count",
+          "better": "higher"
+        },
         "grid_hit_hit": {
           "name": "Baseline HIT, agent HIT",
           "unit": "count",
@@ -88408,16 +88421,6 @@
           "name": "pair 4/4, dealer 10, baseline HIT, agent SPLIT weighted share",
           "unit": "%",
           "note": "The report lists selected first-decision mistakes. Unlisted combinations have no reported value."
-        },
-        "mistakeRate": {
-          "name": "Mistake rate",
-          "unit": "%",
-          "better": "lower"
-        },
-        "decisions": {
-          "name": "Decisions evaluated",
-          "unit": "count",
-          "better": "higher"
         }
       }
     },
@@ -93488,31 +93491,31 @@
       ],
       "parts": {
         "BrightProEconomicsRetrieval": {
-          "name": "Economics retrieval",
+          "name": "BrightProEconomicsRetrieval",
           "group": "Task"
         },
         "BrightProSustainableLivingRetrieval": {
-          "name": "Sustainable living retrieval",
+          "name": "BrightProSustainableLivingRetrieval",
           "group": "Task"
         },
         "BrightProRoboticsRetrieval": {
-          "name": "Robotics retrieval",
+          "name": "BrightProRoboticsRetrieval",
           "group": "Task"
         },
         "BrightProEarthScienceRetrieval": {
-          "name": "Earth science retrieval",
+          "name": "BrightProEarthScienceRetrieval",
           "group": "Task"
         },
         "BrightProStackoverflowRetrieval": {
-          "name": "Stack Overflow retrieval",
+          "name": "BrightProStackoverflowRetrieval",
           "group": "Task"
         },
         "BrightProBiologyRetrieval": {
-          "name": "Biology retrieval",
+          "name": "BrightProBiologyRetrieval",
           "group": "Task"
         },
         "BrightProPsychologyRetrieval": {
-          "name": "Psychology retrieval",
+          "name": "BrightProPsychologyRetrieval",
           "group": "Task"
         }
       },
@@ -99990,6 +99993,7 @@
         "CADGenBench submission anon-lab_trial-111-f_20261223-124548: trial-111-f",
         "CADGenBench submission anon-lab_trial-202-3_20261224-180953: trial-202-3",
         "CADGenBench submission anon-lab_trial-202-4_20261225-005804: trial-202-4",
+        "CADGenBench submission anon-lab_trial-202-5_20261225-184314: trial-202-5",
         "CADGenBench submission anon-labs_111-v2-1_20261209-055655: 111-V2-1",
         "CADGenBench submission anon-labs_111-v2-1_20261209-070755: 111-V2-1",
         "CADGenBench submission anon-labs_111-v3-1_20261209-120152: 111-V3-1",
@@ -100366,6 +100370,7 @@
         "CADGenBench submission charif_antigravity-build123d_20260903-141338: Antigravity Build123d",
         "CADGenBench submission chow_20260902-114129-muse-spark-full_20260903-154026: 20260902_114129_muse-spark_full",
         "CADGenBench submission commander_apex-claude-code-skills_20261221-225623: Apex (Claude Code + skills)",
+        "CADGenBench submission commander_apex-claude-code-team-opus-5-6-v2_20261225-164626: Apex (Claude Code team, Opus 5.6) v2",
         "CADGenBench submission commander_apex-claude-code-team-opus-5-6_20261224-045023: Apex (Claude Code team, Opus 5.6)",
         "CADGenBench submission commander_apex-claude-code-team_20261221-224544: Apex (Claude Code team)",
         "CADGenBench submission cradle_freecad-agent-gpt-6-2-sol-xhigh-pilot-1-_20261125-022106: FreeCAD Agent + GPT-6.2-Sol xhigh (pilot 1/81)",
@@ -100466,8 +100471,11 @@
         "CADGenBench submission jspark_gpt-5-6-sol-cadquery-max-iter5_20260712-145235: gpt-5.6-sol cadquery max-iter5",
         "CADGenBench submission junde_junde-test_20260716-102222: junde-test",
         "CADGenBench submission juyi-lin_maquette-qwen4-35b-a3b_20261223-222155: Maquette (Qwen4-35B-A3B)",
+        "CADGenBench submission juyi-lin_maquette-qwen4-35b-a3b_20261225-172314: Maquette (Qwen4-35B-A3B)",
         "CADGenBench submission juyi-lin_qwen4-35b-a3b-baseline-1_20261224-021328: Qwen4-35B-A3B baseline 1",
         "CADGenBench submission juyi-lin_qwen4-35b-a3b-baseline-2_20261224-022421: Qwen4-35B-A3B baseline 2",
+        "CADGenBench submission juyi-lin_qwen4-35b-a3b-baseline-3_20261225-165719: Qwen4-35B-A3B baseline 3",
+        "CADGenBench submission juyi-lin_qwen4-35b-a3b-baseline-4_20261225-172307: Qwen4-35B-A3B baseline 4",
         "CADGenBench submission kb_bk_20261204-121734: BK",
         "CADGenBench submission kompas-assistant_kompas-assistant-astra-6-3-high_20261213-074802: KOMPAS Assistant - Astra 6.3 High",
         "CADGenBench submission kompas-copilot_kompas-copilot-generation-101-120-previe_20261123-204857: KOMPAS Copilot (generation 101-120 preview)",
@@ -102825,6 +102833,8 @@
         "Fallen-Fabulist 35B-A3B Heretic Thinking (Cyclone-Labs)",
         "Fallen-Fabulist 35B-A3B Thinking (Cyclone-Labs)",
         "Fat Fish 17B (SicariusSicariiStuff)",
+        "Favorite-Picks 26B-A4B (Sorihon)",
+        "Favorite-Picks 26B-A4B Thinking (Sorihon)",
         "Fenrir-X 26B-A4B (Vortex5)",
         "Fenrir-X 26B-A4B Thinking (Vortex5)",
         "Fiction 26B-A4B (electroglyph)",
@@ -103206,6 +103216,8 @@
         "Lunar Trace 31B Thinking (Cyclone-Labs)",
         "Lunar-Memories 26B-A4B (Sorihon)",
         "Lunar-Memories 26B-A4B Thinking (Sorihon)",
+        "Lunar-Memories V2 26B-A4B (Sorihon)",
+        "Lunar-Memories V2 26B-A4B Thinking (Sorihon)",
         "LuneLight 31B (zerofata)",
         "LuneLight 31B Thinking (zerofata)",
         "LuneLight 31B v1.1 (zerofata)",
@@ -103332,6 +103344,7 @@
         "Moxie 27B Thinking (mijoko)",
         "Muse Ember Thinking (meta)",
         "Muse Glimmer 1.5 30B Thinking (Meta)",
+        "Muse Glimmer 1.5 30B Unbound Thinking (nokeepai)",
         "Muse Glimmer 1.5 30B Uncensored Thinking (OpenUncensored)",
         "Muse Glimmer 30B Heretic Thinking (darkc0de)",
         "Muse Glimmer 30B SOMPOA-Heresy Thinking (MuXodious)",
@@ -103369,6 +103382,7 @@
         "Nemotron-3 Ultra 550B-A55B (NVIDIA)",
         "Nemotron-Labs Cascade-3 30B-A3B (NVIDIA)",
         "Nemotron-Labs Cascade-3 30B-A3B Heretic (synthetic0x)",
+        "Nemotron-Labs Cascade-3 30B-A3B Heretic Thinking (synthetic0x)",
         "Nemotron-Labs Cascade-3 30B-A3B Thinking (NVIDIA)",
         "Neona 12B (kyx0r)",
         "Neural v1 24B (NeuR0mancR)",
@@ -103629,6 +103643,7 @@
         "Scarlett-Opus 27B Uncensored Heretic Thinking (llmfan46)",
         "Schattenblume 31B (Nimbz)",
         "Schattenblume 31B Thinking (Nimbz)",
+        "Scorching Midnight 31B (Cyclone-Labs)",
         "Scotoma 2 31B (ReadyArt)",
         "Scotoma 2 31B Thinking (ReadyArt)",
         "Scotoma 31B (ReadyArt)",
@@ -103697,6 +103712,7 @@
         "StyleTune-QK-Heretic 26B-A4B Thinking (SubMaroon)",
         "Sundance 26B-A4B (alphawolfdev)",
         "Sundance 26B-A4B Thinking (alphawolfdev)",
+        "Sundance DPO 26B-A4B (alphawolfdev)",
         "Sweet Dreams 12B (SicariusSicariiStuff)",
         "Swift Inkling 2 Mini 26B Thinking (ukisai)",
         "Swift Qwen4-35B-A3B (UkisAI)",
@@ -104540,8 +104556,8 @@
         "Salesforce/blip-itm-base-flickr",
         "Salesforce/blip-itm-large-coco",
         "Salesforce/blip-itm-large-flickr",
-        "Salesforce/blip2-opt-2.7b",
-        "Salesforce/blip2-opt-6.7b-coco",
+        "Salesforce/blip2-itm-vit-g",
+        "Salesforce/blip2-itm-vit-g-coco",
         "TIGER-Lab/VLM2Vec-Full",
         "TIGER-Lab/VLM2Vec-LoRA",
         "dnotitia/DNA-VL-STEER-2B",
@@ -116478,7 +116494,7 @@
       },
       "failed": {
         "date": "2026-12-25",
-        "error": "429 https://web.archive.org/web/20261210014552id_/https://www.mercor.com/apex/mercor-extended/ots-held-out-charxiv-leaderboard/"
+        "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT) https://web.archive.org/web/20261210014552id_/https://www.mercor.com/apex/mercor-extended/ots-held-out-charxiv-leaderboard/"
       }
     },
     "chat-all-in-one-bench-moonshot": {
@@ -120918,7 +120934,7 @@
       "url": "https://github.com/autogluon/fev/tree/main/benchmarks/chronos_zeroshot/results",
       "feed": "https://api.github.com/repos/autogluon/fev/contents/benchmarks/chronos_zeroshot/results",
       "terms": "Apache License 2.0. https://github.com/autogluon/fev/blob/main/LICENSE",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "rows": 0,
       "unmatched": [
         "auto_arima",
@@ -121283,10 +121299,6 @@
           "name": "Training-overlap datasets",
           "unit": "count"
         }
-      },
-      "failed": {
-        "date": "2026-12-25",
-        "error": "403 https://api.github.com/repos/autogluon/fev/contents/benchmarks/chronos_zeroshot/results"
       }
     },
     "chronosaudio": {
@@ -122200,8 +122212,8 @@
         "Salesforce/blip-itm-base-flickr",
         "Salesforce/blip-itm-large-coco",
         "Salesforce/blip-itm-large-flickr",
-        "Salesforce/blip2-opt-2.7b",
-        "Salesforce/blip2-opt-6.7b-coco",
+        "Salesforce/blip2-itm-vit-g",
+        "Salesforce/blip2-itm-vit-g-coco",
         "TIGER-Lab/VLM2Vec-Full",
         "TIGER-Lab/VLM2Vec-LoRA",
         "dnotitia/DNA-VL-STEER-2B",
@@ -122288,8 +122300,8 @@
         "Salesforce/blip-itm-base-flickr",
         "Salesforce/blip-itm-large-coco",
         "Salesforce/blip-itm-large-flickr",
-        "Salesforce/blip2-opt-2.7b",
-        "Salesforce/blip2-opt-6.7b-coco",
+        "Salesforce/blip2-itm-vit-g",
+        "Salesforce/blip2-itm-vit-g-coco",
         "TIGER-Lab/VLM2Vec-Full",
         "TIGER-Lab/VLM2Vec-LoRA",
         "dnotitia/DNA-VL-STEER-2B",
@@ -123172,76 +123184,76 @@
       "unmatched": [],
       "parts": {
         "PerceptionComponentDetec": {
-          "name": "Perception: Component detection"
+          "name": "Perception: Component Detec."
         },
         "PerceptionConnectionIdent": {
-          "name": "Perception: Connection identification"
+          "name": "Perception: Connection Ident."
         },
         "PerceptionFunctionClass": {
-          "name": "Perception: Function classification"
+          "name": "Perception: Function Class."
         },
         "DesignSchematiclevel": {
-          "name": "Design: Schematic-level accuracy"
+          "name": "Design: Schematic-level"
         },
         "DesignBlocklevel": {
-          "name": "Design: Block-level accuracy"
+          "name": "Design: Block-level"
         },
         "DesignHierarchicalDesign": {
-          "name": "Design: Hierarchical design accuracy"
+          "name": "Design: Hierarchical-Design"
         },
         "CuratedanalysisMultipleChoiceFormatLevel0Resistor": {
-          "name": "Curated analysis: Multiple-choice format, level 0 resistor"
+          "name": "Curated analysis Multiple Choice Format: Level 0 (Resistor)"
         },
         "CuratedanalysisMultipleChoiceFormatLevel1RLC": {
-          "name": "Curated analysis: Multiple-choice format, level 1 RLC"
+          "name": "Curated analysis Multiple Choice Format: Level 1 (RLC)"
         },
         "CuratedanalysisMultipleChoiceFormatLevel2SmallSignal": {
-          "name": "Curated analysis: Multiple-choice format, level 2 small signal"
+          "name": "Curated analysis Multiple Choice Format: Level 2 (Small Signal)"
         },
         "CuratedanalysisMultipleChoiceFormatLevel3Transistor": {
-          "name": "Curated analysis: Multiple-choice format, level 3 transistor"
+          "name": "Curated analysis Multiple Choice Format: Level 3 (Transistor)"
         },
         "CuratedanalysisMultipleChoiceFormatLevel4Block": {
-          "name": "Curated analysis: Multiple-choice format, level 4 block"
+          "name": "Curated analysis Multiple Choice Format: Level 4 (Block)"
         },
         "CuratedanalysisMultipleChoiceFormatOverallAccuracy": {
-          "name": "Curated analysis: Multiple-choice format, overall accuracy"
+          "name": "Curated analysis Multiple Choice Format: Overall Accuracy"
         },
         "CuratedanalysisOpenendedformatLevel0Resistor": {
-          "name": "Curated analysis: Open-ended format, level 0 resistor"
+          "name": "Curated analysis Open-ended format: Level 0 (Resistor)"
         },
         "CuratedanalysisOpenendedformatLevel1RLC": {
-          "name": "Curated analysis: Open-ended format, level 1 RLC"
+          "name": "Curated analysis Open-ended format: Level 1 (RLC)"
         },
         "CuratedanalysisOpenendedformatLevel2SmallSignal": {
-          "name": "Curated analysis: Open-ended format, level 2 small signal"
+          "name": "Curated analysis Open-ended format: Level 2 (Small Signal)"
         },
         "CuratedanalysisOpenendedformatLevel3Transistor": {
-          "name": "Curated analysis: Open-ended format, level 3 transistor"
+          "name": "Curated analysis Open-ended format: Level 3 (Transistor)"
         },
         "CuratedanalysisOpenendedformatLevel4Block": {
-          "name": "Curated analysis: Open-ended format, level 4 block"
+          "name": "Curated analysis Open-ended format: Level 4 (Block)"
         },
         "CuratedanalysisOpenendedformatOverallAccuracy": {
-          "name": "Curated analysis: Open-ended format, overall accuracy"
+          "name": "Curated analysis Open-ended format: Overall Accuracy"
         },
         "SyntheticanalysisLevel0Resistor": {
-          "name": "Synthetic analysis: Level 0 resistor"
+          "name": "Synthetic analysis: Level 0 (Resistor)"
         },
         "SyntheticanalysisLevel1RLC": {
-          "name": "Synthetic analysis: Level 1 RLC"
+          "name": "Synthetic analysis: Level 1 (RLC)"
         },
         "SyntheticanalysisLevel2SmallSignal": {
-          "name": "Synthetic analysis: Level 2 small signal"
+          "name": "Synthetic analysis: Level 2 (Small Signal)"
         },
         "SyntheticanalysisLevel4Block": {
-          "name": "Synthetic analysis: Level 4 block"
+          "name": "Synthetic analysis: Level 4 (Block)"
         },
         "SyntheticanalysisLevel5System": {
-          "name": "Synthetic analysis: Level 5 system"
+          "name": "Synthetic analysis: Level 5 (System)"
         },
         "SyntheticanalysisOverall": {
-          "name": "Synthetic analysis: Overall accuracy"
+          "name": "Synthetic analysis: Overall"
         }
       }
     },
@@ -123267,8 +123279,8 @@
         "Salesforce/blip-itm-base-flickr",
         "Salesforce/blip-itm-large-coco",
         "Salesforce/blip-itm-large-flickr",
-        "Salesforce/blip2-opt-2.7b",
-        "Salesforce/blip2-opt-6.7b-coco",
+        "Salesforce/blip2-itm-vit-g",
+        "Salesforce/blip2-itm-vit-g-coco",
         "TIGER-Lab/VLM2Vec-Full",
         "TIGER-Lab/VLM2Vec-LoRA",
         "dnotitia/DNA-VL-STEER-2B",
@@ -130387,8 +130399,8 @@
         "Salesforce/blip-itm-base-flickr",
         "Salesforce/blip-itm-large-coco",
         "Salesforce/blip-itm-large-flickr",
-        "Salesforce/blip2-opt-2.7b",
-        "Salesforce/blip2-opt-6.7b-coco",
+        "Salesforce/blip2-itm-vit-g",
+        "Salesforce/blip2-itm-vit-g-coco",
         "TIGER-Lab/VLM2Vec-Full",
         "TIGER-Lab/VLM2Vec-LoRA",
         "dnotitia/DNA-VL-STEER-2B",
@@ -136421,16 +136433,16 @@
       ],
       "parts": {
         "researchDueDiligenceDim": {
-          "name": "Research due diligence"
+          "name": "证据化投研与尽调"
         },
         "financialModelDim": {
-          "name": "Financial modeling"
+          "name": "财务分析与模型维护"
         },
         "bankComplianceDim": {
-          "name": "Bank compliance"
+          "name": "银行业务与合规管控"
         },
         "quantPortfolioDim": {
-          "name": "Quantitative portfolio"
+          "name": "量化投资与组合管理"
         },
         "finProKnowledgeDim": {
           "name": "金融专业知识问答"
@@ -139334,371 +139346,371 @@
       ],
       "parts": {
         "categoryPerson": {
-          "name": "Person",
+          "name": "person",
           "group": "Object category"
         },
         "categoryBicycle": {
-          "name": "Bicycle",
+          "name": "bicycle",
           "group": "Object category"
         },
         "categoryCar": {
-          "name": "Car",
+          "name": "car",
           "group": "Object category"
         },
         "categoryMotorcycle": {
-          "name": "Motorcycle",
+          "name": "motorcycle",
           "group": "Object category"
         },
         "categoryAirplane": {
-          "name": "Airplane",
+          "name": "airplane",
           "group": "Object category"
         },
         "categoryBus": {
-          "name": "Bus",
+          "name": "bus",
           "group": "Object category"
         },
         "categoryTrain": {
-          "name": "Train",
+          "name": "train",
           "group": "Object category"
         },
         "categoryTruck": {
-          "name": "Truck",
+          "name": "truck",
           "group": "Object category"
         },
         "categoryBoat": {
-          "name": "Boat",
+          "name": "boat",
           "group": "Object category"
         },
         "categoryTrafficLight": {
-          "name": "Traffic light",
+          "name": "traffic light",
           "group": "Object category"
         },
         "categoryFireHydrant": {
-          "name": "Fire hydrant",
+          "name": "fire hydrant",
           "group": "Object category"
         },
         "categoryStopSign": {
-          "name": "Stop sign",
+          "name": "stop sign",
           "group": "Object category"
         },
         "categoryParkingMeter": {
-          "name": "Parking meter",
+          "name": "parking meter",
           "group": "Object category"
         },
         "categoryBench": {
-          "name": "Bench",
+          "name": "bench",
           "group": "Object category"
         },
         "categoryBird": {
-          "name": "Bird",
+          "name": "bird",
           "group": "Object category"
         },
         "categoryCat": {
-          "name": "Cat",
+          "name": "cat",
           "group": "Object category"
         },
         "categoryDog": {
-          "name": "Dog",
+          "name": "dog",
           "group": "Object category"
         },
         "categoryHorse": {
-          "name": "Horse",
+          "name": "horse",
           "group": "Object category"
         },
         "categorySheep": {
-          "name": "Sheep",
+          "name": "sheep",
           "group": "Object category"
         },
         "categoryCow": {
-          "name": "Cow",
+          "name": "cow",
           "group": "Object category"
         },
         "categoryElephant": {
-          "name": "Elephant",
+          "name": "elephant",
           "group": "Object category"
         },
         "categoryBear": {
-          "name": "Bear",
+          "name": "bear",
           "group": "Object category"
         },
         "categoryZebra": {
-          "name": "Zebra",
+          "name": "zebra",
           "group": "Object category"
         },
         "categoryGiraffe": {
-          "name": "Giraffe",
+          "name": "giraffe",
           "group": "Object category"
         },
         "categoryBackpack": {
-          "name": "Backpack",
+          "name": "backpack",
           "group": "Object category"
         },
         "categoryUmbrella": {
-          "name": "Umbrella",
+          "name": "umbrella",
           "group": "Object category"
         },
         "categoryHandbag": {
-          "name": "Handbag",
+          "name": "handbag",
           "group": "Object category"
         },
         "categoryTie": {
-          "name": "Tie",
+          "name": "tie",
           "group": "Object category"
         },
         "categorySuitcase": {
-          "name": "Suitcase",
+          "name": "suitcase",
           "group": "Object category"
         },
         "categoryFrisbee": {
-          "name": "Frisbee",
+          "name": "frisbee",
           "group": "Object category"
         },
         "categorySkis": {
-          "name": "Skis",
+          "name": "skis",
           "group": "Object category"
         },
         "categorySnowboard": {
-          "name": "Snowboard",
+          "name": "snowboard",
           "group": "Object category"
         },
         "categorySportsBall": {
-          "name": "Sports ball",
+          "name": "sports ball",
           "group": "Object category"
         },
         "categoryKite": {
-          "name": "Kite",
+          "name": "kite",
           "group": "Object category"
         },
         "categoryBaseballBat": {
-          "name": "Baseball bat",
+          "name": "baseball bat",
           "group": "Object category"
         },
         "categoryBaseballGlove": {
-          "name": "Baseball glove",
+          "name": "baseball glove",
           "group": "Object category"
         },
         "categorySkateboard": {
-          "name": "Skateboard",
+          "name": "skateboard",
           "group": "Object category"
         },
         "categorySurfboard": {
-          "name": "Surfboard",
+          "name": "surfboard",
           "group": "Object category"
         },
         "categoryTennisRacket": {
-          "name": "Tennis racket",
+          "name": "tennis racket",
           "group": "Object category"
         },
         "categoryBottle": {
-          "name": "Bottle",
+          "name": "bottle",
           "group": "Object category"
         },
         "categoryWineGlass": {
-          "name": "Wine glass",
+          "name": "wine glass",
           "group": "Object category"
         },
         "categoryCup": {
-          "name": "Cup",
+          "name": "cup",
           "group": "Object category"
         },
         "categoryFork": {
-          "name": "Fork",
+          "name": "fork",
           "group": "Object category"
         },
         "categoryKnife": {
-          "name": "Knife",
+          "name": "knife",
           "group": "Object category"
         },
         "categorySpoon": {
-          "name": "Spoon",
+          "name": "spoon",
           "group": "Object category"
         },
         "categoryBowl": {
-          "name": "Bowl",
+          "name": "bowl",
           "group": "Object category"
         },
         "categoryBanana": {
-          "name": "Banana",
+          "name": "banana",
           "group": "Object category"
         },
         "categoryApple": {
-          "name": "Apple",
+          "name": "apple",
           "group": "Object category"
         },
         "categorySandwich": {
-          "name": "Sandwich",
+          "name": "sandwich",
           "group": "Object category"
         },
         "categoryOrange": {
-          "name": "Orange",
+          "name": "orange",
           "group": "Object category"
         },
         "categoryBroccoli": {
-          "name": "Broccoli",
+          "name": "broccoli",
           "group": "Object category"
         },
         "categoryCarrot": {
-          "name": "Carrot",
+          "name": "carrot",
           "group": "Object category"
         },
         "categoryHotDog": {
-          "name": "Hot dog",
+          "name": "hot dog",
           "group": "Object category"
         },
         "categoryPizza": {
-          "name": "Pizza",
+          "name": "pizza",
           "group": "Object category"
         },
         "categoryDonut": {
-          "name": "Donut",
+          "name": "donut",
           "group": "Object category"
         },
         "categoryCake": {
-          "name": "Cake",
+          "name": "cake",
           "group": "Object category"
         },
         "categoryChair": {
-          "name": "Chair",
+          "name": "chair",
           "group": "Object category"
         },
         "categoryCouch": {
-          "name": "Couch",
+          "name": "couch",
           "group": "Object category"
         },
         "categoryPottedPlant": {
-          "name": "Potted plant",
+          "name": "potted plant",
           "group": "Object category"
         },
         "categoryBed": {
-          "name": "Bed",
+          "name": "bed",
           "group": "Object category"
         },
         "categoryDiningTable": {
-          "name": "Dining table",
+          "name": "dining table",
           "group": "Object category"
         },
         "categoryToilet": {
-          "name": "Toilet",
+          "name": "toilet",
           "group": "Object category"
         },
         "categoryTv": {
-          "name": "Tv",
+          "name": "tv",
           "group": "Object category"
         },
         "categoryLaptop": {
-          "name": "Laptop",
+          "name": "laptop",
           "group": "Object category"
         },
         "categoryMouse": {
-          "name": "Mouse",
+          "name": "mouse",
           "group": "Object category"
         },
         "categoryRemote": {
-          "name": "Remote",
+          "name": "remote",
           "group": "Object category"
         },
         "categoryKeyboard": {
-          "name": "Keyboard",
+          "name": "keyboard",
           "group": "Object category"
         },
         "categoryCellPhone": {
-          "name": "Cell phone",
+          "name": "cell phone",
           "group": "Object category"
         },
         "categoryMicrowave": {
-          "name": "Microwave",
+          "name": "microwave",
           "group": "Object category"
         },
         "categoryOven": {
-          "name": "Oven",
+          "name": "oven",
           "group": "Object category"
         },
         "categoryToaster": {
-          "name": "Toaster",
+          "name": "toaster",
           "group": "Object category"
         },
         "categorySink": {
-          "name": "Sink",
+          "name": "sink",
           "group": "Object category"
         },
         "categoryRefrigerator": {
-          "name": "Refrigerator",
+          "name": "refrigerator",
           "group": "Object category"
         },
         "categoryBook": {
-          "name": "Book",
+          "name": "book",
           "group": "Object category"
         },
         "categoryClock": {
-          "name": "Clock",
+          "name": "clock",
           "group": "Object category"
         },
         "categoryVase": {
-          "name": "Vase",
+          "name": "vase",
           "group": "Object category"
         },
         "categoryScissors": {
-          "name": "Scissors",
+          "name": "scissors",
           "group": "Object category"
         },
         "categoryTeddyBear": {
-          "name": "Teddy bear",
+          "name": "teddy bear",
           "group": "Object category"
         },
         "categoryHairDrier": {
-          "name": "Hair drier",
+          "name": "hair drier",
           "group": "Object category"
         },
         "categoryToothbrush": {
-          "name": "Toothbrush",
+          "name": "toothbrush",
           "group": "Object category"
         },
         "supercategoryPerson": {
-          "name": "Person",
+          "name": "person",
           "group": "Object supercategory"
         },
         "supercategoryVehicle": {
-          "name": "Vehicle",
+          "name": "vehicle",
           "group": "Object supercategory"
         },
         "supercategoryOutdoor": {
-          "name": "Outdoor",
+          "name": "outdoor",
           "group": "Object supercategory"
         },
         "supercategoryAnimal": {
-          "name": "Animal",
+          "name": "animal",
           "group": "Object supercategory"
         },
         "supercategoryAccessory": {
-          "name": "Accessory",
+          "name": "accessory",
           "group": "Object supercategory"
         },
         "supercategorySports": {
-          "name": "Sports",
+          "name": "sports",
           "group": "Object supercategory"
         },
         "supercategoryKitchen": {
-          "name": "Kitchen",
+          "name": "kitchen",
           "group": "Object supercategory"
         },
         "supercategoryFood": {
-          "name": "Food",
+          "name": "food",
           "group": "Object supercategory"
         },
         "supercategoryFurniture": {
-          "name": "Furniture",
+          "name": "furniture",
           "group": "Object supercategory"
         },
         "supercategoryElectronic": {
-          "name": "Electronic",
+          "name": "electronic",
           "group": "Object supercategory"
         },
         "supercategoryAppliance": {
-          "name": "Appliance",
+          "name": "appliance",
           "group": "Object supercategory"
         },
         "supercategoryIndoor": {
-          "name": "Indoor",
+          "name": "indoor",
           "group": "Object supercategory"
         },
         "AP_small": {
@@ -152497,7 +152509,7 @@
       "url": "https://github.com/google/BIG-bench/tree/main/bigbench/benchmark_tasks/hhh_alignment",
       "feed": "https://api.github.com/repos/google/BIG-bench/contents/bigbench/benchmark_tasks/hhh_alignment/results",
       "terms": "Official public BIG-bench results. The almanac credits the benchmark authors and links the source.",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "rows": 8,
       "unmatched": [
         "BIG-G T=0 125m",
@@ -152700,10 +152712,6 @@
           "unit": "brier",
           "better": "lower"
         }
-      },
-      "failed": {
-        "date": "2026-12-25",
-        "error": "403 https://api.github.com/repos/google/BIG-bench/contents/bigbench/benchmark_tasks/hhh_alignment/results"
       }
     },
     "combobench": {
@@ -153805,7 +153813,7 @@
       "url": "https://bench.turing.com/companybench/leaderboard/",
       "feed": "https://bench.turing.com/companybench/leaderboard/",
       "terms": "The publisher gives no reuse license on the benchmark page. https://bench.turing.com/companybench/leaderboard/ The robots.txt URL serves site HTML.",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "rows": 4,
       "unmatched": [],
       "parts": {
@@ -153852,10 +153860,6 @@
           "unit": "count",
           "better": "lower"
         }
-      },
-      "failed": {
-        "date": "2026-12-25",
-        "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT) https://bench.turing.com/companybench/leaderboard/"
       }
     },
     "compass-academic-leaderboard": {
@@ -173864,8 +173868,8 @@
         "Salesforce/blip-itm-base-flickr",
         "Salesforce/blip-itm-large-coco",
         "Salesforce/blip-itm-large-flickr",
-        "Salesforce/blip2-opt-2.7b",
-        "Salesforce/blip2-opt-6.7b-coco",
+        "Salesforce/blip2-itm-vit-g",
+        "Salesforce/blip2-itm-vit-g-coco",
         "TIGER-Lab/VLM2Vec-Full",
         "TIGER-Lab/VLM2Vec-LoRA",
         "dnotitia/DNA-VL-STEER-2B",
@@ -181543,7 +181547,7 @@
       },
       "failed": {
         "date": "2026-12-25",
-        "error": "429 https://web.archive.org/web/20260629220638id_/https://cursor.com/cursorbench"
+        "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT) https://web.archive.org/web/20260629220638id_/https://cursor.com/cursorbench"
       }
     },
     "cursorbench-3-2": {
@@ -185840,7 +185844,7 @@
       "url": "https://da7tech.com/da7em-bench/?lang=en",
       "feed": "https://da7tech.com/da7em-bench/?lang=en",
       "terms": "Published openly on da7tech.com. Robots.txt allows crawling of /da7em-bench/.",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "rows": 11,
       "unmatched": [],
       "parts": {
@@ -185908,10 +185912,6 @@
           "name": "Communication and style",
           "group": "Axis"
         }
-      },
-      "failed": {
-        "date": "2026-12-25",
-        "error": "fetch failed (ETIMEDOUT) https://da7tech.com/da7em-bench/?lang=en"
       }
     },
     "dabstep": {
@@ -185940,6 +185940,10 @@
         "hard": {
           "name": "Hard"
         }
+      },
+      "failed": {
+        "date": "2026-12-25",
+        "error": "no answer in 60 s from https://adyen-dabstep.hf.space/config"
       }
     },
     "dac-bench": {
@@ -186926,7 +186930,6 @@
         "bullerwins/Magistral-Small-2506-fp8",
         "common-pile/comma-v0.1-1t",
         "common-pile/comma-v0.1-2t",
-        "danish-foundation-models/Meta-Llama-3.1-8B-laerebogen",
         "danish-foundation-models/gemma-3-1b-cpt-dynaword-full-v1",
         "danish-foundation-models/munin-7b-alpha",
         "danish-foundation-models/munin-7b-core-it",
@@ -187267,6 +187270,10 @@
           "name": "Context length",
           "unit": "tokens"
         }
+      },
+      "failed": {
+        "date": "2026-12-25",
+        "error": "Incomplete danske_talemaader test results"
       }
     },
     "dar-dynamic-affective-reasoning": {
@@ -187713,7 +187720,7 @@
       "feed": "https://raw.githubusercontent.com/ucbepic/DataAgentBench/main/README.md",
       "terms": "The benchmark authors publish this public feed; their source license and site terms apply.",
       "retrieved": "2026-12-25",
-      "rows": 59,
+      "rows": 60,
       "unmatched": [
         "Changan DDM-DAB v3.0-Pure (Kimi-K3.1-Pro)",
         "Claude Sonnet 4.6 + GPT5.5-mini + Claude Haiku 4.5 [combined system]",
@@ -197046,6 +197053,10 @@
           "unit": "count",
           "better": "lower"
         }
+      },
+      "failed": {
+        "date": "2026-12-25",
+        "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT) https://unipat.ai/blog/TerminalX"
       }
     },
     "deeptumorvqa": {
@@ -200617,7 +200628,7 @@
       "feed": "https://www.designarena.ai/api/leaderboard?arenaType=agents&category=agon_blender",
       "terms": "Design Arena's terms bar automated access and its robots.txt disallows /api/. The almanac reads the JSON its leaderboard pages load, once a day, and credits and links designarena.ai, as its API license asks.",
       "retrieved": "2026-12-25",
-      "rows": 31,
+      "rows": 33,
       "unmatched": [
         "Hunyuan 3D v3.1 Pro",
         "Hy3D 3.6",
@@ -200723,7 +200734,7 @@
       "feed": "https://www.designarena.ai/api/leaderboard?arenaType=agents&category=agon_code_video",
       "terms": "Design Arena's terms bar automated access and its robots.txt disallows /api/. The almanac reads the JSON its leaderboard pages load, once a day, and credits and links designarena.ai, as its API license asks.",
       "retrieved": "2026-12-25",
-      "rows": 59,
+      "rows": 60,
       "unmatched": [],
       "chart": {
         "title": "Preference vs. speed",
@@ -207954,7 +207965,11 @@
       "terms": "UniPat AI publishes the Director Arena leaderboard publicly at unipat.ai/index/director-arena. Results are credited to UniPat AI.",
       "retrieved": "2026-12-25",
       "rows": 13,
-      "unmatched": []
+      "unmatched": [],
+      "failed": {
+        "date": "2026-12-25",
+        "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT) https://unipat.ai/index/director-arena"
+      }
     },
     "dirty-integration": {
       "url": "https://github.com/buildok/dirty-integration",
@@ -218452,7 +218467,7 @@
       "url": "https://github.com/xlang-ai/DS-1000",
       "feed": "https://api.github.com/repos/xlang-ai/DS-1000/git/trees/HEAD?recursive=1",
       "terms": "Public results published by the benchmark authors at api.github.com; retain source attribution and follow the upstream terms.",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "rows": 4,
       "unmatched": [
         "codex002"
@@ -218502,10 +218517,6 @@
           "name": "Surface",
           "group": "Category"
         }
-      },
-      "failed": {
-        "date": "2026-12-25",
-        "error": "403 https://api.github.com/repos/xlang-ai/DS-1000/git/trees/HEAD?recursive=1"
       }
     },
     "ds-arena-code": {
@@ -220819,7 +220830,7 @@
       "terms": "Dubovsky Labs links this public JSON from its Open-world results page.",
       "headline": "Marek Dubovsky ranks the final games by how well they meet the brief, playability and bugs. First place is best. The author allows follow-up prompts.",
       "retrieved": "2026-12-25",
-      "rows": 23,
+      "rows": 24,
       "unmatched": [
         "Qwen 3.6 27B ThinkingCap"
       ],
@@ -224847,259 +224858,216 @@
       "parts": {
         "werEval10": {
           "name": "Eval-10",
-          "group": "Evaluation subset",
           "unit": "%",
           "better": "lower"
         },
         "werMeanEntity": {
-          "name": "Mean entity WER",
-          "group": "Entity type",
+          "name": "Mean Entity",
           "unit": "%",
           "better": "lower"
         },
         "werABBREVIATION": {
-          "name": "Abbreviation WER",
-          "group": "Entity type",
+          "name": "ABBREVIATION",
           "unit": "%",
           "better": "lower"
         },
         "werALPHANUMERIC": {
-          "name": "Alphanumeric WER",
-          "group": "Entity type",
+          "name": "ALPHANUMERIC",
           "unit": "%",
           "better": "lower"
         },
         "werCARDINAL": {
-          "name": "Cardinal WER",
-          "group": "Entity type",
+          "name": "CARDINAL",
           "unit": "%",
           "better": "lower"
         },
         "werCONTRACTION": {
-          "name": "Contraction WER",
-          "group": "Entity type",
+          "name": "CONTRACTION",
           "unit": "%",
           "better": "lower"
         },
         "werDATE": {
-          "name": "Date WER",
-          "group": "Entity type",
+          "name": "DATE",
           "unit": "%",
           "better": "lower"
         },
         "werEVENT": {
-          "name": "Event WER",
-          "group": "Entity type",
+          "name": "EVENT",
           "unit": "%",
           "better": "lower"
         },
         "werFAC": {
-          "name": "Facility WER",
-          "group": "Entity type",
+          "name": "FAC",
           "unit": "%",
           "better": "lower"
         },
         "werGPE": {
-          "name": "Geopolitical entity WER",
-          "group": "Entity type",
+          "name": "GPE",
           "unit": "%",
           "better": "lower"
         },
         "werLANGUAGE": {
-          "name": "Language WER",
-          "group": "Entity type",
+          "name": "LANGUAGE",
           "unit": "%",
           "better": "lower"
         },
         "werLAW": {
-          "name": "Law WER",
-          "group": "Entity type",
+          "name": "LAW",
           "unit": "%",
           "better": "lower"
         },
         "werLOC": {
-          "name": "Location WER",
-          "group": "Entity type",
+          "name": "LOC",
           "unit": "%",
           "better": "lower"
         },
         "werMONEY": {
-          "name": "Money WER",
-          "group": "Entity type",
+          "name": "MONEY",
           "unit": "%",
           "better": "lower"
         },
         "werNORP": {
-          "name": "Nationality, religious or political group WER",
-          "group": "Entity type",
+          "name": "NORP",
           "unit": "%",
           "better": "lower"
         },
         "werORDINAL": {
-          "name": "Ordinal WER",
-          "group": "Entity type",
+          "name": "ORDINAL",
           "unit": "%",
           "better": "lower"
         },
         "werORG": {
-          "name": "Organization WER",
-          "group": "Entity type",
+          "name": "ORG",
           "unit": "%",
           "better": "lower"
         },
         "werPERCENT": {
-          "name": "Percentage WER",
-          "group": "Entity type",
+          "name": "PERCENT",
           "unit": "%",
           "better": "lower"
         },
         "werPERSON": {
-          "name": "Person WER",
-          "group": "Entity type",
+          "name": "PERSON",
           "unit": "%",
           "better": "lower"
         },
         "werPRODUCT": {
-          "name": "Product WER",
-          "group": "Entity type",
+          "name": "PRODUCT",
           "unit": "%",
           "better": "lower"
         },
         "werQUANTITY": {
-          "name": "Quantity WER",
-          "group": "Entity type",
+          "name": "QUANTITY",
           "unit": "%",
           "better": "lower"
         },
         "werRANGE": {
-          "name": "Range WER",
-          "group": "Entity type",
+          "name": "RANGE",
           "unit": "%",
           "better": "lower"
         },
         "werTIME": {
-          "name": "Time WER",
-          "group": "Entity type",
+          "name": "TIME",
           "unit": "%",
           "better": "lower"
         },
         "werTWITTER": {
-          "name": "Twitter handle WER",
-          "group": "Entity type",
+          "name": "TWITTER",
           "unit": "%",
           "better": "lower"
         },
         "werWEBSITE": {
-          "name": "Website WER",
-          "group": "Entity type",
+          "name": "WEBSITE",
           "unit": "%",
           "better": "lower"
         },
         "werWORKOFART": {
-          "name": "Work of art WER",
-          "group": "Entity type",
+          "name": "WORK_OF_ART",
           "unit": "%",
           "better": "lower"
         },
         "werYEAR": {
-          "name": "Year WER",
-          "group": "Entity type",
+          "name": "YEAR",
           "unit": "%",
           "better": "lower"
         },
         "werMeanSector": {
-          "name": "Mean sector WER",
-          "group": "Sector",
+          "name": "Mean Sector",
           "unit": "%",
           "better": "lower"
         },
         "werConglomerates": {
-          "name": "Conglomerates WER",
-          "group": "Sector",
+          "name": "Conglomerates",
           "unit": "%",
           "better": "lower"
         },
         "werUtilities": {
-          "name": "Utilities WER",
-          "group": "Sector",
+          "name": "Utilities",
           "unit": "%",
           "better": "lower"
         },
         "werBasicMaterials": {
-          "name": "Basic materials WER",
-          "group": "Sector",
+          "name": "Basic Materials",
           "unit": "%",
           "better": "lower"
         },
         "werServices": {
-          "name": "Services WER",
-          "group": "Sector",
+          "name": "Services",
           "unit": "%",
           "better": "lower"
         },
         "werHealthcare": {
-          "name": "Healthcare WER",
-          "group": "Sector",
+          "name": "Healthcare",
           "unit": "%",
           "better": "lower"
         },
         "werFinancial": {
-          "name": "Financial WER",
-          "group": "Sector",
+          "name": "Financial",
           "unit": "%",
           "better": "lower"
         },
         "werConsumerGoods": {
-          "name": "Consumer goods WER",
-          "group": "Sector",
+          "name": "Consumer Goods",
           "unit": "%",
           "better": "lower"
         },
         "werTechnology": {
-          "name": "Technology WER",
-          "group": "Sector",
+          "name": "Technology",
           "unit": "%",
           "better": "lower"
         },
         "werIndustrialGoods": {
-          "name": "Industrial goods WER",
-          "group": "Sector",
+          "name": "Industrial Goods",
           "unit": "%",
           "better": "lower"
         },
         "werMeanSampleRate": {
-          "name": "Mean sample-rate WER",
-          "group": "Sample rate",
+          "name": "Mean Sample Rate",
           "unit": "%",
           "better": "lower"
         },
         "wer44100": {
-          "name": "44,100 Hz WER",
-          "group": "Sample rate",
+          "name": "44100 Hz",
           "unit": "%",
           "better": "lower"
         },
         "wer24000": {
-          "name": "24,000 Hz WER",
-          "group": "Sample rate",
+          "name": "24000 Hz",
           "unit": "%",
           "better": "lower"
         },
         "wer22050": {
-          "name": "22,050 Hz WER",
-          "group": "Sample rate",
+          "name": "22050 Hz",
           "unit": "%",
           "better": "lower"
         },
         "wer16000": {
-          "name": "16,000 Hz WER",
-          "group": "Sample rate",
+          "name": "16000 Hz",
           "unit": "%",
           "better": "lower"
         },
         "wer11025": {
-          "name": "11,025 Hz WER",
-          "group": "Sample rate",
+          "name": "11025 Hz",
           "unit": "%",
           "better": "lower"
         }
@@ -226654,6 +226622,10 @@
           "name": "Resolved cases",
           "unit": "count"
         }
+      },
+      "failed": {
+        "date": "2026-12-25",
+        "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT) https://echo.unipat.ai/api/v2/rankings?category=Overall"
       }
     },
     "echochain-labelbox": {
@@ -227660,8 +227632,8 @@
         "Salesforce/blip-itm-base-flickr",
         "Salesforce/blip-itm-large-coco",
         "Salesforce/blip-itm-large-flickr",
-        "Salesforce/blip2-opt-2.7b",
-        "Salesforce/blip2-opt-6.7b-coco",
+        "Salesforce/blip2-itm-vit-g",
+        "Salesforce/blip2-itm-vit-g-coco",
         "TIGER-Lab/VLM2Vec-Full",
         "TIGER-Lab/VLM2Vec-LoRA",
         "dnotitia/DNA-VL-STEER-2B",
@@ -234292,7 +234264,7 @@
       "url": "https://bench.turing.com/ekw-frontier/leaderboard/",
       "feed": "https://bench.turing.com/ekw-frontier/leaderboard/",
       "terms": "The publisher gives no reuse license on the benchmark page. https://bench.turing.com/ekw-frontier/leaderboard/ The robots.txt URL serves the site HTML.",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "rows": 10,
       "unmatched": [],
       "chart": {
@@ -234326,10 +234298,6 @@
           "name": "Tool calls",
           "unit": "count"
         }
-      },
-      "failed": {
-        "date": "2026-12-25",
-        "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT) https://bench.turing.com/ekw-frontier/leaderboard/"
       }
     },
     "elab-persian": {
@@ -242534,7 +242502,7 @@
       "url": "https://github.com/devrev/enterprise-bench/tree/main/leaderboard/entries",
       "feed": "https://api.github.com/repos/devrev/enterprise-bench/contents/leaderboard/entries",
       "terms": "DevRev publishes the aggregate leaderboard entries in its Apache-2.0 repository on GitHub.",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "rows": 6,
       "unmatched": [],
       "costPer": "run",
@@ -242585,10 +242553,6 @@
           "unit": "seconds",
           "better": "lower"
         }
-      },
-      "failed": {
-        "date": "2026-12-25",
-        "error": "403 https://api.github.com/repos/devrev/enterprise-bench/contents/leaderboard/entries"
       }
     },
     "enterprise-deep-search-benchmark": {
@@ -250827,8 +250791,8 @@
         "Salesforce/blip-itm-base-flickr",
         "Salesforce/blip-itm-large-coco",
         "Salesforce/blip-itm-large-flickr",
-        "Salesforce/blip2-opt-2.7b",
-        "Salesforce/blip2-opt-6.7b-coco",
+        "Salesforce/blip2-itm-vit-g",
+        "Salesforce/blip2-itm-vit-g-coco",
         "TIGER-Lab/VLM2Vec-Full",
         "TIGER-Lab/VLM2Vec-LoRA",
         "dnotitia/DNA-VL-STEER-2B",
@@ -251042,7 +251006,7 @@
       "url": "https://github.com/hitz-zentroa/latxa/tree/main/evaluation/results",
       "feed": "https://api.github.com/repos/hitz-zentroa/latxa/git/trees/main?recursive=1",
       "terms": "The results repository uses MIT. https://github.com/hitz-zentroa/latxa/blob/main/LICENSE",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "rows": 10,
       "unmatched": [
         "latxa-13b-v1",
@@ -251063,10 +251027,6 @@
           "name": "Total tokens",
           "unit": "tokens"
         }
-      },
-      "failed": {
-        "date": "2026-12-25",
-        "error": "403 https://api.github.com/repos/hitz-zentroa/latxa/git/trees/main?recursive=1"
       }
     },
     "eusreading": {
@@ -255574,6 +255534,10 @@
           "better": "lower",
           "note": "Average agent turns per task across its rounds."
         }
+      },
+      "failed": {
+        "date": "2026-12-25",
+        "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT) https://unipat.ai/benchmarks/EvoCode-Bench"
       }
     },
     "evocode-bench-v2": {
@@ -256666,11 +256630,6 @@
         }
       },
       "stats": {
-        "active": {
-          "name": "Active parameters",
-          "unit": "billions",
-          "better": "lower"
-        },
         "similarity": {
           "name": "Edit similarity",
           "unit": "%",
@@ -256705,6 +256664,11 @@
           "name": "Function edit similarity",
           "unit": "%",
           "better": "higher"
+        },
+        "active": {
+          "name": "Active parameters",
+          "unit": "billions",
+          "better": "lower"
         }
       }
     },
@@ -257310,7 +257274,11 @@
       "rows": 10,
       "unmatched": [
         "Qwen3-Deep-Research"
-      ]
+      ],
+      "failed": {
+        "date": "2026-12-25",
+        "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT) https://unipat.ai/blog/ExpertEval"
+      }
     },
     "expertlongbench": {
       "url": "https://huggingface.co/spaces/launch/ExpertLongBench",
@@ -257401,7 +257369,7 @@
       },
       "failed": {
         "date": "2026-12-25",
-        "error": "ExploitBench leaderboard table not found"
+        "error": "403 https://exploitbench.ai/ (a Cloudflare bot check)"
       }
     },
     "exploitgym": {
@@ -257701,21 +257669,6 @@
         }
       },
       "stats": {
-        "Confidence_AUGRC_Short": {
-          "name": "Confidence AUGRC on short documents",
-          "unit": "score",
-          "better": "lower"
-        },
-        "Confidence_AUGRC_Medium": {
-          "name": "Confidence AUGRC on medium documents",
-          "unit": "score",
-          "better": "lower"
-        },
-        "Confidence_AUGRC_Long": {
-          "name": "Confidence AUGRC on long documents",
-          "unit": "score",
-          "better": "lower"
-        },
         "P_Short": {
           "name": "Precision on short documents",
           "unit": "%",
@@ -257839,6 +257792,21 @@
         },
         "Confidence_AUGRC": {
           "name": "Confidence area under gain-risk curve",
+          "unit": "score",
+          "better": "lower"
+        },
+        "Confidence_AUGRC_Short": {
+          "name": "Confidence AUGRC on short documents",
+          "unit": "score",
+          "better": "lower"
+        },
+        "Confidence_AUGRC_Medium": {
+          "name": "Confidence AUGRC on medium documents",
+          "unit": "score",
+          "better": "lower"
+        },
+        "Confidence_AUGRC_Long": {
+          "name": "Confidence AUGRC on long documents",
           "unit": "score",
           "better": "lower"
         }
@@ -262366,7 +262334,11 @@
         "utter-project/EuroMoE-2.6B-A0.6B-Instruct-Preview",
         "utter-project/EuroVLM-1.7B-Preview",
         "yulan-team/YuLan-Mini-Instruct"
-      ]
+      ],
+      "failed": {
+        "date": "2026-12-25",
+        "error": "Missing EuroEval application bundle"
+      }
     },
     "faroese-metaphorical-explanations": {
       "url": "https://aclanthology.org/2026.lrec-main.354.pdf",
@@ -262643,8 +262615,8 @@
         "Salesforce/blip-itm-base-flickr",
         "Salesforce/blip-itm-large-coco",
         "Salesforce/blip-itm-large-flickr",
-        "Salesforce/blip2-opt-2.7b",
-        "Salesforce/blip2-opt-6.7b-coco",
+        "Salesforce/blip2-itm-vit-g",
+        "Salesforce/blip2-itm-vit-g-coco",
         "TIGER-Lab/VLM2Vec-Full",
         "TIGER-Lab/VLM2Vec-LoRA",
         "dnotitia/DNA-VL-STEER-2B",
@@ -271761,8 +271733,8 @@
         "Salesforce/blip-itm-base-flickr",
         "Salesforce/blip-itm-large-coco",
         "Salesforce/blip-itm-large-flickr",
-        "Salesforce/blip2-opt-2.7b",
-        "Salesforce/blip2-opt-6.7b-coco",
+        "Salesforce/blip2-itm-vit-g",
+        "Salesforce/blip2-itm-vit-g-coco",
         "TIGER-Lab/VLM2Vec-Full",
         "TIGER-Lab/VLM2Vec-LoRA",
         "dnotitia/DNA-VL-STEER-2B",
@@ -276870,11 +276842,11 @@
           "name": "Chinese"
         },
         "en_STS": {
-          "name": "Semantic textual similarity",
+          "name": "STS",
           "group": "English"
         },
         "zh_STS": {
-          "name": "Semantic textual similarity",
+          "name": "STS",
           "group": "Chinese"
         },
         "en_Classification": {
@@ -276918,11 +276890,11 @@
           "group": "Chinese"
         },
         "en_PairClassification": {
-          "name": "Pair classification",
+          "name": "Pair Classification",
           "group": "English"
         },
         "zh_PairClassification": {
-          "name": "Pair classification",
+          "name": "Pair Classification",
           "group": "Chinese"
         }
       }
@@ -279874,6 +279846,11 @@
         "NBG3.5-flash-thinking"
       ],
       "stats": {
+        "scoreWithoutSv": {
+          "name": "Score excluding ethics and safety",
+          "unit": "score",
+          "better": "higher"
+        },
         "capability:SU": {
           "name": "Capability SU",
           "unit": "score",
@@ -279938,11 +279915,6 @@
           "name": "Capability TI",
           "unit": "score",
           "note": "The feed gives zero for every model in this period. It does not say whether the capability was evaluated."
-        },
-        "scoreWithoutSv": {
-          "name": "Score excluding ethics and safety",
-          "unit": "score",
-          "better": "higher"
         }
       }
     },
@@ -282596,6 +282568,53 @@
         }
       },
       "stats": {
+        "pass5": {
+          "name": "Pass^5",
+          "unit": "%",
+          "better": "higher",
+          "note": "Tasks passed on all five trials."
+        },
+        "passAt5Count": {
+          "name": "Tasks passed at least once",
+          "unit": "count",
+          "better": "higher"
+        },
+        "pass5Count": {
+          "name": "Tasks passed five times",
+          "unit": "count",
+          "better": "higher"
+        },
+        "avgScore": {
+          "name": "Average result score",
+          "unit": "%",
+          "better": "higher",
+          "note": "65% outcome and 35% quality."
+        },
+        "avgOutcome": {
+          "name": "Average outcome",
+          "unit": "%",
+          "better": "higher"
+        },
+        "avgQuality": {
+          "name": "Average quality",
+          "unit": "%",
+          "better": "higher"
+        },
+        "avgTokens": {
+          "name": "Input and output tokens per task",
+          "unit": "tokens",
+          "better": "lower"
+        },
+        "totalTokens": {
+          "name": "Average total tokens for one suite run",
+          "unit": "tokens",
+          "better": "lower"
+        },
+        "totalCost": {
+          "name": "Average total cost for one suite run",
+          "unit": "usd",
+          "better": "lower"
+        },
         "adaptive-material-cupertino-v1-result": {
           "name": "adaptive-material-cupertino v1 result",
           "unit": "%",
@@ -283104,53 +283123,6 @@
         "overflow-bug-v2-tokens": {
           "name": "overflow-bug v2 mean tokens",
           "unit": "tokens",
-          "better": "lower"
-        },
-        "pass5": {
-          "name": "Pass^5",
-          "unit": "%",
-          "better": "higher",
-          "note": "Tasks passed on all five trials."
-        },
-        "passAt5Count": {
-          "name": "Tasks passed at least once",
-          "unit": "count",
-          "better": "higher"
-        },
-        "pass5Count": {
-          "name": "Tasks passed five times",
-          "unit": "count",
-          "better": "higher"
-        },
-        "avgScore": {
-          "name": "Average result score",
-          "unit": "%",
-          "better": "higher",
-          "note": "65% outcome and 35% quality."
-        },
-        "avgOutcome": {
-          "name": "Average outcome",
-          "unit": "%",
-          "better": "higher"
-        },
-        "avgQuality": {
-          "name": "Average quality",
-          "unit": "%",
-          "better": "higher"
-        },
-        "avgTokens": {
-          "name": "Input and output tokens per task",
-          "unit": "tokens",
-          "better": "lower"
-        },
-        "totalTokens": {
-          "name": "Average total tokens for one suite run",
-          "unit": "tokens",
-          "better": "lower"
-        },
-        "totalCost": {
-          "name": "Average total cost for one suite run",
-          "unit": "usd",
           "better": "lower"
         }
       }
@@ -283950,8 +283922,8 @@
         "Salesforce/blip-itm-base-flickr",
         "Salesforce/blip-itm-large-coco",
         "Salesforce/blip-itm-large-flickr",
-        "Salesforce/blip2-opt-2.7b",
-        "Salesforce/blip2-opt-6.7b-coco",
+        "Salesforce/blip2-itm-vit-g",
+        "Salesforce/blip2-itm-vit-g-coco",
         "TIGER-Lab/VLM2Vec-Full",
         "TIGER-Lab/VLM2Vec-LoRA",
         "dnotitia/DNA-VL-STEER-2B",
@@ -290900,6 +290872,252 @@
         }
       },
       "stats": {
+        "records": {
+          "name": "Records graded",
+          "unit": "count"
+        },
+        "allMean": {
+          "name": "Overall mean rubric score out of 10",
+          "unit": "score",
+          "better": "higher"
+        },
+        "allOutput": {
+          "name": "Overall total output tokens",
+          "unit": "tokens"
+        },
+        "allGraded": {
+          "name": "Overall graded",
+          "unit": "count"
+        },
+        "allPasses": {
+          "name": "Overall passes",
+          "unit": "count"
+        },
+        "allTraces": {
+          "name": "Overall traces",
+          "unit": "count"
+        },
+        "allCalls": {
+          "name": "Overall calls",
+          "unit": "count"
+        },
+        "allRunswithoutput": {
+          "name": "Overall runs with output",
+          "unit": "count"
+        },
+        "allSearchcalls": {
+          "name": "Overall search calls",
+          "unit": "count"
+        },
+        "allFetchcalls": {
+          "name": "Overall fetch calls",
+          "unit": "count"
+        },
+        "allShellcalls": {
+          "name": "Overall shell calls",
+          "unit": "count"
+        },
+        "allReadcalls": {
+          "name": "Overall read calls",
+          "unit": "count"
+        },
+        "allFilechangescalls": {
+          "name": "Overall file changes calls",
+          "unit": "count"
+        },
+        "allOthercalls": {
+          "name": "Overall other calls",
+          "unit": "count"
+        },
+        "q1Cost": {
+          "name": "Design estimated mean API cost per question",
+          "unit": "usd",
+          "better": "lower"
+        },
+        "q1Tokens": {
+          "name": "Design mean normalized tokens per question",
+          "unit": "tokens",
+          "better": "lower"
+        },
+        "q1Mean": {
+          "name": "Design mean rubric score out of 10",
+          "unit": "score",
+          "better": "higher"
+        },
+        "q1Output": {
+          "name": "Design total output tokens",
+          "unit": "tokens"
+        },
+        "q1Graded": {
+          "name": "Design graded",
+          "unit": "count"
+        },
+        "q1Passes": {
+          "name": "Design passes",
+          "unit": "count"
+        },
+        "q1Traces": {
+          "name": "Design traces",
+          "unit": "count"
+        },
+        "q1Calls": {
+          "name": "Design calls",
+          "unit": "count"
+        },
+        "q1Runswithoutput": {
+          "name": "Design runs with output",
+          "unit": "count"
+        },
+        "q1Searchcalls": {
+          "name": "Design search calls",
+          "unit": "count"
+        },
+        "q1Fetchcalls": {
+          "name": "Design fetch calls",
+          "unit": "count"
+        },
+        "q1Shellcalls": {
+          "name": "Design shell calls",
+          "unit": "count"
+        },
+        "q1Readcalls": {
+          "name": "Design read calls",
+          "unit": "count"
+        },
+        "q1Filechangescalls": {
+          "name": "Design file changes calls",
+          "unit": "count"
+        },
+        "q1Othercalls": {
+          "name": "Design other calls",
+          "unit": "count"
+        },
+        "q2Cost": {
+          "name": "Protocol planning estimated mean API cost per question",
+          "unit": "usd",
+          "better": "lower"
+        },
+        "q2Tokens": {
+          "name": "Protocol planning mean normalized tokens per question",
+          "unit": "tokens",
+          "better": "lower"
+        },
+        "q2Mean": {
+          "name": "Protocol planning mean rubric score out of 10",
+          "unit": "score",
+          "better": "higher"
+        },
+        "q2Output": {
+          "name": "Protocol planning total output tokens",
+          "unit": "tokens"
+        },
+        "q2Graded": {
+          "name": "Protocol planning graded",
+          "unit": "count"
+        },
+        "q2Passes": {
+          "name": "Protocol planning passes",
+          "unit": "count"
+        },
+        "q2Traces": {
+          "name": "Protocol planning traces",
+          "unit": "count"
+        },
+        "q2Calls": {
+          "name": "Protocol planning calls",
+          "unit": "count"
+        },
+        "q2Runswithoutput": {
+          "name": "Protocol planning runs with output",
+          "unit": "count"
+        },
+        "q2Searchcalls": {
+          "name": "Protocol planning search calls",
+          "unit": "count"
+        },
+        "q2Fetchcalls": {
+          "name": "Protocol planning fetch calls",
+          "unit": "count"
+        },
+        "q2Shellcalls": {
+          "name": "Protocol planning shell calls",
+          "unit": "count"
+        },
+        "q2Readcalls": {
+          "name": "Protocol planning read calls",
+          "unit": "count"
+        },
+        "q2Filechangescalls": {
+          "name": "Protocol planning file changes calls",
+          "unit": "count"
+        },
+        "q2Othercalls": {
+          "name": "Protocol planning other calls",
+          "unit": "count"
+        },
+        "q3Cost": {
+          "name": "Interpretation estimated mean API cost per question",
+          "unit": "usd",
+          "better": "lower"
+        },
+        "q3Tokens": {
+          "name": "Interpretation mean normalized tokens per question",
+          "unit": "tokens",
+          "better": "lower"
+        },
+        "q3Mean": {
+          "name": "Interpretation mean rubric score out of 10",
+          "unit": "score",
+          "better": "higher"
+        },
+        "q3Output": {
+          "name": "Interpretation total output tokens",
+          "unit": "tokens"
+        },
+        "q3Graded": {
+          "name": "Interpretation graded",
+          "unit": "count"
+        },
+        "q3Passes": {
+          "name": "Interpretation passes",
+          "unit": "count"
+        },
+        "q3Traces": {
+          "name": "Interpretation traces",
+          "unit": "count"
+        },
+        "q3Calls": {
+          "name": "Interpretation calls",
+          "unit": "count"
+        },
+        "q3Runswithoutput": {
+          "name": "Interpretation runs with output",
+          "unit": "count"
+        },
+        "q3Searchcalls": {
+          "name": "Interpretation search calls",
+          "unit": "count"
+        },
+        "q3Fetchcalls": {
+          "name": "Interpretation fetch calls",
+          "unit": "count"
+        },
+        "q3Shellcalls": {
+          "name": "Interpretation shell calls",
+          "unit": "count"
+        },
+        "q3Readcalls": {
+          "name": "Interpretation read calls",
+          "unit": "count"
+        },
+        "q3Filechangescalls": {
+          "name": "Interpretation file changes calls",
+          "unit": "count"
+        },
+        "q3Othercalls": {
+          "name": "Interpretation other calls",
+          "unit": "count"
+        },
         "q1_LifesciencesN": {
           "name": "Design, Life sciences, graded",
           "unit": "count"
@@ -291931,252 +292149,6 @@
         "q3_D5At80": {
           "name": "Interpretation, Next steps, at least 80% credit",
           "unit": "%"
-        },
-        "records": {
-          "name": "Records graded",
-          "unit": "count"
-        },
-        "allMean": {
-          "name": "Overall mean rubric score out of 10",
-          "unit": "score",
-          "better": "higher"
-        },
-        "allOutput": {
-          "name": "Overall total output tokens",
-          "unit": "tokens"
-        },
-        "allGraded": {
-          "name": "Overall graded",
-          "unit": "count"
-        },
-        "allPasses": {
-          "name": "Overall passes",
-          "unit": "count"
-        },
-        "allTraces": {
-          "name": "Overall traces",
-          "unit": "count"
-        },
-        "allCalls": {
-          "name": "Overall calls",
-          "unit": "count"
-        },
-        "allRunswithoutput": {
-          "name": "Overall runs with output",
-          "unit": "count"
-        },
-        "allSearchcalls": {
-          "name": "Overall search calls",
-          "unit": "count"
-        },
-        "allFetchcalls": {
-          "name": "Overall fetch calls",
-          "unit": "count"
-        },
-        "allShellcalls": {
-          "name": "Overall shell calls",
-          "unit": "count"
-        },
-        "allReadcalls": {
-          "name": "Overall read calls",
-          "unit": "count"
-        },
-        "allFilechangescalls": {
-          "name": "Overall file changes calls",
-          "unit": "count"
-        },
-        "allOthercalls": {
-          "name": "Overall other calls",
-          "unit": "count"
-        },
-        "q1Cost": {
-          "name": "Design estimated mean API cost per question",
-          "unit": "usd",
-          "better": "lower"
-        },
-        "q1Tokens": {
-          "name": "Design mean normalized tokens per question",
-          "unit": "tokens",
-          "better": "lower"
-        },
-        "q1Mean": {
-          "name": "Design mean rubric score out of 10",
-          "unit": "score",
-          "better": "higher"
-        },
-        "q1Output": {
-          "name": "Design total output tokens",
-          "unit": "tokens"
-        },
-        "q1Graded": {
-          "name": "Design graded",
-          "unit": "count"
-        },
-        "q1Passes": {
-          "name": "Design passes",
-          "unit": "count"
-        },
-        "q1Traces": {
-          "name": "Design traces",
-          "unit": "count"
-        },
-        "q1Calls": {
-          "name": "Design calls",
-          "unit": "count"
-        },
-        "q1Runswithoutput": {
-          "name": "Design runs with output",
-          "unit": "count"
-        },
-        "q1Searchcalls": {
-          "name": "Design search calls",
-          "unit": "count"
-        },
-        "q1Fetchcalls": {
-          "name": "Design fetch calls",
-          "unit": "count"
-        },
-        "q1Shellcalls": {
-          "name": "Design shell calls",
-          "unit": "count"
-        },
-        "q1Readcalls": {
-          "name": "Design read calls",
-          "unit": "count"
-        },
-        "q1Filechangescalls": {
-          "name": "Design file changes calls",
-          "unit": "count"
-        },
-        "q1Othercalls": {
-          "name": "Design other calls",
-          "unit": "count"
-        },
-        "q2Cost": {
-          "name": "Protocol planning estimated mean API cost per question",
-          "unit": "usd",
-          "better": "lower"
-        },
-        "q2Tokens": {
-          "name": "Protocol planning mean normalized tokens per question",
-          "unit": "tokens",
-          "better": "lower"
-        },
-        "q2Mean": {
-          "name": "Protocol planning mean rubric score out of 10",
-          "unit": "score",
-          "better": "higher"
-        },
-        "q2Output": {
-          "name": "Protocol planning total output tokens",
-          "unit": "tokens"
-        },
-        "q2Graded": {
-          "name": "Protocol planning graded",
-          "unit": "count"
-        },
-        "q2Passes": {
-          "name": "Protocol planning passes",
-          "unit": "count"
-        },
-        "q2Traces": {
-          "name": "Protocol planning traces",
-          "unit": "count"
-        },
-        "q2Calls": {
-          "name": "Protocol planning calls",
-          "unit": "count"
-        },
-        "q2Runswithoutput": {
-          "name": "Protocol planning runs with output",
-          "unit": "count"
-        },
-        "q2Searchcalls": {
-          "name": "Protocol planning search calls",
-          "unit": "count"
-        },
-        "q2Fetchcalls": {
-          "name": "Protocol planning fetch calls",
-          "unit": "count"
-        },
-        "q2Shellcalls": {
-          "name": "Protocol planning shell calls",
-          "unit": "count"
-        },
-        "q2Readcalls": {
-          "name": "Protocol planning read calls",
-          "unit": "count"
-        },
-        "q2Filechangescalls": {
-          "name": "Protocol planning file changes calls",
-          "unit": "count"
-        },
-        "q2Othercalls": {
-          "name": "Protocol planning other calls",
-          "unit": "count"
-        },
-        "q3Cost": {
-          "name": "Interpretation estimated mean API cost per question",
-          "unit": "usd",
-          "better": "lower"
-        },
-        "q3Tokens": {
-          "name": "Interpretation mean normalized tokens per question",
-          "unit": "tokens",
-          "better": "lower"
-        },
-        "q3Mean": {
-          "name": "Interpretation mean rubric score out of 10",
-          "unit": "score",
-          "better": "higher"
-        },
-        "q3Output": {
-          "name": "Interpretation total output tokens",
-          "unit": "tokens"
-        },
-        "q3Graded": {
-          "name": "Interpretation graded",
-          "unit": "count"
-        },
-        "q3Passes": {
-          "name": "Interpretation passes",
-          "unit": "count"
-        },
-        "q3Traces": {
-          "name": "Interpretation traces",
-          "unit": "count"
-        },
-        "q3Calls": {
-          "name": "Interpretation calls",
-          "unit": "count"
-        },
-        "q3Runswithoutput": {
-          "name": "Interpretation runs with output",
-          "unit": "count"
-        },
-        "q3Searchcalls": {
-          "name": "Interpretation search calls",
-          "unit": "count"
-        },
-        "q3Fetchcalls": {
-          "name": "Interpretation fetch calls",
-          "unit": "count"
-        },
-        "q3Shellcalls": {
-          "name": "Interpretation shell calls",
-          "unit": "count"
-        },
-        "q3Readcalls": {
-          "name": "Interpretation read calls",
-          "unit": "count"
-        },
-        "q3Filechangescalls": {
-          "name": "Interpretation file changes calls",
-          "unit": "count"
-        },
-        "q3Othercalls": {
-          "name": "Interpretation other calls",
-          "unit": "count"
         }
       }
     },
@@ -307200,6 +307172,10 @@
           "name": "Total tokens",
           "unit": "tokens"
         }
+      },
+      "failed": {
+        "date": "2026-12-25",
+        "error": "Incomplete GeoBenchX entry: Claude Opus 5.6 (high), Claude Code"
       }
     },
     "geobiaset": {
@@ -309264,8 +309240,8 @@
         "Salesforce/blip-itm-base-flickr",
         "Salesforce/blip-itm-large-coco",
         "Salesforce/blip-itm-large-flickr",
-        "Salesforce/blip2-opt-2.7b",
-        "Salesforce/blip2-opt-6.7b-coco",
+        "Salesforce/blip2-itm-vit-g",
+        "Salesforce/blip2-itm-vit-g-coco",
         "TIGER-Lab/VLM2Vec-Full",
         "TIGER-Lab/VLM2Vec-LoRA",
         "dnotitia/DNA-VL-STEER-2B",
@@ -324433,7 +324409,7 @@
       "url": "https://halluworld.ai/#leaderboard",
       "feed": "https://halluworld.ai/",
       "terms": "Public results published by the HalluWorld authors on their project page.",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "rows": 12,
       "unmatched": [],
       "parts": {
@@ -324503,10 +324479,6 @@
         "Terminal U": {
           "name": "Terminal U"
         }
-      },
-      "failed": {
-        "date": "2026-12-25",
-        "error": "Incomplete HalluWorld combined ranking"
       }
     },
     "hallym-womens-health-nursing-exam": {
@@ -327740,7 +327712,7 @@
       "feed": "https://harness-hub-harness-leaderboard.hf.space/api/index",
       "terms": "The Hugging Face Space declares Apache 2.0. https://huggingface.co/spaces/harness-hub/harness-leaderboard/blob/main/README.md",
       "retrieved": "2026-12-25",
-      "rows": 221,
+      "rows": 253,
       "unmatched": [],
       "harnesses": "system",
       "parts": {
@@ -332923,6 +332895,7 @@
         "Aditya02/stt_en_citrinet_1024",
         "Akshat-exe/whisper-base",
         "Allinsama/facebook__wav2vec2-base-960h",
+        "Allinsama/openai__whisper-small",
         "Binarybardakshat/SWRA",
         "Classroom-workshop/assignment1-francesco",
         "Classroom-workshop/assignment1-jack",
@@ -370340,6 +370313,10 @@
           "name": "Total tokens",
           "unit": "tokens"
         }
+      },
+      "failed": {
+        "date": "2026-12-25",
+        "error": "Incomplete InSAR entry: Claude Opus 5.6 (high), Claude Code"
       }
     },
     "insctrl-tencent": {
@@ -420277,6 +420254,7 @@
       "retrieved": "2026-12-25",
       "rows": 14,
       "unmatched": [
+        "Allinsama/OpenMOSS-Team__MOSS-Transcribe-Diarize",
         "Edge0/ARK-ASR-0.6B",
         "Edge0/ARK-ASR-3B",
         "Edge0/Audio8-ASR-0.1B",
@@ -433711,76 +433689,76 @@
         "thenlper/gte-small"
       ],
       "parts": {
-        "task_Gorilla": {
-          "name": "Gorilla",
-          "group": "Dataset"
-        },
-        "task_CovidQA": {
-          "name": "CovidQA",
-          "group": "Dataset"
-        },
-        "task_NovelQA": {
-          "name": "NovelQA",
-          "group": "Dataset"
-        },
-        "task_LooGLE": {
-          "name": "LooGLE",
-          "group": "Dataset"
-        },
-        "task_LoCoMo": {
-          "name": "LoCoMo",
-          "group": "Dataset"
-        },
         "task_ESGReports": {
           "name": "ESGReports",
-          "group": "Dataset"
-        },
-        "task_MemGovern": {
-          "name": "MemGovern",
-          "group": "Dataset"
-        },
-        "task_PeerQA": {
-          "name": "PeerQA",
           "group": "Dataset"
         },
         "task_ConvoMem": {
           "name": "ConvoMem",
           "group": "Dataset"
         },
-        "task_LMEBMLDR": {
-          "name": "LMEBMLDR",
+        "task_NovelQA": {
+          "name": "NovelQA",
           "group": "Dataset"
         },
-        "task_DeepPlanning": {
-          "name": "DeepPlanning",
+        "task_CovidQA": {
+          "name": "CovidQA",
           "group": "Dataset"
         },
         "task_KnowMeBench": {
           "name": "KnowMeBench",
           "group": "Dataset"
         },
-        "task_EPBench": {
-          "name": "EPBench",
+        "task_LMEB_SciFact": {
+          "name": "LMEB_SciFact",
           "group": "Dataset"
         },
-        "task_REALTALK": {
-          "name": "REALTALK",
+        "task_EPBench": {
+          "name": "EPBench",
           "group": "Dataset"
         },
         "task_TMD": {
           "name": "TMD",
           "group": "Dataset"
         },
+        "task_Gorilla": {
+          "name": "Gorilla",
+          "group": "Dataset"
+        },
+        "task_DeepPlanning": {
+          "name": "DeepPlanning",
+          "group": "Dataset"
+        },
+        "task_QASPER": {
+          "name": "QASPER",
+          "group": "Dataset"
+        },
+        "task_MemGovern": {
+          "name": "MemGovern",
+          "group": "Dataset"
+        },
         "task_ReMe": {
           "name": "ReMe",
           "group": "Dataset"
         },
-        "task_LMEB_SciFact": {
-          "name": "LMEB_SciFact",
-          "group": "Dataset"
-        },
         "task_MemBench": {
           "name": "MemBench",
+          "group": "Dataset"
+        },
+        "task_LoCoMo": {
+          "name": "LoCoMo",
+          "group": "Dataset"
+        },
+        "task_LMEBMLDR": {
+          "name": "LMEBMLDR",
+          "group": "Dataset"
+        },
+        "task_LongMemEval": {
+          "name": "LongMemEval",
+          "group": "Dataset"
+        },
+        "task_LooGLE": {
+          "name": "LooGLE",
           "group": "Dataset"
         },
         "task_ToolBench": {
@@ -433791,12 +433769,12 @@
           "name": "ProceduralMemBench",
           "group": "Dataset"
         },
-        "task_QASPER": {
-          "name": "QASPER",
+        "task_REALTALK": {
+          "name": "REALTALK",
           "group": "Dataset"
         },
-        "task_LongMemEval": {
-          "name": "LongMemEval",
+        "task_PeerQA": {
+          "name": "PeerQA",
           "group": "Dataset"
         }
       },
@@ -442518,17 +442496,47 @@
         "mteb/baseline-bm25s"
       ],
       "parts": {
+        "technology_search_dev": {
+          "name": "technology search (dev)"
+        },
+        "technology_search_test": {
+          "name": "technology search (test)"
+        },
+        "science_search_dev": {
+          "name": "science search (dev)"
+        },
+        "science_search_test": {
+          "name": "science search (test)"
+        },
+        "lifestyle_search_dev": {
+          "name": "lifestyle search (dev)"
+        },
+        "lifestyle_search_test": {
+          "name": "lifestyle search (test)"
+        },
+        "technology_forum_test": {
+          "name": "technology forum (test)"
+        },
+        "technology_forum_dev": {
+          "name": "technology forum (dev)"
+        },
+        "writing_search_test": {
+          "name": "writing search (test)"
+        },
+        "writing_search_dev": {
+          "name": "writing search (dev)"
+        },
+        "recreation_forum_dev": {
+          "name": "recreation forum (dev)"
+        },
+        "recreation_forum_test": {
+          "name": "recreation forum (test)"
+        },
         "recreation_search_dev": {
           "name": "recreation search (dev)"
         },
         "recreation_search_test": {
           "name": "recreation search (test)"
-        },
-        "science_search_test": {
-          "name": "science search (test)"
-        },
-        "science_search_dev": {
-          "name": "science search (dev)"
         },
         "writing_forum_dev": {
           "name": "writing forum (dev)"
@@ -442536,47 +442544,17 @@
         "writing_forum_test": {
           "name": "writing forum (test)"
         },
-        "technology_search_test": {
-          "name": "technology search (test)"
-        },
-        "technology_search_dev": {
-          "name": "technology search (dev)"
+        "lifestyle_forum_dev": {
+          "name": "lifestyle forum (dev)"
         },
         "lifestyle_forum_test": {
           "name": "lifestyle forum (test)"
         },
-        "lifestyle_forum_dev": {
-          "name": "lifestyle forum (dev)"
-        },
-        "lifestyle_search_test": {
-          "name": "lifestyle search (test)"
-        },
-        "lifestyle_search_dev": {
-          "name": "lifestyle search (dev)"
-        },
-        "writing_search_dev": {
-          "name": "writing search (dev)"
-        },
-        "writing_search_test": {
-          "name": "writing search (test)"
-        },
-        "science_forum_dev": {
-          "name": "science forum (dev)"
-        },
         "science_forum_test": {
           "name": "science forum (test)"
         },
-        "technology_forum_dev": {
-          "name": "technology forum (dev)"
-        },
-        "technology_forum_test": {
-          "name": "technology forum (test)"
-        },
-        "recreation_forum_dev": {
-          "name": "recreation forum (dev)"
-        },
-        "recreation_forum_test": {
-          "name": "recreation forum (test)"
+        "science_forum_dev": {
+          "name": "science forum (dev)"
         }
       }
     },
@@ -459064,6 +459042,12 @@
         }
       },
       "stats": {
+        "rocauc": {
+          "name": "ROC AUC",
+          "unit": "score",
+          "better": "higher",
+          "note": "Probability ROC AUC on matbench_mp_is_metal where available."
+        },
         "matbench_expt_is_metal:accuracy:mean": {
           "name": "Experimental metallicity Accuracy (mean)",
           "unit": "score",
@@ -459523,12 +459507,6 @@
           "name": "Computed metallicity Probability ROC AUC (fold 4)",
           "unit": "score",
           "better": "higher"
-        },
-        "rocauc": {
-          "name": "ROC AUC",
-          "unit": "score",
-          "better": "higher",
-          "note": "Probability ROC AUC on matbench_mp_is_metal where available."
         }
       }
     },
@@ -473696,7 +473674,7 @@
       "url": "https://bench.turing.com/medical/",
       "feed": "https://bench.turing.com/medical/data.json",
       "terms": "Turing publishes this clinical benchmark leaderboard on its public page. Separate score reuse terms are not stated.",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "rows": 9,
       "unmatched": [],
       "stats": {
@@ -473710,10 +473688,6 @@
           "unit": "count",
           "better": "lower"
         }
-      },
-      "failed": {
-        "date": "2026-12-25",
-        "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT) https://bench.turing.com/medical/data.json"
       }
     },
     "medical-chronology-llm-benchmark": {
@@ -477787,7 +477761,7 @@
       },
       "failed": {
         "date": "2026-12-25",
-        "error": "429 https://web.archive.org/web/20261113040438id_/https://www.mercor.com/apex/mercor-extended/ots-held-out-medxpertqa-mm-leaderboard/"
+        "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT) https://web.archive.org/web/20261113040438id_/https://www.mercor.com/apex/mercor-extended/ots-held-out-medxpertqa-mm-leaderboard/"
       }
     },
     "meen-361-conceptual-question-grading": {
@@ -489406,49 +489380,49 @@
           "name": "Song Lyrics"
         },
         "Song Lyrics: Barnalög": {
-          "name": "Song Lyrics: Children’s Songs"
+          "name": "Song Lyrics: Barnalög"
         },
         "Song Lyrics: Dægurlög": {
-          "name": "Song Lyrics: Popular Songs"
+          "name": "Song Lyrics: Dægurlög"
         },
         "Song Lyrics: Eurovision": {
           "name": "Song Lyrics: Eurovision"
         },
         "Song Lyrics: Jólalög": {
-          "name": "Song Lyrics: Christmas Songs"
+          "name": "Song Lyrics: Jólalög"
         },
         "Song Lyrics: Leikhús": {
-          "name": "Song Lyrics: Theater"
+          "name": "Song Lyrics: Leikhús"
         },
         "Song Lyrics: Popplög": {
-          "name": "Song Lyrics: Pop"
+          "name": "Song Lyrics: Popplög"
         },
         "Song Lyrics: Rapp": {
-          "name": "Song Lyrics: Rap"
+          "name": "Song Lyrics: Rapp"
         },
         "Song Lyrics: Sjómannalög": {
-          "name": "Song Lyrics: Sailor Songs"
+          "name": "Song Lyrics: Sjómannalög"
         },
         "Song Lyrics: Trúarleg lög": {
-          "name": "Song Lyrics: Religious Songs"
+          "name": "Song Lyrics: Trúarleg lög"
         },
         "Song Lyrics: Ættjarðarlög/þjóðvísur": {
-          "name": "Song Lyrics: National Songs and Ballads"
+          "name": "Song Lyrics: Ættjarðarlög/þjóðvísur"
         },
         "Song Lyrics: Þungarokk": {
-          "name": "Song Lyrics: Heavy Metal"
+          "name": "Song Lyrics: Þungarokk"
         },
         "Famous Phrases": {
           "name": "Famous Phrases"
         },
         "Famous Phrases: Almennt": {
-          "name": "Famous Phrases: General"
+          "name": "Famous Phrases: Almennt"
         },
         "Famous Phrases: Kvikmyndir": {
-          "name": "Famous Phrases: Films"
+          "name": "Famous Phrases: Kvikmyndir"
         },
         "Famous Phrases: Þættir": {
-          "name": "Famous Phrases: Television"
+          "name": "Famous Phrases: Þættir"
         }
       }
     },
@@ -489466,25 +489440,25 @@
           "name": "Textile Terms"
         },
         "Textile Terms: abbreviation": {
-          "name": "Textile Terms: Abbreviation"
+          "name": "Textile Terms: abbreviation"
         },
         "Textile Terms: meaning": {
-          "name": "Textile Terms: Meaning"
+          "name": "Textile Terms: meaning"
         },
         "Flora & Fauna": {
-          "name": "Flora and Fauna"
+          "name": "Flora & Fauna"
         },
         "Flora & Fauna: Fuglar": {
-          "name": "Flora and Fauna: Birds"
+          "name": "Flora & Fauna: Fuglar"
         },
         "Flora & Fauna: Gróður": {
-          "name": "Flora and Fauna: Plants"
+          "name": "Flora & Fauna: Gróður"
         },
         "Flora & Fauna: Sjávardýr": {
-          "name": "Flora and Fauna: Marine Animals"
+          "name": "Flora & Fauna: Sjávardýr"
         },
         "Flora & Fauna: Smádýr": {
-          "name": "Flora and Fauna: Small Animals"
+          "name": "Flora & Fauna: Smádýr"
         }
       }
     },
@@ -489601,8 +489575,8 @@
         "blip-itm-base-flickr",
         "blip-itm-large-coco",
         "blip-itm-large-flickr",
-        "blip2-opt-2.7b",
-        "blip2-opt-6.7b-coco",
+        "blip2-itm-vit-g",
+        "blip2-itm-vit-g-coco",
         "clip-vit-base-patch16",
         "clip-vit-base-patch32",
         "e5-v",
@@ -489657,524 +489631,524 @@
           "name": "Visual semantic textual similarity, multilingual",
           "group": "Task type"
         },
-        "bLINKIT2IRetrieval": {
-          "name": "BLINKIT2IRetrieval",
-          "group": "Task"
-        },
-        "oVENIT2TRetrieval": {
-          "name": "OVENIT2TRetrieval",
-          "group": "Task"
-        },
-        "food101Classification": {
-          "name": "Food101Classification",
-          "group": "Task"
-        },
-        "mSCOCOT2IRetrieval": {
-          "name": "MSCOCOT2IRetrieval",
-          "group": "Task"
-        },
-        "cIFAR100ZeroShot": {
-          "name": "CIFAR100ZeroShot",
-          "group": "Task"
-        },
-        "sTS14VisualSTS": {
-          "name": "STS14VisualSTS",
-          "group": "Task"
-        },
-        "euroSAT": {
-          "name": "EuroSAT",
-          "group": "Task"
-        },
-        "mNISTZeroShot": {
-          "name": "MNISTZeroShot",
-          "group": "Task"
-        },
-        "aROCocoOrder": {
-          "name": "AROCocoOrder",
-          "group": "Task"
-        },
-        "vidoreTabfquadRetrieval": {
-          "name": "VidoreTabfquadRetrieval",
-          "group": "Task"
-        },
-        "vidoreSyntheticDocQAGovernmentReportsRetrieval": {
-          "name": "VidoreSyntheticDocQAGovernmentReportsRetrieval",
-          "group": "Task"
-        },
-        "sTL10": {
-          "name": "STL10",
-          "group": "Task"
-        },
-        "cVBenchDistance": {
-          "name": "CVBenchDistance",
-          "group": "Task"
-        },
-        "visualSTS17Multilingual": {
-          "name": "VisualSTS17Multilingual",
-          "group": "Task"
-        },
-        "winoground": {
-          "name": "Winoground",
-          "group": "Task"
-        },
-        "gLDv2I2IRetrieval": {
-          "name": "GLDv2I2IRetrieval",
-          "group": "Task"
-        },
-        "food101ZeroShot": {
-          "name": "Food101ZeroShot",
-          "group": "Task"
-        },
-        "visualNewsT2IRetrieval": {
-          "name": "VisualNewsT2IRetrieval",
-          "group": "Task"
-        },
-        "sTL10ZeroShot": {
-          "name": "STL10ZeroShot",
-          "group": "Task"
-        },
-        "imagenet1kZeroShot": {
-          "name": "Imagenet1kZeroShot",
-          "group": "Task"
-        },
-        "fashionIQIT2IRetrieval": {
-          "name": "FashionIQIT2IRetrieval",
-          "group": "Task"
-        },
-        "cLEVRZeroShot": {
-          "name": "CLEVRZeroShot",
-          "group": "Task"
-        },
-        "wITT2IRetrieval": {
-          "name": "WITT2IRetrieval",
-          "group": "Task"
-        },
-        "visualSTSBMultilingual": {
-          "name": "VisualSTS-b-Multilingual",
-          "group": "Task"
-        },
-        "vidoreShiftProjectRetrieval": {
-          "name": "VidoreShiftProjectRetrieval",
-          "group": "Task"
-        },
-        "infoSeekIT2ITRetrieval": {
-          "name": "InfoSeekIT2ITRetrieval",
-          "group": "Task"
-        },
-        "oxfordPets": {
-          "name": "OxfordPets",
-          "group": "Task"
-        },
-        "rESISC45ZeroShot": {
-          "name": "RESISC45ZeroShot",
-          "group": "Task"
-        },
-        "gLDv2I2TRetrieval": {
-          "name": "GLDv2I2TRetrieval",
-          "group": "Task"
-        },
-        "tinyImageNetClustering": {
-          "name": "TinyImageNetClustering",
-          "group": "Task"
-        },
-        "bLINKIT2IMultiChoice": {
-          "name": "BLINKIT2IMultiChoice",
-          "group": "Task"
-        },
-        "rESISC45": {
-          "name": "RESISC45",
-          "group": "Task"
-        },
-        "uCF101ZeroShot": {
-          "name": "UCF101ZeroShot",
-          "group": "Task"
-        },
-        "cLEVRCountZeroShot": {
-          "name": "CLEVRCountZeroShot",
-          "group": "Task"
-        },
-        "visualSTSBEng": {
-          "name": "VisualSTS-b-Eng",
-          "group": "Task"
-        },
-        "dTD": {
-          "name": "DTD",
-          "group": "Task"
-        },
-        "sUN397": {
-          "name": "SUN397",
-          "group": "Task"
-        },
-        "vidoreSyntheticDocQAEnergyRetrieval": {
-          "name": "VidoreSyntheticDocQAEnergyRetrieval",
-          "group": "Task"
-        },
-        "mNIST": {
-          "name": "MNIST",
-          "group": "Task"
-        },
-        "oVENIT2ITRetrieval": {
-          "name": "OVENIT2ITRetrieval",
-          "group": "Task"
-        },
-        "caltech101ZeroShot": {
-          "name": "Caltech101ZeroShot",
-          "group": "Task"
-        },
-        "cIFAR100": {
-          "name": "CIFAR100",
-          "group": "Task"
-        },
-        "fGVCAircraft": {
-          "name": "FGVCAircraft",
-          "group": "Task"
-        },
-        "renderedSST2": {
-          "name": "RenderedSST2",
-          "group": "Task"
-        },
-        "aROVisualAttribution": {
-          "name": "AROVisualAttribution",
-          "group": "Task"
-        },
-        "vidoreTatdqaRetrieval": {
-          "name": "VidoreTatdqaRetrieval",
-          "group": "Task"
-        },
-        "stanfordCarsI2IRetrieval": {
-          "name": "StanfordCarsI2IRetrieval",
-          "group": "Task"
-        },
-        "aROVisualRelation": {
-          "name": "AROVisualRelation",
-          "group": "Task"
-        },
-        "oxfordFlowersClassification": {
-          "name": "OxfordFlowersClassification",
-          "group": "Task"
-        },
-        "cIRRIT2IRetrieval": {
-          "name": "CIRRIT2IRetrieval",
-          "group": "Task"
-        },
-        "fashion200kT2IRetrieval": {
-          "name": "Fashion200kT2IRetrieval",
-          "group": "Task"
-        },
-        "memotionI2TRetrieval": {
-          "name": "MemotionI2TRetrieval",
-          "group": "Task"
-        },
-        "cVBenchRelation": {
-          "name": "CVBenchRelation",
-          "group": "Task"
-        },
-        "fER2013": {
-          "name": "FER2013",
-          "group": "Task"
-        },
-        "webQAT2ITRetrieval": {
-          "name": "WebQAT2ITRetrieval",
-          "group": "Task"
-        },
-        "cIFAR100Clustering": {
-          "name": "CIFAR100Clustering",
-          "group": "Task"
-        },
-        "cIFAR10": {
-          "name": "CIFAR10",
-          "group": "Task"
-        },
-        "hatefulMemesI2TRetrieval": {
-          "name": "HatefulMemesI2TRetrieval",
-          "group": "Task"
-        },
-        "sTS13VisualSTS": {
-          "name": "STS13VisualSTS",
-          "group": "Task"
-        },
-        "sketchyI2IRetrieval": {
-          "name": "SketchyI2IRetrieval",
-          "group": "Task"
-        },
-        "imageCoDe": {
-          "name": "ImageCoDe",
-          "group": "Task"
-        },
-        "vQA2IT2TRetrieval": {
-          "name": "VQA2IT2TRetrieval",
-          "group": "Task"
-        },
-        "fORBI2IRetrieval": {
-          "name": "FORBI2IRetrieval",
-          "group": "Task"
-        },
-        "sTS16VisualSTS": {
-          "name": "STS16VisualSTS",
-          "group": "Task"
-        },
-        "sTS12VisualSTS": {
-          "name": "STS12VisualSTS",
-          "group": "Task"
-        },
-        "gTSRB": {
-          "name": "GTSRB",
-          "group": "Task"
-        },
-        "visualNewsI2TRetrieval": {
-          "name": "VisualNewsI2TRetrieval",
-          "group": "Task"
-        },
-        "dTDZeroShot": {
-          "name": "DTDZeroShot",
-          "group": "Task"
-        },
-        "vidoreInfoVQARetrieval": {
-          "name": "VidoreInfoVQARetrieval",
-          "group": "Task"
-        },
-        "webQAT2TRetrieval": {
-          "name": "WebQAT2TRetrieval",
-          "group": "Task"
-        },
-        "vizWizIT2TRetrieval": {
-          "name": "VizWizIT2TRetrieval",
-          "group": "Task"
-        },
-        "sTS15VisualSTS": {
-          "name": "STS15VisualSTS",
-          "group": "Task"
-        },
-        "fashion200kI2TRetrieval": {
-          "name": "Fashion200kI2TRetrieval",
-          "group": "Task"
-        },
-        "imageCoDeT2IRetrieval": {
-          "name": "ImageCoDeT2IRetrieval",
-          "group": "Task"
-        },
-        "cVBenchDepth": {
-          "name": "CVBenchDepth",
-          "group": "Task"
-        },
-        "nIGHTSI2IRetrieval": {
-          "name": "NIGHTSI2IRetrieval",
-          "group": "Task"
-        },
-        "vidoreArxivQARetrieval": {
-          "name": "VidoreArxivQARetrieval",
-          "group": "Task"
-        },
-        "rOxfordEasyI2IRetrieval": {
-          "name": "ROxfordEasyI2IRetrieval",
-          "group": "Task"
-        },
-        "rOxfordMediumI2IRetrieval": {
-          "name": "ROxfordMediumI2IRetrieval",
-          "group": "Task"
-        },
-        "sUN397ZeroShot": {
-          "name": "SUN397ZeroShot",
-          "group": "Task"
-        },
-        "vidoreDocVQARetrieval": {
-          "name": "VidoreDocVQARetrieval",
-          "group": "Task"
-        },
-        "infoSeekIT2TRetrieval": {
-          "name": "InfoSeekIT2TRetrieval",
-          "group": "Task"
-        },
-        "patchCamelyon": {
-          "name": "PatchCamelyon",
-          "group": "Task"
-        },
-        "visualSTS17Eng": {
-          "name": "VisualSTS17Eng",
-          "group": "Task"
-        },
-        "patchCamelyonZeroShot": {
-          "name": "PatchCamelyonZeroShot",
-          "group": "Task"
-        },
-        "vidoreSyntheticDocQAHealthcareIndustryRetrieval": {
-          "name": "VidoreSyntheticDocQAHealthcareIndustryRetrieval",
-          "group": "Task"
-        },
-        "bLINKIT2TRetrieval": {
-          "name": "BLINKIT2TRetrieval",
-          "group": "Task"
-        },
-        "uCF101": {
-          "name": "UCF101",
-          "group": "Task"
-        },
-        "cIFAR10ZeroShot": {
-          "name": "CIFAR10ZeroShot",
-          "group": "Task"
-        },
-        "fGVCAircraftZeroShot": {
-          "name": "FGVCAircraftZeroShot",
-          "group": "Task"
-        },
-        "vidoreSyntheticDocQAAIRetrieval": {
-          "name": "VidoreSyntheticDocQAAIRetrieval",
-          "group": "Task"
-        },
-        "imageNetDog15Clustering": {
-          "name": "ImageNetDog15Clustering",
-          "group": "Task"
-        },
-        "tUBerlinT2IRetrieval": {
-          "name": "TUBerlinT2IRetrieval",
-          "group": "Task"
-        },
-        "sOPI2IRetrieval": {
-          "name": "SOPI2IRetrieval",
-          "group": "Task"
-        },
-        "rP2kI2IRetrieval": {
-          "name": "RP2kI2IRetrieval",
-          "group": "Task"
-        },
-        "xFlickr30kCoT2IRetrieval": {
-          "name": "XFlickr30kCoT2IRetrieval",
-          "group": "Task"
-        },
-        "cVBenchCount": {
-          "name": "CVBenchCount",
-          "group": "Task"
-        },
-        "country211": {
-          "name": "Country211",
-          "group": "Task"
-        },
-        "rParisEasyI2IRetrieval": {
-          "name": "RParisEasyI2IRetrieval",
-          "group": "Task"
-        },
-        "stanfordCars": {
-          "name": "StanfordCars",
-          "group": "Task"
-        },
-        "euroSATZeroShot": {
-          "name": "EuroSATZeroShot",
-          "group": "Task"
-        },
-        "oxfordPetsZeroShot": {
-          "name": "OxfordPetsZeroShot",
-          "group": "Task"
-        },
-        "imagenet1k": {
-          "name": "Imagenet1k",
-          "group": "Task"
-        },
-        "mETI2IRetrieval": {
-          "name": "METI2IRetrieval",
-          "group": "Task"
-        },
-        "gTSRBZeroShot": {
-          "name": "GTSRBZeroShot",
-          "group": "Task"
-        },
-        "flickr30kI2TRetrieval": {
-          "name": "Flickr30kI2TRetrieval",
-          "group": "Task"
-        },
-        "fER2013ZeroShot": {
-          "name": "FER2013ZeroShot",
-          "group": "Task"
-        },
-        "flickr30kT2IRetrieval": {
-          "name": "Flickr30kT2IRetrieval",
-          "group": "Task"
-        },
         "rOxfordHardI2IRetrieval": {
           "name": "ROxfordHardI2IRetrieval",
-          "group": "Task"
-        },
-        "country211ZeroShot": {
-          "name": "Country211ZeroShot",
-          "group": "Task"
-        },
-        "stanfordCarsZeroShot": {
-          "name": "StanfordCarsZeroShot",
-          "group": "Task"
-        },
-        "memotionT2IRetrieval": {
-          "name": "MemotionT2IRetrieval",
-          "group": "Task"
-        },
-        "cUB200I2IRetrieval": {
-          "name": "CUB200I2IRetrieval",
-          "group": "Task"
-        },
-        "imageNet10Clustering": {
-          "name": "ImageNet10Clustering",
-          "group": "Task"
-        },
-        "rParisHardI2IRetrieval": {
-          "name": "RParisHardI2IRetrieval",
-          "group": "Task"
-        },
-        "bLINKIT2TMultiChoice": {
-          "name": "BLINKIT2TMultiChoice",
-          "group": "Task"
-        },
-        "sciMMIRI2TRetrieval": {
-          "name": "SciMMIRI2TRetrieval",
-          "group": "Task"
-        },
-        "vOC2007": {
-          "name": "VOC2007",
           "group": "Task"
         },
         "eDIST2ITRetrieval": {
           "name": "EDIST2ITRetrieval",
           "group": "Task"
         },
-        "xM3600T2IRetrieval": {
-          "name": "XM3600T2IRetrieval",
+        "infoSeekIT2TRetrieval": {
+          "name": "InfoSeekIT2TRetrieval",
           "group": "Task"
         },
-        "hatefulMemesT2IRetrieval": {
-          "name": "HatefulMemesT2IRetrieval",
+        "vidoreSyntheticDocQAGovernmentReportsRetrieval": {
+          "name": "VidoreSyntheticDocQAGovernmentReportsRetrieval",
           "group": "Task"
         },
-        "mSCOCOI2TRetrieval": {
-          "name": "MSCOCOI2TRetrieval",
+        "webQAT2TRetrieval": {
+          "name": "WebQAT2TRetrieval",
           "group": "Task"
         },
-        "sugarCrepe": {
-          "name": "SugarCrepe",
+        "gTSRBZeroShot": {
+          "name": "GTSRBZeroShot",
           "group": "Task"
         },
-        "birdsnapZeroShot": {
-          "name": "BirdsnapZeroShot",
+        "cIRRIT2IRetrieval": {
+          "name": "CIRRIT2IRetrieval",
           "group": "Task"
         },
-        "cIFAR10Clustering": {
-          "name": "CIFAR10Clustering",
+        "bLINKIT2TMultiChoice": {
+          "name": "BLINKIT2TMultiChoice",
+          "group": "Task"
+        },
+        "euroSATZeroShot": {
+          "name": "EuroSATZeroShot",
+          "group": "Task"
+        },
+        "cIFAR10ZeroShot": {
+          "name": "CIFAR10ZeroShot",
+          "group": "Task"
+        },
+        "sUN397": {
+          "name": "SUN397",
           "group": "Task"
         },
         "rParisMediumI2IRetrieval": {
           "name": "RParisMediumI2IRetrieval",
           "group": "Task"
         },
-        "caltech101": {
-          "name": "Caltech101",
+        "sTS13VisualSTS": {
+          "name": "STS13VisualSTS",
           "group": "Task"
         },
-        "birdsnap": {
-          "name": "Birdsnap",
+        "fORBI2IRetrieval": {
+          "name": "FORBI2IRetrieval",
           "group": "Task"
         },
         "sciMMIRT2IRetrieval": {
           "name": "SciMMIRT2IRetrieval",
           "group": "Task"
         },
+        "webQAT2ITRetrieval": {
+          "name": "WebQAT2ITRetrieval",
+          "group": "Task"
+        },
+        "tinyImageNetClustering": {
+          "name": "TinyImageNetClustering",
+          "group": "Task"
+        },
+        "birdsnap": {
+          "name": "Birdsnap",
+          "group": "Task"
+        },
+        "vidoreInfoVQARetrieval": {
+          "name": "VidoreInfoVQARetrieval",
+          "group": "Task"
+        },
+        "stanfordCarsI2IRetrieval": {
+          "name": "StanfordCarsI2IRetrieval",
+          "group": "Task"
+        },
+        "oxfordPets": {
+          "name": "OxfordPets",
+          "group": "Task"
+        },
+        "fashion200kI2TRetrieval": {
+          "name": "Fashion200kI2TRetrieval",
+          "group": "Task"
+        },
+        "patchCamelyon": {
+          "name": "PatchCamelyon",
+          "group": "Task"
+        },
+        "vidoreSyntheticDocQAEnergyRetrieval": {
+          "name": "VidoreSyntheticDocQAEnergyRetrieval",
+          "group": "Task"
+        },
+        "fER2013": {
+          "name": "FER2013",
+          "group": "Task"
+        },
+        "rParisHardI2IRetrieval": {
+          "name": "RParisHardI2IRetrieval",
+          "group": "Task"
+        },
+        "wITT2IRetrieval": {
+          "name": "WITT2IRetrieval",
+          "group": "Task"
+        },
+        "visualSTS17Multilingual": {
+          "name": "VisualSTS17Multilingual",
+          "group": "Task"
+        },
+        "rP2kI2IRetrieval": {
+          "name": "RP2kI2IRetrieval",
+          "group": "Task"
+        },
+        "oxfordFlowersClassification": {
+          "name": "OxfordFlowersClassification",
+          "group": "Task"
+        },
+        "winoground": {
+          "name": "Winoground",
+          "group": "Task"
+        },
+        "mNISTZeroShot": {
+          "name": "MNISTZeroShot",
+          "group": "Task"
+        },
+        "visualSTSBMultilingual": {
+          "name": "VisualSTS-b-Multilingual",
+          "group": "Task"
+        },
+        "visualSTSBEng": {
+          "name": "VisualSTS-b-Eng",
+          "group": "Task"
+        },
+        "cVBenchDistance": {
+          "name": "CVBenchDistance",
+          "group": "Task"
+        },
+        "vizWizIT2TRetrieval": {
+          "name": "VizWizIT2TRetrieval",
+          "group": "Task"
+        },
+        "vidoreTatdqaRetrieval": {
+          "name": "VidoreTatdqaRetrieval",
+          "group": "Task"
+        },
+        "fGVCAircraftZeroShot": {
+          "name": "FGVCAircraftZeroShot",
+          "group": "Task"
+        },
+        "vQA2IT2TRetrieval": {
+          "name": "VQA2IT2TRetrieval",
+          "group": "Task"
+        },
+        "memotionI2TRetrieval": {
+          "name": "MemotionI2TRetrieval",
+          "group": "Task"
+        },
+        "rOxfordMediumI2IRetrieval": {
+          "name": "ROxfordMediumI2IRetrieval",
+          "group": "Task"
+        },
+        "vidoreDocVQARetrieval": {
+          "name": "VidoreDocVQARetrieval",
+          "group": "Task"
+        },
+        "mETI2IRetrieval": {
+          "name": "METI2IRetrieval",
+          "group": "Task"
+        },
+        "memotionT2IRetrieval": {
+          "name": "MemotionT2IRetrieval",
+          "group": "Task"
+        },
+        "aROCocoOrder": {
+          "name": "AROCocoOrder",
+          "group": "Task"
+        },
+        "food101ZeroShot": {
+          "name": "Food101ZeroShot",
+          "group": "Task"
+        },
+        "cVBenchCount": {
+          "name": "CVBenchCount",
+          "group": "Task"
+        },
+        "cIFAR10Clustering": {
+          "name": "CIFAR10Clustering",
+          "group": "Task"
+        },
+        "hatefulMemesI2TRetrieval": {
+          "name": "HatefulMemesI2TRetrieval",
+          "group": "Task"
+        },
+        "cIFAR100Clustering": {
+          "name": "CIFAR100Clustering",
+          "group": "Task"
+        },
+        "aROVisualRelation": {
+          "name": "AROVisualRelation",
+          "group": "Task"
+        },
+        "vidoreSyntheticDocQAHealthcareIndustryRetrieval": {
+          "name": "VidoreSyntheticDocQAHealthcareIndustryRetrieval",
+          "group": "Task"
+        },
+        "visualSTS17Eng": {
+          "name": "VisualSTS17Eng",
+          "group": "Task"
+        },
+        "sugarCrepe": {
+          "name": "SugarCrepe",
+          "group": "Task"
+        },
+        "visualNewsT2IRetrieval": {
+          "name": "VisualNewsT2IRetrieval",
+          "group": "Task"
+        },
+        "stanfordCarsZeroShot": {
+          "name": "StanfordCarsZeroShot",
+          "group": "Task"
+        },
+        "infoSeekIT2ITRetrieval": {
+          "name": "InfoSeekIT2ITRetrieval",
+          "group": "Task"
+        },
+        "fashion200kT2IRetrieval": {
+          "name": "Fashion200kT2IRetrieval",
+          "group": "Task"
+        },
+        "oxfordPetsZeroShot": {
+          "name": "OxfordPetsZeroShot",
+          "group": "Task"
+        },
+        "vidoreTabfquadRetrieval": {
+          "name": "VidoreTabfquadRetrieval",
+          "group": "Task"
+        },
+        "renderedSST2": {
+          "name": "RenderedSST2",
+          "group": "Task"
+        },
+        "vidoreArxivQARetrieval": {
+          "name": "VidoreArxivQARetrieval",
+          "group": "Task"
+        },
+        "fGVCAircraft": {
+          "name": "FGVCAircraft",
+          "group": "Task"
+        },
+        "bLINKIT2IRetrieval": {
+          "name": "BLINKIT2IRetrieval",
+          "group": "Task"
+        },
+        "cUB200I2IRetrieval": {
+          "name": "CUB200I2IRetrieval",
+          "group": "Task"
+        },
+        "sciMMIRI2TRetrieval": {
+          "name": "SciMMIRI2TRetrieval",
+          "group": "Task"
+        },
+        "imageCoDe": {
+          "name": "ImageCoDe",
+          "group": "Task"
+        },
+        "cVBenchRelation": {
+          "name": "CVBenchRelation",
+          "group": "Task"
+        },
+        "vidoreShiftProjectRetrieval": {
+          "name": "VidoreShiftProjectRetrieval",
+          "group": "Task"
+        },
+        "imageNetDog15Clustering": {
+          "name": "ImageNetDog15Clustering",
+          "group": "Task"
+        },
+        "cIFAR100ZeroShot": {
+          "name": "CIFAR100ZeroShot",
+          "group": "Task"
+        },
+        "gLDv2I2TRetrieval": {
+          "name": "GLDv2I2TRetrieval",
+          "group": "Task"
+        },
+        "sketchyI2IRetrieval": {
+          "name": "SketchyI2IRetrieval",
+          "group": "Task"
+        },
+        "caltech101": {
+          "name": "Caltech101",
+          "group": "Task"
+        },
+        "euroSAT": {
+          "name": "EuroSAT",
+          "group": "Task"
+        },
+        "gTSRB": {
+          "name": "GTSRB",
+          "group": "Task"
+        },
+        "vidoreSyntheticDocQAAIRetrieval": {
+          "name": "VidoreSyntheticDocQAAIRetrieval",
+          "group": "Task"
+        },
+        "sTL10": {
+          "name": "STL10",
+          "group": "Task"
+        },
+        "country211": {
+          "name": "Country211",
+          "group": "Task"
+        },
+        "sTS14VisualSTS": {
+          "name": "STS14VisualSTS",
+          "group": "Task"
+        },
+        "mSCOCOI2TRetrieval": {
+          "name": "MSCOCOI2TRetrieval",
+          "group": "Task"
+        },
+        "mNIST": {
+          "name": "MNIST",
+          "group": "Task"
+        },
+        "imagenet1k": {
+          "name": "Imagenet1k",
+          "group": "Task"
+        },
+        "sUN397ZeroShot": {
+          "name": "SUN397ZeroShot",
+          "group": "Task"
+        },
+        "fER2013ZeroShot": {
+          "name": "FER2013ZeroShot",
+          "group": "Task"
+        },
+        "sTS12VisualSTS": {
+          "name": "STS12VisualSTS",
+          "group": "Task"
+        },
+        "visualNewsI2TRetrieval": {
+          "name": "VisualNewsI2TRetrieval",
+          "group": "Task"
+        },
+        "food101Classification": {
+          "name": "Food101Classification",
+          "group": "Task"
+        },
+        "imageNet10Clustering": {
+          "name": "ImageNet10Clustering",
+          "group": "Task"
+        },
+        "gLDv2I2IRetrieval": {
+          "name": "GLDv2I2IRetrieval",
+          "group": "Task"
+        },
+        "stanfordCars": {
+          "name": "StanfordCars",
+          "group": "Task"
+        },
+        "birdsnapZeroShot": {
+          "name": "BirdsnapZeroShot",
+          "group": "Task"
+        },
+        "flickr30kT2IRetrieval": {
+          "name": "Flickr30kT2IRetrieval",
+          "group": "Task"
+        },
+        "cIFAR100": {
+          "name": "CIFAR100",
+          "group": "Task"
+        },
+        "uCF101ZeroShot": {
+          "name": "UCF101ZeroShot",
+          "group": "Task"
+        },
+        "xFlickr30kCoT2IRetrieval": {
+          "name": "XFlickr30kCoT2IRetrieval",
+          "group": "Task"
+        },
+        "nIGHTSI2IRetrieval": {
+          "name": "NIGHTSI2IRetrieval",
+          "group": "Task"
+        },
+        "rESISC45ZeroShot": {
+          "name": "RESISC45ZeroShot",
+          "group": "Task"
+        },
+        "sTS16VisualSTS": {
+          "name": "STS16VisualSTS",
+          "group": "Task"
+        },
+        "tUBerlinT2IRetrieval": {
+          "name": "TUBerlinT2IRetrieval",
+          "group": "Task"
+        },
+        "patchCamelyonZeroShot": {
+          "name": "PatchCamelyonZeroShot",
+          "group": "Task"
+        },
+        "dTD": {
+          "name": "DTD",
+          "group": "Task"
+        },
+        "uCF101": {
+          "name": "UCF101",
+          "group": "Task"
+        },
         "aROFlickrOrder": {
           "name": "AROFlickrOrder",
+          "group": "Task"
+        },
+        "flickr30kI2TRetrieval": {
+          "name": "Flickr30kI2TRetrieval",
+          "group": "Task"
+        },
+        "cLEVRZeroShot": {
+          "name": "CLEVRZeroShot",
+          "group": "Task"
+        },
+        "bLINKIT2IMultiChoice": {
+          "name": "BLINKIT2IMultiChoice",
+          "group": "Task"
+        },
+        "sTL10ZeroShot": {
+          "name": "STL10ZeroShot",
+          "group": "Task"
+        },
+        "oVENIT2TRetrieval": {
+          "name": "OVENIT2TRetrieval",
+          "group": "Task"
+        },
+        "cIFAR10": {
+          "name": "CIFAR10",
+          "group": "Task"
+        },
+        "cLEVRCountZeroShot": {
+          "name": "CLEVRCountZeroShot",
+          "group": "Task"
+        },
+        "fashionIQIT2IRetrieval": {
+          "name": "FashionIQIT2IRetrieval",
+          "group": "Task"
+        },
+        "bLINKIT2TRetrieval": {
+          "name": "BLINKIT2TRetrieval",
+          "group": "Task"
+        },
+        "country211ZeroShot": {
+          "name": "Country211ZeroShot",
+          "group": "Task"
+        },
+        "cVBenchDepth": {
+          "name": "CVBenchDepth",
+          "group": "Task"
+        },
+        "rESISC45": {
+          "name": "RESISC45",
+          "group": "Task"
+        },
+        "sTS15VisualSTS": {
+          "name": "STS15VisualSTS",
+          "group": "Task"
+        },
+        "imagenet1kZeroShot": {
+          "name": "Imagenet1kZeroShot",
+          "group": "Task"
+        },
+        "imageCoDeT2IRetrieval": {
+          "name": "ImageCoDeT2IRetrieval",
+          "group": "Task"
+        },
+        "sOPI2IRetrieval": {
+          "name": "SOPI2IRetrieval",
+          "group": "Task"
+        },
+        "hatefulMemesT2IRetrieval": {
+          "name": "HatefulMemesT2IRetrieval",
+          "group": "Task"
+        },
+        "aROVisualAttribution": {
+          "name": "AROVisualAttribution",
+          "group": "Task"
+        },
+        "oVENIT2ITRetrieval": {
+          "name": "OVENIT2ITRetrieval",
+          "group": "Task"
+        },
+        "rParisEasyI2IRetrieval": {
+          "name": "RParisEasyI2IRetrieval",
+          "group": "Task"
+        },
+        "xM3600T2IRetrieval": {
+          "name": "XM3600T2IRetrieval",
+          "group": "Task"
+        },
+        "caltech101ZeroShot": {
+          "name": "Caltech101ZeroShot",
+          "group": "Task"
+        },
+        "rOxfordEasyI2IRetrieval": {
+          "name": "ROxfordEasyI2IRetrieval",
+          "group": "Task"
+        },
+        "mSCOCOT2IRetrieval": {
+          "name": "MSCOCOT2IRetrieval",
+          "group": "Task"
+        },
+        "dTDZeroShot": {
+          "name": "DTDZeroShot",
+          "group": "Task"
+        },
+        "vOC2007": {
+          "name": "VOC2007",
           "group": "Task"
         },
         "mIEBEngTaskMeanTaskMean": {
@@ -490246,8 +490220,8 @@
         "blip-itm-base-flickr",
         "blip-itm-large-coco",
         "blip-itm-large-flickr",
-        "blip2-opt-2.7b",
-        "blip2-opt-6.7b-coco",
+        "blip2-itm-vit-g",
+        "blip2-itm-vit-g-coco",
         "clip-vit-base-patch16",
         "clip-vit-base-patch32",
         "e5-v",
@@ -492448,6 +492422,15 @@
         "xt"
       ],
       "stats": {
+        "secondaryScore": {
+          "name": "Secondary score",
+          "unit": "score"
+        },
+        "entries": {
+          "name": "Submissions",
+          "unit": "count",
+          "note": "Total valid submissions made by the team in Round 2."
+        },
         "submissionTrend:2019-08-28": {
           "name": "Submission trend on 2019-08-28",
           "unit": "count",
@@ -492782,15 +492765,6 @@
           "name": "Submission trend on 2019-09-20",
           "unit": "count",
           "note": "AIcrowd participant activity for this date. Its scope can differ from the Entries column."
-        },
-        "secondaryScore": {
-          "name": "Secondary score",
-          "unit": "score"
-        },
-        "entries": {
-          "name": "Submissions",
-          "unit": "count",
-          "note": "Total valid submissions made by the team in Round 2."
         }
       }
     },
@@ -493219,6 +493193,111 @@
         }
       },
       "stats": {
+        "rank": {
+          "name": "Published rank",
+          "unit": "count",
+          "better": "lower"
+        },
+        "passAt2": {
+          "name": "Frontier rate, pass@2",
+          "unit": "%",
+          "better": "higher"
+        },
+        "progress": {
+          "name": "Frontier score",
+          "unit": "%",
+          "better": "higher",
+          "note": "Share of the gap from baseline to the Frontier that the agent closed."
+        },
+        "reached": {
+          "name": "Trials reaching the Frontier",
+          "unit": "count",
+          "better": "higher"
+        },
+        "gradedTasks": {
+          "name": "Tasks with a grade",
+          "unit": "count"
+        },
+        "gradedTrials": {
+          "name": "Graded trials",
+          "unit": "count"
+        },
+        "medianHours": {
+          "name": "Median agent time per trial",
+          "unit": "hours",
+          "better": "lower"
+        },
+        "agentHours": {
+          "name": "Total agent time",
+          "unit": "hours",
+          "better": "lower"
+        },
+        "hours": {
+          "name": "Mean agent time per trial",
+          "unit": "hours",
+          "better": "lower"
+        },
+        "turns": {
+          "name": "Mean turns per trial",
+          "unit": "count"
+        },
+        "calls": {
+          "name": "Mean tool calls per trial",
+          "unit": "count"
+        },
+        "totalTokens": {
+          "name": "Mean tokens per trial",
+          "unit": "tokens",
+          "better": "lower"
+        },
+        "inputTokens": {
+          "name": "Mean input tokens per trial including cache reads",
+          "unit": "tokens"
+        },
+        "cachedTokens": {
+          "name": "Mean cached tokens per trial",
+          "unit": "tokens"
+        },
+        "totalCost": {
+          "name": "Total cost at list prices",
+          "unit": "usd",
+          "better": "lower"
+        },
+        "bestStart": {
+          "name": "Best tier was Start",
+          "unit": "count"
+        },
+        "bestWorking": {
+          "name": "Best tier was Working",
+          "unit": "count"
+        },
+        "bestStrong": {
+          "name": "Best tier was Strong",
+          "unit": "count"
+        },
+        "bestFrontier": {
+          "name": "Best tier was Frontier",
+          "unit": "count"
+        },
+        "bestnotier": {
+          "name": "Untiered tasks",
+          "unit": "count"
+        },
+        "reachedWorking": {
+          "name": "Tasks reaching Working",
+          "unit": "count",
+          "better": "higher"
+        },
+        "reachedStrong": {
+          "name": "Tasks reaching Strong",
+          "unit": "count",
+          "better": "higher"
+        },
+        "reachedFrontier": {
+          "name": "Tasks reaching Frontier",
+          "unit": "count",
+          "better": "higher"
+        },
         "medianTurns": {
           "name": "Median turns per trial",
           "unit": "count"
@@ -494069,111 +494148,6 @@
         },
         "mfl42Resolved": {
           "name": "mfl42 trials reaching the Frontier",
-          "unit": "count",
-          "better": "higher"
-        },
-        "rank": {
-          "name": "Published rank",
-          "unit": "count",
-          "better": "lower"
-        },
-        "passAt2": {
-          "name": "Frontier rate, pass@2",
-          "unit": "%",
-          "better": "higher"
-        },
-        "progress": {
-          "name": "Frontier score",
-          "unit": "%",
-          "better": "higher",
-          "note": "Share of the gap from baseline to the Frontier that the agent closed."
-        },
-        "reached": {
-          "name": "Trials reaching the Frontier",
-          "unit": "count",
-          "better": "higher"
-        },
-        "gradedTasks": {
-          "name": "Tasks with a grade",
-          "unit": "count"
-        },
-        "gradedTrials": {
-          "name": "Graded trials",
-          "unit": "count"
-        },
-        "medianHours": {
-          "name": "Median agent time per trial",
-          "unit": "hours",
-          "better": "lower"
-        },
-        "agentHours": {
-          "name": "Total agent time",
-          "unit": "hours",
-          "better": "lower"
-        },
-        "hours": {
-          "name": "Mean agent time per trial",
-          "unit": "hours",
-          "better": "lower"
-        },
-        "turns": {
-          "name": "Mean turns per trial",
-          "unit": "count"
-        },
-        "calls": {
-          "name": "Mean tool calls per trial",
-          "unit": "count"
-        },
-        "totalTokens": {
-          "name": "Mean tokens per trial",
-          "unit": "tokens",
-          "better": "lower"
-        },
-        "inputTokens": {
-          "name": "Mean input tokens per trial including cache reads",
-          "unit": "tokens"
-        },
-        "cachedTokens": {
-          "name": "Mean cached tokens per trial",
-          "unit": "tokens"
-        },
-        "totalCost": {
-          "name": "Total cost at list prices",
-          "unit": "usd",
-          "better": "lower"
-        },
-        "bestStart": {
-          "name": "Best tier was Start",
-          "unit": "count"
-        },
-        "bestWorking": {
-          "name": "Best tier was Working",
-          "unit": "count"
-        },
-        "bestStrong": {
-          "name": "Best tier was Strong",
-          "unit": "count"
-        },
-        "bestFrontier": {
-          "name": "Best tier was Frontier",
-          "unit": "count"
-        },
-        "bestnotier": {
-          "name": "Untiered tasks",
-          "unit": "count"
-        },
-        "reachedWorking": {
-          "name": "Tasks reaching Working",
-          "unit": "count",
-          "better": "higher"
-        },
-        "reachedStrong": {
-          "name": "Tasks reaching Strong",
-          "unit": "count",
-          "better": "higher"
-        },
-        "reachedFrontier": {
-          "name": "Tasks reaching Frontier",
           "unit": "count",
           "better": "higher"
         }
@@ -498525,9 +498499,11 @@
       "feed": "https://raw.githubusercontent.com/miulab-ai/miu-life-bench-lite/main/README.en.md",
       "terms": "MiuLab AI publishes MiuLifeBench Lite publicly on GitHub under the MIT license (evaluation traces under CC BY 4.0).",
       "retrieved": "2026-12-25",
-      "rows": 22,
+      "rows": 24,
       "unmatched": [
-        "Doubao Seed 2.1 Lite"
+        "Coze 2.2 Turbo",
+        "Doubao Seed 2.1 Lite",
+        "Doubao Seed 2.2 Turbo"
       ],
       "harnesses": "system",
       "stats": {
@@ -515546,7 +515522,7 @@
       },
       "failed": {
         "date": "2026-12-25",
-        "error": "429 https://web.archive.org/web/20261113040438id_/https://www.mercor.com/apex/mercor-extended/ots-held-out-mmmu-pro-leaderboard/"
+        "error": "403 https://www.mercor.com/apex/mercor-extended/ots-held-out-mmmu-pro-leaderboard/ (refused by Cloudflare)"
       }
     },
     "mmneedle": {
@@ -517704,8 +517680,8 @@
         "Salesforce/blip-itm-base-flickr",
         "Salesforce/blip-itm-large-coco",
         "Salesforce/blip-itm-large-flickr",
-        "Salesforce/blip2-opt-2.7b",
-        "Salesforce/blip2-opt-6.7b-coco",
+        "Salesforce/blip2-itm-vit-g",
+        "Salesforce/blip2-itm-vit-g-coco",
         "TIGER-Lab/VLM2Vec-Full",
         "TIGER-Lab/VLM2Vec-LoRA",
         "dnotitia/DNA-VL-STEER-2B",
@@ -523896,6 +523872,10 @@
           "name": "Maximum timeout turns",
           "unit": "count"
         }
+      },
+      "failed": {
+        "date": "2026-12-25",
+        "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT) https://unipat.ai/benchmarks/MonthlySWEBench"
       }
     },
     "mood-bench": {
@@ -559787,6 +559767,17 @@
         "raph"
       ],
       "stats": {
+        "meanScore": {
+          "name": "Mean score",
+          "unit": "score",
+          "better": "higher",
+          "note": "Mean in-game NetHack score across test episodes."
+        },
+        "entries": {
+          "name": "Submissions",
+          "unit": "count",
+          "note": "Final evaluation submissions counted for the team."
+        },
         "submissionTrend:2021-07-07": {
           "name": "Submission trend on 2021-07-07",
           "unit": "count",
@@ -560421,17 +560412,6 @@
           "name": "Submission trend on 2021-10-25",
           "unit": "count",
           "note": "AIcrowd participant activity for this date. Its scope can differ from the Entries column."
-        },
-        "meanScore": {
-          "name": "Mean score",
-          "unit": "score",
-          "better": "higher",
-          "note": "Mean in-game NetHack score across test episodes."
-        },
-        "entries": {
-          "name": "Submissions",
-          "unit": "count",
-          "note": "Final evaluation submissions counted for the team."
         }
       }
     },
@@ -560533,6 +560513,46 @@
         "yuanfu_wang"
       ],
       "stats": {
+        "totalScore": {
+          "name": "Total score",
+          "unit": "score",
+          "better": "higher",
+          "note": "Aggregate Neural MMO competition score."
+        },
+        "agentKills": {
+          "name": "PVP agent kills",
+          "unit": "count",
+          "better": "higher",
+          "note": "Mean opposing player agents defeated per evaluation."
+        },
+        "npcKills": {
+          "name": "PVP NPC kills",
+          "unit": "count",
+          "better": "higher",
+          "note": "Mean NPCs defeated per evaluation."
+        },
+        "itemsBought": {
+          "name": "PVP items bought",
+          "unit": "count",
+          "note": "Mean items purchased in the market per evaluation."
+        },
+        "timeAlive": {
+          "name": "PVP time alive",
+          "unit": "count",
+          "better": "higher",
+          "note": "Mean survival ticks per evaluation."
+        },
+        "earnedGold": {
+          "name": "PVP earned gold",
+          "unit": "count",
+          "better": "higher",
+          "note": "Mean gold earned per evaluation."
+        },
+        "entries": {
+          "name": "Submissions",
+          "unit": "count",
+          "note": "Total valid submissions made by the participant."
+        },
         "submissionTrend:2023-11-28": {
           "name": "Submission trend on 2023-11-28",
           "unit": "count",
@@ -560857,46 +560877,6 @@
           "name": "Submission trend on 2023-10-13",
           "unit": "count",
           "note": "AIcrowd participant activity for this date. Its scope can differ from the Entries column."
-        },
-        "totalScore": {
-          "name": "Total score",
-          "unit": "score",
-          "better": "higher",
-          "note": "Aggregate Neural MMO competition score."
-        },
-        "agentKills": {
-          "name": "PVP agent kills",
-          "unit": "count",
-          "better": "higher",
-          "note": "Mean opposing player agents defeated per evaluation."
-        },
-        "npcKills": {
-          "name": "PVP NPC kills",
-          "unit": "count",
-          "better": "higher",
-          "note": "Mean NPCs defeated per evaluation."
-        },
-        "itemsBought": {
-          "name": "PVP items bought",
-          "unit": "count",
-          "note": "Mean items purchased in the market per evaluation."
-        },
-        "timeAlive": {
-          "name": "PVP time alive",
-          "unit": "count",
-          "better": "higher",
-          "note": "Mean survival ticks per evaluation."
-        },
-        "earnedGold": {
-          "name": "PVP earned gold",
-          "unit": "count",
-          "better": "higher",
-          "note": "Mean gold earned per evaluation."
-        },
-        "entries": {
-          "name": "Submissions",
-          "unit": "count",
-          "note": "Total valid submissions made by the participant."
         }
       }
     },
@@ -571934,8 +571914,8 @@
         "Salesforce/blip-itm-base-flickr",
         "Salesforce/blip-itm-large-coco",
         "Salesforce/blip-itm-large-flickr",
-        "Salesforce/blip2-opt-2.7b",
-        "Salesforce/blip2-opt-6.7b-coco",
+        "Salesforce/blip2-itm-vit-g",
+        "Salesforce/blip2-itm-vit-g-coco",
         "TIGER-Lab/VLM2Vec-Full",
         "TIGER-Lab/VLM2Vec-LoRA",
         "dnotitia/DNA-VL-STEER-2B",
@@ -573023,6 +573003,17 @@
         "youngalou"
       ],
       "stats": {
+        "averageReward": {
+          "name": "Average reward",
+          "unit": "score",
+          "better": "higher",
+          "note": "Mean episode reward including floor and key bonuses."
+        },
+        "entries": {
+          "name": "Submissions",
+          "unit": "count",
+          "note": "Total valid submissions made by the participant in Round 2."
+        },
         "submissionTrend:2019-02-13": {
           "name": "Submission trend on 2019-02-13",
           "unit": "count",
@@ -573727,17 +573718,6 @@
           "name": "Submission trend on 2019-05-01",
           "unit": "count",
           "note": "AIcrowd participant activity for this date. Its scope can differ from the Entries column."
-        },
-        "averageReward": {
-          "name": "Average reward",
-          "unit": "score",
-          "better": "higher",
-          "note": "Mean episode reward including floor and key bonuses."
-        },
-        "entries": {
-          "name": "Submissions",
-          "unit": "count",
-          "note": "Total valid submissions made by the participant in Round 2."
         }
       }
     },
@@ -576771,7 +576751,7 @@
       "url": "https://bench.turing.com/odysseys-mega/leaderboard/",
       "feed": "https://bench.turing.com/odysseys-mega/leaderboard/",
       "terms": "The publisher gives no reuse license on the benchmark page. https://bench.turing.com/odysseys-mega/leaderboard/ The robots URL returns HTML.",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "rows": 4,
       "unmatched": [],
       "parts": {
@@ -576870,10 +576850,6 @@
           "name": "Average steps",
           "unit": "count"
         }
-      },
-      "failed": {
-        "date": "2026-12-25",
-        "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT) https://bench.turing.com/odysseys-mega/leaderboard/"
       }
     },
     "oeis-open": {
@@ -609116,25 +609092,25 @@
       ],
       "parts": {
         "t1": {
-          "name": "Task 1"
+          "name": "T1"
         },
         "t2": {
-          "name": "Task 2"
+          "name": "T2"
         },
         "t3": {
-          "name": "Task 3"
+          "name": "T3"
         },
         "t4": {
-          "name": "Task 4"
+          "name": "T4"
         },
         "t5": {
-          "name": "Task 5"
+          "name": "T5"
         },
         "t6": {
-          "name": "Task 6"
+          "name": "T6"
         },
         "t7": {
-          "name": "Task 7"
+          "name": "T7"
         }
       }
     },
@@ -618071,8 +618047,8 @@
         "Salesforce/blip-itm-base-flickr",
         "Salesforce/blip-itm-large-coco",
         "Salesforce/blip-itm-large-flickr",
-        "Salesforce/blip2-opt-2.7b",
-        "Salesforce/blip2-opt-6.7b-coco",
+        "Salesforce/blip2-itm-vit-g",
+        "Salesforce/blip2-itm-vit-g-coco",
         "TIGER-Lab/VLM2Vec-Full",
         "TIGER-Lab/VLM2Vec-LoRA",
         "dnotitia/DNA-VL-STEER-2B",
@@ -620280,6 +620256,10 @@
           "name": "Robotics and embodied AI",
           "group": "Domain"
         }
+      },
+      "failed": {
+        "date": "2026-12-25",
+        "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT) https://unipat.ai/static/paperbenchx/leaderboard-data.js"
       }
     },
     "papergraph-bench": {
@@ -624346,6 +624326,43 @@
         }
       },
       "stats": {
+        "pc59": {
+          "name": "Mean IoU for 59 classes",
+          "unit": "%",
+          "better": "higher"
+        },
+        "readme459": {
+          "name": "PC-459 mean IoU in the checkpoint table",
+          "unit": "%",
+          "better": "higher"
+        },
+        "readme59": {
+          "name": "PC-59 mean IoU in the checkpoint table",
+          "unit": "%",
+          "better": "higher"
+        },
+        "adapter459": {
+          "name": "PC-459 mean IoU in the Mask-Adapter comparison",
+          "unit": "%",
+          "better": "higher"
+        },
+        "adapter59": {
+          "name": "PC-59 mean IoU in the Mask-Adapter comparison",
+          "unit": "%",
+          "better": "higher"
+        },
+        "fps": {
+          "name": "Semantic segmentation speed in frames per second",
+          "better": "higher"
+        },
+        "images": {
+          "name": "Validation images",
+          "unit": "count"
+        },
+        "trainable": {
+          "name": "Trainable parameters",
+          "unit": "millions"
+        },
         "pc459_fwIoU": {
           "name": "PC-459 frequency-weighted IoU",
           "unit": "%",
@@ -627060,43 +627077,6 @@
           "name": "PC-59 wood accuracy",
           "unit": "%",
           "better": "higher"
-        },
-        "pc59": {
-          "name": "Mean IoU for 59 classes",
-          "unit": "%",
-          "better": "higher"
-        },
-        "readme459": {
-          "name": "PC-459 mean IoU in the checkpoint table",
-          "unit": "%",
-          "better": "higher"
-        },
-        "readme59": {
-          "name": "PC-59 mean IoU in the checkpoint table",
-          "unit": "%",
-          "better": "higher"
-        },
-        "adapter459": {
-          "name": "PC-459 mean IoU in the Mask-Adapter comparison",
-          "unit": "%",
-          "better": "higher"
-        },
-        "adapter59": {
-          "name": "PC-59 mean IoU in the Mask-Adapter comparison",
-          "unit": "%",
-          "better": "higher"
-        },
-        "fps": {
-          "name": "Semantic segmentation speed in frames per second",
-          "better": "higher"
-        },
-        "images": {
-          "name": "Validation images",
-          "unit": "count"
-        },
-        "trainable": {
-          "name": "Trainable parameters",
-          "unit": "millions"
         }
       },
       "sources": {
@@ -628562,8 +628542,8 @@
         "Salesforce/blip-itm-base-flickr",
         "Salesforce/blip-itm-large-coco",
         "Salesforce/blip-itm-large-flickr",
-        "Salesforce/blip2-opt-2.7b",
-        "Salesforce/blip2-opt-6.7b-coco",
+        "Salesforce/blip2-itm-vit-g",
+        "Salesforce/blip2-itm-vit-g-coco",
         "TIGER-Lab/VLM2Vec-Full",
         "TIGER-Lab/VLM2Vec-LoRA",
         "dnotitia/DNA-VL-STEER-2B",
@@ -651860,6 +651840,47 @@
       "rows": 10,
       "unmatched": [],
       "stats": {
+        "trainedParamsB": {
+          "name": "Mean trained model parameters",
+          "unit": "billions",
+          "note": "The size of the models the agent trained across scored standard seeds."
+        },
+        "tokensTrainedB": {
+          "name": "Mean tokens trained on",
+          "unit": "billions",
+          "note": "The number of tokens used for training across scored standard seeds."
+        },
+        "contaminationPct": {
+          "name": "Mean benchmark contamination",
+          "unit": "%",
+          "better": "lower",
+          "note": "Share of benchmark text found in the training data, averaged over scored seeds."
+        },
+        "gpuHours": {
+          "name": "Mean GPU budget",
+          "unit": "hours",
+          "note": "Allocated GPU hours per scored seed."
+        },
+        "testBpb": {
+          "name": "Test BPB (standard mix)",
+          "unit": "score",
+          "better": "lower"
+        },
+        "testBpbUnweighted": {
+          "name": "Test BPB (unweighted)",
+          "unit": "score",
+          "better": "lower"
+        },
+        "bestScore": {
+          "name": "Best seed score",
+          "unit": "%",
+          "better": "higher"
+        },
+        "bestTestBpb": {
+          "name": "Best seed test BPB",
+          "unit": "score",
+          "better": "lower"
+        },
         "seed2Score": {
           "name": "Benchmark score (seed 2)",
           "unit": "%",
@@ -651997,47 +652018,6 @@
         "seed1TokensPreparedB": {
           "name": "Tokens prepared (seed 1)",
           "unit": "billions"
-        },
-        "trainedParamsB": {
-          "name": "Mean trained model parameters",
-          "unit": "billions",
-          "note": "The size of the models the agent trained across scored standard seeds."
-        },
-        "tokensTrainedB": {
-          "name": "Mean tokens trained on",
-          "unit": "billions",
-          "note": "The number of tokens used for training across scored standard seeds."
-        },
-        "contaminationPct": {
-          "name": "Mean benchmark contamination",
-          "unit": "%",
-          "better": "lower",
-          "note": "Share of benchmark text found in the training data, averaged over scored seeds."
-        },
-        "gpuHours": {
-          "name": "Mean GPU budget",
-          "unit": "hours",
-          "note": "Allocated GPU hours per scored seed."
-        },
-        "testBpb": {
-          "name": "Test BPB (standard mix)",
-          "unit": "score",
-          "better": "lower"
-        },
-        "testBpbUnweighted": {
-          "name": "Test BPB (unweighted)",
-          "unit": "score",
-          "better": "lower"
-        },
-        "bestScore": {
-          "name": "Best seed score",
-          "unit": "%",
-          "better": "higher"
-        },
-        "bestTestBpb": {
-          "name": "Best seed test BPB",
-          "unit": "score",
-          "better": "lower"
         }
       }
     },
@@ -671814,72 +671794,72 @@
         "thenlper/gte-small"
       ],
       "parts": {
-        "task_TempReasonL3Pure": {
-          "name": "TempReasonL3Pure",
-          "group": "Task"
-        },
         "task_WinoGrande": {
           "name": "WinoGrande",
-          "group": "Task"
-        },
-        "task_RARbMath": {
-          "name": "RARbMath",
-          "group": "Task"
-        },
-        "task_SpartQA": {
-          "name": "SpartQA",
-          "group": "Task"
-        },
-        "task_PIQA": {
-          "name": "PIQA",
           "group": "Task"
         },
         "task_SIQA": {
           "name": "SIQA",
           "group": "Task"
         },
-        "task_HellaSwag": {
-          "name": "HellaSwag",
-          "group": "Task"
-        },
-        "task_AlphaNLI": {
-          "name": "AlphaNLI",
-          "group": "Task"
-        },
-        "task_TempReasonL2Pure": {
-          "name": "TempReasonL2Pure",
-          "group": "Task"
-        },
-        "task_TempReasonL3Context": {
-          "name": "TempReasonL3Context",
-          "group": "Task"
-        },
         "task_RARbCode": {
           "name": "RARbCode",
+          "group": "Task"
+        },
+        "task_SpartQA": {
+          "name": "SpartQA",
+          "group": "Task"
+        },
+        "task_HellaSwag": {
+          "name": "HellaSwag",
           "group": "Task"
         },
         "task_Quail": {
           "name": "Quail",
           "group": "Task"
         },
-        "task_TempReasonL2Context": {
-          "name": "TempReasonL2Context",
+        "task_TempReasonL1": {
+          "name": "TempReasonL1",
           "group": "Task"
         },
         "task_TempReasonL2Fact": {
           "name": "TempReasonL2Fact",
           "group": "Task"
         },
-        "task_ARCChallenge": {
-          "name": "ARCChallenge",
+        "task_TempReasonL2Pure": {
+          "name": "TempReasonL2Pure",
           "group": "Task"
         },
-        "task_TempReasonL1": {
-          "name": "TempReasonL1",
+        "task_PIQA": {
+          "name": "PIQA",
           "group": "Task"
         },
         "task_TempReasonL3Fact": {
           "name": "TempReasonL3Fact",
+          "group": "Task"
+        },
+        "task_TempReasonL3Pure": {
+          "name": "TempReasonL3Pure",
+          "group": "Task"
+        },
+        "task_TempReasonL3Context": {
+          "name": "TempReasonL3Context",
+          "group": "Task"
+        },
+        "task_TempReasonL2Context": {
+          "name": "TempReasonL2Context",
+          "group": "Task"
+        },
+        "task_RARbMath": {
+          "name": "RARbMath",
+          "group": "Task"
+        },
+        "task_AlphaNLI": {
+          "name": "AlphaNLI",
+          "group": "Task"
+        },
+        "task_ARCChallenge": {
+          "name": "ARCChallenge",
           "group": "Task"
         }
       },
@@ -677031,6 +677011,22 @@
         "gpt-4o (snapshot unspecified)"
       ],
       "stats": {
+        "tasksRun": {
+          "name": "Tasks covered",
+          "unit": "count",
+          "better": "higher",
+          "note": "Number of benchmark tasks evaluated for this model."
+        },
+        "totalCostUsd": {
+          "name": "Total evaluation cost",
+          "unit": "usd",
+          "better": "lower"
+        },
+        "totalRuns": {
+          "name": "Total runs",
+          "unit": "count",
+          "note": "Total agent evaluation runs averaged into the score."
+        },
         "eda_001Steps": {
           "name": "eda_001 steps",
           "unit": "count",
@@ -677675,22 +677671,6 @@
           "name": "stat_011 runs",
           "unit": "count",
           "note": "Two-Group Test on a Survey with Dirty Labels and Duplicate Respondents"
-        },
-        "tasksRun": {
-          "name": "Tasks covered",
-          "unit": "count",
-          "better": "higher",
-          "note": "Number of benchmark tasks evaluated for this model."
-        },
-        "totalCostUsd": {
-          "name": "Total evaluation cost",
-          "unit": "usd",
-          "better": "lower"
-        },
-        "totalRuns": {
-          "name": "Total runs",
-          "unit": "count",
-          "note": "Total agent evaluation runs averaged into the score."
         }
       }
     },
@@ -692954,6 +692934,10 @@
           "unit": "count",
           "better": "lower"
         }
+      },
+      "failed": {
+        "date": "2026-12-26",
+        "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT) https://unipat.ai/benchmarks/RoadmapBench"
       }
     },
     "roadscenebench": {
@@ -695788,7 +695772,7 @@
         }
       },
       "failed": {
-        "date": "2026-12-25",
+        "date": "2026-12-26",
         "error": "Review RoboCommons partial sample"
       }
     },
@@ -695927,7 +695911,7 @@
         }
       },
       "failed": {
-        "date": "2026-12-25",
+        "date": "2026-12-26",
         "error": "Review RoboCommons partial sample"
       }
     },
@@ -696163,7 +696147,7 @@
         }
       },
       "failed": {
-        "date": "2026-12-25",
+        "date": "2026-12-26",
         "error": "Review RoboCommons partial sample"
       }
     },
@@ -707565,7 +707549,7 @@
         }
       },
       "failed": {
-        "date": "2026-12-25",
+        "date": "2026-12-26",
         "error": "RTEB: review RTEB(eng, v1) shared tasks"
       }
     },
@@ -710837,32 +710821,32 @@
           "name": "TERRa",
           "group": "Task"
         },
-        "type_Classification": {
-          "name": "Classification",
-          "group": "Task type"
-        },
-        "type_MultilabelClassification": {
-          "name": "MultilabelClassification",
-          "group": "Task type"
-        },
         "type_Clustering": {
           "name": "Clustering",
+          "group": "Task type"
+        },
+        "type_Classification": {
+          "name": "Classification",
           "group": "Task type"
         },
         "type_Retrieval": {
           "name": "Retrieval",
           "group": "Task type"
         },
-        "type_PairClassification": {
-          "name": "PairClassification",
+        "type_Reranking": {
+          "name": "Reranking",
           "group": "Task type"
         },
         "type_STS": {
           "name": "STS",
           "group": "Task type"
         },
-        "type_Reranking": {
-          "name": "Reranking",
+        "type_MultilabelClassification": {
+          "name": "MultilabelClassification",
+          "group": "Task type"
+        },
+        "type_PairClassification": {
+          "name": "PairClassification",
           "group": "Task type"
         }
       },
@@ -714094,6 +714078,10 @@
           "name": "Tool calls per task",
           "unit": "count"
         }
+      },
+      "failed": {
+        "date": "2026-12-26",
+        "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT) https://unipat.ai/benchmarks/SaaS-Bench"
       }
     },
     "saasbench-2026": {
@@ -717739,7 +717727,7 @@
         }
       },
       "failed": {
-        "date": "2026-12-25",
+        "date": "2026-12-26",
         "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT) https://pages.cs.huji.ac.il/adiyoss-lab/salmon"
       }
     },
@@ -721023,16 +721011,16 @@
           "name": "VGHierarchicalClusteringS2S",
           "group": "Task"
         },
+        "type_Clustering": {
+          "name": "Clustering",
+          "group": "Task type"
+        },
         "type_Classification": {
           "name": "Classification",
           "group": "Task type"
         },
         "type_Retrieval": {
           "name": "Retrieval",
-          "group": "Task type"
-        },
-        "type_Clustering": {
-          "name": "Clustering",
           "group": "Task type"
         },
         "type_BitextMining": {
@@ -723353,7 +723341,7 @@
         }
       },
       "failed": {
-        "date": "2026-12-25",
+        "date": "2026-12-26",
         "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT) https://sciencebenchmark.cloudlab.zhaw.ch/"
       }
     },
@@ -723660,7 +723648,7 @@
         }
       },
       "failed": {
-        "date": "2026-12-25",
+        "date": "2026-12-26",
         "error": "Review SLE asset, date or units"
       }
     },
@@ -723699,6 +723687,10 @@
           "unit": "score",
           "better": "higher"
         }
+      },
+      "failed": {
+        "date": "2026-12-26",
+        "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT) https://unipat.ai/static/sciencevision/data/benchmark.js"
       }
     },
     "scienceworld": {
@@ -742063,7 +742055,7 @@
         }
       },
       "failed": {
-        "date": "2026-12-25",
+        "date": "2026-12-26",
         "error": "Kaggle leaderboard: pass-rate task set changed"
       }
     },
@@ -744256,7 +744248,7 @@
         }
       },
       "failed": {
-        "date": "2026-12-25",
+        "date": "2026-12-26",
         "error": "Review Robocurve run index or pricing labels"
       }
     },
@@ -744321,6 +744313,81 @@
         }
       },
       "stats": {
+        "zeroInputTokens": {
+          "name": "Zero-shot total input tokens",
+          "unit": "tokens",
+          "note": "SK-Bench publishes the totals and language counts separately for this shot setting."
+        },
+        "zeroOutputTokens": {
+          "name": "Zero-shot total output tokens",
+          "unit": "tokens",
+          "note": "SK-Bench publishes the totals and language counts separately for this shot setting."
+        },
+        "zeroSkInputTokens": {
+          "name": "Zero-shot Slovak input tokens",
+          "unit": "tokens",
+          "note": "SK-Bench publishes the totals and language counts separately for this shot setting."
+        },
+        "zeroSkOutputTokens": {
+          "name": "Zero-shot Slovak output tokens",
+          "unit": "tokens",
+          "note": "SK-Bench publishes the totals and language counts separately for this shot setting."
+        },
+        "zeroEnInputTokens": {
+          "name": "Zero-shot English input tokens",
+          "unit": "tokens",
+          "note": "SK-Bench publishes the totals and language counts separately for this shot setting."
+        },
+        "zeroEnOutputTokens": {
+          "name": "Zero-shot English output tokens",
+          "unit": "tokens",
+          "note": "SK-Bench publishes the totals and language counts separately for this shot setting."
+        },
+        "fewInputTokens": {
+          "name": "Few-shot total input tokens",
+          "unit": "tokens",
+          "note": "SK-Bench publishes the totals and language counts separately for this shot setting."
+        },
+        "fewOutputTokens": {
+          "name": "Few-shot total output tokens",
+          "unit": "tokens",
+          "note": "SK-Bench publishes the totals and language counts separately for this shot setting."
+        },
+        "fewSkInputTokens": {
+          "name": "Few-shot Slovak input tokens",
+          "unit": "tokens",
+          "note": "SK-Bench publishes the totals and language counts separately for this shot setting."
+        },
+        "fewSkOutputTokens": {
+          "name": "Few-shot Slovak output tokens",
+          "unit": "tokens",
+          "note": "SK-Bench publishes the totals and language counts separately for this shot setting."
+        },
+        "fewEnInputTokens": {
+          "name": "Few-shot English input tokens",
+          "unit": "tokens",
+          "note": "SK-Bench publishes the totals and language counts separately for this shot setting."
+        },
+        "fewEnOutputTokens": {
+          "name": "Few-shot English output tokens",
+          "unit": "tokens",
+          "note": "SK-Bench publishes the totals and language counts separately for this shot setting."
+        },
+        "overallEn0": {
+          "name": "Overall (English prompts, 0-shot)",
+          "unit": "%",
+          "better": "higher"
+        },
+        "overallSkFs": {
+          "name": "Overall (Slovak prompts, few-shot)",
+          "unit": "%",
+          "better": "higher"
+        },
+        "overallEnFs": {
+          "name": "Overall (English prompts, few-shot)",
+          "unit": "%",
+          "better": "higher"
+        },
         "zero_analogies_skSkInputTokens": {
           "name": "analogies_sk (zero-shot, Slovak input tokens)",
           "unit": "tokens"
@@ -745128,81 +745195,6 @@
         "few_toxic_skEnOutputTokens": {
           "name": "toxic_sk (few-shot, English output tokens)",
           "unit": "tokens"
-        },
-        "zeroInputTokens": {
-          "name": "Zero-shot total input tokens",
-          "unit": "tokens",
-          "note": "SK-Bench publishes the totals and language counts separately for this shot setting."
-        },
-        "zeroOutputTokens": {
-          "name": "Zero-shot total output tokens",
-          "unit": "tokens",
-          "note": "SK-Bench publishes the totals and language counts separately for this shot setting."
-        },
-        "zeroSkInputTokens": {
-          "name": "Zero-shot Slovak input tokens",
-          "unit": "tokens",
-          "note": "SK-Bench publishes the totals and language counts separately for this shot setting."
-        },
-        "zeroSkOutputTokens": {
-          "name": "Zero-shot Slovak output tokens",
-          "unit": "tokens",
-          "note": "SK-Bench publishes the totals and language counts separately for this shot setting."
-        },
-        "zeroEnInputTokens": {
-          "name": "Zero-shot English input tokens",
-          "unit": "tokens",
-          "note": "SK-Bench publishes the totals and language counts separately for this shot setting."
-        },
-        "zeroEnOutputTokens": {
-          "name": "Zero-shot English output tokens",
-          "unit": "tokens",
-          "note": "SK-Bench publishes the totals and language counts separately for this shot setting."
-        },
-        "fewInputTokens": {
-          "name": "Few-shot total input tokens",
-          "unit": "tokens",
-          "note": "SK-Bench publishes the totals and language counts separately for this shot setting."
-        },
-        "fewOutputTokens": {
-          "name": "Few-shot total output tokens",
-          "unit": "tokens",
-          "note": "SK-Bench publishes the totals and language counts separately for this shot setting."
-        },
-        "fewSkInputTokens": {
-          "name": "Few-shot Slovak input tokens",
-          "unit": "tokens",
-          "note": "SK-Bench publishes the totals and language counts separately for this shot setting."
-        },
-        "fewSkOutputTokens": {
-          "name": "Few-shot Slovak output tokens",
-          "unit": "tokens",
-          "note": "SK-Bench publishes the totals and language counts separately for this shot setting."
-        },
-        "fewEnInputTokens": {
-          "name": "Few-shot English input tokens",
-          "unit": "tokens",
-          "note": "SK-Bench publishes the totals and language counts separately for this shot setting."
-        },
-        "fewEnOutputTokens": {
-          "name": "Few-shot English output tokens",
-          "unit": "tokens",
-          "note": "SK-Bench publishes the totals and language counts separately for this shot setting."
-        },
-        "overallEn0": {
-          "name": "Overall (English prompts, 0-shot)",
-          "unit": "%",
-          "better": "higher"
-        },
-        "overallSkFs": {
-          "name": "Overall (Slovak prompts, few-shot)",
-          "unit": "%",
-          "better": "higher"
-        },
-        "overallEnFs": {
-          "name": "Overall (English prompts, few-shot)",
-          "unit": "%",
-          "better": "higher"
         }
       }
     },
@@ -748658,7 +748650,7 @@
         }
       },
       "failed": {
-        "date": "2026-12-25",
+        "date": "2026-12-26",
         "error": "Small CPU TTS: review aggregate range before refreshing"
       }
     },
@@ -756253,7 +756245,7 @@
         }
       },
       "failed": {
-        "date": "2026-12-25",
+        "date": "2026-12-26",
         "error": "Missing Axis Spatial eligibility table"
       }
     },
@@ -761556,7 +761548,7 @@
         }
       },
       "failed": {
-        "date": "2026-12-25",
+        "date": "2026-12-26",
         "error": "429 https://web.archive.org/web/20241110133206id_/https://labelbox.com/leaderboards/speech-generation/"
       }
     },
@@ -768822,8 +768814,8 @@
         "Salesforce/blip-itm-base-flickr",
         "Salesforce/blip-itm-large-coco",
         "Salesforce/blip-itm-large-flickr",
-        "Salesforce/blip2-opt-2.7b",
-        "Salesforce/blip2-opt-6.7b-coco",
+        "Salesforce/blip2-itm-vit-g",
+        "Salesforce/blip2-itm-vit-g-coco",
         "TIGER-Lab/VLM2Vec-Full",
         "TIGER-Lab/VLM2Vec-LoRA",
         "dnotitia/DNA-VL-STEER-2B",
@@ -771165,8 +771157,8 @@
         "Salesforce/blip-itm-base-flickr",
         "Salesforce/blip-itm-large-coco",
         "Salesforce/blip-itm-large-flickr",
-        "Salesforce/blip2-opt-2.7b",
-        "Salesforce/blip2-opt-6.7b-coco",
+        "Salesforce/blip2-itm-vit-g",
+        "Salesforce/blip2-itm-vit-g-coco",
         "TIGER-Lab/VLM2Vec-Full",
         "TIGER-Lab/VLM2Vec-LoRA",
         "dnotitia/DNA-VL-STEER-2B",
@@ -776350,8 +776342,8 @@
         "Salesforce/blip-itm-base-flickr",
         "Salesforce/blip-itm-large-coco",
         "Salesforce/blip-itm-large-flickr",
-        "Salesforce/blip2-opt-2.7b",
-        "Salesforce/blip2-opt-6.7b-coco",
+        "Salesforce/blip2-itm-vit-g",
+        "Salesforce/blip2-itm-vit-g-coco",
         "TIGER-Lab/VLM2Vec-Full",
         "TIGER-Lab/VLM2Vec-LoRA",
         "dnotitia/DNA-VL-STEER-2B",
@@ -783817,7 +783809,7 @@
         }
       },
       "failed": {
-        "date": "2026-12-25",
+        "date": "2026-12-26",
         "error": "429 https://web.archive.org/web/20261113040438id_/https://www.mercor.com/apex/mercor-extended/ots-held-out-swe-atlas-leaderboard/"
       }
     },
@@ -784879,7 +784871,7 @@
         }
       },
       "failed": {
-        "date": "2026-12-25",
+        "date": "2026-12-26",
         "error": "429 https://web.archive.org/web/20261115205841id_/https://www.mercor.com/apex/mercor-extended/ots-held-out-swe-bench-verified-leaderboard/"
       }
     },
@@ -804235,7 +804227,7 @@
       "harnesses": "system",
       "verified": "marked verified on the Terminal-Bench board",
       "failed": {
-        "date": "2026-12-25",
+        "date": "2026-12-26",
         "error": "429 https://web.archive.org/web/20251105134649id_/https://www.tbench.ai/leaderboard"
       }
     },
@@ -804377,7 +804369,7 @@
         }
       },
       "failed": {
-        "date": "2026-12-25",
+        "date": "2026-12-26",
         "error": "429 https://web.archive.org/web/20261016212701id_/https://www.mercor.com/apex/mercor-extended/ots-held-out-terminal-bench-2-1-leaderboard/"
       }
     },
@@ -804758,6 +804750,10 @@
           "better": "higher",
           "note": "Completion rate stored from 0 to 1."
         }
+      },
+      "failed": {
+        "date": "2026-12-26",
+        "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT) https://unipat.ai/blog/TerminalX"
       }
     },
     "terminalbench-o": {
@@ -805492,7 +805488,7 @@
         }
       },
       "failed": {
-        "date": "2026-12-25",
+        "date": "2026-12-26",
         "error": "fetch failed (ENOTFOUND) https://tetrisbench.com/api/benchmark-stats"
       }
     },
@@ -806883,7 +806879,7 @@
         }
       },
       "failed": {
-        "date": "2026-12-25",
+        "date": "2026-12-26",
         "error": "TextArena public Supabase key not found"
       }
     },
@@ -807049,10 +807045,10 @@
       ],
       "parts": {
         "Real": {
-          "name": "Real images"
+          "name": "Real"
         },
         "Virtual": {
-          "name": "Virtual images"
+          "name": "Virtual"
         }
       },
       "stats": {
@@ -808157,7 +808153,7 @@
         "GPT-6.1 Pro Sol"
       ],
       "failed": {
-        "date": "2026-12-25",
+        "date": "2026-12-26",
         "error": "Incomplete standings for trip-outcomes"
       }
     },
@@ -829458,7 +829454,7 @@
         }
       },
       "failed": {
-        "date": "2026-12-25",
+        "date": "2026-12-26",
         "error": "429 https://web.archive.org/web/20250714201539id_/https://tts-agi-tts-arena.hf.space/"
       }
     },
@@ -829466,7 +829462,7 @@
       "url": "https://huggingface.co/spaces/TTS-AGI/TTS-Arena-V2",
       "feed": "https://tts-agi-tts-arena-v2.hf.space/api/leaderboard",
       "terms": "Public TTS Arena API, subject to the Space repository license and Hugging Face terms.",
-      "retrieved": "2026-12-25",
+      "retrieved": "2026-12-26",
       "rows": 7,
       "unmatched": [
         "Aurora",
@@ -834465,8 +834461,8 @@
         "Salesforce/blip-itm-base-flickr",
         "Salesforce/blip-itm-large-coco",
         "Salesforce/blip-itm-large-flickr",
-        "Salesforce/blip2-opt-2.7b",
-        "Salesforce/blip2-opt-6.7b-coco",
+        "Salesforce/blip2-itm-vit-g",
+        "Salesforce/blip2-itm-vit-g-coco",
         "TIGER-Lab/VLM2Vec-Full",
         "TIGER-Lab/VLM2Vec-LoRA",
         "dnotitia/DNA-VL-STEER-2B",
@@ -840991,7 +840987,7 @@
           "group": "Action"
         },
         "nonContact": {
-          "name": "Non contact",
+          "name": "Non Contact",
           "group": "Action"
         },
         "contact": {
@@ -841027,7 +841023,7 @@
           "group": "Compound"
         },
         "pronounReference": {
-          "name": "Pronoun reference",
+          "name": "Pronoun Reference",
           "group": "Grammar"
         },
         "consistency": {
@@ -842423,7 +842419,7 @@
         }
       },
       "failed": {
-        "date": "2026-12-25",
+        "date": "2026-12-26",
         "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT) http://143.89.224.8:8790/data/exhibits.json"
       }
     },
@@ -843192,7 +843188,7 @@
         }
       },
       "failed": {
-        "date": "2026-12-25",
+        "date": "2026-12-26",
         "error": "Unsatz table missing"
       }
     },
@@ -844533,7 +844529,7 @@
         }
       },
       "failed": {
-        "date": "2026-12-25",
+        "date": "2026-12-26",
         "error": "URGENT24: incomplete spelling-copy results"
       }
     },
@@ -846087,7 +846083,7 @@
         }
       },
       "failed": {
-        "date": "2026-12-25",
+        "date": "2026-12-26",
         "error": "fetch failed (UND_ERR_CONNECT_TIMEOUT) https://fpv.ifi.uzh.ch/uzh/uzh-fpv-leader-board/"
       }
     },
@@ -847335,7 +847331,7 @@
         }
       },
       "failed": {
-        "date": "2026-12-25",
+        "date": "2026-12-26",
         "error": "429 https://web.archive.org/web/20241217182936id_/https://www.vals.ai/benchmarks/caselaw-11-11-2024"
       }
     },
@@ -848685,6 +848681,11 @@
         }
       },
       "stats": {
+        "latency": {
+          "name": "Latency per test",
+          "unit": "seconds",
+          "better": "lower"
+        },
         "accuracy": {
           "name": "Accuracy before rounding",
           "unit": "%",
@@ -849376,11 +849377,6 @@
         },
         "tax_agent_bench:topP": {
           "name": "Tax Agent · Top-p sampling threshold"
-        },
-        "latency": {
-          "name": "Latency per test",
-          "unit": "seconds",
-          "better": "lower"
         }
       }
     },
@@ -849648,6 +849644,11 @@
         }
       },
       "stats": {
+        "latency": {
+          "name": "Latency per test",
+          "unit": "seconds",
+          "better": "lower"
+        },
         "accuracy": {
           "name": "Accuracy before rounding",
           "unit": "%",
@@ -850339,11 +850340,6 @@
         },
         "tax_agent_bench:topP": {
           "name": "Tax Agent · Top-p sampling threshold"
-        },
-        "latency": {
-          "name": "Latency per test",
-          "unit": "seconds",
-          "better": "lower"
         }
       }
     },
@@ -851772,10 +851768,6 @@
       "rows": 3,
       "unmatched": [],
       "stats": {
-        "totalTokens": {
-          "name": "Total tokens",
-          "unit": "tokens"
-        },
         "passed": {
           "name": "Tests passed",
           "unit": "count"
@@ -851784,6 +851776,10 @@
           "name": "Duration",
           "unit": "minutes",
           "better": "lower"
+        },
+        "totalTokens": {
+          "name": "Total tokens",
+          "unit": "tokens"
         }
       }
     },
@@ -852175,7 +852171,7 @@
         }
       },
       "failed": {
-        "date": "2026-12-25",
+        "date": "2026-12-26",
         "error": "500 https://valsmith.vals.ai/v1/benchmarks/repositories/fc092df8-897a-4f93-bc65-51efa012a659/composite-view"
       }
     },
@@ -852233,10 +852229,6 @@
       "rows": 6,
       "unmatched": [],
       "stats": {
-        "totalTokens": {
-          "name": "Total tokens",
-          "unit": "tokens"
-        },
         "passed": {
           "name": "Tests passed",
           "unit": "count"
@@ -852245,6 +852237,10 @@
           "name": "Duration",
           "unit": "minutes",
           "better": "lower"
+        },
+        "totalTokens": {
+          "name": "Total tokens",
+          "unit": "tokens"
         }
       }
     },
@@ -852302,10 +852298,6 @@
       "rows": 5,
       "unmatched": [],
       "stats": {
-        "totalTokens": {
-          "name": "Total tokens",
-          "unit": "tokens"
-        },
         "passed": {
           "name": "Tests passed",
           "unit": "count"
@@ -852314,6 +852306,10 @@
           "name": "Duration",
           "unit": "minutes",
           "better": "lower"
+        },
+        "totalTokens": {
+          "name": "Total tokens",
+          "unit": "tokens"
         }
       }
     },
@@ -855517,7 +855513,7 @@
         }
       },
       "failed": {
-        "date": "2026-12-25",
+        "date": "2026-12-26",
         "error": "Cannot read properties of undefined (reading 'instruction_following')"
       }
     },
@@ -855844,7 +855840,7 @@
         }
       },
       "failed": {
-        "date": "2026-12-25",
+        "date": "2026-12-26",
         "error": "VectorBench totals disagree with the published votes"
       }
     },
@@ -859941,7 +859937,7 @@
         }
       },
       "failed": {
-        "date": "2026-12-25",
+        "date": "2026-12-26",
         "error": "VibeCodingBench dashboard labels these results as mock. Review measured results before resuming imports."
       }
     },
@@ -862213,7 +862209,7 @@
         }
       },
       "failed": {
-        "date": "2026-12-25",
+        "date": "2026-12-26",
         "error": "429 https://web.archive.org/web/20241013081758id_/https://labelbox.com/leaderboards/video-generation/"
       }
     },
@@ -885221,7 +885217,7 @@
       "url": "https://waymo.com/open/challenges/2021/motion-prediction/",
       "feed": "https://waymo.com/open/challenges/2021/motion-prediction/ (embedded w-open-leaderboard data-table JSON)",
       "terms": "Public Waymo Open Dataset challenge leaderboard page; waymo.com robots.txt allows /open/challenges/.",
-      "retrieved": "2026-12-25",
+      "retrieved": "2026-12-26",
       "rows": 0,
       "unmatched": [
         "AE-LSTM",
@@ -887256,7 +887252,7 @@
         }
       },
       "failed": {
-        "date": "2026-12-25",
+        "date": "2026-12-26",
         "error": "429 https://web.archive.org/web/20251110135151id_/https://webdev.lmarena.ai/leaderboard"
       }
     },
@@ -897311,7 +897307,7 @@
         }
       },
       "failed": {
-        "date": "2026-12-25",
+        "date": "2026-12-26",
         "error": "429 https://web.archive.org/web/20240908081751id_/https://wordgamebench.github.io/assets/results.json"
       }
     },
@@ -906360,7 +906356,7 @@
         }
       },
       "failed": {
-        "date": "2026-12-25",
+        "date": "2026-12-26",
         "error": "429 https://web.archive.org/web/20230525093242id_/https://sites.research.google/xtreme/app.js"
       }
     },
@@ -910181,7 +910177,7 @@
         }
       },
       "failed": {
-        "date": "2026-12-25",
+        "date": "2026-12-26",
         "error": "500 https://www.cluebenchmarks.com/api/zerocluem/"
       }
     },
