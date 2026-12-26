@@ -34,7 +34,7 @@ const targets = {
   'rac-navbench': '92ed1c4ab117ac86e90176d87096bd13c184dc17adfe27d2dd7848aa9ae3f6cd',
   'snorkel-agentic-coding': 'b001f404512fa7bc9785cccd9b453ba67922bc31900e187a620dd5bfe770ee50',
   'snorkel-finance-reasoning': '2136fef460a54bf8eb09850016b06dec34310f9cb022760d1f7f5c1488dc0c7c',
-  'spring-prompt-writingbench': '08f437492e297de3ec594c5ba1e392231e43f0d6979a60bc82dcffe7849c87ca',
+  'spring-prompt-writingbench': '2f0ccb20b45efb764cb6dcdeec97289d0aea5b69a79d4327e95b94dd874a92ad',
   'springprompt-overall': '087baef1b04cb668abf9f6fb8e04b7b01463a6a9dae64e1600783e6e24ea1bbd',
   'studyarena-audio': '07b60d261d1624597c8489a65c76585768b6ca857794ad6de95d2e6d34a62de5',
   'studyarena-image': '90f06b40411d22433a4a5f9f6b6911a39cd0ddfa3367b5fb623d50ec90527e56',

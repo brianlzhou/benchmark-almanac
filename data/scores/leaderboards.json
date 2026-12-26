@@ -766917,63 +766917,177 @@
     "spring-prompt-writingbench": {
       "url": "https://springprompt.com/benchmarks/writingbench",
       "feed": "https://springprompt.com/data/writingbench/results.json",
-      "terms": "Published by Spring Prompt under Creative Commons Attribution 4.0 International (CC BY 4.0); robots.txt allows /.",
+      "terms": "Spring Prompt (springprompt.com) publishes the aggregate data at https://springprompt.com/data under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). The Almanac groups results by observation from release 2026-12-26-4110ddf6f7d6.",
+      "headline": "The headline gives the share of answers ready to send under the plain prompt. The fix prompt has separate results. We group observations by date. Spring Prompt (springprompt.com) publishes the data at https://springprompt.com/data under CC BY 4.0. Source release 2026-12-26-4110ddf6f7d6.",
       "retrieved": "2026-12-26",
       "rows": 18,
       "unmatched": [],
       "stats": {
+        "readyFix": {
+          "name": "Ready to send, with the fix prompt",
+          "unit": "%",
+          "better": "higher",
+          "note": "Percentage of answers."
+        },
+        "readyFixLow": {
+          "name": "Ready to send, with the fix prompt lower 95% bound",
+          "unit": "%"
+        },
+        "readyFixHigh": {
+          "name": "Ready to send, with the fix prompt upper 95% bound",
+          "unit": "%"
+        },
         "humanRate": {
           "name": "Sounds human",
           "unit": "%",
-          "better": "higher"
+          "better": "higher",
+          "note": "Percentage of answers."
         },
-        "readyFix": {
-          "name": "Ready with fix prompt",
+        "humanRateLow": {
+          "name": "Sounds human lower 95% bound",
+          "unit": "%"
+        },
+        "humanRateHigh": {
+          "name": "Sounds human upper 95% bound",
+          "unit": "%"
+        },
+        "humanFix": {
+          "name": "Sounds human, with the fix prompt",
           "unit": "%",
-          "better": "higher"
+          "better": "higher",
+          "note": "Percentage of answers."
+        },
+        "humanFixLow": {
+          "name": "Sounds human, with the fix prompt lower 95% bound",
+          "unit": "%"
+        },
+        "humanFixHigh": {
+          "name": "Sounds human, with the fix prompt upper 95% bound",
+          "unit": "%"
         },
         "rightRate": {
           "name": "Right",
           "unit": "%",
-          "better": "higher"
+          "better": "higher",
+          "note": "Percentage of answers."
+        },
+        "rightRateLow": {
+          "name": "Right lower 95% bound",
+          "unit": "%"
+        },
+        "rightRateHigh": {
+          "name": "Right upper 95% bound",
+          "unit": "%"
+        },
+        "rightFix": {
+          "name": "Right, with the fix prompt",
+          "unit": "%",
+          "better": "higher",
+          "note": "Percentage of answers."
+        },
+        "rightFixLow": {
+          "name": "Right, with the fix prompt lower 95% bound",
+          "unit": "%"
+        },
+        "rightFixHigh": {
+          "name": "Right, with the fix prompt upper 95% bound",
+          "unit": "%"
+        },
+        "factsRate": {
+          "name": "Facts kept",
+          "unit": "%",
+          "better": "higher",
+          "note": "Percentage of answers."
+        },
+        "factsRateLow": {
+          "name": "Facts kept lower 95% bound",
+          "unit": "%"
+        },
+        "factsRateHigh": {
+          "name": "Facts kept upper 95% bound",
+          "unit": "%"
+        },
+        "fixEffect": {
+          "name": "Effect of the fix prompt",
+          "unit": "score",
+          "better": "higher",
+          "note": "Change in the share of answers that sound human, in percentage points."
         },
         "bundleAi": {
-          "name": "Four together AI score",
+          "name": "AI score of four answers together",
           "unit": "%",
+          "better": "lower"
+        },
+        "bundleAiFix": {
+          "name": "AI score of four answers together, with the fix prompt",
+          "unit": "%",
+          "better": "lower"
+        },
+        "aiScore": {
+          "name": "Mean AI score",
+          "unit": "%",
+          "better": "lower"
+        },
+        "secondDetectorHuman": {
+          "name": "Sounds human to a second detector",
+          "unit": "%",
+          "better": "higher",
+          "note": "Percentage of answers."
+        },
+        "secondDetectorHumanLow": {
+          "name": "Sounds human to a second detector lower 95% bound",
+          "unit": "%"
+        },
+        "secondDetectorHumanHigh": {
+          "name": "Sounds human to a second detector upper 95% bound",
+          "unit": "%"
+        },
+        "cost": {
+          "name": "Cost per answer",
+          "unit": "usd",
           "better": "lower"
         },
         "seconds": {
-          "name": "Time per answer",
+          "name": "Seconds per answer",
           "unit": "seconds",
           "better": "lower"
         },
-        "readsAsAi": {
-          "name": "Reads as AI",
-          "unit": "%",
+        "tokens": {
+          "name": "Output tokens per answer",
+          "unit": "tokens",
           "better": "lower"
+        },
+        "missedBrief": {
+          "name": "Missed the brief",
+          "unit": "%",
+          "better": "lower",
+          "note": "Percentage of answers."
+        },
+        "factsError": {
+          "name": "Dropped or invented facts",
+          "unit": "%",
+          "better": "lower",
+          "note": "Percentage of answers."
+        },
+        "formatError": {
+          "name": "Wrong length or format",
+          "unit": "%",
+          "better": "lower",
+          "note": "Percentage of answers."
         },
         "aiTells": {
           "name": "AI tells",
           "unit": "%",
           "better": "lower"
         },
-        "factsError": {
-          "name": "Facts dropped or invented",
-          "unit": "%",
-          "better": "lower"
-        },
-        "formatError": {
-          "name": "Length or format error",
-          "unit": "%",
-          "better": "lower"
-        },
-        "missedBrief": {
-          "name": "Missed the brief",
-          "unit": "%",
-          "better": "lower"
-        },
         "wrongTone": {
           "name": "Wrong tone",
+          "unit": "%",
+          "better": "lower",
+          "note": "Percentage of answers."
+        },
+        "readsAsAi": {
+          "name": "Reads as AI",
           "unit": "%",
           "better": "lower"
         }
@@ -766981,10 +767095,11 @@
     },
     "springprompt-bulletbench": {
       "url": "https://springprompt.com/benchmarks/bulletbench",
-      "feed": "https://springprompt.com/benchmarks/bulletbench",
-      "terms": "Public server-rendered leaderboard at springprompt.com/benchmarks/bulletbench (robots.txt Allow: /).",
+      "feed": "https://springprompt.com/data/bulletbench/results.json",
+      "terms": "Spring Prompt (springprompt.com) publishes the aggregate data at https://springprompt.com/data under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). The Almanac groups results by observation from release 2026-12-26-4110ddf6f7d6.",
+      "headline": "Lightning 10+1 ladder Elo measures results against Stockfish. The other clocks have their own observations and dates. We group observations by date. Spring Prompt (springprompt.com) publishes the data at https://springprompt.com/data under CC BY 4.0. Source release 2026-12-26-4110ddf6f7d6.",
       "retrieved": "2026-12-26",
-      "rows": 25,
+      "rows": 27,
       "unmatched": [
         "Clef Flash",
         "Clef Omni",
@@ -766997,6 +767112,7 @@
         "Drex v2.0",
         "Elephant 1",
         "GPT-6 Luna Decisions",
+        "GPT-6.1 Sol Ultrafast",
         "GPT-6.1 Sol Ultrafast (low reasoning)",
         "Jev 1.13",
         "Joey 1",
@@ -767024,31 +767140,55 @@
           "label": "Lightning 10+1 ladder Elo",
           "better": "higher"
         },
-        "note": "Lightning 10+1 ladder Elo against US dollar cost per game across 45 models."
+        "note": "Lightning 10+1 ladder Elo against US dollar cost per game."
       },
       "parts": {
         "bullet60s": {
           "name": "Bullet 60s",
-          "group": "Time control"
+          "group": "Time control",
+          "note": "See the Bullet table for the test date and provider."
         },
         "blitz3plus2": {
           "name": "Blitz 3+2",
-          "group": "Time control"
+          "group": "Time control",
+          "note": "See the Blitz table for the test date and provider."
         }
       },
       "stats": {
-        "moveTime": {
-          "name": "Move time",
-          "unit": "seconds",
+        "medianLatencyMs": {
+          "name": "Median move time",
+          "unit": "ms",
           "better": "lower"
         },
         "lostOnTime": {
-          "name": "Lost on time",
+          "name": "Games lost on time",
           "unit": "%",
+          "better": "lower",
+          "note": "Percentage of games."
+        },
+        "invalidMoves": {
+          "name": "Invalid moves",
+          "unit": "%",
+          "better": "lower",
+          "note": "Percentage of moves."
+        },
+        "cost": {
+          "name": "Cost per game",
+          "unit": "usd",
+          "better": "lower"
+        },
+        "reportedZeroCost": {
+          "name": "Reported zero cost",
+          "unit": "usd",
+          "note": "The source records zero. A matching price may be unavailable."
+        },
+        "moveTime": {
+          "name": "Median move time in seconds",
+          "unit": "seconds",
           "better": "lower"
         },
         "slowest10Pct": {
-          "name": "Slowest 10% of moves (p90)",
+          "name": "90th percentile move time",
           "unit": "seconds",
           "better": "lower"
         },
@@ -767060,10 +767200,11 @@
     },
     "springprompt-catalogbench": {
       "url": "https://springprompt.com/benchmarks/catalogbench",
-      "feed": "https://springprompt.com/benchmarks/catalogbench",
-      "terms": "Public server-rendered leaderboard at springprompt.com/benchmarks/catalogbench (robots.txt Allow: /).",
+      "feed": "https://springprompt.com/data/catalogbench/results.json",
+      "terms": "Spring Prompt (springprompt.com) publishes the aggregate data at https://springprompt.com/data under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). The Almanac groups results by observation from release 2026-12-26-4110ddf6f7d6.",
+      "headline": "The headline counts products that pass all three factual runs. The sales brief and the single-run results have separate tables. We group observations by date. Spring Prompt (springprompt.com) publishes the data at https://springprompt.com/data under CC BY 4.0. Source release 2026-12-26-4110ddf6f7d6.",
       "retrieved": "2026-12-26",
-      "rows": 43,
+      "rows": 45,
       "unmatched": [
         "Particle-1"
       ],
@@ -767082,53 +767223,186 @@
           "unit": "%",
           "better": "higher"
         },
-        "note": "Share of 56 products reliably publish-ready on the factual brief against US dollar cost per 10,000 products."
+        "note": "The percentage of 56 products that passed all three factual runs against the generation cost per 10,000 products."
       },
       "parts": {
         "salesBrief": {
-          "name": "Publish-ready, sales brief",
-          "group": "Brief"
+          "name": "Reliably publish-ready, sales brief",
+          "group": "Brief",
+          "note": "The sales table gives the date of this separate test."
         }
       },
       "stats": {
+        "passRate": {
+          "name": "Publish-ready listings",
+          "unit": "%",
+          "better": "higher",
+          "note": "Percentage of products."
+        },
+        "qualityScore": {
+          "name": "Content quality",
+          "unit": "%",
+          "better": "higher",
+          "note": "Percentage of checks."
+        },
+        "claimsPerProduct": {
+          "name": "Unsupported claims per product",
+          "unit": "score",
+          "better": "lower"
+        },
+        "failedOutputs": {
+          "name": "Failed outputs",
+          "unit": "%",
+          "better": "lower",
+          "note": "Percentage of products."
+        },
+        "claimsToCheck": {
+          "name": "Claims to check",
+          "unit": "%",
+          "better": "lower",
+          "note": "Percentage of products."
+        },
+        "unsupportedClaims": {
+          "name": "Unsupported claims",
+          "unit": "%",
+          "better": "lower",
+          "note": "Percentage of products."
+        },
+        "wrongAttributes": {
+          "name": "Wrong attributes",
+          "unit": "%",
+          "better": "lower",
+          "note": "Percentage of products."
+        },
+        "missingUKInfo": {
+          "name": "Missing UK information",
+          "unit": "%",
+          "better": "lower",
+          "note": "Percentage of products."
+        },
+        "brokenChannelRules": {
+          "name": "Channel rules broken",
+          "unit": "%",
+          "better": "lower",
+          "note": "Percentage of products."
+        },
+        "wrongCategory": {
+          "name": "Wrong category or variant",
+          "unit": "%",
+          "better": "lower",
+          "note": "Percentage of products."
+        },
+        "notFindable": {
+          "name": "Not findable",
+          "unit": "%",
+          "better": "lower",
+          "note": "Percentage of products."
+        },
+        "decisionAccuracy": {
+          "name": "Decision accuracy",
+          "unit": "%",
+          "better": "higher",
+          "note": "Percentage of decisions."
+        },
+        "fieldAccuracy": {
+          "name": "Field accuracy",
+          "unit": "%",
+          "better": "higher",
+          "note": "Percentage of missing fields."
+        },
+        "inventedRate": {
+          "name": "Invented values",
+          "unit": "%",
+          "better": "lower",
+          "note": "Percentage of filled values."
+        },
+        "mismatchRecall": {
+          "name": "Conflicts caught",
+          "unit": "%",
+          "better": "higher",
+          "note": "Percentage of conflicts."
+        },
+        "complianceRate": {
+          "name": "Channel compliance",
+          "unit": "%",
+          "better": "higher",
+          "note": "Percentage of products."
+        },
+        "cost": {
+          "name": "Cost per product",
+          "unit": "usd",
+          "better": "lower"
+        },
+        "responseTime": {
+          "name": "Time per product",
+          "unit": "seconds",
+          "better": "lower"
+        },
+        "tokens": {
+          "name": "Output tokens per product",
+          "unit": "tokens",
+          "better": "lower"
+        },
+        "reportedZeroCost": {
+          "name": "Reported zero cost",
+          "unit": "usd",
+          "note": "The source records zero. A matching price may be unavailable."
+        },
         "costPer10k": {
           "name": "Cost per 10,000 products",
           "unit": "usd",
-          "better": "lower"
+          "better": "lower",
+          "note": "A zero can indicate no matching cost record."
         },
         "costPer1kAccepted": {
           "name": "Cost per 1,000 accepted listings",
           "unit": "usd",
           "better": "lower"
         },
-        "unsupportedClaims": {
-          "name": "Unsupported claims",
-          "unit": "%",
+        "tokenLimitFailures": {
+          "name": "Replies cut off at the token limit",
+          "unit": "count",
           "better": "lower"
         },
-        "claimsToCheck": {
-          "name": "Claims to check",
-          "unit": "%",
+        "providerFailures": {
+          "name": "Provider errors after retries",
+          "unit": "count",
           "better": "lower"
         },
-        "failedOutputs": {
-          "name": "Failed outputs",
-          "unit": "%",
+        "invalidJson": {
+          "name": "Invalid JSON",
+          "unit": "count",
+          "better": "lower",
+          "note": "The publisher counts raw line breaks separately."
+        },
+        "invalidJsonLineBreaks": {
+          "name": "Invalid JSON with raw line breaks",
+          "unit": "count",
           "better": "lower"
         },
-        "responseTime": {
-          "name": "Mean response time",
-          "unit": "seconds",
-          "better": "lower"
+        "failureAttempts": {
+          "name": "Attempts in the failure breakdown",
+          "unit": "count"
+        },
+        "minimumPassRate": {
+          "name": "Lowest single-run pass rate",
+          "unit": "%",
+          "better": "higher"
+        },
+        "maximumPassRate": {
+          "name": "Highest single-run pass rate",
+          "unit": "%",
+          "better": "higher"
         }
       }
     },
     "springprompt-deckbench": {
       "url": "https://springprompt.com/benchmarks/deckbench",
-      "feed": "https://springprompt.com/benchmarks/deckbench",
-      "terms": "Public server-rendered leaderboard at springprompt.com/benchmarks/deckbench (robots.txt Allow: /).",
+      "feed": "https://springprompt.com/data/deckbench/results.json",
+      "terms": "Spring Prompt (springprompt.com) publishes the aggregate data at https://springprompt.com/data under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). The Almanac groups results by observation from release 2026-12-26-4110ddf6f7d6.",
+      "headline": "Spring Prompt compares decks on six tasks. A panel of three models decides each comparison by majority vote. We group observations by date. Spring Prompt (springprompt.com) publishes the data at https://springprompt.com/data under CC BY 4.0. Source release 2026-12-26-4110ddf6f7d6.",
       "retrieved": "2026-12-26",
-      "rows": 44,
+      "rows": 45,
       "unmatched": [
         "Particle-1"
       ],
@@ -767146,22 +767420,121 @@
           "label": "Deck rating",
           "better": "higher"
         },
-        "note": "Pairwise deck rating against US dollar cost per deck across 37 models."
+        "note": "Pairwise deck rating against US dollar cost per deck."
       },
       "stats": {
         "presentableDecks": {
           "name": "Presentable decks",
           "unit": "%",
-          "better": "higher"
+          "better": "higher",
+          "note": "Percentage of tasks."
         },
         "accurateDecks": {
           "name": "Accurate decks",
           "unit": "%",
-          "better": "higher"
+          "better": "higher",
+          "note": "Percentage of tasks."
+        },
+        "cleanLayout": {
+          "name": "Clean layout",
+          "unit": "%",
+          "better": "higher",
+          "note": "Percentage of tasks."
         },
         "designQuality": {
           "name": "Design quality",
           "unit": "%",
+          "better": "higher",
+          "note": "Percentage of the maximum."
+        },
+        "winRate": {
+          "name": "Head-to-head win rate",
+          "unit": "%",
+          "better": "higher",
+          "note": "Percentage of comparisons."
+        },
+        "cost": {
+          "name": "Cost per deck",
+          "unit": "usd",
+          "better": "lower"
+        },
+        "secondsPerDeck": {
+          "name": "Time per deck",
+          "unit": "seconds",
+          "better": "lower"
+        },
+        "tokens": {
+          "name": "Output tokens per deck",
+          "unit": "tokens",
+          "better": "lower"
+        },
+        "layoutDefects": {
+          "name": "Layout defects",
+          "unit": "%",
+          "better": "lower",
+          "note": "Percentage of tasks."
+        },
+        "draftFigure": {
+          "name": "Draft figure quoted",
+          "unit": "%",
+          "better": "lower",
+          "note": "Percentage of tasks."
+        },
+        "unsupportedNumbers": {
+          "name": "Unsupported numbers",
+          "unit": "%",
+          "better": "lower",
+          "note": "Percentage of tasks."
+        },
+        "missingFindings": {
+          "name": "Findings missing",
+          "unit": "%",
+          "better": "lower",
+          "note": "Percentage of tasks."
+        },
+        "wrongRecommendation": {
+          "name": "Recommendation late or wrong",
+          "unit": "%",
+          "better": "lower",
+          "note": "Percentage of tasks."
+        },
+        "droppedCaveat": {
+          "name": "Caveat dropped",
+          "unit": "%",
+          "better": "lower",
+          "note": "Percentage of tasks."
+        },
+        "misleadingMetric": {
+          "name": "Misleading metric used",
+          "unit": "%",
+          "better": "lower",
+          "note": "Percentage of tasks."
+        },
+        "unsupportedClaims": {
+          "name": "Unsupported claims",
+          "unit": "%",
+          "better": "lower",
+          "note": "Percentage of tasks."
+        },
+        "slidesNeedingWork": {
+          "name": "Slides needing work",
+          "unit": "%",
+          "better": "lower",
+          "note": "Percentage of tasks."
+        },
+        "reportedZeroCost": {
+          "name": "Reported zero cost",
+          "unit": "usd",
+          "note": "The source records zero. A matching price may be unavailable."
+        },
+        "presentableCount": {
+          "name": "Presentable decks out of six",
+          "unit": "count",
+          "better": "higher"
+        },
+        "accurateCount": {
+          "name": "Accurate decks out of six",
+          "unit": "count",
           "better": "higher"
         },
         "costPerPresentable": {
@@ -767173,10 +767546,11 @@
     },
     "springprompt-roasbench": {
       "url": "https://springprompt.com/benchmarks/roasbench",
-      "feed": "https://springprompt.com/benchmarks/roasbench",
-      "terms": "Public server-rendered leaderboard at springprompt.com/benchmarks/roasbench (robots.txt Allow: /).",
+      "feed": "https://springprompt.com/data/roasbench/results.json",
+      "terms": "Spring Prompt (springprompt.com) publishes the aggregate data at https://springprompt.com/data under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). The Almanac groups results by observation from release 2026-12-26-4110ddf6f7d6.",
+      "headline": "The overall score covers business results, consistency, audience and planning across twelve months. We group observations by date. Spring Prompt (springprompt.com) publishes the data at https://springprompt.com/data under CC BY 4.0. Source release 2026-12-26-4110ddf6f7d6.",
       "retrieved": "2026-12-26",
-      "rows": 44,
+      "rows": 46,
       "unmatched": [
         "Particle-1"
       ],
@@ -767194,15 +767568,10 @@
           "label": "Overall score",
           "better": "higher"
         },
-        "note": "Marketing performance score out of 100 over a 12-month simulation against API cost per run."
+        "note": "The score covers a 12-month simulation. The cost covers one run."
       },
       "costPer": "run",
       "stats": {
-        "profit": {
-          "name": "Simulated profit",
-          "unit": "usd",
-          "better": "higher"
-        },
         "profitPerDollar": {
           "name": "Profit per $1 spent",
           "unit": "usd",
@@ -767211,14 +767580,48 @@
         "monthsOverBudget": {
           "name": "Months over budget",
           "unit": "count",
-          "better": "lower",
-          "note": "Months out of 12 exceeding budget."
+          "better": "lower"
+        },
+        "profit": {
+          "name": "Contribution profit",
+          "unit": "usd",
+          "better": "higher"
+        },
+        "businessScore": {
+          "name": "Business score",
+          "unit": "score",
+          "better": "higher"
+        },
+        "planningScore": {
+          "name": "Planning score",
+          "unit": "score",
+          "better": "higher"
+        },
+        "audienceScore": {
+          "name": "Audience score",
+          "unit": "score",
+          "better": "higher"
+        },
+        "consistencyScore": {
+          "name": "Consistency score",
+          "unit": "score",
+          "better": "higher"
+        },
+        "cost": {
+          "name": "Cost of a run",
+          "unit": "usd",
+          "better": "lower"
+        },
+        "reportedZeroCost": {
+          "name": "Reported zero cost",
+          "unit": "usd",
+          "note": "The source records zero. A matching price may be unavailable."
         },
         "monthsLosingMoney": {
           "name": "Months losing money",
           "unit": "count",
           "better": "lower",
-          "note": "Months out of 12 with negative return."
+          "note": "Months with negative return out of 12."
         }
       }
     },

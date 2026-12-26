@@ -1,90 +1,70 @@
-// DeckBench (Spring Prompt): business slide deck generation across 6 briefs judged by a 3-model panel.
-// Reads `<table class="board">` at https://springprompt.com/benchmarks/deckbench (robots.txt Allow: /).
-// Source verbatim CI header: "Deck rating · 95% range" (95% confidence range wired to row.low / row.high).
-// Live page draws "Deck rating against cost" scatter chart.
-import type { Leaderboard, LeaderboardRow } from './types.ts';
+import type { Leaderboard } from './types.ts';
+import { agrees, check, download, join, number, row, source, stats, table, zero, type Fields } from '../lib/boards/spring-prompt.ts';
 
-const PAGE = 'https://springprompt.com/benchmarks/deckbench';
-
-const stripTags = (s: string) => s.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/gi, ' ').replace(/\s+/g, ' ').trim();
-const firstNum = (s: string): number | undefined => {
-  const m = stripTags(s).match(/^\$?([\d,]+(?:\.\d+)?)/);
-  return m ? Number(m[1].replace(/,/g, '')) : undefined;
+export const fields: Fields = {
+  rating: ['score', 'deck rating', 'rating', 'higher', 'range'],
+  presentable_rate: ['presentableDecks', 'presentable decks', '% of tasks', 'higher'],
+  accurate_rate: ['accurateDecks', 'accurate decks', '% of tasks', 'higher'],
+  layout_clean_rate: ['cleanLayout', 'clean layout', '% of tasks', 'higher'],
+  design_quality: ['designQuality', 'design quality', '% of the maximum', 'higher'],
+  win_rate: ['winRate', 'head-to-head win rate', '% of comparisons', 'higher'],
+  cost_per_deck: ['cost', 'cost per deck', 'US dollars', 'lower'],
+  seconds_per_deck: ['secondsPerDeck', 'time per deck', 'seconds', 'lower'],
+  tokens_per_deck: ['tokens', 'output tokens per deck', 'tokens', 'lower', 'optional'],
+  'fail.layout': ['layoutDefects', 'layout defects', '% of tasks', 'lower'],
+  'fail.draft': ['draftFigure', 'draft figure quoted', '% of tasks', 'lower'],
+  'fail.numbers': ['unsupportedNumbers', 'unsupported numbers', '% of tasks', 'lower'],
+  'fail.findings': ['missingFindings', 'findings missing', '% of tasks', 'lower'],
+  'fail.recommendation': ['wrongRecommendation', 'recommendation late or wrong', '% of tasks', 'lower'],
+  'fail.caveats': ['droppedCaveat', 'caveat dropped', '% of tasks', 'lower'],
+  'fail.misleading': ['misleadingMetric', 'misleading metric used', '% of tasks', 'lower'],
+  'fail.claims': ['unsupportedClaims', 'unsupported claims', '% of tasks', 'lower'],
+  'fail.design': ['slidesNeedingWork', 'slides needing work', '% of tasks', 'lower'],
 };
-const parseModelName = (td: string): string => {
-  const aMatch = td.match(/<a[^>]*>([\s\S]*?)<\/a>/i);
-  return aMatch ? stripTags(aMatch[1]) : stripTags(td);
-};
 
-function parseScoreAndRange(td: string): { score: number; low?: number; high?: number } | null {
-  const txt = stripTags(td);
-  const range = txt.match(/^([\d,]+(?:\.\d+)?)\s+([\d,]+(?:\.\d+)?)\s*[–-]\s*([\d,]+(?:\.\d+)?)/);
-  if (range) {
-    return {
-      score: Number(range[1].replace(/,/g, '')),
-      low: Number(range[2].replace(/,/g, '')),
-      high: Number(range[3].replace(/,/g, '')),
-    };
-  }
-  const single = txt.match(/^([\d,]+(?:\.\d+)?)/);
-  return single ? { score: Number(single[1].replace(/,/g, '')) } : null;
-}
+const schema = { '': { title: 'DeckBench', fields } };
+const header = '#|Model|Deck rating · 95% range rating, higher is better|Presentable decks % of tasks|Accurate decks % of tasks|' +
+  'Design quality % of the maximum|Cost per deck US dollars|Cost per presentable deck US dollars';
 
 const board: Leaderboard = {
-  benchmark: 'springprompt-deckbench',
-  url: PAGE,
-  feed: PAGE,
-  terms: 'Public server-rendered leaderboard at springprompt.com/benchmarks/deckbench (robots.txt Allow: /).',
+  ...source('deckbench'),
   chart: {
     title: 'Deck rating against cost',
     x: { key: 'cost', label: 'Cost per deck', unit: '$', better: 'lower', log: true },
     y: { key: 'score', label: 'Deck rating', better: 'higher' },
-    note: 'Pairwise deck rating against US dollar cost per deck across 37 models.',
+    note: 'Pairwise deck rating against US dollar cost per deck.',
   },
   stats: {
-    presentableDecks: { name: 'Presentable decks', unit: '%', better: 'higher' },
-    accurateDecks: { name: 'Accurate decks', unit: '%', better: 'higher' },
-    designQuality: { name: 'Design quality', unit: '%', better: 'higher' },
+    ...stats(fields), reportedZeroCost: zero,
+    presentableCount: { name: 'Presentable decks out of six', unit: 'count', better: 'higher' },
+    accurateCount: { name: 'Accurate decks out of six', unit: 'count', better: 'higher' },
     costPerPresentable: { name: 'Cost per presentable deck', unit: 'usd', better: 'lower' },
   },
-  async fetch(): Promise<LeaderboardRow[]> {
-    const res = await fetch(PAGE, { headers: { 'User-Agent': 'benchmark-almanac/1.0' } });
-    if (!res.ok) throw new Error(`DeckBench page: ${res.status}`);
-    const html = await res.text();
-    const tbodyMatch = html.match(/<table[^>]*class="board"[^>]*>[\s\S]*?<tbody>([\s\S]*?)<\/tbody>/i);
-    if (!tbodyMatch) throw new Error('DeckBench: leaderboard tbody not found');
-
-    const rows: LeaderboardRow[] = [];
-    for (const tr of tbodyMatch[1].matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/gi)) {
-      const tds = [...tr[1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/gi)].map((m) => m[1]);
-      if (tds.length < 7) continue;
-      const model = parseModelName(tds[1]);
-      const parsed = parseScoreAndRange(tds[2]);
-      if (!model || !parsed) continue;
-
-      const metrics: Record<string, number> = {};
-      const pres = firstNum(tds[3]);
-      const acc = firstNum(tds[4]);
-      const design = firstNum(tds[5]);
-      const cost = firstNum(tds[6]);
-      const costPres = tds[7] ? firstNum(tds[7]) : undefined;
-
-      if (pres !== undefined) metrics.presentableDecks = pres;
-      if (acc !== undefined) metrics.accurateDecks = acc;
-      if (design !== undefined) metrics.designQuality = design;
-      if (costPres !== undefined) metrics.costPerPresentable = costPres;
-
-      const row: LeaderboardRow = { model, score: parsed.score, metrics };
-      if (parsed.low !== undefined && parsed.high !== undefined) {
-        row.low = parsed.low;
-        row.high = parsed.high;
+  async fetch() {
+    const { scopes } = await download(board, 'deckbench', schema,
+      'Spring Prompt compares decks on six tasks. A panel of three models decides each comparison by majority vote.');
+    const matched = join(await table(board.url + '?settings=all', header), scopes['']);
+    let prices = 0;
+    const rows = matched.map(({ g, cells }) => {
+      const v = g.v;
+      check(cells.length === 8 && agrees(cells[5], v.designQuality) && agrees(cells[6], v.cost), 'deck cost or design');
+      for (const [i, key] of ['presentable', 'accurate'].entries()) {
+        const m = cells[3 + i].match(/^([\d.]+%) (\d+) of 6$/);
+        const rate = v[key + 'Decks'];
+        check(m && agrees(m[1], rate) && Math.abs(+m[2] * 100 / 6 - rate) < 0.0051, 'deck count');
+        v[key + 'Count'] = +m[2];
       }
-      if (cost !== undefined) row.cost = cost;
-      rows.push(row);
-    }
-    if (rows.length === 0) throw new Error('DeckBench: parsed zero rows');
+      const price = number(cells[7]);
+      if (price !== undefined) {
+        check(price > 0 && v.presentableCount > 0, 'invalid cost per presentable deck');
+        v.costPerPresentable = price;
+        prices++;
+      }
+      // The earlier bare MiniMax key belongs to the November result.
+      return row(g, '2026-11-04');
+    });
+    check(prices >= 14 && rows.filter(r => r.tokens).length >= 25, 'lost deck prices or token counts');
     return rows;
   },
 };
-
 export default board;
