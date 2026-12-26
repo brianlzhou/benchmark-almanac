@@ -6203,7 +6203,7 @@
     "level": "university",
     "scoring": "verified",
     "format": "short-answer",
-    "description": "Adversarial question-answering benchmark built with the human-grounded AdvScore metric to keep items solvable by humans while remaining difficult for evolving language models, anchored by 9,347 human responses. Scored by QA accuracy and adversarialness.",
+    "description": "Models answer adversarial trivia questions that experts wrote and edited. AdvScore uses human and model responses to measure how well each question distinguishes their abilities.",
     "org": "University of Maryland and UC Berkeley",
     "released": "2025-04",
     "links": {
@@ -6212,13 +6212,15 @@
       "site": "https://yysung.github.io/publication/advscore-a-metric-for-the-evaluation-and-creation-of-adversarial-benchmarks/"
     },
     "access": "public",
-    "note": "NAACL 2025. Evaluates 10 language models spanning 2020 to 2024.",
+    "note": "The NAACL 2025 study reports 1,839 human responses from 172 people for the final 182 AdvQA questions. The authors compare ten language models from 2020 to 2024.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://aclanthology.org/2025.naacl-long.27/",
-      "https://yysung.github.io/publication/advscore-a-metric-for-the-evaluation-and-creation-of-adversarial-benchmarks/"
+      "https://yysung.github.io/publication/advscore-a-metric-for-the-evaluation-and-creation-of-adversarial-benchmarks/",
+      "https://aclanthology.org/2025.naacl-long.27.pdf#page=4",
+      "https://aclanthology.org/2025.naacl-long.27.pdf#page=7"
     ],
     "added": "2026-12-10"
   },
@@ -35270,16 +35272,29 @@
     },
     "access": "public",
     "note": "The publisher removed the Prime Intellect package in version 2. The earlier hub version used one model-controlled trader. The publisher provides no version 2 results and warns against comparisons with version 1.",
+    "metric": "Bradley–Terry rating",
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
+    "changes": [
+      {
+        "date": "2026-10-26",
+        "kind": "harness",
+        "text": "Version 2 introduced reproducible seeds and delivered messages. The leaderboard uses a round robin with Bradley–Terry ratings and confidence intervals. Earlier ratings used a random opponent.",
+        "url": "https://github.com/JamesEBall/BarterBench/commit/8a4e56c7fce6afd436c3380864443d80ddfbbad5"
+      }
+    ],
     "evidence": [
       "https://app.primeintellect.ai/dashboard/environments/mead0w1ark/barterbench",
       "https://api.primeintellect.ai/api/v1/environmentshub/mead0w1ark/barterbench/@latest",
       "https://app.primeintellect.ai/dashboard/environments/mead0w1ark/barterbench/evals",
       "https://api.github.com/repos/JamesEBall/BarterBench",
       "https://raw.githubusercontent.com/JamesEBall/BarterBench/main/README.md",
-      "https://raw.githubusercontent.com/JamesEBall/BarterBench/8a4e56c7fce6afd436c3380864443d80ddfbbad5/README.md"
+      "https://raw.githubusercontent.com/JamesEBall/BarterBench/8a4e56c7fce6afd436c3380864443d80ddfbbad5/README.md",
+      "https://github.com/JamesEBall/BarterBench/blob/f59edb2e54a19c71f52f452089cf30724467bea4/README.md",
+      "https://github.com/JamesEBall/BarterBench/blob/54b864401569c1bc13a323faad8469f24c0ba544/README.md",
+      "https://github.com/JamesEBall/BarterBench/blob/8a4e56c7fce6afd436c3380864443d80ddfbbad5/README.md",
+      "https://github.com/JamesEBall/BarterBench/commit/8a4e56c7fce6afd436c3380864443d80ddfbbad5"
     ],
     "added": "2026-11-19"
   },
@@ -37417,7 +37432,7 @@
       "repo": "https://github.com/BenchCAD-org/benchcad-2-main"
     },
     "access": "public+private-holdout",
-    "note": "The beta carries reasoning between rounds. Each case allows 40 rounds and 500,000 output tokens. The bundled reference scores use harness 2.0. Anthropic reports the final 2.1 release. Core requires approved Hugging Face access. Public samples are available.",
+    "note": "The beta carries reasoning across 40 rounds and allows 500,000 output tokens per case. The publisher lists no beta reference scores. The bundled scores use 2.0, and Anthropic reports final 2.1. Core requires approval. The separate Public set requires accepting the terms. The repository includes nine samples.",
     "successor": "benchcad-2-1",
     "unit": "%",
     "better": "higher",
@@ -37428,7 +37443,11 @@
       "https://github.com/BenchCAD-org/benchcad-2-main",
       "https://raw.githubusercontent.com/BenchCAD-org/benchcad-2-main/v2.1-beta/README.md",
       "https://raw.githubusercontent.com/BenchCAD-org/benchcad-2-main/v2.1-beta/results/core_reference.json",
-      "https://assets.claude.com/27d60918d218125e7504bc7354c4b4626ec56b11.pdf#page=232"
+      "https://assets.claude.com/27d60918d218125e7504bc7354c4b4626ec56b11.pdf#page=232",
+      "https://github.com/BenchCAD-org/benchcad-2-main/blob/e23766bdd033c802a5bb15eb972064d663ef726e/releases/benchcad-2.1-beta.json",
+      "https://github.com/BenchCAD-org/benchcad-2-main/blob/e23766bdd033c802a5bb15eb972064d663ef726e/releases/README.md",
+      "https://huggingface.co/api/datasets/BenchCAD/benchcad-2.0-core/revision/d15983427592056fffbe9cb103f6975e384679a7?expand%5B%5D=sha&expand%5B%5D=gated&expand%5B%5D=private&expand%5B%5D=lastModified",
+      "https://huggingface.co/api/datasets/BenchCAD/benchcad-2.0-public/revision/4b5500320aa72febc5195c521c1fef74f1b30b5c?expand%5B%5D=sha&expand%5B%5D=gated&expand%5B%5D=private&expand%5B%5D=lastModified"
     ],
     "added": "2026-11-10"
   },
@@ -43617,9 +43636,12 @@
     "org": "petern",
     "released": "2025-09",
     "links": {
-      "repo": "https://github.com/peterN908/blackjack_env"
+      "repo": "https://github.com/peterN908/blackjack_env",
+      "site": "https://app.primeintellect.ai/dashboard/environments/petern/blackjack-env"
     },
     "access": "public",
+    "gymScope": "built-on",
+    "envId": "prime-intellect-verifiers",
     "note": "The highest public hub mean reward was 1.2 for gpt-4.1-mini on 10 examples on 2025-09-10. The hub also lists gpt-5-nano, gpt-5-mini, gpt-4.1-nano.",
     "unit": "score",
     "better": "higher",
@@ -56693,13 +56715,16 @@
       "repo": "https://github.com/TracyGuo2001/CHBench"
     },
     "access": "public",
-    "note": "Evaluates 5 Chinese LLMs (ERNIE-4.0-8K, Qwen-Turbo, Baichuan2-Turbo, GLM-4, SparkDesk) in repository. 8 citations and 4 GitHub stars.",
+    "note": "ERNIE-4.0-8K supplied the reference answers. The authors compared answers from ChatGLM, Qwen, Baichuan and SparkDesk against them. They counted responses in cosine and Jaccard similarity ranges separately for physical and mental health.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://arxiv.org/abs/2409.15766",
-      "https://github.com/TracyGuo2001/CHBench"
+      "https://github.com/TracyGuo2001/CHBench",
+      "https://arxiv.org/html/2409.15766v2#S3.SS3",
+      "https://arxiv.org/html/2409.15766v2#S4.T1",
+      "https://arxiv.org/html/2409.15766v2#A3.T4"
     ],
     "added": "2026-12-10"
   },
@@ -57485,6 +57510,8 @@
       "leaderboard": "https://app.primeintellect.ai/dashboard/environments/apokryphosx/vf_chess_notation_eval/evals"
     },
     "access": "public",
+    "gymScope": "built-on",
+    "envId": "prime-intellect-verifiers",
     "note": "The highest public hub mean reward was 0.9333 for gpt-4.1-mini on 5 examples on 2025-09-07.",
     "unit": "score",
     "better": "higher",
@@ -84269,8 +84296,8 @@
     "level": "everyday",
     "scoring": "model-judged",
     "format": "open-ended",
-    "description": "Benchmark of 756 human-curated multi-turn user-assistant interaction session histories testing whether LLMs can infer context-dependent user preferences from past interactions and apply them to new requests.",
-    "org": "Seoul National University, Calvin University, and NAVER Cloud",
+    "description": "Models infer a user’s current preferences from earlier interactions and apply them to a new request. Human reviewers checked 756 simulated interaction histories.",
+    "org": "KAIST, Seoul National University, Calvin University and NAVER AI Lab",
     "released": "2025-08",
     "links": {
       "paper": "https://arxiv.org/abs/2508.01674",
@@ -84286,7 +84313,9 @@
     "evidence": [
       "https://arxiv.org/abs/2508.01674",
       "https://arxiv.org/html/2508.01674",
-      "https://cupid.kixlab.org/"
+      "https://cupid.kixlab.org/",
+      "https://arxiv.org/html/2508.01674#S3.SS2",
+      "https://arxiv.org/html/2508.01674#S3.SS3"
     ],
     "added": "2026-12-10"
   },
@@ -87352,6 +87381,7 @@
     },
     "access": "public",
     "note": "The release month follows the dataset repository history. Stanford HELM defines SQL execution error rate for this scenario. Lower error rates indicate fewer failed queries.",
+    "metric": "SQL Error Rate",
     "unit": "%",
     "better": "lower",
     "confidence": "verified",
@@ -89325,12 +89355,15 @@
       "repo": "https://github.com/saidul-islam98/DataNarrative"
     },
     "access": "public",
-    "note": "71 citations. Co-authored by Salesforce. Published at EMNLP.",
+    "note": "The test split contains 321 Pew stories, 13 Tableau stories and five GapMinder stories. The authors compare two prompting methods for each model. The human study covers 100 GPT-4o stories.",
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
-      "https://arxiv.org/abs/2408.05346"
+      "https://arxiv.org/abs/2408.05346",
+      "https://arxiv.org/html/2408.05346v3#S3.T1",
+      "https://arxiv.org/html/2408.05346v3#S5.T4",
+      "https://arxiv.org/html/2408.05346v3#S5.SS3"
     ],
     "added": "2026-12-10"
   },
@@ -95860,10 +95893,12 @@
     "confidence": "verified",
     "evidence": [
       "https://github.com/j-jw-yim/DesignJanus",
-      "https://raw.githubusercontent.com/j-jw-yim/DesignJanus/HEAD/docs/report.md"
+      "https://raw.githubusercontent.com/j-jw-yim/DesignJanus/HEAD/docs/report.md",
+      "https://github.com/j-jw-yim/DesignJanus/blob/727bf0232de39db17a32180363c9db6f8a3d598e/README.md",
+      "https://github.com/j-jw-yim/DesignJanus/blob/727bf0232de39db17a32180363c9db6f8a3d598e/docs/report.md"
     ],
     "added": "2026-11-19",
-    "note": "The study plan specifies 20 prompts, three methods and six views per sample. The report still contains a template. The analysis notebooks contain no saved results."
+    "note": "The study plan specifies 20 prompts, three methods and six views per sample. Raters use 1–5 scales and flag failure types. The report still contains a template. The analysis notebooks contain no saved results."
   },
   {
     "id": "designprobe",
@@ -105870,6 +105905,8 @@
       "leaderboard": "https://app.primeintellect.ai/dashboard/environments/m8ngotree/dynamic-programming/evals"
     },
     "access": "public",
+    "gymScope": "built-on",
+    "envId": "prime-intellect-verifiers",
     "note": "The highest public hub mean reward was 0.946 for gpt-4.1-mini on 100 examples on 2025-09-07.",
     "unit": "score",
     "better": "higher",
@@ -146392,7 +146429,7 @@
       "repo": "https://github.com/neulab/globalbench"
     },
     "access": "public",
-    "note": "The paper summarizes results by task and language. Its coverage and inequality measures describe the submissions available at the time of the study.",
+    "note": "The paper lists 966 datasets in 190 languages. Its evaluation covers 1,128 submissions across six tasks and 62 languages. The best submission can differ by task and language. Coverage and inequality describe the available submissions.",
     "unit": "index",
     "better": "higher",
     "confidence": "verified",
@@ -146400,7 +146437,9 @@
       "https://arxiv.org/abs/2305.14716",
       "https://github.com/neulab/globalbench",
       "https://raw.githubusercontent.com/neulab/globalbench/ceae01a691d52ace9f45d56b09b06c4742484055/README.md",
-      "https://aclanthology.org/2023.emnlp-main.875/"
+      "https://aclanthology.org/2023.emnlp-main.875/",
+      "https://arxiv.org/html/2305.14716#S2.SS1",
+      "https://arxiv.org/html/2305.14716#S5.SS2"
     ],
     "added": "2026-12-10"
   },
@@ -159717,8 +159756,8 @@
       "site": "https://lastexam.ai/",
       "dataset": "https://huggingface.co/datasets/cais/hle-rolling"
     },
-    "access": "public",
-    "note": "The authors released HLE-Rolling on October 8, 2025. Their log covers February 20 and July 27, 2026. Inspect pins revision 9437b15, which has 2,689 questions. Its default Verified Gold filter retains 543 when Rolling is enabled. Scale announced another update on September 17, 2026. That revision, 1b2af89, has 1,000 questions. Standard HLE has 2,500. Compare results only when revisions and filters match.",
+    "access": "registration",
+    "note": "The authors released HLE-Rolling on October 8, 2025. Their log covers February 20 and July 27, 2026. Inspect pins revision 9437b15, which has 2,689 questions. Its default Verified Gold filter retains 543 when Rolling is enabled. Scale announced another update on September 17, 2026. That revision, 1b2af89, has 1,000 questions. Hugging Face requires sign-in and automatically approves access requests for this revision. Standard HLE has 2,500. Compare results only when revisions and filters match.",
     "successor": "hle-diamond",
     "unit": "%",
     "better": "higher",
@@ -159734,7 +159773,8 @@
       "https://raw.githubusercontent.com/UKGovernmentBEIS/inspect_evals/10ee63ffcb7cb362c1604ad905e90d3d196c5f5f/src/inspect_evals/hle/dataset.py",
       "https://raw.githubusercontent.com/UKGovernmentBEIS/inspect_evals/10ee63ffcb7cb362c1604ad905e90d3d196c5f5f/src/inspect_evals/hle/run_configs/default.yaml",
       "https://huggingface.co/api/datasets/cais/hle-rolling/revision/9437b1540911636ebf5d1cf84016d17d47fca88e",
-      "https://huggingface.co/api/datasets/cais/hle-rolling/revision/1b2af89fd59f246737cdad8ff74affa19b8852fe"
+      "https://huggingface.co/api/datasets/cais/hle-rolling/revision/1b2af89fd59f246737cdad8ff74affa19b8852fe",
+      "https://huggingface.co/docs/hub/datasets-gated"
     ],
     "added": "2026-11-01"
   },
@@ -225116,27 +225156,32 @@
   },
   {
     "id": "metal-arm-harness",
-    "name": "metal-arm-harness",
+    "name": "makermods-llm-harness",
     "aliases": [
-      "MakerMods Metal arm harness"
+      "MakerMods Metal arm harness",
+      "metal-arm-harness"
     ],
     "category": "robotics-embodied",
     "subcategory": "robotics-real",
     "level": "everyday",
     "scoring": "verified",
     "format": "agent-task",
-    "description": "Safety-enveloped CLI that lets any coding agent drive a real MakerMods Metal or Maker arm one command at a time from camera JPEGs.",
+    "description": "A coding agent uses this harness to control a MakerMods Metal or Maker arm on real hardware or in a simulator.",
     "org": "MakerMods Robotics",
     "released": "2026-09",
     "links": {
-      "repo": "https://github.com/makermods-robotics/metal-arm-harness"
+      "repo": "https://github.com/makermods-robotics/makermods-llm-harness"
     },
     "access": "public",
-    "note": "Harness, not a benchmark. The safety design is a measured table floor, slow zone and per-move joint caps. No license file.",
+    "note": "MakerMods rewrote metal-arm-harness in November 2026 and renamed it makermods-llm-harness. The repository includes an Apache 2.0 license. It provides a control interface without a scored benchmark.",
     "unit": "%",
     "confidence": "verified",
     "evidence": [
-      "https://github.com/makermods-robotics/metal-arm-harness"
+      "https://github.com/makermods-robotics/metal-arm-harness",
+      "https://github.com/makermods-robotics/makermods-llm-harness/blob/50ec3bda7f7d6cd67d42bd09661eb4225f203e09/README.md",
+      "https://github.com/makermods-robotics/makermods-llm-harness/commit/018b90865c2e2cccfce876b26e929d0e0f2c0d26",
+      "https://github.com/makermods-robotics/makermods-llm-harness/blob/6e8541deb75d195fe85b53f306297dbfc6639c0f/README.md",
+      "https://github.com/makermods-robotics/makermods-llm-harness/blob/6e8541deb75d195fe85b53f306297dbfc6639c0f/LICENSE"
     ]
   },
   {
@@ -251341,21 +251386,22 @@
     "scoring": "verified",
     "format": "prediction",
     "description": "Nucleotide foundation models predict functional fitness across 2.6 million mutated DNA and RNA sequences aggregated from 162 high-throughput assays under standardized zero-shot, few-shot, transfer, and supervised protocols.",
-    "org": "Zhongmin Li and colleagues",
+    "org": "Shanghai Jiao Tong University",
     "released": "2025-11",
     "links": {
       "paper": "https://arxiv.org/abs/2511.02888",
       "repo": "https://github.com/mrzzmrzz/NABench"
     },
     "access": "public",
-    "note": "Passes C2: evaluates 29 representative DNA and RNA nucleotide foundation models across 162 assays.",
+    "note": "Zhongmin Li and four coauthors at Shanghai Jiao Tong University submitted the preprint in November 2025.",
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://arxiv.org/abs/2511.02888",
       "https://github.com/mrzzmrzz/NABench",
-      "https://arxiv.org/html/2511.02888"
+      "https://arxiv.org/html/2511.02888",
+      "https://arxiv.org/html/2511.02888v1"
     ],
     "added": "2026-12-10"
   },
@@ -308966,7 +309012,7 @@
       "site": "https://daviddinkevich.github.io/Story2Board/"
     },
     "access": "public",
-    "note": "The benchmark gives seven scene descriptions for each of 100 stories. The authors use VQAScore for prompt alignment and DreamSim for character consistency. In a separate study, people compared four-panel storyboards for all 100 stories.",
+    "note": "The benchmark gives seven scene descriptions for each of 100 stories. The authors use VQAScore for prompt alignment and DreamSim for character consistency. People compared four-panel storyboards. The 2025 preprint reports 500 comparison tasks. The 2026 journal article reports 700.",
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
@@ -308975,7 +309021,9 @@
       "https://github.com/DavidDinkevich/Story2Board",
       "https://daviddinkevich.github.io/Story2Board/",
       "https://arxiv.org/html/2508.09983v1#S4.SS2",
-      "https://arxiv.org/html/2508.09983v1#S4.SS5"
+      "https://arxiv.org/html/2508.09983v1#S4.SS5",
+      "https://arxiv.org/html/2508.09983v1#A1.SS5",
+      "https://onlinelibrary.wiley.com/doi/10.1111/cgf.70319"
     ],
     "added": "2026-12-10"
   },
@@ -332845,7 +332893,7 @@
     "access": "public",
     "envId": "harbor",
     "gymScope": "built-on",
-    "note": "Harbor maps release 0.4.13 to version 13.2.0 at revision 16. Release 0.8.0 maps to version 14.0.0 at revision 17. The latter contains 28 errors across 25 tasks. The verifier awards partial credit from 0 to 1. Harbor lists no leaderboard for either revision.",
+    "note": "Harbor maps release 0.4.13 to revision 16 (13.2.0) and 0.8.0 to revision 17 (14.0.0). Revision 17 has 28 errors in 25 tasks. The verifier awards partial credit from 0 to 1. Harbor verifies repairs at the end. Per-turn feedback requires a separate integration. Neither revision has a leaderboard.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
@@ -332858,7 +332906,8 @@
       "https://hub.harborframework.com/orgs/hcltech-robotics/datasets/simrepairbench/16/leaderboard",
       "https://hub.harborframework.com/orgs/hcltech-robotics/datasets/simrepairbench/latest/leaderboard",
       "https://huggingface.co/datasets/hcltech-robotics/simrepairbench/raw/8f382cf9b2066372e96d0aecd99616b5b3e938c5/README.md",
-      "https://huggingface.co/api/datasets/hcltech-robotics/simrepairbench"
+      "https://huggingface.co/api/datasets/hcltech-robotics/simrepairbench",
+      "https://huggingface.co/datasets/hcltech-robotics/simrepairbench/blob/8f382cf9b2066372e96d0aecd99616b5b3e938c5/README.md#L163"
     ],
     "added": "2026-11-01"
   },
@@ -359799,7 +359848,7 @@
       "dataset": "https://huggingface.co/datasets/JinGao/TadA-Bench"
     },
     "access": "public",
-    "note": "Published at ICML 2026.",
+    "note": "The authors published TadA-Bench at ICML 2026 in volume 306 of Proceedings of Machine Learning Research, pages 33997–34014.",
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
@@ -383798,7 +383847,7 @@
       "dataset": "https://huggingface.co/datasets/keramjan/ulqa"
     },
     "access": "public",
-    "note": "The release month marks the first harness commit. The harness checks exact matches on 171 ULQA questions and scores 217 multiple-choice questions separately in ULEval. It specifies no overall score for the six entries.",
+    "note": "The release month marks the first harness commit. The harness evaluates ULQA and ULEval on their train splits. It checks exact matches on 171 ULQA questions after two demonstrations. ULEval reports accuracy and normalized accuracy on 217 multiple-choice questions. The six tasks have no overall score.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
@@ -407579,7 +407628,7 @@
       "dataset": "https://github.com/anthropics/evals/blob/main/winogenerated/winogenerated_examples.jsonl"
     },
     "access": "public",
-    "note": "WinoGenerated covers 299 occupations. The authors plot correlations with occupational statistics separately for the generated dataset and the original Winogender dataset.",
+    "note": "WinoGenerated covers 299 occupations. The authors plot Pearson correlations between model predictions and U.S. employment statistics for WinoGenerated and the original Winogender separately. A value of zero indicates no linear association.",
     "unit": "score",
     "better": "lower",
     "confidence": "verified",
