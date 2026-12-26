@@ -8685,6 +8685,40 @@
     "added": "2026-12-10"
   },
   {
+    "id": "agenteda-bench",
+    "name": "AgentEDA-Bench",
+    "aliases": [
+      "Science Intelligence Index: EDA",
+      "SII EDA"
+    ],
+    "category": "engineering-design",
+    "subcategory": "engineering-electronics",
+    "level": "frontier",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents work alone for hours with real electronic design automation tools to deliver circuits, layouts, cell libraries and circuit generators across 100 hard chip design tasks. Verifiers grade outputs on unseen configurations via synthesis, simulation, timing signoff, DRC and LVS.",
+    "org": "Embedding Labs and University of Tokyo",
+    "released": "2026-12",
+    "links": {
+      "site": "https://scienceintelligence.org/eda",
+      "paper": "https://scienceintelligence.org/agenteda-bench.pdf",
+      "dataset": "https://huggingface.co/datasets/hhhhhhejia/AgentEDA-Bench",
+      "leaderboard": "https://scienceintelligence.org/eda"
+    },
+    "access": "public+private-holdout",
+    "note": "The authors selected tasks using earlier results, including runs by Astra and Fable. For Claude Fable 5.2, 41 of 100 results come from an earlier workflow. A solution must pass every requirement on unseen tests.",
+    "metric": "Tasks solved",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://scienceintelligence.org/eda",
+      "https://scienceintelligence.org/agenteda-bench.pdf",
+      "https://huggingface.co/datasets/hhhhhhejia/AgentEDA-Bench"
+    ],
+    "added": "2026-12-26"
+  },
+  {
     "id": "agenterrorbench",
     "name": "AgentErrorBench",
     "aliases": [
@@ -66992,7 +67026,8 @@
     "released": "2026-06",
     "links": {
       "site": "https://www.vals.ai/benchmarks/code-migration",
-      "leaderboard": "https://www.vals.ai/benchmarks/code-migration"
+      "leaderboard": "https://www.vals.ai/benchmarks/code-migration",
+      "paper": "https://arxiv.org/abs/2612.40054"
     },
     "access": "private",
     "note": "Ran on the mini-SWE-agent harness. 30 open-source CLI repositories in five languages, each moved to four targets, plus 10 COBOL-to-Java repositories. Superseded by v1.1 in October 2026.",
@@ -67003,7 +67038,9 @@
     "evidence": [
       "https://www.vals.ai/benchmarks/code-migration",
       "https://www.vals.ai/benchmarks/code-migration-v1-1",
-      "https://www.vals.ai/news"
+      "https://www.vals.ai/news",
+      "https://arxiv.org/abs/2612.40054",
+      "https://arxiv.org/html/2612.40054v1"
     ],
     "added": "2026-11-01"
   },
@@ -239395,6 +239432,40 @@
     "added": "2026-12-10"
   },
   {
+    "id": "moldiscoverybench",
+    "name": "MolDiscoveryBench",
+    "aliases": [
+      "MolDiscovery",
+      "Science Intelligence Index: MolDiscovery"
+    ],
+    "category": "bio-chem",
+    "subcategory": "bio-life-sciences",
+    "level": "frontier",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents make molecule design, prediction and experimental budget decisions on 100 tasks reconstructed from published drug discovery campaigns across six R&D areas. Automated verifiers grade submissions against 489 held-back measurements.",
+    "org": "Science Intelligence and Embedding Labs",
+    "released": "2026-12",
+    "links": {
+      "site": "https://scienceintelligence.org/bio",
+      "paper": "https://scienceintelligence.org/moldiscoverybench-paper.pdf",
+      "dataset": "https://huggingface.co/datasets/hhhhhhejia/MolDiscoveryBench",
+      "leaderboard": "https://scienceintelligence.org/bio"
+    },
+    "access": "public+private-holdout",
+    "note": "The nine systems use four harnesses. Ratings use 98 tasks and an Elo anchor of 1000. Counts of tasks cleared cover all 100 tasks. Up to 42% of an agent's runs timed out. The graders scored whatever the agent had submitted.",
+    "metric": "SII Elo",
+    "unit": "elo",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://scienceintelligence.org/bio",
+      "https://scienceintelligence.org/moldiscoverybench-paper.pdf",
+      "https://huggingface.co/datasets/hhhhhhejia/MolDiscoveryBench"
+    ],
+    "added": "2026-12-26"
+  },
+  {
     "id": "mole",
     "name": "MOLE",
     "category": "science-reasoning",
@@ -276005,6 +276076,43 @@
     "added": "2026-11-20"
   },
   {
+    "id": "pcba-bench",
+    "name": "PCBA-Bench",
+    "aliases": [
+      "PCBABench",
+      "Science Intelligence Index: PCB"
+    ],
+    "category": "engineering-design",
+    "subcategory": "engineering-electronics",
+    "level": "frontier",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents receive a written brief, interface documents, a catalog of real parts and KiCad 9 to deliver a circuit schematic, routed board, bill of materials and firmware across 100 circuit board design tasks. Automated graders check design rules and simulate the extracted circuit under loads and faults in ngspice.",
+    "org": "Embedding Labs",
+    "released": "2026-12",
+    "links": {
+      "site": "https://scienceintelligence.org/pcb",
+      "paper": "https://scienceintelligence.org/pcba-bench.pdf",
+      "dataset": "https://huggingface.co/datasets/hhhhhhejia/PCBA-Bench",
+      "leaderboard": "https://scienceintelligence.org/pcb"
+    },
+    "access": "public+private-holdout",
+    "note": "The four systems pair different models with three harnesses. The results cannot isolate the effect of each harness. The authors chose 100 of 118 tasks after testing those systems. They kept all 83 tasks that at least one system failed. The ten public tasks form a separate subset.",
+    "metric": "Tasks solved",
+    "unit": "%",
+    "better": "higher",
+    "harnessScope": "agent-harness",
+    "envId": "harbor",
+    "gymScope": "built-on",
+    "confidence": "verified",
+    "evidence": [
+      "https://scienceintelligence.org/pcb",
+      "https://scienceintelligence.org/pcba-bench.pdf",
+      "https://huggingface.co/datasets/hhhhhhejia/PCBA-Bench"
+    ],
+    "added": "2026-12-26"
+  },
+  {
     "id": "pcbbench-protoflow",
     "name": "PCBBench (pcbbench.org)",
     "aliases": [
@@ -294746,6 +294854,34 @@
       "https://www.databricks.com/karl.pdf"
     ],
     "added": "2026-11-20"
+  },
+  {
+    "id": "qandy-exams",
+    "name": "Qandy Exams",
+    "category": "domain-legal-finance-medical",
+    "subcategory": "domain-finance",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "Models answer 2,326 multiple-choice questions from seven official tax, accounting and finance exam sets in seven countries, each in its own language. Official answer keys grade the answers.",
+    "org": "QANDY",
+    "released": "2026-12",
+    "links": {
+      "site": "https://qandy.ai",
+      "dataset": "https://huggingface.co/datasets/QandyAI/qandy-exams",
+      "leaderboard": "https://huggingface.co/datasets/QandyAI/qandy-exams"
+    },
+    "access": "public+restricted-inputs",
+    "note": "The questions and answer keys were already public. The number of tries varied by model and exam. Claude Fable 5.2 took the Japanese and US exams in single-file sessions. The three open models used 4-bit weights. The authors report each exam separately.",
+    "metric": "Exam score",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/datasets/QandyAI/qandy-exams",
+      "https://huggingface.co/datasets/QandyAI/qandy-exams/raw/main/README.md"
+    ],
+    "added": "2026-12-26"
   },
   {
     "id": "qasc",
@@ -323917,6 +324053,40 @@
     "added": "2026-11-19"
   },
   {
+    "id": "sciopt",
+    "name": "SciOpt",
+    "aliases": [
+      "Science Intelligence Index: SciOpt",
+      "SII SciOpt"
+    ],
+    "category": "science-reasoning",
+    "subcategory": "science-research",
+    "level": "frontier",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents work alone for four hours to improve a working scientific program on practice data across 124 tasks in 39 fields. Saved programs are graded on sealed test data and ranked by pairwise Bradley-Terry Elo anchored at 1000.",
+    "org": "Embedding Labs and University of California, Los Angeles",
+    "released": "2026-12",
+    "links": {
+      "site": "https://scienceintelligence.org/sciopt",
+      "paper": "https://scienceintelligence.org/sii-paper.pdf",
+      "dataset": "https://huggingface.co/datasets/hhhhhhejia/sciopt",
+      "leaderboard": "https://scienceintelligence.org/sciopt"
+    },
+    "access": "public+private-holdout",
+    "note": "Each agent gets one four-hour run per task. The agents see practice data. The graders use sealed evaluation data. The Elo scale starts from an anchor of 1000 and does not support comparisons across boards.",
+    "metric": "SII Elo",
+    "unit": "elo",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://scienceintelligence.org/sciopt",
+      "https://scienceintelligence.org/sii-paper.pdf",
+      "https://huggingface.co/datasets/hhhhhhejia/sciopt"
+    ],
+    "added": "2026-12-26"
+  },
+  {
     "id": "scipivot",
     "name": "SciPivot",
     "category": "science-reasoning",
@@ -344460,6 +344630,36 @@
       "https://arxiv.org/abs/2606.10394"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "stagehand-model-scorecard",
+    "name": "Stagehand Model Scorecard",
+    "category": "coding",
+    "subcategory": "coding-repositories",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Coding agents replay 12 merged pull requests from the browserbase/stagehand TypeScript repository in an offline container. Each attempt is graded by the pull request's own test suite alongside metered token cost.",
+    "org": "TokenSpend (Haseeb Chaudhry)",
+    "released": "2026-10-29",
+    "links": {
+      "site": "https://tokenspend.dev/evals/stagehand",
+      "dataset": "https://huggingface.co/datasets/haseebc/stagehand-model-scorecard",
+      "leaderboard": "https://tokenspend.dev/evals/stagehand"
+    },
+    "access": "public",
+    "note": "The authors ran 492 attempts on 12 tasks from one repository. The reference harness, mini-swe-agent and Claude Code had a 60-turn limit. Pi, Hermes, Codex and Cursor had no turn limit. The authors reran three stalled attempts on December 25, 2026.",
+    "metric": "Resolved rate",
+    "unit": "%",
+    "better": "higher",
+    "harnessScope": "agent-harness",
+    "confidence": "verified",
+    "evidence": [
+      "https://tokenspend.dev/evals/stagehand",
+      "https://huggingface.co/datasets/haseebc/stagehand-model-scorecard",
+      "https://huggingface.co/datasets/haseebc/stagehand-model-scorecard/raw/main/README.md"
+    ],
+    "added": "2026-12-26"
   },
   {
     "id": "stair-captions",
@@ -413061,6 +413261,38 @@
       "https://huggingface.co/datasets/Morris0401/Year-Guessr-Dataset"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "yecodante",
+    "name": "YecoDante",
+    "aliases": [
+      "YecoDante: italiano avanzato"
+    ],
+    "category": "multilingual",
+    "subcategory": "multilingual-knowledge",
+    "level": "university",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "Models answer 1,000 Italian multiple-choice questions on advanced grammar, syntax, morphology, formal register and regional dialects. The benchmark is authored natively in Italian rather than translated from English.",
+    "org": "YecoAI",
+    "released": "2026-12-25",
+    "links": {
+      "site": "https://yecoai.com/it/benchmarks/yecodante",
+      "dataset": "https://huggingface.co/datasets/YecoAI/YecoDante",
+      "leaderboard": "https://yecoai.com/it/benchmarks/yecodante"
+    },
+    "access": "public",
+    "note": "The headline table reports each model's best zero-shot score across letter-choice and log-likelihood prompting, while all five models also have comparable letter-choice scores. Published under a proprietary evaluation-only license that prohibits training use.",
+    "metric": "Accuracy",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://yecoai.com/it/benchmarks/yecodante",
+      "https://huggingface.co/datasets/YecoAI/YecoDante",
+      "https://huggingface.co/datasets/YecoAI/YecoDante/raw/main/README.md"
+    ],
+    "added": "2026-12-26"
   },
   {
     "id": "yelp-review-full",
