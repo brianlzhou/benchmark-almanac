@@ -31,6 +31,7 @@ const targets = {
   'snorkel-agentic-coding': 'b001f404512fa7bc9785cccd9b453ba67922bc31900e187a620dd5bfe770ee50',
   'snorkel-finance-reasoning': '2136fef460a54bf8eb09850016b06dec34310f9cb022760d1f7f5c1488dc0c7c',
   'spring-prompt-writingbench': '08f437492e297de3ec594c5ba1e392231e43f0d6979a60bc82dcffe7849c87ca',
+  'springprompt-overall': '087baef1b04cb668abf9f6fb8e04b7b01463a6a9dae64e1600783e6e24ea1bbd',
   'studyarena-audio': '07b60d261d1624597c8489a65c76585768b6ca857794ad6de95d2e6d34a62de5',
   'studyarena-image': '90f06b40411d22433a4a5f9f6b6911a39cd0ddfa3367b5fb623d50ec90527e56',
   'tuesday-work-index': '806b6432286a23ca321267b2503841fa2c4aefe7d050875a97726403481c276e',
@@ -263,6 +264,11 @@ const reviews: Review[] = [
     title: 'WritingBench results: which AI models lead?',
     url: 'https://springprompt.com/benchmarks/writingbench',
     org: 'Spring Prompt', curated: 'Spring Prompt site', sameNameAs: 'writingbench',
+  },
+  {
+    id: 'springprompt-overall', key: 'llmleaderboard2026', name: 'LLM Leaderboard 2026',
+    title: 'LLM Leaderboard 2026: Best AI Models for Agents, Chatbots and Writing',
+    url: 'https://springprompt.com/leaderboard', org: 'Spring Prompt', curated: 'Spring Prompt site',
   },
   {
     id: 'studyarena-image', key: 'image', name: 'Image',

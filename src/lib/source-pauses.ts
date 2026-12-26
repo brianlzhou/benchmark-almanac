@@ -80,6 +80,10 @@ export function pausedURL(url?: string): boolean {
   if (hostname.replace(/\.+$/, '') === 'robocolosseum.ai' && pathname.startsWith('/api/')) return true;
   // PhAIL publishes its model tables on the web but excludes /api/ in robots.txt.
   if (hostname.replace(/\.+$/, '') === 'phail.ai' && pathname.startsWith('/api/')) return true;
+  // The overall index mixes licensed third-party results. Spring Prompt excludes
+  // them from its open data. The separate /score and /data/score.json are open.
+  // https://springprompt.com/score and https://springprompt.com/data (December 26, 2026).
+  if (/^(?:www\.)?springprompt\.com$/.test(hostname.replace(/\.+$/, '')) && /^\/leaderboard\/*$/.test(pathname)) return true;
   return pausedHost(hostname);
 }
 

@@ -95,6 +95,25 @@ test('only the exact prior rejection removes a Vals Smith listing', () => {
   assert.deepEqual(discoveryQueue([f], [{ ...image, links: { site: url } }], [review]).ready, [f]);
 });
 
+test('the Spring Prompt overall finding belongs to the mixed index alone', () => {
+  const url = 'https://springprompt.com/leaderboard';
+  const f = {
+    ...saved, key: 'llmleaderboard2026', name: 'LLM Leaderboard 2026',
+    title: 'LLM Leaderboard 2026: Best AI Models for Agents, Chatbots and Writing',
+    org: 'Spring Prompt', url, curated: [{ source: 'Spring Prompt site', url }],
+    first: '2026-12-22', last: '2026-12-22', score: 11, general: true,
+  };
+  const overall = catalog.find((b) => b.id === 'springprompt-overall')!;
+  const score = catalog.find((b) => b.id === 'springprompt-score')!;
+  assert.equal(knownOnRecheck(f), overall.id);
+  assert.deepEqual(discoveryQueue([f], [overall, score], []).ready, []);
+  for (const records of [[score], [{ ...overall, metric: 'New method' }], [overall, { ...score, links: { site: url } }]])
+    assert.deepEqual(discoveryQueue([f], records, []).ready, [f]);
+  const changed = [{ ...f, title: f.title + ' 2' }, { ...f, org: 'Other' }, { ...f, url: url + '?edition=2' }];
+  assert.deepEqual(discoveryQueue(changed, [overall, score], []).ready, changed);
+  assert.deepEqual(discoveryQueue([f], [overall, score], [{ name: 'Spring Prompt', url }]).ready, [f]);
+});
+
 test('a reused PlotPoints path resolves only the dated Round 04 observation', () => {
   const url = 'https://plotlightstudios.com/plotpoints/leaderboard';
   const f = {

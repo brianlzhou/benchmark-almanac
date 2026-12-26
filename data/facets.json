@@ -379855,6 +379855,56 @@
       "runner": "host",
       "basis": "original"
     },
+    "springprompt-overall": {
+      "construct": "capability",
+      "risk": [
+        "none"
+      ],
+      "propensity": [
+        "none"
+      ],
+      "subject": [
+        "5.2",
+        "5.4"
+      ],
+      "language": [
+        "en"
+      ],
+      "input": [
+        "text",
+        "image",
+        "table",
+        "document",
+        "timeseries"
+      ],
+      "output": [
+        "text",
+        "document",
+        "image",
+        "action",
+        "table"
+      ],
+      "interaction": "agentic",
+      "environment": [
+        "simulator:Northstar Skin",
+        "game:Chess",
+        "api"
+      ],
+      "source": [
+        "derived"
+      ],
+      "refresh": "rolling",
+      "runner": "host",
+      "combines": "average",
+      "components": [
+        "springprompt-catalogbench",
+        "springprompt-deckbench",
+        "springprompt-surveybench",
+        "springprompt-roasbench",
+        "springprompt-bulletbench"
+      ],
+      "basis": "original"
+    },
     "springprompt-roasbench": {
       "construct": "capability",
       "risk": [
@@ -379887,6 +379937,55 @@
       ],
       "refresh": "rolling",
       "runner": "host",
+      "basis": "original"
+    },
+    "springprompt-score": {
+      "construct": "capability",
+      "risk": [
+        "none"
+      ],
+      "propensity": [
+        "none"
+      ],
+      "subject": [
+        "5.2",
+        "5.4"
+      ],
+      "language": [
+        "en"
+      ],
+      "input": [
+        "text",
+        "image",
+        "table",
+        "document",
+        "timeseries"
+      ],
+      "output": [
+        "text",
+        "document",
+        "image",
+        "action",
+        "table"
+      ],
+      "interaction": "multi-turn",
+      "environment": [
+        "simulator:Northstar Skin",
+        "game:Chess"
+      ],
+      "source": [
+        "derived"
+      ],
+      "refresh": "rolling",
+      "runner": "host",
+      "combines": "average",
+      "components": [
+        "springprompt-catalogbench",
+        "springprompt-deckbench",
+        "springprompt-surveybench",
+        "springprompt-roasbench",
+        "springprompt-bulletbench"
+      ],
       "basis": "original"
     },
     "springprompt-surveybench": {
