@@ -171,3 +171,13 @@ test('Mistral 7B v0.3 separates base, Instruct and third-party checkpoints', () 
   assert.equal(reviewed('specific/' + instruct)?.id, 'mistral-7b-instruct-v0-3');
   assert.equal(reviewed('unreviewed/' + instruct), null);
 });
+
+test('H3 Max is a distinct video model even when the board includes the host', () => {
+  for (const name of ['MiniMax H3 Max', 'MiniMax H3 Max (fal)', 'H3 Max', 'minimax-h3-max']) {
+    const hit = resolve(name);
+    assert.equal(hit?.id, 'minimax-h3-max');
+    assert.equal(hit?.setting, undefined);
+  }
+  assert.equal(resolve('MiniMax H3')?.id, 'minimax-h3');
+  assert.notEqual(resolve('MiniMax H3 Max Turbo')?.id, 'minimax-h3-max');
+});
