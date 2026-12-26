@@ -15,6 +15,8 @@ import { featuredModels, modelSummary, models, eciByModel, cards, systemCards, h
 import { AREAS, areaOf, SECTION_NAMES, SECTION_ORDER } from '../../lib/taxonomy.ts';
 import { modelLine } from '../../lib/findings.ts';
 import { fullDate, score as fmt, shortNum, humanDate } from '../../lib/format.ts';
+import { modelFactsOf } from '../../lib/model-facts.ts';
+import { licenseText, paramsText, tokensText } from '../../lib/fact-text.ts';
 import { labColor } from '../../lib/palette.ts';
 import Crumbs from '../../components/Crumbs.astro';
 import ClaimTable from '../../components/ClaimTable.astro';
@@ -34,6 +36,8 @@ export function getStaticPaths() {
 const { id } = Astro.params;
 const ms = modelSummary(id!);
 const m = ms.m;
+// what the maker states about the model, each fact linked to the page it was read from
+const mf = modelFactsOf(m.id);
 const color = labColor(m.lab);
 const byArea = AREAS.map((a) => ({
   a,
@@ -125,6 +129,10 @@ const metaDescription = taskOnly
           {ms.lab && <a class="lab" href={`/labs/${ms.lab.id}/`}><LabMark lab={ms.lab.id} size={16} />{ms.lab.name}</a>}
           {m.released && <span>Released <b>{humanDate(m.released)}</b></span>}
           {m.family && <span>Family <b>{m.family}</b></span>}
+          {mf?.params && <a href={mf.params.url} title={`“${mf.params.quote}”`}>Parameters <b>{paramsText(mf.params.n)}</b></a>}
+          {mf?.context && <a href={mf.context.url} title={`“${mf.context.quote}”`}>Context <b>{tokensText(mf.context.tokens)} tokens</b></a>}
+          {mf?.license && <a href={mf.license.url} title={`“${mf.license.quote}”`}>License <b>{licenseText(mf.license.name)}</b></a>}
+          {mf?.knowledgeCutoff && <a href={mf.knowledgeCutoff.url} title={`“${mf.knowledgeCutoff.quote}”`}>Knowledge cutoff <b>{humanDate(mf.knowledgeCutoff.date)}</b></a>}
           {m.card && <a href={m.card}>The lab's model card</a>}
           {partialTts.length > 0 && <a href="#open-tts-results">Unranked Open TTS results</a>}
           {studies.length > 0 && <a href="#study-results"><b>{studies.length}</b> {studies.length === 1 ? 'task table' : 'task tables'}</a>}

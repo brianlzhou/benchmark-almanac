@@ -28,6 +28,8 @@ import ModelName from '../../components/ModelName.astro';
 import EntityMark from '../../components/EntityMark.astro';
 import LabMark from '../../components/LabMark.astro';
 import AuthorsWords from '../../components/AuthorsWords.astro';
+import { paperFactsOf, citationsOf, CITATIONS_READ } from '../../lib/paper-facts.ts';
+import { citedText, countText, humanWho, scoreText } from '../../lib/fact-text.ts';
 import abstractsJson from '../../../data/abstracts.json';
 import type { PaperAbstract, Score } from '../../lib/types.ts';
 import KnownIssues from '../../components/KnownIssues.astro';
@@ -454,6 +456,12 @@ const strongest = [...new Set([...s.board, ...s.leaderboardBoard, ...s.epochBoar
   .sort((x, y) => eciRank.get(x)! - eciRank.get(y)!)[0];
 const strongestRank = strongest ? eciRank.get(strongest)! : 0;
 const taskAccess = TASK_ACCESS[b.access ?? 'unknown'].label;
+// what the benchmark's own paper states, each fact with the passage it was read from (hover shows it)
+const pf = paperFactsOf(b.id);
+const paperCites = citationsOf(b.id);
+const quoted = (f: { quote: string; from: 'abstract' | 'paper' }) => ({ class: 'hint', tabindex: 0, 'data-tn': f.from === 'abstract' ? 'From the paper’s abstract' : 'From the paper', 'data-ts': `“${f.quote}”` });
+const humanBy = pf?.human ? humanWho(pf.human.who, pf.human.n) : '';
+const hasPaperFacts = !!(pf && (pf.size || pf.parts || pf.languages || pf.human || pf.chance || pf.best || pf.models || pf.judge)) || !!paperCites;
 const level = b.level ? LEVEL_BY_ID.get(b.level) : undefined;
 const scoring = b.scoring ? SCORING_BY_ID.get(b.scoring) : undefined;
 const format = b.format ? FORMAT_BY_ID.get(b.format) : undefined;
@@ -875,6 +883,68 @@ const cite = {
                   <div>
                     <dt>Scores refreshed</dt>
                     <dd data-volatile>{humanDate(s.refreshed)}</dd>
+                  </div>
+                )}
+              </dl>
+            )
+          }
+          {
+            hasPaperFacts && (
+              <dl class="kv">
+                {pf?.size && (
+                  <div>
+                    <dt>Size</dt>
+                    <dd><span {...quoted(pf.size)}>{countText(pf.size)}</span></dd>
+                  </div>
+                )}
+                {pf?.parts && (
+                  <div>
+                    <dt>Covers</dt>
+                    <dd><span {...quoted(pf.parts)}>{countText(pf.parts)}</span></dd>
+                  </div>
+                )}
+                {pf?.languages && (
+                  <div>
+                    <dt>Languages</dt>
+                    <dd><span {...quoted(pf.languages)}>{countText(pf.languages)}</span></dd>
+                  </div>
+                )}
+                {pf?.human && (
+                  <div>
+                    <dt>Human score</dt>
+                    <dd><span {...quoted(pf.human)}>{scoreText(pf.human)}</span>{humanBy && <span class="muted">, {humanBy}</span>}</dd>
+                  </div>
+                )}
+                {pf?.chance && (
+                  <div>
+                    <dt>Chance score</dt>
+                    <dd><span {...quoted(pf.chance)}>{scoreText(pf.chance)}</span></dd>
+                  </div>
+                )}
+                {pf?.best && (
+                  <div>
+                    <dt>Best in its paper</dt>
+                    <dd><span {...quoted(pf.best)}>{scoreText(pf.best)}</span>{pf.best.model && <span class="muted">, {pf.best.model}</span>}</dd>
+                  </div>
+                )}
+                {pf?.models && (
+                  <div>
+                    <dt>Models in its paper</dt>
+                    <dd><span {...quoted(pf.models)}>{countText(pf.models)}</span></dd>
+                  </div>
+                )}
+                {pf?.judge && (
+                  <div>
+                    <dt>Judge model</dt>
+                    <dd><span {...quoted(pf.judge)}>{pf.judge.models.join(', ')}</span></dd>
+                  </div>
+                )}
+                {paperCites && (
+                  <div>
+                    <dt>Paper cited by</dt>
+                    <dd>
+                      <a class="mk" href={`https://openalex.org/works/${paperCites.openalex}`} title={`Counted by OpenAlex on ${humanDate(CITATIONS_READ)}`}>{citedText(paperCites.cited)} {paperCites.cited === 1 ? 'work' : 'works'}</a>
+                    </dd>
                   </div>
                 )}
               </dl>
