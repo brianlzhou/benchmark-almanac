@@ -5,6 +5,13 @@ import type { Find } from './tasks.ts';
 // These hashes pin the complete catalog records as reviewed, including versions, successors and measures.
 // A changed record needs a new source check. Object key order and whitespace do not affect the hash.
 const targets = {
+  'telemetry-decision-bench-2': '1d88f5186a6b39d3610ea847ffc29a8c78f78ef6c5858dcca14f53d0b6c5bf98',
+  'seizure-semiology-bench': '59e9b30928fa4aafe26c0a2226998141f2a7f3d61d16ceccfc7e8568749b933f',
+  'cekura-real': '32f459d12b529c2c55ef173f29f1ca3c9d29728c93e26c3f7e0f7bc0f4f94e37',
+  'voicearena-stt-medical': 'd0ff5d779579a1914c632e7117bb94b7f78306d6d06406015c5fda38ed1713c4',
+  'cekura-turn': 'ec35a2343b56adf90a69be784601df86d434ca4d7077c6bb3cf2fe8d3a36950a',
+  'adsbench-v1-3': 'df4fed9c01e4aba46264fab7ee69ab876d2f67985060c0acb234b6410314b364',
+  'fertilitybench': '0b8a6f75229e8c9914b423974a8de5f76b855c9f8345b791fea93d85ff64bdc4',
   'embodied-olympics': '36f9af82ad561250ebe1cf7e66d36ece0c30c1c3c5c650f1da57fd5b63e688f8',
   'polymath-rsi-eval': 'ee560984942bfabfc4f14097332aa1827c50f53222b135676576edf4eea28f32',
   'baanchmark': '3eacfc52d3127b0994a8d082420d87b3bcd2434e43c4a801512557d669869d9f',
@@ -54,13 +61,105 @@ type Review = {
   sameNameAs?: string;
   repo?: string;
   arxiv?: string;
-  observed?: string;
+  observed?: string | [first: string, last: string];
   decision?: 'watch';
   related?: string[];
   owners?: string;
 } & ({ feeds: string[] } | { curated: string } | { registry: string; from?: string });
 
 const reviews: Review[] = [
+  // Only these saved observations identify the reviewed listings. Later sightings, even at the
+  // same address, need review. Matching a citation does not authorize access to its publisher.
+  {
+    id: 'telemetry-decision-bench-2', key: 'telemetrydecision', name: 'Telemetry Decision Benchmark',
+    title: 'Telemetry Decision Benchmark 2.0: Advancing AI decision-making research for IT and security',
+    org: 'Cribl AI Research Lab',
+    url: 'https://cribl.io/blog/telemetry-decision-benchmark-2-0-advancing-ai-decision-making-research-for-it-and-security/',
+    curated: 'Cribl AI Research Lab site', observed: '2026-12-16',
+    related: [
+      'https://cribl.io/ai-research-lab/telemetry-decision/',
+      'https://huggingface.co/spaces/cribl-ai/TDB-V2',
+      'https://huggingface.co/spaces/cribl-ai/TDB-V2/raw/main/data/runs.json',
+    ],
+    owners: '9c255c1ee58005c84ad7bfd0b35ba71bf2cf8169f8424201b02af3ff49679562',
+  },
+  {
+    id: 'seizure-semiology-bench', key: 'seizuresemiologysuites3', name: 'Seizure-Semiology-Suite($S^3$)',
+    title: 'Seizure-Semiology-Suite($S^3$): A Clinically Multimodal Dataset, Benchmark, and Models for Seizure Semiology Understanding',
+    url: 'https://icml.cc/virtual/2026/poster/64497',
+    curated: 'ICML 2026 Spotlight', observed: '2026-12-05',
+    related: [
+      'https://proceedings.mlr.press/v306/zhang26el.html',
+      'https://github.com/LinaZhangUCLA/SeizureSemiologySuite',
+      'https://raw.githubusercontent.com/mlresearch/v306/main/assets/zhang26el/zhang26el.pdf',
+    ],
+    owners: '21a9ec784fa94574c8dd836977bec83b4ad05c5e9116bcb38f8e727a0794b49e',
+  },
+  {
+    id: 'cekura-real', key: 'speechtospeech', name: 'Speech-to-Speech Benchmark',
+    title: 'Speech-to-Speech Benchmark: Real Human Calls 2026',
+    org: 'Cekura',
+    url: 'https://benchmarks.cekura.ai/speech-to-speech/real-calls',
+    curated: 'Cekura site', observed: '2026-12-05',
+    related: [
+      'https://benchmarks.cekura.ai/speech-to-speech/real-calls/methodology',
+      'https://github.com/cekura-ai/cekura-bench/tree/main/s2s-human-bench',
+      'https://github.com/cekura-ai/cekura-bench/blob/e03fc42b3cdba6b1ff3cbd4cc03cc9f127004cf3/s2s-human-bench/README.md',
+      'https://benchmarks.cekura.ai/about',
+    ],
+    owners: '1929ff4c3c58c67f23309db0117a46581bfdb79d83803ca4f368ae3ab1baac71',
+  },
+  {
+    id: 'voicearena-stt-medical', key: 'voicearenatm', name: 'Voice Arena™',
+    org: 'Voice Arena',
+    url: 'https://voicearena.com/stt-leaderboard/medical',
+    curated: 'Voice Arena site', observed: '2026-12-13',
+    related: [
+      'https://x.com/shobhitbanga/status/2131804153622212749',
+      'https://i10x.ai/news/voice-arena-medical-asr-leaderboard-clinical-fact-error-rate-zoom-scribe-50-models',
+    ],
+    owners: '68ce16000a6a9e482e8c78cfe3f8d23ecad0ea2705bbc66174be40ae4e575482',
+  },
+  {
+    id: 'cekura-turn', key: 'turndetection', name: 'Turn Detection Benchmark',
+    title: 'Turn Detection Benchmark: 14 Realtime Voice Models Tested',
+    org: 'Cekura',
+    url: 'https://benchmarks.cekura.ai/speech-to-speech/turn-bench',
+    curated: 'Cekura site', observed: ['2026-12-10', '2026-12-12'],
+    related: [
+      'https://www.cekura.ai/blogs/benchmarking-language-models-for-real-world-voice-agent-performance-with-cekura#turn-taking-results',
+      'https://github.com/cekura-ai/cekura-bench/tree/HEAD/turn-taking-bench',
+    ],
+    owners: '0cf2589f650ea931b4c8557829fa81f9326027fbde2b9af6a5121f478c47d5d6',
+  },
+  {
+    id: 'adsbench-v1-3', key: 'adsbench', name: 'AdsBench',
+    // The discovery feed uses the environment listing itself in both URL fields.
+    title: 'AdsBench (v1.3.0) — Blind Held-Out Open Benchmark for Google Ads AI Agents by Parallel AI: 25 unseen test tasks (T01-T25: 20 Core + 5 Recent Change...',
+    org: 'parallel-ai',
+    url: 'https://app.primeintellect.ai/dashboard/environments/parallel-ai/adsbench',
+    repo: 'https://app.primeintellect.ai/dashboard/environments/parallel-ai/adsbench',
+    feeds: ['Prime Intellect hub'], observed: ['2026-12-02', '2026-12-04'],
+    related: [
+      'https://www.withparallel.ai/research/google-ads-ai-agent-benchmark-2027',
+      'https://github.com/parallel-ai-inc/google-ads-ai-agent-benchmark',
+      'https://raw.githubusercontent.com/parallel-ai-inc/google-ads-ai-agent-benchmark/HEAD/README.md',
+      'https://api.github.com/repos/parallel-ai-inc/google-ads-ai-agent-benchmark/commits?path=tasks-v1.3/benchmark-v1.3.json&per_page=20',
+    ],
+    owners: 'cd5f8a4550ad32b0814ce5b2818287e145540042cd93c96626602cb7a1bf81f2',
+  },
+  {
+    id: 'fertilitybench', key: 'fertilitybenchsamplecases', name: 'FertilityBench sample cases',
+    // This sample listing already documents the public examples, not scores on the private cases.
+    title: 'HoldsTrue/FertilityBench-samples',
+    org: 'HoldsTrue',
+    url: 'https://huggingface.co/datasets/HoldsTrue/FertilityBench-samples',
+    feeds: ['Hugging Face datasets with results'], observed: '2026-12-04',
+    related: [
+      'https://holdstrue.in',
+    ],
+    owners: '728ed87e9a0161925f9ef625329bcf1e89506bb5246acf0ef9c65379fa536f68',
+  },
   // A short title is only an alias on the exact page that supplied it. Polymath's RSI-Eval
   // differs from the remote-sensing test. KYBench has more than one published task count.
   {
@@ -478,7 +577,7 @@ export function reviewedDiscoveryLookup(benchmarks: CatalogRecord[], rejected: R
 
   // Several registry pages can point to the same reviewed board. Each attribution has its own conflict checks.
   const matchKey = (url: string, registry?: string) => registry ? JSON.stringify([url, registry]) : url;
-  const matches = new Map<string, { id: string; twin?: string; identity: string; observed?: string; decision?: Review['decision'] }>();
+  const matches = new Map<string, { id: string; twin?: string; identity: string; observed?: Review['observed']; decision?: Review['decision'] }>();
   for (const r of reviews) {
     const b = records.get(r.id);
     if (!b || fingerprint(b) !== targets[r.id]) continue;
@@ -525,7 +624,10 @@ export function reviewedDiscoveryLookup(benchmarks: CatalogRecord[], rejected: R
   return (c: Incoming, source?: Attribution): string | undefined => {
     const match = c.url && matches.get(matchKey(c.url, source?.registry?.url ?? c.registries?.[0]?.url));
     if (!match) return;
-    if (match.observed && (source || c.first !== match.observed || c.last !== match.observed)) return;
+    if (match.observed) {
+      const [first, last] = typeof match.observed === 'string' ? [match.observed, match.observed] : match.observed;
+      if (source || c.first !== first || c.last !== last) return;
+    }
     // Ignore routine timing, ranking and popularity. A new source field or a change of edition needs review.
     const { first, last, score, stageA, general, niche, stars, upvotes, decision, introduced, sameNameAs, ...identity } = c;
     if (source) {
