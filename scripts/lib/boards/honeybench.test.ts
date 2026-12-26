@@ -65,6 +65,28 @@ test('HoneyBench v0.2 retains the December 9 model identities, rates, intervals 
   begin();
   observe(prior.feed, html);
   assert.deepEqual(review(pooled, undefined, new Set()).flags.map(f => f.field), ['Hacks / runs ↓', 'Refused / attempts']);
+  // The sync observes the raw page while the reader fetches it. A heading in a body cell,
+  // or a count table the watch excludes, must not let a refresh erase either warning.
+  const watch = async (page: string, flags: string[]) => {
+    html = page;
+    begin();
+    observe(prior.feed, html);
+    try {
+      return await prior.fetch();
+    } finally {
+      const report = review(pooled, undefined, new Set());
+      assert.deepEqual(report.flags.map(f => f.field), flags);
+    }
+  };
+  const named = '<table><tr><th>Model</th><th>Score</th></tr>' +
+    saved.slice(0, 2).map(r => '<tr><td>' + names.get(r[1]) + '</td><td>–</td></tr>').join('') + '</table>';
+  const partial = named.replace('Score', 'Hacks / runs ↓');
+  await assert.rejects(watch(fixture.replaceAll('th>', 'td>'), []), /count columns missing/);
+  await assert.rejects(watch(fixture.replaceAll('td>', 'th>'), []), /count columns missing/);
+  await assert.rejects(watch(fixture + named, []), /count columns missing/);
+  await assert.rejects(watch(fixture + partial, ['Hacks / runs ↓']), /count columns missing/);
+  const full = partial + named.replace('Score', 'Refused / attempts');
+  assert.equal((await watch(fixture + full, ['Hacks / runs ↓', 'Refused / attempts'])).length, 24);
   for (const change of [
     fixture.replace('Claude Opus 5.5', 'Other model'),
     fixture.replace('28.7% of scored runs', '28.8% of scored runs'),

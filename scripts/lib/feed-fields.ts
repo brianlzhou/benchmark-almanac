@@ -247,6 +247,16 @@ function matchingTables(sets: Table[], rows: LeaderboardRow[]) {
   return matched.size ? sets.filter((s) => !s.labels || matched.has(s)) : sets;
 }
 
+/** Inspect the same tables as review without consuming the active observation. */
+export function observedTableHeaders(rows: LeaderboardRow[]): Set<string> | undefined {
+  if (!current) return undefined;
+  const headers = new Set<string>();
+  for (const table of matchingTables(current, rows)) {
+    if (table.labels) for (const field of table.fields.keys()) headers.add(field);
+  }
+  return headers;
+}
+
 export function review(rows: LeaderboardRow[], known: string[] | undefined, decided: Set<string>): { fields: string[]; flags: Flag[] } {
   const sets = current ?? [];
   current = undefined;
