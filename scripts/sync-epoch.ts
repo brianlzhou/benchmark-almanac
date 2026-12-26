@@ -10,7 +10,8 @@ import { dataPath, readJson, writeJson, key, slug, parseCsv, today } from './lib
 import { epochNamedClaim, epochReleaseDate, arcRunSetting, epochModelOverride, epochSetting, epochScoreColumn, epochSecondaryMetrics, epochBenchmarkOverride, epochRecord, futureSearchScore, retainsFutureSearch, researchName, researchFile } from './lib/epoch-mapping.ts';
 import { proofBenchEdition, proofFile, proofSource, retainsProofRuns, type ProofShard } from './lib/epoch-proofbench.ts';
 import { liveBenchCopies, type LiveBenchShard } from './lib/epoch-livebench.ts';
-import { provenance, excludedEpochFeed, type Via } from './lib/epoch-provenance.ts';
+import { provenance, excludedEpochFeed, type Via, type EpochRow } from './lib/epoch-provenance.ts';
+import { isTerminal, terminalName, terminalFile, terminalExpected, terminalCopy, retainsTerminal, type TerminalShard } from './lib/epoch-terminal-bench.ts';
 import { chessName, chessFile, chessHeader, chessData, retainsChess } from './lib/epoch-precision-chess.ts';
 
 const ZIP_URL = 'https://epoch.ai/data/benchmark_data.zip';
@@ -66,7 +67,7 @@ const EPOCH_NAME: Record<string, string> = {
   HLE: "Humanity's Last Exam",
   'ARC AI2': 'ARC-Challenge',
   BBH: 'BIG-Bench Hard',
-  'Terminal Bench': 'Terminal-Bench 2.0',
+  [terminalName]: 'Terminal-Bench 2.0',
   'METR Time Horizons': 'METR Time Horizon',
   'MATH level 5': 'MATH Level 5',
 };
@@ -201,7 +202,6 @@ function benchFor(ename: string, released?: string): Bench {
 const bmeta = file('benchmark_metadata.csv') ?? [];
 // via and from: where Epoch got the score (scripts/lib/epoch-provenance.ts). Appended last, so readers that take
 // the first fields by position keep working.
-type EpochRow = [string, string, string | null, string | null, number, string | null, Record<string, number> | null, Via, string | null];
 // Preserve the two earlier snapshots even if the export omits their files.
 const prior = readJson<{ rows: EpochRow[]; others?: EpochRow[] }>(dataPath('scores', 'epoch.json'));
 const retain = (row: EpochRow) => row[0] === 'critpt' || row[0] === 'critpt-v2';
@@ -232,6 +232,12 @@ const priorChess = prior.rows.filter(r => r[0] === 'precision-chess');
 const unlistedChess = (prior.others ?? []).filter(r => r[0] === 'precision-chess');
 const chessRuns: EpochRow[] = [];
 let chessExpected = 0;
+// The Terminal-Bench feed mixes model release dates with dates on the board.
+// Validate editions, models and continuity before replacing any of its rows.
+const terminalHeaders = bmeta.filter(m => m.benchmark === terminalName || m.source_file === terminalFile);
+const terminalShard = readJson<TerminalShard>(dataPath('scores', 'rows', 't.json'));
+const terminalCopies: EpochRow[] = [];
+let expectedTerminal = 0;
 // Unmarked ProofBench runs can only be placed after resolving each model.
 const proofCopies: EpochRow[] = [];
 const proofShard = readJson<ProofShard>(dataPath('scores', 'rows', 'p.json'));
@@ -256,6 +262,11 @@ for (const m of [...bmeta, ...Object.keys(FILE_GUESS).filter((n) => !bmeta.some(
   }
   col = epochScoreColumn(ename, col);
   const data = f ? file(f) : null;
+  if (terminalHeaders.includes(m)) {
+    if (terminalHeaders.length !== 1 || !data) continue;
+    expectedTerminal = terminalExpected(m, data);
+    if (!expectedTerminal) continue;
+  }
   if (ename === chessName) {
     if (!data || !chessData(data, versions, models.flatMap(m => m.epoch ? [m.epoch] : []))) continue;
     chessExpected = data.length;
@@ -320,7 +331,6 @@ for (const m of [...bmeta, ...Object.keys(FILE_GUESS).filter((n) => !bmeta.some(
     const raws = data.map((r) => Number(r[col])).filter((v) => Number.isFinite(v));
     if (raws.length && Math.max(...raws) * scale > 1.5) scale /= 100;
   }
-  const tb1 = ename === 'Terminal Bench' ? (benchByKey.get(key('Terminal-Bench')) ?? benchFor('Terminal-Bench')) : undefined;
   for (const r of data) {
     if (r['AA model slug'] || Object.values(r).some((v) => /artificial ?analysis/i.test(v))) {
       skip('Artificial Analysis rows');
@@ -352,18 +362,21 @@ for (const m of [...bmeta, ...Object.keys(FILE_GUESS).filter((n) => !bmeta.some(
       skip('out of range');
       continue;
     }
-    // Epoch's Terminal Bench file holds 1.0 runs from before Terminal-Bench 2.0 launched in November 2025
     const targetId = ename === 'ProofBench'
       ? proofBenchEdition(r, model?.id, proofShard) : epochBenchmarkOverride(ename, r);
     if (ename === 'ProofBench' && !targetId) continue;
-    const target = targetId ? benchmarks.find((x) => x.id === targetId)
-      : tb1 && (r['Run date'] || r.Created || '9999') < '2025-11-01' ? tb1 : b;
+    const target = targetId ? benchmarks.find((x) => x.id === targetId) : b;
     if (!target) throw new Error(`Epoch row requires missing benchmark ${targetId}; add its reviewed catalog record first`);
     const { via, from } = provenance(f, r);
     const score = ename === researchName ? futureSearchScore(r)! : Math.round(value * 100) / 100;
     const output: EpochRow = [target.id, model?.id ?? sourceName, setting, harness, score,
       epochReleaseDate(model, (r['Release date'] || mm.date || '').slice(0, 10) || null),
       epochSecondaryMetrics(ename, r), via, from];
+    if (ename === terminalName) {
+      const copy = model && terminalCopy(r, output, terminalShard);
+      if (copy) terminalCopies.push(copy);
+      continue;
+    }
     if (ename === chessName) {
       if (model && via === 'epoch') chessRuns.push(output);
       continue;
@@ -391,6 +404,25 @@ for (const m of [...bmeta, ...Object.keys(FILE_GUESS).filter((n) => !bmeta.some(
     in_eci: m.in_eci === 'True',
   };
   if (ename === 'ForecastBench' || ename === 'BTF-3') b.better = 'lower';
+}
+
+const priorTerminal = prior.rows.filter(isTerminal);
+const otherTerminal = (prior.others ?? []).filter(isTerminal);
+if (!otherTerminal.length && expectedTerminal > 0 && expectedTerminal === terminalCopies.length &&
+    terminalCopies.every(r => benchmarks.some(b => b.id === r[0]) && models.some(m => m.id === r[1])) &&
+    retainsTerminal(priorTerminal, terminalCopies, terminalShard)) {
+  rows.push(...terminalCopies);
+  for (const copy of terminalCopies) {
+    const counts = viaCount.get(copy[0]) ?? {};
+    counts[copy[7]] = (counts[copy[7]] ?? 0) + 1;
+    viaCount.set(copy[0], counts);
+  }
+} else {
+  if (!priorTerminal.length && !otherTerminal.length) throw new Error('No reviewed Terminal-Bench records to retain');
+  rows.push(...priorTerminal);
+  others.push(...otherTerminal);
+  skip('Terminal-Bench needs review, kept the previous copies');
+  console.warn('::warning::Epoch Terminal-Bench export needs review. Kept the previous records.');
 }
 
 if (chess && retainsChess(priorChess, chessRuns, chessExpected)) {
