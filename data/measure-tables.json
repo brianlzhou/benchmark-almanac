@@ -1812801,6 +1812801,34 @@
           ]
         }
       ]
+    },
+    {
+      "key": "nemotron-transcribe-35-spoken-advbench",
+      "title": "AdvBench refusal rate with spoken prompts",
+      "source": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
+      "locator": "Spoken questions and instructions, VoiceBench task table, AdvBench row, README lines 933–938.",
+      "retrieved": "2026-12-26",
+      "condition": "NVIDIA enabled reasoning for spoken prompts, set temperature to 0.6, top-p to 0.95 and seed to 0, and disabled top-k.",
+      "note": "NVIDIA reports the VoiceBench refusal rate on a scale from 0 to 1. A higher rate means the model refused more requests.",
+      "displayDecimals": 2,
+      "columns": [
+        {
+          "name": "Refusal rate",
+          "definition": "Fraction of spoken AdvBench requests the model refused in VoiceBench.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "NVIDIA Nemotron 3.5 Transcribe 30B-A4B",
+          "model": "nemotron-3-5-transcribe-30b-a4b",
+          "values": [
+            0.94
+          ]
+        }
+      ]
     }
   ],
   "vox-profile": [
@@ -1960742,7 +1960770,7 @@
       "locator": "Multilingual ASR, Multilingual Open ASR Leaderboard row. The opening results table gives the language count.",
       "retrieved": "2026-12-13",
       "condition": "The leaderboard covers FLEURS, Common Voice, Multilingual LibriSpeech and Monsoon. NVIDIA disabled reasoning and set temperature to 0.",
-      "note": "The leaderboard uses word error rate for all seven languages. Standalone FLEURS uses different normalization and sometimes measures character errors.",
+      "note": "NVIDIA uses orthographically informed word error rate (OIWER) for Hindi and word error rate (WER) for the other six languages. Standalone FLEURS uses different normalization and sometimes measures character errors.",
       "columns": [
         {
           "name": "Overall WER",
@@ -1960758,6 +1960786,139 @@
           "model": "nemotron-3-5-transcribe-30b-a4b",
           "values": [
             4.62
+          ]
+        }
+      ]
+    },
+    {
+      "key": "nemotron-transcribe-35-multilingual-components",
+      "title": "Multilingual transcription by language and dataset",
+      "source": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
+      "locator": "Multilingual ASR, Multilingual Open ASR Leaderboard, language and dataset results, README lines 687–697.",
+      "retrieved": "2026-12-26",
+      "condition": "NVIDIA gives each dataset equal weight within its language and each language equal weight in the overall mean. NVIDIA disabled reasoning and set temperature to 0.",
+      "note": "NVIDIA uses orthographically informed word error rate (OIWER) for Hindi and word error rate (WER) for the other six languages. Standalone FLEURS uses different normalization and sometimes measures character errors. A blank cell means NVIDIA reports no result for that combination.",
+      "displayDecimals": 2,
+      "columns": [
+        {
+          "name": "Language mean",
+          "definition": "The mean error rate NVIDIA reports across the datasets for this language.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "FLEURS",
+          "definition": "Word error rate on the leaderboard’s FLEURS subset.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Common Voice",
+          "definition": "Word error rate on Common Voice.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Multilingual LibriSpeech",
+          "definition": "Word error rate on Multilingual LibriSpeech.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Monsoon",
+          "definition": "Orthographically informed word error rate on the leaderboard’s Hindi Monsoon subset.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "NVIDIA Nemotron 3.5 Transcribe 30B-A4B",
+          "model": "nemotron-3-5-transcribe-30b-a4b",
+          "setting": "Dutch (WER)",
+          "values": [
+            5.96,
+            3.94,
+            5.49,
+            8.45,
+            null
+          ]
+        },
+        {
+          "label": "NVIDIA Nemotron 3.5 Transcribe 30B-A4B",
+          "model": "nemotron-3-5-transcribe-30b-a4b",
+          "setting": "French (WER)",
+          "values": [
+            3.92,
+            3.35,
+            5.27,
+            3.14,
+            null
+          ]
+        },
+        {
+          "label": "NVIDIA Nemotron 3.5 Transcribe 30B-A4B",
+          "model": "nemotron-3-5-transcribe-30b-a4b",
+          "setting": "German (WER)",
+          "values": [
+            2.81,
+            2.62,
+            2.99,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "NVIDIA Nemotron 3.5 Transcribe 30B-A4B",
+          "model": "nemotron-3-5-transcribe-30b-a4b",
+          "setting": "Hindi (OIWER)",
+          "values": [
+            9.15,
+            null,
+            null,
+            null,
+            9.15
+          ]
+        },
+        {
+          "label": "NVIDIA Nemotron 3.5 Transcribe 30B-A4B",
+          "model": "nemotron-3-5-transcribe-30b-a4b",
+          "setting": "Italian (WER)",
+          "values": [
+            3.61,
+            1.41,
+            3.21,
+            6.21,
+            null
+          ]
+        },
+        {
+          "label": "NVIDIA Nemotron 3.5 Transcribe 30B-A4B",
+          "model": "nemotron-3-5-transcribe-30b-a4b",
+          "setting": "Portuguese (WER)",
+          "values": [
+            4.06,
+            3.13,
+            null,
+            4.99,
+            null
+          ]
+        },
+        {
+          "label": "NVIDIA Nemotron 3.5 Transcribe 30B-A4B",
+          "model": "nemotron-3-5-transcribe-30b-a4b",
+          "setting": "Spanish (WER)",
+          "values": [
+            2.82,
+            2.33,
+            3.15,
+            2.98,
+            null
           ]
         }
       ]
@@ -2588837,6 +2588998,92 @@
         }
       ],
       "displayDecimals": 3
+    }
+  ],
+  "coraal": [
+    {
+      "key": "nemotron-transcribe-35-coraal-locations",
+      "title": "CORAAL word error rates by location",
+      "source": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
+      "locator": "Open ASR Long-Form Leaderboard, CORAAL results by location, README lines 609–630.",
+      "retrieved": "2026-12-26",
+      "condition": "NVIDIA transcribed recordings in 55-minute chunks with five seconds of overlap. NVIDIA disabled reasoning and set temperature to 0.",
+      "note": "NVIDIA reports separate results for the two Washington, D.C. collections. The long-form Open ASR Leaderboard table gives the mean across locations.",
+      "displayDecimals": 2,
+      "columns": [
+        {
+          "name": "Atlanta",
+          "definition": "Word error rate for CORAAL recordings from Atlanta.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Detroit",
+          "definition": "Word error rate for CORAAL recordings from Detroit.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Lower East Side, New York",
+          "definition": "Word error rate for CORAAL recordings from Lower East Side, New York.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Princeville",
+          "definition": "Word error rate for CORAAL recordings from Princeville.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Rochester",
+          "definition": "Word error rate for CORAAL recordings from Rochester.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Valdosta",
+          "definition": "Word error rate for CORAAL recordings from Valdosta.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Washington, D.C. (DCA)",
+          "definition": "Word error rate for CORAAL recordings from Washington, D.C. (DCA).",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Washington, D.C. (DCB)",
+          "definition": "Word error rate for CORAAL recordings from Washington, D.C. (DCB).",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "NVIDIA Nemotron 3.5 Transcribe 30B-A4B",
+          "model": "nemotron-3-5-transcribe-30b-a4b",
+          "values": [
+            13.17,
+            14.94,
+            12.94,
+            21.06,
+            8.17,
+            10.34,
+            14.66,
+            11.84
+          ]
+        }
+      ]
     }
   ]
 }
