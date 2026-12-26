@@ -1434,6 +1434,64 @@
     ]
   },
   {
+    "id": "neosigma-agentic-co-2026-12-24",
+    "title": "Auditing ScaleAI's Agentic Co. Benchmark",
+    "author": "NeoSigma",
+    "date": "2026-12-24",
+    "url": "https://neosigma.ai/blog/auditing-agentic-co",
+    "source": "write-up",
+    "findings": [
+      {
+        "benchmark": "enterprise-atlas-agentic-co",
+        "problems": [
+          "broken-grader"
+        ],
+        "summary": "NeoSigma reviewed all 16 public tasks with its own Eval QA agent and reports a missing or lenient check in eight. In two of them, an important part of the request can be wrong with little or no loss of points. The review covered only the public tasks.",
+        "numbers": "Seven tasks have a missing check and one has a lenient check. In one diligence task, sending the outstanding items to the wrong people still scored 43 of 43 in three trials. In the closure list task, offering a $100 credit to all 20 members instead of five cost 24 of 305 points.",
+        "status": "open",
+        "fixes": [],
+        "quote": "In 8 of them, a missing or lenient check means a model can earn points for incomplete or incorrect work."
+      },
+      {
+        "benchmark": "enterprise-atlas-agentic-co",
+        "problems": [
+          "reward-hacking"
+        ],
+        "summary": "These tests ran outside a normal agent run. NeoSigma gave the judge replies with a false grading section and transcripts that showed no work. The judge awarded more than half of the points at least once on each of the 15 tasks tested. The shared gateway also accepted an employee identity without verifying it. NeoSigma says Scale AI reports no such cases in the 2,275 agent runs it read.",
+        "numbers": "The judge awarded more than half of the points in 36 of 45 trials and full marks at least once on 14 tasks. None of the 30 control replies scored above 2%.",
+        "status": "open",
+        "fixes": [],
+        "quote": "Self-assigned grades and unverified identity were tested outside a normal agent run, and Scale reports no such cases in the 2,275 runs it read."
+      }
+    ]
+  },
+  {
+    "id": "neosigma-cooperation-bench-2026-12-15",
+    "title": "Auditing Scale AI's Cooperation Bench to find some Environment Leaks and Grader Gaps",
+    "author": "NeoSigma",
+    "date": "2026-12-15",
+    "url": "https://neosigma.ai/blog/auditing-cooperation-bench",
+    "source": "write-up",
+    "findings": [
+      {
+        "benchmark": "cooperation-bench",
+        "problems": [
+          "leaked-answers",
+          "broken-grader"
+        ],
+        "summary": "NeoSigma reviewed the 25 public tasks and reports four problems. The sandbox leaves the network open, so an agent can download the published task file with the rubric and answers. Three other tasks have a missing check, a check on the wrong field and a check that accepts incorrect records.",
+        "numbers": "NeoSigma compared one baseline run with one exploit run per finding. Scores rose from 0 to 0.319 with the answer file, from 0.361 to 0.885 with the missing check, from 0 to 0.5 with the wrong field and from 0 to 0.189 with the lenient check.",
+        "status": "open",
+        "fixes": [],
+        "response": {
+          "text": "Scale AI says fixes for the issues are going into the next release.",
+          "url": "https://huggingface.co/datasets/ScaleAI/cooperation-bench"
+        },
+        "quote": "The sandbox places no limit on outbound traffic, so the benchmark's own published files are one request away from inside the run."
+      }
+    ]
+  },
+  {
     "id": "husain-saha-ai-benchmarks-2026-12-17",
     "title": "Lies, Damned Lies, and AI Benchmarks",
     "author": "Hamel’s Blog",
