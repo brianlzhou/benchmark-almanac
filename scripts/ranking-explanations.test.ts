@@ -4,58 +4,88 @@ import gift from './leaderboards/gift-eval.ts';
 import supergleber from './leaderboards/supergleber.ts';
 
 test('offline and unrelated syncs can retain both scoring explanations before calling fetch', () => {
-  assert.match(gift.headline!, /MASE rank.*100 or more to two significant digits/);
+  assert.match(gift.headline!, /MASE rank.*Lower ranks.*test leakage/);
   assert.match(supergleber.headline!, /answer token F1 per question for MLQA and GermanQuAD/);
 });
 
-function giftGrids() {
-  const headers = ['T', 'model', 'Precision', 'Type', 'Hub License', 'Hub ❤️', '#Params (B)', 'Organization', 'Test Leak.', 'Replication Code'];
-  const groups = [
-    ['Econ/Fin', 'Energy', 'Healthcare', 'Nature', 'Sales', 'Transport', 'Web/CloudOps'],
-    ['Daily', 'Hourly', 'Minutely', 'Monthly', 'Quarterly', 'Secondly', 'Weekly', 'Yearly'],
-    ['long', 'medium', 'short'], ['multivariate', 'univariate'],
-  ];
-  const metrics = [['MASE', 'MASE_Rank', 'CRPS', 'CRPS_Rank'],
-    ...groups.map(names => names.flatMap(n => [n + ' (CRPS)', n + ' (MASE)', n + ' (Rank)']))];
-  return metrics.map((cols, i) => {
-    const data = Array.from({ length: 203 }, (_, j) => [
-      'T', 'Method ' + j, '?', 'Type', '?', 0, 0, '?', 'No', 'No',
-      ...(i ? cols.map(() => j + 1) : ['0.600', j + 1, 0.2, 1]),
-    ]);
-    return { headers: headers.concat(cols), data: i ? data.reverse() : data };
-  });
+function giftData() {
+  const models = Array.from({ length: 211 }, (_, i) => ({
+    model: i ? 'Method ' + i : 'Seasonal_Naive', org: 'R&D <Lab>', url: '', code: '', type: 'statistical',
+    leakage: i === 1 ? 'Yes' : 'No', replication: ['Yes', 'No', 'API'][i % 3],
+  }));
+  const groups = {
+    overall: ['All'], domain: ['Econ/Fin', 'Energy', 'Healthcare', 'Nature', 'Sales', 'Transport', 'Web/CloudOps'],
+    frequency: ['Daily', 'Hourly', 'Minutely', 'Monthly', 'Quarterly', 'Secondly', 'Weekly', 'Yearly'],
+    term_length: ['Long', 'Medium', 'Short'], univariate: ['Multivariate', 'Univariate'],
+  };
+  const scores = Object.fromEntries(Object.entries(groups).map(([key, labels]) => [key,
+    Object.fromEntries(labels.map((label, j) => [label, Object.fromEntries(models.map(({ model }, i) => [model, {
+      MASE: i ? 0.6 + j : 1, CRPS: i ? 0.3123456789 : 1,
+      MASE_Rank: i + 1, CRPS_Rank: 211 - i,
+    }]).reverse())])),
+  ]));
+  return { models, scores };
 }
 
-test('GIFT-Eval joins all four breakdowns by model and rejects grid drift', async t => {
-  let grids = giftGrids();
-  t.mock.method(globalThis, 'fetch', async () => Response.json({
-    components: grids.map(value => ({ type: 'leaderboard', props: { value } })),
-  }));
+test('GIFT-Eval joins all five views by model and preserves both ranks and full precision', async t => {
+  const data = giftData();
+  const encode = () => JSON.stringify(data).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+  let payload = encode();
+  let extra = false;
+  t.mock.method(globalThis, 'fetch', async () => {
+    const props = { elem_id: 'gift-board', value: '<div hidden id="gift-data">' + payload + '</div>' };
+    const view = { type: 'html', props };
+    return Response.json({ components: extra ? [view, view] : [view] });
+  });
   const rows = await gift.fetch();
-  assert.equal(rows.length, 203);
-  assert.equal(rows[0].metrics?.MASE, 0.6);
-  assert.equal(rows[0].metrics?.['Hourly (MASE)'], 1);
-  assert.equal(rows[202].metrics?.['univariate (Rank)'], 203);
-  assert.equal(Object.keys(rows[0].metrics!).length, 63);
+  assert.equal(rows.length, 211);
+  assert.equal(rows[1].model, 'Method 2');
+  assert.equal(rows[1].score, 3);
+  assert.equal(rows[1].submitter, 'R&D <Lab>');
+  assert.equal(rows[1].preserveSourceNumbers, true);
+  assert.equal(rows[1].metrics?.CRPS, 0.3123456789);
+  assert.equal(rows[1].metrics?.['Hourly (MASE)'], 1.6);
+  assert.equal(rows[1].metrics?.['long (MASE_Rank)'], 3);
+  assert.equal(rows[1].metrics?.['univariate (Rank)'], 209);
+  assert.equal(rows[210].setting, 'Test Leak.: Yes');
+  assert.equal(Object.keys(rows[1].metrics!).length, 83);
   const parts = gift.parts;
+  assert.equal(Object.keys(parts!).length, 80);
+  assert.deepEqual(parts!['long (Rank)'], { name: 'long (CRPS rank)', group: 'Term Length', better: 'lower' });
+  assert.ok(Object.values(parts!).every(p => typeof p !== 'string' && p.better === 'lower'));
   const reject = async () => {
     await assert.rejects(gift.fetch(), /Review published leaderboard/);
     assert.equal(gift.parts, parts);
-    grids = giftGrids();
   };
-  grids[1].data.pop();
+  extra = true;
   await reject();
-  grids[2].data[0] = grids[2].data[1];
+  extra = false;
+  const original = payload;
+  for (const [from, to] of [
+    ['"replication":"Yes"', '"replication":"unknown"'],
+    ['"leakage":"No"', '"leakage":"N/A"'],
+    ['"Method 1"', '"Method 2"'],
+    ['"Daily"', '"Unknown"'],
+    ['"Univariate"', '"Missing"'],
+    ['"MASE":0.6', '"MASE":null'],
+    ['"MASE":0.6', '"MASE":0.2,"MASE":0.6'],
+    ['"CRPS_Rank":1}', '"CRPS_Rank":0}'],
+    ['"MASE_Rank":211', '"MASE_Rank":212'],
+    ['"CRPS":1,', '"CRPS":0.99,'],
+    ['"CRPS_Rank":1}', '"Unknown":1}'],
+  ]) {
+    payload = original.replace(from, to);
+    assert.notEqual(payload, original);
+    await reject();
+  }
+  payload = original.replace(/"Method 210":\{[^}]+\},/, '');
+  assert.notEqual(payload, original);
   await reject();
-  grids[0].data[0] = grids[0].data[1];
+  payload = original.replace(/"Method 210":/g, '"New label":');
   await reject();
-  grids[3].headers[10] = 'Yearly (CRPS)';
-  await reject();
-  grids[0].data[0][10] = '';
-  await reject();
-  grids[4].data[0][8] = 'Yes';
-  await reject();
-  grids[1].data[0].pop();
+  data.models.pop();
+  payload = encode().replace(/"Method 210":\{[^}]+\},/g, '').replace(/"MASE_Rank":211/g, '"MASE_Rank":210')
+    .replace(/"CRPS_Rank":211/g, '"CRPS_Rank":210');
   await reject();
 });
 
