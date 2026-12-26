@@ -1,5 +1,5 @@
 // Main Leaderboard, 30 circuits and 270 runs, All-30 Stress-Win.
-// The two reviewed READMEs have the same table and scoring footnote.
+// All three reviewed READMEs have the same table and scoring footnote.
 import { createHash } from 'node:crypto';
 import { fetchBytes } from '../lib/util.ts';
 import type { Leaderboard, LeaderboardRow } from './types.ts';
@@ -9,6 +9,7 @@ const feed = "https://raw.githubusercontent.com/LiixTT/BeyondDRC/HEAD/README.md"
 const firstModelRow = new Map([
   ['cd0ccbbd6714b5d85a8254035a58b0e9bf01e5c17d270247126a982e8cb25132', 49],
   ['6c4e032655a171592fd3e444a75166b2f68a831079c9dd59bc402f88358145b1', 50],
+  ['1d511eec10c46f5ba5db8356fa6189f9a37e0c87c08751a2173e7ac53969fc9a', 50],
 ]);
 // The paper gives exact checkpoints, effort and output caps in Table 3.
 const configs = [
