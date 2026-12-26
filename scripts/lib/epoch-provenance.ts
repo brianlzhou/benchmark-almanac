@@ -12,6 +12,7 @@
 // so a person can check them: `node scripts/sync-epoch.ts` prints the count of each kind per benchmark.
 
 export type Via = 'epoch' | 'board' | 'lab' | 'paper' | 'unknown';
+export type EpochRow = [string, string, string | null, string | null, number, string | null, Record<string, number> | null, Via, string | null];
 
 /** Leaderboards and evaluators Epoch copies from, by host (a host ending in one of these). */
 const BOARD_HOSTS = [
