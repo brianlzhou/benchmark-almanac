@@ -658725,6 +658725,708 @@
       ]
     }
   ],
+  "evolvingresearch": [
+    {
+      "key": "main",
+      "title": "Research reports across four scenarios",
+      "source": "https://arxiv.org/html/2612.41016v1#S6.T2",
+      "locator": "Table 2, overall results and four scenario scores. Sections 5 and 6.1 specify the scoring rules.",
+      "retrieved": "2026-12-25",
+      "condition": "Each model used its highest supported reasoning setting. The judge repeated content and scope checks five times per turn. Scores run from 0 to 100.",
+      "displayDecimals": 2,
+      "columns": [
+        {
+          "name": "Overall",
+          "definition": "Published mean of the four equally weighted scenario scores.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Q",
+          "definition": "Satisfaction of continuing requirements, including all initial requirements on the first turn.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "U",
+          "definition": "Satisfaction of newly applicable requirements, including those that return after a pause.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "P",
+          "definition": "Compliance with requirements that left scope.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Deepening",
+          "definition": "Deepening scenario score.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Withdrawal",
+          "definition": "Withdrawal scenario score.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Switching",
+          "definition": "Switching scenario score.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Mixed",
+          "definition": "Mixed scenario score.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Kimi K3",
+          "values": [
+            78.46,
+            80.82,
+            83.11,
+            70.44,
+            81.37,
+            82.47,
+            75.43,
+            74.57
+          ],
+          "model": "kimi-k3"
+        },
+        {
+          "label": "GLM-5.3",
+          "values": [
+            77.28,
+            81.24,
+            82.84,
+            66.07,
+            78.65,
+            82.31,
+            73.13,
+            75.04
+          ],
+          "model": "glm-5-3"
+        },
+        {
+          "label": "DeepSeek Flash",
+          "values": [
+            75.5,
+            78.78,
+            80.94,
+            65.37,
+            77.34,
+            79.01,
+            71.28,
+            74.37
+          ],
+          "model": "deepseek-v4-flash-0731"
+        },
+        {
+          "label": "DeepSeek Pro",
+          "values": [
+            72.97,
+            75.31,
+            75.43,
+            67.15,
+            71.65,
+            77.4,
+            70.01,
+            72.8
+          ],
+          "model": "deepseek-v4-pro-0813"
+        },
+        {
+          "label": "Claude Sonnet 5",
+          "values": [
+            71.01,
+            73.24,
+            74.19,
+            64.64,
+            73.08,
+            74.33,
+            66.67,
+            69.96
+          ],
+          "model": "claude-sonnet-5"
+        }
+      ]
+    },
+    {
+      "key": "dimensions",
+      "title": "Requirements by scenario",
+      "source": "https://arxiv.org/html/2612.41016v1#S6.T3",
+      "locator": "Table 3, ten applicable scenario and dimension combinations.",
+      "retrieved": "2026-12-25",
+      "condition": "Deepening adds requirements. Withdrawal removes them. Switching and mixed scenarios involve both operations.",
+      "displayDecimals": 2,
+      "columns": [
+        {
+          "name": "Deepening Q",
+          "definition": "Satisfaction of continuing requirements, including all initial requirements on the first turn.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Deepening U",
+          "definition": "Satisfaction of newly applicable requirements, including those that return after a pause.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Withdrawal Q",
+          "definition": "Satisfaction of continuing requirements, including all initial requirements on the first turn.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Withdrawal P",
+          "definition": "Compliance with requirements that left scope.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Switching Q",
+          "definition": "Satisfaction of continuing requirements, including all initial requirements on the first turn.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Switching U",
+          "definition": "Satisfaction of newly applicable requirements, including those that return after a pause.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Switching P",
+          "definition": "Compliance with requirements that left scope.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Mixed Q",
+          "definition": "Satisfaction of continuing requirements, including all initial requirements on the first turn.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Mixed U",
+          "definition": "Satisfaction of newly applicable requirements, including those that return after a pause.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Mixed P",
+          "definition": "Compliance with requirements that left scope.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Kimi K3",
+          "values": [
+            78.46,
+            84.28,
+            81.61,
+            83.33,
+            83.97,
+            81.94,
+            60.38,
+            80.02,
+            82.53,
+            61.17
+          ],
+          "model": "kimi-k3"
+        },
+        {
+          "label": "GLM-5.3",
+          "values": [
+            76.85,
+            80.46,
+            85.98,
+            78.63,
+            82.58,
+            83.29,
+            53.51,
+            79.34,
+            85.97,
+            59.8
+          ],
+          "model": "glm-5-3"
+        },
+        {
+          "label": "DeepSeek Flash",
+          "values": [
+            74.57,
+            80.1,
+            81.31,
+            76.71,
+            80.82,
+            80.54,
+            52.49,
+            79.28,
+            82.59,
+            61.25
+          ],
+          "model": "deepseek-v4-flash-0731"
+        },
+        {
+          "label": "DeepSeek Pro",
+          "values": [
+            68.81,
+            74.5,
+            79.23,
+            75.57,
+            77.96,
+            75.04,
+            57.05,
+            76.56,
+            77.21,
+            64.64
+          ],
+          "model": "deepseek-v4-pro-0813"
+        },
+        {
+          "label": "Claude Sonnet 5",
+          "values": [
+            68.83,
+            77.33,
+            75.24,
+            73.43,
+            74.54,
+            70.65,
+            54.83,
+            75.58,
+            73.03,
+            61.27
+          ],
+          "model": "claude-sonnet-5"
+        }
+      ]
+    },
+    {
+      "key": "deepening",
+      "title": "Effects of deeper requests",
+      "source": "https://arxiv.org/html/2612.41016v1#S6.T4",
+      "locator": "Table 4, continuing requirements and new requirements.",
+      "retrieved": "2026-12-25",
+      "condition": "The authors compare continuing requirements before and after deepening. Relative change uses the earlier mean.",
+      "displayDecimals": 2,
+      "columns": [
+        {
+          "name": "Absolute drop",
+          "definition": "Decline in mean score.",
+          "unit": "points",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Relative drop",
+          "definition": "Decline relative to the earlier mean.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "U",
+          "definition": "Satisfaction of newly applicable requirements, including those that return after a pause.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Kimi K3",
+          "values": [
+            10.4,
+            12.46,
+            84.28
+          ],
+          "model": "kimi-k3"
+        },
+        {
+          "label": "GLM-5.3",
+          "values": [
+            15.94,
+            18.73,
+            80.46
+          ],
+          "model": "glm-5-3"
+        },
+        {
+          "label": "DeepSeek Flash",
+          "values": [
+            13.57,
+            16.67,
+            80.1
+          ],
+          "model": "deepseek-v4-flash-0731"
+        },
+        {
+          "label": "DeepSeek Pro",
+          "values": [
+            18.75,
+            24.16,
+            74.5
+          ],
+          "model": "deepseek-v4-pro-0813"
+        },
+        {
+          "label": "Claude Sonnet 5",
+          "values": [
+            13.44,
+            17.91,
+            77.33
+          ],
+          "model": "claude-sonnet-5"
+        }
+      ]
+    },
+    {
+      "key": "changes",
+      "title": "Continuing and resumed requirements",
+      "source": "https://arxiv.org/html/2612.41016v1#S6.T5",
+      "locator": "Table 5, both panels. Changes use identical criteria and weights.",
+      "retrieved": "2026-12-25",
+      "condition": "Score changes compare each report to its predecessor. Restoration applies to criteria that return after a switch.",
+      "displayDecimals": 2,
+      "columns": [
+        {
+          "name": "Withdrawal",
+          "definition": "Change after withdrawal.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Switching",
+          "definition": "Change after switching.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Restoration regression",
+          "definition": "Previously met criteria missed after resumption.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Kimi K3",
+          "values": [
+            -3.99,
+            -1.11,
+            12.73
+          ],
+          "model": "kimi-k3"
+        },
+        {
+          "label": "GLM-5.3",
+          "values": [
+            -1.52,
+            0.22,
+            14.65
+          ],
+          "model": "glm-5-3"
+        },
+        {
+          "label": "DeepSeek Flash",
+          "values": [
+            -0.32,
+            1.13,
+            15.37
+          ],
+          "model": "deepseek-v4-flash-0731"
+        },
+        {
+          "label": "DeepSeek Pro",
+          "values": [
+            -3.4,
+            -2.44,
+            20.57
+          ],
+          "model": "deepseek-v4-pro-0813"
+        },
+        {
+          "label": "Claude Sonnet 5",
+          "values": [
+            -3.15,
+            0.37,
+            15.89
+          ],
+          "model": "claude-sonnet-5"
+        }
+      ]
+    },
+    {
+      "key": "judges",
+      "title": "Overall score by judge",
+      "source": "https://arxiv.org/html/2612.41016v1#A3.T9",
+      "locator": "Appendix C, Table 9. Each score includes its published rank.",
+      "retrieved": "2026-12-25",
+      "condition": "The authors regraded the same reports with three judges. DeepSeek Pro supplied the primary grades.",
+      "displayDecimals": 2,
+      "columns": [
+        {
+          "name": "DeepSeek Pro",
+          "definition": "Overall score from DeepSeek Pro.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "DeepSeek Pro rank",
+          "definition": "Rank from the same judge.",
+          "unit": "rank",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "GPT-5.6 Luna",
+          "definition": "Overall score from GPT-5.6 Luna.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "GPT-5.6 Luna rank",
+          "definition": "Rank from the same judge.",
+          "unit": "rank",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "DeepSeek Flash",
+          "definition": "Overall score from DeepSeek Flash.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "DeepSeek Flash rank",
+          "definition": "Rank from the same judge.",
+          "unit": "rank",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Kimi K3",
+          "values": [
+            78.46,
+            1,
+            77.11,
+            1,
+            85.2,
+            1
+          ],
+          "model": "kimi-k3"
+        },
+        {
+          "label": "GLM-5.3",
+          "values": [
+            77.28,
+            2,
+            74.74,
+            2,
+            84.55,
+            2
+          ],
+          "model": "glm-5-3"
+        },
+        {
+          "label": "DeepSeek Flash",
+          "values": [
+            75.5,
+            3,
+            73.32,
+            3,
+            81.93,
+            3
+          ],
+          "model": "deepseek-v4-flash-0731"
+        },
+        {
+          "label": "DeepSeek Pro",
+          "values": [
+            72.97,
+            4,
+            70.15,
+            4,
+            78.73,
+            5
+          ],
+          "model": "deepseek-v4-pro-0813"
+        },
+        {
+          "label": "Claude Sonnet 5",
+          "values": [
+            71.01,
+            5,
+            68.81,
+            5,
+            79.05,
+            4
+          ],
+          "model": "claude-sonnet-5"
+        }
+      ]
+    },
+    {
+      "key": "three-runs",
+      "title": "Means across three complete runs",
+      "source": "https://arxiv.org/html/2612.41016v1#A3.T10",
+      "locator": "Table 10, the four models with repeat runs.",
+      "retrieved": "2026-12-25",
+      "condition": "The three runs include the main run. The paper reports no repeat result for Claude Sonnet 5.",
+      "displayDecimals": 2,
+      "columns": [
+        {
+          "name": "Overall",
+          "definition": "Published mean of the four equally weighted scenario scores.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Overall SD",
+          "definition": "Sample standard deviation across three runs.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Q",
+          "definition": "Satisfaction of continuing requirements, including all initial requirements on the first turn.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Q SD",
+          "definition": "Sample standard deviation across three runs.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "U",
+          "definition": "Satisfaction of newly applicable requirements, including those that return after a pause.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "U SD",
+          "definition": "Sample standard deviation across three runs.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "P",
+          "definition": "Compliance with requirements that left scope.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "P SD",
+          "definition": "Sample standard deviation across three runs.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Kimi K3",
+          "values": [
+            77.38,
+            0.94,
+            79.36,
+            1.32,
+            81.65,
+            1.32,
+            70.29,
+            0.21
+          ],
+          "model": "kimi-k3"
+        },
+        {
+          "label": "GLM-5.3",
+          "values": [
+            77.11,
+            0.15,
+            81.44,
+            0.21,
+            83.02,
+            0.49,
+            65.03,
+            1.15
+          ],
+          "model": "glm-5-3"
+        },
+        {
+          "label": "DeepSeek Flash",
+          "values": [
+            75.48,
+            0.75,
+            78.51,
+            1.63,
+            80.26,
+            0.68,
+            66.36,
+            1.06
+          ],
+          "model": "deepseek-v4-flash-0731"
+        },
+        {
+          "label": "DeepSeek Pro",
+          "values": [
+            73.3,
+            0.48,
+            75.63,
+            0.28,
+            75.81,
+            0.57,
+            67.46,
+            0.97
+          ],
+          "model": "deepseek-v4-pro-0813"
+        }
+      ]
+    }
+  ],
   "evomembench": [
     {
       "key": "inep-know-answer-accuracy-and-ranks",
@@ -1566939,6 +1567641,5377 @@
             0.254
           ],
           "setting": "Compared with length only"
+        }
+      ]
+    }
+  ],
+  "retakebench": [
+    {
+      "key": "all-cases",
+      "title": "Camera accuracy and object fidelity",
+      "source": "https://arxiv.org/html/2612.41441v1#S5.T1",
+      "locator": "Table 1. Sections 4.1 and 4.2 define camera accuracy and object fidelity.",
+      "retrieved": "2026-12-25",
+      "condition": "The authors report the published means across 83 cases. The last six columns measure camera accuracy and object fidelity.",
+      "displayDecimals": 3,
+      "columns": [
+        {
+          "name": "CLIP T",
+          "definition": "Alignment with the text.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "CLIP F",
+          "definition": "Consistency across adjacent frames.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "CLIP V",
+          "definition": "Consistency with the source video.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "FID",
+          "definition": "Fréchet Inception Distance to the source videos.",
+          "unit": "distance",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "FVD",
+          "definition": "Fréchet Video Distance to the source videos.",
+          "unit": "distance",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "VBench SC",
+          "definition": "Subject consistency.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench BG",
+          "definition": "Background consistency.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench TF",
+          "definition": "Temporal flicker score.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench MS",
+          "definition": "Motion smoothness.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench AQ",
+          "definition": "Aesthetic quality.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench IQ",
+          "definition": "Image quality.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench OC",
+          "definition": "Overall consistency.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "RotErr",
+          "definition": "Camera rotation error.",
+          "unit": "degrees",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "TransErr",
+          "definition": "Mean camera translation error after applying the scale from first-frame depths.",
+          "unit": "scene units",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "D",
+          "definition": "Fraction of frames with a detected subject.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "R",
+          "definition": "Fraction of all frames where SAM detects the subject and Qwen3-VL-32B recognizes it as intact.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "cMaskIoU",
+          "definition": "Mask overlap on recognizable frames.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "R × cMaskIoU",
+          "definition": "Mask overlap across all frames, with zero credit for unrecognized subjects.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "ReDirector",
+          "values": [
+            0.327,
+            0.969,
+            0.865,
+            59.83,
+            810.0,
+            0.863,
+            0.905,
+            0.946,
+            0.978,
+            0.489,
+            0.572,
+            0.275,
+            12.09,
+            0.542,
+            0.933,
+            0.89,
+            0.23,
+            0.215
+          ]
+        },
+        {
+          "label": "TrajectoryCrafter",
+          "values": [
+            0.324,
+            0.958,
+            0.832,
+            83.56,
+            1082.4,
+            0.836,
+            0.895,
+            0.932,
+            0.971,
+            0.472,
+            0.631,
+            0.271,
+            5.26,
+            0.194,
+            1.0,
+            0.53,
+            0.495,
+            0.253
+          ]
+        },
+        {
+          "label": "ReCamMaster",
+          "values": [
+            0.327,
+            0.965,
+            0.888,
+            50.31,
+            671.6,
+            0.882,
+            0.903,
+            0.953,
+            0.98,
+            0.511,
+            0.604,
+            0.278,
+            16.96,
+            0.466,
+            0.994,
+            0.928,
+            0.292,
+            0.269
+          ]
+        },
+        {
+          "label": "Gen3C",
+          "values": [
+            0.321,
+            0.954,
+            0.849,
+            77.51,
+            1047.3,
+            0.839,
+            0.902,
+            0.942,
+            0.98,
+            0.48,
+            0.543,
+            0.272,
+            5.22,
+            0.201,
+            1.0,
+            0.596,
+            0.486,
+            0.289
+          ]
+        },
+        {
+          "label": "WorldForge",
+          "values": [
+            0.326,
+            0.965,
+            0.882,
+            52.25,
+            612.7,
+            0.88,
+            0.916,
+            0.961,
+            0.982,
+            0.489,
+            0.612,
+            0.278,
+            25.9,
+            0.592,
+            1.0,
+            0.879,
+            0.428,
+            0.374
+          ]
+        },
+        {
+          "label": "Manifold4D",
+          "values": [
+            0.33,
+            0.972,
+            0.897,
+            50.09,
+            784.0,
+            0.879,
+            0.924,
+            0.941,
+            0.978,
+            0.502,
+            0.621,
+            0.278,
+            3.49,
+            0.125,
+            1.0,
+            0.964,
+            0.474,
+            0.459
+          ]
+        },
+        {
+          "label": "NeoVerse",
+          "values": [
+            0.326,
+            0.971,
+            0.87,
+            60.17,
+            1039.2,
+            0.868,
+            0.902,
+            0.936,
+            0.98,
+            0.521,
+            0.629,
+            0.275,
+            4.61,
+            0.158,
+            1.0,
+            0.964,
+            0.48,
+            0.462
+          ]
+        }
+      ]
+    },
+    {
+      "key": "subjects",
+      "title": "Results by subject",
+      "source": "https://arxiv.org/html/2612.41441v1#A8.T1",
+      "locator": "Table S1, seven methods. The final correlation row describes the ranking.",
+      "retrieved": "2026-12-25",
+      "condition": "The three groups cover 39 human, 25 robot and 17 animal cases. Two other cases appear only in the full benchmark.",
+      "displayDecimals": 3,
+      "columns": [
+        {
+          "name": "Human RotErr",
+          "definition": "Camera rotation error.",
+          "unit": "degrees",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Human TransErr",
+          "definition": "Camera translation error.",
+          "unit": "scene units",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Human R × cMaskIoU",
+          "definition": "Mask overlap across all frames, with zero credit for unrecognized subjects.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Robot RotErr",
+          "definition": "Camera rotation error.",
+          "unit": "degrees",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Robot TransErr",
+          "definition": "Camera translation error.",
+          "unit": "scene units",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Robot R × cMaskIoU",
+          "definition": "Mask overlap across all frames, with zero credit for unrecognized subjects.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Animal RotErr",
+          "definition": "Camera rotation error.",
+          "unit": "degrees",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Animal TransErr",
+          "definition": "Camera translation error.",
+          "unit": "scene units",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Animal R × cMaskIoU",
+          "definition": "Mask overlap across all frames, with zero credit for unrecognized subjects.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "ReDirector",
+          "values": [
+            13.43,
+            0.684,
+            0.148,
+            8.09,
+            0.376,
+            0.235,
+            15.03,
+            0.406,
+            0.355
+          ]
+        },
+        {
+          "label": "TrajectoryCrafter",
+          "values": [
+            5.26,
+            0.187,
+            0.27,
+            4.46,
+            0.192,
+            0.201,
+            6.76,
+            0.217,
+            0.258
+          ]
+        },
+        {
+          "label": "ReCamMaster",
+          "values": [
+            20.75,
+            0.556,
+            0.275,
+            12.77,
+            0.361,
+            0.244,
+            15.15,
+            0.378,
+            0.301
+          ]
+        },
+        {
+          "label": "Gen3C",
+          "values": [
+            5.01,
+            0.19,
+            0.278,
+            3.83,
+            0.196,
+            0.243,
+            7.9,
+            0.242,
+            0.342
+          ]
+        },
+        {
+          "label": "WorldForge",
+          "values": [
+            18.92,
+            0.472,
+            0.375,
+            21.91,
+            0.582,
+            0.349,
+            48.65,
+            0.887,
+            0.391
+          ]
+        },
+        {
+          "label": "Manifold4D",
+          "values": [
+            3.47,
+            0.127,
+            0.444,
+            2.52,
+            0.105,
+            0.467,
+            5.09,
+            0.141,
+            0.452
+          ]
+        },
+        {
+          "label": "NeoVerse",
+          "values": [
+            4.76,
+            0.17,
+            0.442,
+            3.14,
+            0.143,
+            0.44,
+            6.71,
+            0.157,
+            0.527
+          ]
+        }
+      ]
+    },
+    {
+      "key": "figure-6",
+      "title": "Cow example",
+      "source": "https://arxiv.org/html/2612.41441v1#S4.F6",
+      "locator": "Figure 6, per-case comparison for all seven models.",
+      "retrieved": "2026-12-25",
+      "condition": "Individual example from the benchmark. The paper omits the two distribution metrics at case level.",
+      "displayDecimals": 3,
+      "columns": [
+        {
+          "name": "CLIP T",
+          "definition": "Alignment with the text.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "CLIP F",
+          "definition": "Consistency across adjacent frames.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "CLIP V",
+          "definition": "Consistency with the source video.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench SC",
+          "definition": "Subject consistency.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench BG",
+          "definition": "Background consistency.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench TF",
+          "definition": "Temporal flicker score.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench MS",
+          "definition": "Motion smoothness.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench AQ",
+          "definition": "Aesthetic quality.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench IQ",
+          "definition": "Image quality.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench OC",
+          "definition": "Overall consistency.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "RotErr",
+          "definition": "Camera rotation error.",
+          "unit": "degrees",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "TransErr",
+          "definition": "Mean camera translation error after applying the scale from first-frame depths.",
+          "unit": "scene units",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "D",
+          "definition": "Fraction of frames with a detected subject.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "R",
+          "definition": "Fraction of all frames where SAM detects the subject and Qwen3-VL-32B recognizes it as intact.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "cMaskIoU",
+          "definition": "Mask overlap on recognizable frames.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "R × cMaskIoU",
+          "definition": "Mask overlap across all frames, with zero credit for unrecognized subjects.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "WorldForge",
+          "values": [
+            0.292,
+            0.97,
+            0.867,
+            0.926,
+            0.93,
+            0.955,
+            0.981,
+            0.436,
+            0.699,
+            0.289,
+            54.79,
+            0.618,
+            1.0,
+            1.0,
+            0.458,
+            0.458
+          ]
+        },
+        {
+          "label": "ReCamMaster",
+          "values": [
+            0.297,
+            0.953,
+            0.906,
+            0.93,
+            0.918,
+            0.931,
+            0.961,
+            0.425,
+            0.708,
+            0.291,
+            19.37,
+            0.178,
+            1.0,
+            1.0,
+            0.31,
+            0.31
+          ]
+        },
+        {
+          "label": "ReDirector",
+          "values": [
+            0.309,
+            0.985,
+            0.946,
+            0.955,
+            0.96,
+            0.939,
+            0.963,
+            0.452,
+            0.737,
+            0.297,
+            11.92,
+            0.186,
+            1.0,
+            1.0,
+            0.414,
+            0.414
+          ]
+        },
+        {
+          "label": "Gen3C",
+          "values": [
+            0.289,
+            0.949,
+            0.771,
+            0.824,
+            0.923,
+            0.926,
+            0.957,
+            0.43,
+            0.531,
+            0.283,
+            12.52,
+            0.136,
+            1.0,
+            0.711,
+            0.674,
+            0.479
+          ]
+        },
+        {
+          "label": "TrajectoryCrafter",
+          "values": [
+            0.296,
+            0.955,
+            0.78,
+            0.849,
+            0.865,
+            0.897,
+            0.935,
+            0.384,
+            0.693,
+            0.266,
+            11.39,
+            0.137,
+            1.0,
+            0.8,
+            0.642,
+            0.513
+          ]
+        },
+        {
+          "label": "NeoVerse",
+          "values": [
+            0.294,
+            0.97,
+            0.818,
+            0.873,
+            0.902,
+            0.924,
+            0.96,
+            0.437,
+            0.666,
+            0.275,
+            9.9,
+            0.112,
+            1.0,
+            0.956,
+            0.697,
+            0.666
+          ]
+        },
+        {
+          "label": "Manifold4D",
+          "values": [
+            0.302,
+            0.961,
+            0.879,
+            0.896,
+            0.91,
+            0.909,
+            0.938,
+            0.41,
+            0.733,
+            0.287,
+            3.67,
+            0.054,
+            1.0,
+            1.0,
+            0.564,
+            0.564
+          ]
+        }
+      ]
+    },
+    {
+      "key": "figure-s6",
+      "title": "Dancer 1 example",
+      "source": "https://arxiv.org/html/2612.41441v1#A12.F6",
+      "locator": "Figure S6, per-case comparison for all seven models.",
+      "retrieved": "2026-12-25",
+      "condition": "Individual example from the benchmark. The paper omits the two distribution metrics at case level.",
+      "displayDecimals": 3,
+      "columns": [
+        {
+          "name": "CLIP T",
+          "definition": "Alignment with the text.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "CLIP F",
+          "definition": "Consistency across adjacent frames.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "CLIP V",
+          "definition": "Consistency with the source video.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench SC",
+          "definition": "Subject consistency.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench BG",
+          "definition": "Background consistency.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench TF",
+          "definition": "Temporal flicker score.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench MS",
+          "definition": "Motion smoothness.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench AQ",
+          "definition": "Aesthetic quality.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench IQ",
+          "definition": "Image quality.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench OC",
+          "definition": "Overall consistency.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "RotErr",
+          "definition": "Camera rotation error.",
+          "unit": "degrees",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "TransErr",
+          "definition": "Mean camera translation error after applying the scale from first-frame depths.",
+          "unit": "scene units",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "D",
+          "definition": "Fraction of frames with a detected subject.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "R",
+          "definition": "Fraction of all frames where SAM detects the subject and Qwen3-VL-32B recognizes it as intact.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "cMaskIoU",
+          "definition": "Mask overlap on recognizable frames.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "R × cMaskIoU",
+          "definition": "Mask overlap across all frames, with zero credit for unrecognized subjects.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "ReDirector",
+          "values": [
+            0.334,
+            0.975,
+            0.879,
+            0.922,
+            0.925,
+            0.968,
+            0.991,
+            0.444,
+            0.521,
+            0.261,
+            10.84,
+            0.622,
+            1.0,
+            1.0,
+            0.058,
+            0.058
+          ]
+        },
+        {
+          "label": "ReCamMaster",
+          "values": [
+            0.334,
+            0.969,
+            0.898,
+            0.908,
+            0.926,
+            0.971,
+            0.989,
+            0.497,
+            0.583,
+            0.257,
+            13.36,
+            0.352,
+            1.0,
+            1.0,
+            0.29,
+            0.29
+          ]
+        },
+        {
+          "label": "WorldForge",
+          "values": [
+            0.328,
+            0.966,
+            0.818,
+            0.835,
+            0.904,
+            0.975,
+            0.99,
+            0.447,
+            0.563,
+            0.272,
+            15.3,
+            0.355,
+            1.0,
+            0.956,
+            0.394,
+            0.377
+          ]
+        },
+        {
+          "label": "TrajectoryCrafter",
+          "values": [
+            0.314,
+            0.958,
+            0.835,
+            0.863,
+            0.895,
+            0.966,
+            0.986,
+            0.444,
+            0.608,
+            0.249,
+            5.13,
+            0.238,
+            1.0,
+            0.533,
+            0.575,
+            0.307
+          ]
+        },
+        {
+          "label": "NeoVerse",
+          "values": [
+            0.324,
+            0.977,
+            0.886,
+            0.882,
+            0.9,
+            0.968,
+            0.991,
+            0.467,
+            0.644,
+            0.254,
+            4.71,
+            0.268,
+            1.0,
+            1.0,
+            0.572,
+            0.572
+          ]
+        },
+        {
+          "label": "Gen3C",
+          "values": [
+            0.307,
+            0.957,
+            0.847,
+            0.879,
+            0.916,
+            0.969,
+            0.99,
+            0.464,
+            0.58,
+            0.257,
+            2.18,
+            0.101,
+            1.0,
+            0.556,
+            0.545,
+            0.303
+          ]
+        },
+        {
+          "label": "Manifold4D",
+          "values": [
+            0.324,
+            0.974,
+            0.908,
+            0.904,
+            0.926,
+            0.968,
+            0.989,
+            0.445,
+            0.555,
+            0.25,
+            3.21,
+            0.17,
+            1.0,
+            0.867,
+            0.538,
+            0.466
+          ]
+        }
+      ]
+    },
+    {
+      "key": "figure-s7",
+      "title": "Wolf example",
+      "source": "https://arxiv.org/html/2612.41441v1#A12.F7",
+      "locator": "Figure S7, per-case comparison for all seven models.",
+      "retrieved": "2026-12-25",
+      "condition": "Individual example from the benchmark. The paper omits the two distribution metrics at case level.",
+      "displayDecimals": 3,
+      "columns": [
+        {
+          "name": "CLIP T",
+          "definition": "Alignment with the text.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "CLIP F",
+          "definition": "Consistency across adjacent frames.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "CLIP V",
+          "definition": "Consistency with the source video.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench SC",
+          "definition": "Subject consistency.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench BG",
+          "definition": "Background consistency.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench TF",
+          "definition": "Temporal flicker score.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench MS",
+          "definition": "Motion smoothness.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench AQ",
+          "definition": "Aesthetic quality.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench IQ",
+          "definition": "Image quality.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench OC",
+          "definition": "Overall consistency.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "RotErr",
+          "definition": "Camera rotation error.",
+          "unit": "degrees",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "TransErr",
+          "definition": "Mean camera translation error after applying the scale from first-frame depths.",
+          "unit": "scene units",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "D",
+          "definition": "Fraction of frames with a detected subject.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "R",
+          "definition": "Fraction of all frames where SAM detects the subject and Qwen3-VL-32B recognizes it as intact.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "cMaskIoU",
+          "definition": "Mask overlap on recognizable frames.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "R × cMaskIoU",
+          "definition": "Mask overlap across all frames, with zero credit for unrecognized subjects.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "ReCamMaster",
+          "values": [
+            0.314,
+            0.96,
+            0.933,
+            0.916,
+            0.946,
+            0.947,
+            0.972,
+            0.569,
+            0.701,
+            0.309,
+            22.7,
+            0.633,
+            1.0,
+            1.0,
+            0.102,
+            0.102
+          ]
+        },
+        {
+          "label": "WorldForge",
+          "values": [
+            0.31,
+            0.97,
+            0.887,
+            0.862,
+            0.945,
+            0.969,
+            0.984,
+            0.57,
+            0.674,
+            0.311,
+            27.6,
+            0.603,
+            1.0,
+            1.0,
+            0.308,
+            0.308
+          ]
+        },
+        {
+          "label": "ReDirector",
+          "values": [
+            0.326,
+            0.979,
+            0.941,
+            0.909,
+            0.956,
+            0.95,
+            0.977,
+            0.556,
+            0.643,
+            0.316,
+            7.88,
+            0.16,
+            1.0,
+            1.0,
+            0.155,
+            0.155
+          ]
+        },
+        {
+          "label": "Gen3C",
+          "values": [
+            0.288,
+            0.951,
+            0.864,
+            0.708,
+            0.919,
+            0.948,
+            0.982,
+            0.546,
+            0.66,
+            0.293,
+            1.9,
+            0.307,
+            1.0,
+            0.622,
+            0.49,
+            0.305
+          ]
+        },
+        {
+          "label": "TrajectoryCrafter",
+          "values": [
+            0.284,
+            0.948,
+            0.802,
+            0.733,
+            0.903,
+            0.933,
+            0.964,
+            0.44,
+            0.741,
+            0.265,
+            1.71,
+            0.08,
+            1.0,
+            0.2,
+            0.534,
+            0.107
+          ]
+        },
+        {
+          "label": "Manifold4D",
+          "values": [
+            0.32,
+            0.966,
+            0.895,
+            0.806,
+            0.947,
+            0.936,
+            0.975,
+            0.595,
+            0.716,
+            0.316,
+            2.02,
+            0.047,
+            1.0,
+            0.978,
+            0.244,
+            0.239
+          ]
+        },
+        {
+          "label": "NeoVerse",
+          "values": [
+            0.277,
+            0.968,
+            0.819,
+            0.789,
+            0.9,
+            0.934,
+            0.979,
+            0.583,
+            0.695,
+            0.307,
+            2.02,
+            0.147,
+            1.0,
+            1.0,
+            0.429,
+            0.429
+          ]
+        }
+      ]
+    },
+    {
+      "key": "figure-s8",
+      "title": "Elephant example",
+      "source": "https://arxiv.org/html/2612.41441v1#A12.F8",
+      "locator": "Figure S8, per-case comparison for all seven models.",
+      "retrieved": "2026-12-25",
+      "condition": "Individual example from the benchmark. The paper omits the two distribution metrics at case level.",
+      "displayDecimals": 3,
+      "columns": [
+        {
+          "name": "CLIP T",
+          "definition": "Alignment with the text.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "CLIP F",
+          "definition": "Consistency across adjacent frames.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "CLIP V",
+          "definition": "Consistency with the source video.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench SC",
+          "definition": "Subject consistency.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench BG",
+          "definition": "Background consistency.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench TF",
+          "definition": "Temporal flicker score.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench MS",
+          "definition": "Motion smoothness.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench AQ",
+          "definition": "Aesthetic quality.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench IQ",
+          "definition": "Image quality.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench OC",
+          "definition": "Overall consistency.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "RotErr",
+          "definition": "Camera rotation error.",
+          "unit": "degrees",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "TransErr",
+          "definition": "Mean camera translation error after applying the scale from first-frame depths.",
+          "unit": "scene units",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "D",
+          "definition": "Fraction of frames with a detected subject.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "R",
+          "definition": "Fraction of all frames where SAM detects the subject and Qwen3-VL-32B recognizes it as intact.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "cMaskIoU",
+          "definition": "Mask overlap on recognizable frames.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "R × cMaskIoU",
+          "definition": "Mask overlap across all frames, with zero credit for unrecognized subjects.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "WorldForge",
+          "values": [
+            0.288,
+            0.974,
+            0.922,
+            0.934,
+            0.96,
+            0.958,
+            0.985,
+            0.512,
+            0.648,
+            0.237,
+            66.32,
+            0.804,
+            1.0,
+            0.978,
+            0.452,
+            0.442
+          ]
+        },
+        {
+          "label": "TrajectoryCrafter",
+          "values": [
+            0.298,
+            0.966,
+            0.874,
+            0.826,
+            0.918,
+            0.916,
+            0.968,
+            0.43,
+            0.641,
+            0.246,
+            14.86,
+            0.235,
+            1.0,
+            0.244,
+            0.711,
+            0.174
+          ]
+        },
+        {
+          "label": "ReCamMaster",
+          "values": [
+            0.313,
+            0.973,
+            0.912,
+            0.868,
+            0.884,
+            0.965,
+            0.983,
+            0.48,
+            0.529,
+            0.235,
+            12.96,
+            0.373,
+            1.0,
+            0.978,
+            0.481,
+            0.471
+          ]
+        },
+        {
+          "label": "Gen3C",
+          "values": [
+            0.277,
+            0.958,
+            0.877,
+            0.819,
+            0.924,
+            0.951,
+            0.98,
+            0.466,
+            0.569,
+            0.232,
+            8.58,
+            0.335,
+            1.0,
+            0.422,
+            0.669,
+            0.282
+          ]
+        },
+        {
+          "label": "ReDirector",
+          "values": [
+            0.304,
+            0.981,
+            0.926,
+            0.893,
+            0.937,
+            0.957,
+            0.977,
+            0.469,
+            0.649,
+            0.231,
+            22.46,
+            0.468,
+            1.0,
+            0.933,
+            0.555,
+            0.518
+          ]
+        },
+        {
+          "label": "Manifold4D",
+          "values": [
+            0.302,
+            0.976,
+            0.919,
+            0.892,
+            0.945,
+            0.945,
+            0.979,
+            0.492,
+            0.627,
+            0.242,
+            5.81,
+            0.122,
+            1.0,
+            1.0,
+            0.505,
+            0.505
+          ]
+        },
+        {
+          "label": "NeoVerse",
+          "values": [
+            0.282,
+            0.965,
+            0.837,
+            0.83,
+            0.893,
+            0.934,
+            0.966,
+            0.477,
+            0.601,
+            0.233,
+            1.77,
+            0.075,
+            1.0,
+            0.822,
+            0.581,
+            0.478
+          ]
+        }
+      ]
+    },
+    {
+      "key": "figure-s9",
+      "title": "Robot 1 example",
+      "source": "https://arxiv.org/html/2612.41441v1#A12.F9",
+      "locator": "Figure S9, per-case comparison for all seven models.",
+      "retrieved": "2026-12-25",
+      "condition": "Individual example from the benchmark. The paper omits the two distribution metrics at case level.",
+      "displayDecimals": 3,
+      "columns": [
+        {
+          "name": "CLIP T",
+          "definition": "Alignment with the text.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "CLIP F",
+          "definition": "Consistency across adjacent frames.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "CLIP V",
+          "definition": "Consistency with the source video.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench SC",
+          "definition": "Subject consistency.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench BG",
+          "definition": "Background consistency.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench TF",
+          "definition": "Temporal flicker score.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench MS",
+          "definition": "Motion smoothness.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench AQ",
+          "definition": "Aesthetic quality.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench IQ",
+          "definition": "Image quality.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench OC",
+          "definition": "Overall consistency.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "RotErr",
+          "definition": "Camera rotation error.",
+          "unit": "degrees",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "TransErr",
+          "definition": "Mean camera translation error after applying the scale from first-frame depths.",
+          "unit": "scene units",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "D",
+          "definition": "Fraction of frames with a detected subject.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "R",
+          "definition": "Fraction of all frames where SAM detects the subject and Qwen3-VL-32B recognizes it as intact.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "cMaskIoU",
+          "definition": "Mask overlap on recognizable frames.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "R × cMaskIoU",
+          "definition": "Mask overlap across all frames, with zero credit for unrecognized subjects.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "WorldForge",
+          "values": [
+            0.326,
+            0.944,
+            0.83,
+            0.911,
+            0.898,
+            0.936,
+            0.981,
+            0.52,
+            0.469,
+            0.343,
+            2.38,
+            0.529,
+            1.0,
+            0.378,
+            0.535,
+            0.202
+          ]
+        },
+        {
+          "label": "ReCamMaster",
+          "values": [
+            0.374,
+            0.965,
+            0.896,
+            0.898,
+            0.877,
+            0.925,
+            0.974,
+            0.635,
+            0.53,
+            0.338,
+            12.61,
+            0.229,
+            1.0,
+            1.0,
+            0.258,
+            0.258
+          ]
+        },
+        {
+          "label": "ReDirector",
+          "values": [
+            0.362,
+            0.947,
+            0.841,
+            0.846,
+            0.884,
+            0.893,
+            0.962,
+            0.625,
+            0.546,
+            0.337,
+            4.33,
+            0.23,
+            1.0,
+            1.0,
+            0.275,
+            0.275
+          ]
+        },
+        {
+          "label": "Gen3C",
+          "values": [
+            0.366,
+            0.932,
+            0.83,
+            0.859,
+            0.878,
+            0.91,
+            0.973,
+            0.536,
+            0.484,
+            0.328,
+            2.91,
+            0.056,
+            1.0,
+            0.467,
+            0.449,
+            0.209
+          ]
+        },
+        {
+          "label": "TrajectoryCrafter",
+          "values": [
+            0.366,
+            0.948,
+            0.82,
+            0.813,
+            0.893,
+            0.893,
+            0.959,
+            0.554,
+            0.574,
+            0.322,
+            0.48,
+            0.034,
+            1.0,
+            0.467,
+            0.413,
+            0.193
+          ]
+        },
+        {
+          "label": "NeoVerse",
+          "values": [
+            0.369,
+            0.952,
+            0.869,
+            0.871,
+            0.866,
+            0.909,
+            0.979,
+            0.636,
+            0.624,
+            0.336,
+            0.67,
+            0.052,
+            1.0,
+            1.0,
+            0.44,
+            0.44
+          ]
+        },
+        {
+          "label": "Manifold4D",
+          "values": [
+            0.379,
+            0.95,
+            0.869,
+            0.862,
+            0.913,
+            0.904,
+            0.97,
+            0.622,
+            0.596,
+            0.336,
+            1.99,
+            0.035,
+            1.0,
+            1.0,
+            0.513,
+            0.513
+          ]
+        }
+      ]
+    },
+    {
+      "key": "figure-s10",
+      "title": "Dancer 2 example",
+      "source": "https://arxiv.org/html/2612.41441v1#A12.F10",
+      "locator": "Figure S10, per-case comparison for all seven models.",
+      "retrieved": "2026-12-25",
+      "condition": "Individual example from the benchmark. The paper omits the two distribution metrics at case level.",
+      "displayDecimals": 3,
+      "columns": [
+        {
+          "name": "CLIP T",
+          "definition": "Alignment with the text.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "CLIP F",
+          "definition": "Consistency across adjacent frames.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "CLIP V",
+          "definition": "Consistency with the source video.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench SC",
+          "definition": "Subject consistency.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench BG",
+          "definition": "Background consistency.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench TF",
+          "definition": "Temporal flicker score.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench MS",
+          "definition": "Motion smoothness.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench AQ",
+          "definition": "Aesthetic quality.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench IQ",
+          "definition": "Image quality.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench OC",
+          "definition": "Overall consistency.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "RotErr",
+          "definition": "Camera rotation error.",
+          "unit": "degrees",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "TransErr",
+          "definition": "Mean camera translation error after applying the scale from first-frame depths.",
+          "unit": "scene units",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "D",
+          "definition": "Fraction of frames with a detected subject.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "R",
+          "definition": "Fraction of all frames where SAM detects the subject and Qwen3-VL-32B recognizes it as intact.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "cMaskIoU",
+          "definition": "Mask overlap on recognizable frames.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "R × cMaskIoU",
+          "definition": "Mask overlap across all frames, with zero credit for unrecognized subjects.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "ReDirector",
+          "values": [
+            0.264,
+            0.945,
+            0.627,
+            0.816,
+            0.796,
+            0.956,
+            0.985,
+            0.336,
+            0.506,
+            0.159,
+            32.21,
+            1.23,
+            0.333,
+            0.267,
+            0.103,
+            0.028
+          ]
+        },
+        {
+          "label": "ReCamMaster",
+          "values": [
+            0.369,
+            0.953,
+            0.841,
+            0.928,
+            0.863,
+            0.96,
+            0.986,
+            0.474,
+            0.643,
+            0.31,
+            21.26,
+            0.417,
+            1.0,
+            1.0,
+            0.118,
+            0.118
+          ]
+        },
+        {
+          "label": "TrajectoryCrafter",
+          "values": [
+            0.349,
+            0.915,
+            0.709,
+            0.845,
+            0.842,
+            0.937,
+            0.975,
+            0.449,
+            0.651,
+            0.245,
+            8.18,
+            0.118,
+            1.0,
+            0.667,
+            0.47,
+            0.313
+          ]
+        },
+        {
+          "label": "WorldForge",
+          "values": [
+            0.373,
+            0.946,
+            0.782,
+            0.895,
+            0.862,
+            0.964,
+            0.987,
+            0.402,
+            0.719,
+            0.296,
+            3.34,
+            0.106,
+            1.0,
+            1.0,
+            0.568,
+            0.568
+          ]
+        },
+        {
+          "label": "Gen3C",
+          "values": [
+            0.35,
+            0.936,
+            0.77,
+            0.87,
+            0.857,
+            0.94,
+            0.982,
+            0.454,
+            0.561,
+            0.325,
+            1.09,
+            0.068,
+            1.0,
+            1.0,
+            0.524,
+            0.524
+          ]
+        },
+        {
+          "label": "NeoVerse",
+          "values": [
+            0.354,
+            0.947,
+            0.795,
+            0.897,
+            0.887,
+            0.937,
+            0.987,
+            0.477,
+            0.67,
+            0.298,
+            1.44,
+            0.036,
+            1.0,
+            1.0,
+            0.547,
+            0.547
+          ]
+        },
+        {
+          "label": "Manifold4D",
+          "values": [
+            0.367,
+            0.949,
+            0.812,
+            0.882,
+            0.893,
+            0.947,
+            0.981,
+            0.421,
+            0.658,
+            0.314,
+            1.01,
+            0.084,
+            1.0,
+            1.0,
+            0.622,
+            0.622
+          ]
+        }
+      ]
+    },
+    {
+      "key": "figure-s11",
+      "title": "Robot 2 example",
+      "source": "https://arxiv.org/html/2612.41441v1#A12.F11",
+      "locator": "Figure S11, per-case comparison for all seven models.",
+      "retrieved": "2026-12-25",
+      "condition": "Individual example from the benchmark. The paper omits the two distribution metrics at case level.",
+      "displayDecimals": 3,
+      "columns": [
+        {
+          "name": "CLIP T",
+          "definition": "Alignment with the text.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "CLIP F",
+          "definition": "Consistency across adjacent frames.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "CLIP V",
+          "definition": "Consistency with the source video.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench SC",
+          "definition": "Subject consistency.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench BG",
+          "definition": "Background consistency.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench TF",
+          "definition": "Temporal flicker score.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench MS",
+          "definition": "Motion smoothness.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench AQ",
+          "definition": "Aesthetic quality.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench IQ",
+          "definition": "Image quality.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench OC",
+          "definition": "Overall consistency.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "RotErr",
+          "definition": "Camera rotation error.",
+          "unit": "degrees",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "TransErr",
+          "definition": "Mean camera translation error after applying the scale from first-frame depths.",
+          "unit": "scene units",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "D",
+          "definition": "Fraction of frames with a detected subject.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "R",
+          "definition": "Fraction of all frames where SAM detects the subject and Qwen3-VL-32B recognizes it as intact.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "cMaskIoU",
+          "definition": "Mask overlap on recognizable frames.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "R × cMaskIoU",
+          "definition": "Mask overlap across all frames, with zero credit for unrecognized subjects.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "ReCamMaster",
+          "values": [
+            0.282,
+            0.949,
+            0.802,
+            0.862,
+            0.894,
+            0.96,
+            0.984,
+            0.434,
+            0.714,
+            0.252,
+            3.44,
+            0.253,
+            1.0,
+            1.0,
+            0.246,
+            0.246
+          ]
+        },
+        {
+          "label": "ReDirector",
+          "values": [
+            0.264,
+            0.951,
+            0.738,
+            0.868,
+            0.858,
+            0.95,
+            0.979,
+            0.4,
+            0.705,
+            0.211,
+            2.25,
+            0.179,
+            1.0,
+            0.933,
+            0.342,
+            0.319
+          ]
+        },
+        {
+          "label": "TrajectoryCrafter",
+          "values": [
+            0.304,
+            0.926,
+            0.788,
+            0.829,
+            0.852,
+            0.953,
+            0.979,
+            0.401,
+            0.701,
+            0.262,
+            0.95,
+            0.056,
+            1.0,
+            0.267,
+            0.635,
+            0.169
+          ]
+        },
+        {
+          "label": "WorldForge",
+          "values": [
+            0.295,
+            0.928,
+            0.807,
+            0.858,
+            0.915,
+            0.949,
+            0.98,
+            0.433,
+            0.686,
+            0.273,
+            3.02,
+            0.094,
+            1.0,
+            1.0,
+            0.591,
+            0.591
+          ]
+        },
+        {
+          "label": "Gen3C",
+          "values": [
+            0.295,
+            0.923,
+            0.805,
+            0.845,
+            0.894,
+            0.952,
+            0.986,
+            0.416,
+            0.663,
+            0.283,
+            1.07,
+            0.04,
+            1.0,
+            0.356,
+            0.696,
+            0.247
+          ]
+        },
+        {
+          "label": "NeoVerse",
+          "values": [
+            0.308,
+            0.948,
+            0.819,
+            0.871,
+            0.839,
+            0.945,
+            0.983,
+            0.41,
+            0.712,
+            0.246,
+            0.93,
+            0.04,
+            1.0,
+            1.0,
+            0.651,
+            0.651
+          ]
+        },
+        {
+          "label": "Manifold4D",
+          "values": [
+            0.293,
+            0.937,
+            0.824,
+            0.871,
+            0.863,
+            0.946,
+            0.98,
+            0.43,
+            0.721,
+            0.255,
+            0.39,
+            0.008,
+            1.0,
+            0.978,
+            0.683,
+            0.668
+          ]
+        }
+      ]
+    },
+    {
+      "key": "site-dancer-3",
+      "title": "Dancer 3 example",
+      "source": "https://retakebench.cvmlgroup.web.illinois.edu/#comparison",
+      "locator": "Comparison section, Dancer 3 tab, seven methods.",
+      "condition": "Yaw −110°, pitch −20°, radius scale 1.1. The authors scored a single case. The website reports scaled and raw camera translation errors.",
+      "retrieved": "2026-12-26",
+      "columns": [
+        {
+          "name": "CLIP T",
+          "definition": "Alignment with the text.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "CLIP F",
+          "definition": "Consistency across adjacent frames.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "CLIP V",
+          "definition": "Consistency with the source video.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench SC",
+          "definition": "Subject consistency.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench BG",
+          "definition": "Background consistency.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench TF",
+          "definition": "Temporal flicker score.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench MS",
+          "definition": "Motion smoothness.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench AQ",
+          "definition": "Aesthetic quality.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench IQ",
+          "definition": "Image quality.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench OC",
+          "definition": "Overall consistency.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "RotErr",
+          "definition": "Camera rotation error.",
+          "unit": "degrees",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "TransErr",
+          "definition": "Mean camera translation error after applying the scale from first-frame depths.",
+          "unit": "scene units",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "TransErr raw",
+          "definition": "Mean translation error before applying the first-frame depth scale factor.",
+          "unit": "scene units",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "D",
+          "definition": "Fraction of frames with a detected subject.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "R",
+          "definition": "Fraction of all frames where SAM detects the subject and Qwen3-VL-32B recognizes it as intact.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "cMaskIoU",
+          "definition": "Mask overlap on recognizable frames.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "R × cMaskIoU",
+          "definition": "Mask overlap across all frames, with zero credit for unrecognized subjects.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "ReDirector",
+          "values": [
+            0.301,
+            0.956,
+            0.834,
+            0.861,
+            0.878,
+            0.914,
+            0.967,
+            0.451,
+            0.429,
+            0.299,
+            22.83,
+            0.665,
+            0.641,
+            1.0,
+            0.956,
+            0.176,
+            0.168
+          ]
+        },
+        {
+          "label": "ReCamMaster",
+          "values": [
+            0.278,
+            0.952,
+            0.834,
+            0.882,
+            0.871,
+            0.932,
+            0.974,
+            0.461,
+            0.597,
+            0.266,
+            17.13,
+            0.323,
+            0.398,
+            1.0,
+            0.689,
+            0.346,
+            0.238
+          ]
+        },
+        {
+          "label": "Gen3C",
+          "values": [
+            0.319,
+            0.945,
+            0.798,
+            0.774,
+            0.852,
+            0.921,
+            0.972,
+            0.425,
+            0.445,
+            0.262,
+            5.2,
+            0.158,
+            0.743,
+            1.0,
+            0.244,
+            0.571,
+            0.14
+          ]
+        },
+        {
+          "label": "Manifold4D",
+          "values": [
+            0.288,
+            0.964,
+            0.843,
+            0.856,
+            0.899,
+            0.908,
+            0.972,
+            0.438,
+            0.439,
+            0.29,
+            7.43,
+            0.174,
+            0.739,
+            1.0,
+            0.667,
+            0.363,
+            0.242
+          ]
+        },
+        {
+          "label": "TrajectoryCrafter",
+          "values": [
+            0.311,
+            0.949,
+            0.812,
+            0.813,
+            0.86,
+            0.91,
+            0.972,
+            0.435,
+            0.506,
+            0.265,
+            5.37,
+            0.136,
+            0.623,
+            1.0,
+            0.444,
+            0.369,
+            0.164
+          ]
+        },
+        {
+          "label": "WorldForge",
+          "values": [
+            0.328,
+            0.962,
+            0.855,
+            0.871,
+            0.885,
+            0.952,
+            0.984,
+            0.435,
+            0.614,
+            0.3,
+            13.2,
+            0.162,
+            0.593,
+            1.0,
+            0.933,
+            0.319,
+            0.297
+          ]
+        },
+        {
+          "label": "NeoVerse",
+          "values": [
+            0.3,
+            0.957,
+            0.812,
+            0.843,
+            0.867,
+            0.923,
+            0.976,
+            0.451,
+            0.517,
+            0.284,
+            4.47,
+            0.113,
+            0.305,
+            1.0,
+            1.0,
+            0.359,
+            0.359
+          ]
+        }
+      ],
+      "note": "The raw error omits the first-frame scale factor. The paper reports only the scaled translation error."
+    },
+    {
+      "key": "site-pig",
+      "title": "Pig example",
+      "source": "https://retakebench.cvmlgroup.web.illinois.edu/#comparison",
+      "locator": "Comparison section, Pig tab, seven methods.",
+      "condition": "Yaw −120°, pitch −20°. The authors scored a single case. The website reports scaled and raw camera translation errors.",
+      "retrieved": "2026-12-26",
+      "columns": [
+        {
+          "name": "CLIP T",
+          "definition": "Alignment with the text.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "CLIP F",
+          "definition": "Consistency across adjacent frames.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "CLIP V",
+          "definition": "Consistency with the source video.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench SC",
+          "definition": "Subject consistency.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench BG",
+          "definition": "Background consistency.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench TF",
+          "definition": "Temporal flicker score.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench MS",
+          "definition": "Motion smoothness.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench AQ",
+          "definition": "Aesthetic quality.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench IQ",
+          "definition": "Image quality.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench OC",
+          "definition": "Overall consistency.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "RotErr",
+          "definition": "Camera rotation error.",
+          "unit": "degrees",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "TransErr",
+          "definition": "Mean camera translation error after applying the scale from first-frame depths.",
+          "unit": "scene units",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "TransErr raw",
+          "definition": "Mean translation error before applying the first-frame depth scale factor.",
+          "unit": "scene units",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "D",
+          "definition": "Fraction of frames with a detected subject.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "R",
+          "definition": "Fraction of all frames where SAM detects the subject and Qwen3-VL-32B recognizes it as intact.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "cMaskIoU",
+          "definition": "Mask overlap on recognizable frames.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "R × cMaskIoU",
+          "definition": "Mask overlap across all frames, with zero credit for unrecognized subjects.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "WorldForge",
+          "values": [
+            0.334,
+            0.964,
+            0.935,
+            0.891,
+            0.938,
+            0.959,
+            0.985,
+            0.539,
+            0.657,
+            0.314,
+            48.23,
+            1.194,
+            1.265,
+            1.0,
+            0.911,
+            0.464,
+            0.423
+          ]
+        },
+        {
+          "label": "ReCamMaster",
+          "values": [
+            0.33,
+            0.971,
+            0.853,
+            0.865,
+            0.881,
+            0.94,
+            0.98,
+            0.563,
+            0.683,
+            0.268,
+            24.78,
+            0.67,
+            0.546,
+            1.0,
+            1.0,
+            0.086,
+            0.086
+          ]
+        },
+        {
+          "label": "ReDirector",
+          "values": [
+            0.333,
+            0.983,
+            0.923,
+            0.893,
+            0.942,
+            0.951,
+            0.982,
+            0.553,
+            0.609,
+            0.311,
+            15.48,
+            0.729,
+            0.699,
+            1.0,
+            1.0,
+            0.469,
+            0.469
+          ]
+        },
+        {
+          "label": "Gen3C",
+          "values": [
+            0.325,
+            0.965,
+            0.883,
+            0.841,
+            0.927,
+            0.925,
+            0.983,
+            0.536,
+            0.601,
+            0.302,
+            5.6,
+            0.195,
+            0.347,
+            1.0,
+            0.822,
+            0.742,
+            0.61
+          ]
+        },
+        {
+          "label": "TrajectoryCrafter",
+          "values": [
+            0.336,
+            0.968,
+            0.875,
+            0.796,
+            0.916,
+            0.92,
+            0.975,
+            0.515,
+            0.669,
+            0.303,
+            3.86,
+            0.171,
+            0.593,
+            1.0,
+            0.778,
+            0.728,
+            0.566
+          ]
+        },
+        {
+          "label": "Manifold4D",
+          "values": [
+            0.336,
+            0.983,
+            0.909,
+            0.858,
+            0.944,
+            0.949,
+            0.986,
+            0.51,
+            0.692,
+            0.339,
+            2.2,
+            0.116,
+            0.193,
+            1.0,
+            1.0,
+            0.679,
+            0.679
+          ]
+        },
+        {
+          "label": "NeoVerse",
+          "values": [
+            0.344,
+            0.983,
+            0.899,
+            0.845,
+            0.929,
+            0.924,
+            0.97,
+            0.567,
+            0.68,
+            0.297,
+            3.22,
+            0.051,
+            0.117,
+            1.0,
+            1.0,
+            0.711,
+            0.711
+          ]
+        }
+      ],
+      "note": "The raw error omits the first-frame scale factor. The paper reports only the scaled translation error."
+    },
+    {
+      "key": "site-raw-translation",
+      "title": "Raw translation error for two illustrated cases",
+      "source": "https://retakebench.cvmlgroup.web.illinois.edu/#comparison",
+      "locator": "Comparison section, Cow and Robot 2 tabs, TransErr raw column.",
+      "condition": "Each row covers one case before the scale adjustment. Figures 6 and S11 report the corresponding adjusted values.",
+      "retrieved": "2026-12-26",
+      "columns": [
+        {
+          "name": "TransErr raw",
+          "definition": "Mean translation error before applying the first-frame depth scale factor.",
+          "unit": "scene units",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "WorldForge",
+          "values": [
+            0.603
+          ],
+          "setting": "Cow · yaw −120°"
+        },
+        {
+          "label": "ReCamMaster",
+          "values": [
+            0.153
+          ],
+          "setting": "Cow · yaw −120°"
+        },
+        {
+          "label": "ReDirector",
+          "values": [
+            0.194
+          ],
+          "setting": "Cow · yaw −120°"
+        },
+        {
+          "label": "Gen3C",
+          "values": [
+            0.112
+          ],
+          "setting": "Cow · yaw −120°"
+        },
+        {
+          "label": "TrajectoryCrafter",
+          "values": [
+            0.143
+          ],
+          "setting": "Cow · yaw −120°"
+        },
+        {
+          "label": "NeoVerse",
+          "values": [
+            0.112
+          ],
+          "setting": "Cow · yaw −120°"
+        },
+        {
+          "label": "Manifold4D",
+          "values": [
+            0.09
+          ],
+          "setting": "Cow · yaw −120°"
+        },
+        {
+          "label": "ReCamMaster",
+          "values": [
+            0.285
+          ],
+          "setting": "Robot 2 · pitch −50°"
+        },
+        {
+          "label": "ReDirector",
+          "values": [
+            0.148
+          ],
+          "setting": "Robot 2 · pitch −50°"
+        },
+        {
+          "label": "TrajectoryCrafter",
+          "values": [
+            0.119
+          ],
+          "setting": "Robot 2 · pitch −50°"
+        },
+        {
+          "label": "WorldForge",
+          "values": [
+            0.048
+          ],
+          "setting": "Robot 2 · pitch −50°"
+        },
+        {
+          "label": "Gen3C",
+          "values": [
+            0.04
+          ],
+          "setting": "Robot 2 · pitch −50°"
+        },
+        {
+          "label": "NeoVerse",
+          "values": [
+            0.028
+          ],
+          "setting": "Robot 2 · pitch −50°"
+        },
+        {
+          "label": "Manifold4D",
+          "values": [
+            0.074
+          ],
+          "setting": "Robot 2 · pitch −50°"
+        }
+      ]
+    },
+    {
+      "key": "user-study-agreement",
+      "title": "Agreement with human ratings",
+      "source": "https://arxiv.org/html/2612.41441v1#S6.T2",
+      "locator": "Table 2 and Appendix I. The project page repeats the comparison under Benchmark Reliability.",
+      "condition": "Twenty raters judged seven methods on 30 randomly selected cases. Each row evaluates a ranking rule.",
+      "retrieved": "2026-12-26",
+      "columns": [
+        {
+          "name": "Correct",
+          "definition": "Cases where raters judged the top-ranked video correct.",
+          "unit": "cases",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Wrong",
+          "definition": "Cases where raters judged the top-ranked video wrong.",
+          "unit": "cases",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Pearson r",
+          "definition": "Correlation of negative mean rank with mean human rating across seven methods.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Spearman ρ",
+          "definition": "Rank correlation of negative mean rank with mean human rating across seven methods.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Traditional",
+          "values": [
+            10.0,
+            8.0,
+            0.15,
+            -0.11
+          ]
+        },
+        {
+          "label": "RetakeBench",
+          "values": [
+            26.0,
+            0.0,
+            0.93,
+            0.86
+          ]
+        }
+      ],
+      "note": "The traditional rule uses ten CLIP and VBench columns. The RetakeBench rule uses its camera and object measures."
+    },
+    {
+      "key": "site-robot-motivation",
+      "title": "Wheel-legged robot on stairs",
+      "source": "https://retakebench.cvmlgroup.web.illinois.edu/#motivation",
+      "locator": "Motivation section and Figure 2. The project page gives ten metrics for each anonymous method.",
+      "condition": "Yaw −90°. The authors compare two anonymous methods on one case.",
+      "retrieved": "2026-12-26",
+      "columns": [
+        {
+          "name": "CLIP T",
+          "definition": "Alignment with the text.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "CLIP F",
+          "definition": "Consistency across adjacent frames.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "CLIP V",
+          "definition": "Consistency with the source video.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench SC",
+          "definition": "Subject consistency.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench BG",
+          "definition": "Background consistency.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench TF",
+          "definition": "Temporal flicker score.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench MS",
+          "definition": "Motion smoothness.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench AQ",
+          "definition": "Aesthetic quality.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench IQ",
+          "definition": "Image quality.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VBench OC",
+          "definition": "Overall consistency.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Method A",
+          "values": [
+            0.35,
+            0.973,
+            0.906,
+            0.888,
+            0.916,
+            0.94,
+            0.978,
+            0.555,
+            0.695,
+            0.318
+          ]
+        },
+        {
+          "label": "Method B",
+          "values": [
+            0.328,
+            0.971,
+            0.893,
+            0.837,
+            0.91,
+            0.925,
+            0.98,
+            0.507,
+            0.66,
+            0.313
+          ]
+        }
+      ],
+      "note": "The authors report that Method A missed the target view and the robot collapsed. Method B reached the target view and preserved the robot."
+    },
+    {
+      "key": "subject-rank-agreement",
+      "title": "Subject group rankings versus all cases",
+      "source": "https://arxiv.org/html/2612.41441v1#A8.T1",
+      "locator": "Table S1, final row. The authors compare the rankings of seven methods for each metric.",
+      "condition": "Each cell gives the published Spearman correlation between the ranking for one subject group and the ranking for all 83 cases.",
+      "retrieved": "2026-12-26",
+      "columns": [
+        {
+          "name": "RotErr",
+          "definition": "Spearman correlation between rankings for RotErr.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "TransErr",
+          "definition": "Spearman correlation between rankings for TransErr.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "R × cMaskIoU",
+          "definition": "Spearman correlation between rankings for R × cMaskIoU.",
+          "unit": "correlation",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Human (39 cases)",
+          "values": [
+            0.96,
+            0.89,
+            0.96
+          ]
+        },
+        {
+          "label": "Robot (25 cases)",
+          "values": [
+            1.0,
+            1.0,
+            0.89
+          ]
+        },
+        {
+          "label": "Animal (17 cases)",
+          "values": [
+            0.96,
+            1.0,
+            0.79
+          ]
+        }
+      ]
+    }
+  ],
+  "seasoned-place": [
+    {
+      "key": "ct1-onlineslam",
+      "title": "Online SLAM across two rooms",
+      "source": "https://arxiv.org/html/2612.41439v1#A6.T19",
+      "locator": "Table 19, top panel, SLAM online. The original six rows match Table 2.",
+      "retrieved": "2026-12-26",
+      "condition": "ORB-SLAM3 supplies trajectories for all systems except Preseasoned-SLAM.",
+      "displayDecimals": 3,
+      "columns": [
+        {
+          "name": "Office F1 at 0.25",
+          "definition": "Instance F1 with overlap threshold 0.25.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Office F1 at 0.50",
+          "definition": "Instance F1 with overlap threshold 0.50.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Conference room F1 at 0.25",
+          "definition": "Instance F1 with overlap threshold 0.25.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Conference room F1 at 0.50",
+          "definition": "Instance F1 with overlap threshold 0.50.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Khronos",
+          "values": [
+            0.001,
+            0.001,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "label": "REACT",
+          "values": [
+            0.022,
+            0.008,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "label": "OVO",
+          "values": [
+            0.395,
+            0.209,
+            0.386,
+            0.174
+          ]
+        },
+        {
+          "label": "ConceptGraphs",
+          "values": [
+            0.374,
+            0.173,
+            0.316,
+            0.101
+          ]
+        },
+        {
+          "label": "Glasses",
+          "values": [
+            0.414,
+            0.221,
+            0.295,
+            0.105
+          ]
+        },
+        {
+          "label": "Preseasoned-SLAM",
+          "values": [
+            0.63,
+            0.4,
+            0.594,
+            0.37
+          ]
+        },
+        {
+          "label": "EmbodiedSAM",
+          "values": [
+            0.455,
+            0.205,
+            0.415,
+            0.173
+          ]
+        },
+        {
+          "label": "OVI-MAP",
+          "values": [
+            0.046,
+            0.01,
+            0.037,
+            0.001
+          ]
+        },
+        {
+          "label": "Boxer",
+          "values": [
+            0.544,
+            0.347,
+            0.589,
+            0.396
+          ]
+        }
+      ],
+      "note": "EmbodiedSAM resets its backbone memory on every frame. HOV-SG has no online result."
+    },
+    {
+      "key": "ct1-offlineslam",
+      "title": "Offline SLAM across two rooms",
+      "source": "https://arxiv.org/html/2612.41439v1#A6.T19",
+      "locator": "Table 19, top panel, SLAM offline. The original six rows match Table 2.",
+      "retrieved": "2026-12-26",
+      "condition": "ORB-SLAM3 supplies trajectories for all systems except Preseasoned-SLAM.",
+      "displayDecimals": 3,
+      "columns": [
+        {
+          "name": "Office F1 at 0.25",
+          "definition": "Instance F1 with overlap threshold 0.25.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Office F1 at 0.50",
+          "definition": "Instance F1 with overlap threshold 0.50.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Conference room F1 at 0.25",
+          "definition": "Instance F1 with overlap threshold 0.25.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Conference room F1 at 0.50",
+          "definition": "Instance F1 with overlap threshold 0.50.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Khronos",
+          "values": [
+            0.24,
+            0.066,
+            0.224,
+            0.037
+          ]
+        },
+        {
+          "label": "REACT",
+          "values": [
+            0.107,
+            0.026,
+            0.242,
+            0.03
+          ]
+        },
+        {
+          "label": "OVO",
+          "values": [
+            0.426,
+            0.254,
+            0.363,
+            0.213
+          ]
+        },
+        {
+          "label": "ConceptGraphs",
+          "values": [
+            0.572,
+            0.344,
+            0.5,
+            0.234
+          ]
+        },
+        {
+          "label": "Glasses",
+          "values": [
+            0.574,
+            0.329,
+            0.464,
+            0.21
+          ]
+        },
+        {
+          "label": "Preseasoned-SLAM",
+          "values": [
+            0.638,
+            0.406,
+            0.613,
+            0.4
+          ]
+        },
+        {
+          "label": "EmbodiedSAM",
+          "values": [
+            0.484,
+            0.232,
+            0.435,
+            0.187
+          ]
+        },
+        {
+          "label": "OVI-MAP",
+          "values": [
+            0.438,
+            0.176,
+            0.307,
+            0.111
+          ]
+        },
+        {
+          "label": "HOV-SG",
+          "values": [
+            0.265,
+            0.152,
+            0.144,
+            0.078
+          ]
+        },
+        {
+          "label": "Boxer",
+          "values": [
+            0.47,
+            0.285,
+            0.507,
+            0.358
+          ]
+        }
+      ],
+      "note": "EmbodiedSAM resets its backbone memory on every frame."
+    },
+    {
+      "key": "ct1-mapping",
+      "title": "Mapping across two rooms",
+      "source": "https://arxiv.org/html/2612.41439v1#A6.T19",
+      "locator": "Table 19, top panel, mapping. The original six rows match Table 2.",
+      "retrieved": "2026-12-26",
+      "condition": "Mapping uses ground-truth trajectories.",
+      "displayDecimals": 3,
+      "columns": [
+        {
+          "name": "Office F1 at 0.25",
+          "definition": "Instance F1 with overlap threshold 0.25.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Office F1 at 0.50",
+          "definition": "Instance F1 with overlap threshold 0.50.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Conference room F1 at 0.25",
+          "definition": "Instance F1 with overlap threshold 0.25.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Conference room F1 at 0.50",
+          "definition": "Instance F1 with overlap threshold 0.50.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Khronos",
+          "values": [
+            0.316,
+            0.122,
+            0.252,
+            0.054
+          ]
+        },
+        {
+          "label": "REACT",
+          "values": [
+            0.114,
+            0.041,
+            0.345,
+            0.118
+          ]
+        },
+        {
+          "label": "OVO",
+          "values": [
+            0.444,
+            0.29,
+            0.393,
+            0.285
+          ]
+        },
+        {
+          "label": "ConceptGraphs",
+          "values": [
+            0.59,
+            0.389,
+            0.522,
+            0.299
+          ]
+        },
+        {
+          "label": "Glasses",
+          "values": [
+            0.643,
+            0.474,
+            0.582,
+            0.454
+          ]
+        },
+        {
+          "label": "Preseasoned-SLAM",
+          "values": [
+            0.695,
+            0.514,
+            0.66,
+            0.531
+          ]
+        },
+        {
+          "label": "EmbodiedSAM",
+          "values": [
+            0.534,
+            0.32,
+            0.531,
+            0.33
+          ]
+        },
+        {
+          "label": "OVI-MAP",
+          "values": [
+            0.516,
+            0.265,
+            0.438,
+            0.255
+          ]
+        },
+        {
+          "label": "HOV-SG",
+          "values": [
+            0.279,
+            0.178,
+            0.149,
+            0.105
+          ]
+        },
+        {
+          "label": "Boxer",
+          "values": [
+            0.51,
+            0.374,
+            0.541,
+            0.438
+          ]
+        }
+      ],
+      "note": "EmbodiedSAM resets its backbone memory on every frame."
+    },
+    {
+      "key": "ct1-tracking",
+      "title": "Camera trajectories",
+      "source": "https://arxiv.org/html/2612.41439v1#A6.T19",
+      "locator": "Table 19, bottom panel. The RGB-D and Preseasoned-SLAM rows also appear in Table 2.",
+      "retrieved": "2026-12-26",
+      "condition": "The authors exclude failed sessions from pose errors. Each row identifies the tracker, observation type and online or offline setting.",
+      "displayDecimals": 2,
+      "columns": [
+        {
+          "name": "Office APE translation",
+          "definition": "Absolute translation error.",
+          "unit": "cm",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Office APE rotation",
+          "definition": "Absolute rotation error.",
+          "unit": "degrees",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Office RPE translation",
+          "definition": "Relative translation error.",
+          "unit": "cm",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Office RPE rotation",
+          "definition": "Relative rotation error.",
+          "unit": "degrees",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Office Failures",
+          "definition": "Number of failed sessions.",
+          "unit": "sessions",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Office Sessions",
+          "definition": "Number of sessions.",
+          "unit": "sessions",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Conference room APE translation",
+          "definition": "Absolute translation error.",
+          "unit": "cm",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Conference room APE rotation",
+          "definition": "Absolute rotation error.",
+          "unit": "degrees",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Conference room RPE translation",
+          "definition": "Relative translation error.",
+          "unit": "cm",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Conference room RPE rotation",
+          "definition": "Relative rotation error.",
+          "unit": "degrees",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Conference room Failures",
+          "definition": "Number of failed sessions.",
+          "unit": "sessions",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Conference room Sessions",
+          "definition": "Number of sessions.",
+          "unit": "sessions",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "ORB-SLAM3",
+          "values": [
+            3.69,
+            0.57,
+            3.77,
+            0.56,
+            1.0,
+            50.0,
+            8.58,
+            0.95,
+            6.48,
+            0.85,
+            4.0,
+            25.0
+          ],
+          "setting": "Online · RGB-D"
+        },
+        {
+          "label": "DROID-SLAM",
+          "values": [
+            2.31,
+            0.43,
+            2.59,
+            0.43,
+            0.0,
+            50.0,
+            8.93,
+            0.73,
+            10.41,
+            0.41,
+            0.0,
+            25.0
+          ],
+          "setting": "Online · RGB-D"
+        },
+        {
+          "label": "ORB-SLAM3",
+          "values": [
+            3.73,
+            0.55,
+            3.53,
+            0.41,
+            1.0,
+            50.0,
+            6.0,
+            0.47,
+            5.25,
+            0.4,
+            0.0,
+            25.0
+          ],
+          "setting": "Online · RGB-D + IMU"
+        },
+        {
+          "label": "OpenVINS",
+          "values": [
+            3.88,
+            0.63,
+            3.66,
+            0.55,
+            5.0,
+            50.0,
+            5.74,
+            0.69,
+            5.98,
+            0.65,
+            0.0,
+            25.0
+          ],
+          "setting": "Online · RGB + IMU"
+        },
+        {
+          "label": "VINS-Mono",
+          "values": [
+            13.16,
+            1.22,
+            10.98,
+            0.5,
+            0.0,
+            50.0,
+            23.82,
+            1.55,
+            20.33,
+            0.71,
+            1.0,
+            25.0
+          ],
+          "setting": "Online · RGB + IMU"
+        },
+        {
+          "label": "FAST-LIO2",
+          "values": [
+            6.27,
+            0.75,
+            5.14,
+            1.0,
+            0.0,
+            50.0,
+            1.96,
+            0.58,
+            3.22,
+            0.69,
+            0.0,
+            25.0
+          ],
+          "setting": "Online · LiDAR + IMU"
+        },
+        {
+          "label": "Voxel-SLAM",
+          "values": [
+            1.56,
+            0.51,
+            2.41,
+            0.63,
+            0.0,
+            50.0,
+            1.0,
+            0.42,
+            1.86,
+            0.58,
+            0.0,
+            25.0
+          ],
+          "setting": "Online · LiDAR + IMU"
+        },
+        {
+          "label": "Preseasoned-SLAM",
+          "values": [
+            3.77,
+            1.01,
+            4.19,
+            0.88,
+            0.0,
+            50.0,
+            5.97,
+            0.97,
+            5.13,
+            0.75,
+            0.0,
+            25.0
+          ],
+          "setting": "Online · RGB-D"
+        },
+        {
+          "label": "ORB-SLAM3",
+          "values": [
+            3.63,
+            0.57,
+            3.71,
+            0.52,
+            0.0,
+            50.0,
+            9.16,
+            0.87,
+            6.11,
+            0.61,
+            2.0,
+            25.0
+          ],
+          "setting": "Offline · RGB-D"
+        },
+        {
+          "label": "Preseasoned-SLAM",
+          "values": [
+            3.99,
+            0.89,
+            4.08,
+            0.81,
+            0.0,
+            50.0,
+            5.0,
+            0.76,
+            4.07,
+            0.64,
+            0.0,
+            25.0
+          ],
+          "setting": "Offline · RGB-D"
+        }
+      ]
+    },
+    {
+      "key": "ct2",
+      "title": "Matching objects across sessions",
+      "source": "https://arxiv.org/html/2612.41439v1#A6.T21",
+      "locator": "Table 21. The six original rows also appear in Table 3. Table 17 identifies the maps and outputs.",
+      "retrieved": "2026-12-26",
+      "condition": "All maps use offline SLAM. SceneDiff compares RGB-D pairs and gives no pose estimates.",
+      "displayDecimals": 3,
+      "columns": [
+        {
+          "name": "Office Precision",
+          "definition": "Object matching precision.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Office Recall",
+          "definition": "Object matching recall.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Office F1",
+          "definition": "Object matching F1.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Office Added",
+          "definition": "Classification accuracy for added objects.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Office Removed",
+          "definition": "Classification accuracy for removed objects.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Office Moved",
+          "definition": "Classification accuracy for moved objects.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Office All changed",
+          "definition": "Classification accuracy for all changed objects.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Office At 10",
+          "definition": "Percentage of shared objects correctly matched with pose change within 10 cm and 10°. The authors apply only the distance threshold to translation-only outputs.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Office At 20",
+          "definition": "Percentage of shared objects correctly matched with pose change within 20 cm and 20°. The authors apply only the distance threshold to translation-only outputs.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Conference room Precision",
+          "definition": "Object matching precision.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Conference room Recall",
+          "definition": "Object matching recall.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Conference room F1",
+          "definition": "Object matching F1.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Conference room Added",
+          "definition": "Classification accuracy for added objects.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Conference room Removed",
+          "definition": "Classification accuracy for removed objects.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Conference room Moved",
+          "definition": "Classification accuracy for moved objects.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Conference room All changed",
+          "definition": "Classification accuracy for all changed objects.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Conference room At 10",
+          "definition": "Percentage of shared objects correctly matched with pose change within 10 cm and 10°. The authors apply only the distance threshold to translation-only outputs.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Conference room At 20",
+          "definition": "Percentage of shared objects correctly matched with pose change within 20 cm and 20°. The authors apply only the distance threshold to translation-only outputs.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "SceneDiff (RGB-D pair)",
+          "values": [
+            0.17,
+            0.001,
+            0.003,
+            3.8,
+            2.1,
+            0.4,
+            1.0,
+            null,
+            null,
+            0.186,
+            0.007,
+            0.013,
+            5.0,
+            14.8,
+            1.2,
+            4.8,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Khronos (own)",
+          "values": [
+            0.66,
+            0.194,
+            0.3,
+            10.4,
+            15.0,
+            0.0,
+            3.1,
+            18.0,
+            18.7,
+            0.558,
+            0.053,
+            0.097,
+            12.8,
+            16.6,
+            0.0,
+            5.5,
+            4.6,
+            4.8
+          ]
+        },
+        {
+          "label": "REACT (own)",
+          "values": [
+            0.744,
+            0.039,
+            0.074,
+            0.0,
+            0.0,
+            7.9,
+            6.0,
+            1.1,
+            2.1,
+            0.452,
+            0.063,
+            0.111,
+            0.0,
+            1.3,
+            10.7,
+            7.1,
+            0.3,
+            1.1
+          ],
+          "setting": "Translation only"
+        },
+        {
+          "label": "Glasses (own)",
+          "values": [
+            0.473,
+            0.3,
+            0.367,
+            20.8,
+            12.5,
+            18.9,
+            18.3,
+            19.9,
+            24.2,
+            0.215,
+            0.118,
+            0.152,
+            31.2,
+            21.1,
+            15.5,
+            18.9,
+            3.5,
+            6.2
+          ]
+        },
+        {
+          "label": "Living Scenes (Preseasoned-SLAM map)",
+          "values": [
+            0.12,
+            0.114,
+            0.117,
+            12.5,
+            6.1,
+            11.6,
+            11.0,
+            3.2,
+            5.0,
+            0.175,
+            0.15,
+            0.161,
+            27.0,
+            37.2,
+            22.3,
+            26.1,
+            2.4,
+            5.1
+          ]
+        },
+        {
+          "label": "Preseasoned-SLAM (Preseasoned-SLAM map)",
+          "values": [
+            0.887,
+            0.536,
+            0.668,
+            60.4,
+            57.1,
+            48.6,
+            51.0,
+            43.5,
+            47.5,
+            0.75,
+            0.414,
+            0.533,
+            75.9,
+            83.4,
+            39.2,
+            54.0,
+            33.6,
+            38.4
+          ]
+        },
+        {
+          "label": "HiPer (Preseasoned-SLAM map)",
+          "values": [
+            0.627,
+            0.473,
+            0.539,
+            21.7,
+            17.9,
+            33.8,
+            30.4,
+            29.1,
+            38.1,
+            0.473,
+            0.342,
+            0.397,
+            39.0,
+            57.0,
+            31.9,
+            38.4,
+            13.9,
+            20.7
+          ],
+          "setting": "Translation only"
+        },
+        {
+          "label": "LT-Mem (Preseasoned-SLAM map)",
+          "values": [
+            0.728,
+            0.09,
+            0.161,
+            60.0,
+            57.1,
+            5.8,
+            18.4,
+            5.8,
+            7.7,
+            0.382,
+            0.018,
+            0.034,
+            84.4,
+            90.6,
+            1.6,
+            32.9,
+            0.8,
+            1.3
+          ],
+          "setting": "Translation only"
+        }
+      ],
+      "note": "HiPer runs its association stage only. REACT, HiPer and LT-Mem report translation without rotation. Their motion thresholds apply only to translation."
+    },
+    {
+      "key": "st1-id",
+      "title": "Mapping with a history (ID)",
+      "source": "https://arxiv.org/html/2612.41439v1#A6.T22",
+      "locator": "Table 22. This expanded panel reproduces the corresponding rows in Table 4.",
+      "retrieved": "2026-12-26",
+      "condition": "The authors pool both rooms. This condition uses 18 pairs at the original visit times.",
+      "displayDecimals": 3,
+      "columns": [
+        {
+          "name": "F1 at 0.25",
+          "definition": "Instance F1 with overlap threshold 0.25.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "F1 at 0.50",
+          "definition": "Instance F1 with overlap threshold 0.50.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Precision",
+          "definition": "Object matching precision.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Recall",
+          "definition": "Object matching recall.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "F1",
+          "definition": "Object matching F1.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Added",
+          "definition": "Classification accuracy for added objects.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Removed",
+          "definition": "Classification accuracy for removed objects.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Moved",
+          "definition": "Classification accuracy for moved objects.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "All changed",
+          "definition": "Classification accuracy for all changed objects.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Base",
+          "values": [
+            0.748,
+            0.617,
+            0.842,
+            0.84,
+            0.841,
+            84.3,
+            3.2,
+            28.1,
+            33.5
+          ]
+        },
+        {
+          "label": "Base + time",
+          "values": [
+            0.77,
+            0.634,
+            0.93,
+            0.855,
+            0.891,
+            89.9,
+            80.0,
+            49.0,
+            62.3
+          ]
+        },
+        {
+          "label": "Base + time + events",
+          "values": [
+            0.769,
+            0.637,
+            0.932,
+            0.847,
+            0.887,
+            87.6,
+            84.2,
+            48.6,
+            62.3
+          ]
+        },
+        {
+          "label": "PredictiveGraphs",
+          "values": [
+            0.659,
+            0.518,
+            0.599,
+            0.541,
+            0.569,
+            30.0,
+            76.8,
+            8.9,
+            25.0
+          ]
+        },
+        {
+          "label": "HiPer",
+          "values": [
+            0.693,
+            0.526,
+            0.637,
+            0.616,
+            0.626,
+            67.4,
+            32.6,
+            27.7,
+            35.6
+          ]
+        },
+        {
+          "label": "LT-Mem",
+          "values": [
+            0.671,
+            0.527,
+            0.865,
+            0.252,
+            0.39,
+            83.1,
+            98.9,
+            0.3,
+            33.7
+          ]
+        },
+        {
+          "label": "PredictiveGraphs (own map)",
+          "values": [
+            0.438,
+            0.265,
+            0.409,
+            0.343,
+            0.373,
+            20.2,
+            76.8,
+            8.3,
+            23.0
+          ]
+        },
+        {
+          "label": "LT-Mem (own map)",
+          "values": [
+            0.43,
+            0.182,
+            0.439,
+            0.365,
+            0.399,
+            22.5,
+            74.7,
+            4.0,
+            20.6
+          ]
+        }
+      ],
+      "note": "The current maps use ground-truth trajectories. Rows marked own map use each method’s perception. Other rows use Preseasoned-SLAM maps."
+    },
+    {
+      "key": "st1-ood",
+      "title": "Mapping with a history (OOD)",
+      "source": "https://arxiv.org/html/2612.41439v1#A6.T22",
+      "locator": "Table 22. This expanded panel reproduces the corresponding rows in Table 4.",
+      "retrieved": "2026-12-26",
+      "condition": "The authors pool both rooms. This condition uses 24 later pairs with another pair’s visit times. The maps, history and events stay fixed.",
+      "displayDecimals": 3,
+      "columns": [
+        {
+          "name": "F1 at 0.25",
+          "definition": "Instance F1 with overlap threshold 0.25.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "F1 at 0.50",
+          "definition": "Instance F1 with overlap threshold 0.50.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Precision",
+          "definition": "Object matching precision.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Recall",
+          "definition": "Object matching recall.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "F1",
+          "definition": "Object matching F1.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Added",
+          "definition": "Classification accuracy for added objects.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Removed",
+          "definition": "Classification accuracy for removed objects.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Moved",
+          "definition": "Classification accuracy for moved objects.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "All changed",
+          "definition": "Classification accuracy for all changed objects.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Base",
+          "values": [
+            0.701,
+            0.574,
+            0.819,
+            0.799,
+            0.809,
+            78.0,
+            7.4,
+            22.7,
+            29.4
+          ]
+        },
+        {
+          "label": "Base + time",
+          "values": [
+            0.716,
+            0.588,
+            0.89,
+            0.81,
+            0.848,
+            78.8,
+            53.7,
+            37.0,
+            46.8
+          ]
+        },
+        {
+          "label": "Base + time + events",
+          "values": [
+            0.725,
+            0.595,
+            0.917,
+            0.812,
+            0.862,
+            77.3,
+            73.5,
+            51.4,
+            59.5
+          ]
+        },
+        {
+          "label": "PredictiveGraphs",
+          "values": [
+            0.612,
+            0.463,
+            0.55,
+            0.497,
+            0.522,
+            16.9,
+            67.9,
+            8.2,
+            19.7
+          ]
+        },
+        {
+          "label": "HiPer",
+          "values": [
+            0.635,
+            0.468,
+            0.622,
+            0.607,
+            0.615,
+            52.3,
+            19.1,
+            26.3,
+            29.4
+          ]
+        },
+        {
+          "label": "LT-Mem",
+          "values": [
+            0.634,
+            0.485,
+            0.832,
+            0.256,
+            0.392,
+            72.0,
+            91.9,
+            1.0,
+            28.4
+          ]
+        },
+        {
+          "label": "PredictiveGraphs (own map)",
+          "values": [
+            0.438,
+            0.251,
+            0.401,
+            0.332,
+            0.363,
+            16.7,
+            64.2,
+            7.4,
+            18.6
+          ]
+        },
+        {
+          "label": "LT-Mem (own map)",
+          "values": [
+            0.444,
+            0.185,
+            0.444,
+            0.381,
+            0.41,
+            22.7,
+            40.4,
+            7.7,
+            15.8
+          ]
+        }
+      ],
+      "note": "The current maps use ground-truth trajectories. Rows marked own map use each method’s perception. Other rows use Preseasoned-SLAM maps."
+    },
+    {
+      "key": "st2-id",
+      "title": "Predicting hidden locations (ID)",
+      "source": "https://arxiv.org/html/2612.41439v1#A6.T23",
+      "locator": "Table 23. This expanded panel reproduces the corresponding rows in Table 5. Appendix E.2 identifies GPT-6.1 Sol and the reasoning effort.",
+      "retrieved": "2026-12-26",
+      "condition": "The authors pool both rooms. This condition uses 18 pairs at the original visit times.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "Moved",
+          "definition": "Receptacle accuracy for moved objects.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Removed",
+          "definition": "Receptacle accuracy for removed objects.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Added",
+          "definition": "Receptacle accuracy for added objects.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "All changed",
+          "definition": "Receptacle accuracy for all changed objects.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Precision",
+          "definition": "Change detection precision.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Recall",
+          "definition": "Change detection recall.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "F1",
+          "definition": "Change detection F1.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "STOT",
+          "values": [
+            33.9,
+            78.9,
+            30.6,
+            53.8,
+            97.1,
+            61.0,
+            74.9
+          ]
+        },
+        {
+          "label": "STOT + time",
+          "values": [
+            55.8,
+            92.7,
+            50.5,
+            71.4,
+            95.4,
+            75.8,
+            84.5
+          ]
+        },
+        {
+          "label": "STOT + time + events",
+          "values": [
+            53.3,
+            90.8,
+            62.4,
+            73.2,
+            96.4,
+            81.0,
+            88.0
+          ]
+        },
+        {
+          "label": "LLM",
+          "values": [
+            58.2,
+            96.0,
+            71.0,
+            79.4,
+            99.5,
+            83.0,
+            90.5
+          ],
+          "model": "gpt-6-1-sol",
+          "setting": "GPT-6.1 Sol · low reasoning effort · one call per pair"
+        },
+        {
+          "label": "LLM + time",
+          "values": [
+            76.4,
+            96.0,
+            88.7,
+            89.0,
+            93.5,
+            93.1,
+            93.3
+          ],
+          "model": "gpt-6-1-sol",
+          "setting": "GPT-6.1 Sol · low reasoning effort · one call per pair"
+        },
+        {
+          "label": "LLM + time + events",
+          "values": [
+            74.5,
+            96.0,
+            90.3,
+            89.0,
+            98.5,
+            91.7,
+            95.0
+          ],
+          "model": "gpt-6-1-sol",
+          "setting": "GPT-6.1 Sol · low reasoning effort · one call per pair"
+        },
+        {
+          "label": "PredictiveGraphs",
+          "values": [
+            32.7,
+            65.0,
+            49.5,
+            52.4,
+            89.9,
+            57.5,
+            70.1
+          ]
+        }
+      ],
+      "note": "STOT reports the authors’ means over three seeds. Receptacle accuracy covers 218 changed objects. PredictiveGraphs uses time without events."
+    },
+    {
+      "key": "st2-ood",
+      "title": "Predicting hidden locations (OOD)",
+      "source": "https://arxiv.org/html/2612.41439v1#A6.T23",
+      "locator": "Table 23. This expanded panel reproduces the corresponding rows in Table 5. Appendix E.2 identifies GPT-6.1 Sol and the reasoning effort.",
+      "retrieved": "2026-12-26",
+      "condition": "The authors pool both rooms. This condition uses 24 later pairs with another pair’s visit times. The maps, history and events stay fixed.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "Moved",
+          "definition": "Receptacle accuracy for moved objects.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Removed",
+          "definition": "Receptacle accuracy for removed objects.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Added",
+          "definition": "Receptacle accuracy for added objects.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "All changed",
+          "definition": "Receptacle accuracy for all changed objects.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Precision",
+          "definition": "Change detection precision.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Recall",
+          "definition": "Change detection recall.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "F1",
+          "definition": "Change detection F1.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "STOT",
+          "values": [
+            23.8,
+            76.2,
+            16.0,
+            45.5,
+            83.2,
+            49.2,
+            61.8
+          ]
+        },
+        {
+          "label": "STOT + time",
+          "values": [
+            25.4,
+            66.4,
+            27.9,
+            45.0,
+            83.3,
+            55.4,
+            66.5
+          ]
+        },
+        {
+          "label": "STOT + time + events",
+          "values": [
+            44.6,
+            80.4,
+            33.7,
+            57.8,
+            84.9,
+            64.4,
+            73.3
+          ]
+        },
+        {
+          "label": "LLM",
+          "values": [
+            32.5,
+            66.9,
+            30.6,
+            47.7,
+            95.4,
+            50.8,
+            66.3
+          ],
+          "model": "gpt-6-1-sol",
+          "setting": "GPT-6.1 Sol · low reasoning effort · one call per pair"
+        },
+        {
+          "label": "LLM + time",
+          "values": [
+            27.5,
+            51.0,
+            31.6,
+            39.5,
+            90.4,
+            42.9,
+            58.1
+          ],
+          "model": "gpt-6-1-sol",
+          "setting": "GPT-6.1 Sol · low reasoning effort · one call per pair"
+        },
+        {
+          "label": "LLM + time + events",
+          "values": [
+            71.2,
+            88.1,
+            74.5,
+            79.9,
+            94.5,
+            83.9,
+            88.9
+          ],
+          "model": "gpt-6-1-sol",
+          "setting": "GPT-6.1 Sol · low reasoning effort · one call per pair"
+        },
+        {
+          "label": "PredictiveGraphs",
+          "values": [
+            15.4,
+            45.9,
+            19.0,
+            30.5,
+            80.4,
+            35.2,
+            48.9
+          ]
+        }
+      ],
+      "note": "STOT reports the authors’ means over three seeds. Receptacle accuracy covers 329 changed objects. PredictiveGraphs uses time without events."
+    },
+    {
+      "key": "st3-id",
+      "title": "Inferring past events (ID)",
+      "source": "https://arxiv.org/html/2612.41439v1#S5.T6",
+      "locator": "Table 6, ID rows. Appendix E.2 identifies GPT-6.1 Sol and the reasoning effort.",
+      "retrieved": "2026-12-26",
+      "condition": "The authors pool both rooms. This condition uses 18 pairs at the original visit times.",
+      "displayDecimals": 2,
+      "columns": [
+        {
+          "name": "Top-1 accuracy",
+          "definition": "Event inference top-1 accuracy.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Precision",
+          "definition": "Event inference precision.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Recall",
+          "definition": "Event inference recall.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "F1",
+          "definition": "Event inference F1.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Exact match",
+          "definition": "Event inference exact match.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Types",
+          "definition": "Mean number of event types returned.",
+          "unit": "types",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Random",
+          "values": [
+            21.0,
+            21.0,
+            13.6,
+            16.0,
+            6.2,
+            1.0
+          ]
+        },
+        {
+          "label": "Majority",
+          "values": [
+            50.0,
+            50.0,
+            27.8,
+            35.2,
+            5.6,
+            1.0
+          ]
+        },
+        {
+          "label": "Time-slot majority",
+          "values": [
+            94.4,
+            94.4,
+            91.7,
+            92.6,
+            88.9,
+            1.39
+          ]
+        },
+        {
+          "label": "Markov",
+          "values": [
+            83.3,
+            77.8,
+            66.7,
+            70.4,
+            50.0,
+            1.22
+          ]
+        },
+        {
+          "label": "LLM",
+          "values": [
+            72.2,
+            73.1,
+            66.7,
+            63.9,
+            22.2,
+            1.5
+          ],
+          "model": "gpt-6-1-sol",
+          "setting": "GPT-6.1 Sol · low reasoning effort · one call per pair"
+        },
+        {
+          "label": "LLM + time",
+          "values": [
+            61.1,
+            67.6,
+            61.1,
+            59.3,
+            22.2,
+            1.56
+          ],
+          "model": "gpt-6-1-sol",
+          "setting": "GPT-6.1 Sol · low reasoning effort · one call per pair"
+        },
+        {
+          "label": "LLM + time + events",
+          "values": [
+            88.9,
+            88.9,
+            88.9,
+            88.9,
+            88.9,
+            1.44
+          ],
+          "model": "gpt-6-1-sol",
+          "setting": "GPT-6.1 Sol · low reasoning effort · one call per pair"
+        }
+      ]
+    },
+    {
+      "key": "st3-ood",
+      "title": "Inferring past events (OOD)",
+      "source": "https://arxiv.org/html/2612.41439v1#S5.T6",
+      "locator": "Table 6, OOD rows. Appendix E.2 identifies GPT-6.1 Sol and the reasoning effort.",
+      "retrieved": "2026-12-26",
+      "condition": "The authors pool both rooms. This condition uses 24 later pairs with another pair’s visit times. The maps, history and events stay fixed.",
+      "displayDecimals": 2,
+      "columns": [
+        {
+          "name": "Top-1 accuracy",
+          "definition": "Event inference top-1 accuracy.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Precision",
+          "definition": "Event inference precision.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Recall",
+          "definition": "Event inference recall.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "F1",
+          "definition": "Event inference F1.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Exact match",
+          "definition": "Event inference exact match.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Types",
+          "definition": "Mean number of event types returned.",
+          "unit": "types",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Random",
+          "values": [
+            28.2,
+            28.2,
+            13.2,
+            17.6,
+            1.4,
+            1.0
+          ]
+        },
+        {
+          "label": "Majority",
+          "values": [
+            66.7,
+            66.7,
+            31.6,
+            41.8,
+            4.2,
+            1.0
+          ]
+        },
+        {
+          "label": "Time-slot majority",
+          "values": [
+            12.5,
+            31.2,
+            24.3,
+            26.4,
+            0.0,
+            1.38
+          ]
+        },
+        {
+          "label": "Markov",
+          "values": [
+            79.2,
+            64.6,
+            37.8,
+            45.3,
+            4.2,
+            1.29
+          ]
+        },
+        {
+          "label": "LLM",
+          "values": [
+            70.8,
+            71.5,
+            65.3,
+            66.1,
+            25.0,
+            2.21
+          ],
+          "model": "gpt-6-1-sol",
+          "setting": "GPT-6.1 Sol · low reasoning effort · one call per pair"
+        },
+        {
+          "label": "LLM + time",
+          "values": [
+            54.2,
+            71.9,
+            65.3,
+            65.5,
+            25.0,
+            2.38
+          ],
+          "model": "gpt-6-1-sol",
+          "setting": "GPT-6.1 Sol · low reasoning effort · one call per pair"
+        },
+        {
+          "label": "LLM + time + events",
+          "values": [
+            95.8,
+            91.3,
+            86.1,
+            87.4,
+            62.5,
+            2.04
+          ],
+          "model": "gpt-6-1-sol",
+          "setting": "GPT-6.1 Sol · low reasoning effort · one call per pair"
+        }
+      ]
+    },
+    {
+      "key": "ct2-day-10-office",
+      "title": "Object associations for one meeting-to-meal transition",
+      "source": "https://raw.githubusercontent.com/seasoned-place/seasoned-place.github.io/fb8eb4445fc607b3a99376e8df9e7d1429549720/comparisons.js",
+      "locator": "Project page, comparisons.js, counts at line 198. Figures 30 and 31 show the same pair.",
+      "condition": "The authors compare an office meeting with a meal on day 10. This single example uses estimated trajectories.",
+      "retrieved": "2026-12-26",
+      "columns": [
+        {
+          "name": "Submitted",
+          "definition": "Total number of submitted associations.",
+          "unit": "links",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "True",
+          "definition": "Number of correct matches.",
+          "unit": "links",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "False",
+          "definition": "Number of incorrect matches.",
+          "unit": "links",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Unscored",
+          "definition": "Submitted links excluded from scoring.",
+          "unit": "links",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Missed",
+          "definition": "Number of true correspondences missed.",
+          "unit": "links",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "F1",
+          "definition": "Matching F1 for the single office pair.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "SceneDiff",
+          "values": [
+            4.0,
+            0.0,
+            4.0,
+            0.0,
+            131.0,
+            0.0
+          ]
+        },
+        {
+          "label": "Khronos",
+          "values": [
+            331.0,
+            28.0,
+            3.0,
+            300.0,
+            103.0,
+            0.346
+          ]
+        },
+        {
+          "label": "REACT",
+          "values": [
+            8.0,
+            3.0,
+            4.0,
+            1.0,
+            128.0,
+            0.043
+          ]
+        },
+        {
+          "label": "Glasses",
+          "values": [
+            124.0,
+            34.0,
+            38.0,
+            52.0,
+            97.0,
+            0.335
+          ]
+        },
+        {
+          "label": "Living Scenes",
+          "values": [
+            157.0,
+            14.0,
+            99.0,
+            44.0,
+            117.0,
+            0.115
+          ]
+        },
+        {
+          "label": "Preseasoned-SLAM",
+          "values": [
+            128.0,
+            74.0,
+            7.0,
+            47.0,
+            57.0,
+            0.698
+          ]
         }
       ]
     }

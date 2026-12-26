@@ -21,7 +21,7 @@ import { pathToFileURL } from 'node:url';
 import { ROOT, dataPath, readJson, today, bodyHooks } from './lib/util.ts';
 import { ROWS_DIR, readScores, shardOf, updateScoreSections, writeScores } from './lib/scores.ts';
 import { intervalValue, scoreValues, validPriceDate } from './lib/score-precision.ts';
-import { checkBoardIdentities, checkRetainedRuns } from './lib/board-identities.ts';
+import { checkBoardIdentities, checkRetainedParticipants, checkRetainedRuns } from './lib/board-identities.ts';
 import { pausedBoard } from '../src/lib/source-pauses.ts';
 import { LOCAL_BOARDS } from './lib/local-boards.ts';
 import { withoutNonModels } from './lib/not-models.ts';
@@ -415,7 +415,7 @@ for (const f of files) {
       else delete fieldReview[board.benchmark];
       if (dry && watched.flags.length) console.log(`    field watch: ${watched.flags.map((f) => `${f.field} (${f.kind}, ${f.why})`).join(', ')}`);
     };
-    if (!board.retainDatedRuns) updateFields(board);
+    if (!board.retainDatedRuns && !board.retainParticipants) updateFields(board);
     const rows: Row[] = [];
     const others: Row[] = [];
     const unmatched = new Set<string>();
@@ -442,11 +442,10 @@ for (const f of files) {
     }
     const previous = previousRows(board.benchmark);
     const duplicates = checkBoardIdentities(previous, { rows, others });
-    if (board.retainDatedRuns) {
-      // Keep the old field inventory with the old scores if a run disappears.
-      checkRetainedRuns(previous, { rows, others }, today(), board.retainDatedRuns);
-      updateFields(board);
-    }
+    // Keep the old field inventory with the old scores if a run disappears.
+    if (board.retainDatedRuns) checkRetainedRuns(previous, { rows, others }, today(), board.retainDatedRuns);
+    if (board.retainParticipants) checkRetainedParticipants(previous, { rows, others });
+    if (board.retainDatedRuns || board.retainParticipants) updateFields(board);
     if (duplicates) console.log(`  ${board.benchmark}: preserving ${duplicates} existing ambiguous groups`);
     console.log(`  ${board.benchmark}: ${raw.length} rows, ${rows.length} matched${unmatched.size ? `, unmatched: ${[...unmatched].slice(0, 12).join(' | ')}` : ''}`);
     if (dry) {

@@ -121345,6 +121345,39 @@
     "added": "2026-12-10"
   },
   {
+    "id": "evolvingresearch",
+    "name": "EvolvingResearch",
+    "category": "tool-use",
+    "subcategory": "tools-deep-research",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Research agents revise reports as users add, withdraw or change requirements. The authors adapted DRACO tasks into 150 conversations with 543 turns.",
+    "org": "Zhejiang University, Ant Group, and Nankai University",
+    "released": "2026-12-24",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.41016",
+      "repo": "https://github.com/zjukg/EvolvingResearch",
+      "leaderboard": "https://github.com/zjukg/EvolvingResearch#leaderboard",
+      "dataset": "https://github.com/zjukg/EvolvingResearch/blob/main/dataset/evolvingresearch_eval.json"
+    },
+    "access": "public",
+    "note": "All agents use the same ReAct harness with search, web retrieval and Python. DeepSeek-V4-Pro-0813 votes five times on each applicable check. Each scenario contributes a quarter of the overall score.",
+    "metric": "Overall score",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.41016v1",
+      "https://github.com/zjukg/EvolvingResearch#leaderboard",
+      "https://github.com/zjukg/EvolvingResearch/blob/main/docs/EVALUATION_DETAILS.md#leaderboard-evaluation-settings",
+      "https://github.com/zjukg/EvolvingResearch#news",
+      "https://github.com/zjukg/EvolvingResearch/commit/06e331d1e625e90750c8fb2a72501715c0457a96",
+      "https://github.com/zjukg/EvolvingResearch/commit/1dd796fdb6433070ab76a3c42eb59b9d06048e8e"
+    ],
+    "added": "2026-12-26"
+  },
+  {
     "id": "evomembench",
     "name": "EvoMemBench",
     "category": "tool-use",
@@ -307492,6 +307525,70 @@
       "https://github.com/linghuazhang01/RetailBench/blob/main/CITATION.cff"
     ],
     "added": "2026-11-20"
+  },
+  {
+    "id": "retakebench",
+    "name": "RetakeBench",
+    "category": "audio-video",
+    "subcategory": "video-generation",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "Video models replay a scene from a requested camera path. The benchmark checks the camera motion and the position of the moving subject.",
+    "org": "University of Illinois Urbana-Champaign, Technical University of Munich, University of Tübingen, and Netflix",
+    "released": "2026-12-24",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.41441",
+      "site": "https://retakebench.cvmlgroup.web.illinois.edu/",
+      "repo": "https://github.com/VVeiCao/RetakeBench",
+      "dataset": "https://huggingface.co/datasets/vveicao/RetakeBench"
+    },
+    "access": "registration",
+    "note": "Seven methods ran on 83 cases from 62 videos. Camera errors and object fidelity are separate. Qwen3-VL-32B judges subject recognition. All cases require accepting the dataset terms.",
+    "metric": "Object fidelity, R × cMaskIoU",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.41441v1",
+      "https://retakebench.cvmlgroup.web.illinois.edu/",
+      "https://github.com/VVeiCao/RetakeBench",
+      "https://huggingface.co/datasets/vveicao/RetakeBench",
+      "https://raw.githubusercontent.com/VVeiCao/RetakeBench/e8fd37693584360f9ab1269790e9864041af9c1f/docs/metrics.md"
+    ],
+    "added": "2026-12-26"
+  },
+  {
+    "id": "seasoned-place",
+    "name": "Seasoned Place",
+    "category": "robotics-embodied",
+    "subcategory": "robotics-reasoning",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Robots revisit an office and a conference room. The benchmark tracks 362 objects across 180 sessions and asks which objects moved and why.",
+    "org": "Seoul National University and Korea Advanced Institute of Science and Technology",
+    "released": "2026-12-24",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.41439",
+      "site": "https://seasoned-place.github.io/",
+      "repo": "https://github.com/JeonghwaHeo/seasoned-place",
+      "dataset": "https://huggingface.co/datasets/Y-Jang/seasoned-place"
+    },
+    "access": "public",
+    "note": "The authors report five tasks separately. The history tasks test familiar routines and a second setting where event times change.",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.41439v1",
+      "https://seasoned-place.github.io/",
+      "https://github.com/JeonghwaHeo/seasoned-place",
+      "https://huggingface.co/datasets/Y-Jang/seasoned-place",
+      "https://github.com/tentothepowerof3/preseasoned_slam",
+      "https://raw.githubusercontent.com/seasoned-place/seasoned-place.github.io/fb8eb4445fc607b3a99376e8df9e7d1429549720/app.js",
+      "https://raw.githubusercontent.com/seasoned-place/seasoned-place.github.io/fb8eb4445fc607b3a99376e8df9e7d1429549720/comparisons.js",
+      "https://arxiv.org/html/2612.41439v1#A5.SS2.p7.1"
+    ],
+    "added": "2026-12-26"
   },
   {
     "id": "retrace",
