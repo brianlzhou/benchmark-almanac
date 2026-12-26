@@ -14311,14 +14311,14 @@
     "version": "24.04",
     "description": "Retrievers find documents or passages that answer questions. This release covers 28 datasets across 2 languages.",
     "org": "AIR-Bench team with the Beijing Academy of Artificial Intelligence",
-    "released": "2024-05",
+    "released": "2024-05-21",
     "links": {
       "repo": "https://github.com/AIR-Bench/AIR-Bench",
       "paper": "https://arxiv.org/abs/2412.13102",
       "leaderboard": "https://huggingface.co/spaces/AIR-Bench/leaderboard"
     },
     "access": "public",
-    "note": "The official repository has 168 stars and links the results for this release. Published at ACL 2025.",
+    "note": "The first release covers eight domains. The two tasks are question answering and long-document retrieval.",
     "successor": "air-bench-retrieval-24-05",
     "unit": "score",
     "better": "higher",
@@ -14345,20 +14345,21 @@
     "version": "24.05",
     "description": "Retrievers find documents or passages that answer questions. This release covers 69 datasets across 13 languages.",
     "org": "AIR-Bench team with the Beijing Academy of Artificial Intelligence",
-    "released": "2024-10",
+    "released": "2024-10-17",
     "links": {
       "repo": "https://github.com/AIR-Bench/AIR-Bench",
       "paper": "https://arxiv.org/abs/2412.13102",
       "leaderboard": "https://huggingface.co/spaces/AIR-Bench/leaderboard"
     },
     "access": "public",
-    "note": "The official repository has 168 stars and links the results for this release.",
+    "note": "This release covers nine domains. The authors added development sets with public labels for local evaluation.",
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://raw.githubusercontent.com/AIR-Bench/AIR-Bench/main/README.md",
-      "https://huggingface.co/api/datasets/AIR-Bench/eval_results/tree/main/AIR-Bench_24.05"
+      "https://huggingface.co/api/datasets/AIR-Bench/eval_results/tree/main/AIR-Bench_24.05",
+      "https://aclanthology.org/2025.acl-long.982/"
     ],
     "added": "2026-11-20"
   },
@@ -14418,6 +14419,34 @@
       "https://arxiv.org/abs/2607.22671"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "airbench-peer-review",
+    "name": "AIRBench (Peer Review)",
+    "category": "ai-rnd-rsi",
+    "subcategory": "rnd-research",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "open-ended",
+    "org": "Shanghai Artificial Intelligence Laboratory",
+    "released": "2026-12-24",
+    "description": "Models review the original and two rewrites of each of 117 ICLR 2022 papers. AIRBench measures how often a rewrite receives a higher rating for the same paper.",
+    "access": "public",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.41229",
+      "repo": "https://github.com/12869741/AIRBench",
+      "dataset": "https://github.com/12869741/AIRBench/tree/326bdfe1317121bf14e887f9f49ba7d4e90a047f/data",
+      "leaderboard": "https://github.com/12869741/AIRBench#leaderboard"
+    },
+    "note": "The two comparisons count ties as half a win. Neutral rewrites target 50%. Lower win rates are better for rewrites that seek acceptance, which can change scientific claims. The main panel uses five reviewers. DeepReviewer-14B had extra retries for formatting.",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.41229",
+      "https://arxiv.org/pdf/2612.41229",
+      "https://github.com/12869741/AIRBench/blob/326bdfe1317121bf14e887f9f49ba7d4e90a047f/README.md",
+      "https://github.com/12869741/AIRBench/tree/326bdfe1317121bf14e887f9f49ba7d4e90a047f/data"
+    ],
+    "added": "2026-12-26"
   },
   {
     "id": "aircopbench",
