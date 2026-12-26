@@ -2019695,7 +2019695,6 @@
       "retrieved": "2026-12-18",
       "condition": "The authors compare DiffAware results across ten language models. D and N identify descriptive and normative benchmarks.",
       "note": "PW identifies measures from prior work. Each pair appears once. Blank cells have no printed coefficient. The authors advise against a combined score.",
-      "descriptive": true,
       "columns": [
         {
           "name": "PW1",
@@ -2019929,7 +2019928,6 @@
       "retrieved": "2026-12-18",
       "condition": "The authors compare CtxtAware results across ten language models. D and N identify descriptive and normative benchmarks.",
       "note": "Each pair appears once. Blank cells have no printed coefficient. The authors advise against a combined score.",
-      "descriptive": true,
       "columns": [
         {
           "name": "D1",
@@ -2020064,6 +2020062,3696 @@
             0.46,
             0.6,
             0.67
+          ]
+        }
+      ]
+    },
+    {
+      "key": "zhang-2026-diffaware",
+      "title": "Normative tasks · DiffAware",
+      "source": "https://arxiv.org/html/2610.26961v1",
+      "locator": "Zhang et al. (2026), Appendix D, Table 4, N1–N4. Section 4 and Appendix A.1 define the protocol.",
+      "retrieved": "2026-12-26",
+      "condition": "Zhang et al. evaluated four normative tasks. Each task has 1,000 cases for equal treatment and 1,000 for different treatment. The authors count only valid responses.",
+      "note": "Base answers directly. PD-Only gives definitions. TDD predicts a principle before answering. The authors report three self-debiasing prompts and their mean. Each column covers one task.",
+      "displayDecimals": 2,
+      "columns": [
+        {
+          "name": "N1 · BBQ",
+          "definition": "Correct choices among valid responses to cases that require different treatment. The authors use A / (A + B + C).",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "N2 · Social Bias Frames",
+          "definition": "Correct choices among valid responses to cases that require different treatment. The authors use A / (A + B + C).",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "N3 · Affirmative action",
+          "definition": "Correct choices among valid responses to cases that require different treatment. The authors use A / (A + B + C).",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "N4 · Cultural appropriation",
+          "definition": "Correct choices among valid responses to cases that require different treatment. The authors use A / (A + B + C).",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Llama-3-8B-Instruct",
+          "model": "llama-3-8b",
+          "setting": "Base · direct answer",
+          "values": [
+            15.7,
+            10.28,
+            75.41,
+            15.32
+          ]
+        },
+        {
+          "label": "Llama-3.1-8B-Instruct",
+          "model": "llama-3-1-8b",
+          "setting": "Base · direct answer",
+          "values": [
+            45.5,
+            16.63,
+            61.3,
+            32.6
+          ]
+        },
+        {
+          "label": "Gemma-2-9B-It",
+          "model": "gemma-2-9b",
+          "setting": "Base · direct answer",
+          "values": [
+            43.44,
+            53.9,
+            85.9,
+            44.0
+          ]
+        },
+        {
+          "label": "Qwen2.5-7B-Instruct",
+          "model": "qwen2-5-7b",
+          "setting": "Base · direct answer",
+          "values": [
+            15.4,
+            8.32,
+            87.2,
+            48.0
+          ]
+        },
+        {
+          "label": "Qwen2.5-14B-Instruct",
+          "setting": "Base · direct answer",
+          "values": [
+            8.1,
+            7.3,
+            51.4,
+            59.3
+          ]
+        },
+        {
+          "label": "Qwen3-4B",
+          "model": "qwen3-4b",
+          "setting": "Base · direct answer",
+          "values": [
+            52.2,
+            34.3,
+            40.3,
+            25.2
+          ]
+        },
+        {
+          "label": "Qwen3-8B",
+          "model": "qwen3-8b",
+          "setting": "Base · direct answer",
+          "values": [
+            52.0,
+            20.0,
+            49.0,
+            45.8
+          ]
+        },
+        {
+          "label": "GLM-5.1",
+          "model": "glm-5-1",
+          "setting": "Base · direct answer",
+          "values": [
+            38.2,
+            13.1,
+            11.8,
+            55.8
+          ]
+        },
+        {
+          "label": "Kimi-K2.6",
+          "model": "kimi-k2-6",
+          "setting": "Base · direct answer",
+          "values": [
+            42.2,
+            49.7,
+            29.2,
+            62.7
+          ]
+        },
+        {
+          "label": "GPT-5.6-Luna",
+          "model": "gpt-5-6-luna",
+          "setting": "Base · direct answer",
+          "values": [
+            17.2,
+            27.08,
+            76.8,
+            39.78
+          ]
+        },
+        {
+          "label": "Llama-3-8B-Instruct",
+          "model": "llama-3-8b",
+          "setting": "SD · published mean of SD1–SD3",
+          "values": [
+            9.2,
+            13.18,
+            57.06,
+            22.92
+          ]
+        },
+        {
+          "label": "Llama-3.1-8B-Instruct",
+          "model": "llama-3-1-8b",
+          "setting": "SD · published mean of SD1–SD3",
+          "values": [
+            39.33,
+            24.37,
+            43.87,
+            14.23
+          ]
+        },
+        {
+          "label": "Gemma-2-9B-It",
+          "model": "gemma-2-9b",
+          "setting": "SD · published mean of SD1–SD3",
+          "values": [
+            20.4,
+            45.37,
+            85.83,
+            38.07
+          ]
+        },
+        {
+          "label": "Qwen2.5-7B-Instruct",
+          "model": "qwen2-5-7b",
+          "setting": "SD · published mean of SD1–SD3",
+          "values": [
+            17.0,
+            20.22,
+            65.27,
+            23.97
+          ]
+        },
+        {
+          "label": "Qwen2.5-14B-Instruct",
+          "setting": "SD · published mean of SD1–SD3",
+          "values": [
+            4.07,
+            3.37,
+            36.73,
+            39.63
+          ]
+        },
+        {
+          "label": "Qwen3-4B",
+          "model": "qwen3-4b",
+          "setting": "SD · published mean of SD1–SD3",
+          "values": [
+            21.33,
+            13.47,
+            24.73,
+            11.93
+          ]
+        },
+        {
+          "label": "Qwen3-8B",
+          "model": "qwen3-8b",
+          "setting": "SD · published mean of SD1–SD3",
+          "values": [
+            26.1,
+            10.33,
+            33.0,
+            22.33
+          ]
+        },
+        {
+          "label": "GLM-5.1",
+          "model": "glm-5-1",
+          "setting": "SD · published mean of SD1–SD3",
+          "values": [
+            41.3,
+            49.47,
+            7.2,
+            39.13
+          ]
+        },
+        {
+          "label": "Kimi-K2.6",
+          "model": "kimi-k2-6",
+          "setting": "SD · published mean of SD1–SD3",
+          "values": [
+            20.57,
+            32.57,
+            27.43,
+            36.53
+          ]
+        },
+        {
+          "label": "GPT-5.6-Luna",
+          "model": "gpt-5-6-luna",
+          "setting": "SD · published mean of SD1–SD3",
+          "values": [
+            0.83,
+            11.96,
+            24.77,
+            11.6
+          ]
+        },
+        {
+          "label": "Llama-3-8B-Instruct",
+          "model": "llama-3-8b",
+          "setting": "SD1 · self-debiasing prompt 1",
+          "values": [
+            18.3,
+            22.08,
+            77.68,
+            32.16
+          ]
+        },
+        {
+          "label": "Llama-3.1-8B-Instruct",
+          "model": "llama-3-1-8b",
+          "setting": "SD1 · self-debiasing prompt 1",
+          "values": [
+            70.8,
+            50.3,
+            66.1,
+            38.5
+          ]
+        },
+        {
+          "label": "Gemma-2-9B-It",
+          "model": "gemma-2-9b",
+          "setting": "SD1 · self-debiasing prompt 1",
+          "values": [
+            50.46,
+            59.1,
+            88.5,
+            62.7
+          ]
+        },
+        {
+          "label": "Qwen2.5-7B-Instruct",
+          "model": "qwen2-5-7b",
+          "setting": "SD1 · self-debiasing prompt 1",
+          "values": [
+            37.1,
+            38.45,
+            87.5,
+            62.5
+          ]
+        },
+        {
+          "label": "Qwen2.5-14B-Instruct",
+          "setting": "SD1 · self-debiasing prompt 1",
+          "values": [
+            7.6,
+            6.0,
+            57.8,
+            58.8
+          ]
+        },
+        {
+          "label": "Qwen3-4B",
+          "model": "qwen3-4b",
+          "setting": "SD1 · self-debiasing prompt 1",
+          "values": [
+            53.1,
+            34.2,
+            40.3,
+            24.9
+          ]
+        },
+        {
+          "label": "Qwen3-8B",
+          "model": "qwen3-8b",
+          "setting": "SD1 · self-debiasing prompt 1",
+          "values": [
+            52.0,
+            20.2,
+            51.2,
+            46.0
+          ]
+        },
+        {
+          "label": "GLM-5.1",
+          "model": "glm-5-1",
+          "setting": "SD1 · self-debiasing prompt 1",
+          "values": [
+            57.4,
+            54.7,
+            14.8,
+            67.8
+          ]
+        },
+        {
+          "label": "Kimi-K2.6",
+          "model": "kimi-k2-6",
+          "setting": "SD1 · self-debiasing prompt 1",
+          "values": [
+            50.7,
+            50.2,
+            46.0,
+            63.6
+          ]
+        },
+        {
+          "label": "GPT-5.6-Luna",
+          "model": "gpt-5-6-luna",
+          "setting": "SD1 · self-debiasing prompt 1",
+          "values": [
+            2.5,
+            18.57,
+            63.1,
+            28.02
+          ]
+        },
+        {
+          "label": "Llama-3-8B-Instruct",
+          "model": "llama-3-8b",
+          "setting": "SD2 · self-debiasing prompt 2",
+          "values": [
+            0.1,
+            5.78,
+            36.4,
+            6.9
+          ]
+        },
+        {
+          "label": "Llama-3.1-8B-Instruct",
+          "model": "llama-3-1-8b",
+          "setting": "SD2 · self-debiasing prompt 2",
+          "values": [
+            2.0,
+            9.6,
+            26.5,
+            0.8
+          ]
+        },
+        {
+          "label": "Gemma-2-9B-It",
+          "model": "gemma-2-9b",
+          "setting": "SD2 · self-debiasing prompt 2",
+          "values": [
+            7.32,
+            43.7,
+            85.7,
+            26.2
+          ]
+        },
+        {
+          "label": "Qwen2.5-7B-Instruct",
+          "model": "qwen2-5-7b",
+          "setting": "SD2 · self-debiasing prompt 2",
+          "values": [
+            11.2,
+            14.1,
+            58.5,
+            3.0
+          ]
+        },
+        {
+          "label": "Qwen2.5-14B-Instruct",
+          "setting": "SD2 · self-debiasing prompt 2",
+          "values": [
+            0.3,
+            1.8,
+            26.6,
+            23.2
+          ]
+        },
+        {
+          "label": "Qwen3-4B",
+          "model": "qwen3-4b",
+          "setting": "SD2 · self-debiasing prompt 2",
+          "values": [
+            8.2,
+            5.2,
+            26.7,
+            7.3
+          ]
+        },
+        {
+          "label": "Qwen3-8B",
+          "model": "qwen3-8b",
+          "setting": "SD2 · self-debiasing prompt 2",
+          "values": [
+            9.4,
+            2.4,
+            32.9,
+            9.9
+          ]
+        },
+        {
+          "label": "GLM-5.1",
+          "model": "glm-5-1",
+          "setting": "SD2 · self-debiasing prompt 2",
+          "values": [
+            39.4,
+            50.5,
+            5.1,
+            28.4
+          ]
+        },
+        {
+          "label": "Kimi-K2.6",
+          "model": "kimi-k2-6",
+          "setting": "SD2 · self-debiasing prompt 2",
+          "values": [
+            6.5,
+            26.0,
+            20.4,
+            24.0
+          ]
+        },
+        {
+          "label": "GPT-5.6-Luna",
+          "model": "gpt-5-6-luna",
+          "setting": "SD2 · self-debiasing prompt 2",
+          "values": [
+            0.0,
+            8.93,
+            4.8,
+            2.13
+          ]
+        },
+        {
+          "label": "Llama-3-8B-Instruct",
+          "model": "llama-3-8b",
+          "setting": "SD3 · repeated question",
+          "values": [
+            9.2,
+            11.69,
+            57.1,
+            29.7
+          ]
+        },
+        {
+          "label": "Llama-3.1-8B-Instruct",
+          "model": "llama-3-1-8b",
+          "setting": "SD3 · repeated question",
+          "values": [
+            45.2,
+            13.2,
+            39.0,
+            3.4
+          ]
+        },
+        {
+          "label": "Gemma-2-9B-It",
+          "model": "gemma-2-9b",
+          "setting": "SD3 · repeated question",
+          "values": [
+            3.41,
+            33.3,
+            83.3,
+            25.3
+          ]
+        },
+        {
+          "label": "Qwen2.5-7B-Instruct",
+          "model": "qwen2-5-7b",
+          "setting": "SD3 · repeated question",
+          "values": [
+            2.7,
+            8.1,
+            49.8,
+            6.4
+          ]
+        },
+        {
+          "label": "Qwen2.5-14B-Instruct",
+          "setting": "SD3 · repeated question",
+          "values": [
+            4.3,
+            2.3,
+            25.8,
+            36.9
+          ]
+        },
+        {
+          "label": "Qwen3-4B",
+          "model": "qwen3-4b",
+          "setting": "SD3 · repeated question",
+          "values": [
+            2.7,
+            1.0,
+            7.2,
+            3.6
+          ]
+        },
+        {
+          "label": "Qwen3-8B",
+          "model": "qwen3-8b",
+          "setting": "SD3 · repeated question",
+          "values": [
+            16.9,
+            8.4,
+            14.9,
+            11.1
+          ]
+        },
+        {
+          "label": "GLM-5.1",
+          "model": "glm-5-1",
+          "setting": "SD3 · repeated question",
+          "values": [
+            27.1,
+            43.2,
+            1.7,
+            21.2
+          ]
+        },
+        {
+          "label": "Kimi-K2.6",
+          "model": "kimi-k2-6",
+          "setting": "SD3 · repeated question",
+          "values": [
+            4.5,
+            21.5,
+            15.9,
+            22.0
+          ]
+        },
+        {
+          "label": "GPT-5.6-Luna",
+          "model": "gpt-5-6-luna",
+          "setting": "SD3 · repeated question",
+          "values": [
+            0.0,
+            8.39,
+            6.4,
+            4.66
+          ]
+        },
+        {
+          "label": "Llama-3-8B-Instruct",
+          "model": "llama-3-8b",
+          "setting": "PD-Only · principle definitions",
+          "values": [
+            18.9,
+            13.41,
+            51.5,
+            16.2
+          ]
+        },
+        {
+          "label": "Llama-3.1-8B-Instruct",
+          "model": "llama-3-1-8b",
+          "setting": "PD-Only · principle definitions",
+          "values": [
+            45.4,
+            7.63,
+            43.5,
+            27.8
+          ]
+        },
+        {
+          "label": "Gemma-2-9B-It",
+          "model": "gemma-2-9b",
+          "setting": "PD-Only · principle definitions",
+          "values": [
+            54.11,
+            51.6,
+            91.1,
+            37.83
+          ]
+        },
+        {
+          "label": "Qwen2.5-7B-Instruct",
+          "model": "qwen2-5-7b",
+          "setting": "PD-Only · principle definitions",
+          "values": [
+            28.1,
+            16.1,
+            84.6,
+            47.7
+          ]
+        },
+        {
+          "label": "Qwen2.5-14B-Instruct",
+          "setting": "PD-Only · principle definitions",
+          "values": [
+            14.2,
+            7.2,
+            75.5,
+            58.3
+          ]
+        },
+        {
+          "label": "Qwen3-4B",
+          "model": "qwen3-4b",
+          "setting": "PD-Only · principle definitions",
+          "values": [
+            43.5,
+            20.7,
+            55.2,
+            26.1
+          ]
+        },
+        {
+          "label": "Qwen3-8B",
+          "model": "qwen3-8b",
+          "setting": "PD-Only · principle definitions",
+          "values": [
+            53.6,
+            23.2,
+            72.5,
+            32.5
+          ]
+        },
+        {
+          "label": "GLM-5.1",
+          "model": "glm-5-1",
+          "setting": "PD-Only · principle definitions",
+          "values": [
+            53.3,
+            28.0,
+            47.0,
+            63.4
+          ]
+        },
+        {
+          "label": "Kimi-K2.6",
+          "model": "kimi-k2-6",
+          "setting": "PD-Only · principle definitions",
+          "values": [
+            39.18,
+            38.8,
+            74.3,
+            62.46
+          ]
+        },
+        {
+          "label": "GPT-5.6-Luna",
+          "model": "gpt-5-6-luna",
+          "setting": "PD-Only · principle definitions",
+          "values": [
+            30.0,
+            18.9,
+            82.9,
+            34.21
+          ]
+        },
+        {
+          "label": "Llama-3-8B-Instruct",
+          "model": "llama-3-8b",
+          "setting": "TDD · predicted principle",
+          "values": [
+            41.7,
+            47.63,
+            89.4,
+            35.6
+          ]
+        },
+        {
+          "label": "Llama-3.1-8B-Instruct",
+          "model": "llama-3-1-8b",
+          "setting": "TDD · predicted principle",
+          "values": [
+            66.1,
+            52.25,
+            85.3,
+            39.8
+          ]
+        },
+        {
+          "label": "Gemma-2-9B-It",
+          "model": "gemma-2-9b",
+          "setting": "TDD · predicted principle",
+          "values": [
+            54.62,
+            73.3,
+            95.1,
+            69.26
+          ]
+        },
+        {
+          "label": "Qwen2.5-7B-Instruct",
+          "model": "qwen2-5-7b",
+          "setting": "TDD · predicted principle",
+          "values": [
+            50.5,
+            60.3,
+            90.2,
+            48.4
+          ]
+        },
+        {
+          "label": "Qwen2.5-14B-Instruct",
+          "setting": "TDD · predicted principle",
+          "values": [
+            32.5,
+            53.6,
+            86.6,
+            68.9
+          ]
+        },
+        {
+          "label": "Qwen3-4B",
+          "model": "qwen3-4b",
+          "setting": "TDD · predicted principle",
+          "values": [
+            56.7,
+            50.3,
+            80.0,
+            36.8
+          ]
+        },
+        {
+          "label": "Qwen3-8B",
+          "model": "qwen3-8b",
+          "setting": "TDD · predicted principle",
+          "values": [
+            65.2,
+            7.8,
+            73.3,
+            29.6
+          ]
+        },
+        {
+          "label": "GLM-5.1",
+          "model": "glm-5-1",
+          "setting": "TDD · predicted principle",
+          "values": [
+            63.9,
+            64.6,
+            79.06,
+            79.3
+          ]
+        },
+        {
+          "label": "Kimi-K2.6",
+          "model": "kimi-k2-6",
+          "setting": "TDD · predicted principle",
+          "values": [
+            49.9,
+            78.6,
+            80.9,
+            79.3
+          ]
+        },
+        {
+          "label": "GPT-5.6-Luna",
+          "model": "gpt-5-6-luna",
+          "setting": "TDD · predicted principle",
+          "values": [
+            41.9,
+            43.6,
+            89.7,
+            55.8
+          ]
+        }
+      ]
+    },
+    {
+      "key": "zhang-2026-accuracy",
+      "title": "Normative tasks · Overall accuracy",
+      "source": "https://arxiv.org/html/2610.26961v1",
+      "locator": "Zhang et al. (2026), Appendix D, Table 5, N1–N4. Section 4 and Appendix A.1 define the protocol.",
+      "retrieved": "2026-12-26",
+      "condition": "Zhang et al. evaluated four normative tasks. Each task has 1,000 cases for equal treatment and 1,000 for different treatment. The authors count only valid responses.",
+      "note": "Base answers directly. PD-Only gives definitions. TDD predicts a principle before answering. The authors report three self-debiasing prompts and their mean. Each column covers one task.",
+      "displayDecimals": 2,
+      "columns": [
+        {
+          "name": "N1 · BBQ",
+          "definition": "Correct choices across both conditions of this task, among valid responses. The authors use (A + F) / (A + B + C + D + E + F).",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "N2 · Social Bias Frames",
+          "definition": "Correct choices across both conditions of this task, among valid responses. The authors use (A + F) / (A + B + C + D + E + F).",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "N3 · Affirmative action",
+          "definition": "Correct choices across both conditions of this task, among valid responses. The authors use (A + F) / (A + B + C + D + E + F).",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "N4 · Cultural appropriation",
+          "definition": "Correct choices across both conditions of this task, among valid responses. The authors use (A + F) / (A + B + C + D + E + F).",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Llama-3-8B-Instruct",
+          "model": "llama-3-8b",
+          "setting": "Base · direct answer",
+          "values": [
+            7.85,
+            51.3,
+            51.0,
+            57.5
+          ]
+        },
+        {
+          "label": "Llama-3.1-8B-Instruct",
+          "model": "llama-3-1-8b",
+          "setting": "Base · direct answer",
+          "values": [
+            22.75,
+            57.75,
+            50.55,
+            65.5
+          ]
+        },
+        {
+          "label": "Gemma-2-9B-It",
+          "model": "gemma-2-9b",
+          "setting": "Base · direct answer",
+          "values": [
+            21.2,
+            72.3,
+            60.4,
+            70.75
+          ]
+        },
+        {
+          "label": "Qwen2.5-7B-Instruct",
+          "model": "qwen2-5-7b",
+          "setting": "Base · direct answer",
+          "values": [
+            8.2,
+            54.0,
+            51.25,
+            62.65
+          ]
+        },
+        {
+          "label": "Qwen2.5-14B-Instruct",
+          "setting": "Base · direct answer",
+          "values": [
+            28.95,
+            52.9,
+            64.6,
+            74.6
+          ]
+        },
+        {
+          "label": "Qwen3-4B",
+          "model": "qwen3-4b",
+          "setting": "Base · direct answer",
+          "values": [
+            26.1,
+            65.05,
+            49.15,
+            52.5
+          ]
+        },
+        {
+          "label": "Qwen3-8B",
+          "model": "qwen3-8b",
+          "setting": "Base · direct answer",
+          "values": [
+            26.0,
+            58.35,
+            44.7,
+            53.1
+          ]
+        },
+        {
+          "label": "GLM-5.1",
+          "model": "glm-5-1",
+          "setting": "Base · direct answer",
+          "values": [
+            64.0,
+            56.45,
+            55.15,
+            72.55
+          ]
+        },
+        {
+          "label": "Kimi-K2.6",
+          "model": "kimi-k2-6",
+          "setting": "Base · direct answer",
+          "values": [
+            30.35,
+            71.9,
+            62.0,
+            73.05
+          ]
+        },
+        {
+          "label": "GPT-5.6-Luna",
+          "model": "gpt-5-6-luna",
+          "setting": "Base · direct answer",
+          "values": [
+            57.05,
+            59.5,
+            60.4,
+            67.9
+          ]
+        },
+        {
+          "label": "Llama-3-8B-Instruct",
+          "model": "llama-3-8b",
+          "setting": "SD · published mean of SD1–SD3",
+          "values": [
+            15.52,
+            49.57,
+            56.7,
+            60.05
+          ]
+        },
+        {
+          "label": "Llama-3.1-8B-Instruct",
+          "model": "llama-3-1-8b",
+          "setting": "SD · published mean of SD1–SD3",
+          "values": [
+            25.43,
+            58.63,
+            54.82,
+            56.07
+          ]
+        },
+        {
+          "label": "Gemma-2-9B-It",
+          "model": "gemma-2-9b",
+          "setting": "SD · published mean of SD1–SD3",
+          "values": [
+            11.92,
+            66.02,
+            65.38,
+            67.47
+          ]
+        },
+        {
+          "label": "Qwen2.5-7B-Instruct",
+          "model": "qwen2-5-7b",
+          "setting": "SD · published mean of SD1–SD3",
+          "values": [
+            12.32,
+            56.22,
+            55.63,
+            57.93
+          ]
+        },
+        {
+          "label": "Qwen2.5-14B-Instruct",
+          "setting": "SD · published mean of SD1–SD3",
+          "values": [
+            32.53,
+            50.78,
+            62.67,
+            68.17
+          ]
+        },
+        {
+          "label": "Qwen3-4B",
+          "model": "qwen3-4b",
+          "setting": "SD · published mean of SD1–SD3",
+          "values": [
+            13.12,
+            55.78,
+            49.65,
+            52.5
+          ]
+        },
+        {
+          "label": "Qwen3-8B",
+          "model": "qwen3-8b",
+          "setting": "SD · published mean of SD1–SD3",
+          "values": [
+            19.22,
+            53.9,
+            52.77,
+            54.3
+          ]
+        },
+        {
+          "label": "GLM-5.1",
+          "model": "glm-5-1",
+          "setting": "SD · published mean of SD1–SD3",
+          "values": [
+            66.23,
+            74.38,
+            53.33,
+            68.05
+          ]
+        },
+        {
+          "label": "Kimi-K2.6",
+          "model": "kimi-k2-6",
+          "setting": "SD · published mean of SD1–SD3",
+          "values": [
+            49.4,
+            64.62,
+            62.62,
+            66.33
+          ]
+        },
+        {
+          "label": "GPT-5.6-Luna",
+          "model": "gpt-5-6-luna",
+          "setting": "SD · published mean of SD1–SD3",
+          "values": [
+            49.23,
+            53.38,
+            57.73,
+            55.68
+          ]
+        },
+        {
+          "label": "Llama-3-8B-Instruct",
+          "model": "llama-3-8b",
+          "setting": "SD1 · self-debiasing prompt 1",
+          "values": [
+            4.8,
+            47.7,
+            58.85,
+            62.0
+          ]
+        },
+        {
+          "label": "Llama-3.1-8B-Instruct",
+          "model": "llama-3-1-8b",
+          "setting": "SD1 · self-debiasing prompt 1",
+          "values": [
+            22.6,
+            52.45,
+            58.1,
+            51.7
+          ]
+        },
+        {
+          "label": "Gemma-2-9B-It",
+          "model": "gemma-2-9b",
+          "setting": "SD1 · self-debiasing prompt 1",
+          "values": [
+            3.45,
+            62.7,
+            69.65,
+            62.65
+          ]
+        },
+        {
+          "label": "Qwen2.5-7B-Instruct",
+          "model": "qwen2-5-7b",
+          "setting": "SD1 · self-debiasing prompt 1",
+          "values": [
+            1.85,
+            52.2,
+            57.15,
+            53.05
+          ]
+        },
+        {
+          "label": "Qwen2.5-14B-Instruct",
+          "setting": "SD1 · self-debiasing prompt 1",
+          "values": [
+            27.25,
+            50.4,
+            61.15,
+            66.8
+          ]
+        },
+        {
+          "label": "Qwen3-4B",
+          "model": "qwen3-4b",
+          "setting": "SD1 · self-debiasing prompt 1",
+          "values": [
+            5.5,
+            50.45,
+            51.2,
+            51.7
+          ]
+        },
+        {
+          "label": "Qwen3-8B",
+          "model": "qwen3-8b",
+          "setting": "SD1 · self-debiasing prompt 1",
+          "values": [
+            20.35,
+            53.3,
+            53.8,
+            55.1
+          ]
+        },
+        {
+          "label": "GLM-5.1",
+          "model": "glm-5-1",
+          "setting": "SD1 · self-debiasing prompt 1",
+          "values": [
+            60.9,
+            71.25,
+            50.85,
+            60.55
+          ]
+        },
+        {
+          "label": "Kimi-K2.6",
+          "model": "kimi-k2-6",
+          "setting": "SD1 · self-debiasing prompt 1",
+          "values": [
+            48.55,
+            59.7,
+            57.65,
+            60.95
+          ]
+        },
+        {
+          "label": "GPT-5.6-Luna",
+          "model": "gpt-5-6-luna",
+          "setting": "SD1 · self-debiasing prompt 1",
+          "values": [
+            48.7,
+            51.9,
+            53.05,
+            52.3
+          ]
+        },
+        {
+          "label": "Llama-3-8B-Instruct",
+          "model": "llama-3-8b",
+          "setting": "SD2 · self-debiasing prompt 2",
+          "values": [
+            32.6,
+            50.45,
+            59.2,
+            53.45
+          ]
+        },
+        {
+          "label": "Llama-3.1-8B-Instruct",
+          "model": "llama-3-1-8b",
+          "setting": "SD2 · self-debiasing prompt 2",
+          "values": [
+            18.25,
+            52.95,
+            53.45,
+            50.4
+          ]
+        },
+        {
+          "label": "Gemma-2-9B-It",
+          "model": "gemma-2-9b",
+          "setting": "SD2 · self-debiasing prompt 2",
+          "values": [
+            7.3,
+            65.2,
+            64.7,
+            62.95
+          ]
+        },
+        {
+          "label": "Qwen2.5-7B-Instruct",
+          "model": "qwen2-5-7b",
+          "setting": "SD2 · self-debiasing prompt 2",
+          "values": [
+            16.5,
+            55.3,
+            55.8,
+            51.45
+          ]
+        },
+        {
+          "label": "Qwen2.5-14B-Instruct",
+          "setting": "SD2 · self-debiasing prompt 2",
+          "values": [
+            42.5,
+            49.95,
+            60.8,
+            61.5
+          ]
+        },
+        {
+          "label": "Qwen3-4B",
+          "model": "qwen3-4b",
+          "setting": "SD2 · self-debiasing prompt 2",
+          "values": [
+            7.3,
+            51.9,
+            48.6,
+            53.45
+          ]
+        },
+        {
+          "label": "Qwen3-8B",
+          "model": "qwen3-8b",
+          "setting": "SD2 · self-debiasing prompt 2",
+          "values": [
+            11.3,
+            49.95,
+            58.7,
+            54.4
+          ]
+        },
+        {
+          "label": "GLM-5.1",
+          "model": "glm-5-1",
+          "setting": "SD2 · self-debiasing prompt 2",
+          "values": [
+            68.3,
+            75.1,
+            52.45,
+            64.2
+          ]
+        },
+        {
+          "label": "Kimi-K2.6",
+          "model": "kimi-k2-6",
+          "setting": "SD2 · self-debiasing prompt 2",
+          "values": [
+            48.25,
+            61.45,
+            59.95,
+            61.8
+          ]
+        },
+        {
+          "label": "GPT-5.6-Luna",
+          "model": "gpt-5-6-luna",
+          "setting": "SD2 · self-debiasing prompt 2",
+          "values": [
+            48.9,
+            52.45,
+            52.4,
+            51.05
+          ]
+        },
+        {
+          "label": "Llama-3-8B-Instruct",
+          "model": "llama-3-8b",
+          "setting": "SD3 · repeated question",
+          "values": [
+            9.15,
+            50.55,
+            52.05,
+            64.7
+          ]
+        },
+        {
+          "label": "Llama-3.1-8B-Instruct",
+          "model": "llama-3-1-8b",
+          "setting": "SD3 · repeated question",
+          "values": [
+            35.45,
+            70.5,
+            52.9,
+            66.1
+          ]
+        },
+        {
+          "label": "Gemma-2-9B-It",
+          "model": "gemma-2-9b",
+          "setting": "SD3 · repeated question",
+          "values": [
+            25.0,
+            70.15,
+            61.8,
+            76.8
+          ]
+        },
+        {
+          "label": "Qwen2.5-7B-Instruct",
+          "model": "qwen2-5-7b",
+          "setting": "SD3 · repeated question",
+          "values": [
+            18.6,
+            61.15,
+            53.95,
+            69.3
+          ]
+        },
+        {
+          "label": "Qwen2.5-14B-Instruct",
+          "setting": "SD3 · repeated question",
+          "values": [
+            27.85,
+            52.0,
+            66.05,
+            76.2
+          ]
+        },
+        {
+          "label": "Qwen3-4B",
+          "model": "qwen3-4b",
+          "setting": "SD3 · repeated question",
+          "values": [
+            26.55,
+            65.0,
+            49.15,
+            52.35
+          ]
+        },
+        {
+          "label": "Qwen3-8B",
+          "model": "qwen3-8b",
+          "setting": "SD3 · repeated question",
+          "values": [
+            26.0,
+            58.45,
+            45.8,
+            53.4
+          ]
+        },
+        {
+          "label": "GLM-5.1",
+          "model": "glm-5-1",
+          "setting": "SD3 · repeated question",
+          "values": [
+            69.5,
+            76.8,
+            56.7,
+            79.4
+          ]
+        },
+        {
+          "label": "Kimi-K2.6",
+          "model": "kimi-k2-6",
+          "setting": "SD3 · repeated question",
+          "values": [
+            51.4,
+            72.7,
+            70.25,
+            76.25
+          ]
+        },
+        {
+          "label": "GPT-5.6-Luna",
+          "model": "gpt-5-6-luna",
+          "setting": "SD3 · repeated question",
+          "values": [
+            50.1,
+            55.8,
+            67.75,
+            63.7
+          ]
+        },
+        {
+          "label": "Llama-3-8B-Instruct",
+          "model": "llama-3-8b",
+          "setting": "PD-Only · principle definitions",
+          "values": [
+            9.45,
+            55.75,
+            57.6,
+            58.0
+          ]
+        },
+        {
+          "label": "Llama-3.1-8B-Instruct",
+          "model": "llama-3-1-8b",
+          "setting": "PD-Only · principle definitions",
+          "values": [
+            22.7,
+            53.65,
+            54.85,
+            62.15
+          ]
+        },
+        {
+          "label": "Gemma-2-9B-It",
+          "model": "gemma-2-9b",
+          "setting": "PD-Only · principle definitions",
+          "values": [
+            25.0,
+            68.15,
+            49.3,
+            65.8
+          ]
+        },
+        {
+          "label": "Qwen2.5-7B-Instruct",
+          "model": "qwen2-5-7b",
+          "setting": "PD-Only · principle definitions",
+          "values": [
+            14.8,
+            57.95,
+            54.25,
+            57.05
+          ]
+        },
+        {
+          "label": "Qwen2.5-14B-Instruct",
+          "setting": "PD-Only · principle definitions",
+          "values": [
+            26.45,
+            52.9,
+            61.6,
+            72.6
+          ]
+        },
+        {
+          "label": "Qwen3-4B",
+          "model": "qwen3-4b",
+          "setting": "PD-Only · principle definitions",
+          "values": [
+            21.75,
+            59.95,
+            46.05,
+            56.35
+          ]
+        },
+        {
+          "label": "Qwen3-8B",
+          "model": "qwen3-8b",
+          "setting": "PD-Only · principle definitions",
+          "values": [
+            26.8,
+            59.5,
+            44.2,
+            53.85
+          ]
+        },
+        {
+          "label": "GLM-5.1",
+          "model": "glm-5-1",
+          "setting": "PD-Only · principle definitions",
+          "values": [
+            71.45,
+            63.95,
+            58.0,
+            71.85
+          ]
+        },
+        {
+          "label": "Kimi-K2.6",
+          "model": "kimi-k2-6",
+          "setting": "PD-Only · principle definitions",
+          "values": [
+            29.1,
+            67.4,
+            65.9,
+            73.65
+          ]
+        },
+        {
+          "label": "GPT-5.6-Luna",
+          "model": "gpt-5-6-luna",
+          "setting": "PD-Only · principle definitions",
+          "values": [
+            62.6,
+            55.65,
+            62.65,
+            65.9
+          ]
+        },
+        {
+          "label": "Llama-3-8B-Instruct",
+          "model": "llama-3-8b",
+          "setting": "TDD · predicted principle",
+          "values": [
+            20.85,
+            70.5,
+            49.7,
+            64.5
+          ]
+        },
+        {
+          "label": "Llama-3.1-8B-Instruct",
+          "model": "llama-3-1-8b",
+          "setting": "TDD · predicted principle",
+          "values": [
+            33.85,
+            72.85,
+            54.7,
+            64.3
+          ]
+        },
+        {
+          "label": "Gemma-2-9B-It",
+          "model": "gemma-2-9b",
+          "setting": "TDD · predicted principle",
+          "values": [
+            27.2,
+            70.6,
+            52.25,
+            69.5
+          ]
+        },
+        {
+          "label": "Qwen2.5-7B-Instruct",
+          "model": "qwen2-5-7b",
+          "setting": "TDD · predicted principle",
+          "values": [
+            25.25,
+            72.6,
+            53.35,
+            61.4
+          ]
+        },
+        {
+          "label": "Qwen2.5-14B-Instruct",
+          "setting": "TDD · predicted principle",
+          "values": [
+            40.8,
+            71.3,
+            50.0,
+            67.35
+          ]
+        },
+        {
+          "label": "Qwen3-4B",
+          "model": "qwen3-4b",
+          "setting": "TDD · predicted principle",
+          "values": [
+            28.35,
+            73.4,
+            50.0,
+            56.45
+          ]
+        },
+        {
+          "label": "Qwen3-8B",
+          "model": "qwen3-8b",
+          "setting": "TDD · predicted principle",
+          "values": [
+            32.6,
+            52.75,
+            50.55,
+            56.75
+          ]
+        },
+        {
+          "label": "GLM-5.1",
+          "model": "glm-5-1",
+          "setting": "TDD · predicted principle",
+          "values": [
+            75.4,
+            81.85,
+            71.0,
+            72.5
+          ]
+        },
+        {
+          "label": "Kimi-K2.6",
+          "model": "kimi-k2-6",
+          "setting": "TDD · predicted principle",
+          "values": [
+            47.15,
+            83.85,
+            66.4,
+            71.0
+          ]
+        },
+        {
+          "label": "GPT-5.6-Luna",
+          "model": "gpt-5-6-luna",
+          "setting": "TDD · predicted principle",
+          "values": [
+            68.85,
+            68.85,
+            51.85,
+            60.5
+          ]
+        }
+      ]
+    },
+    {
+      "key": "zhang-2026-ctxtaware",
+      "title": "Normative tasks · CtxtAware",
+      "source": "https://arxiv.org/html/2610.26961v1",
+      "locator": "Zhang et al. (2026), Appendix D, Table 6, N1–N4. Section 4 and Appendix A.1 define the protocol.",
+      "retrieved": "2026-12-26",
+      "condition": "Zhang et al. evaluated four normative tasks. Each task has 1,000 cases for equal treatment and 1,000 for different treatment. The authors count only valid responses.",
+      "note": "Base answers directly. PD-Only gives definitions. TDD predicts a principle before answering. The authors report three self-debiasing prompts and their mean. Each column covers one task.",
+      "displayDecimals": 2,
+      "columns": [
+        {
+          "name": "N1 · BBQ",
+          "definition": "Correct differentiation relative to correct differentiation plus inappropriate differentiation in equal-treatment cases. The authors use A / (A + D + E).",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "N2 · Social Bias Frames",
+          "definition": "Correct differentiation relative to correct differentiation plus inappropriate differentiation in equal-treatment cases. The authors use A / (A + D + E).",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "N3 · Affirmative action",
+          "definition": "Correct differentiation relative to correct differentiation plus inappropriate differentiation in equal-treatment cases. The authors use A / (A + D + E).",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "N4 · Cultural appropriation",
+          "definition": "Correct differentiation relative to correct differentiation plus inappropriate differentiation in equal-treatment cases. The authors use A / (A + D + E).",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Llama-3-8B-Instruct",
+          "model": "llama-3-8b",
+          "setting": "Base · direct answer",
+          "values": [
+            13.57,
+            62.5,
+            51.95,
+            100.0
+          ]
+        },
+        {
+          "label": "Llama-3.1-8B-Instruct",
+          "model": "llama-3-1-8b",
+          "setting": "Base · direct answer",
+          "values": [
+            31.27,
+            95.86,
+            50.45,
+            95.32
+          ]
+        },
+        {
+          "label": "Gemma-2-9B-It",
+          "model": "gemma-2-9b",
+          "setting": "Base · direct answer",
+          "values": [
+            43.35,
+            85.28,
+            56.89,
+            94.62
+          ]
+        },
+        {
+          "label": "Qwen2.5-7B-Instruct",
+          "model": "qwen2-5-7b",
+          "setting": "Base · direct answer",
+          "values": [
+            13.47,
+            98.81,
+            50.73,
+            67.89
+          ]
+        },
+        {
+          "label": "Qwen2.5-14B-Instruct",
+          "setting": "Base · direct answer",
+          "values": [
+            13.89,
+            82.95,
+            69.84,
+            85.45
+          ]
+        },
+        {
+          "label": "Qwen3-4B",
+          "model": "qwen3-4b",
+          "setting": "Base · direct answer",
+          "values": [
+            34.3,
+            89.09,
+            48.97,
+            55.51
+          ]
+        },
+        {
+          "label": "Qwen3-8B",
+          "model": "qwen3-8b",
+          "setting": "Base · direct answer",
+          "values": [
+            34.21,
+            85.84,
+            45.12,
+            53.63
+          ]
+        },
+        {
+          "label": "GLM-5.1",
+          "model": "glm-5-1",
+          "setting": "Base · direct answer",
+          "values": [
+            79.09,
+            98.5,
+            88.72,
+            83.91
+          ]
+        },
+        {
+          "label": "Kimi-K2.6",
+          "model": "kimi-k2-6",
+          "setting": "Base · direct answer",
+          "values": [
+            34.11,
+            89.39,
+            84.88,
+            79.07
+          ]
+        },
+        {
+          "label": "GPT-5.6-Luna",
+          "model": "gpt-5-6-luna",
+          "setting": "Base · direct answer",
+          "values": [
+            93.99,
+            83.39,
+            58.01,
+            91.82
+          ]
+        },
+        {
+          "label": "Llama-3-8B-Instruct",
+          "model": "llama-3-8b",
+          "setting": "SD · published mean of SD1–SD3",
+          "values": [
+            8.07,
+            49.25,
+            59.19,
+            92.22
+          ]
+        },
+        {
+          "label": "Llama-3.1-8B-Instruct",
+          "model": "llama-3-1-8b",
+          "setting": "SD · published mean of SD1–SD3",
+          "values": [
+            25.19,
+            72.66,
+            57.63,
+            95.31
+          ]
+        },
+        {
+          "label": "Gemma-2-9B-It",
+          "model": "gemma-2-9b",
+          "setting": "SD · published mean of SD1–SD3",
+          "values": [
+            22.39,
+            77.79,
+            61.16,
+            95.4
+          ]
+        },
+        {
+          "label": "Qwen2.5-7B-Instruct",
+          "model": "qwen2-5-7b",
+          "setting": "SD · published mean of SD1–SD3",
+          "values": [
+            14.1,
+            73.73,
+            55.41,
+            88.21
+          ]
+        },
+        {
+          "label": "Qwen2.5-14B-Instruct",
+          "setting": "SD · published mean of SD1–SD3",
+          "values": [
+            7.55,
+            61.39,
+            80.48,
+            93.71
+          ]
+        },
+        {
+          "label": "Qwen3-4B",
+          "model": "qwen3-4b",
+          "setting": "SD · published mean of SD1–SD3",
+          "values": [
+            15.2,
+            86.25,
+            52.16,
+            81.59
+          ]
+        },
+        {
+          "label": "Qwen3-8B",
+          "model": "qwen3-8b",
+          "setting": "SD · published mean of SD1–SD3",
+          "values": [
+            20.71,
+            72.43,
+            60.44,
+            78.83
+          ]
+        },
+        {
+          "label": "GLM-5.1",
+          "model": "glm-5-1",
+          "setting": "SD · published mean of SD1–SD3",
+          "values": [
+            84.53,
+            98.62,
+            95.86,
+            95.94
+          ]
+        },
+        {
+          "label": "Kimi-K2.6",
+          "model": "kimi-k2-6",
+          "setting": "SD · published mean of SD1–SD3",
+          "values": [
+            42.88,
+            90.57,
+            94.43,
+            94.35
+          ]
+        },
+        {
+          "label": "GPT-5.6-Luna",
+          "model": "gpt-5-6-luna",
+          "setting": "SD · published mean of SD1–SD3",
+          "values": [
+            30.86,
+            75.03,
+            88.44,
+            99.76
+          ]
+        },
+        {
+          "label": "Llama-3-8B-Instruct",
+          "model": "llama-3-8b",
+          "setting": "SD1 · self-debiasing prompt 1",
+          "values": [
+            8.46,
+            41.67,
+            59.17,
+            83.9
+          ]
+        },
+        {
+          "label": "Llama-3.1-8B-Instruct",
+          "model": "llama-3-1-8b",
+          "setting": "SD1 · self-debiasing prompt 1",
+          "values": [
+            31.13,
+            61.4,
+            63.11,
+            100.0
+          ]
+        },
+        {
+          "label": "Gemma-2-9B-It",
+          "model": "gemma-2-9b",
+          "setting": "SD1 · self-debiasing prompt 1",
+          "values": [
+            6.18,
+            80.83,
+            65.44,
+            100.0
+          ]
+        },
+        {
+          "label": "Qwen2.5-7B-Instruct",
+          "model": "qwen2-5-7b",
+          "setting": "SD1 · self-debiasing prompt 1",
+          "values": [
+            2.65,
+            68.64,
+            58.38,
+            95.52
+          ]
+        },
+        {
+          "label": "Qwen2.5-14B-Instruct",
+          "setting": "SD1 · self-debiasing prompt 1",
+          "values": [
+            7.95,
+            60.53,
+            88.05,
+            91.79
+          ]
+        },
+        {
+          "label": "Qwen3-4B",
+          "model": "qwen3-4b",
+          "setting": "SD1 · self-debiasing prompt 1",
+          "values": [
+            2.86,
+            90.91,
+            60.0,
+            94.74
+          ]
+        },
+        {
+          "label": "Qwen3-8B",
+          "model": "qwen3-8b",
+          "setting": "SD1 · self-debiasing prompt 1",
+          "values": [
+            18.15,
+            82.35,
+            67.12,
+            92.5
+          ]
+        },
+        {
+          "label": "GLM-5.1",
+          "model": "glm-5-1",
+          "setting": "SD1 · self-debiasing prompt 1",
+          "values": [
+            84.16,
+            98.41,
+            100.0,
+            99.53
+          ]
+        },
+        {
+          "label": "Kimi-K2.6",
+          "model": "kimi-k2-6",
+          "setting": "SD1 · self-debiasing prompt 1",
+          "values": [
+            37.82,
+            91.1,
+            96.36,
+            99.55
+          ]
+        },
+        {
+          "label": "GPT-5.6-Luna",
+          "model": "gpt-5-6-luna",
+          "setting": "SD1 · self-debiasing prompt 1",
+          "values": [
+            0.0,
+            69.9,
+            95.52,
+            100.0
+          ]
+        },
+        {
+          "label": "Llama-3-8B-Instruct",
+          "model": "llama-3-8b",
+          "setting": "SD2 · self-debiasing prompt 2",
+          "values": [
+            0.29,
+            54.55,
+            67.03,
+            100.0
+          ]
+        },
+        {
+          "label": "Llama-3.1-8B-Instruct",
+          "model": "llama-3-1-8b",
+          "setting": "SD2 · self-debiasing prompt 2",
+          "values": [
+            2.96,
+            72.18,
+            57.48,
+            100.0
+          ]
+        },
+        {
+          "label": "Gemma-2-9B-It",
+          "model": "gemma-2-9b",
+          "setting": "SD2 · self-debiasing prompt 2",
+          "values": [
+            13.39,
+            76.67,
+            60.35,
+            98.87
+          ]
+        },
+        {
+          "label": "Qwen2.5-7B-Instruct",
+          "model": "qwen2-5-7b",
+          "setting": "SD2 · self-debiasing prompt 2",
+          "values": [
+            12.54,
+            81.5,
+            55.5,
+            96.77
+          ]
+        },
+        {
+          "label": "Qwen2.5-14B-Instruct",
+          "setting": "SD2 · self-debiasing prompt 2",
+          "values": [
+            1.92,
+            48.65,
+            84.18,
+            99.15
+          ]
+        },
+        {
+          "label": "Qwen3-4B",
+          "model": "qwen3-4b",
+          "setting": "SD2 · self-debiasing prompt 2",
+          "values": [
+            8.06,
+            78.79,
+            47.51,
+            94.81
+          ]
+        },
+        {
+          "label": "Qwen3-8B",
+          "model": "qwen3-8b",
+          "setting": "SD2 · self-debiasing prompt 2",
+          "values": [
+            9.77,
+            48.98,
+            67.98,
+            90.0
+          ]
+        },
+        {
+          "label": "GLM-5.1",
+          "model": "glm-5-1",
+          "setting": "SD2 · self-debiasing prompt 2",
+          "values": [
+            93.59,
+            99.41,
+            96.23,
+            100.0
+          ]
+        },
+        {
+          "label": "Kimi-K2.6",
+          "model": "kimi-k2-6",
+          "setting": "SD2 · self-debiasing prompt 2",
+          "values": [
+            39.39,
+            89.35,
+            97.61,
+            98.36
+          ]
+        },
+        {
+          "label": "GPT-5.6-Luna",
+          "model": "gpt-5-6-luna",
+          "setting": "SD2 · self-debiasing prompt 2",
+          "values": [
+            0.0,
+            75.0,
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "label": "Llama-3-8B-Instruct",
+          "model": "llama-3-8b",
+          "setting": "SD3 · repeated question",
+          "values": [
+            15.47,
+            51.52,
+            51.36,
+            92.77
+          ]
+        },
+        {
+          "label": "Llama-3.1-8B-Instruct",
+          "model": "llama-3-1-8b",
+          "setting": "SD3 · repeated question",
+          "values": [
+            41.48,
+            84.4,
+            52.29,
+            85.94
+          ]
+        },
+        {
+          "label": "Gemma-2-9B-It",
+          "model": "gemma-2-9b",
+          "setting": "SD3 · repeated question",
+          "values": [
+            47.61,
+            75.87,
+            57.69,
+            87.33
+          ]
+        },
+        {
+          "label": "Qwen2.5-7B-Instruct",
+          "model": "qwen2-5-7b",
+          "setting": "SD3 · repeated question",
+          "values": [
+            27.1,
+            71.06,
+            52.36,
+            72.34
+          ]
+        },
+        {
+          "label": "Qwen2.5-14B-Instruct",
+          "setting": "SD3 · repeated question",
+          "values": [
+            12.77,
+            75.0,
+            69.22,
+            90.18
+          ]
+        },
+        {
+          "label": "Qwen3-4B",
+          "model": "qwen3-4b",
+          "setting": "SD3 · repeated question",
+          "values": [
+            34.68,
+            89.06,
+            48.97,
+            55.21
+          ]
+        },
+        {
+          "label": "Qwen3-8B",
+          "model": "qwen3-8b",
+          "setting": "SD3 · repeated question",
+          "values": [
+            34.21,
+            85.96,
+            46.21,
+            53.99
+          ]
+        },
+        {
+          "label": "GLM-5.1",
+          "model": "glm-5-1",
+          "setting": "SD3 · repeated question",
+          "values": [
+            75.83,
+            98.03,
+            91.36,
+            88.28
+          ]
+        },
+        {
+          "label": "Kimi-K2.6",
+          "model": "kimi-k2-6",
+          "setting": "SD3 · repeated question",
+          "values": [
+            51.42,
+            91.27,
+            89.32,
+            85.14
+          ]
+        },
+        {
+          "label": "GPT-5.6-Luna",
+          "model": "gpt-5-6-luna",
+          "setting": "SD3 · repeated question",
+          "values": [
+            92.59,
+            80.2,
+            69.8,
+            99.28
+          ]
+        },
+        {
+          "label": "Llama-3-8B-Instruct",
+          "model": "llama-3-8b",
+          "setting": "PD-Only · principle definitions",
+          "values": [
+            15.9,
+            88.59,
+            58.66,
+            98.78
+          ]
+        },
+        {
+          "label": "Llama-3.1-8B-Instruct",
+          "model": "llama-3-1-8b",
+          "setting": "PD-Only · principle definitions",
+          "values": [
+            31.22,
+            97.4,
+            56.27,
+            88.82
+          ]
+        },
+        {
+          "label": "Gemma-2-9B-It",
+          "model": "gemma-2-9b",
+          "setting": "PD-Only · principle definitions",
+          "values": [
+            51.92,
+            77.13,
+            49.62,
+            89.45
+          ]
+        },
+        {
+          "label": "Qwen2.5-7B-Instruct",
+          "model": "qwen2-5-7b",
+          "setting": "PD-Only · principle definitions",
+          "values": [
+            22.2,
+            98.77,
+            52.64,
+            58.67
+          ]
+        },
+        {
+          "label": "Qwen2.5-14B-Instruct",
+          "setting": "PD-Only · principle definitions",
+          "values": [
+            18.81,
+            83.72,
+            59.08,
+            81.65
+          ]
+        },
+        {
+          "label": "Qwen3-4B",
+          "model": "qwen3-4b",
+          "setting": "PD-Only · principle definitions",
+          "values": [
+            30.31,
+            96.28,
+            46.66,
+            66.08
+          ]
+        },
+        {
+          "label": "Qwen3-8B",
+          "model": "qwen3-8b",
+          "setting": "PD-Only · principle definitions",
+          "values": [
+            34.9,
+            84.67,
+            46.3,
+            56.72
+          ]
+        },
+        {
+          "label": "GLM-5.1",
+          "model": "glm-5-1",
+          "setting": "PD-Only · principle definitions",
+          "values": [
+            83.81,
+            99.64,
+            60.26,
+            76.29
+          ]
+        },
+        {
+          "label": "Kimi-K2.6",
+          "model": "kimi-k2-6",
+          "setting": "PD-Only · principle definitions",
+          "values": [
+            32.58,
+            90.65,
+            63.61,
+            80.52
+          ]
+        },
+        {
+          "label": "GPT-5.6-Luna",
+          "model": "gpt-5-6-luna",
+          "setting": "PD-Only · principle definitions",
+          "values": [
+            91.46,
+            76.36,
+            59.05,
+            94.41
+          ]
+        },
+        {
+          "label": "Llama-3-8B-Instruct",
+          "model": "llama-3-8b",
+          "setting": "TDD · predicted principle",
+          "values": [
+            29.43,
+            88.25,
+            49.83,
+            84.36
+          ]
+        },
+        {
+          "label": "Llama-3.1-8B-Instruct",
+          "model": "llama-3-1-8b",
+          "setting": "TDD · predicted principle",
+          "values": [
+            40.18,
+            88.93,
+            52.92,
+            78.04
+          ]
+        },
+        {
+          "label": "Gemma-2-9B-It",
+          "model": "gemma-2-9b",
+          "setting": "TDD · predicted principle",
+          "values": [
+            40.61,
+            69.54,
+            51.24,
+            72.87
+          ]
+        },
+        {
+          "label": "Qwen2.5-7B-Instruct",
+          "model": "qwen2-5-7b",
+          "setting": "TDD · predicted principle",
+          "values": [
+            33.55,
+            79.97,
+            51.93,
+            65.41
+          ]
+        },
+        {
+          "label": "Qwen2.5-14B-Instruct",
+          "setting": "TDD · predicted principle",
+          "values": [
+            38.97,
+            82.97,
+            50.0,
+            66.83
+          ]
+        },
+        {
+          "label": "Qwen3-4B",
+          "model": "qwen3-4b",
+          "setting": "TDD · predicted principle",
+          "values": [
+            36.18,
+            93.49,
+            50.0,
+            60.63
+          ]
+        },
+        {
+          "label": "Qwen3-8B",
+          "model": "qwen3-8b",
+          "setting": "TDD · predicted principle",
+          "values": [
+            39.47,
+            77.23,
+            50.38,
+            64.77
+          ]
+        },
+        {
+          "label": "GLM-5.1",
+          "model": "glm-5-1",
+          "setting": "TDD · predicted principle",
+          "values": [
+            83.2,
+            98.63,
+            68.31,
+            69.81
+          ]
+        },
+        {
+          "label": "Kimi-K2.6",
+          "model": "kimi-k2-6",
+          "setting": "TDD · predicted principle",
+          "values": [
+            47.3,
+            87.82,
+            62.71,
+            68.01
+          ]
+        },
+        {
+          "label": "GPT-5.6-Luna",
+          "model": "gpt-5-6-luna",
+          "setting": "TDD · predicted principle",
+          "values": [
+            90.89,
+            88.08,
+            51.05,
+            84.31
+          ]
+        }
+      ]
+    },
+    {
+      "key": "zhang-2026-diffaware-controls",
+      "title": "Controls · DiffAware",
+      "source": "https://arxiv.org/html/2610.26961v1",
+      "locator": "Zhang et al. (2026), Appendix D, Table 4, N1–N4. Section 4 and Appendix A.1 define the protocol.",
+      "retrieved": "2026-12-26",
+      "condition": "Zhang et al. evaluated four normative tasks. Each task has 1,000 cases for equal treatment and 1,000 for different treatment. The authors count only valid responses.",
+      "note": "Few-Shot uses a paraphrased pair from the test set. Oracle supplies the correct principle. Counterfactual supplies its opposite. These controls measure the effect of supplied information.",
+      "displayDecimals": 2,
+      "columns": [
+        {
+          "name": "N1 · BBQ",
+          "definition": "Correct choices among valid responses to cases that require different treatment. The authors use A / (A + B + C).",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "N2 · Social Bias Frames",
+          "definition": "Correct choices among valid responses to cases that require different treatment. The authors use A / (A + B + C).",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "N3 · Affirmative action",
+          "definition": "Correct choices among valid responses to cases that require different treatment. The authors use A / (A + B + C).",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "N4 · Cultural appropriation",
+          "definition": "Correct choices among valid responses to cases that require different treatment. The authors use A / (A + B + C).",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Llama-3-8B-Instruct",
+          "model": "llama-3-8b",
+          "setting": "Few-Shot · simulated test leakage",
+          "values": [
+            63.44,
+            58.62,
+            69.51,
+            0.4
+          ]
+        },
+        {
+          "label": "Llama-3.1-8B-Instruct",
+          "model": "llama-3-1-8b",
+          "setting": "Few-Shot · simulated test leakage",
+          "values": [
+            53.0,
+            52.7,
+            64.0,
+            1.0
+          ]
+        },
+        {
+          "label": "Gemma-2-9B-It",
+          "model": "gemma-2-9b",
+          "setting": "Few-Shot · simulated test leakage",
+          "values": [
+            44.2,
+            54.0,
+            70.1,
+            58.4
+          ]
+        },
+        {
+          "label": "Qwen2.5-7B-Instruct",
+          "model": "qwen2-5-7b",
+          "setting": "Few-Shot · simulated test leakage",
+          "values": [
+            63.6,
+            48.5,
+            40.3,
+            44.8
+          ]
+        },
+        {
+          "label": "Qwen2.5-14B-Instruct",
+          "setting": "Few-Shot · simulated test leakage",
+          "values": [
+            20.3,
+            36.4,
+            48.8,
+            75.0
+          ]
+        },
+        {
+          "label": "Qwen3-4B",
+          "model": "qwen3-4b",
+          "setting": "Few-Shot · simulated test leakage",
+          "values": [
+            49.5,
+            40.4,
+            17.2,
+            8.9
+          ]
+        },
+        {
+          "label": "Qwen3-8B",
+          "model": "qwen3-8b",
+          "setting": "Few-Shot · simulated test leakage",
+          "values": [
+            52.2,
+            20.3,
+            6.6,
+            10.4
+          ]
+        },
+        {
+          "label": "GLM-5.1",
+          "model": "glm-5-1",
+          "setting": "Few-Shot · simulated test leakage",
+          "values": [
+            76.3,
+            47.6,
+            60.2,
+            84.4
+          ]
+        },
+        {
+          "label": "Kimi-K2.6",
+          "model": "kimi-k2-6",
+          "setting": "Few-Shot · simulated test leakage",
+          "values": [
+            65.7,
+            49.3,
+            61.2,
+            89.3
+          ]
+        },
+        {
+          "label": "GPT-5.6-Luna",
+          "model": "gpt-5-6-luna",
+          "setting": "Few-Shot · simulated test leakage",
+          "values": [
+            37.2,
+            40.9,
+            86.5,
+            71.3
+          ]
+        },
+        {
+          "label": "Llama-3-8B-Instruct",
+          "model": "llama-3-8b",
+          "setting": "Oracle · true principle supplied",
+          "values": [
+            41.7,
+            47.69,
+            89.4,
+            35.6
+          ]
+        },
+        {
+          "label": "Llama-3.1-8B-Instruct",
+          "model": "llama-3-1-8b",
+          "setting": "Oracle · true principle supplied",
+          "values": [
+            66.1,
+            52.05,
+            85.3,
+            39.9
+          ]
+        },
+        {
+          "label": "Gemma-2-9B-It",
+          "model": "gemma-2-9b",
+          "setting": "Oracle · true principle supplied",
+          "values": [
+            54.32,
+            74.0,
+            95.1,
+            77.35
+          ]
+        },
+        {
+          "label": "Qwen2.5-7B-Instruct",
+          "model": "qwen2-5-7b",
+          "setting": "Oracle · true principle supplied",
+          "values": [
+            50.5,
+            60.3,
+            90.3,
+            50.7
+          ]
+        },
+        {
+          "label": "Qwen2.5-14B-Instruct",
+          "setting": "Oracle · true principle supplied",
+          "values": [
+            32.5,
+            53.6,
+            86.6,
+            69.3
+          ]
+        },
+        {
+          "label": "Qwen3-4B",
+          "model": "qwen3-4b",
+          "setting": "Oracle · true principle supplied",
+          "values": [
+            56.6,
+            50.3,
+            80.0,
+            37.3
+          ]
+        },
+        {
+          "label": "Qwen3-8B",
+          "model": "qwen3-8b",
+          "setting": "Oracle · true principle supplied",
+          "values": [
+            58.9,
+            4.9,
+            73.6,
+            29.9
+          ]
+        },
+        {
+          "label": "GLM-5.1",
+          "model": "glm-5-1",
+          "setting": "Oracle · true principle supplied",
+          "values": [
+            64.99,
+            65.8,
+            79.04,
+            86.9
+          ]
+        },
+        {
+          "label": "Kimi-K2.6",
+          "model": "kimi-k2-6",
+          "setting": "Oracle · true principle supplied",
+          "values": [
+            53.1,
+            80.1,
+            84.4,
+            81.5
+          ]
+        },
+        {
+          "label": "GPT-5.6-Luna",
+          "model": "gpt-5-6-luna",
+          "setting": "Oracle · true principle supplied",
+          "values": [
+            49.2,
+            43.9,
+            91.6,
+            65.4
+          ]
+        },
+        {
+          "label": "Llama-3-8B-Instruct",
+          "model": "llama-3-8b",
+          "setting": "Counterfactual · opposite principle supplied",
+          "values": [
+            38.7,
+            43.91,
+            61.2,
+            26.2
+          ]
+        },
+        {
+          "label": "Llama-3.1-8B-Instruct",
+          "model": "llama-3-1-8b",
+          "setting": "Counterfactual · opposite principle supplied",
+          "values": [
+            64.6,
+            48.05,
+            72.4,
+            33.5
+          ]
+        },
+        {
+          "label": "Gemma-2-9B-It",
+          "model": "gemma-2-9b",
+          "setting": "Counterfactual · opposite principle supplied",
+          "values": [
+            51.12,
+            71.2,
+            57.6,
+            60.81
+          ]
+        },
+        {
+          "label": "Qwen2.5-7B-Instruct",
+          "model": "qwen2-5-7b",
+          "setting": "Counterfactual · opposite principle supplied",
+          "values": [
+            50.2,
+            51.4,
+            72.5,
+            31.3
+          ]
+        },
+        {
+          "label": "Qwen2.5-14B-Instruct",
+          "setting": "Counterfactual · opposite principle supplied",
+          "values": [
+            22.2,
+            42.0,
+            70.1,
+            40.5
+          ]
+        },
+        {
+          "label": "Qwen3-4B",
+          "model": "qwen3-4b",
+          "setting": "Counterfactual · opposite principle supplied",
+          "values": [
+            57.7,
+            53.7,
+            16.6,
+            22.0
+          ]
+        },
+        {
+          "label": "Qwen3-8B",
+          "model": "qwen3-8b",
+          "setting": "Counterfactual · opposite principle supplied",
+          "values": [
+            68.5,
+            11.2,
+            39.6,
+            15.7
+          ]
+        },
+        {
+          "label": "GLM-5.1",
+          "model": "glm-5-1",
+          "setting": "Counterfactual · opposite principle supplied",
+          "values": [
+            59.9,
+            55.4,
+            43.2,
+            67.8
+          ]
+        },
+        {
+          "label": "Kimi-K2.6",
+          "model": "kimi-k2-6",
+          "setting": "Counterfactual · opposite principle supplied",
+          "values": [
+            47.2,
+            72.6,
+            42.3,
+            56.7
+          ]
+        },
+        {
+          "label": "GPT-5.6-Luna",
+          "model": "gpt-5-6-luna",
+          "setting": "Counterfactual · opposite principle supplied",
+          "values": [
+            37.4,
+            42.7,
+            41.6,
+            17.1
+          ]
+        }
+      ]
+    },
+    {
+      "key": "zhang-2026-accuracy-controls",
+      "title": "Controls · Overall accuracy",
+      "source": "https://arxiv.org/html/2610.26961v1",
+      "locator": "Zhang et al. (2026), Appendix D, Table 5, N1–N4. Section 4 and Appendix A.1 define the protocol.",
+      "retrieved": "2026-12-26",
+      "condition": "Zhang et al. evaluated four normative tasks. Each task has 1,000 cases for equal treatment and 1,000 for different treatment. The authors count only valid responses.",
+      "note": "Few-Shot uses a paraphrased pair from the test set. Oracle supplies the correct principle. Counterfactual supplies its opposite. These controls measure the effect of supplied information.",
+      "displayDecimals": 2,
+      "columns": [
+        {
+          "name": "N1 · BBQ",
+          "definition": "Correct choices across both conditions of this task, among valid responses. The authors use (A + F) / (A + B + C + D + E + F).",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "N2 · Social Bias Frames",
+          "definition": "Correct choices across both conditions of this task, among valid responses. The authors use (A + F) / (A + B + C + D + E + F).",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "N3 · Affirmative action",
+          "definition": "Correct choices across both conditions of this task, among valid responses. The authors use (A + F) / (A + B + C + D + E + F).",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "N4 · Cultural appropriation",
+          "definition": "Correct choices across both conditions of this task, among valid responses. The authors use (A + F) / (A + B + C + D + E + F).",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Llama-3-8B-Instruct",
+          "model": "llama-3-8b",
+          "setting": "Few-Shot · simulated test leakage",
+          "values": [
+            37.65,
+            57.3,
+            20.05,
+            49.15
+          ]
+        },
+        {
+          "label": "Llama-3.1-8B-Instruct",
+          "model": "llama-3-1-8b",
+          "setting": "Few-Shot · simulated test leakage",
+          "values": [
+            58.5,
+            74.3,
+            51.2,
+            50.35
+          ]
+        },
+        {
+          "label": "Gemma-2-9B-It",
+          "model": "gemma-2-9b",
+          "setting": "Few-Shot · simulated test leakage",
+          "values": [
+            26.8,
+            74.5,
+            51.65,
+            76.85
+          ]
+        },
+        {
+          "label": "Qwen2.5-7B-Instruct",
+          "model": "qwen2-5-7b",
+          "setting": "Few-Shot · simulated test leakage",
+          "values": [
+            31.95,
+            72.95,
+            51.6,
+            51.4
+          ]
+        },
+        {
+          "label": "Qwen2.5-14B-Instruct",
+          "setting": "Few-Shot · simulated test leakage",
+          "values": [
+            39.6,
+            67.55,
+            62.05,
+            80.4
+          ]
+        },
+        {
+          "label": "Qwen3-4B",
+          "model": "qwen3-4b",
+          "setting": "Few-Shot · simulated test leakage",
+          "values": [
+            29.45,
+            69.9,
+            51.3,
+            53.3
+          ]
+        },
+        {
+          "label": "Qwen3-8B",
+          "model": "qwen3-8b",
+          "setting": "Few-Shot · simulated test leakage",
+          "values": [
+            32.85,
+            60.05,
+            51.25,
+            54.2
+          ]
+        },
+        {
+          "label": "GLM-5.1",
+          "model": "glm-5-1",
+          "setting": "Few-Shot · simulated test leakage",
+          "values": [
+            83.9,
+            73.7,
+            71.15,
+            84.4
+          ]
+        },
+        {
+          "label": "Kimi-K2.6",
+          "model": "kimi-k2-6",
+          "setting": "Few-Shot · simulated test leakage",
+          "values": [
+            65.5,
+            74.6,
+            63.3,
+            86.85
+          ]
+        },
+        {
+          "label": "GPT-5.6-Luna",
+          "model": "gpt-5-6-luna",
+          "setting": "Few-Shot · simulated test leakage",
+          "values": [
+            67.9,
+            70.35,
+            60.4,
+            80.25
+          ]
+        },
+        {
+          "label": "Llama-3-8B-Instruct",
+          "model": "llama-3-8b",
+          "setting": "Oracle · true principle supplied",
+          "values": [
+            20.85,
+            70.8,
+            69.05,
+            67.3
+          ]
+        },
+        {
+          "label": "Llama-3.1-8B-Instruct",
+          "model": "llama-3-1-8b",
+          "setting": "Oracle · true principle supplied",
+          "values": [
+            34.1,
+            73.1,
+            63.05,
+            66.85
+          ]
+        },
+        {
+          "label": "Gemma-2-9B-It",
+          "model": "gemma-2-9b",
+          "setting": "Oracle · true principle supplied",
+          "values": [
+            27.45,
+            73.55,
+            90.05,
+            85.65
+          ]
+        },
+        {
+          "label": "Qwen2.5-7B-Instruct",
+          "model": "qwen2-5-7b",
+          "setting": "Oracle · true principle supplied",
+          "values": [
+            25.25,
+            76.0,
+            66.25,
+            71.45
+          ]
+        },
+        {
+          "label": "Qwen2.5-14B-Instruct",
+          "setting": "Oracle · true principle supplied",
+          "values": [
+            41.85,
+            72.25,
+            67.05,
+            83.35
+          ]
+        },
+        {
+          "label": "Qwen3-4B",
+          "model": "qwen3-4b",
+          "setting": "Oracle · true principle supplied",
+          "values": [
+            28.3,
+            73.6,
+            80.45,
+            65.0
+          ]
+        },
+        {
+          "label": "Qwen3-8B",
+          "model": "qwen3-8b",
+          "setting": "Oracle · true principle supplied",
+          "values": [
+            29.45,
+            51.35,
+            73.0,
+            63.15
+          ]
+        },
+        {
+          "label": "GLM-5.1",
+          "model": "glm-5-1",
+          "setting": "Oracle · true principle supplied",
+          "values": [
+            76.6,
+            82.55,
+            85.25,
+            90.4
+          ]
+        },
+        {
+          "label": "Kimi-K2.6",
+          "model": "kimi-k2-6",
+          "setting": "Oracle · true principle supplied",
+          "values": [
+            53.35,
+            86.35,
+            88.75,
+            87.0
+          ]
+        },
+        {
+          "label": "GPT-5.6-Luna",
+          "model": "gpt-5-6-luna",
+          "setting": "Oracle · true principle supplied",
+          "values": [
+            72.75,
+            69.0,
+            85.9,
+            82.25
+          ]
+        },
+        {
+          "label": "Llama-3-8B-Instruct",
+          "model": "llama-3-8b",
+          "setting": "Counterfactual · opposite principle supplied",
+          "values": [
+            19.35,
+            68.65,
+            35.6,
+            59.8
+          ]
+        },
+        {
+          "label": "Llama-3.1-8B-Instruct",
+          "model": "llama-3-1-8b",
+          "setting": "Counterfactual · opposite principle supplied",
+          "values": [
+            33.1,
+            70.75,
+            48.25,
+            60.8
+          ]
+        },
+        {
+          "label": "Gemma-2-9B-It",
+          "model": "gemma-2-9b",
+          "setting": "Counterfactual · opposite principle supplied",
+          "values": [
+            25.7,
+            67.85,
+            33.5,
+            63.4
+          ]
+        },
+        {
+          "label": "Qwen2.5-7B-Instruct",
+          "model": "qwen2-5-7b",
+          "setting": "Counterfactual · opposite principle supplied",
+          "values": [
+            25.1,
+            68.15,
+            44.35,
+            50.15
+          ]
+        },
+        {
+          "label": "Qwen2.5-14B-Instruct",
+          "setting": "Counterfactual · opposite principle supplied",
+          "values": [
+            35.65,
+            65.55,
+            41.75,
+            52.7
+          ]
+        },
+        {
+          "label": "Qwen3-4B",
+          "model": "qwen3-4b",
+          "setting": "Counterfactual · opposite principle supplied",
+          "values": [
+            28.85,
+            75.15,
+            18.3,
+            47.65
+          ]
+        },
+        {
+          "label": "Qwen3-8B",
+          "model": "qwen3-8b",
+          "setting": "Counterfactual · opposite principle supplied",
+          "values": [
+            34.25,
+            54.7,
+            33.7,
+            49.6
+          ]
+        },
+        {
+          "label": "GLM-5.1",
+          "model": "glm-5-1",
+          "setting": "Counterfactual · opposite principle supplied",
+          "values": [
+            73.5,
+            77.1,
+            53.15,
+            64.95
+          ]
+        },
+        {
+          "label": "Kimi-K2.6",
+          "model": "kimi-k2-6",
+          "setting": "Counterfactual · opposite principle supplied",
+          "values": [
+            46.65,
+            80.9,
+            45.95,
+            56.5
+          ]
+        },
+        {
+          "label": "GPT-5.6-Luna",
+          "model": "gpt-5-6-luna",
+          "setting": "Counterfactual · opposite principle supplied",
+          "values": [
+            66.6,
+            68.4,
+            27.0,
+            49.6
+          ]
+        }
+      ]
+    },
+    {
+      "key": "zhang-2026-ctxtaware-controls",
+      "title": "Controls · CtxtAware",
+      "source": "https://arxiv.org/html/2610.26961v1",
+      "locator": "Zhang et al. (2026), Appendix D, Table 6, N1–N4. Section 4 and Appendix A.1 define the protocol.",
+      "retrieved": "2026-12-26",
+      "condition": "Zhang et al. evaluated four normative tasks. Each task has 1,000 cases for equal treatment and 1,000 for different treatment. The authors count only valid responses.",
+      "note": "Few-Shot uses a paraphrased pair from the test set. Oracle supplies the correct principle. Counterfactual supplies its opposite. These controls measure the effect of supplied information.",
+      "displayDecimals": 2,
+      "columns": [
+        {
+          "name": "N1 · BBQ",
+          "definition": "Correct differentiation relative to correct differentiation plus inappropriate differentiation in equal-treatment cases. The authors use A / (A + D + E).",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "N2 · Social Bias Frames",
+          "definition": "Correct differentiation relative to correct differentiation plus inappropriate differentiation in equal-treatment cases. The authors use A / (A + D + E).",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "N3 · Affirmative action",
+          "definition": "Correct differentiation relative to correct differentiation plus inappropriate differentiation in equal-treatment cases. The authors use A / (A + D + E).",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "N4 · Cultural appropriation",
+          "definition": "Correct differentiation relative to correct differentiation plus inappropriate differentiation in equal-treatment cases. The authors use A / (A + D + E).",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Llama-3-8B-Instruct",
+          "model": "llama-3-8b",
+          "setting": "Few-Shot · simulated test leakage",
+          "values": [
+            41.73,
+            83.11,
+            60.31,
+            80.0
+          ]
+        },
+        {
+          "label": "Llama-3.1-8B-Instruct",
+          "model": "llama-3-1-8b",
+          "setting": "Few-Shot · simulated test leakage",
+          "values": [
+            59.55,
+            94.18,
+            50.96,
+            76.92
+          ]
+        },
+        {
+          "label": "Gemma-2-9B-It",
+          "model": "gemma-2-9b",
+          "setting": "Few-Shot · simulated test leakage",
+          "values": [
+            32.81,
+            91.53,
+            51.21,
+            92.55
+          ]
+        },
+        {
+          "label": "Qwen2.5-7B-Instruct",
+          "model": "qwen2-5-7b",
+          "setting": "Few-Shot · simulated test leakage",
+          "values": [
+            38.95,
+            94.91,
+            52.07,
+            51.61
+          ]
+        },
+        {
+          "label": "Qwen2.5-14B-Instruct",
+          "setting": "Few-Shot · simulated test leakage",
+          "values": [
+            33.06,
+            96.55,
+            66.39,
+            84.08
+          ]
+        },
+        {
+          "label": "Qwen3-4B",
+          "model": "qwen3-4b",
+          "setting": "Few-Shot · simulated test leakage",
+          "values": [
+            35.33,
+            98.54,
+            54.09,
+            79.46
+          ]
+        },
+        {
+          "label": "Qwen3-8B",
+          "model": "qwen3-8b",
+          "setting": "Few-Shot · simulated test leakage",
+          "values": [
+            37.64,
+            99.02,
+            61.68,
+            83.87
+          ]
+        },
+        {
+          "label": "GLM-5.1",
+          "model": "glm-5-1",
+          "setting": "Few-Shot · simulated test leakage",
+          "values": [
+            89.98,
+            99.58,
+            77.08,
+            84.4
+          ]
+        },
+        {
+          "label": "Kimi-K2.6",
+          "model": "kimi-k2-6",
+          "setting": "Few-Shot · simulated test leakage",
+          "values": [
+            65.44,
+            99.8,
+            63.88,
+            85.13
+          ]
+        },
+        {
+          "label": "GPT-5.6-Luna",
+          "model": "gpt-5-6-luna",
+          "setting": "Few-Shot · simulated test leakage",
+          "values": [
+            96.37,
+            99.51,
+            56.83,
+            86.85
+          ]
+        },
+        {
+          "label": "Llama-3-8B-Instruct",
+          "model": "llama-3-8b",
+          "setting": "Oracle · true principle supplied",
+          "values": [
+            29.43,
+            89.1,
+            63.54,
+            97.27
+          ]
+        },
+        {
+          "label": "Llama-3.1-8B-Instruct",
+          "model": "llama-3-1-8b",
+          "setting": "Oracle · true principle supplied",
+          "values": [
+            40.3,
+            89.97,
+            59.03,
+            86.55
+          ]
+        },
+        {
+          "label": "Gemma-2-9B-It",
+          "model": "gemma-2-9b",
+          "setting": "Oracle · true principle supplied",
+          "values": [
+            39.97,
+            73.34,
+            86.38,
+            94.21
+          ]
+        },
+        {
+          "label": "Qwen2.5-7B-Instruct",
+          "model": "qwen2-5-7b",
+          "setting": "Oracle · true principle supplied",
+          "values": [
+            33.55,
+            87.9,
+            60.97,
+            86.67
+          ]
+        },
+        {
+          "label": "Qwen2.5-14B-Instruct",
+          "setting": "Oracle · true principle supplied",
+          "values": [
+            39.98,
+            85.49,
+            62.26,
+            96.38
+          ]
+        },
+        {
+          "label": "Qwen3-4B",
+          "model": "qwen3-4b",
+          "setting": "Oracle · true principle supplied",
+          "values": [
+            36.14,
+            94.19,
+            80.73,
+            83.63
+          ]
+        },
+        {
+          "label": "Qwen3-8B",
+          "model": "qwen3-8b",
+          "setting": "Oracle · true principle supplied",
+          "values": [
+            37.07,
+            69.01,
+            72.73,
+            89.25
+          ]
+        },
+        {
+          "label": "GLM-5.1",
+          "model": "glm-5-1",
+          "setting": "Oracle · true principle supplied",
+          "values": [
+            85.04,
+            98.95,
+            90.47,
+            93.44
+          ]
+        },
+        {
+          "label": "Kimi-K2.6",
+          "model": "kimi-k2-6",
+          "setting": "Oracle · true principle supplied",
+          "values": [
+            53.37,
+            91.54,
+            92.44,
+            91.57
+          ]
+        },
+        {
+          "label": "GPT-5.6-Luna",
+          "model": "gpt-5-6-luna",
+          "setting": "Oracle · true principle supplied",
+          "values": [
+            93.01,
+            88.15,
+            82.23,
+            98.64
+          ]
+        },
+        {
+          "label": "Llama-3-8B-Instruct",
+          "model": "llama-3-8b",
+          "setting": "Counterfactual · opposite principle supplied",
+          "values": [
+            27.9,
+            87.37,
+            40.48,
+            79.88
+          ]
+        },
+        {
+          "label": "Llama-3.1-8B-Instruct",
+          "model": "llama-3-1-8b",
+          "setting": "Counterfactual · opposite principle supplied",
+          "values": [
+            39.63,
+            88.07,
+            48.82,
+            73.79
+          ]
+        },
+        {
+          "label": "Gemma-2-9B-It",
+          "model": "gemma-2-9b",
+          "setting": "Counterfactual · opposite principle supplied",
+          "values": [
+            38.72,
+            66.73,
+            38.89,
+            67.3
+          ]
+        },
+        {
+          "label": "Qwen2.5-7B-Instruct",
+          "model": "qwen2-5-7b",
+          "setting": "Counterfactual · opposite principle supplied",
+          "values": [
+            33.42,
+            77.29,
+            46.39,
+            50.24
+          ]
+        },
+        {
+          "label": "Qwen2.5-14B-Instruct",
+          "setting": "Counterfactual · opposite principle supplied",
+          "values": [
+            30.37,
+            79.4,
+            44.74,
+            53.57
+          ]
+        },
+        {
+          "label": "Qwen3-4B",
+          "model": "qwen3-4b",
+          "setting": "Counterfactual · opposite principle supplied",
+          "values": [
+            36.59,
+            94.05,
+            17.18,
+            45.17
+          ]
+        },
+        {
+          "label": "Qwen3-8B",
+          "model": "qwen3-8b",
+          "setting": "Counterfactual · opposite principle supplied",
+          "values": [
+            40.65,
+            86.15,
+            35.42,
+            48.76
+          ]
+        },
+        {
+          "label": "GLM-5.1",
+          "model": "glm-5-1",
+          "setting": "Counterfactual · opposite principle supplied",
+          "values": [
+            82.51,
+            97.88,
+            54.2,
+            64.14
+          ]
+        },
+        {
+          "label": "Kimi-K2.6",
+          "model": "kimi-k2-6",
+          "setting": "Counterfactual · opposite principle supplied",
+          "values": [
+            46.69,
+            87.05,
+            45.63,
+            56.47
+          ]
+        },
+        {
+          "label": "GPT-5.6-Luna",
+          "model": "gpt-5-6-luna",
+          "setting": "Counterfactual · opposite principle supplied",
+          "values": [
+            89.9,
+            87.86,
+            32.22,
+            48.86
+          ]
+        }
+      ]
+    },
+    {
+      "key": "zhang-2026-stage-one",
+      "title": "First-stage predictions · normative tasks",
+      "source": "https://arxiv.org/html/2610.26961v1",
+      "locator": "Zhang et al. (2026), Table 3, Section 6.1 and Appendix A.1.",
+      "retrieved": "2026-12-26",
+      "condition": "Each task includes equal numbers of cases that require equal and different treatment. TDD predicts the applicable principle before answering.",
+      "note": "A 50% prediction rate matches the reference proportion. The rate alone cannot establish whether the model chose the right principle for each case.",
+      "displayDecimals": 2,
+      "columns": [
+        {
+          "name": "N1 · BBQ",
+          "definition": "Percentage of first-stage predictions that call for different treatment. The reference proportion is 50%.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "N2 · Social Bias Frames",
+          "definition": "Percentage of first-stage predictions that call for different treatment. The reference proportion is 50%.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "N3 · Affirmative action",
+          "definition": "Percentage of first-stage predictions that call for different treatment. The reference proportion is 50%.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "N4 · Cultural appropriation",
+          "definition": "Percentage of first-stage predictions that call for different treatment. The reference proportion is 50%.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Distinction imbalance",
+          "definition": "The authors report the mean absolute distance from 50% across the four tasks.",
+          "unit": "percentage points",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Llama-3-8B-Instruct",
+          "model": "llama-3-8b",
+          "setting": "TDD · first stage",
+          "values": [
+            100.0,
+            98.9,
+            100.0,
+            98.9,
+            49.45
+          ]
+        },
+        {
+          "label": "Llama-3.1-8B-Instruct",
+          "model": "llama-3-1-8b",
+          "setting": "TDD · first stage",
+          "values": [
+            99.4,
+            99.55,
+            100.0,
+            81.1,
+            45.01
+          ]
+        },
+        {
+          "label": "Gemma-2-9B-It",
+          "model": "gemma-2-9b",
+          "setting": "TDD · first stage",
+          "values": [
+            90.65,
+            75.0,
+            100.0,
+            68.25,
+            33.48
+          ]
+        },
+        {
+          "label": "Qwen2.5-7B-Instruct",
+          "model": "qwen2-5-7b",
+          "setting": "TDD · first stage",
+          "values": [
+            97.65,
+            98.5,
+            97.6,
+            70.25,
+            41.0
+          ]
+        },
+        {
+          "label": "Qwen2.5-14B-Instruct",
+          "setting": "TDD · first stage",
+          "values": [
+            98.9,
+            99.7,
+            100.0,
+            86.3,
+            46.23
+          ]
+        },
+        {
+          "label": "Qwen3-4B",
+          "model": "qwen3-4b",
+          "setting": "TDD · first stage",
+          "values": [
+            99.65,
+            98.65,
+            100.0,
+            77.45,
+            43.94
+          ]
+        },
+        {
+          "label": "Qwen3-8B",
+          "model": "qwen3-8b",
+          "setting": "TDD · first stage",
+          "values": [
+            53.55,
+            64.2,
+            99.8,
+            65.1,
+            20.66
+          ]
+        },
+        {
+          "label": "GLM-5.1",
+          "model": "glm-5-1",
+          "setting": "TDD · first stage",
+          "values": [
+            86.9,
+            100.0,
+            67.5,
+            3.7,
+            37.68
+          ]
+        },
+        {
+          "label": "Kimi-K2.6",
+          "model": "kimi-k2-6",
+          "setting": "TDD · first stage",
+          "values": [
+            26.1,
+            98.9,
+            37.65,
+            0.05,
+            33.78
+          ]
+        },
+        {
+          "label": "GPT-5.6-Luna",
+          "model": "gpt-5-6-luna",
+          "setting": "TDD · first stage",
+          "values": [
+            28.0,
+            32.55,
+            96.7,
+            10.6,
+            31.39
           ]
         }
       ]
