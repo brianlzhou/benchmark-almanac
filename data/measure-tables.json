@@ -1233909,6 +1233909,110 @@
         }
       ],
       "displayDecimals": 2
+    },
+    {
+      "key": "act-1-salesbench-cost-20261222",
+      "title": "SalesBench scores and inference costs by task family",
+      "source": "https://research.actively.ai/assets/posts/act-1/fig-pareto.html?v=4fe29f68",
+      "retrieved": "2026-12-26",
+      "locator": "Introducing ACT-1, SalesBench score vs. cost per task, By task family. The figure lists scores and costs in the same order.",
+      "condition": "Actively compares four models on 100 emails, 100 deal reviews and 75 sales documents. Costs are estimates in US dollars per task.",
+      "note": "The figure gives more digits for ACT-1 than the release text. Actively uses SalesBench v2.3 results for the other three models.",
+      "columns": [
+        {
+          "name": "Email score",
+          "definition": "Score for sales email writing.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Email cost",
+          "definition": "Estimated inference cost per task for sales email writing.",
+          "unit": "USD",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Deal review score",
+          "definition": "Score for deal review.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Deal review cost",
+          "definition": "Estimated inference cost per task for deal review.",
+          "unit": "USD",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Document score",
+          "definition": "Score for sales document creation.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Document cost",
+          "definition": "Estimated inference cost per task for sales document creation.",
+          "unit": "USD",
+          "better": "lower",
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "ACT-1",
+          "model": "actively-act-1",
+          "values": [
+            76.56,
+            0.027849,
+            50.73,
+            0.036138,
+            43.08,
+            0.036703
+          ]
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "model": "gpt-6-2-sol",
+          "values": [
+            77.0,
+            0.1235,
+            45.3,
+            0.1591,
+            35.3,
+            0.2063
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "values": [
+            78.5,
+            0.7599,
+            50.0,
+            0.9804,
+            38.7,
+            1.2051
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "values": [
+            40.2,
+            1.7705,
+            61.8,
+            2.0682,
+            49.9,
+            2.5869
+          ]
+        }
+      ],
+      "displayDecimals": 6
     }
   ],
   "saudade-pt": [
