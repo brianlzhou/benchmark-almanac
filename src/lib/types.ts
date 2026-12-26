@@ -273,6 +273,8 @@ export interface ScoreInfo {
   reportedRelease?: string;
   /** The publisher's as-of date for the input and output list prices, independent of release and run dates. */
   priceAsOf?: string;
+  /** Miðeind price.cached_input as published. Its billing unit is unspecified. */
+  cachedInputRaw?: number;
   /** The entry's own logs, trajectories or results. */
   link?: string;
   /** How many trials the score averages. */

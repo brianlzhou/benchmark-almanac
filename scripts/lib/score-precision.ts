@@ -10,6 +10,13 @@ export function validPriceDate(date: unknown, metrics: unknown): date is string 
     new Date(date).toISOString().slice(0, 10) === date;
 }
 
+// The publisher labels input and output rates per million but gives no billing
+// unit for cached_input. Preserve only the original numeric observation.
+export function validCachedInputRaw(value: unknown): value is number {
+  return typeof value === 'number' && Number.isFinite(value) && value >= 0 &&
+    Number(value.toPrecision(15)) === value;
+}
+
 /** Keep precision from fixed tables, including values that differ in the sixth
  * decimal place. Remove floating-point noise from scaling a fraction to percent.
  * Live feeds keep the established rounding for frequently changing estimates. */
