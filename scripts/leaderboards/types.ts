@@ -29,6 +29,8 @@ export interface LeaderboardRow {
   reportedRelease?: string;
   /** The publisher's as-of date for the input and output list prices, independent of release and run dates. */
   priceAsOf?: string;
+  /** Miðeind price.cached_input as published. Its billing unit is unspecified. */
+  cachedInputRaw?: number;
   /** Who submitted or ran the entry, as the board names them: a team, company or person. */
   submitter?: string;
   /** Who made the agent or harness, as the board names them. */

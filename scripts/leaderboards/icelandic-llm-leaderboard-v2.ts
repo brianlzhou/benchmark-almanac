@@ -1,13 +1,13 @@
 import type { Leaderboard, BoardPart } from './types.ts';
 import { fetchJson } from '../lib/util.ts';
-import { validPriceDate } from '../lib/score-precision.ts';
+import { validCachedInputRaw, validPriceDate } from '../lib/score-precision.ts';
 import { mideindModel } from '../lib/boards/mideind-model.ts';
 
 const feed = 'https://huggingface.co/spaces/mideind/icelandic-llm-leaderboard/raw/main/leaderboard.json';
 type Entry = {
   display_name: string; model: string; model_url: string; thinking: string; tools: string[];
   cost: number | null;
-  price: { input: number; output: number; fetched: string } | null;
+  price: { input: number; output: number; fetched: string; cached_input: number } | null;
   output_tokens: number; gen_kwargs: { max_tokens?: number };
   license: string; params_b: number | null; average: number; scores: Record<string, Record<string, number>>;
   group_scores: Record<string, number>; family_scores: Record<string, number>;
@@ -54,7 +54,10 @@ export function mideindPrice(m: Pick<Entry, 'cost' | 'price'>) {
   // https://huggingface.co/spaces/mideind/icelandic-llm-leaderboard/blob/560e481dc3c71102f7aaac011f14988ad5955c60/chart.js#L281-L287
   const rates = { priceIn: p.input, priceOut: p.output };
   check(validPriceDate(p.fetched, rates));
-  return { cost, ...rates, priceAsOf: p.fetched };
+  // Only the suite carries the price object. Do not rank this field or
+  // include it in cost calculations until the publisher documents its unit.
+  check(validCachedInputRaw(p.cached_input));
+  return { cost, ...rates, priceAsOf: p.fetched, cachedInputRaw: p.cached_input };
 }
 export default {
   benchmark: 'icelandic-llm-leaderboard-v2',
@@ -113,7 +116,7 @@ export default {
       }
       const score = pct(m.average);
       check(columns.length === 7 && Math.abs(columns.reduce((a, b) => a + b, 0) / 7 - score) < 0.00011);
-      return { model, score, metrics, ...(price ? { cost: price.cost, priceAsOf: price.priceAsOf, preserveCostPrecision: true as const } : {}), setting: m.thinking, license: m.license,
+      return { model, score, metrics, ...(price ? { cost: price.cost, priceAsOf: price.priceAsOf, cachedInputRaw: price.cachedInputRaw, preserveCostPrecision: true as const } : {}), setting: m.thinking, license: m.license,
         params: m.params_b ?? undefined, link: m.model_url, date: days.size === 1 ? [...days][0] : undefined };
     });
     // The December 23, 2026 snapshot covered 105 of 125 configurations.

@@ -7,7 +7,7 @@ import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { dataPath, readJson, key } from './lib/util.ts';
 import { launchError } from './lib/launch.ts';
-import { validPriceDate } from './lib/score-precision.ts';
+import { validCachedInputRaw, validPriceDate } from './lib/score-precision.ts';
 import { readScores } from './lib/scores.ts';
 import { checkReferenceHarness } from '../src/lib/harness-analytics.ts';
 import { PRODUCT_KINDS, TASK_ACCESS } from '../src/lib/types.ts';
@@ -313,13 +313,19 @@ for (const r of boards.rows) {
         fail(`board ${id}: source ${key} has an invalid publication day`);
     }
   }
-  const INFO_KEYS = new Set(['submitter', 'agentOrg', 'verified', 'models', 'run', 'reportedRelease', 'priceAsOf', 'link', 'trials', 'low', 'high', 'open', 'license', 'params', 'source']);
+  const INFO_KEYS = new Set(['submitter', 'agentOrg', 'verified', 'models', 'run', 'reportedRelease', 'priceAsOf', 'cachedInputRaw', 'link', 'trials', 'low', 'high', 'open', 'license', 'params', 'source']);
   const all = [...boards.rows, ...((boards as { others?: unknown[][] }).others ?? [])];
   for (const r of all) {
-    if (r.length <= 9) continue;
     const at = `leaderboard row ${r[0]} ${r[1]}`;
+    const i = r[9] as Record<string, unknown> | undefined;
+    const suite = r[0] === 'icelandic-llm-leaderboard-v2';
+    if (i?.cachedInputRaw !== undefined || (suite && (r[6] != null || i?.priceAsOf !== undefined))) {
+      if (!suite || typeof r[6] !== 'number' || !Number.isFinite(r[6]) || r[6] <= 0 ||
+          !validCachedInputRaw(i?.cachedInputRaw) || !validPriceDate(i?.priceAsOf, r[8]))
+        fail(at + ': a Miðeind suite quote needs a positive run cost, both rates, priceAsOf and cachedInputRaw');
+    }
+    if (r.length <= 9) continue;
     if (r[8] !== null && (typeof r[8] !== 'object' || Array.isArray(r[8]))) fail(`${at}: metrics is not an object or null`);
-    const i = r[9] as Record<string, unknown>;
     if (!i || typeof i !== 'object' || Array.isArray(i)) {
       fail(`${at}: info is not an object`);
       continue;

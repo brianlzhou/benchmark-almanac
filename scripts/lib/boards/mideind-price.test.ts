@@ -3,11 +3,11 @@ import test from 'node:test';
 import board, { mideindPrice } from '../../leaderboards/icelandic-llm-leaderboard-v2.ts';
 import { scoreValues, validPriceDate } from '../score-precision.ts';
 
-const price = { input: 0.125402, output: 1.529101, fetched: '2026-12-22' };
+const price = { cached_input: 0.01254, input: 0.125402, output: 1.529101, fetched: '2026-12-22' };
 
 test('Miðeind reports a whole run and separate list prices', () => {
   const result = mideindPrice({ cost: 3.123456, price });
-  assert.deepEqual(result, { cost: 3.123456, priceIn: price.input, priceOut: price.output, priceAsOf: price.fetched });
+  assert.deepEqual(result, { cost: 3.123456, priceIn: price.input, priceOut: price.output, priceAsOf: price.fetched, cachedInputRaw: price.cached_input });
   assert.equal(board.costPer, 'run');
   const row = { model: 'Example', score: 90, cost: result.cost, preserveCostPrecision: true as const,
     metrics: { priceIn: result.priceIn, priceOut: result.priceOut } };
@@ -27,6 +27,16 @@ test('Miðeind rejects incomplete prices and dates without substituting a run da
   for (const bad of [null, { ...price, input: NaN }, { ...price, output: -2 }])
     assert.throws(() => mideindPrice({ cost: 3, price: bad }));
   assert.equal(mideindPrice({ cost: 1, price: { ...price, input: 0 } })?.priceIn, 0);
+});
+
+test('Miðeind preserves zero cached input and rejects a missing or malformed raw value', () => {
+  const withRaw = (cached_input: number) => mideindPrice({ cost: 1, price: { ...price, cached_input } });
+  assert.equal(withRaw(0)?.cachedInputRaw, 0);
+  for (const bad of [-1, NaN, Infinity, 0.12345678901234567]) assert.throws(() => withRaw(bad));
+  const { cached_input: removed, ...incomplete } = price;
+  assert.ok(removed > 0);
+  // @ts-expect-error Public JSON can omit the field even when its type requires it.
+  assert.throws(() => mideindPrice({ cost: 1, price: incomplete }));
 });
 
 test('the date belongs to an input and output price pair, never to a single rate or a score', () => {
