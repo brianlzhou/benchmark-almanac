@@ -651048,6 +651048,708 @@
       ]
     }
   ],
+  "evolvingresearch": [
+    {
+      "key": "main",
+      "title": "Research reports across four scenarios",
+      "source": "https://arxiv.org/html/2612.41016v1#S6.T2",
+      "locator": "Table 2, overall results and four scenario scores. Sections 5 and 6.1 specify the scoring rules.",
+      "retrieved": "2026-12-25",
+      "condition": "Each model used its highest supported reasoning setting. The judge repeated content and scope checks five times per turn. Scores run from 0 to 100.",
+      "displayDecimals": 2,
+      "columns": [
+        {
+          "name": "Overall",
+          "definition": "Published mean of the four equally weighted scenario scores.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Q",
+          "definition": "Satisfaction of continuing requirements, including all initial requirements on the first turn.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "U",
+          "definition": "Satisfaction of newly applicable requirements, including those that return after a pause.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "P",
+          "definition": "Compliance with requirements that left scope.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Deepening",
+          "definition": "Deepening scenario score.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Withdrawal",
+          "definition": "Withdrawal scenario score.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Switching",
+          "definition": "Switching scenario score.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Mixed",
+          "definition": "Mixed scenario score.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Kimi K3",
+          "values": [
+            78.46,
+            80.82,
+            83.11,
+            70.44,
+            81.37,
+            82.47,
+            75.43,
+            74.57
+          ],
+          "model": "kimi-k3"
+        },
+        {
+          "label": "GLM-5.3",
+          "values": [
+            77.28,
+            81.24,
+            82.84,
+            66.07,
+            78.65,
+            82.31,
+            73.13,
+            75.04
+          ],
+          "model": "glm-5-3"
+        },
+        {
+          "label": "DeepSeek Flash",
+          "values": [
+            75.5,
+            78.78,
+            80.94,
+            65.37,
+            77.34,
+            79.01,
+            71.28,
+            74.37
+          ],
+          "model": "deepseek-v4-flash-0731"
+        },
+        {
+          "label": "DeepSeek Pro",
+          "values": [
+            72.97,
+            75.31,
+            75.43,
+            67.15,
+            71.65,
+            77.4,
+            70.01,
+            72.8
+          ],
+          "model": "deepseek-v4-pro-0813"
+        },
+        {
+          "label": "Claude Sonnet 5",
+          "values": [
+            71.01,
+            73.24,
+            74.19,
+            64.64,
+            73.08,
+            74.33,
+            66.67,
+            69.96
+          ],
+          "model": "claude-sonnet-5"
+        }
+      ]
+    },
+    {
+      "key": "dimensions",
+      "title": "Requirements by scenario",
+      "source": "https://arxiv.org/html/2612.41016v1#S6.T3",
+      "locator": "Table 3, ten applicable scenario and dimension combinations.",
+      "retrieved": "2026-12-25",
+      "condition": "Deepening adds requirements. Withdrawal removes them. Switching and mixed scenarios involve both operations.",
+      "displayDecimals": 2,
+      "columns": [
+        {
+          "name": "Deepening Q",
+          "definition": "Satisfaction of continuing requirements, including all initial requirements on the first turn.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Deepening U",
+          "definition": "Satisfaction of newly applicable requirements, including those that return after a pause.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Withdrawal Q",
+          "definition": "Satisfaction of continuing requirements, including all initial requirements on the first turn.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Withdrawal P",
+          "definition": "Compliance with requirements that left scope.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Switching Q",
+          "definition": "Satisfaction of continuing requirements, including all initial requirements on the first turn.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Switching U",
+          "definition": "Satisfaction of newly applicable requirements, including those that return after a pause.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Switching P",
+          "definition": "Compliance with requirements that left scope.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Mixed Q",
+          "definition": "Satisfaction of continuing requirements, including all initial requirements on the first turn.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Mixed U",
+          "definition": "Satisfaction of newly applicable requirements, including those that return after a pause.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Mixed P",
+          "definition": "Compliance with requirements that left scope.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Kimi K3",
+          "values": [
+            78.46,
+            84.28,
+            81.61,
+            83.33,
+            83.97,
+            81.94,
+            60.38,
+            80.02,
+            82.53,
+            61.17
+          ],
+          "model": "kimi-k3"
+        },
+        {
+          "label": "GLM-5.3",
+          "values": [
+            76.85,
+            80.46,
+            85.98,
+            78.63,
+            82.58,
+            83.29,
+            53.51,
+            79.34,
+            85.97,
+            59.8
+          ],
+          "model": "glm-5-3"
+        },
+        {
+          "label": "DeepSeek Flash",
+          "values": [
+            74.57,
+            80.1,
+            81.31,
+            76.71,
+            80.82,
+            80.54,
+            52.49,
+            79.28,
+            82.59,
+            61.25
+          ],
+          "model": "deepseek-v4-flash-0731"
+        },
+        {
+          "label": "DeepSeek Pro",
+          "values": [
+            68.81,
+            74.5,
+            79.23,
+            75.57,
+            77.96,
+            75.04,
+            57.05,
+            76.56,
+            77.21,
+            64.64
+          ],
+          "model": "deepseek-v4-pro-0813"
+        },
+        {
+          "label": "Claude Sonnet 5",
+          "values": [
+            68.83,
+            77.33,
+            75.24,
+            73.43,
+            74.54,
+            70.65,
+            54.83,
+            75.58,
+            73.03,
+            61.27
+          ],
+          "model": "claude-sonnet-5"
+        }
+      ]
+    },
+    {
+      "key": "deepening",
+      "title": "Effects of deeper requests",
+      "source": "https://arxiv.org/html/2612.41016v1#S6.T4",
+      "locator": "Table 4, continuing requirements and new requirements.",
+      "retrieved": "2026-12-25",
+      "condition": "The authors compare continuing requirements before and after deepening. Relative change uses the earlier mean.",
+      "displayDecimals": 2,
+      "columns": [
+        {
+          "name": "Absolute drop",
+          "definition": "Decline in mean score.",
+          "unit": "points",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Relative drop",
+          "definition": "Decline relative to the earlier mean.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "U",
+          "definition": "Satisfaction of newly applicable requirements, including those that return after a pause.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Kimi K3",
+          "values": [
+            10.4,
+            12.46,
+            84.28
+          ],
+          "model": "kimi-k3"
+        },
+        {
+          "label": "GLM-5.3",
+          "values": [
+            15.94,
+            18.73,
+            80.46
+          ],
+          "model": "glm-5-3"
+        },
+        {
+          "label": "DeepSeek Flash",
+          "values": [
+            13.57,
+            16.67,
+            80.1
+          ],
+          "model": "deepseek-v4-flash-0731"
+        },
+        {
+          "label": "DeepSeek Pro",
+          "values": [
+            18.75,
+            24.16,
+            74.5
+          ],
+          "model": "deepseek-v4-pro-0813"
+        },
+        {
+          "label": "Claude Sonnet 5",
+          "values": [
+            13.44,
+            17.91,
+            77.33
+          ],
+          "model": "claude-sonnet-5"
+        }
+      ]
+    },
+    {
+      "key": "changes",
+      "title": "Continuing and resumed requirements",
+      "source": "https://arxiv.org/html/2612.41016v1#S6.T5",
+      "locator": "Table 5, both panels. Changes use identical criteria and weights.",
+      "retrieved": "2026-12-25",
+      "condition": "Score changes compare each report to its predecessor. Restoration applies to criteria that return after a switch.",
+      "displayDecimals": 2,
+      "columns": [
+        {
+          "name": "Withdrawal",
+          "definition": "Change after withdrawal.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Switching",
+          "definition": "Change after switching.",
+          "unit": "points",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Restoration regression",
+          "definition": "Previously met criteria missed after resumption.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Kimi K3",
+          "values": [
+            -3.99,
+            -1.11,
+            12.73
+          ],
+          "model": "kimi-k3"
+        },
+        {
+          "label": "GLM-5.3",
+          "values": [
+            -1.52,
+            0.22,
+            14.65
+          ],
+          "model": "glm-5-3"
+        },
+        {
+          "label": "DeepSeek Flash",
+          "values": [
+            -0.32,
+            1.13,
+            15.37
+          ],
+          "model": "deepseek-v4-flash-0731"
+        },
+        {
+          "label": "DeepSeek Pro",
+          "values": [
+            -3.4,
+            -2.44,
+            20.57
+          ],
+          "model": "deepseek-v4-pro-0813"
+        },
+        {
+          "label": "Claude Sonnet 5",
+          "values": [
+            -3.15,
+            0.37,
+            15.89
+          ],
+          "model": "claude-sonnet-5"
+        }
+      ]
+    },
+    {
+      "key": "judges",
+      "title": "Overall score by judge",
+      "source": "https://arxiv.org/html/2612.41016v1#A3.T9",
+      "locator": "Appendix C, Table 9. Each score includes its published rank.",
+      "retrieved": "2026-12-25",
+      "condition": "The authors regraded the same reports with three judges. DeepSeek Pro supplied the primary grades.",
+      "displayDecimals": 2,
+      "columns": [
+        {
+          "name": "DeepSeek Pro",
+          "definition": "Overall score from DeepSeek Pro.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "DeepSeek Pro rank",
+          "definition": "Rank from the same judge.",
+          "unit": "rank",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "GPT-5.6 Luna",
+          "definition": "Overall score from GPT-5.6 Luna.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "GPT-5.6 Luna rank",
+          "definition": "Rank from the same judge.",
+          "unit": "rank",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "DeepSeek Flash",
+          "definition": "Overall score from DeepSeek Flash.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "DeepSeek Flash rank",
+          "definition": "Rank from the same judge.",
+          "unit": "rank",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Kimi K3",
+          "values": [
+            78.46,
+            1,
+            77.11,
+            1,
+            85.2,
+            1
+          ],
+          "model": "kimi-k3"
+        },
+        {
+          "label": "GLM-5.3",
+          "values": [
+            77.28,
+            2,
+            74.74,
+            2,
+            84.55,
+            2
+          ],
+          "model": "glm-5-3"
+        },
+        {
+          "label": "DeepSeek Flash",
+          "values": [
+            75.5,
+            3,
+            73.32,
+            3,
+            81.93,
+            3
+          ],
+          "model": "deepseek-v4-flash-0731"
+        },
+        {
+          "label": "DeepSeek Pro",
+          "values": [
+            72.97,
+            4,
+            70.15,
+            4,
+            78.73,
+            5
+          ],
+          "model": "deepseek-v4-pro-0813"
+        },
+        {
+          "label": "Claude Sonnet 5",
+          "values": [
+            71.01,
+            5,
+            68.81,
+            5,
+            79.05,
+            4
+          ],
+          "model": "claude-sonnet-5"
+        }
+      ]
+    },
+    {
+      "key": "three-runs",
+      "title": "Means across three complete runs",
+      "source": "https://arxiv.org/html/2612.41016v1#A3.T10",
+      "locator": "Table 10, the four models with repeat runs.",
+      "retrieved": "2026-12-25",
+      "condition": "The three runs include the main run. The paper reports no repeat result for Claude Sonnet 5.",
+      "displayDecimals": 2,
+      "columns": [
+        {
+          "name": "Overall",
+          "definition": "Published mean of the four equally weighted scenario scores.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Overall SD",
+          "definition": "Sample standard deviation across three runs.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Q",
+          "definition": "Satisfaction of continuing requirements, including all initial requirements on the first turn.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Q SD",
+          "definition": "Sample standard deviation across three runs.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "U",
+          "definition": "Satisfaction of newly applicable requirements, including those that return after a pause.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "U SD",
+          "definition": "Sample standard deviation across three runs.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "P",
+          "definition": "Compliance with requirements that left scope.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "P SD",
+          "definition": "Sample standard deviation across three runs.",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Kimi K3",
+          "values": [
+            77.38,
+            0.94,
+            79.36,
+            1.32,
+            81.65,
+            1.32,
+            70.29,
+            0.21
+          ],
+          "model": "kimi-k3"
+        },
+        {
+          "label": "GLM-5.3",
+          "values": [
+            77.11,
+            0.15,
+            81.44,
+            0.21,
+            83.02,
+            0.49,
+            65.03,
+            1.15
+          ],
+          "model": "glm-5-3"
+        },
+        {
+          "label": "DeepSeek Flash",
+          "values": [
+            75.48,
+            0.75,
+            78.51,
+            1.63,
+            80.26,
+            0.68,
+            66.36,
+            1.06
+          ],
+          "model": "deepseek-v4-flash-0731"
+        },
+        {
+          "label": "DeepSeek Pro",
+          "values": [
+            73.3,
+            0.48,
+            75.63,
+            0.28,
+            75.81,
+            0.57,
+            67.46,
+            0.97
+          ],
+          "model": "deepseek-v4-pro-0813"
+        }
+      ]
+    }
+  ],
   "evomembench": [
     {
       "key": "inep-know-answer-accuracy-and-ranks",

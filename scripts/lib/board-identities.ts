@@ -36,6 +36,15 @@ export function checkBoardIdentities(before: Snapshot, next: Snapshot) {
   return ambiguous.length;
 }
 
+// Some boards publish standings without run dates. A larger table can still drop
+// an entire setting. Require every prior identity, including unlisted entries.
+export function checkRetainedParticipants(before: Snapshot, next: Snapshot) {
+  const incoming = counts(next);
+  for (const [key, count] of counts(before)) {
+    if ((incoming.get(key) ?? 0) < count) throw new Error('Leaderboard lost a participant or setting');
+  }
+}
+
 /** Check the stored run date, not the release date in matched rows. An unlisted
  * name may become a catalog ID through the explicit rematch path. */
 export function checkRetainedRuns(before: Snapshot, next: Snapshot, today: string, mode: true | 'submissions' = true) {
