@@ -8,7 +8,7 @@ import { bodyHooks, dataPath, fetchText, readJson } from '../util.ts';
 
 const root = 'https://phail.ai';
 type Protocol = typeof phailBoards[PhailId];
-type Policy = { name: string; label: string; page: string; baseline: boolean };
+type Policy = { name: string; title?: string; label: string; page: string; baseline: boolean };
 type Setup = { models: Policy[]; defaultTime: number; reliabilityUnit: string; speedUnit: string; worldQuery: object };
 type Episode = { id: string; model: string };
 type Result = LeaderboardRow & { link: string; metrics: Record<string, number> };
@@ -38,9 +38,9 @@ export function phailRoster(p: Protocol, html: string) {
     ids.add(id);
     counts.set(model, (counts.get(model) ?? 0) + 1);
   }
-  const policies = new Map<string, { name: string; runs: number }>();
+  const policies = new Map<string, { name: string; title?: string; runs: number }>();
   const names = new Set<string>();
-  for (const { name, label, page, baseline } of config.models) {
+  for (const { name, title, label, page, baseline } of config.models) {
     check(name && label && !names.has(name) && baseline === (name === 'Human operator'), 'invalid model or reference');
     names.add(name);
     const runs = counts.get(name);
@@ -48,7 +48,7 @@ export function phailRoster(p: Protocol, html: string) {
     if (!runs || baseline) continue;
     check(!policies.has(label) && !/[\/\\?#]/.test(name) && !/^\.{1,2}$/.test(name) &&
       page === modelPath(name) + '?benchmark=' + p.slug, 'unexpected policy link or duplicate label');
-    policies.set(label, { name, runs });
+    policies.set(label, { name, title, runs });
   }
   check(counts.size === 0 && policies.size, 'recordings and roster disagree');
   return policies;
@@ -95,7 +95,7 @@ function policyRow(p: Protocol, label: string, link: string, cells: string[] | u
 
 // The ninth entry is printed in the Full board link. The rest appear only on
 // individual policy pages, which always use the default (running) clock.
-export function checkPhailHome(p: Protocol, html: string, rows: Result[]) {
+export function checkPhailHome(p: Protocol, html: string, rows: Result[], roster?: ReturnType<typeof phailRoster>) {
   const start = html.indexOf('id="b-' + p.slug + '"');
   const end = html.indexOf('</section>', start);
   check(start >= 0 && end > start, 'benchmark missing from home page');
@@ -113,7 +113,17 @@ export function checkPhailHome(p: Protocol, html: string, rows: Result[]) {
       check(row && !seen.has(label), 'unmatched or repeated home entry ' + label);
       const href = block.match(/href="([^"]+)"/)?.[1];
       if (href) check(root + href === row.link + '?benchmark=' + p.slug, 'wrong home model link');
-      else check(block.includes('rank-row--fade') && row.link === root + modelPath(value('model-maker') + ' ' + label), 'wrong preview model');
+      else {
+        // The preview omits the link. DROID displays NVIDIA GR00T N1.7, but the
+        // policy page uses NVIDIA GR00T. Only the benchmark roster ties them together.
+        const maker = value('model-maker');
+        const title = maker + ' ' + label;
+        const policy = roster?.get(label);
+        const name = policy?.name ?? title;
+        check(block.includes('rank-row--fade') && maker && row.link === root + modelPath(name) &&
+          (name === title || (policy?.title === title && name.startsWith(maker + ' ') && title.startsWith(name + ' '))),
+          'wrong preview model');
+      }
       seen.add(label);
       const [lo, hi] = rankRange(value('rank'), rows.length);
       const [score, speed] = ['score-value', 'speed-value'].map(key => {
@@ -196,7 +206,7 @@ export function phailReader(get: Get) {
       results.push(row);
     }
     home ??= await get(root + '/');
-    checkPhailHome(p, home, results);
+    checkPhailHome(p, home, results, roster);
     return results;
   };
 }

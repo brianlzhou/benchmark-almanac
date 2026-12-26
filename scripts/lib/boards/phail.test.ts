@@ -112,3 +112,17 @@ test('PhAIL retains asymmetric bounds only on a matching measurement', async () 
   assert.equal(rows[0].high, 51.5);
   for (const [key, value] of Object.entries(bounds)) assert.equal(rows[0].metrics[key], value);
 });
+
+test('a versioned preview must match the roster title and the canonical model page', async () => {
+  // Like GR00T N1.7, the display label has a version that the page name omits.
+  const versioned = (title: string, maker = 'Example') => reader(s => s
+    .replace('"label":"B"', '"label":"B v2","title":"' + title + '"')
+    .replaceAll('class="model-name">B</span>', 'class="model-name">B v2</span>')
+    .replace('B v2</span><span class="model-maker">Example', 'B v2</span><span class="model-maker">' + maker));
+  const rows = await versioned('Example B v2')('phail-robolab');
+  assert.equal(rows[1].model, 'B v2');
+  assert.equal(rows[1].link, root + '/model/Example%20B');
+  await assert.rejects(versioned('Example B v3')('phail-robolab'), /wrong preview model/);
+  await assert.rejects(versioned('Other B v2', 'Other')('phail-robolab'), /wrong preview model/);
+  await assert.rejects(versioned('Example B v2', 'Other')('phail-robolab'), /wrong preview model/);
+});
