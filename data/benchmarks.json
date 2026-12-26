@@ -2561,6 +2561,100 @@
     "added": "2026-12-02"
   },
   {
+    "id": "aac-bench",
+    "name": "AAC-Bench",
+    "category": "audio-video",
+    "subcategory": "audio-understanding",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Voice agents choose how to respond to a spoken request as nearby sounds change. The authors created 2,254 scenes from 168 scenarios.",
+    "org": "Ho Chi Minh City University of Technology (VNU-HCM)",
+    "released": "2026-12-24",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.40235",
+      "site": "https://hieugiaosu.github.io/AAC-Bench/",
+      "leaderboard": "https://hieugiaosu.github.io/AAC-Bench/#leaderboard",
+      "dataset": "https://huggingface.co/datasets/ML4USpeech/AAC-Bench",
+      "repo": "https://github.com/hieugiaosu/AAC-Bench"
+    },
+    "access": "public",
+    "note": "The main score covers five response policies across 2,254 audio clips. A separate evaluation covers 523 clips with 1,065 human answers. The authors used Gemini 3.8 Live. They disabled thinking for Step-Audio-R1.1.",
+    "metric": "AAC-F1",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.40235v1",
+      "https://hieugiaosu.github.io/AAC-Bench/",
+      "https://github.com/hieugiaosu/AAC-Bench",
+      "https://raw.githubusercontent.com/hieugiaosu/AAC-Bench/main/code/models/gemini-3.8-live.yaml",
+      "https://raw.githubusercontent.com/hieugiaosu/AAC-Bench/main/code/models/step-audio-r1.1.yaml",
+      "https://arxiv.org/html/2612.40235v1#S4.T3"
+    ],
+    "added": "2026-12-26"
+  },
+  {
+    "id": "mas-world",
+    "name": "MAS-World",
+    "category": "games-long-horizon",
+    "subcategory": "games-multi-agent",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Language agents coordinate to build Minecraft structures from blueprints. The benchmark checks individual blocks and the completed structure from five views.",
+    "org": "YsTuT",
+    "released": "2026-12-23",
+    "links": {
+      "site": "https://masbench-project.netlify.app/",
+      "leaderboard": "https://masbench-project.netlify.app/#leaderboard",
+      "dataset": "https://huggingface.co/datasets/YsTuT/MAS-World"
+    },
+    "access": "public",
+    "note": "The leaderboard separates multi-agent teams (MAS) from single agents (SAS). It gives no time limit. The test set has 71 blueprints. The dataset card separates a two-hour experiment from a comparison with equal numbers of rounds.",
+    "metric": "Block hit rate",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://masbench-project.netlify.app/",
+      "https://huggingface.co/datasets/YsTuT/MAS-World/raw/b73847bac644c671f67521f1602c1e830e03bbf7/README.md"
+    ],
+    "added": "2026-12-26"
+  },
+  {
+    "id": "peereval",
+    "name": "PeerEval",
+    "category": "instruction-following-chat",
+    "subcategory": "chat-quality",
+    "level": "university",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Seven models answer 137 English questions. Each model judges anonymous answer pairs in both orders. The authors retain 40,156 judgments.",
+    "org": "University of Texas at Dallas",
+    "released": "2026-12-23",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.39779",
+      "site": "https://peereval-ai.github.io/",
+      "leaderboard": "https://peereval-ai.github.io/",
+      "repo": "https://github.com/peereval-ai/peer_rank_tool"
+    },
+    "access": "public",
+    "note": "Peer Rank gives greater weight to judges whose answers other models prefer. Claude Opus 5.5 and GLM-5.3 both have a best plausible rank of 1. The toolkit appeared in October, before the December paper.",
+    "metric": "PRD Peer Rank",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.39779v1",
+      "https://peereval-ai.github.io/",
+      "https://arxiv.org/html/2612.39779v1#S4.T1",
+      "https://github.com/peereval-ai/peer_rank_tool",
+      "https://pypi.org/project/peereval/0.1.0/"
+    ],
+    "added": "2026-12-26"
+  },
+  {
     "id": "aacr-bench",
     "name": "AACR-Bench",
     "aliases": [
