@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { boardDuplicates, checkBoardIdentities } from './board-identities.ts';
+import { boardDuplicates, checkBoardIdentities, checkRetainedParticipants } from './board-identities.ts';
 import { makeResolver } from './models.ts';
 
 const row = (model: string, score: number, setting: string | null = null, harness: string | null = null, board = 'test') =>
@@ -45,4 +45,17 @@ test('unlisted names stay out of the failure shown on a public board', () => {
 test('a rematch cannot move two labels onto the same catalog key', () => {
   const previous = { rows: [row('id', 3)], others: [row('name', 2)] };
   assert.throws(() => checkBoardIdentities(previous, { rows: [...previous.rows, row('id', 2)] }), /1 to 2/);
+});
+
+test('undated results can grow and change rank without losing a model or configuration', () => {
+  const a = row('a', 1, 'high', 'ReAct');
+  const b = row('b', 2);
+  const c = row('c', 3);
+  const prior = { rows: [a, b], others: [c] };
+  checkRetainedParticipants(prior, { rows: [b, row('a', 4, 'high', 'ReAct')], others: [row('d', 5), c] });
+  for (const changed of [row('a', 1, 'low', 'ReAct'), row('a', 1, 'high', 'other'), row('d', 4)]) {
+    assert.throws(() => checkRetainedParticipants(prior, { rows: [b, changed, c], others: [c] }), /lost a participant/);
+  }
+  assert.throws(() => checkRetainedParticipants(prior, { rows: [a, b, c] }), /lost a participant/);
+  assert.throws(() => checkRetainedParticipants({ rows: [a, a] }, { rows: [a, b] }), /lost a participant/);
 });

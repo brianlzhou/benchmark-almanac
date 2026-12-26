@@ -142,6 +142,8 @@ export interface Leaderboard {
   /** Refuse a refresh that loses a participant, setting or dated run, even if the row count grows.
    * A submissions archive must also retain the original day, counts, links and verification marks. */
   retainDatedRuns?: true | 'submissions';
+  /** Require all previous participants and settings on a board without published run dates. */
+  retainParticipants?: true;
   /**
    * 'paper' marks fixed results that gain no models. A full sync reads these about once a month.
    * For a report, also register the exact citation in src/lib/fixed-sources.ts.
