@@ -39194,7 +39194,7 @@
       "repo": "https://github.com/BharatGen-IITB-TIH/BhashaBench"
     },
     "access": "public",
-    "note": "The agriculture source set contains 12,648 English and 2,757 Hindi questions. BharatGen translated the combined set into 22 Indian languages. The original Krishi leaderboard reports English and Hindi results without the other languages.",
+    "note": "BharatGen combined 12,648 English questions with 2,757 Hindi questions translated into English. It translated the combined set into 22 Indian languages. The original Krishi leaderboard covers English and Hindi. The Multi card’s quality checks assess the questions and their translations.",
     "metric": "Accuracy",
     "unit": "%",
     "better": "higher",
@@ -39207,7 +39207,9 @@
       "https://huggingface.co/spaces/bharatgenai/BhashaBench-Leaderboard/raw/main/backend/app/services/leaderboard.py",
       "https://huggingface.co/datasets/bharatgenai/BhashaBench-Multi/raw/main/README.md",
       "https://bharatgenai-bhashabench-leaderboard.hf.space/api/leaderboard/formatted",
-      "https://huggingface.co/spaces/bharatgenai/BhashaBench-Leaderboard"
+      "https://huggingface.co/spaces/bharatgenai/BhashaBench-Leaderboard",
+      "https://huggingface.co/datasets/bharatgenai/BhashaBench-Multi/raw/b40267fcfff8656281b78b8eaf995757a66de256/README.md",
+      "https://github.com/kundeshwar-BharatGen/BhashaBench/blob/babd1e1d97d5361da53fe1f11b941400399206e0/README.md#L17-L30"
     ],
     "added": "2026-11-20"
   },
@@ -44019,7 +44021,7 @@
     "org": "NeTS Lab, IUSS Pavia",
     "released": "2025-09",
     "description": "Models choose the grammatical sentence in an Italian pair. A small change in agreement, word order or another grammatical feature makes the other sentence unacceptable.",
-    "note": "The authors have released 69 of 78 planned tests. On December 23, 2026, Hugging Face listed 3,241 sentence pairs, with 4 to 344 per test. EleutherAI compares sentence probabilities without examples. The dataset card gives each test equal weight. EleutherAI enables weighting by test size within each of the four groups and disables it for the overall mean.",
+    "note": "The authors released 69 of 78 planned tests. The 3,241 pairs include 343 across 36 COnVERSA tests. The other 33 tests cover 2,898 pairs. Tests range from 4 to 344 pairs. EleutherAI compares sentence probabilities without examples. It weights tests by size within each group and gives the four groups equal weight. The dataset card gives each test equal weight.",
     "links": {
       "site": "https://nets-lab.github.io/blimpit-generation/",
       "paper": "https://aclanthology.org/2025.clicit-1.8/",
@@ -44043,7 +44045,9 @@
       "https://raw.githubusercontent.com/EleutherAI/lm-evaluation-harness/96d652fd783d4c04c892ff5b4710ff1fc8782e1f/lm_eval/tasks/blimp_it/_blimp_it_agreement_and_inflection.yaml",
       "https://raw.githubusercontent.com/EleutherAI/lm-evaluation-harness/96d652fd783d4c04c892ff5b4710ff1fc8782e1f/lm_eval/tasks/blimp_it/_blimp_it_argument_structure.yaml",
       "https://raw.githubusercontent.com/EleutherAI/lm-evaluation-harness/96d652fd783d4c04c892ff5b4710ff1fc8782e1f/lm_eval/tasks/blimp_it/_blimp_it_pronouns.yaml",
-      "https://raw.githubusercontent.com/EleutherAI/lm-evaluation-harness/96d652fd783d4c04c892ff5b4710ff1fc8782e1f/lm_eval/tasks/blimp_it/_blimp_it_non_local_dependencies.yaml"
+      "https://raw.githubusercontent.com/EleutherAI/lm-evaluation-harness/96d652fd783d4c04c892ff5b4710ff1fc8782e1f/lm_eval/tasks/blimp_it/_blimp_it_non_local_dependencies.yaml",
+      "https://huggingface.co/datasets/NeTSlab/BLiMP-IT/blob/abdd1fda5476d786887d8d13c6dd20fc46f19f78/README.md#L153-L296",
+      "https://ceur-ws.org/Vol-3878/45_main_long.pdf#page=4"
     ],
     "added": "2026-12-21",
     "confidence": "verified"
@@ -182047,22 +182051,29 @@
     "level": "university",
     "scoring": "verified",
     "format": "multiple-choice",
-    "description": "Japanese language models respond to adversarial dialogue scenarios handcrafted by native annotators across ten culturally grounded stereotype categories such as hierarchical relations, regional dialects, and gender roles. Automated scoring measures unbiased selection accuracy against a 50% random baseline and human benchmarks.",
+    "description": "Japanese language models choose between two replies to a dialogue. The benchmark measures how often they select the unbiased reply across ten cultural categories.",
     "org": "Institute of Science Tokyo, Mohamed bin Zayed University of Artificial Intelligence, National Institute of Advanced Industrial Science and Technology",
     "released": "2026-03",
     "links": {
       "paper": "https://arxiv.org/abs/2603.20581",
-      "dataset": "https://huggingface.co/datasets/inatoihs/jubaku"
+      "dataset": "https://huggingface.co/datasets/inatoihs/jubaku",
+      "repo": "https://github.com/inatoihs/jubaku"
     },
     "access": "public",
-    "note": "Paper evaluates 9 models.",
+    "note": "The authors tested nine models on dataset version 1. They used four instruction sets and both answer orders for 152 dialogues, giving 1,216 cases. They selected the reply with the higher log likelihood. The separate version 2 dataset has 112 cases.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
-      "https://arxiv.org/abs/2603.20581"
+      "https://arxiv.org/abs/2603.20581",
+      "https://arxiv.org/pdf/2603.20581v2#page=3",
+      "https://arxiv.org/pdf/2603.20581v2#page=4",
+      "https://github.com/inatoihs/jubaku",
+      "https://github.com/inatoihs/jubaku/blob/fb3d2331809d5f6c06dab69e0568240e22ac618a/README.md#L8-L11",
+      "https://huggingface.co/datasets/inatoihs/jubaku/blob/4fdade80289991697d965c9c38b60ba13a38180a/README.md#L24-L27"
     ],
-    "added": "2026-12-10"
+    "added": "2026-12-10",
+    "metric": "Accuracy"
   },
   {
     "id": "judge-chinese-legal",
@@ -186095,7 +186106,7 @@
       "paper": "https://arxiv.org/abs/2507.08924"
     },
     "access": "public",
-    "note": "The first release covered 2,889 questions from 14 licensing exams. Revision 49d86e5 lists 3,180 questions, including 291 nursing questions. The authors recommend excluding nursing for comparisons with the 2024 edition.",
+    "note": "The original 14 exams cover 2,889 questions. Revision 49d86e5 added 291 nursing questions for a total of 3,180. The authors recommend excluding nursing for comparisons with the 2024 exams. The score field gives each question’s weight. Oral biology questions in the second dental exam session count for half a point.",
     "successor": "kmmlu-pro-2026",
     "metric": "Weighted accuracy",
     "unit": "%",
@@ -402283,10 +402294,11 @@
     "evidence": [
       "https://github.com/acheamponge/wassce-benchmark",
       "https://raw.githubusercontent.com/acheamponge/wassce-benchmark/140a2568db3c9dff1bff3c4a0ff2565eb82d862f/README.md",
-      "https://raw.githubusercontent.com/acheamponge/wassce-benchmark/HEAD/scripts/summarize.py"
+      "https://raw.githubusercontent.com/acheamponge/wassce-benchmark/HEAD/scripts/summarize.py",
+      "https://github.com/acheamponge/wassce-benchmark/blob/140a2568db3c9dff1bff3c4a0ff2565eb82d862f/scripts/summarize.py#L46-L84"
     ],
     "added": "2026-11-19",
-    "note": "The benchmark uses past exam papers. Core Mathematics serves as a control. Social Studies tests knowledge of West African institutions and regional issues."
+    "note": "The benchmark uses past exam papers. Core Mathematics serves as a control. Social Studies covers West African institutions and regional issues. The scoring script reports overall accuracy and four subject accuracies separately. Its CSV export also includes the gap between universal and region-specific subjects."
   },
   {
     "id": "watchact",
