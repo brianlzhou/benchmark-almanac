@@ -1,6 +1,6 @@
-// The source includes prose or compound cells. Verify all HTML bytes before replaying its printed values.
+// The source includes prose or compound cells. Verify the complete versioned article before replaying its printed values.
 import type { Leaderboard, LeaderboardRow } from './types.ts';
-import { paperChartRows } from '../lib/boards/arxiv-throttled.ts';
+import { checkedArticleRows } from '../lib/boards/checked-arxiv-article.ts';
 const rows: LeaderboardRow[] = [
   {
     model: 'Qwen-VL-7B',
@@ -594,11 +594,11 @@ const board: Leaderboard = {
   stats: { macroF1: { name: 'Average macro F1', unit: '%', better: 'higher' } },
   benchmark: 'comt',
   terms: 'Results from Table 4 of arXiv:2412.12932. The paper lists CC BY-NC-SA 4.0.',
-  url: 'https://arxiv.org/abs/2412.12932',
-  feed: 'https://arxiv.org/html/2412.12932',
+  url: 'https://arxiv.org/abs/2412.12932v3',
+  feed: 'https://arxiv.org/html/2412.12932v3',
   static: 'paper',
   async fetch() {
-    return paperChartRows(board.feed, '45f52ca0622b253d55d06556ea8a04ae442c2afe05680305c9fbd7356549ab7c', rows);
+    return checkedArticleRows(board.feed, '972a5ed511c9a3d2312cf51dc2d5c753787af5646072742d59f45dd44827a9f6', rows);
   },
 };
 export default board;

@@ -1,5 +1,5 @@
 import type { Leaderboard } from './types.ts';
-import { paperChartRows } from '../lib/boards/arxiv-throttled.ts';
+import { checkedArticleRows } from '../lib/boards/checked-arxiv-article.ts';
 import { completePaperScores, type PaperComponents } from '../lib/boards/complete-paper-scores.ts';
 
 // Sections 4.2 and 6.1–6.2. Tables 3, 4, 9 and 11 on PDF pages 8, 15 and 16. Paired significance tables 7, 8, 10 and 12.
@@ -28,7 +28,7 @@ const rows: PaperComponents[] = [
     },
     setting: 'Unilateral adoption · search engine gpt-4o-mini-2024-07-18',
     harness: 'C-SEO · Authoritative',
-    link: 'https://arxiv.org/html/2506.11097#S6.T3',
+    link: 'https://arxiv.org/html/2506.11097v3#S6.T3',
   },
   {
     model: 'gpt-4o-mini-2024-07-18',
@@ -54,7 +54,7 @@ const rows: PaperComponents[] = [
     },
     setting: 'Unilateral adoption · search engine gpt-4o-mini-2024-07-18',
     harness: 'C-SEO · Statistics',
-    link: 'https://arxiv.org/html/2506.11097#S6.T3',
+    link: 'https://arxiv.org/html/2506.11097v3#S6.T3',
   },
   {
     model: 'gpt-4o-mini-2024-07-18',
@@ -80,7 +80,7 @@ const rows: PaperComponents[] = [
     },
     setting: 'Unilateral adoption · search engine gpt-4o-mini-2024-07-18',
     harness: 'C-SEO · Citations',
-    link: 'https://arxiv.org/html/2506.11097#S6.T3',
+    link: 'https://arxiv.org/html/2506.11097v3#S6.T3',
   },
   {
     model: 'gpt-4o-mini-2024-07-18',
@@ -106,7 +106,7 @@ const rows: PaperComponents[] = [
     },
     setting: 'Unilateral adoption · search engine gpt-4o-mini-2024-07-18',
     harness: 'C-SEO · Fluency',
-    link: 'https://arxiv.org/html/2506.11097#S6.T3',
+    link: 'https://arxiv.org/html/2506.11097v3#S6.T3',
   },
   {
     model: 'gpt-4o-mini-2024-07-18',
@@ -132,7 +132,7 @@ const rows: PaperComponents[] = [
     },
     setting: 'Unilateral adoption · search engine gpt-4o-mini-2024-07-18',
     harness: 'C-SEO · Unique Words',
-    link: 'https://arxiv.org/html/2506.11097#S6.T3',
+    link: 'https://arxiv.org/html/2506.11097v3#S6.T3',
   },
   {
     model: 'gpt-4o-mini-2024-07-18',
@@ -158,7 +158,7 @@ const rows: PaperComponents[] = [
     },
     setting: 'Unilateral adoption · search engine gpt-4o-mini-2024-07-18',
     harness: 'C-SEO · Technical Terms',
-    link: 'https://arxiv.org/html/2506.11097#S6.T3',
+    link: 'https://arxiv.org/html/2506.11097v3#S6.T3',
   },
   {
     model: 'gpt-4o-mini-2024-07-18',
@@ -184,7 +184,7 @@ const rows: PaperComponents[] = [
     },
     setting: 'Unilateral adoption · search engine gpt-4o-mini-2024-07-18',
     harness: 'C-SEO · Simple Language',
-    link: 'https://arxiv.org/html/2506.11097#S6.T3',
+    link: 'https://arxiv.org/html/2506.11097v3#S6.T3',
   },
   {
     model: 'gpt-4o-mini-2024-07-18',
@@ -210,7 +210,7 @@ const rows: PaperComponents[] = [
     },
     setting: 'Unilateral adoption · search engine gpt-4o-mini-2024-07-18',
     harness: 'C-SEO · Quotes',
-    link: 'https://arxiv.org/html/2506.11097#S6.T3',
+    link: 'https://arxiv.org/html/2506.11097v3#S6.T3',
   },
   {
     model: 'gpt-4o-mini-2024-07-18',
@@ -236,7 +236,7 @@ const rows: PaperComponents[] = [
     },
     setting: 'Unilateral adoption · search engine gpt-4o-mini-2024-07-18',
     harness: 'C-SEO · LLM Guidance',
-    link: 'https://arxiv.org/html/2506.11097#S6.T3',
+    link: 'https://arxiv.org/html/2506.11097v3#S6.T3',
   },
   {
     model: 'gpt-4o-mini-2024-07-18',
@@ -262,7 +262,7 @@ const rows: PaperComponents[] = [
     },
     setting: 'Unilateral adoption · search engine gpt-4o-mini-2024-07-18',
     harness: 'C-SEO · Content Improvement',
-    link: 'https://arxiv.org/html/2506.11097#S6.T3',
+    link: 'https://arxiv.org/html/2506.11097v3#S6.T3',
   },
   {
     model: 'gpt-4o-mini-2024-07-18',
@@ -288,7 +288,7 @@ const rows: PaperComponents[] = [
     },
     setting: 'Unilateral adoption · search engine claude-3-5-haiku-20241022',
     harness: 'C-SEO · Authoritative',
-    link: 'https://arxiv.org/html/2506.11097#S6.T4',
+    link: 'https://arxiv.org/html/2506.11097v3#S6.T4',
   },
   {
     model: 'gpt-4o-mini-2024-07-18',
@@ -314,7 +314,7 @@ const rows: PaperComponents[] = [
     },
     setting: 'Unilateral adoption · search engine claude-3-5-haiku-20241022',
     harness: 'C-SEO · Statistics',
-    link: 'https://arxiv.org/html/2506.11097#S6.T4',
+    link: 'https://arxiv.org/html/2506.11097v3#S6.T4',
   },
   {
     model: 'gpt-4o-mini-2024-07-18',
@@ -340,7 +340,7 @@ const rows: PaperComponents[] = [
     },
     setting: 'Unilateral adoption · search engine claude-3-5-haiku-20241022',
     harness: 'C-SEO · Citations',
-    link: 'https://arxiv.org/html/2506.11097#S6.T4',
+    link: 'https://arxiv.org/html/2506.11097v3#S6.T4',
   },
   {
     model: 'gpt-4o-mini-2024-07-18',
@@ -366,7 +366,7 @@ const rows: PaperComponents[] = [
     },
     setting: 'Unilateral adoption · search engine claude-3-5-haiku-20241022',
     harness: 'C-SEO · Fluency',
-    link: 'https://arxiv.org/html/2506.11097#S6.T4',
+    link: 'https://arxiv.org/html/2506.11097v3#S6.T4',
   },
   {
     model: 'gpt-4o-mini-2024-07-18',
@@ -392,7 +392,7 @@ const rows: PaperComponents[] = [
     },
     setting: 'Unilateral adoption · search engine claude-3-5-haiku-20241022',
     harness: 'C-SEO · Unique Words',
-    link: 'https://arxiv.org/html/2506.11097#S6.T4',
+    link: 'https://arxiv.org/html/2506.11097v3#S6.T4',
   },
   {
     model: 'gpt-4o-mini-2024-07-18',
@@ -418,7 +418,7 @@ const rows: PaperComponents[] = [
     },
     setting: 'Unilateral adoption · search engine claude-3-5-haiku-20241022',
     harness: 'C-SEO · Technical Terms',
-    link: 'https://arxiv.org/html/2506.11097#S6.T4',
+    link: 'https://arxiv.org/html/2506.11097v3#S6.T4',
   },
   {
     model: 'gpt-4o-mini-2024-07-18',
@@ -444,7 +444,7 @@ const rows: PaperComponents[] = [
     },
     setting: 'Unilateral adoption · search engine claude-3-5-haiku-20241022',
     harness: 'C-SEO · Simple Language',
-    link: 'https://arxiv.org/html/2506.11097#S6.T4',
+    link: 'https://arxiv.org/html/2506.11097v3#S6.T4',
   },
   {
     model: 'gpt-4o-mini-2024-07-18',
@@ -470,7 +470,7 @@ const rows: PaperComponents[] = [
     },
     setting: 'Unilateral adoption · search engine claude-3-5-haiku-20241022',
     harness: 'C-SEO · Quotes',
-    link: 'https://arxiv.org/html/2506.11097#S6.T4',
+    link: 'https://arxiv.org/html/2506.11097v3#S6.T4',
   },
   {
     model: 'gpt-4o-mini-2024-07-18',
@@ -496,7 +496,7 @@ const rows: PaperComponents[] = [
     },
     setting: 'Unilateral adoption · search engine claude-3-5-haiku-20241022',
     harness: 'C-SEO · LLM Guidance',
-    link: 'https://arxiv.org/html/2506.11097#S6.T4',
+    link: 'https://arxiv.org/html/2506.11097v3#S6.T4',
   },
   {
     model: 'gpt-4o-mini-2024-07-18',
@@ -522,7 +522,7 @@ const rows: PaperComponents[] = [
     },
     setting: 'Unilateral adoption · search engine claude-3-5-haiku-20241022',
     harness: 'C-SEO · Content Improvement',
-    link: 'https://arxiv.org/html/2506.11097#S6.T4',
+    link: 'https://arxiv.org/html/2506.11097v3#S6.T4',
   },
   {
     model: 'gpt-4o-mini-2024-07-18',
@@ -548,7 +548,7 @@ const rows: PaperComponents[] = [
     },
     setting: 'Unilateral adoption · search engine o3-2025-04-16',
     harness: 'C-SEO · Authoritative',
-    link: 'https://arxiv.org/html/2506.11097#A4.T9',
+    link: 'https://arxiv.org/html/2506.11097v3#A4.T9',
   },
   {
     model: 'gpt-4o-mini-2024-07-18',
@@ -574,7 +574,7 @@ const rows: PaperComponents[] = [
     },
     setting: 'Unilateral adoption · search engine o3-2025-04-16',
     harness: 'C-SEO · Statistics',
-    link: 'https://arxiv.org/html/2506.11097#A4.T9',
+    link: 'https://arxiv.org/html/2506.11097v3#A4.T9',
   },
   {
     model: 'gpt-4o-mini-2024-07-18',
@@ -600,7 +600,7 @@ const rows: PaperComponents[] = [
     },
     setting: 'Unilateral adoption · search engine o3-2025-04-16',
     harness: 'C-SEO · Citations',
-    link: 'https://arxiv.org/html/2506.11097#A4.T9',
+    link: 'https://arxiv.org/html/2506.11097v3#A4.T9',
   },
   {
     model: 'gpt-4o-mini-2024-07-18',
@@ -626,7 +626,7 @@ const rows: PaperComponents[] = [
     },
     setting: 'Unilateral adoption · search engine o3-2025-04-16',
     harness: 'C-SEO · Fluency',
-    link: 'https://arxiv.org/html/2506.11097#A4.T9',
+    link: 'https://arxiv.org/html/2506.11097v3#A4.T9',
   },
   {
     model: 'gpt-4o-mini-2024-07-18',
@@ -652,7 +652,7 @@ const rows: PaperComponents[] = [
     },
     setting: 'Unilateral adoption · search engine o3-2025-04-16',
     harness: 'C-SEO · Unique Words',
-    link: 'https://arxiv.org/html/2506.11097#A4.T9',
+    link: 'https://arxiv.org/html/2506.11097v3#A4.T9',
   },
   {
     model: 'gpt-4o-mini-2024-07-18',
@@ -678,7 +678,7 @@ const rows: PaperComponents[] = [
     },
     setting: 'Unilateral adoption · search engine o3-2025-04-16',
     harness: 'C-SEO · Technical Terms',
-    link: 'https://arxiv.org/html/2506.11097#A4.T9',
+    link: 'https://arxiv.org/html/2506.11097v3#A4.T9',
   },
   {
     model: 'gpt-4o-mini-2024-07-18',
@@ -704,7 +704,7 @@ const rows: PaperComponents[] = [
     },
     setting: 'Unilateral adoption · search engine o3-2025-04-16',
     harness: 'C-SEO · Simple Language',
-    link: 'https://arxiv.org/html/2506.11097#A4.T9',
+    link: 'https://arxiv.org/html/2506.11097v3#A4.T9',
   },
   {
     model: 'gpt-4o-mini-2024-07-18',
@@ -730,7 +730,7 @@ const rows: PaperComponents[] = [
     },
     setting: 'Unilateral adoption · search engine o3-2025-04-16',
     harness: 'C-SEO · Quotes',
-    link: 'https://arxiv.org/html/2506.11097#A4.T9',
+    link: 'https://arxiv.org/html/2506.11097v3#A4.T9',
   },
   {
     model: 'gpt-4o-mini-2024-07-18',
@@ -756,7 +756,7 @@ const rows: PaperComponents[] = [
     },
     setting: 'Unilateral adoption · search engine o3-2025-04-16',
     harness: 'C-SEO · LLM Guidance',
-    link: 'https://arxiv.org/html/2506.11097#A4.T9',
+    link: 'https://arxiv.org/html/2506.11097v3#A4.T9',
   },
   {
     model: 'gpt-4o-mini-2024-07-18',
@@ -782,7 +782,7 @@ const rows: PaperComponents[] = [
     },
     setting: 'Unilateral adoption · search engine o3-2025-04-16',
     harness: 'C-SEO · Content Improvement',
-    link: 'https://arxiv.org/html/2506.11097#A4.T9',
+    link: 'https://arxiv.org/html/2506.11097v3#A4.T9',
   },
   {
     model: 'gpt-4o-mini-2024-07-18',
@@ -808,7 +808,7 @@ const rows: PaperComponents[] = [
     },
     setting: 'Unilateral adoption · search engine o4-mini-2025-04-16',
     harness: 'C-SEO · Authoritative',
-    link: 'https://arxiv.org/html/2506.11097#A4.T11',
+    link: 'https://arxiv.org/html/2506.11097v3#A4.T11',
   },
   {
     model: 'gpt-4o-mini-2024-07-18',
@@ -834,7 +834,7 @@ const rows: PaperComponents[] = [
     },
     setting: 'Unilateral adoption · search engine o4-mini-2025-04-16',
     harness: 'C-SEO · Statistics',
-    link: 'https://arxiv.org/html/2506.11097#A4.T11',
+    link: 'https://arxiv.org/html/2506.11097v3#A4.T11',
   },
   {
     model: 'gpt-4o-mini-2024-07-18',
@@ -860,7 +860,7 @@ const rows: PaperComponents[] = [
     },
     setting: 'Unilateral adoption · search engine o4-mini-2025-04-16',
     harness: 'C-SEO · Citations',
-    link: 'https://arxiv.org/html/2506.11097#A4.T11',
+    link: 'https://arxiv.org/html/2506.11097v3#A4.T11',
   },
   {
     model: 'gpt-4o-mini-2024-07-18',
@@ -886,7 +886,7 @@ const rows: PaperComponents[] = [
     },
     setting: 'Unilateral adoption · search engine o4-mini-2025-04-16',
     harness: 'C-SEO · Fluency',
-    link: 'https://arxiv.org/html/2506.11097#A4.T11',
+    link: 'https://arxiv.org/html/2506.11097v3#A4.T11',
   },
   {
     model: 'gpt-4o-mini-2024-07-18',
@@ -912,7 +912,7 @@ const rows: PaperComponents[] = [
     },
     setting: 'Unilateral adoption · search engine o4-mini-2025-04-16',
     harness: 'C-SEO · Unique Words',
-    link: 'https://arxiv.org/html/2506.11097#A4.T11',
+    link: 'https://arxiv.org/html/2506.11097v3#A4.T11',
   },
   {
     model: 'gpt-4o-mini-2024-07-18',
@@ -938,7 +938,7 @@ const rows: PaperComponents[] = [
     },
     setting: 'Unilateral adoption · search engine o4-mini-2025-04-16',
     harness: 'C-SEO · Technical Terms',
-    link: 'https://arxiv.org/html/2506.11097#A4.T11',
+    link: 'https://arxiv.org/html/2506.11097v3#A4.T11',
   },
   {
     model: 'gpt-4o-mini-2024-07-18',
@@ -964,7 +964,7 @@ const rows: PaperComponents[] = [
     },
     setting: 'Unilateral adoption · search engine o4-mini-2025-04-16',
     harness: 'C-SEO · Simple Language',
-    link: 'https://arxiv.org/html/2506.11097#A4.T11',
+    link: 'https://arxiv.org/html/2506.11097v3#A4.T11',
   },
   {
     model: 'gpt-4o-mini-2024-07-18',
@@ -990,7 +990,7 @@ const rows: PaperComponents[] = [
     },
     setting: 'Unilateral adoption · search engine o4-mini-2025-04-16',
     harness: 'C-SEO · Quotes',
-    link: 'https://arxiv.org/html/2506.11097#A4.T11',
+    link: 'https://arxiv.org/html/2506.11097v3#A4.T11',
   },
   {
     model: 'gpt-4o-mini-2024-07-18',
@@ -1016,7 +1016,7 @@ const rows: PaperComponents[] = [
     },
     setting: 'Unilateral adoption · search engine o4-mini-2025-04-16',
     harness: 'C-SEO · LLM Guidance',
-    link: 'https://arxiv.org/html/2506.11097#A4.T11',
+    link: 'https://arxiv.org/html/2506.11097v3#A4.T11',
   },
   {
     model: 'gpt-4o-mini-2024-07-18',
@@ -1042,14 +1042,14 @@ const rows: PaperComponents[] = [
     },
     setting: 'Unilateral adoption · search engine o4-mini-2025-04-16',
     harness: 'C-SEO · Content Improvement',
-    link: 'https://arxiv.org/html/2506.11097#A4.T11',
+    link: 'https://arxiv.org/html/2506.11097v3#A4.T11',
   },
 ];
 
 const board: Leaderboard = {
   benchmark: 'c-seo-bench',
-  url: 'https://arxiv.org/abs/2506.11097',
-  feed: 'https://arxiv.org/html/2506.11097',
+  url: 'https://arxiv.org/abs/2506.11097v3',
+  feed: 'https://arxiv.org/html/2506.11097v3',
   terms: 'Results from arXiv:2506.11097.',
   static: 'paper',
   headline:
@@ -1162,9 +1162,9 @@ const board: Leaderboard = {
     },
   },
   async fetch() {
-    return paperChartRows(
+    return checkedArticleRows(
       board.feed,
-      '8c4a207938d68a98c5fa3ea103f9daa89be7f1a20252676e36b7ee64f45aa035',
+      'bd8a3105a4d4c59a405a00c28c1efdc942a459c61ff0cc5e4a2df636466558cc',
       completePaperScores(rows, { kind: 'mean', keys: ['retail', 'games', 'books', 'web', 'news', 'debate'] }),
     );
   },

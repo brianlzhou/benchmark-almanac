@@ -1,5 +1,5 @@
 import type { Leaderboard, LeaderboardRow } from './types.ts';
-import { paperChartRows } from '../lib/boards/arxiv-throttled.ts';
+import { checkedArticleRows } from '../lib/boards/checked-arxiv-article.ts';
 
 // §4. Table 3 (S4.T3, PDF p. 9), all five model and training-data rows, Acc. (%). Table 1, p. 8 and Appendix B Table 6 for scope checks.
 const rows: LeaderboardRow[] = [
@@ -48,13 +48,13 @@ const rows: LeaderboardRow[] = [
 const board: Leaderboard = {
   benchmark: 'aotbench',
   url: 'https://arxiv.org/abs/2506.03340v2',
-  feed: 'https://arxiv.org/html/2506.03340',
+  feed: 'https://arxiv.org/html/2506.03340v2',
   terms: 'Results from arXiv:2506.03340.',
   static: 'paper',
   headline:
     'We use the reported full AoTBench accuracy for each Qwen2.5-VL-7B training variant in Table 3, which differs from a simple mean of Table 1.',
   async fetch() {
-    return paperChartRows(board.feed, '8afcbbad5d09c091336b4054d201de4a4de5236ac540be895dd5acd9393a8593', rows);
+    return checkedArticleRows(board.feed, 'badde85ccae705394d309456557f7416982b8014a2b5a4e5c055b4e55eab1a8e', rows);
   },
 };
 export default board;

@@ -434,6 +434,7 @@ const restoredLabels = [
 for (const [id] of restoredLabels) correctedBoards.add(id);
 for (const [id] of criSources) correctedBoards.add(id);
 correctedBoards.add('vamos-index');
+correctedBoards.add('l-citeeval');
 correctedBoards.add('helmet');
 correctedBoards.add('persian-ifeval');
 correctedBoards.add('robocasa365');
@@ -1357,6 +1358,21 @@ function medBenchMoves(prev: Snapshot, cur: Snapshot, moved: Map<string, string>
   }
 }
 
+// Qwen acquired a catalog link at the same time we pinned the unchanged
+// L-CiteEval article. Allow only the reviewed revision and its original table.
+function sameCitationResult(prev: Snapshot, cur: Snapshot, old: string, key: string) {
+  const id = 'l-citeeval', model = 'qwen2-5-3b-instruct';
+  const setting = 'One-shot, 128K with YaRN from 32K context window';
+  const url = 'https://arxiv.org/abs/2410.02115', feed = 'https://arxiv.org/html/2410.02115';
+  if (old !== rowKey(id, '~Qwen2.5-3B-Instruct', setting, null) || key !== rowKey(id, model, setting, null) ||
+      !sameSource(prev.boards[id], { url, feed }) || !sameSource(cur.boards[id], { url: url + 'v2', feed: feed + 'v2' })) return false;
+  const row = prev.annotated.get(old), next = cur.annotated.get(key);
+  const released = cur.released.get(model);
+  if (!row || !next || row[4] !== 7.85 || row[5] !== null || !row[8] || released !== '2024-09-19' ||
+      !isDeepStrictEqual(row[9], { link: feed + '#S4.T3', open: true, params: 3 })) return false;
+  return isDeepStrictEqual(next, row.with(1, model).with(5, released).with(9, { link: feed + 'v2#S4.T3', open: true, params: 3 }));
+}
+
 /** A score can change on a rolling leaderboard. Use the source, run and model identity, never the score. */
 function rematches(prev: Snapshot, cur: Snapshot) {
   const moved = new Map<string, string>();
@@ -1379,6 +1395,10 @@ function rematches(prev: Snapshot, cur: Snapshot) {
     }
     candidates.add(key);
     const a = prev.boards[board], b = cur.boards[board];
+    if (board === 'l-citeeval' && before && sameCitationResult(prev, cur, old, key)) {
+      moved.set(key, old);
+      continue;
+    }
     if (!before || !sameSource(a, b) || before.source !== after.source) continue;
     if (before.source && !sameSource(a.sources?.[before.source], b.sources?.[before.source])) continue;
     if ((before.run ?? null) !== (after.run ?? null) || before.reportedRelease !== after.reportedRelease || before.link !== after.link ||
