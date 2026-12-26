@@ -101687,8 +101687,8 @@
     "subcategory": "math-proofs",
     "level": "frontier",
     "scoring": "verified",
-    "format": "open-ended",
-    "description": "Language models design, analyze, and verify differential privacy mechanisms and privacy budget proofs. Scored by differential privacy reasoning accuracy.",
+    "format": "short-answer",
+    "description": "Models decide whether a privacy guarantee holds. The first category tests individual mechanisms. The second covers algorithms from 18 research topics.",
     "org": "Erchi Wang et al.",
     "released": "2026-04",
     "links": {
@@ -101697,15 +101697,34 @@
       "dataset": "https://huggingface.co/datasets/erchiw/DPriv-Bench"
     },
     "access": "public",
-    "note": "Published at NeurIPS 2026 (Evaluations & Datasets), evaluating LLMs on differential privacy reasoning.",
+    "note": "The authors require a yes or no answer. They report F1 for 14 model settings on algorithm questions and accuracy for 11 settings on mechanism questions.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://neurips.cc/virtual/2026/poster/138927",
-      "https://arxiv.org/abs/2604.15851"
+      "https://arxiv.org/abs/2604.15851",
+      "https://arxiv.org/html/2604.15851v5#S4",
+      "https://arxiv.org/html/2604.15851v5#S3.T2",
+      "https://arxiv.org/html/2604.15851v5#S5.T4",
+      "https://github.com/erchiw/DPriv-Bench/blob/4ad0d6afa8702cb6d847bb4728aec72b26bad443/README.md#changelog"
     ],
-    "added": "2026-12-10"
+    "added": "2026-12-10",
+    "changes": [
+      {
+        "date": "2026-06-12",
+        "kind": "questions",
+        "text": "The authors corrected questions 46, 47 and 76 in Category 2. The answer labels stayed the same.",
+        "url": "https://github.com/erchiw/DPriv-Bench/blob/4ad0d6afa8702cb6d847bb4728aec72b26bad443/README.md#changelog"
+      },
+      {
+        "date": "2026-11-04",
+        "kind": "questions",
+        "text": "The authors specified the neighboring relation in 37 Category 2 questions. The answer labels stayed the same.",
+        "url": "https://github.com/erchiw/DPriv-Bench/blob/4ad0d6afa8702cb6d847bb4728aec72b26bad443/README.md#changelog"
+      }
+    ],
+    "metric": "Category 2 F1"
   },
   {
     "id": "dqabench",
