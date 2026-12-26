@@ -125,6 +125,10 @@ export function makeResolver(extra: Record<string, string> = {}) {
     // Keep full board aliases above, then require the correct owner before dropping a namespace.
     const englishWhisper = raw.trim().match(/^([^/]+)\/(?:openai[\s_-]+)?whisper[\s_-]+(?:tiny|base|small|medium)[\s_.-]+en(?:\W|$)/i);
     if (englishWhisper && englishWhisper[1].toLowerCase() !== 'openai') return null;
+    // Other accounts reuse both v0.3 repository names for their own weights.
+    // A full alias above can identify one. A bare alias after dropping its owner cannot.
+    const repo = raw.trim().match(/^([\w.-]+)\/(.+)$/);
+    if (repo && repo[1].toLowerCase() !== 'mistralai' && /^(?:mistral)?7b(?:instruct)?v03/.test(key(repo[2]))) return null;
     // Stripping a publisher from "Anthropic Deep Research" or "google/deep-research"
     // would credit OpenAI's product with a different publisher's result.
     const productName = raw.trim().replace(/^[\w.-]+\//, '').replace(MAKER, '');
