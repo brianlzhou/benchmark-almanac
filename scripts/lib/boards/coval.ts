@@ -1,5 +1,5 @@
 // Coval's public dashboard API. STT WER and TTS startup latency are separate measurements.
-// Pin the explicit 24-hour pooled view. WER is already percent; TTFA is milliseconds.
+// Try 24 hours, then 7 and 30 days. WER is a percentage. TTFA is in milliseconds.
 import type { BoardStat, Leaderboard, LeaderboardRow} from '../../leaderboards/types.ts';
 import { fetchJson } from '../util.ts';
 export function covalBoard(benchmark: string, type: 'STT' | 'TTS'): Leaderboard {
@@ -19,9 +19,9 @@ export function covalBoard(benchmark: string, type: 'STT' | 'TTS'): Leaderboard 
   werSubstitutions: { name: 'WER substitutions', unit: '%', better: 'lower' as const },
   samples: { name: 'Samples', unit: 'count' },
   insufficientSamples: { name: 'Insufficient samples flag', unit: 'count', note: 'Whether Coval flags the aggregate as having insufficient samples.' },
-  AudioToFinalMean: { name: 'Mean time to final segment', unit: 'seconds', better: 'lower' as const },
+  AudioToFinalMean: { name: 'Mean audio-to-final latency', unit: 'seconds', better: 'lower' as const },
   RTFMean: { name: 'Mean real-time factor', unit: 'score', better: 'lower' as const, note: 'Ratio of processing time to audio duration.' },
-  TTFSMean: { name: 'Mean time to first segment', unit: 'seconds', better: 'lower' as const },
+  TTFSMean: { name: 'Mean time to final segment', unit: 'seconds', better: 'lower' as const },
   TTFTMean: { name: 'Mean time to first token', unit: 'seconds', better: 'lower' as const },
  } : {
   mean: { name: 'Mean time to first audio', unit: 'ms', better: 'lower' as const },
@@ -42,10 +42,10 @@ export function covalBoard(benchmark: string, type: 'STT' | 'TTS'): Leaderboard 
   werSubstitutions: { name: 'WER substitutions', unit: '%', better: 'lower' as const },
  };
  const chart = type === 'STT'
-  ? { title: 'Word error rate vs. time to final segment', x: { key: 'AudioToFinalMean', label: 'Mean time to final segment', unit: 's', better: 'lower' as const }, y: { key: 'score', label: 'Mean word error rate', unit: '%', better: 'lower' as const } }
+  ? { title: 'Word error rate vs. audio-to-final latency', x: { key: 'AudioToFinalMean', label: 'Mean audio-to-final latency', unit: 's', better: 'lower' as const }, y: { key: 'score', label: 'Mean word error rate', unit: '%', better: 'lower' as const } }
   : { title: 'Time to first audio vs. word error rate', x: { key: 'score', label: 'Median time to first audio', unit: 'ms', better: 'lower' as const }, y: { key: 'WERMean', label: 'Mean word error rate', unit: '%', better: 'lower' as const } };
  return {benchmark,url:`https://benchmarks.coval.ai/${type.toLowerCase()}`,feed,
-  terms:'Public Coval dashboard API and Apache-2.0 benchmark repository. The almanac credits Coval and links the source.',
+  terms:'Coval publishes the benchmark code under Apache 2.0. Its aggregate host disallows automated reads. https://benchmarks-api-6wxgp27p2a-ue.a.run.app/robots.txt',
   stats, chart,
   async fetch(): Promise<LeaderboardRow[]> {
    let d: {benchmark:string;model_stats:Stat[];snapshot:{as_of:string}} | undefined;

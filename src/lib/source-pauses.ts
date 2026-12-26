@@ -39,6 +39,8 @@ export function pausedHost(host: string): boolean {
   if (h === 'cekura.ai' || h.endsWith('.cekura.ai')) return true;
   // The GenAI dashboards share a host that excludes all crawlers (robots.txt, 2026-12-16).
   if (h === 'miganalytics.nist.gov') return true;
+  // Coval's aggregate host excludes all crawlers in /robots.txt (checked 2026-12-26).
+  if (h === 'benchmarks-api-6wxgp27p2a-ue.a.run.app') return true;
   // RRC /robots.txt disallows / for our reader (checked 2026-12-15).
   if (h === 'rrc.cvc.uab.es') return true;
   // The TTS readers resolve this one Supabase project from the site’s assets.

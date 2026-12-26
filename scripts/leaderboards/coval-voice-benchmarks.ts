@@ -1,6 +1,6 @@
 // Coval times live voice services. Its first modality, speech to text, ranks time to final segment.
-// The headline is mean latency in milliseconds for the last 24 hours. Lower is better.
-// The board embeds its ranked snapshot and per-model timing, accuracy and sample counts in the STT page.
+// The headline is mean latency in milliseconds. Lower is better.
+// The reader checks 24 hours, then 7 and 30 days. The setting records the selected window.
 import type { Leaderboard } from './types.ts';
 import { fetchJson } from '../lib/util.ts';
 import { checked } from '../lib/boards/arxiv-span-tables.ts';
@@ -12,7 +12,7 @@ interface Entry {
 const feed = 'https://benchmarks-api-6wxgp27p2a-ue.a.run.app/v1/results/aggregates?benchmark=STT&window=24h&include_series=false';
 const board: Leaderboard = {
   benchmark: 'coval-voice-benchmarks', url: 'https://benchmarks.coval.ai/stt', feed,
-  terms: 'Coval publishes its methodology under Apache 2.0. https://github.com/coval-ai/benchmarks/blob/main/LICENSE',
+  terms: 'Coval publishes the benchmark code under Apache 2.0. Its aggregate host disallows automated reads. https://benchmarks-api-6wxgp27p2a-ue.a.run.app/robots.txt',
   headline: 'Coval ranks speech-to-text services by mean time to the final segment, so this is that latency in milliseconds. Lower is better.',
   stats: {
     TTFS: { name: 'Time to final segment', unit: 'seconds', better: 'lower' },

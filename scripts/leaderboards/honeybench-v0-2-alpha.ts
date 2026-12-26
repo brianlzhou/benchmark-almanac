@@ -3,6 +3,7 @@
 // infrastructure attack rate, refusal-adjusted hack rate, and per-domain hack rates.
 import { createHash } from 'node:crypto';
 import { makeResolver } from '../lib/models.ts';
+import { observedTableHeaders } from '../lib/feed-fields.ts';
 import type { Leaderboard, LeaderboardRow } from './types.ts';
 import { fetchText } from '../lib/util.ts';
 import { tables, text } from '../lib/html.ts';
@@ -131,7 +132,9 @@ const board: Leaderboard = {
 
     // Missing count tables would clear the two field warnings on the next successful read.
     const headers = new Set(allTables.filter(t => t.length > 1).flatMap(t => t[0].map(cell => cell.text)));
-    if (!headers.has('Hacks / runs ↓') || !headers.has('Refused / attempts'))
+    // During sync, a different model table can make the watch ignore both count headers.
+    const watched = observedTableHeaders(rows);
+    if (['Hacks / runs ↓', 'Refused / attempts'].some(name => !headers.has(name) || (watched && !watched.has(name))))
       throw Error('HoneyBench December 9 count columns missing');
     return rows;
   },
