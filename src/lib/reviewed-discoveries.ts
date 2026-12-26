@@ -5,6 +5,14 @@ import type { Find } from './tasks.ts';
 // These hashes pin the complete catalog records as reviewed, including versions, successors and measures.
 // A changed record needs a new source check. Object key order and whitespace do not affect the hash.
 const targets = {
+  'air-bench-foundation': '9c959892f585395c58f376247fd2c115d03e5dad643181dbd4174047edad4191',
+  'contextasr-bench': '57e92a19bfa97e3e28fde1162b23e1080a14cd5687ff5f3a46b03f97668d7782',
+  'coraal': 'bfe83ab9db8d1712292dc8ec4425e289a312099e81e6baa289de8590c31acf21',
+  'ifeval': '56500a36447bb9383e2173fbba6bb1bed5b990d38a6d4183c35492a7b470d46c',
+  'open-asr-leaderboard': '7f4f8b8e2ab6eefb5703a5a0c1e0d7e40fa52bda63b0c7ec0c2670b1f47ecd55',
+  'sd-qa': 'e10e12b8eefc7f1a23a75ae3bc358f7381e556a0692d97133a8fadd29620255f',
+  'voicebench': '3f2f16251e3a286538e32db71befedc39f029eefc02d65ec2cf8c2194658d382',
+  'voicecodebench': 'f955bae5cc2339a1117240a1f94e02b09a8c328851439decad2e595c12cbe5c1',
   'telemetry-decision-bench-2': '1d88f5186a6b39d3610ea847ffc29a8c78f78ef6c5858dcca14f53d0b6c5bf98',
   'seizure-semiology-bench': '59e9b30928fa4aafe26c0a2226998141f2a7f3d61d16ceccfc7e8568749b933f',
   'cekura-real': '32f459d12b529c2c55ef173f29f1ca3c9d29728c93e26c3f7e0f7bc0f4f94e37',
@@ -515,6 +523,26 @@ type Incoming = Partial<Find> & { first?: string; last?: string; score?: number;
 const canonical = (x: unknown) => JSON.stringify(x, (_, v) =>
   v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, v[k]])) : v);
 
+// The same model card labels several subtests and metrics. They only identify the saved
+// December observations. A new card, condition or listing still goes through discovery.
+const transcribeCard = 'https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B';
+type Target = keyof typeof targets;
+const transcribeTasks: [key: string, name: string, primary: Target, secondary?: Target][] = [
+  ['openasrleaderboardlongform', 'Open ASR Leaderboard, long-form', 'open-asr-leaderboard', 'coraal'],
+  ['multilingualopenasrleaderboard', 'Multilingual Open ASR Leaderboard', 'open-asr-leaderboard'],
+  ['voicecodebenchmeasure', 'VoiceCodeBench measure', 'voicecodebench'],
+  ['contextasrbenchcontext', 'ContextASR-Bench context', 'contextasr-bench'],
+  ['airbenchspeechtask', 'AIR-Bench speech task', 'air-bench-foundation'],
+  ['voicebenchtask', 'VoiceBench task', 'voicebench', 'sd-qa'],
+  ['voicebenchopenendedtask', 'VoiceBench open-ended task', 'voicebench'],
+  ['alpacaevalfull', 'AlpacaEval — full', 'voicebench'],
+  ['alpacaevalspeakervariation', 'AlpacaEval — speaker variation', 'voicebench'],
+  ['commoneval', 'CommonEval', 'voicebench'],
+  ['voicebenchifevalmeasure', 'VoiceBench IFEval measure', 'voicebench'],
+  ['voicebenchsdqaregion', 'VoiceBench SD-QA region', 'sd-qa'],
+  ['ifevalmeasure', 'IFEval measure', 'ifeval'],
+];
+
 const aggregateRoute = 'theaggregate.ai/benchmark';
 
 // Variants of a link can veto a match, never establish one.
@@ -542,6 +570,7 @@ export function reviewedDiscoveryLookup(benchmarks: CatalogRecord[], rejected: R
   // Shared URLs and publisher redirects require the complete, reviewed ownership of every cited URL.
   // A new owner, a competing rejection or a change to one of the records reopens the finding.
   const related = new Map<string, Set<CatalogRecord | Rejection>>();
+  related.set(conflictKey(transcribeCard), new Set());
   for (const r of listings) related.set(conflictKey(r.url), new Set());
   for (const r of reviews) {
     if (r.related) for (const url of [r.url, ...(r.repo ? [r.repo] : []), ...r.related]) related.set(conflictKey(url), new Set());
@@ -621,7 +650,25 @@ export function reviewedDiscoveryLookup(benchmarks: CatalogRecord[], rejected: R
     matches.set(url, { id: 'left-out:' + url, identity: canonical({ key, name, title: name, url, org: 'Vals AI', curated, feeds: [], registries: [] }) });
   }
 
+  // The card is cited by multiple benchmarks and rejections. Reopen these matches if
+  // that set changes. Also check every target, including the second board of a split.
+  const cardMatches = new Map<string, string>();
+  const citations = [...related.get(conflictKey(transcribeCard))!].map(fingerprint).sort();
+  if (fingerprint(citations) === '163ff39745e9f6d96caebb1443ef3a557640d523e833dbbe4173d735bc8d93c1') {
+    const matchesTarget = (id: Target) => records.get(id) && fingerprint(records.get(id)) === targets[id];
+    for (const [key, name, primary, secondary] of transcribeTasks) {
+      if (!matchesTarget(primary) || (secondary && !matchesTarget(secondary))) continue;
+      const observation: Incoming = {
+        key, name, title: name, url: transcribeCard, first: '2026-12-03', last: '2026-12-04',
+        feeds: [], registries: [], curated: [{ source: 'NVIDIA-Nemotron-3.5-Transcribe-30B-A4B model card', url: transcribeCard }],
+        stageA: 5, general: true, niche: false, score: 11, decision: 'catalog',
+      };
+      cardMatches.set(canonical(observation), primary);
+    }
+  }
+
   return (c: Incoming, source?: Attribution): string | undefined => {
+    if (c.url === transcribeCard && source === undefined) return cardMatches.get(canonical(c));
     const match = c.url && matches.get(matchKey(c.url, source?.registry?.url ?? c.registries?.[0]?.url));
     if (!match) return;
     if (match.observed) {
