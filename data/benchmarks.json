@@ -98209,23 +98209,28 @@
     "level": "everyday",
     "scoring": "verified",
     "format": "multiple-choice",
-    "description": "Evaluates whether language models appropriately recognize group differences when contextually warranted across eight descriptive, normative, and correlation scenarios totaling 16,000 questions.",
+    "description": "Models decide when group differences matter. The benchmark includes 16,000 questions across four descriptive tasks and four normative tasks.",
     "org": "Stanford University / Cornell Tech",
-    "released": "2025-07",
+    "released": "2025-02-04",
     "links": {
       "paper": "https://aclanthology.org/2025.acl-long.341/",
       "repo": "https://github.com/Angelina-Wang/difference_awareness",
       "dataset": "https://huggingface.co/datasets/WillHeld/Difference_Aware_Fairness"
     },
     "access": "public",
-    "note": "Published at ACL 2025 (Best Paper). Evaluates 10 models.",
+    "note": "The paper won a Best Paper award at ACL 2025. Wang et al. report correlations across ten models. Zhang et al. report separate scores for the four normative tasks.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://aclanthology.org/2025.acl-long.341/",
       "https://raw.githubusercontent.com/Angelina-Wang/difference_awareness/HEAD/README.md",
-      "https://huggingface.co/datasets/WillHeld/Difference_Aware_Fairness/raw/main/README.md"
+      "https://huggingface.co/datasets/WillHeld/Difference_Aware_Fairness/raw/main/README.md",
+      "https://arxiv.org/abs/2502.01926v1",
+      "https://arxiv.org/html/2502.01926v1",
+      "https://arxiv.org/abs/2502.01926",
+      "https://2025.aclweb.org/program/awards/",
+      "https://arxiv.org/html/2610.26961v1"
     ],
     "added": "2026-12-10"
   },
@@ -388990,12 +388995,13 @@
     "level": "school",
     "scoring": "verified",
     "format": "multiple-choice",
-    "description": "Models decide whether a cited source fully, partly, or never supports a generated claim. Human annotations provide the reference judgments.",
+    "description": "Models judge whether a cited source gives full, partial or no support for a statement. The test set contains 1,097 human judgments.",
     "org": "Nelson F. Liu and colleagues",
-    "released": "2023-04",
+    "released": "2023-05-12",
     "links": {
       "paper": "https://arxiv.org/abs/2304.09848",
-      "repo": "https://github.com/nelson-liu/evaluating-verifiability-in-generative-search-engines"
+      "repo": "https://github.com/nelson-liu/evaluating-verifiability-in-generative-search-engines",
+      "dataset": "https://github.com/nelson-liu/evaluating-verifiability-in-generative-search-engines/blob/2c6b485ae1c2bd296ad7d5e0eee4da4065535e57/README.md#verifiability-judgments"
     },
     "access": "public",
     "unit": "%",
@@ -389004,9 +389010,13 @@
     "evidence": [
       "https://github.com/stanford-crfm/helm/blob/63754d05db6f874e41a395880fb573890a13e791/src/helm/benchmark/scenarios/verifiability_judgment_scenario.py",
       "https://arxiv.org/abs/2304.09848",
-      "https://github.com/nelson-liu/evaluating-verifiability-in-generative-search-engines"
+      "https://github.com/nelson-liu/evaluating-verifiability-in-generative-search-engines",
+      "https://github.com/nelson-liu/evaluating-verifiability-in-generative-search-engines/commit/40bf37e3a4eca7d82515df2c800ec9605458d637",
+      "https://github.com/nelson-liu/evaluating-verifiability-in-generative-search-engines/blob/2c6b485ae1c2bd296ad7d5e0eee4da4065535e57/README.md#L13-L34",
+      "https://github.com/stanford-crfm/helm/blob/63754d05db6f874e41a395880fb573890a13e791/src/helm/benchmark/run_specs/classic_run_specs.py#L1267-L1290"
     ],
-    "added": "2026-11-19"
+    "added": "2026-11-19",
+    "note": "Liu et al. posted the preprint in April 2023. They released the three-label dataset on May 12. HELM defines exact match and quasi-exact match. The agreement figures compare human annotators."
   },
   {
     "id": "verifiable-browsing-task-meta",
