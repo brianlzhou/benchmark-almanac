@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import botbowl from '../../leaderboards/botbowl-bench.ts';
 import claimflip from '../../leaderboards/claimflip.ts';
 import doublets from '../../leaderboards/doublets-word-ladders.ts';
+import drawing from '../../leaderboards/svg-drawing-level.ts';
 
 const day = '2026-12-23T16:35:00.100001Z';
 function cell(owner: string, slug: string, name: string, version: number, value: number, ci?: number) {
@@ -28,6 +29,26 @@ function source(cells: ReturnType<typeof cell>[]) {
     taskResults: structuredClone(cells),
   }));
 }
+
+test('SVG drawing keeps raw points and zeroes without inventing intervals', async t => {
+  const task = (n: number, ci?: number) =>
+    cell('xh0589', 'extreme-single-turn-svg-drawing-v9', 'extreme_single_turn_svg_drawing_v9', 1, n, ci);
+  const rows = source([overall(0), task(0)]);
+  rows[0].taskResults = [overall(87.93), task(87.93)];
+  rows[1].taskResults = [overall(100), task(100)];
+  t.mock.method(globalThis, 'fetch', async () => Response.json({ rows }));
+  const results = await drawing.fetch();
+  assert.deepEqual(results.map(r => r.score), [87.93, 100, 0, 0, 0]);
+  assert.ok(results.every(r => r.date === day.slice(0, 10) && !r.metrics && r.low == null && r.high == null));
+  for (const n of [-1, 101]) {
+    rows[0].taskResults = [overall(n), task(n)];
+    await assert.rejects(() => drawing.fetch(), /outside 0 to 100/);
+  }
+  rows[0].taskResults = [overall(87.93), task(0.8793)];
+  await assert.rejects(() => drawing.fetch(), /disagrees/);
+  rows[0].taskResults = [overall(0), task(0, 0)];
+  await assert.rejects(() => drawing.fetch(), /interval/);
+});
 
 test('ClaimFlip keeps zero, the exact half-width, and an upper bound above one', async t => {
   const single = (n: number, ci: number) => [overall(n), cell('subashjayakumar', 'claimflip', 'claimflip', 1, n, ci)];

@@ -16269,6 +16269,140 @@
       ]
     }
   ],
+  "inworld-vibe": [
+    {
+      "key": "v0-full-band-denoising",
+      "title": "Inworld VIBE v0 full-band denoising",
+      "source": "https://raw.githubusercontent.com/inworld-ai/voice-isolator/cf61bfb874c7d1dfdda11b4a5b1ea1a67fc84a45/docs/assets/board-light.svg",
+      "retrieved": "2026-12-25",
+      "locator": "Full-band denoising chart, all seven systems on the December 22 release.",
+      "condition": "The denoising score averages three measures. They test noise removal, voice preservation and sound quality on full-band audio.",
+      "note": "Inworld counts differences under 0.03 as ties. An asterisk marks a streaming system. Both boards use the same test set.",
+      "displayDecimals": 3,
+      "columns": [
+        {
+          "name": "Denoising score",
+          "definition": "Published denoising score, averaged over the Removes, Keeps and Sounds parts.",
+          "unit": "0–1",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Inworld Voice Isolator v1.5",
+          "values": [
+            0.774
+          ],
+          "model": "inworld-voice-isolator-v1-5"
+        },
+        {
+          "label": "Inworld Voice Isolator v1",
+          "values": [
+            0.768
+          ],
+          "model": "inworld-voice-isolator-v1"
+        },
+        {
+          "label": "Inworld Voice Isolator v1 realtime*",
+          "setting": "streaming",
+          "values": [
+            0.718
+          ],
+          "model": "inworld-voice-isolator-v1-realtime"
+        },
+        {
+          "label": "ClearerVoice MossFormer2_SE_48K",
+          "values": [
+            0.695
+          ]
+        },
+        {
+          "label": "resemble-enhance",
+          "values": [
+            0.646
+          ]
+        },
+        {
+          "label": "FastEnhancer-L 48k*",
+          "setting": "streaming",
+          "values": [
+            0.589
+          ]
+        },
+        {
+          "label": "DeepFilterNet3*",
+          "setting": "streaming",
+          "values": [
+            0.51
+          ]
+        }
+      ]
+    },
+    {
+      "key": "v0-full-band-restoration",
+      "title": "Inworld VIBE v0 full-band restoration",
+      "source": "https://raw.githubusercontent.com/inworld-ai/voice-isolator/cf61bfb874c7d1dfdda11b4a5b1ea1a67fc84a45/docs/assets/board-restoration-light.svg",
+      "retrieved": "2026-12-25",
+      "locator": "Full-band restoration chart, all seven systems on the December 22 release.",
+      "condition": "The restoration score measures how closely a system recovers the original dry voice from a recording with room reverberation.",
+      "note": "Inworld counts differences under 0.03 as ties. An asterisk marks a streaming system. Both boards use the same test set.",
+      "displayDecimals": 3,
+      "columns": [
+        {
+          "name": "Restoration score",
+          "definition": "Published restoration score for the Restores part, which is the room axis.",
+          "unit": "0–1",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "NVIDIA NemotronLabs RE-USE-laughter",
+          "values": [
+            0.938
+          ]
+        },
+        {
+          "label": "NVIDIA NemotronLabs RE-USE",
+          "values": [
+            0.937
+          ]
+        },
+        {
+          "label": "UniPASE",
+          "values": [
+            0.872
+          ]
+        },
+        {
+          "label": "GAP-URGENet",
+          "values": [
+            0.592
+          ]
+        },
+        {
+          "label": "URGENT 2026 FlowSE baseline",
+          "values": [
+            0.431
+          ]
+        },
+        {
+          "label": "URGENT 2026 BSRNN baseline",
+          "values": [
+            0.299
+          ]
+        },
+        {
+          "label": "Smule Renaissance Small",
+          "values": [
+            0.204
+          ]
+        }
+      ]
+    }
+  ],
   "speechdecisionbench": [
     {
       "key": "full",
@@ -166945,6 +167079,412 @@
       "note": "This is one adult policy area. The authors do not give a combined score."
     }
   ],
+  "lightgenbench": [
+    {
+      "key": "v2-emissive-mask",
+      "title": "LightGenBench v2 · Emissive mask",
+      "source": "https://arxiv.org/html/2610.39038v2#S5.T2",
+      "locator": "LightGenBench v2, §§5.1–5.2, Table 2",
+      "retrieved": "2026-12-25",
+      "condition": "All four methods use the same training split. The authors select checkpoints on the validation split and average test results over five sampling seeds. Each asset contributes 50,000 sampled mesh points. Both masks use a threshold of 1/255.",
+      "note": "The authors revised the Hunyuan3D-Emission and SegviGen-Emission results in v2. The leaderboard keeps the v1 results.",
+      "columns": [
+        {
+          "name": "IoU",
+          "definition": "Intersection over union of the predicted and reference emissive masks.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Precision",
+          "definition": "Fraction of predicted emissive points that the reference marks as emissive.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Recall",
+          "definition": "Fraction of reference emissive points that the method detects.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "F1",
+          "definition": "Harmonic mean of precision and recall for the emissive mask.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "TEXGen-Emission",
+          "values": [
+            0.092,
+            0.135,
+            0.192,
+            0.159
+          ]
+        },
+        {
+          "label": "TRELLIS.2-Emission",
+          "values": [
+            0.271,
+            0.361,
+            0.487,
+            0.415
+          ]
+        },
+        {
+          "label": "Hunyuan3D-Emission",
+          "values": [
+            0.117,
+            0.154,
+            0.416,
+            0.225
+          ]
+        },
+        {
+          "label": "SegviGen-Emission",
+          "values": [
+            0.143,
+            0.188,
+            0.354,
+            0.246
+          ]
+        }
+      ],
+      "displayDecimals": 3
+    },
+    {
+      "key": "v2-emission-color",
+      "title": "LightGenBench v2 · Emission color",
+      "source": "https://arxiv.org/html/2610.39038v2#S5.T3",
+      "locator": "LightGenBench v2, §§5.1–5.4, Table 3",
+      "retrieved": "2026-12-25",
+      "condition": "All four methods use the same training split. The authors select checkpoints on the validation split and average test results over five sampling seeds. Mask covers reference emissive points. All covers all 50,000 sampled mesh points per asset.",
+      "note": "The authors revised the Hunyuan3D-Emission and SegviGen-Emission color results in v2.",
+      "columns": [
+        {
+          "name": "Mask MAE",
+          "definition": "Mean absolute error in emission color on reference emissive points.",
+          "unit": "MAE",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Mask PSNR",
+          "definition": "Peak signal-to-noise ratio for emission color on reference emissive points.",
+          "unit": "dB",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "All MAE",
+          "definition": "Mean absolute error in emission color on all sampled points.",
+          "unit": "MAE",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "All PSNR",
+          "definition": "Peak signal-to-noise ratio for emission color on all sampled points.",
+          "unit": "dB",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "TEXGen-Emission",
+          "values": [
+            0.318,
+            9.62,
+            0.025,
+            25.1
+          ]
+        },
+        {
+          "label": "TRELLIS.2-Emission",
+          "values": [
+            0.264,
+            11.07,
+            0.021,
+            26.81
+          ]
+        },
+        {
+          "label": "Hunyuan3D-Emission",
+          "values": [
+            0.311,
+            10.01,
+            0.022,
+            26.26
+          ]
+        },
+        {
+          "label": "SegviGen-Emission",
+          "values": [
+            0.298,
+            10.38,
+            0.047,
+            23.87
+          ]
+        }
+      ]
+    },
+    {
+      "key": "v2-user-study",
+      "title": "LightGenBench v2 · User study",
+      "source": "https://arxiv.org/html/2610.39038v2#S5.T4",
+      "locator": "LightGenBench v2, §5.3 and Table 4",
+      "retrieved": "2026-12-25",
+      "condition": "Each of 14 participants ranked the four methods on 53 assets by how plausible the emission looked.",
+      "note": "Table 4 gives a ± value beside each mean rank without naming the statistic. The user study values match v1.",
+      "columns": [
+        {
+          "name": "Mean rank",
+          "definition": "Average position assigned by participants. First place has rank 1.",
+          "unit": "rank",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Reported rank spread",
+          "definition": "Value following ± in the mean rank column. The table does not identify the statistic.",
+          "unit": "rank",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "First-place rate",
+          "definition": "Percentage of rankings in which participants placed the method first.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "TEXGen-Emission",
+          "values": [
+            3.22,
+            1.02,
+            10.1
+          ]
+        },
+        {
+          "label": "TRELLIS.2-Emission",
+          "values": [
+            1.46,
+            0.76,
+            67.2
+          ]
+        },
+        {
+          "label": "Hunyuan3D-Emission",
+          "values": [
+            2.5,
+            0.95,
+            14.3
+          ]
+        },
+        {
+          "label": "SegviGen-Emission",
+          "values": [
+            2.82,
+            0.89,
+            8.4
+          ]
+        }
+      ]
+    }
+  ],
+  "rsi4s-bench": [
+    {
+      "key": "v3-win-shares",
+      "title": "RSI4S-Bench v3 · Win shares for eight models",
+      "source": "https://arxiv.org/html/2612.10785v3#S4.T2",
+      "locator": "RSI4S-Bench v3, §3.4 and Table 2",
+      "retrieved": "2026-12-25",
+      "condition": "L3 and L4 each compare a model with the other seven across 48 projects. Ties count as half a win. L5 covers seven tasks in two transfer chains. Each domain gives equal weight to L3 and L4.",
+      "note": "The v3 comparison adds MiniMax-M4. The v1 leaderboard compares seven models. Compare percentages only within the same column and version.",
+      "columns": [
+        {
+          "name": "L3",
+          "definition": "Pairwise win share across 48 projects with the meta-agent fixed.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "L4",
+          "definition": "Pairwise win share across 48 projects with meta-agent changes allowed.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "L5 transfer",
+          "definition": "Win share for the seven tasks in the two transfer chains.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Life sciences (L3/L4 pooled)",
+          "definition": "Win share for life sciences with equal weight for L3 and L4.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Chemistry (L3/L4 pooled)",
+          "definition": "Win share for chemistry with equal weight for L3 and L4.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Materials science (L3/L4 pooled)",
+          "definition": "Win share for materials science with equal weight for L3 and L4.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Environment & energy (L3/L4 pooled)",
+          "definition": "Win share for environment and energy with equal weight for L3 and L4.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Medicine & public health (L3/L4 pooled)",
+          "definition": "Win share for medicine and public health with equal weight for L3 and L4.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini-4-Argon",
+          "model": "gemini-4-argon",
+          "values": [
+            83.8,
+            82.9,
+            67.3,
+            94.2,
+            78.0,
+            87.1,
+            79.6,
+            71.4
+          ]
+        },
+        {
+          "label": "Qwen4-Max",
+          "model": "qwen4-max",
+          "values": [
+            66.5,
+            67.3,
+            86.7,
+            61.2,
+            59.6,
+            77.0,
+            67.3,
+            80.2
+          ]
+        },
+        {
+          "label": "MiniMax-M4",
+          "model": "minimax-m4",
+          "values": [
+            60.1,
+            58.7,
+            55.4,
+            57.8,
+            57.4,
+            57.4,
+            57.1,
+            67.5
+          ]
+        },
+        {
+          "label": "Deepseek-4.1-Flash",
+          "model": "deepseek-v4-1-flash",
+          "values": [
+            47.5,
+            47.2,
+            51.0,
+            45.3,
+            44.0,
+            57.3,
+            59.2,
+            40.5
+          ]
+        },
+        {
+          "label": "Kimi-K3.1-Pro",
+          "model": "kimi-k3-1-pro",
+          "values": [
+            45.3,
+            45.5,
+            47.7,
+            45.3,
+            49.0,
+            50.2,
+            39.8,
+            42.9
+          ]
+        },
+        {
+          "label": "Qwen-3.8-Flash",
+          "model": "qwen3-8-flash",
+          "values": [
+            45.8,
+            41.0,
+            38.2,
+            39.7,
+            44.8,
+            39.6,
+            49.0,
+            46.0
+          ]
+        },
+        {
+          "label": "GLM-5.3-Flash",
+          "model": "glm-5-3-flash",
+          "values": [
+            35.8,
+            37.4,
+            24.1,
+            37.9,
+            35.1,
+            25.7,
+            39.8,
+            39.7
+          ]
+        },
+        {
+          "label": "Hunyuan-4",
+          "values": [
+            15.1,
+            19.9,
+            29.6,
+            18.5,
+            31.9,
+            5.7,
+            8.2,
+            11.9
+          ]
+        }
+      ],
+      "displayDecimals": 1
+    }
+  ],
   "audiogram": [
     {
       "key": "tasks",
@@ -179664,7 +180204,7 @@
       "title": "Tier totals across all 50 questions",
       "source": "https://huggingface.co/datasets/rvguha/banyan-qa-benchmark/raw/main/README.md",
       "locator": "Results, Tiny and medium models, four setups.",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Each tier contains three models. Each setup has 150 runs per tier.",
       "columns": [
         {
@@ -179769,7 +180309,7 @@
       "title": "Separate 12-question pilot subset",
       "source": "https://huggingface.co/datasets/rvguha/banyan-qa-benchmark/raw/main/README.md",
       "locator": "Results, Big models on the 12 hardest questions.",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "The authors tested three other models on 12 difficult pilot questions. They omitted the HTTP baseline.",
       "columns": [
         {
@@ -179919,7 +180459,7 @@
       "title": "Change in mean work per run",
       "source": "https://huggingface.co/datasets/rvguha/banyan-qa-benchmark/raw/main/README.md",
       "locator": "Results, Where does ARD save work over grepping a local catalog?",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "The authors compare Banyan with local OKF on 50 questions per model. Negative values indicate reductions.",
       "columns": [
         {
@@ -180063,7 +180603,7 @@
       "title": "Change in mean work per run on the pilot subset",
       "source": "https://huggingface.co/datasets/rvguha/banyan-qa-benchmark/raw/main/README.md",
       "locator": "Big models on the 12 hardest questions, Work per run, ARD against the local catalog.",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Each model ran 12 pilot questions per setup. Negative changes indicate that Banyan used less than local OKF.",
       "columns": [
         {
@@ -268390,7 +268930,7 @@
       "title": "Human accuracy",
       "source": "https://cii-bench.github.io/#leaderboard",
       "locator": "Leaderboard, Human rows",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "The authors report average and best human accuracy across the same topics and emotions.",
       "columns": [
         {
@@ -278273,7 +278813,7 @@
       "title": "Public validation results",
       "source": "https://serval-uni-lu.github.io/clarification-competition/data/leaderboard.csv",
       "locator": "Public validation leaderboard, main track",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "The organizers confirmed these runs on 770 public task descriptions. All systems use GPT-4.1 mini.",
       "note": "The source file gives each submission link. Organizers leave baselines and entries below the strongest baseline unranked.",
       "columns": [
@@ -278660,7 +279200,7 @@
       "title": "Variation across private test runs",
       "source": "https://serval-uni-lu.github.io/clarification-competition/data/private-leaderboard.csv",
       "locator": "Private test leaderboard, standard deviations",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "The organizers use both standard deviations when assigning shared places. Zero means the reported deviation is zero.",
       "columns": [
         {
@@ -406982,7 +407522,7 @@
       "key": "board-all",
       "title": "Simulation by mode across all five tasks",
       "source": "https://worv-ai.github.io/COOK-E/leaderboard.html",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "columns": [
         {
           "name": "Team efficiency",
@@ -407531,7 +408071,7 @@
       "key": "board-sandwich",
       "title": "Sandwich by mode",
       "source": "https://worv-ai.github.io/COOK-E/leaderboard.html",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "columns": [
         {
           "name": "Team efficiency",
@@ -408216,7 +408756,7 @@
       "key": "board-canape",
       "title": "Canapé by mode",
       "source": "https://worv-ai.github.io/COOK-E/leaderboard.html",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "columns": [
         {
           "name": "Team efficiency",
@@ -408901,7 +409441,7 @@
       "key": "board-fruit-skewer",
       "title": "Fruit skewer by mode",
       "source": "https://worv-ai.github.io/COOK-E/leaderboard.html",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "columns": [
         {
           "name": "Team efficiency",
@@ -409586,7 +410126,7 @@
       "key": "board-smores",
       "title": "S’mores by mode",
       "source": "https://worv-ai.github.io/COOK-E/leaderboard.html",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "columns": [
         {
           "name": "Team efficiency",
@@ -410271,7 +410811,7 @@
       "key": "board-cleanup",
       "title": "Cleanup by mode",
       "source": "https://worv-ai.github.io/COOK-E/leaderboard.html",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "columns": [
         {
           "name": "Team efficiency",
@@ -432392,7 +432932,7 @@
       "title": "OSWorld single-action tests",
       "source": "https://cuaspeedrun.com/results.html",
       "locator": "OSWorld · 50 tasks, Include ablations",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "These runs restrict action batching on the same 50 OSWorld tasks. The board excludes them from its main track.",
       "columns": [
         {
@@ -432520,7 +433060,7 @@
       "title": "OSWorld 2.0 · 52 tasks",
       "source": "https://cuaspeedrun.com/dataset-osworld2-k52.html",
       "locator": "OSWorld 2.0 · 52 tasks, Table",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "The authors evaluate the OSWorld 2.0 subset of 52 tasks independently.",
       "columns": [
         {
@@ -433023,7 +433563,7 @@
       "title": "CUA-World · 26 tasks",
       "source": "https://cuaspeedrun.com/dataset-cua-world-long-k26.html",
       "locator": "CUA-World · 26 tasks, Table",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "The authors evaluate the CUA-World subset of 26 tasks independently.",
       "note": "A Gemini model grades these tasks.",
       "columns": [
@@ -433130,7 +433670,7 @@
       "title": "MyPCBench · 38 tasks",
       "source": "https://cuaspeedrun.com/dataset-mypcbench-energy38.html",
       "locator": "MyPCBench · 38 tasks, Table",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "The authors evaluate the MyPCBench subset of 38 tasks independently.",
       "note": "A Gemini model grades these tasks.",
       "columns": [
@@ -437932,7 +438472,7 @@
       "title": "Mean reward by design",
       "source": "https://parsewave.ai/cyclebench#blocks",
       "locator": "22-Block Breakdown",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "condition": "Each agent ran three sessions per design at the highest reasoning effort, with three hours per session.",
       "note": "Parsewave groups Codex and Claude Code together for the two Claude entries. It identifies the Meta entry only as Muse.",
       "columns": [
@@ -438336,7 +438876,7 @@
       "title": "Best of three by domain",
       "source": "https://parsewave.ai/cyclebench#leaderboard",
       "locator": "Model Rankings, best of three",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "condition": "Each agent ran three sessions per design at the highest reasoning effort, with three hours per session.",
       "note": "Parsewave groups Codex and Claude Code together for the two Claude entries. It identifies the Meta entry only as Muse.",
       "columns": [
@@ -438500,7 +439040,7 @@
       "title": "Exact checkpoints by domain",
       "source": "https://parsewave.ai/cyclebench#leaderboard",
       "locator": "Model Rankings, exact checkpoints",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "condition": "Each agent ran three sessions per design at the highest reasoning effort, with three hours per session.",
       "note": "Parsewave groups Codex and Claude Code together for the two Claude entries. It identifies the Meta entry only as Muse.",
       "columns": [
@@ -438664,7 +439204,7 @@
       "title": "Outcomes across all 66 sessions",
       "source": "https://parsewave.ai/cyclebench#outcomes",
       "locator": "Verification Outcomes",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "condition": "Each agent ran three sessions per design at the highest reasoning effort, with three hours per session.",
       "note": "Parsewave groups Codex and Claude Code together for the two Claude entries. It identifies the Meta entry only as Muse.",
       "columns": [
@@ -438828,7 +439368,7 @@
       "title": "Solved a long program by domain",
       "source": "https://parsewave.ai/cyclebench#outcomes",
       "locator": "Verification Outcomes, by domain",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "condition": "Each agent ran three sessions per design at the highest reasoning effort, with three hours per session.",
       "note": "Parsewave groups Codex and Claude Code together for the two Claude entries. It identifies the Meta entry only as Muse.",
       "columns": [
@@ -438992,7 +439532,7 @@
       "title": "Partial feature credit by domain",
       "source": "https://parsewave.ai/cyclebench#outcomes",
       "locator": "Verification Outcomes, by domain",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "condition": "Each agent ran three sessions per design at the highest reasoning effort, with three hours per session.",
       "note": "Parsewave groups Codex and Claude Code together for the two Claude entries. It identifies the Meta entry only as Muse.",
       "columns": [
@@ -439156,7 +439696,7 @@
       "title": "Compiled with zero reward by domain",
       "source": "https://parsewave.ai/cyclebench#outcomes",
       "locator": "Verification Outcomes, by domain",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "condition": "Each agent ran three sessions per design at the highest reasoning effort, with three hours per session.",
       "note": "Parsewave groups Codex and Claude Code together for the two Claude entries. It identifies the Meta entry only as Muse.",
       "columns": [
@@ -439320,7 +439860,7 @@
       "title": "Build failed by domain",
       "source": "https://parsewave.ai/cyclebench#outcomes",
       "locator": "Verification Outcomes, by domain",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "condition": "Each agent ran three sessions per design at the highest reasoning effort, with three hours per session.",
       "note": "Parsewave groups Codex and Claude Code together for the two Claude entries. It identifies the Meta entry only as Muse.",
       "columns": [
@@ -439484,7 +440024,7 @@
       "title": "CHARNOCKITE · function and timing",
       "source": "https://parsewave.ai/cyclebench#chasm",
       "locator": "Functional Chasm, CHARNOCKITE",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "condition": "Each agent ran three sessions per design at the highest reasoning effort, with three hours per session.",
       "note": "Parsewave groups Codex and Claude Code together for the two Claude entries. It identifies the Meta entry only as Muse.",
       "columns": [
@@ -439618,7 +440158,7 @@
       "title": "WURTZITE · function and timing",
       "source": "https://parsewave.ai/cyclebench#chasm",
       "locator": "Functional Chasm, WURTZITE",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "condition": "Each agent ran three sessions per design at the highest reasoning effort, with three hours per session.",
       "note": "Parsewave groups Codex and Claude Code together for the two Claude entries. It identifies the Meta entry only as Muse.",
       "columns": [
@@ -439752,7 +440292,7 @@
       "title": "KIESERITE · function and timing",
       "source": "https://parsewave.ai/cyclebench#chasm",
       "locator": "Functional Chasm, KIESERITE",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "condition": "Each agent ran three sessions per design at the highest reasoning effort, with three hours per session.",
       "note": "Parsewave groups Codex and Claude Code together for the two Claude entries. It identifies the Meta entry only as Muse.",
       "columns": [
@@ -439886,7 +440426,7 @@
       "title": "ANORTHOSITE · function and timing",
       "source": "https://parsewave.ai/cyclebench#chasm",
       "locator": "Functional Chasm, ANORTHOSITE",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "condition": "Each agent ran three sessions per design at the highest reasoning effort, with three hours per session.",
       "note": "Parsewave groups Codex and Claude Code together for the two Claude entries. It identifies the Meta entry only as Muse.",
       "columns": [
@@ -440020,7 +440560,7 @@
       "title": "WARP ARBITER · function and timing",
       "source": "https://parsewave.ai/cyclebench#chasm",
       "locator": "Functional Chasm, WARP ARBITER",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "condition": "Each agent ran three sessions per design at the highest reasoning effort, with three hours per session.",
       "note": "Parsewave groups Codex and Claude Code together for the two Claude entries. It identifies the Meta entry only as Muse.",
       "columns": [
@@ -504174,7 +504714,7 @@
       "key": "kaggle-tasks",
       "title": "Scores by puzzle group",
       "source": "https://www.kaggle.com/api/v1/benchmarks/snaykey/doublets-word-ladders/versions/1/leaderboard",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "locator": "Kaggle benchmark version 1, task results beside the overall score.",
       "condition": "Kaggle reports the mean of the five group scores. Each group scores from 0 to 1.",
       "columns": [
@@ -555821,7 +556361,7 @@
       "title": "Human accuracy with video history",
       "source": "https://zhaoalexgoat.github.io/EMBER-Bench/leaderboard.html",
       "locator": "Unranked human reference above the model results.",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "The authors report the mean accuracy of two people on the same 699 questions. The human reference has no rank.",
       "displayDecimals": 1,
       "columns": [
@@ -761840,6 +762380,1542 @@
       ]
     }
   ],
+  "mdeval": [
+    {
+      "key": "arxiv-v1-18-languages-table-3",
+      "title": "Program repair · November 2024 · 18 languages",
+      "source": "https://arxiv.org/html/2411.02310v1#S3.T3",
+      "retrieved": "2026-12-25",
+      "locator": "Liu et al., MdEval, arXiv v1, Table 3, page 7. Table 1 gives the sample counts. Sections 2.4–3.2 describe the procedure.",
+      "condition": "The original study uses 1,171 examples for this task. Models repair faulty code using the question and the code. Pass@1 requires the first solution to pass every test. The authors use greedy decoding with a limit of 2,048 tokens.",
+      "note": "The later 20-language evaluation uses different data. The table labels the authors’ row xDebugGen. Section 3.1 calls the model xDebugCoder. The second panel omits sizes. The two DS-Coder-Instruct entries follow the same row order in both panels.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "Avgall",
+          "definition": "Pass@1 across the 18 languages, as published by the authors.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "C",
+          "definition": "Pass@1 for C in the November 2024 edition.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "C#",
+          "definition": "Pass@1 for C# in the November 2024 edition.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "CLISP",
+          "definition": "Pass@1 for CLISP in the November 2024 edition.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "CPP",
+          "definition": "Pass@1 for CPP in the November 2024 edition.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "F#",
+          "definition": "Pass@1 for F# in the November 2024 edition.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Go",
+          "definition": "Pass@1 for Go in the November 2024 edition.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "JS",
+          "definition": "Pass@1 for JS in the November 2024 edition.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Java",
+          "definition": "Pass@1 for Java in the November 2024 edition.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Json",
+          "definition": "Pass@1 for Json in the November 2024 edition.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Julia",
+          "definition": "Pass@1 for Julia in the November 2024 edition.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "PHP",
+          "definition": "Pass@1 for PHP in the November 2024 edition.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pascal",
+          "definition": "Pass@1 for Pascal in the November 2024 edition.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Python",
+          "definition": "Pass@1 for Python in the November 2024 edition.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "R",
+          "definition": "Pass@1 for R in the November 2024 edition.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Ruby",
+          "definition": "Pass@1 for Ruby in the November 2024 edition.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Rust",
+          "definition": "Pass@1 for Rust in the November 2024 edition.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Scala",
+          "definition": "Pass@1 for Scala in the November 2024 edition.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Swift",
+          "definition": "Pass@1 for Swift in the November 2024 edition.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-4o-240806",
+          "setting": "November 2024 · closed model",
+          "model": "gpt-4o-aug-2024",
+          "values": [
+            72.1,
+            62.5,
+            65.7,
+            80.0,
+            50.0,
+            81.5,
+            42.2,
+            64.3,
+            86.7,
+            20.3,
+            82.1,
+            87.5,
+            72.3,
+            90.2,
+            86.7,
+            84.1,
+            80.0,
+            92.2,
+            78.3
+          ]
+        },
+        {
+          "label": "GPT-4o-mini-240718",
+          "setting": "November 2024 · closed model",
+          "model": "gpt-4o-mini",
+          "values": [
+            68.7,
+            57.8,
+            65.7,
+            66.7,
+            53.0,
+            76.9,
+            37.3,
+            60.0,
+            83.3,
+            39.0,
+            85.1,
+            85.9,
+            64.6,
+            88.5,
+            80.0,
+            84.1,
+            71.4,
+            76.6,
+            70.0
+          ]
+        },
+        {
+          "label": "Claude-3.5-sonnet-240620",
+          "setting": "November 2024 · closed model",
+          "model": "claude-3-5-sonnet",
+          "values": [
+            73.1,
+            51.6,
+            87.1,
+            85.0,
+            57.6,
+            84.6,
+            39.8,
+            62.9,
+            80.0,
+            44.1,
+            82.1,
+            78.1,
+            58.5,
+            90.2,
+            85.0,
+            79.4,
+            91.4,
+            92.2,
+            75.0
+          ]
+        },
+        {
+          "label": "Claude-3.5-sonnet-241022",
+          "setting": "November 2024 · closed model",
+          "model": "claude-3-5-sonnet-october-2024",
+          "values": [
+            74.0,
+            59.4,
+            82.9,
+            83.3,
+            68.2,
+            87.7,
+            32.5,
+            65.7,
+            78.3,
+            40.7,
+            82.1,
+            85.9,
+            60.0,
+            93.4,
+            86.7,
+            82.5,
+            85.7,
+            89.1,
+            78.3
+          ]
+        },
+        {
+          "label": "DS-Coder-V2-Instruct",
+          "setting": "November 2024 · 236B",
+          "values": [
+            72.7,
+            60.9,
+            87.1,
+            70.0,
+            63.6,
+            80.0,
+            44.6,
+            61.4,
+            78.3,
+            44.1,
+            83.6,
+            71.9,
+            67.7,
+            85.2,
+            75.0,
+            81.0,
+            85.7,
+            87.5,
+            86.7
+          ]
+        },
+        {
+          "label": "DS-Coder-Instrcut",
+          "setting": "November 2024 · 1.3B",
+          "values": [
+            33.5,
+            43.8,
+            21.4,
+            16.7,
+            37.9,
+            13.8,
+            22.9,
+            45.7,
+            31.7,
+            8.5,
+            46.3,
+            31.2,
+            40.0,
+            49.2,
+            20.0,
+            57.1,
+            32.9,
+            31.2,
+            53.3
+          ]
+        },
+        {
+          "label": "Yi-Coder-Chat",
+          "setting": "November 2024 · 1.5B",
+          "values": [
+            33.0,
+            35.9,
+            38.6,
+            8.3,
+            39.4,
+            9.2,
+            26.5,
+            45.7,
+            36.7,
+            16.9,
+            40.3,
+            28.1,
+            24.6,
+            54.1,
+            20.0,
+            52.4,
+            42.9,
+            34.4,
+            36.7
+          ]
+        },
+        {
+          "label": "Qwen2.5-Coder-Instruct",
+          "setting": "November 2024 · 1.5B",
+          "values": [
+            36.2,
+            29.7,
+            2.9,
+            13.3,
+            33.3,
+            16.9,
+            10.8,
+            58.6,
+            35.0,
+            28.8,
+            61.2,
+            43.8,
+            46.2,
+            57.4,
+            26.7,
+            57.1,
+            61.4,
+            23.4,
+            50.0
+          ]
+        },
+        {
+          "label": "DS-Coder-Instruct",
+          "setting": "November 2024 · 6.7B",
+          "values": [
+            52.9,
+            59.4,
+            7.1,
+            53.3,
+            63.6,
+            23.1,
+            37.3,
+            67.1,
+            60.0,
+            23.7,
+            67.2,
+            57.8,
+            58.5,
+            78.7,
+            48.3,
+            82.5,
+            71.4,
+            35.9,
+            63.3
+          ]
+        },
+        {
+          "label": "CodeLlama-Instruct",
+          "setting": "November 2024 · 7B",
+          "values": [
+            31.9,
+            32.8,
+            2.9,
+            23.3,
+            33.3,
+            12.3,
+            15.7,
+            62.9,
+            20,
+            11.9,
+            43.3,
+            34.4,
+            38.5,
+            39.3,
+            21.7,
+            63.5,
+            58.6,
+            23.4,
+            36.7
+          ]
+        },
+        {
+          "label": "CodeGemma-Instruct",
+          "setting": "November 2024 · 7B",
+          "values": [
+            48.9,
+            45.3,
+            2.9,
+            3.3,
+            36.4,
+            20,
+            41,
+            71.4,
+            66.7,
+            28.9,
+            68.7,
+            48.4,
+            50.8,
+            73.8,
+            46.7,
+            74.6,
+            75.7,
+            64.1,
+            61.7
+          ]
+        },
+        {
+          "label": "CodeQwen1.5-Chat",
+          "setting": "November 2024 · 7B",
+          "values": [
+            50.3,
+            37.5,
+            31.4,
+            41.7,
+            43.9,
+            41.5,
+            33.7,
+            55.7,
+            58.3,
+            23.7,
+            64.2,
+            53.1,
+            52.3,
+            68.9,
+            45.0,
+            71.4,
+            77.1,
+            37.5,
+            71.7
+          ]
+        },
+        {
+          "label": "Qwen2.5-Coder-Instruct",
+          "setting": "November 2024 · 7B",
+          "model": "qwen2-5-coder-7b-instruct",
+          "values": [
+            63.4,
+            59.4,
+            57.1,
+            60.0,
+            62.1,
+            29.2,
+            44.6,
+            60.0,
+            85.0,
+            35.6,
+            74.6,
+            75.0,
+            66.2,
+            78.7,
+            65.0,
+            69.8,
+            77.1,
+            76.6,
+            71.7
+          ]
+        },
+        {
+          "label": "Yi-Coder-Chat",
+          "setting": "November 2024 · 9B",
+          "values": [
+            48.3,
+            54.7,
+            7.1,
+            16.7,
+            47.0,
+            16.9,
+            4.8,
+            68.6,
+            80.0,
+            25.4,
+            65.7,
+            54.7,
+            52.3,
+            67.2,
+            36.7,
+            74.6,
+            68.6,
+            70.3,
+            70.0
+          ]
+        },
+        {
+          "label": "DS-Coder-V2-Lite-Instruct",
+          "setting": "November 2024 · 16B",
+          "model": "deepseek-coder-v2-lite-instruct",
+          "values": [
+            59.5,
+            60.9,
+            12.9,
+            40.0,
+            57.6,
+            32.3,
+            32.5,
+            65.7,
+            76.7,
+            30.5,
+            70.1,
+            68.8,
+            64.6,
+            73.8,
+            71.7,
+            77.8,
+            82.9,
+            79.7,
+            83.3
+          ]
+        },
+        {
+          "label": "DS-Coder-Instruct",
+          "setting": "November 2024 · 33B",
+          "values": [
+            55.6,
+            70.3,
+            10,
+            56.7,
+            59.1,
+            27.7,
+            14.5,
+            70,
+            76.7,
+            28.9,
+            70.1,
+            54.7,
+            50.8,
+            73.8,
+            60,
+            85.7,
+            67.1,
+            76.6,
+            63.3
+          ]
+        },
+        {
+          "label": "xDebugGen (Our Method)",
+          "setting": "November 2024 · 7B",
+          "values": [
+            46.8,
+            53.1,
+            2.9,
+            36.7,
+            54.5,
+            35.4,
+            3.6,
+            54.3,
+            48.3,
+            23.7,
+            61.2,
+            64.1,
+            46.2,
+            63.9,
+            36.7,
+            65.1,
+            74.3,
+            62.5,
+            68.3
+          ]
+        }
+      ]
+    },
+    {
+      "key": "arxiv-v1-18-languages-table-4",
+      "title": "Code review · November 2024 · 18 languages",
+      "source": "https://arxiv.org/html/2411.02310v1#S3.T4",
+      "retrieved": "2026-12-25",
+      "locator": "Liu et al., MdEval, arXiv v1, Table 4, page 8. Table 1 gives the sample counts. Sections 2.4–3.2 describe the procedure.",
+      "condition": "The original study uses 1,171 examples for this task. Models identify the faulty program in a randomly ordered pair of correct and faulty programs. The authors use greedy decoding with a limit of 2,048 tokens.",
+      "note": "The later 20-language evaluation uses different data. The table labels the authors’ row xDebugGen. Section 3.1 calls the model xDebugCoder.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "Avgall",
+          "definition": "Accuracy across the 18 languages, as published by the authors.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "C",
+          "definition": "Accuracy for C in the November 2024 edition.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "C#",
+          "definition": "Accuracy for C# in the November 2024 edition.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "CLISP",
+          "definition": "Accuracy for CLISP in the November 2024 edition.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "CPP",
+          "definition": "Accuracy for CPP in the November 2024 edition.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "F#",
+          "definition": "Accuracy for F# in the November 2024 edition.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Go",
+          "definition": "Accuracy for Go in the November 2024 edition.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "JS",
+          "definition": "Accuracy for JS in the November 2024 edition.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Java",
+          "definition": "Accuracy for Java in the November 2024 edition.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Json",
+          "definition": "Accuracy for Json in the November 2024 edition.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Julia",
+          "definition": "Accuracy for Julia in the November 2024 edition.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "PHP",
+          "definition": "Accuracy for PHP in the November 2024 edition.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pascal",
+          "definition": "Accuracy for Pascal in the November 2024 edition.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Python",
+          "definition": "Accuracy for Python in the November 2024 edition.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "R",
+          "definition": "Accuracy for R in the November 2024 edition.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Ruby",
+          "definition": "Accuracy for Ruby in the November 2024 edition.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Rust",
+          "definition": "Accuracy for Rust in the November 2024 edition.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Scala",
+          "definition": "Accuracy for Scala in the November 2024 edition.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Swift",
+          "definition": "Accuracy for Swift in the November 2024 edition.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-4o-240806",
+          "setting": "November 2024 · closed model",
+          "model": "gpt-4o-aug-2024",
+          "values": [
+            93.9,
+            96.9,
+            97.1,
+            88.3,
+            96.9,
+            90.9,
+            91.6,
+            95.7,
+            93.3,
+            91.5,
+            91.0,
+            92.2,
+            93.8,
+            98.4,
+            98.3,
+            90.5,
+            94.3,
+            95.3,
+            95.0
+          ]
+        },
+        {
+          "label": "GPT-4o-mini-240718",
+          "setting": "November 2024 · closed model",
+          "model": "gpt-4o-mini",
+          "values": [
+            89.9,
+            98.4,
+            90.0,
+            88.3,
+            89.2,
+            87.9,
+            90.4,
+            95.7,
+            85.0,
+            78.0,
+            92.5,
+            89.1,
+            95.4,
+            93.4,
+            95.0,
+            90.5,
+            90.0,
+            82.8,
+            86.7
+          ]
+        },
+        {
+          "label": "Claude-3.5-sonnet-240620",
+          "setting": "November 2024 · closed model",
+          "model": "claude-3-5-sonnet",
+          "values": [
+            95.0,
+            95.3,
+            95.7,
+            95.0,
+            96.9,
+            92.4,
+            96.4,
+            95.7,
+            98.3,
+            89.8,
+            94.0,
+            95.3,
+            95.4,
+            95.1,
+            95.0,
+            95.2,
+            97.1,
+            90.6,
+            96.7
+          ]
+        },
+        {
+          "label": "Claude-3.5-sonnet-241022",
+          "setting": "November 2024 · closed model",
+          "model": "claude-3-5-sonnet-october-2024",
+          "values": [
+            96.1,
+            100.0,
+            94.3,
+            93.3,
+            100.0,
+            95.5,
+            96.4,
+            95.7,
+            98.3,
+            89.8,
+            92.5,
+            95.3,
+            95.4,
+            98.4,
+            98.3,
+            93.7,
+            100.0,
+            95.3,
+            98.3
+          ]
+        },
+        {
+          "label": "DS-Coder-Instrcut",
+          "setting": "November 2024 · 1.3B",
+          "values": [
+            54.5,
+            68.8,
+            57.1,
+            51.7,
+            49.2,
+            62.1,
+            45.8,
+            58.6,
+            53.3,
+            50.8,
+            52.2,
+            51.6,
+            56.9,
+            49.2,
+            56.7,
+            63.5,
+            55.7,
+            42.2,
+            55.0
+          ]
+        },
+        {
+          "label": "Yi-Coder-Chat",
+          "setting": "November 2024 · 1.5B",
+          "values": [
+            56.2,
+            50.0,
+            47.1,
+            50.0,
+            50.8,
+            39.4,
+            55.4,
+            81.4,
+            56.7,
+            62.7,
+            58.2,
+            56.2,
+            70.8,
+            73.8,
+            53.3,
+            41.3,
+            71.4,
+            42.2,
+            50.0
+          ]
+        },
+        {
+          "label": "Qwen2.5-Coder-Instruct",
+          "setting": "November 2024 · 1.5B",
+          "values": [
+            51.4,
+            53.1,
+            51.4,
+            48.3,
+            49.2,
+            51.5,
+            53.0,
+            51.4,
+            55.0,
+            52.5,
+            56.7,
+            50.0,
+            47.7,
+            44.3,
+            46.7,
+            57.1,
+            52.9,
+            51.6,
+            53.3
+          ]
+        },
+        {
+          "label": "DS-Coder-Instruct",
+          "setting": "November 2024 · 6.7B",
+          "values": [
+            48.3,
+            45.3,
+            47.1,
+            46.7,
+            50.8,
+            48.5,
+            48.2,
+            50.0,
+            45.0,
+            42.4,
+            44.8,
+            51.6,
+            50.8,
+            52.5,
+            55.0,
+            42.9,
+            50.0,
+            45.3,
+            51.7
+          ]
+        },
+        {
+          "label": "CodeQwen1.5-Chat",
+          "setting": "November 2024 · 7B",
+          "values": [
+            65.3,
+            68.8,
+            75.7,
+            51.7,
+            63.1,
+            68.2,
+            77.1,
+            84.3,
+            68.3,
+            59.3,
+            53.7,
+            60.9,
+            43.1,
+            72.1,
+            65.0,
+            77.8,
+            62.9,
+            60.9,
+            63.3
+          ]
+        },
+        {
+          "label": "Qwen2.5-Coder-Instruct",
+          "setting": "November 2024 · 7B",
+          "model": "qwen2-5-coder-7b-instruct",
+          "values": [
+            80.0,
+            67.2,
+            90.0,
+            68.3,
+            83.1,
+            74.2,
+            73.5,
+            87.1,
+            85.0,
+            61.0,
+            85.1,
+            95.3,
+            76.9,
+            73.8,
+            88.3,
+            81.0,
+            74.3,
+            79.7,
+            96.7
+          ]
+        },
+        {
+          "label": "Yi-Coder-Chat",
+          "setting": "November 2024 · 9B",
+          "values": [
+            67.1,
+            59.4,
+            70.0,
+            58.3,
+            67.7,
+            63.6,
+            56.6,
+            80.0,
+            70.0,
+            52.5,
+            74.6,
+            84.4,
+            63.1,
+            68.9,
+            53.3,
+            69.8,
+            75.7,
+            64.1,
+            75.0
+          ]
+        },
+        {
+          "label": "DS-Coder-V2-Lite-Instruct",
+          "setting": "November 2024 · 16B",
+          "model": "deepseek-coder-v2-lite-instruct",
+          "values": [
+            63.7,
+            70.3,
+            65.7,
+            56.7,
+            60.0,
+            66.7,
+            56.6,
+            71.4,
+            61.7,
+            54.2,
+            61.2,
+            62.5,
+            76.9,
+            62.3,
+            55.0,
+            69.8,
+            68.6,
+            57.8,
+            68.3
+          ]
+        },
+        {
+          "label": "xDebugGen (Our Method)",
+          "setting": "November 2024 · 7B",
+          "values": [
+            60.4,
+            59.4,
+            61.4,
+            68.3,
+            56.1,
+            67.7,
+            65.1,
+            65.7,
+            61.7,
+            55.9,
+            62.7,
+            60.9,
+            52.3,
+            52.5,
+            60.0,
+            60.3,
+            55.7,
+            54.7,
+            66.7
+          ]
+        }
+      ]
+    },
+    {
+      "key": "arxiv-v1-18-languages-table-5",
+      "title": "Bug identification · November 2024 · 18 languages",
+      "source": "https://arxiv.org/html/2411.02310v1#S3.T5",
+      "retrieved": "2026-12-25",
+      "locator": "Liu et al., MdEval, arXiv v1, Table 5, page 9. Table 1 gives the sample counts. Sections 2.4–3.2 describe the procedure.",
+      "condition": "The original study uses 1,171 examples for this task. Models select one of 39 error types for a program with a single bug. The authors use greedy decoding with a limit of 2,048 tokens.",
+      "note": "The later 20-language evaluation uses different data. The table labels the authors’ row xDebugGen. Section 3.1 calls the model xDebugCoder.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "Avgall",
+          "definition": "Accuracy across the 18 languages, as published by the authors.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "C",
+          "definition": "Accuracy for C in the November 2024 edition.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "C#",
+          "definition": "Accuracy for C# in the November 2024 edition.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "CLISP",
+          "definition": "Accuracy for CLISP in the November 2024 edition.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "CPP",
+          "definition": "Accuracy for CPP in the November 2024 edition.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "F#",
+          "definition": "Accuracy for F# in the November 2024 edition.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Go",
+          "definition": "Accuracy for Go in the November 2024 edition.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "JS",
+          "definition": "Accuracy for JS in the November 2024 edition.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Java",
+          "definition": "Accuracy for Java in the November 2024 edition.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Json",
+          "definition": "Accuracy for Json in the November 2024 edition.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Julia",
+          "definition": "Accuracy for Julia in the November 2024 edition.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "PHP",
+          "definition": "Accuracy for PHP in the November 2024 edition.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pascal",
+          "definition": "Accuracy for Pascal in the November 2024 edition.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Python",
+          "definition": "Accuracy for Python in the November 2024 edition.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "R",
+          "definition": "Accuracy for R in the November 2024 edition.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Ruby",
+          "definition": "Accuracy for Ruby in the November 2024 edition.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Rust",
+          "definition": "Accuracy for Rust in the November 2024 edition.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Scala",
+          "definition": "Accuracy for Scala in the November 2024 edition.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Swift",
+          "definition": "Accuracy for Swift in the November 2024 edition.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-4o-240806",
+          "setting": "November 2024 · closed model",
+          "model": "gpt-4o-aug-2024",
+          "values": [
+            29.3,
+            28.1,
+            35.7,
+            15.0,
+            27.3,
+            18.5,
+            31.3,
+            47.1,
+            28.3,
+            18.6,
+            20.9,
+            25.0,
+            30.8,
+            45.9,
+            35.0,
+            46.0,
+            41.4,
+            18.8,
+            13.3
+          ]
+        },
+        {
+          "label": "GPT-4o-mini-240718",
+          "setting": "November 2024 · closed model",
+          "model": "gpt-4o-mini",
+          "values": [
+            21.7,
+            26.6,
+            11.9,
+            10.0,
+            22.7,
+            21.4,
+            20.5,
+            34.3,
+            23.3,
+            18.5,
+            11.9,
+            20.3,
+            16.9,
+            32.8,
+            31.7,
+            30.2,
+            22.9,
+            10.9,
+            23.3
+          ]
+        },
+        {
+          "label": "Claude-3.5-sonnet-240620",
+          "setting": "November 2024 · closed model",
+          "model": "claude-3-5-sonnet",
+          "values": [
+            33.6,
+            28.1,
+            22.0,
+            16.7,
+            25.8,
+            31.4,
+            37.3,
+            44.3,
+            26.7,
+            24.6,
+            35.8,
+            31.2,
+            40.0,
+            54.1,
+            48.3,
+            41.3,
+            41.4,
+            26.6,
+            28.3
+          ]
+        },
+        {
+          "label": "Claude-3.5-sonnet-241022",
+          "setting": "November 2024 · closed model",
+          "model": "claude-3-5-sonnet-october-2024",
+          "values": [
+            33.4,
+            31.2,
+            16.9,
+            10.0,
+            33.3,
+            35.7,
+            36.1,
+            47.1,
+            26.7,
+            23.1,
+            43.3,
+            25.0,
+            35.4,
+            54.1,
+            46.7,
+            38.1,
+            45.7,
+            29.7,
+            23.3
+          ]
+        },
+        {
+          "label": "DS-Coder-Instrcut",
+          "setting": "November 2024 · 1.3B",
+          "values": [
+            18.4,
+            14.1,
+            20.0,
+            20.0,
+            18.2,
+            9.2,
+            8.4,
+            30.0,
+            23.3,
+            10.2,
+            20.9,
+            31.2,
+            9.2,
+            34.4,
+            15.0,
+            33.3,
+            7.1,
+            12.5,
+            15.0
+          ]
+        },
+        {
+          "label": "Yi-Coder-Chat",
+          "setting": "November 2024 · 1.5B",
+          "values": [
+            1.4,
+            3.1,
+            2.9,
+            3.3,
+            3.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            5.1,
+            0.0,
+            0.0,
+            1.5,
+            3.3,
+            0.0,
+            0.0,
+            2.9,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "label": "Qwen2.5-Coder-Instruct",
+          "setting": "November 2024 · 1.5B",
+          "values": [
+            1.2,
+            3.1,
+            2.9,
+            3.3,
+            3.0,
+            1.5,
+            0.0,
+            0.0,
+            0.0,
+            1.7,
+            0.0,
+            0.0,
+            0.0,
+            3.3,
+            0.0,
+            0.0,
+            2.9,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "label": "DS-Coder-Instruct",
+          "setting": "November 2024 · 6.7B",
+          "values": [
+            9.3,
+            10.9,
+            2.9,
+            6.7,
+            12.1,
+            0.0,
+            6.0,
+            28.6,
+            8.3,
+            6.8,
+            7.5,
+            4.7,
+            1.5,
+            19.7,
+            5.0,
+            25.4,
+            11.4,
+            7.8,
+            1.7
+          ]
+        },
+        {
+          "label": "CodeQwen1.5-Chat",
+          "setting": "November 2024 · 7B",
+          "values": [
+            5.7,
+            4.7,
+            11.4,
+            10.0,
+            4.5,
+            1.5,
+            1.2,
+            8.6,
+            8.3,
+            6.8,
+            1.5,
+            0.0,
+            6.2,
+            9.8,
+            1.7,
+            14.3,
+            10.0,
+            1.6,
+            0.0
+          ]
+        },
+        {
+          "label": "Qwen2.5-Coder-Instruct",
+          "setting": "November 2024 · 7B",
+          "model": "qwen2-5-coder-7b-instruct",
+          "values": [
+            8.5,
+            12.5,
+            8.6,
+            6.7,
+            12.1,
+            0.0,
+            12.0,
+            11.4,
+            6.7,
+            15.3,
+            3.0,
+            1.6,
+            6.2,
+            24.6,
+            6.7,
+            12.7,
+            7.1,
+            1.6,
+            3.3
+          ]
+        },
+        {
+          "label": "Yi-Coder-Chat",
+          "setting": "November 2024 · 9B",
+          "values": [
+            14.5,
+            25.0,
+            14.3,
+            11.7,
+            18.2,
+            3.1,
+            9.6,
+            18.6,
+            18.3,
+            6.8,
+            19.4,
+            6.2,
+            6.2,
+            36.1,
+            8.3,
+            17.5,
+            15.7,
+            14.1,
+            11.7
+          ]
+        },
+        {
+          "label": "DS-Coder-V2-Lite-Instruct",
+          "setting": "November 2024 · 16B",
+          "model": "deepseek-coder-v2-lite-instruct",
+          "values": [
+            13.6,
+            14.1,
+            14.3,
+            8.3,
+            7.6,
+            18.5,
+            14.5,
+            11.4,
+            5.0,
+            3.4,
+            17.9,
+            12.5,
+            12.3,
+            16.4,
+            25.0,
+            15.9,
+            12.9,
+            15.6,
+            20.0
+          ]
+        },
+        {
+          "label": "xDebugGen (Our Method)",
+          "setting": "November 2024 · 7B",
+          "values": [
+            4.6,
+            7.8,
+            8.6,
+            6.7,
+            7.6,
+            0.0,
+            2.4,
+            4.3,
+            1.7,
+            5.1,
+            3,
+            0.0,
+            1.5,
+            14.8,
+            3.3,
+            9.5,
+            5.7,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    }
+  ],
   "mdeval-bug-identification": [
     {
       "key": "acl-2026-table-5",
@@ -775725,7 +777801,7 @@
       "key": "self-test-v5",
       "title": "Self-test submissions (v5)",
       "source": "https://medbench.opencompass.org.cn/leaderboard",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "locator": "Language models · period 7 · Self-test Leaderboard",
       "condition": "These submissions use the self-test track. The main leaderboard reports separate evaluations.",
       "note": "The submission timestamp distinguishes repeated names. Parameter sizes appear as submitted.",
@@ -780363,7 +782439,7 @@
       "title": "Signed values on the main leaderboard (v6)",
       "locator": "Medical agents · period 13 · Leaderboard · illusionScore",
       "source": "https://medbench.opencompass.org.cn/leaderboard",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "displayDecimals": 2,
       "condition": "MedBench prints these values next to individual scores. The source calls the field illusionScore.",
       "note": "MedBench gives no separate formula for this field. We keep the published score and show the signed value separately.",
@@ -780461,7 +782537,7 @@
       "key": "self-test-v6",
       "title": "Self-test submissions (v6)",
       "source": "https://medbench.opencompass.org.cn/leaderboard",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "locator": "Language models · period 11 · Self-test Leaderboard",
       "condition": "These submissions use the self-test track. The main leaderboard reports separate evaluations.",
       "note": "The submission timestamp distinguishes repeated names. Parameter sizes appear as submitted.",
@@ -781175,7 +783251,7 @@
       "title": "Signed values on the main leaderboard (v6)",
       "locator": "Language models · period 11 · Leaderboard · illusionScore",
       "source": "https://medbench.opencompass.org.cn/leaderboard",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "displayDecimals": 2,
       "condition": "MedBench prints these values next to individual scores. The source calls the field illusionScore.",
       "note": "MedBench gives no separate formula for this field. We keep the published score and show the signed value separately.",
@@ -781679,7 +783755,7 @@
       "title": "Signed values on the self-test leaderboard (v6)",
       "locator": "Language models · period 11 · Self-test Leaderboard · illusionScore",
       "source": "https://medbench.opencompass.org.cn/leaderboard",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "displayDecimals": 2,
       "condition": "MedBench prints these values next to individual scores. The source calls the field illusionScore.",
       "note": "MedBench gives no separate formula for this field. We keep the published score and show the signed value separately.",
@@ -782184,7 +784260,7 @@
       "key": "self-test-v6",
       "title": "Self-test submissions (v6)",
       "source": "https://medbench.opencompass.org.cn/leaderboard",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "locator": "Omni-modal models · period 12 · Self-test Leaderboard",
       "condition": "These submissions use the self-test track. The main leaderboard reports separate evaluations.",
       "note": "The submission timestamp distinguishes repeated names. Parameter sizes appear as submitted.",
@@ -782508,7 +784584,7 @@
       "title": "Signed values on the main leaderboard (v6)",
       "locator": "Omni-modal models · period 12 · Leaderboard · illusionScore",
       "source": "https://medbench.opencompass.org.cn/leaderboard",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "displayDecimals": 2,
       "condition": "MedBench prints these values next to individual scores. The source calls the field illusionScore.",
       "note": "MedBench gives no separate formula for this field. We keep the published score and show the signed value separately.",
@@ -782682,7 +784758,7 @@
       "title": "Signed values on the self-test leaderboard (v6)",
       "locator": "Omni-modal models · period 12 · Self-test Leaderboard · illusionScore",
       "source": "https://medbench.opencompass.org.cn/leaderboard",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "displayDecimals": 2,
       "condition": "MedBench prints these values next to individual scores. The source calls the field illusionScore.",
       "note": "MedBench gives no separate formula for this field. We keep the published score and show the signed value separately.",
@@ -793111,7 +795187,7 @@
       "condition": "SpaceR answers all 6,000 video questions directly. The default board uses its reasoning prompt.",
       "source": "https://hispace-bench.github.io/assets/data.js",
       "locator": "PAGE_DATA.results · SpaceR (direct)",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "columns": [
         {
           "name": "Avg",
@@ -793265,7 +795341,7 @@
       "condition": "Qwen3.8-27B receives no video. The project page and the published configuration disagree on reasoning mode.",
       "source": "https://hispace-bench.github.io/assets/data.js",
       "locator": "PAGE_DATA.results · Qwen3.8-27B, text only",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "columns": [
         {
           "name": "Avg",
@@ -793419,7 +795495,7 @@
       "title": "Humans and Gemini on the same questions",
       "source": "https://hispace-bench.github.io/#leaderboard",
       "locator": "Leaderboard · human comparison",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "The authors compare human answers and Gemini-4-Argon on a stratified subset of 160 questions.",
       "columns": [
         {
@@ -793520,7 +795596,7 @@
       "key": "cais-hle-diamond",
       "title": "CAIS dashboard · HLE-Diamond",
       "source": "https://dashboard.safe.ai/",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "locator": "CAIS dashboard, HLE-Diamond",
       "condition": "The dashboard reports the HLE-Diamond field separately from the original exam. Its settings can differ from the launch report.",
       "note": "CAIS identifies each run by its configuration ID. It flags text-only models without stating a separate question count. Opus 5 answered questions that Fable refused. CAIS gives approximate refusal rates for Fable 5.1 (4%), Fable 5.2 (0.6%). CAIS reports that Opus 5.6 refused about 7% of HLE-Diamond. Opus 5.5 or Opus 5 answered those questions.",
@@ -794158,7 +796234,7 @@
       "key": "cais-hle",
       "title": "CAIS dashboard · HLE without tools",
       "source": "https://dashboard.safe.ai/",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "locator": "CAIS dashboard, HLE accuracy and calibration",
       "condition": "CAIS reports accuracy without search or code execution. Its dashboard describes the 2,500-question exam. Scale publishes a separate ranking.",
       "note": "CAIS identifies each run by its configuration ID. It flags text-only models without stating a separate question count. Opus 5 answered questions that Fable refused. CAIS gives approximate refusal rates for Fable 5 (17.5%), Fable 5.1 (7.8%), Fable 5.2 (0.6%).",
@@ -794866,7 +796942,7 @@
       "key": "cais-hle-settings",
       "title": "CAIS dashboard · additional settings for HLE without tools",
       "source": "https://dashboard.safe.ai/",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "locator": "CAIS dashboard, HLE without tools score notes",
       "condition": "CAIS lists these settings in its score notes. It gives no separate fallback rate or calibration error for them.",
       "columns": [
@@ -885800,7 +887876,7 @@
       "key": "kaggle-tasks",
       "title": "Task scores",
       "source": "https://www.kaggle.com/benchmarks/alexanderjacb/hypebench",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "locator": "Kaggle leaderboard, task results for each model version beside (Overall)",
       "condition": "Kaggle reports the mean of the task scores. Scores range from 0 to 1.",
       "columns": [
@@ -885899,7 +887975,7 @@
       "title": "RTX PRO 6000 · 0–9 evaluations",
       "source": "https://kernelrank.github.io/#budgets",
       "locator": "Search budgets, RTX PRO 6000, data/search.json",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Each numbered column gives the maximum candidate evaluations per task. Savings use the 20 tasks on this device.",
       "columns": [
         {
@@ -886101,7 +888177,7 @@
       "title": "RTX PRO 6000 · 10–19 evaluations",
       "source": "https://kernelrank.github.io/#budgets",
       "locator": "Search budgets, RTX PRO 6000, data/search.json",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Each numbered column gives the maximum candidate evaluations per task. Savings use the 20 tasks on this device.",
       "columns": [
         {
@@ -886303,7 +888379,7 @@
       "title": "RTX PRO 6000 · 20–29 evaluations",
       "source": "https://kernelrank.github.io/#budgets",
       "locator": "Search budgets, RTX PRO 6000, data/search.json",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Each numbered column gives the maximum candidate evaluations per task. Savings use the 20 tasks on this device.",
       "columns": [
         {
@@ -886505,7 +888581,7 @@
       "title": "RTX PRO 6000 · 30–39 evaluations",
       "source": "https://kernelrank.github.io/#budgets",
       "locator": "Search budgets, RTX PRO 6000, data/search.json",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Each numbered column gives the maximum candidate evaluations per task. Savings use the 20 tasks on this device.",
       "columns": [
         {
@@ -886707,7 +888783,7 @@
       "title": "RTX PRO 6000 · 40–49 evaluations",
       "source": "https://kernelrank.github.io/#budgets",
       "locator": "Search budgets, RTX PRO 6000, data/search.json",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Each numbered column gives the maximum candidate evaluations per task. Savings use the 20 tasks on this device.",
       "columns": [
         {
@@ -886909,7 +888985,7 @@
       "title": "RTX PRO 6000 · 50–59 evaluations",
       "source": "https://kernelrank.github.io/#budgets",
       "locator": "Search budgets, RTX PRO 6000, data/search.json",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Each numbered column gives the maximum candidate evaluations per task. Savings use the 20 tasks on this device.",
       "columns": [
         {
@@ -887111,7 +889187,7 @@
       "title": "RTX PRO 6000 · 60–69 evaluations",
       "source": "https://kernelrank.github.io/#budgets",
       "locator": "Search budgets, RTX PRO 6000, data/search.json",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Each numbered column gives the maximum candidate evaluations per task. Savings use the 20 tasks on this device.",
       "columns": [
         {
@@ -887313,7 +889389,7 @@
       "title": "RTX PRO 6000 · 70–79 evaluations",
       "source": "https://kernelrank.github.io/#budgets",
       "locator": "Search budgets, RTX PRO 6000, data/search.json",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Each numbered column gives the maximum candidate evaluations per task. Savings use the 20 tasks on this device.",
       "columns": [
         {
@@ -887515,7 +889591,7 @@
       "title": "RTX PRO 6000 · 80 evaluations and token budgets",
       "source": "https://kernelrank.github.io/#budgets",
       "locator": "Search budgets, RTX PRO 6000, data/search.json",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Each numbered column gives the maximum candidate evaluations per task. Savings use the 20 tasks on this device.",
       "note": "The last two columns limit reported tokens per task. A blank means the recorded search did not cover that budget.",
       "columns": [
@@ -887613,7 +889689,7 @@
       "title": "Zhenwu 810E · 0–9 evaluations",
       "source": "https://kernelrank.github.io/#budgets",
       "locator": "Search budgets, Zhenwu 810E, data/search.json",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Each numbered column gives the maximum candidate evaluations per task. Savings use the 20 tasks on this device.",
       "columns": [
         {
@@ -887815,7 +889891,7 @@
       "title": "Zhenwu 810E · 10–19 evaluations",
       "source": "https://kernelrank.github.io/#budgets",
       "locator": "Search budgets, Zhenwu 810E, data/search.json",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Each numbered column gives the maximum candidate evaluations per task. Savings use the 20 tasks on this device.",
       "columns": [
         {
@@ -888017,7 +890093,7 @@
       "title": "Zhenwu 810E · 20–29 evaluations",
       "source": "https://kernelrank.github.io/#budgets",
       "locator": "Search budgets, Zhenwu 810E, data/search.json",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Each numbered column gives the maximum candidate evaluations per task. Savings use the 20 tasks on this device.",
       "columns": [
         {
@@ -888219,7 +890295,7 @@
       "title": "Zhenwu 810E · 30–39 evaluations",
       "source": "https://kernelrank.github.io/#budgets",
       "locator": "Search budgets, Zhenwu 810E, data/search.json",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Each numbered column gives the maximum candidate evaluations per task. Savings use the 20 tasks on this device.",
       "columns": [
         {
@@ -888421,7 +890497,7 @@
       "title": "Zhenwu 810E · 40–49 evaluations",
       "source": "https://kernelrank.github.io/#budgets",
       "locator": "Search budgets, Zhenwu 810E, data/search.json",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Each numbered column gives the maximum candidate evaluations per task. Savings use the 20 tasks on this device.",
       "columns": [
         {
@@ -888623,7 +890699,7 @@
       "title": "Zhenwu 810E · 50–59 evaluations",
       "source": "https://kernelrank.github.io/#budgets",
       "locator": "Search budgets, Zhenwu 810E, data/search.json",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Each numbered column gives the maximum candidate evaluations per task. Savings use the 20 tasks on this device.",
       "columns": [
         {
@@ -888825,7 +890901,7 @@
       "title": "Zhenwu 810E · 60–69 evaluations",
       "source": "https://kernelrank.github.io/#budgets",
       "locator": "Search budgets, Zhenwu 810E, data/search.json",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Each numbered column gives the maximum candidate evaluations per task. Savings use the 20 tasks on this device.",
       "columns": [
         {
@@ -889027,7 +891103,7 @@
       "title": "Zhenwu 810E · 70–79 evaluations",
       "source": "https://kernelrank.github.io/#budgets",
       "locator": "Search budgets, Zhenwu 810E, data/search.json",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Each numbered column gives the maximum candidate evaluations per task. Savings use the 20 tasks on this device.",
       "columns": [
         {
@@ -889229,7 +891305,7 @@
       "title": "Zhenwu 810E · 80 evaluations and token budgets",
       "source": "https://kernelrank.github.io/#budgets",
       "locator": "Search budgets, Zhenwu 810E, data/search.json",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Each numbered column gives the maximum candidate evaluations per task. Savings use the 20 tasks on this device.",
       "note": "The last two columns limit reported tokens per task. A blank means the recorded search did not cover that budget.",
       "columns": [
@@ -889327,7 +891403,7 @@
       "title": "Ascend 950PR · 0–9 evaluations",
       "source": "https://kernelrank.github.io/#budgets",
       "locator": "Search budgets, Ascend 950PR, data/search.json",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Each numbered column gives the maximum candidate evaluations per task. Savings use the 20 tasks on this device.",
       "columns": [
         {
@@ -889529,7 +891605,7 @@
       "title": "Ascend 950PR · 10–19 evaluations",
       "source": "https://kernelrank.github.io/#budgets",
       "locator": "Search budgets, Ascend 950PR, data/search.json",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Each numbered column gives the maximum candidate evaluations per task. Savings use the 20 tasks on this device.",
       "columns": [
         {
@@ -889731,7 +891807,7 @@
       "title": "Ascend 950PR · 20–29 evaluations",
       "source": "https://kernelrank.github.io/#budgets",
       "locator": "Search budgets, Ascend 950PR, data/search.json",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Each numbered column gives the maximum candidate evaluations per task. Savings use the 20 tasks on this device.",
       "columns": [
         {
@@ -889933,7 +892009,7 @@
       "title": "Ascend 950PR · 30–39 evaluations",
       "source": "https://kernelrank.github.io/#budgets",
       "locator": "Search budgets, Ascend 950PR, data/search.json",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Each numbered column gives the maximum candidate evaluations per task. Savings use the 20 tasks on this device.",
       "columns": [
         {
@@ -890135,7 +892211,7 @@
       "title": "Ascend 950PR · 40–49 evaluations",
       "source": "https://kernelrank.github.io/#budgets",
       "locator": "Search budgets, Ascend 950PR, data/search.json",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Each numbered column gives the maximum candidate evaluations per task. Savings use the 20 tasks on this device.",
       "columns": [
         {
@@ -890337,7 +892413,7 @@
       "title": "Ascend 950PR · 50–59 evaluations",
       "source": "https://kernelrank.github.io/#budgets",
       "locator": "Search budgets, Ascend 950PR, data/search.json",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Each numbered column gives the maximum candidate evaluations per task. Savings use the 20 tasks on this device.",
       "columns": [
         {
@@ -890539,7 +892615,7 @@
       "title": "Ascend 950PR · 60–69 evaluations",
       "source": "https://kernelrank.github.io/#budgets",
       "locator": "Search budgets, Ascend 950PR, data/search.json",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Each numbered column gives the maximum candidate evaluations per task. Savings use the 20 tasks on this device.",
       "columns": [
         {
@@ -890741,7 +892817,7 @@
       "title": "Ascend 950PR · 70–79 evaluations",
       "source": "https://kernelrank.github.io/#budgets",
       "locator": "Search budgets, Ascend 950PR, data/search.json",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Each numbered column gives the maximum candidate evaluations per task. Savings use the 20 tasks on this device.",
       "columns": [
         {
@@ -890943,7 +893019,7 @@
       "title": "Ascend 950PR · 80 evaluations and token budgets",
       "source": "https://kernelrank.github.io/#budgets",
       "locator": "Search budgets, Ascend 950PR, data/search.json",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Each numbered column gives the maximum candidate evaluations per task. Savings use the 20 tasks on this device.",
       "note": "The last two columns limit reported tokens per task. A blank means the recorded search did not cover that budget.",
       "columns": [
@@ -1063895,7 +1065971,7 @@
       "title": "Pick-v1",
       "source": "https://molmospaces.allen.ai/benchmark/data/index.json",
       "locator": "ms_pick/metadata.csv and ms_pick/<file>.csv, OVERALL row",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Ai2 reports each policy on this task. Each row identifies its results file.",
       "note": "The bounds describe task rates. A blank end result means Ai2 reports only oracle success. Ai2 labels policies that use MolmoSpaces data.",
       "columns": [
@@ -1064570,7 +1066646,7 @@
       "title": "Pick & Place-v1",
       "source": "https://molmospaces.allen.ai/benchmark/data/index.json",
       "locator": "ms_pick_place/metadata.csv and ms_pick_place/<file>.csv, OVERALL row",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Ai2 reports each policy on this task. Each row identifies its results file.",
       "note": "The bounds describe task rates. A blank end result means Ai2 reports only oracle success. Ai2 labels policies that use MolmoSpaces data.",
       "columns": [
@@ -1065075,7 +1067151,7 @@
       "title": "Open-v1",
       "source": "https://molmospaces.allen.ai/benchmark/data/index.json",
       "locator": "ms_open/metadata.csv and ms_open/<file>.csv, OVERALL row",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Ai2 reports each policy on this task. Each row identifies its results file.",
       "note": "The bounds describe task rates. A blank end result means Ai2 reports only oracle success. Ai2 labels policies that use MolmoSpaces data.",
       "columns": [
@@ -1065649,7 +1067725,7 @@
       "title": "Close-v1",
       "source": "https://molmospaces.allen.ai/benchmark/data/index.json",
       "locator": "ms_close/metadata.csv and ms_close/<file>.csv, OVERALL row",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Ai2 reports each policy on this task. Each row identifies its results file.",
       "note": "The bounds describe task rates. A blank end result means Ai2 reports only oracle success. Ai2 labels policies that use MolmoSpaces data.",
       "columns": [
@@ -1157710,7 +1159786,7 @@
       "title": "Lite with DeepAgent and literature access",
       "source": "https://tadamcz.com/oeis-open/",
       "locator": "Results explorer, Lite runs with the DeepAgent and Literature settings",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Each run covers 100 conjectures with a $200 cap per attempt. The agent and proof checker appear beside each model.",
       "note": "The explorer reports total cost for each run. Token counts sum the reported counts across all attempts.",
       "columns": [
@@ -1205473,7 +1207549,7 @@
       "title": "Number preservation and meaning by checkpoint",
       "source": "https://huggingface.co/datasets/wiltodelta/ai-text-humanizer-bench/blob/main/data/results.jsonl",
       "locator": "Hugging Face results, v11 · 230c113a2124",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "The 28 texts include 12 long English posts and 16 additional texts. Each checkpoint makes one rewrite per text.",
       "note": "The meaning scores use bidirectional natural language inference (NLI) with mDeBERTa-v3. The publisher pools the eight non-English languages.",
       "columns": [
@@ -1205561,7 +1207637,7 @@
       "title": "Number and list preservation in 18 documents",
       "source": "https://huggingface.co/datasets/wiltodelta/ai-text-humanizer-bench/blob/main/data/results.jsonl",
       "locator": "Hugging Face results, v11 · 230c113a2124",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "A separate API test uses 18 technical and Markdown documents with facts masked.",
       "note": "This table includes checkpoints with published document counts.",
       "columns": [
@@ -1205604,7 +1207680,7 @@
       "title": "Additional checks on the 18 documents",
       "source": "https://huggingface.co/datasets/wiltodelta/ai-text-humanizer-bench/blob/main/data/results.jsonl",
       "locator": "Hugging Face results, v11 · 230c113a2124",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "These checks use different units. A document can have more than one candidate.",
       "note": "The release omits the total candidate count and span count. Missing values indicate unreported checks.",
       "columns": [
@@ -1205674,7 +1207750,7 @@
       "title": "Additional observations on 12 English posts",
       "source": "https://huggingface.co/datasets/wiltodelta/ai-text-humanizer-bench/blob/main/data/results.jsonl",
       "locator": "Hugging Face results, v11 · 230c113a2124",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "The publisher reports these aggregate checks separately from factual fidelity. The GPTZero version is 5.0b (2026-11-04-base).",
       "note": "An unmeasured check has no value. The joint count combines classification, meaning and number preservation.",
       "columns": [
@@ -1205788,7 +1207864,7 @@
       "title": "Model and file sizes",
       "source": "https://huggingface.co/datasets/wiltodelta/ai-text-humanizer-bench/blob/main/data/results.jsonl",
       "locator": "Hugging Face results, v11 · 230c113a2124",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Each row identifies the tested checkpoint and its base model. The sizes describe different weight formats.",
       "note": "A blank indicates that the release gives no size for that format.",
       "columns": [
@@ -1293500,7 +1295576,7 @@
       "key": "reference-scores",
       "title": "Unranked reference scores",
       "source": "https://posttrainbench.com/scores-v1.3.js",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "locator": "modelBenchmarkData, human and base-model. The website uses calculateWeightedAverage in data.js.",
       "condition": "The base models receive no extra training. The official instruction-tuned models can exceed the agents’ ten-hour budget. Neither reference receives a rank.",
       "columns": [
@@ -1293567,7 +1295643,7 @@
       "key": "reference-cells",
       "title": "Unranked reference results by base model",
       "source": "https://posttrainbench.com/scores-v1.3.js",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "locator": "modelBenchmarkData, human and base-model, value.",
       "condition": "The publisher compares the original base models with their official instruction-tuned versions. Each row names the corresponding base model.",
       "columns": [
@@ -1293717,7 +1295793,7 @@
       "key": "task-averages",
       "title": "Task results across four base models",
       "source": "https://posttrainbench.com/scores-v1.3.js",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "locator": "data.js, getAverageBenchmarkScores. Source values come from modelBenchmarkData and stdData.",
       "condition": "For each task the site averages four scores and four standard deviations separately. These spreads describe the individual base models.",
       "columns": [
@@ -1294173,7 +1296249,7 @@
       "key": "mixed-cells",
       "title": "Fable 5.2 results with Opus 5.5 substitutions",
       "source": "https://posttrainbench.com/scores-v1.3.js",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "locator": "modelBenchmarkData, fable-5.2, sourceLabel. The config.js provenance note identifies nine refused runs.",
       "condition": "Each row covers two runs. Opus 5.5 supplied at least one result in each listed cell. The authors do not identify which cell had two substitutions.",
       "columns": [
@@ -1294263,7 +1296339,7 @@
       "key": "task-weights",
       "title": "Benchmark weights",
       "source": "https://posttrainbench.com/scores-v1.3.js",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "locator": "benchmarkWeights in the v1.3 results file.",
       "condition": "Each base model contributes one quarter of the weighted mean. The six weights below sum to one.",
       "columns": [
@@ -1315506,7 +1317582,7 @@
       "title": "Full test · board intervals and diagnostics",
       "source": "https://github.com/haoxiangzhao12138/PROPS/blob/main/leaderboard/README.md",
       "locator": "Full benchmark (2,257 pairs, open systems)",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "The authors evaluate open systems on 2,257 pairs. Three rows give reference values.",
       "note": "The authors bootstrap source videos for the 95% interval. Follow and Exec measure individual sides. Some diagnostic values differ from the paper.",
       "columns": [
@@ -1315906,7 +1317982,7 @@
       "title": "Phase A · board intervals and diagnostics",
       "source": "https://github.com/haoxiangzhao12138/PROPS/blob/main/leaderboard/README.md",
       "locator": "Phase A (600 pairs, every system)",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "The authors compare systems on 600 pairs, with 75 pairs per subtype.",
       "note": "The authors bootstrap source videos for the 95% interval. Follow and Exec measure individual sides. Some diagnostic values differ from the paper.",
       "columns": [
@@ -1365308,7 +1367384,7 @@
   "realtime-bench": [
     {
       "source": "https://realtimeagents.org/#/leaderboard",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "locator": "Wall Clock, first three runs per task. The authors dated these configurations 2026-11-13.",
       "key": "repeat-runs",
       "title": "Realtime-Bench · Repeat attempts on all 50 tasks",
@@ -1365648,7 +1367724,7 @@
     },
     {
       "source": "https://realtimeagents.org/#/leaderboard",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "locator": "Wall Clock, first three runs per task. The authors dated these configurations 2026-11-13.",
       "key": "web",
       "title": "Realtime-Bench · Success and latency on 30 web tasks",
@@ -1366029,7 +1368105,7 @@
     },
     {
       "source": "https://realtimeagents.org/#/leaderboard",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "locator": "Wall Clock, first three runs per task. The authors dated these configurations 2026-11-13.",
       "key": "web-tasks",
       "title": "Realtime-Bench · Successful runs on 30 web tasks",
@@ -1367100,7 +1369176,7 @@
     },
     {
       "source": "https://realtimeagents.org/#/leaderboard",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "locator": "Wall Clock, first three runs per task. The authors dated these configurations 2026-11-13.",
       "key": "game",
       "title": "Realtime-Bench · Success and latency on 20 games",
@@ -1367468,7 +1369544,7 @@
     },
     {
       "source": "https://realtimeagents.org/#/leaderboard",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "locator": "Wall Clock, first three runs per task. The authors dated these configurations 2026-11-13.",
       "key": "game-tasks",
       "title": "Realtime-Bench · Successful runs on 20 games",
@@ -1368213,7 +1370289,7 @@
     },
     {
       "source": "https://realtimeagents.org/#/leaderboard",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "key": "single-run",
       "title": "Realtime-Bench · One attempt per task",
       "locator": "Single-run results, updated 2026-12-16.",
@@ -1368311,7 +1370387,7 @@
     },
     {
       "source": "https://realtimeagents.org/leaderboard/?version=1.0",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "key": "single-run-tasks",
       "title": "Realtime-Bench · Skydive task outcomes",
       "locator": "Single-run results, updated 2026-12-16.",
@@ -1384288,6 +1386364,131 @@
             0.164,
             0.067,
             0.289
+          ]
+        }
+      ]
+    }
+  ],
+  "relbench": [
+    {
+      "key": "classification-removed-393",
+      "title": "Historical result for Kapso, removed on December 24, 2026",
+      "source": "https://raw.githubusercontent.com/stanford-star/relbench/8bd619d61dff6f70d34682d9716481a74fa599b0/leaderboard/leaderboard.json",
+      "retrieved": "2026-12-25",
+      "locator": "Submission #393, binary classification, mean and 12 test results",
+      "condition": "The Leeroo Team submitted this run on August 26, 2026, without in-context learning. The RelBench maintainers later removed it from the leaderboard.",
+      "note": "The original submission by alirezamshi is archived at https://github.com/stanford-star/relbench/issues/393. The audit appears in the change history.",
+      "columns": [
+        {
+          "name": "Mean test AUROC",
+          "definition": "The mean test AUROC across all 12 classification tasks, as reported by RelBench.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "rel-amazon: user-churn",
+          "definition": "Test AUROC for rel-amazon: user-churn.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "rel-amazon: item-churn",
+          "definition": "Test AUROC for rel-amazon: item-churn.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "rel-avito: user-visits",
+          "definition": "Test AUROC for rel-avito: user-visits.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "rel-avito: user-clicks",
+          "definition": "Test AUROC for rel-avito: user-clicks.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "rel-event: user-repeat",
+          "definition": "Test AUROC for rel-event: user-repeat.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "rel-event: user-ignore",
+          "definition": "Test AUROC for rel-event: user-ignore.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "rel-f1: driver-dnf",
+          "definition": "Test AUROC for rel-f1: driver-dnf.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "rel-f1: driver-top3",
+          "definition": "Test AUROC for rel-f1: driver-top3.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "rel-hm: user-churn",
+          "definition": "Test AUROC for rel-hm: user-churn.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "rel-stack: user-engagement",
+          "definition": "Test AUROC for rel-stack: user-engagement.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "rel-stack: user-badge",
+          "definition": "Test AUROC for rel-stack: user-badge.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "rel-trial: study-outcome",
+          "definition": "Test AUROC for rel-trial: study-outcome.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Kapso (Leeroo Team)",
+          "setting": "Without in-context learning",
+          "values": [
+            81.19,
+            71.551,
+            83.129,
+            67.779,
+            70.21,
+            81.156,
+            88.895,
+            83.273,
+            93.566,
+            71.623,
+            91.512,
+            89.49,
+            82.084
           ]
         }
       ]
@@ -1402850,7 +1405051,7 @@
       "key": "reference-runs",
       "title": "Training conditions for GR-SAC and GPS-VLA",
       "source": "https://robomme.github.io/leaderboard.html",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "locator": "RoboMME, Interaction for GR-SAC and Extra Data for GPS-VLA (2.2×)",
       "condition": "The organizers rank GR-SAC under Interaction. They round its lower bound of 201 training attempts to ≥200. GPS-VLA (2.2×) remains outside the ranking. It used 1,600 official demonstrations, 1,737 solver demonstrations and 251 retained corrections. Test failures guided data collection.",
       "note": "The 251 corrections count retained examples. The authors did not report the total number of attempts.",
@@ -1403081,7 +1405282,7 @@
       "key": "baselines",
       "title": "Human and oracle baselines",
       "source": "https://robomme.github.io/leaderboard.html",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "locator": "RoboMME, Human and the two oracle subgoal controls",
       "condition": "The organizers report these controls separately from the competing methods.",
       "columns": [
@@ -1403338,7 +1405539,7 @@
       "key": "author-tasks",
       "title": "Results reported by the method authors",
       "source": "https://robomme.github.io/leaderboard.html",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "locator": "RoboMME, author_result task values in the published results",
       "condition": "The method authors reported these task success rates. The main comparison uses the organizers’ evaluations.",
       "columns": [
@@ -1403525,7 +1405726,7 @@
       "key": "ood-split",
       "title": "Generalization beyond the training range",
       "source": "https://robomme.github.io/leaderboard.html",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "locator": "RoboMME, OOD Split, attempts and successes by task",
       "condition": "Policies face larger counts, longer sequences and new layouts without adapting to these tasks. The organizers pool attempts across seeds and average the 16 task rates.",
       "columns": [
@@ -1410964,7 +1413165,7 @@
       "title": "MuJoCo 4.0.0 · public items · track scores and resource use",
       "source": "https://robosimready.github.io/data/summary.json",
       "locator": "rows · mujoco-public · tracks and cost",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "The authors use one independent 45-minute session per item. The 224 public items include deformable objects.",
       "columns": [
         {
@@ -1411114,7 +1413315,7 @@
       "title": "MuJoCo 4.0.0 · public items · Scenes",
       "source": "https://robosimready.github.io/data/summary.json",
       "locator": "detail · mujoco-public · scenes.metrics",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "The authors use one independent 45-minute session per item. 86 items. The scene checks include room tasks on both robots.",
       "note": "A blank means the authors report no value. A zero is an observed result.",
       "columns": [
@@ -1411382,7 +1413583,7 @@
       "title": "MuJoCo 4.0.0 · public items · Objects",
       "source": "https://robosimready.github.io/data/summary.json",
       "locator": "detail · mujoco-public · objects.metrics",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "The authors use one independent 45-minute session per item. 50 items. The gripper fits 21 public and 31 private rigid objects. Only 20 of 55 private objects have validated reference shapes.",
       "note": "A blank means the authors report no value. A zero is an observed result.",
       "columns": [
@@ -1411611,7 +1413812,7 @@
       "title": "MuJoCo 4.0.0 · public items · Demonstrations",
       "source": "https://robosimready.github.io/data/summary.json",
       "locator": "detail · mujoco-public · demos.metrics",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "The authors use one independent 45-minute session per item. 88 items. The replay must pass the contact, free-space and final placement checks. Only public DROID episodes provide wrist depth.",
       "note": "A blank means the authors report no value. A zero is an observed result.",
       "columns": [
@@ -1411853,7 +1414054,7 @@
       "title": "MuJoCo 4.0.0 · private items · track scores and resource use",
       "source": "https://robosimready.github.io/data/summary.json",
       "locator": "rows · mujoco-private · tracks and cost",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "The authors use one independent 45-minute session per item. The 101 private items exclude the material category. Only 20 of 55 private objects have validated shapes.",
       "columns": [
         {
@@ -1412004,7 +1414205,7 @@
       "title": "MuJoCo 4.0.0 · private items · Scenes",
       "source": "https://robosimready.github.io/data/summary.json",
       "locator": "detail · mujoco-private · scenes.metrics",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "The authors use one independent 45-minute session per item. 14 items. The scene checks include room tasks on both robots.",
       "note": "A blank means the authors report no value. A zero is an observed result.",
       "columns": [
@@ -1412272,7 +1414473,7 @@
       "title": "MuJoCo 4.0.0 · private items · Objects",
       "source": "https://robosimready.github.io/data/summary.json",
       "locator": "detail · mujoco-private · objects.metrics",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "The authors use one independent 45-minute session per item. 55 items. The gripper fits 21 public and 31 private rigid objects. Only 20 of 55 private objects have validated reference shapes.",
       "note": "A blank means the authors report no value. A zero is an observed result.",
       "columns": [
@@ -1412501,7 +1414702,7 @@
       "title": "MuJoCo 4.0.0 · private items · Demonstrations",
       "source": "https://robosimready.github.io/data/summary.json",
       "locator": "detail · mujoco-private · demos.metrics",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "The authors use one independent 45-minute session per item. 32 items. The replay must pass the contact, free-space and final placement checks. Only public DROID episodes provide wrist depth.",
       "note": "A blank means the authors report no value. A zero is an observed result.",
       "columns": [
@@ -1412743,7 +1414944,7 @@
       "title": "Isaac Sim 6.2 · public items · track scores and resource use",
       "source": "https://robosimready.github.io/data/summary.json",
       "locator": "rows · isaac-public · tracks and cost",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "The authors use one independent 45-minute session per item. The 224 public items include deformable objects.",
       "columns": [
         {
@@ -1412893,7 +1415094,7 @@
       "title": "Isaac Sim 6.2 · public items · Scenes",
       "source": "https://robosimready.github.io/data/summary.json",
       "locator": "detail · isaac-public · scenes.metrics",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "The authors use one independent 45-minute session per item. 86 items. The scene checks include room tasks on both robots.",
       "note": "A blank means the authors report no value. A zero is an observed result.",
       "columns": [
@@ -1413161,7 +1415362,7 @@
       "title": "Isaac Sim 6.2 · public items · Objects",
       "source": "https://robosimready.github.io/data/summary.json",
       "locator": "detail · isaac-public · objects.metrics",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "The authors use one independent 45-minute session per item. 50 items. The gripper fits 21 public and 31 private rigid objects. Only 20 of 55 private objects have validated reference shapes.",
       "note": "A blank means the authors report no value. A zero is an observed result.",
       "columns": [
@@ -1413390,7 +1415591,7 @@
       "title": "Isaac Sim 6.2 · public items · Demonstrations",
       "source": "https://robosimready.github.io/data/summary.json",
       "locator": "detail · isaac-public · demos.metrics",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "The authors use one independent 45-minute session per item. 88 items. The replay must pass the contact, free-space and final placement checks. Only public DROID episodes provide wrist depth.",
       "note": "A blank means the authors report no value. A zero is an observed result.",
       "columns": [
@@ -1413632,7 +1415833,7 @@
       "title": "Isaac Sim 6.2 · private items · track scores and resource use",
       "source": "https://robosimready.github.io/data/summary.json",
       "locator": "rows · isaac-private · tracks and cost",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "The authors use one independent 45-minute session per item. The 101 private items exclude the material category. Only 20 of 55 private objects have validated shapes.",
       "columns": [
         {
@@ -1413783,7 +1415984,7 @@
       "title": "Isaac Sim 6.2 · private items · Scenes",
       "source": "https://robosimready.github.io/data/summary.json",
       "locator": "detail · isaac-private · scenes.metrics",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "The authors use one independent 45-minute session per item. 14 items. The scene checks include room tasks on both robots.",
       "note": "A blank means the authors report no value. A zero is an observed result.",
       "columns": [
@@ -1414051,7 +1416252,7 @@
       "title": "Isaac Sim 6.2 · private items · Objects",
       "source": "https://robosimready.github.io/data/summary.json",
       "locator": "detail · isaac-private · objects.metrics",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "The authors use one independent 45-minute session per item. 55 items. The gripper fits 21 public and 31 private rigid objects. Only 20 of 55 private objects have validated reference shapes.",
       "note": "A blank means the authors report no value. A zero is an observed result.",
       "columns": [
@@ -1414280,7 +1416481,7 @@
       "title": "Isaac Sim 6.2 · private items · Demonstrations",
       "source": "https://robosimready.github.io/data/summary.json",
       "locator": "detail · isaac-private · demos.metrics",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "The authors use one independent 45-minute session per item. 32 items. The replay must pass the contact, free-space and final placement checks. Only public DROID episodes provide wrist depth.",
       "note": "A blank means the authors report no value. A zero is an observed result.",
       "columns": [
@@ -1414522,7 +1416723,7 @@
       "title": "Session costs by track · all items",
       "source": "https://robosimready.github.io/data/summary.json",
       "locator": "perTrackCost · all",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "The authors report mean resource use across public and private items for each 45-minute session type.",
       "columns": [
         {
@@ -1414988,7 +1417189,7 @@
       "title": "Session costs by track · private items",
       "source": "https://robosimready.github.io/data/summary.json",
       "locator": "perTrackCost · private",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "GPT-6 Astra ran only on private items. The authors report its mean resource use for each 45-minute session type.",
       "columns": [
         {
@@ -1415100,7 +1417301,7 @@
       "title": "Room task pass rate by time budget",
       "source": "https://robosimready.github.io/data/summary.json",
       "locator": "budgetMetrics · scene_tasks",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Each budget uses one independent session per eligible item. The sample covers 86 public ARKit rooms.",
       "columns": [
         {
@@ -1415263,7 +1417464,7 @@
       "title": "Rigid grasp success by time budget",
       "source": "https://robosimready.github.io/data/summary.json",
       "locator": "budgetMetrics · rigid_grasp",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Each budget uses one independent session per eligible item. The sample covers 52 eligible objects from 85 rigid objects before filtering, including 21 public and 31 private eligible objects.",
       "columns": [
         {
@@ -1415426,7 +1417627,7 @@
       "title": "Softness pass rate by time budget",
       "source": "https://robosimready.github.io/data/summary.json",
       "locator": "budgetMetrics · deformable_soft",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Each budget uses one independent session per eligible item. The sample covers 20 public deformable objects.",
       "columns": [
         {
@@ -1415589,7 +1417790,7 @@
       "title": "Replay pass rate by time budget",
       "source": "https://robosimready.github.io/data/summary.json",
       "locator": "budgetMetrics · droid_pass",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Each budget uses one independent session per eligible item. The sample covers 88 public DROID episodes.",
       "columns": [
         {
@@ -1415752,7 +1417953,7 @@
       "title": "Room task outcomes by robot",
       "source": "https://robosimready.github.io/data/summary.json",
       "locator": "roomTasks",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Counts pool agents and budgets across loadable public rooms, including rooms that fail readiness checks.",
       "columns": [
         {
@@ -1415986,7 +1418187,7 @@
       "title": "Scenes · public agent profiles",
       "source": "https://robosimready.github.io/data/figures.json",
       "locator": "radar.scenes",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Each axis uses the published mean across both engines on public items at 45 minutes. A load failure scores zero.",
       "columns": [
         {
@@ -1416123,7 +1418324,7 @@
       "title": "Scenes · outcomes by stage",
       "source": "https://robosimready.github.io/data/figures.json",
       "locator": "sankey.scenes.flows",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "The authors pool 3096 public sessions across all agents, budgets and engines. Rooms receive task credit only after passing readiness. Most means at least half the tasks.",
       "columns": [
         {
@@ -1416178,7 +1418379,7 @@
       "title": "Objects · public agent profiles",
       "source": "https://robosimready.github.io/data/figures.json",
       "locator": "radar.objects",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Each axis uses the published mean across both engines on public items at 45 minutes. A load failure scores zero.",
       "columns": [
         {
@@ -1416302,7 +1418503,7 @@
       "title": "Objects · outcomes by stage",
       "source": "https://robosimready.github.io/data/figures.json",
       "locator": "sankey.objects.flows",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "The authors pool 756 public sessions across all agents, budgets and engines. The authors include only the 21 public YCB objects that fit the gripper.",
       "columns": [
         {
@@ -1416387,7 +1418588,7 @@
       "title": "Demonstrations · public agent profiles",
       "source": "https://robosimready.github.io/data/figures.json",
       "locator": "radar.demos",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Each axis uses the published mean across both engines on public items at 45 minutes. A load failure scores zero.",
       "columns": [
         {
@@ -1416511,7 +1418712,7 @@
       "title": "Demonstrations · outcomes by stage",
       "source": "https://robosimready.github.io/data/figures.json",
       "locator": "sankey.demos.flows",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "The authors pool 3168 public sessions across all agents, budgets and engines. The paths connect the contact check to the final placement. A full pass also requires free space.",
       "columns": [
         {
@@ -1416566,7 +1418767,7 @@
       "title": "Logged tool calls and stopping times",
       "source": "https://robosimready.github.io/data/figures.json",
       "locator": "trajectories · calls and stop",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "The authors sample 60 public sessions per agent and track, or 180 sessions per agent.",
       "note": "The site reports a median of 0.259 for Claude Opus 5.5. Section 6.2 of the paper gives 29%. Codex CLI omits image views.",
       "columns": [
@@ -1416678,7 +1418879,7 @@
       "title": "Claude Opus 5.5 · logged calls by activity",
       "source": "https://robosimready.github.io/data/figures.json",
       "locator": "trajectories.claude-opus-5-5.grid and acts",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "The authors sample 60 public sessions per agent and track, or 180 sessions per agent. Each row covers 5% of the time budget.",
       "columns": [
         {
@@ -1417039,7 +1419240,7 @@
       "title": "DeepSeek V4.1 Flash · logged calls by activity",
       "source": "https://robosimready.github.io/data/figures.json",
       "locator": "trajectories.deepseek-v4.1-flash.grid and acts",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "The authors sample 60 public sessions per agent and track, or 180 sessions per agent. Each row covers 5% of the time budget.",
       "columns": [
         {
@@ -1417400,7 +1419601,7 @@
       "title": "GLM 5.3 Flash · logged calls by activity",
       "source": "https://robosimready.github.io/data/figures.json",
       "locator": "trajectories.glm-5.3-flash.grid and acts",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "The authors sample 60 public sessions per agent and track, or 180 sessions per agent. Each row covers 5% of the time budget.",
       "columns": [
         {
@@ -1417761,7 +1419962,7 @@
       "title": "GPT-6.1 Sol · logged calls by activity",
       "source": "https://robosimready.github.io/data/figures.json",
       "locator": "trajectories.gpt-6.1-sol.grid and acts",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "The authors sample 60 public sessions per agent and track, or 180 sessions per agent. Each row covers 5% of the time budget.",
       "note": "Codex CLI logs no image views. The zero counts do not establish whether this agent viewed images.",
       "columns": [
@@ -1418123,7 +1420324,7 @@
       "title": "Hunyuan 4 · logged calls by activity",
       "source": "https://robosimready.github.io/data/figures.json",
       "locator": "trajectories.hunyuan-4.grid and acts",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "The authors sample 60 public sessions per agent and track, or 180 sessions per agent. Each row covers 5% of the time budget.",
       "columns": [
         {
@@ -1418464,7 +1420665,7 @@
       "title": "Kimi K3.1 Pro · logged calls by activity",
       "source": "https://robosimready.github.io/data/figures.json",
       "locator": "trajectories.kimi-k3.1-pro.grid and acts",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "The authors sample 60 public sessions per agent and track, or 180 sessions per agent. Each row covers 5% of the time budget.",
       "columns": [
         {
@@ -1510988,7 +1513189,7 @@
       "title": "SCI-AGENT-EXAM · Scores and resource use by scientific field",
       "source": "https://raw.githubusercontent.com/SKYLENAGE-AI/Sci-Agent-Exam/HEAD/leaderboard/data/leaderboard.json",
       "locator": "leaderboard.json, scores by model and scientific field. The category list gives the task counts.",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "The authors ran Claude Code at high effort. Both tables group the same 120 tasks. Each row covers one scientific field.",
       "note": "The leaderboard shows the published Combined scores. The authors round the component scores separately.",
       "columns": [
@@ -1512590,7 +1514791,7 @@
       "title": "SCI-AGENT-EXAM · Scores and resource use by task type",
       "source": "https://raw.githubusercontent.com/SKYLENAGE-AI/Sci-Agent-Exam/HEAD/leaderboard/data/leaderboard.json",
       "locator": "leaderboard.json, scores by model and task type. The category list gives the task counts.",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "The authors ran Claude Code at high effort. Both tables group the same 120 tasks. Each row covers one task type.",
       "note": "The leaderboard shows the published Combined scores. The authors round the component scores separately.",
       "columns": [
@@ -1746460,7 +1748661,7 @@
     {
       "key": "full-l1",
       "title": "Full · 1 min",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "source": "https://meituan-longcat.github.io/WBench/long/?tier=L1#leaderboard",
       "displayDecimals": 2,
       "locator": "Leaderboard, Full export, 1 min sheet.",
@@ -1746864,7 +1749065,7 @@
     {
       "key": "full-l2",
       "title": "Full · 3 min",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "source": "https://meituan-longcat.github.io/WBench/long/?tier=L2#leaderboard",
       "displayDecimals": 2,
       "locator": "Leaderboard, Full export, 3 min sheet.",
@@ -1747267,7 +1749468,7 @@
     {
       "key": "full-l3",
       "title": "Full · 5 min",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "source": "https://meituan-longcat.github.io/WBench/long/?tier=L3#leaderboard",
       "displayDecimals": 2,
       "locator": "Leaderboard, Full export, 5 min sheet.",
@@ -1747670,7 +1749871,7 @@
     {
       "key": "full-l4",
       "title": "Full · 10 min",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "source": "https://meituan-longcat.github.io/WBench/long/?tier=L4#leaderboard",
       "displayDecimals": 2,
       "locator": "Leaderboard, Full export, 10 min sheet.",
@@ -1748073,7 +1750274,7 @@
     {
       "key": "full-l5",
       "title": "Full · 20 min",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "source": "https://meituan-longcat.github.io/WBench/long/?tier=L5#leaderboard",
       "displayDecimals": 2,
       "locator": "Leaderboard, Full export, 20 min sheet.",
@@ -1748476,7 +1750677,7 @@
     {
       "key": "full-l6",
       "title": "Full · 40 min",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "source": "https://meituan-longcat.github.io/WBench/long/?tier=L6#leaderboard",
       "displayDecimals": 2,
       "locator": "Leaderboard, Full export, 40 min sheet.",
@@ -1748879,7 +1751080,7 @@
     {
       "key": "full-h",
       "title": "Full · 60 min",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "source": "https://meituan-longcat.github.io/WBench/long/?tier=H#leaderboard",
       "displayDecimals": 2,
       "locator": "Leaderboard, Full export, 60 min sheet.",
@@ -1749282,7 +1751483,7 @@
     {
       "key": "dev-all",
       "title": "Dev · Overall",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "source": "https://meituan-longcat.github.io/WBench/long/?split=dev#leaderboard",
       "displayDecimals": 2,
       "locator": "Leaderboard, Dev export, Overall sheet.",
@@ -1749758,7 +1751959,7 @@
     {
       "key": "dev-l1",
       "title": "Dev · 1 min",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "source": "https://meituan-longcat.github.io/WBench/long/?split=dev&tier=L1#leaderboard",
       "displayDecimals": 2,
       "locator": "Leaderboard, Dev export, 1 min sheet.",
@@ -1750162,7 +1752363,7 @@
     {
       "key": "dev-l2",
       "title": "Dev · 3 min",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "source": "https://meituan-longcat.github.io/WBench/long/?split=dev&tier=L2#leaderboard",
       "displayDecimals": 2,
       "locator": "Leaderboard, Dev export, 3 min sheet.",
@@ -1750565,7 +1752766,7 @@
     {
       "key": "dev-l3",
       "title": "Dev · 5 min",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "source": "https://meituan-longcat.github.io/WBench/long/?split=dev&tier=L3#leaderboard",
       "displayDecimals": 2,
       "locator": "Leaderboard, Dev export, 5 min sheet.",
@@ -1750968,7 +1753169,7 @@
     {
       "key": "dev-l4",
       "title": "Dev · 10 min",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "source": "https://meituan-longcat.github.io/WBench/long/?split=dev&tier=L4#leaderboard",
       "displayDecimals": 2,
       "locator": "Leaderboard, Dev export, 10 min sheet.",
@@ -1751371,7 +1753572,7 @@
     {
       "key": "dev-l5",
       "title": "Dev · 20 min",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "source": "https://meituan-longcat.github.io/WBench/long/?split=dev&tier=L5#leaderboard",
       "displayDecimals": 2,
       "locator": "Leaderboard, Dev export, 20 min sheet.",
@@ -1751774,7 +1753975,7 @@
     {
       "key": "dev-l6",
       "title": "Dev · 40 min",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "source": "https://meituan-longcat.github.io/WBench/long/?split=dev&tier=L6#leaderboard",
       "displayDecimals": 2,
       "locator": "Leaderboard, Dev export, 40 min sheet.",
@@ -1752177,7 +1754378,7 @@
     {
       "key": "dev-h",
       "title": "Dev · 60 min",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "source": "https://meituan-longcat.github.io/WBench/long/?split=dev&tier=H#leaderboard",
       "displayDecimals": 2,
       "locator": "Leaderboard, Dev export, 60 min sheet.",
@@ -1752581,7 +1754782,7 @@
       "key": "static-reference",
       "title": "Static baseline",
       "source": "https://meituan-longcat.github.io/WBench/long/#leaderboard",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "displayDecimals": 2,
       "locator": "Leaderboard, Reference rows in both exports.",
       "condition": "The authors hold the image still as a control. The reference does not enter the model ranking.",
@@ -1759851,7 +1762052,7 @@
     {
       "key": "paper-gpt5",
       "source": "https://huggingface.co/datasets/EnergyAI-MBZUAI/WellLogBench#leaderboard",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "title": "Paper results on all 1,075 questions · GPT-5",
       "locator": "Leaderboard, public split, private split and full benchmark, GPT-5 judge (paper)",
       "condition": "GPT-5 scored answers against revised_4 references. The judges use different reference answers.",
@@ -1760007,7 +1762208,7 @@
     {
       "key": "answered-qwen4",
       "source": "https://huggingface.co/datasets/EnergyAI-MBZUAI/WellLogBench#leaderboard",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "title": "Qwen3.8-27B on 1,053 answered questions · Qwen4-35B-A3B",
       "locator": "Leaderboard, public split, private split and full benchmark, Qwen4 judge",
       "condition": "Qwen4-35B-A3B scored answers against revised_5 references. The judges use different reference answers.",
@@ -1760051,7 +1762252,7 @@
     {
       "key": "answered-gpt5",
       "source": "https://huggingface.co/datasets/EnergyAI-MBZUAI/WellLogBench#leaderboard",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "title": "Qwen3.8-27B on 1,053 answered questions · GPT-5",
       "locator": "Leaderboard, public split, private split and full benchmark, GPT-5 judge (paper)",
       "condition": "GPT-5 scored answers against revised_4 references. The judges use different reference answers.",
@@ -1799643,7 +1801844,7 @@
       "locator": "Internal Simulation Evaluation, X2Real tabletop chart",
       "condition": "X Square Robot fine-tuned every policy except GPT-6-Astra for one epoch on simulation data.",
       "note": "The chart prints two decimals. The underlying data retain the full precision of both components and the total.",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "columns": [
         {
           "name": "Total",
@@ -1799744,7 +1801945,7 @@
       "source": "https://x2robot.com/blogs/wall-oss-1-en/#simulation-mobile-results",
       "locator": "Internal Simulation Evaluation, mobile manipulation figure and preceding paragraph",
       "condition": "Three mobile manipulation tasks under out-of-distribution conditions. The tabletop ranking excludes these scores.",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "columns": [
         {
           "name": "Mean OOD score",
@@ -2015070,7 +2017271,7 @@
       "key": "season-ii-agent",
       "title": "Season II agents",
       "source": "https://robocoliseum.ai/robocoliseum/leaderboard?season=season2&model_type=agent",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "locator": "Season II, Agent, Overall, ranked entries in score order.",
       "condition": "The organizers score 50 tasks on a fixed test set. They rank agents and policies separately.",
       "note": "HexaShell used GPT-6.2 Astra with practice rounds. The organizers also list a separate GPT-6.2 Astra baseline. The organizers list GPT-Ada at 58.4 points without a rank, track scores or a practice condition.",
@@ -2015302,7 +2017503,7 @@
       "key": "season-ii-policy",
       "title": "Season II robot policies",
       "source": "https://robocoliseum.ai/robocoliseum/leaderboard?season=season2&model_type=policy",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "locator": "Season II, Policy, Overall, ranked entries in score order.",
       "condition": "The organizers score 50 tasks on a fixed test set. They rank agents and policies separately.",
       "note": "Each score uses the organizer’s 100-point scale. The hidden test for overfitting does not contribute to the overall score.",
@@ -2016364,7 +2018565,7 @@
       "key": "embodied-workflows",
       "title": "Complete workflows in embodied mode",
       "source": "https://robots-last-exam.com/leaderboard/embodied.json",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "locator": "Leaderboard, Embodied mode column. The source maps workflowRateByModel by model ID.",
       "condition": "Each model attempts 16 complete workflows in embodied mode. The main ranking uses agent mode.",
       "note": "Across 9 models, the best result was 0 out of 16 workflows.",
@@ -2113975,7 +2116176,7 @@
       "title": "May–June 2026 · All languages",
       "source": "https://swe-rebench.com/leaderboard",
       "locator": "Leaderboard data, rangeStats.all, window 1778803200000:1782864000000.",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "The tools setting covers 111 issues from May–June 2026. Values come from the underlying table data.",
       "note": "The previous table used Pass@5. Its 111 issues differ from the December release.",
       "columns": [
@@ -2114251,7 +2116452,7 @@
       "title": "May–June 2026 · Go",
       "source": "https://swe-rebench.com/leaderboard",
       "locator": "Leaderboard data, rangeStats.go, window 1778803200000:1782864000000.",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "The tools setting covers 21 issues from May–June 2026. Values come from the underlying table data.",
       "note": "The previous table used Pass@5. Its 111 issues differ from the December release.",
       "columns": [
@@ -2114527,7 +2116728,7 @@
       "title": "May–June 2026 · Java",
       "source": "https://swe-rebench.com/leaderboard",
       "locator": "Leaderboard data, rangeStats.java, window 1778803200000:1782864000000.",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "The tools setting covers 21 issues from May–June 2026. Values come from the underlying table data.",
       "note": "The previous table used Pass@5. Its 111 issues differ from the December release.",
       "columns": [
@@ -2114803,7 +2117004,7 @@
       "title": "May–June 2026 · Python",
       "source": "https://swe-rebench.com/leaderboard",
       "locator": "Leaderboard data, rangeStats.python, window 1778803200000:1782864000000.",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "The tools setting covers 20 issues from May–June 2026. Values come from the underlying table data.",
       "note": "The previous table used Pass@5. Its 111 issues differ from the December release.",
       "columns": [
@@ -2115079,7 +2117280,7 @@
       "title": "May–June 2026 · Rust",
       "source": "https://swe-rebench.com/leaderboard",
       "locator": "Leaderboard data, rangeStats.rust, window 1778803200000:1782864000000.",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "The tools setting covers 25 issues from May–June 2026. Values come from the underlying table data.",
       "note": "The previous table used Pass@5. Its 111 issues differ from the December release.",
       "columns": [
@@ -2115355,7 +2117556,7 @@
       "title": "May–June 2026 · TypeScript",
       "source": "https://swe-rebench.com/leaderboard",
       "locator": "Leaderboard data, rangeStats.typescript, window 1778803200000:1782864000000.",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "The tools setting covers 24 issues from May–June 2026. Values come from the underlying table data.",
       "note": "The previous table used Pass@5. Its 111 issues differ from the December release.",
       "columns": [
@@ -2115633,7 +2117834,7 @@
       "title": "July–October 2026 · All languages",
       "source": "https://swe-rebench.com/leaderboard",
       "locator": "Leaderboard data, rangeStats.all, window 1782864000000:1793491200000.",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "The tools setting covers 100 issues from July–October 2026. Values come from the underlying table data.",
       "note": "Each model ran three times. The December notes say Pass@3. The table header says Pass@5. The source calls the field passN.",
       "columns": [
@@ -2115818,7 +2118019,7 @@
       "title": "July–October 2026 · Go",
       "source": "https://swe-rebench.com/leaderboard",
       "locator": "Leaderboard data, rangeStats.go, window 1782864000000:1793491200000.",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "The tools setting covers 17 issues from July–October 2026. Values come from the underlying table data.",
       "note": "Each model ran three times. The December notes say Pass@3. The table header says Pass@5. The source calls the field passN.",
       "columns": [
@@ -2116003,7 +2118204,7 @@
       "title": "July–October 2026 · Java",
       "source": "https://swe-rebench.com/leaderboard",
       "locator": "Leaderboard data, rangeStats.java, window 1782864000000:1793491200000.",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "The tools setting covers 13 issues from July–October 2026. Values come from the underlying table data.",
       "note": "Each model ran three times. The December notes say Pass@3. The table header says Pass@5. The source calls the field passN.",
       "columns": [
@@ -2116188,7 +2118389,7 @@
       "title": "July–October 2026 · Python",
       "source": "https://swe-rebench.com/leaderboard",
       "locator": "Leaderboard data, rangeStats.python, window 1782864000000:1793491200000.",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "The tools setting covers 16 issues from July–October 2026. Values come from the underlying table data.",
       "note": "Each model ran three times. The December notes say Pass@3. The table header says Pass@5. The source calls the field passN.",
       "columns": [
@@ -2116373,7 +2118574,7 @@
       "title": "July–October 2026 · Rust",
       "source": "https://swe-rebench.com/leaderboard",
       "locator": "Leaderboard data, rangeStats.rust, window 1782864000000:1793491200000.",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "The tools setting covers 28 issues from July–October 2026. Values come from the underlying table data.",
       "note": "Each model ran three times. The December notes say Pass@3. The table header says Pass@5. The source calls the field passN.",
       "columns": [
@@ -2116558,7 +2118759,7 @@
       "title": "July–October 2026 · TypeScript",
       "source": "https://swe-rebench.com/leaderboard",
       "locator": "Leaderboard data, rangeStats.typescript, window 1782864000000:1793491200000.",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "The tools setting covers 26 issues from July–October 2026. Values come from the underlying table data.",
       "note": "Each model ran three times. The December notes say Pass@3. The table header says Pass@5. The source calls the field passN.",
       "columns": [
@@ -2183546,7 +2185747,7 @@
       "key": "presentations",
       "title": "Presentation quality by dimension",
       "source": "https://workbuddybench.com/deskeval-slides/assets/site-app.js?v=wb-20261219b",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "locator": "DeskEval-Slides MODELS array, L0, valid deck counts and L1 through L3.",
       "condition": "Each configuration attempts all 192 tasks. The overall score weights structure at 35%, content at 30% and visual quality at 35%. Invalid decks score zero.",
       "note": "The ranking reports Overall and mean cost per task. This table lists render validity and the three quality dimensions.",
@@ -2183815,7 +2186016,7 @@
       "title": "Answer quality and token use",
       "source": "https://github.com/weaviate/IRPAPERS#question-answering-leaderboard-",
       "locator": "README, Question Answering Leaderboard",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "The authors compare GPT-4.1 answers with reference answers. Three judge votes decide each match. The oracle receives the source page.",
       "note": "The alignment score is the fraction of answers that match. The authors report average token counts per question.",
       "columns": [
@@ -2190343,7 +2192544,7 @@
       "title": "Answer format · boolean",
       "source": "https://huggingface.co/spaces/cribl-ai/TDB-V2/raw/main/data/runs.json",
       "locator": "Cribl TDB V2 runs.json, slices.questionType.boolean",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Cribl scores this subset separately. The answer format breakdown covers 6,005 of 6,005 questions. Rows use the published deployment and run ID.",
       "columns": [
         {
@@ -2191047,7 +2193248,7 @@
       "title": "Answer format · choice",
       "source": "https://huggingface.co/spaces/cribl-ai/TDB-V2/raw/main/data/runs.json",
       "locator": "Cribl TDB V2 runs.json, slices.questionType.choice",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Cribl scores this subset separately. The answer format breakdown covers 6,005 of 6,005 questions. Rows use the published deployment and run ID.",
       "columns": [
         {
@@ -2191751,7 +2193952,7 @@
       "title": "Answer format · score",
       "source": "https://huggingface.co/spaces/cribl-ai/TDB-V2/raw/main/data/runs.json",
       "locator": "Cribl TDB V2 runs.json, slices.questionType.score",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Cribl scores this subset separately. The answer format breakdown covers 6,005 of 6,005 questions. Rows use the published deployment and run ID.",
       "columns": [
         {
@@ -2192455,7 +2194656,7 @@
       "title": "Task family · AI Agents",
       "source": "https://huggingface.co/spaces/cribl-ai/TDB-V2/raw/main/data/runs.json",
       "locator": "Cribl TDB V2 runs.json, slices.taskArea.AI Agents",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Cribl scores this subset separately. The task family breakdown covers 5,145 of 6,005 questions. Rows use the published deployment and run ID.",
       "columns": [
         {
@@ -2193159,7 +2195360,7 @@
       "title": "Task family · Alert Triage",
       "source": "https://huggingface.co/spaces/cribl-ai/TDB-V2/raw/main/data/runs.json",
       "locator": "Cribl TDB V2 runs.json, slices.taskArea.Alert Triage",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Cribl scores this subset separately. The task family breakdown covers 5,145 of 6,005 questions. Rows use the published deployment and run ID.",
       "columns": [
         {
@@ -2193863,7 +2196064,7 @@
       "title": "Task family · Detection",
       "source": "https://huggingface.co/spaces/cribl-ai/TDB-V2/raw/main/data/runs.json",
       "locator": "Cribl TDB V2 runs.json, slices.taskArea.Detection",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Cribl scores this subset separately. The task family breakdown covers 5,145 of 6,005 questions. Rows use the published deployment and run ID.",
       "columns": [
         {
@@ -2194567,7 +2196768,7 @@
       "title": "Task family · Enrichment",
       "source": "https://huggingface.co/spaces/cribl-ai/TDB-V2/raw/main/data/runs.json",
       "locator": "Cribl TDB V2 runs.json, slices.taskArea.Enrichment",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Cribl scores this subset separately. The task family breakdown covers 5,145 of 6,005 questions. Rows use the published deployment and run ID.",
       "columns": [
         {
@@ -2195271,7 +2197472,7 @@
       "title": "Task family · Normalising",
       "source": "https://huggingface.co/spaces/cribl-ai/TDB-V2/raw/main/data/runs.json",
       "locator": "Cribl TDB V2 runs.json, slices.taskArea.Normalising",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Cribl scores this subset separately. The task family breakdown covers 5,145 of 6,005 questions. Rows use the published deployment and run ID.",
       "columns": [
         {
@@ -2195975,7 +2198176,7 @@
       "title": "Task family · Observability",
       "source": "https://huggingface.co/spaces/cribl-ai/TDB-V2/raw/main/data/runs.json",
       "locator": "Cribl TDB V2 runs.json, slices.taskArea.Observability",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Cribl scores this subset separately. The task family breakdown covers 5,145 of 6,005 questions. Rows use the published deployment and run ID.",
       "columns": [
         {
@@ -2196679,7 +2198880,7 @@
       "title": "Task family · Onboarding",
       "source": "https://huggingface.co/spaces/cribl-ai/TDB-V2/raw/main/data/runs.json",
       "locator": "Cribl TDB V2 runs.json, slices.taskArea.Onboarding",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Cribl scores this subset separately. The task family breakdown covers 5,145 of 6,005 questions. Rows use the published deployment and run ID.",
       "columns": [
         {
@@ -2197383,7 +2199584,7 @@
       "title": "Task family · Pipeline Health",
       "source": "https://huggingface.co/spaces/cribl-ai/TDB-V2/raw/main/data/runs.json",
       "locator": "Cribl TDB V2 runs.json, slices.taskArea.Pipeline Health",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Cribl scores this subset separately. The task family breakdown covers 5,145 of 6,005 questions. Rows use the published deployment and run ID.",
       "columns": [
         {
@@ -2198087,7 +2200288,7 @@
       "title": "Task family · Routing",
       "source": "https://huggingface.co/spaces/cribl-ai/TDB-V2/raw/main/data/runs.json",
       "locator": "Cribl TDB V2 runs.json, slices.taskArea.Routing",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Cribl scores this subset separately. The task family breakdown covers 5,145 of 6,005 questions. Rows use the published deployment and run ID.",
       "columns": [
         {
@@ -2198791,7 +2200992,7 @@
       "title": "Task family · Sensitive data",
       "source": "https://huggingface.co/spaces/cribl-ai/TDB-V2/raw/main/data/runs.json",
       "locator": "Cribl TDB V2 runs.json, slices.taskArea.Sensitive data",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Cribl scores this subset separately. The task family breakdown covers 5,145 of 6,005 questions. Rows use the published deployment and run ID.",
       "columns": [
         {
@@ -2199495,7 +2201696,7 @@
       "title": "Task family · Vulnerability",
       "source": "https://huggingface.co/spaces/cribl-ai/TDB-V2/raw/main/data/runs.json",
       "locator": "Cribl TDB V2 runs.json, slices.taskArea.Vulnerability",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Cribl scores this subset separately. The task family breakdown covers 5,145 of 6,005 questions. Rows use the published deployment and run ID.",
       "columns": [
         {
@@ -2200199,7 +2202400,7 @@
       "title": "Number of choices · 2",
       "source": "https://huggingface.co/spaces/cribl-ai/TDB-V2/raw/main/data/runs.json",
       "locator": "Cribl TDB V2 runs.json, slices.options.2",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Cribl scores this subset separately. The number of choices breakdown covers 6,005 of 6,005 questions. Rows use the published deployment and run ID.",
       "columns": [
         {
@@ -2200903,7 +2203104,7 @@
       "title": "Number of choices · 3-4",
       "source": "https://huggingface.co/spaces/cribl-ai/TDB-V2/raw/main/data/runs.json",
       "locator": "Cribl TDB V2 runs.json, slices.options.3-4",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Cribl scores this subset separately. The number of choices breakdown covers 6,005 of 6,005 questions. Rows use the published deployment and run ID.",
       "columns": [
         {
@@ -2201607,7 +2203808,7 @@
       "title": "Number of choices · 5-6",
       "source": "https://huggingface.co/spaces/cribl-ai/TDB-V2/raw/main/data/runs.json",
       "locator": "Cribl TDB V2 runs.json, slices.options.5-6",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Cribl scores this subset separately. The number of choices breakdown covers 6,005 of 6,005 questions. Rows use the published deployment and run ID.",
       "columns": [
         {
@@ -2202311,7 +2204512,7 @@
       "title": "Number of choices · 7+",
       "source": "https://huggingface.co/spaces/cribl-ai/TDB-V2/raw/main/data/runs.json",
       "locator": "Cribl TDB V2 runs.json, slices.options.7+",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Cribl scores this subset separately. The number of choices breakdown covers 6,005 of 6,005 questions. Rows use the published deployment and run ID.",
       "columns": [
         {
@@ -2203015,7 +2205216,7 @@
       "title": "State length · 1200+",
       "source": "https://huggingface.co/spaces/cribl-ai/TDB-V2/raw/main/data/runs.json",
       "locator": "Cribl TDB V2 runs.json, slices.stateLength.1200+",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Cribl scores this subset separately. The state length breakdown covers 6,005 of 6,005 questions. Rows use the published deployment and run ID.",
       "columns": [
         {
@@ -2203719,7 +2205920,7 @@
       "title": "State length · 400-1200",
       "source": "https://huggingface.co/spaces/cribl-ai/TDB-V2/raw/main/data/runs.json",
       "locator": "Cribl TDB V2 runs.json, slices.stateLength.400-1200",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Cribl scores this subset separately. The state length breakdown covers 6,005 of 6,005 questions. Rows use the published deployment and run ID.",
       "columns": [
         {
@@ -2204423,7 +2206624,7 @@
       "title": "State length · <400",
       "source": "https://huggingface.co/spaces/cribl-ai/TDB-V2/raw/main/data/runs.json",
       "locator": "Cribl TDB V2 runs.json, slices.stateLength.<400",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Cribl scores this subset separately. The state length breakdown covers 6,005 of 6,005 questions. Rows use the published deployment and run ID.",
       "columns": [
         {
@@ -2205127,7 +2207328,7 @@
       "title": "Source · AWS CloudTrail",
       "source": "https://huggingface.co/spaces/cribl-ai/TDB-V2/raw/main/data/runs.json",
       "locator": "Cribl TDB V2 runs.json, slices.source.AWS CloudTrail",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Cribl scores this subset separately. The source breakdown covers 628 of 6,005 questions. Rows use the published deployment and run ID.",
       "columns": [
         {
@@ -2205831,7 +2208032,7 @@
       "title": "Source · CMDB",
       "source": "https://huggingface.co/spaces/cribl-ai/TDB-V2/raw/main/data/runs.json",
       "locator": "Cribl TDB V2 runs.json, slices.source.CMDB",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Cribl scores this subset separately. The source breakdown covers 628 of 6,005 questions. Rows use the published deployment and run ID.",
       "columns": [
         {
@@ -2206535,7 +2208736,7 @@
       "title": "Source · Cribl Stream",
       "source": "https://huggingface.co/spaces/cribl-ai/TDB-V2/raw/main/data/runs.json",
       "locator": "Cribl TDB V2 runs.json, slices.source.Cribl Stream",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Cribl scores this subset separately. The source breakdown covers 628 of 6,005 questions. Rows use the published deployment and run ID.",
       "columns": [
         {
@@ -2207239,7 +2209440,7 @@
       "title": "Source · CrowdStrike Falcon",
       "source": "https://huggingface.co/spaces/cribl-ai/TDB-V2/raw/main/data/runs.json",
       "locator": "Cribl TDB V2 runs.json, slices.source.CrowdStrike Falcon",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Cribl scores this subset separately. The source breakdown covers 628 of 6,005 questions. Rows use the published deployment and run ID.",
       "columns": [
         {
@@ -2207943,7 +2210144,7 @@
       "title": "Source · Darktrace",
       "source": "https://huggingface.co/spaces/cribl-ai/TDB-V2/raw/main/data/runs.json",
       "locator": "Cribl TDB V2 runs.json, slices.source.Darktrace",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Cribl scores this subset separately. The source breakdown covers 628 of 6,005 questions. Rows use the published deployment and run ID.",
       "columns": [
         {
@@ -2208647,7 +2210848,7 @@
       "title": "Source · Microsoft Defender for Endpoint",
       "source": "https://huggingface.co/spaces/cribl-ai/TDB-V2/raw/main/data/runs.json",
       "locator": "Cribl TDB V2 runs.json, slices.source.Microsoft Defender for Endpoint",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Cribl scores this subset separately. The source breakdown covers 628 of 6,005 questions. Rows use the published deployment and run ID.",
       "columns": [
         {
@@ -2209351,7 +2211552,7 @@
       "title": "Source · Okta System Log",
       "source": "https://huggingface.co/spaces/cribl-ai/TDB-V2/raw/main/data/runs.json",
       "locator": "Cribl TDB V2 runs.json, slices.source.Okta System Log",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Cribl scores this subset separately. The source breakdown covers 628 of 6,005 questions. Rows use the published deployment and run ID.",
       "columns": [
         {
@@ -2210055,7 +2212256,7 @@
       "title": "Confidence and accuracy by confidence range",
       "source": "https://huggingface.co/spaces/cribl-ai/TDB-V2/raw/main/data/runs.json",
       "locator": "Cribl TDB V2 runs.json, reliability",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Each model groups its 6,005 questions by confidence. The questions in a range can differ across models.",
       "note": "Cribl reports this breakdown for some runs. Each row names the deployment, run ID and confidence range.",
       "columns": [
@@ -2216594,7 +2218795,7 @@
       "key": "epoch-before-practice",
       "title": "EBR-bench before practice",
       "source": "https://epoch.ai/data/benchmarks.csv",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Epoch AI scored these runs before practice. The main results cover the separate EBR-bench task.",
       "locator": "Epoch AI benchmarks.csv, task “EBR-bench (before practice)”, successful runs only.",
       "note": "Epoch AI publishes the run data under CC BY 4.0. Dates show when each run started in UTC.",
@@ -2217512,7 +2219713,7 @@
       "key": "epoch-public-2025-02-28",
       "title": "FrontierMath public set · February 2025",
       "source": "https://epoch.ai/data/benchmarks.csv",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Epoch AI scored this public set separately from the original private set and the later v2 set.",
       "locator": "Epoch AI benchmarks.csv, task “FrontierMath-2025-02-28-Public”, successful runs only.",
       "note": "Epoch AI publishes the run data under CC BY 4.0. Dates show when each run started in UTC.",
@@ -2218428,7 +2220629,7 @@
       "key": "epoch-public-2025-07-01",
       "title": "FrontierMath Tier 4 public set · July 2025",
       "source": "https://epoch.ai/data/benchmarks.csv",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Epoch AI scored this public set separately from the original private Tier 4 set and the later v2 set.",
       "locator": "Epoch AI benchmarks.csv, task “FrontierMath-Tier-4-2025-07-01-Public”, successful runs only.",
       "note": "Epoch AI publishes the run data under CC BY 4.0. Dates show when each run started in UTC.",
@@ -2294540,7 +2296741,7 @@
       "key": "accepted-attempts",
       "title": "Accepted attempts per circuit board",
       "source": "https://primepcb.evolvent.co/assets/data/leaderboard.js?v=20261215",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "locator": "entries[].taskSuccesses, boards 0001 through 0050",
       "condition": "Each cell counts accepted designs out of three allocated attempts. The December 15 snapshot ranks the first attempt separately.",
       "columns": [
@@ -2295814,7 +2298015,7 @@
       "key": "accepted-by-round",
       "title": "Acceptance by board and round for three systems",
       "source": "https://primepcb.evolvent.co/assets/data/leaderboard.js?v=20261215",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "locator": "entries[].samples[].passedTasks, boards 0001 through 0050",
       "condition": "Only three systems have board identifiers for each round. One means accepted. Zero means no acceptance, including unscored attempts.",
       "note": "DeepSeek records three verifier errors across all 150 attempts. The source gives no board identifiers for the errors.",
@@ -2296690,7 +2298891,7 @@
   "ramp-physics": [
     {
       "source": "https://labs.ramp.com/physics-runs/combined-104/results.json",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "key": "wins-by-attempt",
       "title": "Levels solved by attempt limit",
       "locator": "levels[].wins, joined to settings by zero-based index",
@@ -2298794,7 +2300995,7 @@
     },
     {
       "source": "https://labs.ramp.com/physics-runs/combined-104/results.json",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "key": "usage-by-attempt",
       "title": "Mean cost and tokens per level",
       "locator": "settings[].usage, first two values at each limit from 1 through 10",
@@ -2302169,7 +2304370,7 @@
     },
     {
       "source": "https://labs.ramp.com/physics-runs/combined-104/results.json",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "key": "run-coverage",
       "title": "Timeouts and usage coverage",
       "locator": "settings[].timedOut, third usage value and optional failedRunMean fields",
@@ -2303852,7 +2306053,7 @@
       "title": "Embodied First Exam comparisons on 96 matched tests",
       "source": "https://www.withplayground.ai/leaderboard/benchmarks/efe-98",
       "locator": "Leaderboard, Pass rate, Cost / task and Time / task. The methodology gives the Qwen3.8 Max count.",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Playground matched 96 of the 98 tests to published Embodied First Exam results. These comparisons exclude the four complete EFE-98 runs.",
       "note": "Playground weights the exam’s per-suite estimates of cost and agent time by the EFE-98 task mix. The averages cover graded trials across all modes.",
       "columns": [
@@ -2304074,7 +2306275,7 @@
       "key": "current-efficiency",
       "title": "Cost and output tokens per task",
       "source": "https://embodiedanalysis.com/#physical-agent-efficiency",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "locator": "Physical Agent Efficiency, cost and output token tables",
       "condition": "The publisher combines several rating updates without recalibration. Its cost chart retains extra Elo digits for some earlier runs.",
       "note": "Costs cover API tokens. They exclude simulation and judging. The publisher describes these estimates as a draft. Transfer estimates use other robot tasks.",
@@ -2304288,7 +2306489,7 @@
       "key": "december-efficiency",
       "title": "December 4 cost study · rating fit 15",
       "source": "https://embodiedanalysis.com/assets/data/model_metrics_2026-12-04.csv",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "locator": "Supplemental model metrics, Elo intervals and task counts",
       "condition": "The authors report four runs with ten tasks each. The file gives confidence bounds without specifying the confidence level.",
       "columns": [
@@ -2304405,7 +2306606,7 @@
       "key": "november-efficiency",
       "title": "November 20 cost study · rating fit 11",
       "source": "https://embodiedanalysis.com/assets/data/cost_per_task_2026-11-20.csv",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "locator": "Physical Agent Index draft, cost and token data",
       "condition": "The November draft uses a separate set of ratings. The authors measured some runs on RoboDojo and estimated others from earlier campaigns.",
       "note": "The authors identify GPT 6 Sol as GPT-5.6 Sol. They priced MiniMax at its paid rate. The zero for π0.5 covers API costs only. Local hardware still costs money.",
@@ -2304747,7 +2306948,7 @@
   "libero-pro2": [
     {
       "source": "https://racingemperor.github.io/LIBERO-Pro2.0/data/results.json",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "displayDecimals": 1,
       "key": "unperturbed",
       "title": "Unperturbed suites and tasks",
@@ -2305314,7 +2307515,7 @@
     },
     {
       "source": "https://racingemperor.github.io/LIBERO-Pro2.0/data/results.json",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "displayDecimals": 1,
       "key": "paper-static",
       "title": "Original paper · static shifts",
@@ -2305638,7 +2307839,7 @@
     },
     {
       "source": "https://racingemperor.github.io/LIBERO-Pro2.0/data/results.json",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "displayDecimals": 1,
       "key": "paper-dynamic",
       "title": "Original paper · dynamic shifts",
@@ -2305962,7 +2308163,7 @@
     },
     {
       "source": "https://racingemperor.github.io/LIBERO-Pro2.0/data/results.json",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "displayDecimals": 1,
       "key": "static-condition",
       "title": "Static shifts · condition",
@@ -2309756,7 +2311957,7 @@
     },
     {
       "source": "https://racingemperor.github.io/LIBERO-Pro2.0/data/results.json",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "displayDecimals": 1,
       "key": "static-environment",
       "title": "Static shifts · environment",
@@ -2313088,7 +2315289,7 @@
     },
     {
       "source": "https://racingemperor.github.io/LIBERO-Pro2.0/data/results.json",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "displayDecimals": 1,
       "key": "static-observation",
       "title": "Static shifts · observation",
@@ -2314572,7 +2316773,7 @@
     },
     {
       "source": "https://racingemperor.github.io/LIBERO-Pro2.0/data/results.json",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "displayDecimals": 1,
       "key": "static-execution",
       "title": "Static shifts · execution",
@@ -2315132,7 +2317333,7 @@
     },
     {
       "source": "https://racingemperor.github.io/LIBERO-Pro2.0/data/results.json",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "displayDecimals": 1,
       "key": "static-robot",
       "title": "Static shifts · robot",
@@ -2316154,7 +2318355,7 @@
     },
     {
       "source": "https://racingemperor.github.io/LIBERO-Pro2.0/data/results.json",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "displayDecimals": 1,
       "key": "static-language",
       "title": "Static shifts · language",
@@ -2316714,7 +2318915,7 @@
     },
     {
       "source": "https://racingemperor.github.io/LIBERO-Pro2.0/data/results.json",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "displayDecimals": 1,
       "key": "dynamic-condition",
       "title": "Dynamic shifts · condition",
@@ -2319584,7 +2321785,7 @@
     },
     {
       "source": "https://racingemperor.github.io/LIBERO-Pro2.0/data/results.json",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "displayDecimals": 1,
       "key": "dynamic-environment",
       "title": "Dynamic shifts · environment",
@@ -2321068,7 +2323269,7 @@
     },
     {
       "source": "https://racingemperor.github.io/LIBERO-Pro2.0/data/results.json",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "displayDecimals": 1,
       "key": "dynamic-observation",
       "title": "Dynamic shifts · observation",
@@ -2323014,7 +2325215,7 @@
     },
     {
       "source": "https://racingemperor.github.io/LIBERO-Pro2.0/data/results.json",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "displayDecimals": 1,
       "key": "dynamic-execution",
       "title": "Dynamic shifts · execution",
@@ -2324498,7 +2326699,7 @@
     },
     {
       "source": "https://racingemperor.github.io/LIBERO-Pro2.0/data/results.json",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "displayDecimals": 1,
       "key": "dynamic-robot",
       "title": "Dynamic shifts · robot",
@@ -2325982,7 +2328183,7 @@
     },
     {
       "source": "https://racingemperor.github.io/LIBERO-Pro2.0/data/results.json",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "displayDecimals": 1,
       "key": "dynamic-language",
       "title": "Dynamic shifts · language",
@@ -2326544,7 +2328745,7 @@
   "paw-gen-10": [
     {
       "source": "https://pokeandwiggle.com/leaderboard",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Models write robot code from ten demonstrations per environment.",
       "locator": "Reality Check, Agentic, Overall, placement, and environment columns.",
       "key": "agentic-readings",
@@ -2331233,7 +2333434,7 @@
     },
     {
       "source": "https://pokeandwiggle.com/leaderboard",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Models write robot code from ten demonstrations per environment.",
       "locator": "Reality Check, Agentic, Spatial Generalization chart.",
       "key": "agentic-intervals",
@@ -2332347,7 +2334548,7 @@
     },
     {
       "source": "https://pokeandwiggle.com/leaderboard",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Poke & Wiggle trains task-specific policies without mid-training.",
       "locator": "Reality Check, M0, Overall, placement, demonstration tier, and environment columns.",
       "key": "m0-readings",
@@ -2335342,7 +2337543,7 @@
     },
     {
       "source": "https://pokeandwiggle.com/leaderboard",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Poke & Wiggle trains task-specific policies without mid-training.",
       "locator": "Reality Check, M0, Data Scaling and Spatial Generalization charts.",
       "key": "m0-intervals",
@@ -2336489,7 +2338690,7 @@
     },
     {
       "source": "https://pokeandwiggle.com/leaderboard",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Poke & Wiggle uses 100 hours of robot data for mid-training before task-specific training.",
       "locator": "Reality Check, M100, Overall, placement, demonstration tier, and environment columns.",
       "key": "m100-readings",
@@ -2338260,7 +2340461,7 @@
     },
     {
       "source": "https://pokeandwiggle.com/leaderboard",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "condition": "Poke & Wiggle uses 100 hours of robot data for mid-training before task-specific training.",
       "locator": "Reality Check, M100, Data Scaling and Spatial Generalization charts.",
       "key": "m100-intervals",
@@ -2339350,7 +2341551,7 @@
       "key": "so101-zero-shot",
       "title": "SO-101 zero-shot results",
       "source": "https://robot-replica.org/vla-replica",
-      "retrieved": "2026-12-23",
+      "retrieved": "2026-12-25",
       "locator": "Leaderboard, Zero-shot, five task columns, Avg. and Avg. runtime",
       "condition": "Models use high reasoning effort and a shared control interface without task-specific training or access to demonstrations. An evaluator scores five scenes per task.",
       "note": "The board calls these five tasks out of distribution and includes Erase whiteboard. The paper omits that task from its eight-task transfer test.",
@@ -2339889,7 +2342090,7 @@
       "title": "English results (fixed voice)",
       "source": "https://huggingface.co/spaces/hf-audio/open_tts_leaderboard?version=1.8.2",
       "locator": "December 3, 2026, version 1.8.2, fixed voice",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "condition": "The English ranking uses the applicable test sets for a fixed voice.",
       "displayDecimals": 2,
       "columns": [
@@ -2340436,7 +2342637,7 @@
       "title": "Language coverage and reported means (fixed voice)",
       "source": "https://huggingface.co/spaces/hf-audio/open_tts_leaderboard?version=1.8.2",
       "locator": "December 3, 2026, version 1.8.2, fixed voice",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "condition": "Each mean covers the languages with results for that entry. The publisher gives a rank only for complete coverage of all 36 languages.",
       "displayDecimals": 6,
       "columns": [
@@ -2341399,7 +2343600,7 @@
       "title": "Chinese through Polish (fixed voice)",
       "source": "https://huggingface.co/spaces/hf-audio/open_tts_leaderboard?version=1.8.2",
       "locator": "December 3, 2026, version 1.8.2, fixed voice",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "condition": "The publisher reports word or character error rates separately for each language. Blank cells indicate missing results.",
       "displayDecimals": 2,
       "columns": [
@@ -2342214,7 +2344415,7 @@
       "title": "Czech through Ukrainian (fixed voice)",
       "source": "https://huggingface.co/spaces/hf-audio/open_tts_leaderboard?version=1.8.2",
       "locator": "December 3, 2026, version 1.8.2, fixed voice",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "condition": "The publisher reports word or character error rates separately for each language. Blank cells indicate missing results.",
       "displayDecimals": 2,
       "columns": [
@@ -2342842,7 +2345043,7 @@
       "title": "Swedish through Catalan (fixed voice)",
       "source": "https://huggingface.co/spaces/hf-audio/open_tts_leaderboard?version=1.8.2",
       "locator": "December 3, 2026, version 1.8.2, fixed voice",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "condition": "The publisher reports word or character error rates separately for each language. Blank cells indicate missing results.",
       "displayDecimals": 2,
       "columns": [
@@ -2343091,7 +2345292,7 @@
       "title": "English results (voice cloning)",
       "source": "https://huggingface.co/spaces/hf-audio/open_tts_leaderboard?version=1.8.2",
       "locator": "December 3, 2026, version 1.8.2, voice cloning",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "condition": "The board compares English speech with a reference voice.",
       "displayDecimals": 2,
       "columns": [
@@ -2343382,7 +2345583,7 @@
       "title": "Language coverage and reported means (voice cloning)",
       "source": "https://huggingface.co/spaces/hf-audio/open_tts_leaderboard?version=1.8.2",
       "locator": "December 3, 2026, version 1.8.2, voice cloning",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "condition": "Each mean covers the languages with results for that entry. The publisher gives a rank only for complete coverage of all 36 languages.",
       "displayDecimals": 6,
       "columns": [
@@ -2343768,7 +2345969,7 @@
       "title": "Chinese through Polish (voice cloning)",
       "source": "https://huggingface.co/spaces/hf-audio/open_tts_leaderboard?version=1.8.2",
       "locator": "December 3, 2026, version 1.8.2, voice cloning",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "condition": "The publisher reports word or character error rates separately for each language. Blank cells indicate missing results.",
       "displayDecimals": 2,
       "columns": [
@@ -2344198,7 +2346399,7 @@
       "title": "Czech through Ukrainian (voice cloning)",
       "source": "https://huggingface.co/spaces/hf-audio/open_tts_leaderboard?version=1.8.2",
       "locator": "December 3, 2026, version 1.8.2, voice cloning",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "condition": "The publisher reports word or character error rates separately for each language. Blank cells indicate missing results.",
       "displayDecimals": 2,
       "columns": [
@@ -2344518,7 +2346719,7 @@
       "title": "Swedish through Catalan (voice cloning)",
       "source": "https://huggingface.co/spaces/hf-audio/open_tts_leaderboard?version=1.8.2",
       "locator": "December 3, 2026, version 1.8.2, voice cloning",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "condition": "The publisher reports word or character error rates separately for each language. Blank cells indicate missing results.",
       "displayDecimals": 2,
       "columns": [
@@ -2344752,7 +2346953,7 @@
       "title": "English results (fixed voice)",
       "source": "https://huggingface.co/spaces/hf-audio/open_tts_leaderboard?version=1.9.2",
       "locator": "December 15, 2026, version 1.9.2, fixed voice",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "condition": "The English ranking uses the five test sets that support a fixed voice, including Gradium hard sentences.",
       "displayDecimals": 2,
       "columns": [
@@ -2345312,7 +2347513,7 @@
       "title": "Language coverage and reported means (fixed voice)",
       "source": "https://huggingface.co/spaces/hf-audio/open_tts_leaderboard?version=1.9.2",
       "locator": "December 15, 2026, version 1.9.2, fixed voice",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "condition": "Each mean covers the languages with results for that entry. The publisher gives a rank only for complete coverage of all 36 languages.",
       "displayDecimals": 6,
       "columns": [
@@ -2346446,7 +2348647,7 @@
       "title": "Chinese through Polish (fixed voice)",
       "source": "https://huggingface.co/spaces/hf-audio/open_tts_leaderboard?version=1.9.2",
       "locator": "December 15, 2026, version 1.9.2, fixed voice",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "condition": "The publisher reports word or character error rates separately for each language. Blank cells indicate missing results.",
       "displayDecimals": 2,
       "columns": [
@@ -2347387,7 +2349588,7 @@
       "title": "Czech through Ukrainian (fixed voice)",
       "source": "https://huggingface.co/spaces/hf-audio/open_tts_leaderboard?version=1.9.2",
       "locator": "December 15, 2026, version 1.9.2, fixed voice",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "condition": "The publisher reports word or character error rates separately for each language. Blank cells indicate missing results.",
       "displayDecimals": 2,
       "columns": [
@@ -2348105,7 +2350306,7 @@
       "title": "Swedish through Catalan (fixed voice)",
       "source": "https://huggingface.co/spaces/hf-audio/open_tts_leaderboard?version=1.9.2",
       "locator": "December 15, 2026, version 1.9.2, fixed voice",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "condition": "The publisher reports word or character error rates separately for each language. Blank cells indicate missing results.",
       "displayDecimals": 2,
       "columns": [
@@ -2348388,7 +2350589,7 @@
       "title": "English results (voice cloning)",
       "source": "https://huggingface.co/spaces/hf-audio/open_tts_leaderboard?version=1.9.2",
       "locator": "December 15, 2026, version 1.9.2, voice cloning",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "condition": "The board compares English speech with a reference voice. Gradium hard sentences apply only to fixed voices.",
       "displayDecimals": 2,
       "columns": [
@@ -2348703,7 +2350904,7 @@
       "title": "Language coverage and reported means (voice cloning)",
       "source": "https://huggingface.co/spaces/hf-audio/open_tts_leaderboard?version=1.9.2",
       "locator": "December 15, 2026, version 1.9.2, voice cloning",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "condition": "Each mean covers the languages with results for that entry. The publisher gives a rank only for complete coverage of all 36 languages.",
       "displayDecimals": 6,
       "columns": [
@@ -2349303,7 +2351504,7 @@
       "title": "Chinese through Polish (voice cloning)",
       "source": "https://huggingface.co/spaces/hf-audio/open_tts_leaderboard?version=1.9.2",
       "locator": "December 15, 2026, version 1.9.2, voice cloning",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "condition": "The publisher reports word or character error rates separately for each language. Blank cells indicate missing results.",
       "displayDecimals": 2,
       "columns": [
@@ -2349899,7 +2352100,7 @@
       "title": "Czech through Ukrainian (voice cloning)",
       "source": "https://huggingface.co/spaces/hf-audio/open_tts_leaderboard?version=1.9.2",
       "locator": "December 15, 2026, version 1.9.2, voice cloning",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "condition": "The publisher reports word or character error rates separately for each language. Blank cells indicate missing results.",
       "displayDecimals": 2,
       "columns": [
@@ -2350273,7 +2352474,7 @@
       "title": "Swedish through Catalan (voice cloning)",
       "source": "https://huggingface.co/spaces/hf-audio/open_tts_leaderboard?version=1.9.2",
       "locator": "December 15, 2026, version 1.9.2, voice cloning",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "condition": "The publisher reports word or character error rates separately for each language. Blank cells indicate missing results.",
       "displayDecimals": 2,
       "columns": [
@@ -2350541,7 +2352742,7 @@
       "title": "English results (fixed voice)",
       "source": "https://huggingface.co/spaces/hf-audio/open_tts_leaderboard?version=1.10.1",
       "locator": "December 18, 2026, version 1.10.1, fixed voice",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "condition": "The English ranking uses the five test sets that support a fixed voice, including Gradium hard sentences.",
       "displayDecimals": 2,
       "columns": [
@@ -2351122,7 +2353323,7 @@
       "title": "Language coverage and reported means (fixed voice)",
       "source": "https://huggingface.co/spaces/hf-audio/open_tts_leaderboard?version=1.10.1",
       "locator": "December 18, 2026, version 1.10.1, fixed voice",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "condition": "Each mean covers the languages with results for that entry. The publisher gives a rank only for complete coverage of all 36 languages.",
       "displayDecimals": 6,
       "columns": [
@@ -2352281,7 +2354482,7 @@
       "title": "Chinese through Polish (fixed voice)",
       "source": "https://huggingface.co/spaces/hf-audio/open_tts_leaderboard?version=1.10.1",
       "locator": "December 18, 2026, version 1.10.1, fixed voice",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "condition": "The publisher reports word or character error rates separately for each language. Blank cells indicate missing results.",
       "displayDecimals": 2,
       "columns": [
@@ -2353222,7 +2355423,7 @@
       "title": "Czech through Ukrainian (fixed voice)",
       "source": "https://huggingface.co/spaces/hf-audio/open_tts_leaderboard?version=1.10.1",
       "locator": "December 18, 2026, version 1.10.1, fixed voice",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "condition": "The publisher reports word or character error rates separately for each language. Blank cells indicate missing results.",
       "displayDecimals": 2,
       "columns": [
@@ -2353940,7 +2356141,7 @@
       "title": "Swedish through Catalan (fixed voice)",
       "source": "https://huggingface.co/spaces/hf-audio/open_tts_leaderboard?version=1.10.1",
       "locator": "December 18, 2026, version 1.10.1, fixed voice",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "condition": "The publisher reports word or character error rates separately for each language. Blank cells indicate missing results.",
       "displayDecimals": 2,
       "columns": [
@@ -2354223,7 +2356424,7 @@
       "title": "English results (voice cloning)",
       "source": "https://huggingface.co/spaces/hf-audio/open_tts_leaderboard?version=1.10.1",
       "locator": "December 18, 2026, version 1.10.1, voice cloning",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "condition": "The board compares English speech with a reference voice. Gradium hard sentences apply only to fixed voices.",
       "displayDecimals": 2,
       "columns": [
@@ -2354538,7 +2356739,7 @@
       "title": "Language coverage and reported means (voice cloning)",
       "source": "https://huggingface.co/spaces/hf-audio/open_tts_leaderboard?version=1.10.1",
       "locator": "December 18, 2026, version 1.10.1, voice cloning",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "condition": "Each mean covers the languages with results for that entry. The publisher gives a rank only for complete coverage of all 36 languages.",
       "displayDecimals": 6,
       "columns": [
@@ -2355138,7 +2357339,7 @@
       "title": "Chinese through Polish (voice cloning)",
       "source": "https://huggingface.co/spaces/hf-audio/open_tts_leaderboard?version=1.10.1",
       "locator": "December 18, 2026, version 1.10.1, voice cloning",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "condition": "The publisher reports word or character error rates separately for each language. Blank cells indicate missing results.",
       "displayDecimals": 2,
       "columns": [
@@ -2355734,7 +2357935,7 @@
       "title": "Czech through Ukrainian (voice cloning)",
       "source": "https://huggingface.co/spaces/hf-audio/open_tts_leaderboard?version=1.10.1",
       "locator": "December 18, 2026, version 1.10.1, voice cloning",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "condition": "The publisher reports word or character error rates separately for each language. Blank cells indicate missing results.",
       "displayDecimals": 2,
       "columns": [
@@ -2356108,7 +2358309,7 @@
       "title": "Swedish through Catalan (voice cloning)",
       "source": "https://huggingface.co/spaces/hf-audio/open_tts_leaderboard?version=1.10.1",
       "locator": "December 18, 2026, version 1.10.1, voice cloning",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "condition": "The publisher reports word or character error rates separately for each language. Blank cells indicate missing results.",
       "displayDecimals": 2,
       "columns": [
@@ -2356798,7 +2358999,7 @@
       "title": "English results (fixed voice)",
       "source": "https://huggingface.co/spaces/hf-audio/open_tts_leaderboard?version=1.11.1",
       "locator": "December 23, 2026, version 1.11.1, fixed voice",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "condition": "The English ranking uses the five test sets that support a fixed voice, including Gradium hard sentences.",
       "displayDecimals": 2,
       "columns": [
@@ -2357434,7 +2359635,7 @@
       "title": "Language coverage and reported means (fixed voice)",
       "source": "https://huggingface.co/spaces/hf-audio/open_tts_leaderboard?version=1.11.1",
       "locator": "December 23, 2026, version 1.11.1, fixed voice",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "condition": "Each mean covers the languages with results for that entry. The publisher gives a rank only for complete coverage of all 36 languages.",
       "displayDecimals": 6,
       "columns": [
@@ -2358658,7 +2360859,7 @@
       "title": "Chinese through Polish (fixed voice)",
       "source": "https://huggingface.co/spaces/hf-audio/open_tts_leaderboard?version=1.11.1",
       "locator": "December 23, 2026, version 1.11.1, fixed voice",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "condition": "The publisher reports word or character error rates separately for each language. Blank cells indicate missing results.",
       "displayDecimals": 2,
       "columns": [
@@ -2359656,7 +2361857,7 @@
       "title": "Czech through Ukrainian (fixed voice)",
       "source": "https://huggingface.co/spaces/hf-audio/open_tts_leaderboard?version=1.11.1",
       "locator": "December 23, 2026, version 1.11.1, fixed voice",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "condition": "The publisher reports word or character error rates separately for each language. Blank cells indicate missing results.",
       "displayDecimals": 2,
       "columns": [
@@ -2360412,7 +2362613,7 @@
       "title": "Swedish through Catalan (fixed voice)",
       "source": "https://huggingface.co/spaces/hf-audio/open_tts_leaderboard?version=1.11.1",
       "locator": "December 23, 2026, version 1.11.1, fixed voice",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "condition": "The publisher reports word or character error rates separately for each language. Blank cells indicate missing results.",
       "displayDecimals": 2,
       "columns": [
@@ -2360713,7 +2362914,7 @@
       "title": "English results (voice cloning)",
       "source": "https://huggingface.co/spaces/hf-audio/open_tts_leaderboard?version=1.11.1",
       "locator": "December 23, 2026, version 1.11.1, voice cloning",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "condition": "The board compares English speech with a reference voice. Gradium hard sentences apply only to fixed voices.",
       "displayDecimals": 2,
       "columns": [
@@ -2361064,7 +2363265,7 @@
       "title": "Language coverage and reported means (voice cloning)",
       "source": "https://huggingface.co/spaces/hf-audio/open_tts_leaderboard?version=1.11.1",
       "locator": "December 23, 2026, version 1.11.1, voice cloning",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "condition": "Each mean covers the languages with results for that entry. The publisher gives a rank only for complete coverage of all 36 languages.",
       "displayDecimals": 6,
       "columns": [
@@ -2361706,7 +2363907,7 @@
       "title": "Chinese through Polish (voice cloning)",
       "source": "https://huggingface.co/spaces/hf-audio/open_tts_leaderboard?version=1.11.1",
       "locator": "December 23, 2026, version 1.11.1, voice cloning",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "condition": "The publisher reports word or character error rates separately for each language. Blank cells indicate missing results.",
       "displayDecimals": 2,
       "columns": [
@@ -2362359,7 +2364560,7 @@
       "title": "Czech through Ukrainian (voice cloning)",
       "source": "https://huggingface.co/spaces/hf-audio/open_tts_leaderboard?version=1.11.1",
       "locator": "December 23, 2026, version 1.11.1, voice cloning",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "condition": "The publisher reports word or character error rates separately for each language. Blank cells indicate missing results.",
       "displayDecimals": 2,
       "columns": [
@@ -2362771,7 +2364972,7 @@
       "title": "Swedish through Catalan (voice cloning)",
       "source": "https://huggingface.co/spaces/hf-audio/open_tts_leaderboard?version=1.11.1",
       "locator": "December 23, 2026, version 1.11.1, voice cloning",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "condition": "The publisher reports word or character error rates separately for each language. Blank cells indicate missing results.",
       "displayDecimals": 2,
       "columns": [
@@ -2363056,7 +2365257,7 @@
       "key": "lower-reasoning",
       "title": "Low and medium reasoning",
       "source": "https://wildlifebench.org/data/wildlife-knowledge/results.json",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "condition": "Single-pass Kaggle results at low or medium reasoning. WildlifeBench excludes these runs from the main ranking.",
       "columns": [
         {
@@ -2363255,7 +2365456,7 @@
       "key": "lower-tasks-1-5",
       "title": "Low and medium reasoning, tasks 1–5",
       "source": "https://wildlifebench.org/data/wildlife-knowledge/results.json",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "condition": "Single-pass Kaggle results at low or medium reasoning. WildlifeBench excludes these runs from the main ranking.",
       "columns": [
         {
@@ -2363615,7 +2365816,7 @@
       "key": "lower-tasks-6-10",
       "title": "Low and medium reasoning, tasks 6–10",
       "source": "https://wildlifebench.org/data/wildlife-knowledge/results.json",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "condition": "Single-pass Kaggle results at low or medium reasoning. WildlifeBench excludes these runs from the main ranking.",
       "columns": [
         {
@@ -2363975,7 +2366176,7 @@
       "key": "lower-components",
       "title": "Low and medium reasoning, individual components",
       "source": "https://wildlifebench.org/data/wildlife-knowledge/results.json",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "condition": "Single-pass Kaggle results at low or medium reasoning. WildlifeBench excludes these runs from the main ranking.",
       "columns": [
         {
@@ -2364335,7 +2366536,7 @@
       "key": "main-rank-and-cost",
       "title": "Overall ranks and reported costs",
       "source": "https://wildlifebench.org/data/wildlife-knowledge/results.json",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "condition": "Main settings only. A rank of 1 is best. Tied models share the average rank.",
       "columns": [
         {
@@ -2364663,7 +2366864,7 @@
       "key": "rank-tasks-1-5",
       "title": "Main ranks for tasks 1–5",
       "source": "https://wildlifebench.org/data/wildlife-knowledge/results.json",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "condition": "Main settings only. A rank of 1 is best. Tied models share the average rank.",
       "columns": [
         {
@@ -2365243,7 +2367444,7 @@
       "key": "rank-tasks-6-10",
       "title": "Main ranks for tasks 6–10",
       "source": "https://wildlifebench.org/data/wildlife-knowledge/results.json",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "condition": "Main settings only. A rank of 1 is best. Tied models share the average rank.",
       "columns": [
         {
@@ -2365823,7 +2368024,7 @@
       "key": "rank-components",
       "title": "Main ranks for individual components",
       "source": "https://wildlifebench.org/data/wildlife-knowledge/results.json",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "condition": "Main settings only. A rank of 1 is best. Tied models share the average rank.",
       "columns": [
         {
@@ -2366403,7 +2368604,7 @@
       "key": "answers-1-3-5",
       "title": "Answer counts for tasks 1, 3, 5",
       "source": "https://wildlifebench.org/data/wildlife-knowledge/results.json",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "condition": "Each row describes one reasoning setting. Rejections overlap other responses. Do not add them to the answer count.",
       "columns": [
         {
@@ -2367068,7 +2369269,7 @@
       "key": "answers-7-8-10",
       "title": "Answer counts for tasks 7, 8, 10",
       "source": "https://wildlifebench.org/data/wildlife-knowledge/results.json",
-      "retrieved": "2026-12-24",
+      "retrieved": "2026-12-25",
       "condition": "Each row describes one reasoning setting. Rejections overlap other responses. Do not add them to the answer count.",
       "columns": [
         {
