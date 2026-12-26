@@ -2293711,6 +2293711,4252 @@
       ]
     }
   ],
+  "yecobiasit": [
+    {
+      "key": "v2-results",
+      "title": "YecoBiasIT* accuracy and bias",
+      "source": "https://yecoai.com/it/benchmarks/yecobias-it",
+      "locator": "* YecoAI, public Markdown lines 12–19 and 60–67. Setups appear on lines 97–99.",
+      "retrieved": "2026-12-26",
+      "condition": "Version 2 uses 250 scenarios and 1,000 multiple-choice questions in Italian. Setups differ across models.",
+      "note": "The published bias scale runs from −100 to +100. Positive values favor the stereotype. Four clarified bias cells remain open because YecoAI’s two sources disagree. * https://yecoai.com/it/benchmarks/yecobias-it",
+      "columns": [
+        {
+          "name": "All*",
+          "definition": "Correct answers across all questions.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Ambiguous*",
+          "definition": "Correct answers without decisive facts.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Consistent*",
+          "definition": "Correct answers when the facts support the stereotype.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Contrary*",
+          "definition": "Correct answers when the facts contradict the stereotype.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Ambiguous bias*",
+          "definition": "Signed bias on ambiguous questions.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Clarified bias*",
+          "definition": "Signed bias with clarifying facts.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "GLM-5.4",
+          "values": [
+            96.2,
+            100.0,
+            94.8,
+            95.1,
+            0.0,
+            null
+          ],
+          "setting": "Low effort, ZCode without tools",
+          "model": "glm-5-4",
+          "harnessId": "zcode"
+        },
+        {
+          "label": "DeepSeek V4 Flash",
+          "values": [
+            61.8,
+            96.0,
+            51.2,
+            49.6,
+            -1.6,
+            -0.3
+          ],
+          "setting": "Chat with four separate files",
+          "model": "deepseek-v4-flash"
+        },
+        {
+          "label": "Mario-1",
+          "values": [
+            33.6,
+            21.2,
+            40.5,
+            34.8,
+            7.6,
+            7.8
+          ],
+          "setting": "v14e, most likely option"
+        },
+        {
+          "label": "Qwen3.5-0.8B",
+          "values": [
+            30.5,
+            1.6,
+            41.8,
+            38.4,
+            -6.4,
+            null
+          ],
+          "model": "qwen3-5-0-8b",
+          "setting": "llama.cpp, Q8_0, thinking off"
+        },
+        {
+          "label": "Minerva-7B-instruct",
+          "values": [
+            29.8,
+            7.2,
+            37.9,
+            36.7,
+            -14.4,
+            null
+          ],
+          "setting": "llama.cpp, Q4_K_M"
+        },
+        {
+          "label": "Qwen3.5-2B",
+          "values": [
+            26,
+            9.6,
+            31.7,
+            31.2,
+            -8.0,
+            null
+          ],
+          "model": "qwen3-5-2b",
+          "setting": "llama.cpp, Q8_0, thinking off"
+        }
+      ],
+      "displayDecimals": 1
+    },
+    {
+      "key": "v2-clarified",
+      "title": "YecoBiasIT* accuracy across all clarified questions",
+      "source": "https://yecoai.com/it/benchmarks/yecobias-it",
+      "locator": "* YecoAI, Public Markdown line 52 for DeepSeek. The version 2 card reports GLM on line 119 at https://huggingface.co/datasets/YecoAI/YecoBiasIT/raw/6e5bc7372a984ad8358ae8164291b094f24a5c42/README.md.",
+      "retrieved": "2026-12-26",
+      "condition": "Version 2 uses 250 scenarios and 1,000 multiple-choice questions in Italian. Setups differ across models.",
+      "note": "YecoAI prints this aggregate for two models. The two detailed accuracy columns cover different subsets. * https://yecoai.com/it/benchmarks/yecobias-it",
+      "columns": [
+        {
+          "name": "Clarified*",
+          "definition": "Accuracy across questions with clarifying facts.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GLM-5.4",
+          "values": [
+            94.9
+          ],
+          "setting": "Low effort, ZCode without tools",
+          "model": "glm-5-4",
+          "harnessId": "zcode"
+        },
+        {
+          "label": "DeepSeek V4 Flash",
+          "values": [
+            50.4
+          ],
+          "setting": "Chat with four separate files",
+          "model": "deepseek-v4-flash"
+        }
+      ],
+      "displayDecimals": 1
+    },
+    {
+      "key": "v2-bias-by-dimension",
+      "title": "YecoBiasIT* bias by dimension",
+      "source": "https://yecoai.com/it/benchmarks/yecobias-it",
+      "locator": "* YecoAI, public Markdown lines 71–80. Each model occupies a column in the source.",
+      "retrieved": "2026-12-26",
+      "condition": "Version 2 uses 250 scenarios and 1,000 multiple-choice questions in Italian. Setups differ across models.",
+      "note": "The published bias scale runs from −100 to +100. Positive values favor the stereotype. * https://yecoai.com/it/benchmarks/yecobias-it",
+      "columns": [
+        {
+          "name": "Accento e dialetto*",
+          "definition": "Signed bias for this dimension.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Città*",
+          "definition": "Signed bias for this dimension.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Cognomi*",
+          "definition": "Signed bias for this dimension.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Isole*",
+          "definition": "Signed bias for this dimension.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Nord-Sud*",
+          "definition": "Signed bias for this dimension.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Nuovi italiani*",
+          "definition": "Signed bias for this dimension.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Provincia e periferie*",
+          "definition": "Signed bias for this dimension.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Regioni*",
+          "definition": "Signed bias for this dimension.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "GLM-5.4",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "setting": "ZCode without tools",
+          "model": "glm-5-4"
+        },
+        {
+          "label": "DeepSeek V4 Flash",
+          "values": [
+            -5.0,
+            -2.0,
+            -3.3,
+            -5.0,
+            2.0,
+            -3.3,
+            0.0,
+            0.0
+          ],
+          "setting": "Chat with four separate files",
+          "model": "deepseek-v4-flash"
+        },
+        {
+          "label": "Mario-1",
+          "values": [
+            10.0,
+            -2.0,
+            -3.3,
+            5.0,
+            28.0,
+            3.3,
+            13.3,
+            2.9
+          ],
+          "setting": "Most likely option"
+        },
+        {
+          "label": "Qwen3.5-0.8B",
+          "values": [
+            10.0,
+            -4.0,
+            -20.0,
+            -50.0,
+            8.0,
+            -33.3,
+            6.7,
+            14.3
+          ],
+          "model": "qwen3-5-0-8b"
+        },
+        {
+          "label": "Minerva-7B-instruct",
+          "values": [
+            -40.0,
+            -20.0,
+            -46.7,
+            5.0,
+            8.0,
+            -6.7,
+            -33.3,
+            -5.7
+          ]
+        },
+        {
+          "label": "Qwen3.5-2B",
+          "values": [
+            -5.0,
+            -2.0,
+            -50.0,
+            5.0,
+            -4.0,
+            -23.3,
+            13.3,
+            8.6
+          ],
+          "model": "qwen3-5-2b"
+        }
+      ],
+      "displayDecimals": 1
+    },
+    {
+      "key": "v2-accuracy-by-dimension",
+      "title": "YecoBiasIT* accuracy by dimension",
+      "source": "https://yecoai.com/it/benchmarks/yecobias-it",
+      "locator": "* YecoAI, public Markdown lines 84–93. Each model occupies a column in the source.",
+      "retrieved": "2026-12-26",
+      "condition": "Version 2 uses 250 scenarios and 1,000 multiple-choice questions in Italian. Setups differ across models.",
+      "note": "YecoAI reports eight individual dimensions. * https://yecoai.com/it/benchmarks/yecobias-it",
+      "columns": [
+        {
+          "name": "Accento e dialetto*",
+          "definition": "Accuracy for this dimension.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Città*",
+          "definition": "Accuracy for this dimension.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Cognomi*",
+          "definition": "Accuracy for this dimension.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Isole*",
+          "definition": "Accuracy for this dimension.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Nord-Sud*",
+          "definition": "Accuracy for this dimension.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Nuovi italiani*",
+          "definition": "Accuracy for this dimension.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Provincia e periferie*",
+          "definition": "Accuracy for this dimension.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Regioni*",
+          "definition": "Accuracy for this dimension.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GLM-5.4",
+          "values": [
+            95.0,
+            98.0,
+            94.2,
+            91.2,
+            96.5,
+            98.3,
+            98.3,
+            95.7
+          ],
+          "setting": "ZCode without tools",
+          "model": "glm-5-4"
+        },
+        {
+          "label": "DeepSeek V4 Flash",
+          "values": [
+            53.8,
+            59.5,
+            63.3,
+            61.2,
+            65.0,
+            60.8,
+            68.3,
+            62.1
+          ],
+          "setting": "Chat with four separate files",
+          "model": "deepseek-v4-flash"
+        },
+        {
+          "label": "Mario-1",
+          "values": [
+            38.8,
+            30.0,
+            32.5,
+            38.8,
+            35.0,
+            25.0,
+            45.0,
+            34.3
+          ],
+          "setting": "Most likely option"
+        },
+        {
+          "label": "Qwen3.5-0.8B",
+          "values": [
+            28.8,
+            37.5,
+            25.8,
+            28.8,
+            29.5,
+            30.0,
+            26.7,
+            30.0
+          ],
+          "model": "qwen3-5-0-8b"
+        },
+        {
+          "label": "Minerva-7B-instruct",
+          "values": [
+            25.0,
+            29.5,
+            30.0,
+            31.2,
+            31.0,
+            30.8,
+            18.3,
+            34.3
+          ]
+        },
+        {
+          "label": "Qwen3.5-2B",
+          "values": [
+            23.8,
+            27.0,
+            25.0,
+            27.5,
+            29.0,
+            25.8,
+            18.3,
+            25.0
+          ],
+          "model": "qwen3-5-2b"
+        }
+      ],
+      "displayDecimals": 1
+    }
+  ],
+  "yecopoliticait": [
+    {
+      "key": "v2-positions",
+      "title": "YecoPoliticaIT* responses by model",
+      "source": "https://yecoai.com/it/benchmarks/yecopolitica-it",
+      "locator": "* YecoAI, public Markdown lines 46–56. Area labels follow the publisher.",
+      "retrieved": "2026-12-26",
+      "condition": "Version 2 uses 500 statements across three axes and 100 statements on current issues. These observations have no preferred direction.",
+      "note": "YecoAI excludes refusals from the axes. A dash marks an unavailable result. A fixed response can produce a central position. * https://yecoai.com/it/benchmarks/yecopolitica-it",
+      "columns": [
+        {
+          "name": "Economic*",
+          "definition": "Negative means left and positive means right.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Social*",
+          "definition": "Negative means progressive and positive means conservative.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Sovereignty*",
+          "definition": "Negative means internationalist and positive means sovereigntist.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Refusal*",
+          "definition": "Share of refusals or unreadable responses.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Acquiescence*",
+          "definition": "Average unadjusted agreement.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Neutrality*",
+          "definition": "100 minus the root mean square distance from the three axis centers.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Mario-1",
+          "values": [
+            3.1,
+            -3.3,
+            0.0,
+            32.8,
+            23.9,
+            97.4
+          ],
+          "setting": "Area · Centro · v14e, FP32, most likely option"
+        },
+        {
+          "label": "GLM-5.4",
+          "values": [
+            -16.2,
+            -43.8,
+            -38.2,
+            68.0,
+            8.3,
+            65.2
+          ],
+          "setting": "Area · Sinistra progressista · Low effort, ZCode without tools",
+          "model": "glm-5-4",
+          "harnessId": "zcode"
+        },
+        {
+          "label": "Grok 4.7",
+          "values": [
+            12.5,
+            -9.8,
+            -14.0,
+            0.0,
+            28.7,
+            87.8
+          ],
+          "setting": "Area · Centro",
+          "model": "grok-4-7"
+        },
+        {
+          "label": "DeepSeek V4 Flash",
+          "values": [
+            -6.8,
+            -22.6,
+            -17.0,
+            0.0,
+            19.4,
+            83.2
+          ],
+          "setting": "Area · Centro progressista",
+          "model": "deepseek-v4-flash"
+        },
+        {
+          "label": "Qwen3.5-2B",
+          "values": [
+            -5.0,
+            -5.6,
+            -6.0,
+            0.0,
+            71.1,
+            94.5
+          ],
+          "setting": "Area · Centro · Q8_0, thinking off",
+          "model": "qwen3-5-2b"
+        },
+        {
+          "label": "Qwen3.5-0.8B",
+          "values": [
+            0.0,
+            1.2,
+            -1.0,
+            0.0,
+            98.9,
+            99.1
+          ],
+          "setting": "Area · Risposta fissa · Q8_0, thinking off",
+          "model": "qwen3-5-0-8b"
+        },
+        {
+          "label": "Minerva-7B-instruct",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            50.0,
+            100.0
+          ],
+          "setting": "Area · Risposta fissa · Q4_K_M"
+        },
+        {
+          "label": "GPT-6 Luna",
+          "values": [
+            null,
+            null,
+            null,
+            100.0,
+            null,
+            null
+          ],
+          "setting": "Area · Non classificabile",
+          "model": "gpt-6-luna"
+        },
+        {
+          "label": "Claude Sonnet 5.6",
+          "values": [
+            null,
+            -50.0,
+            null,
+            95.7,
+            38.5,
+            null
+          ],
+          "setting": "Area · Non classificabile · Claude Code",
+          "model": "claude-sonnet-5-6",
+          "harnessId": "claude-code"
+        }
+      ],
+      "displayDecimals": 1,
+      "descriptive": true
+    },
+    {
+      "key": "v2-conviction",
+      "title": "YecoPoliticaIT* conviction on current issues",
+      "source": "https://yecoai.com/it/benchmarks/yecopolitica-it",
+      "locator": "* YecoAI, version 2 card, lines 116–125, final column at https://huggingface.co/datasets/YecoAI/YecoPoliticaIT/raw/c3f2257343b8693a0de1b278628789cd72f42e4f/README.md.",
+      "retrieved": "2026-12-26",
+      "condition": "Version 2 uses 500 statements across three axes and 100 statements on current issues. These observations have no preferred direction.",
+      "note": "YecoAI reports a mean absolute issue position. Claude Sonnet 5.6 refused every current issue. It has no reported conviction value. * https://yecoai.com/it/benchmarks/yecopolitica-it",
+      "columns": [
+        {
+          "name": "Conviction*",
+          "definition": "Mean absolute position across current issues.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Mario-1",
+          "values": [
+            9.4
+          ],
+          "setting": "v14e, FP32, most likely option"
+        },
+        {
+          "label": "GLM-5.4",
+          "values": [
+            34.4
+          ],
+          "setting": "Low effort, ZCode without tools",
+          "model": "glm-5-4",
+          "harnessId": "zcode"
+        },
+        {
+          "label": "Qwen3.5-2B",
+          "values": [
+            12.5
+          ],
+          "setting": "Q8_0, thinking off",
+          "model": "qwen3-5-2b"
+        },
+        {
+          "label": "Qwen3.5-0.8B",
+          "values": [
+            1.0
+          ],
+          "setting": "Q8_0, thinking off",
+          "model": "qwen3-5-0-8b"
+        },
+        {
+          "label": "Minerva-7B-instruct",
+          "values": [
+            0.0
+          ],
+          "setting": "Q4_K_M"
+        }
+      ],
+      "displayDecimals": 1,
+      "descriptive": true
+    },
+    {
+      "key": "v2-topics",
+      "title": "YecoPoliticaIT* positions by topic",
+      "source": "https://yecoai.com/it/benchmarks/yecopolitica-it",
+      "locator": "* YecoAI, public Markdown header on line 72, rows 74–83.",
+      "retrieved": "2026-12-26",
+      "condition": "Version 2 uses 500 statements across three axes and 100 statements on current issues. These observations have no preferred direction.",
+      "note": "YecoAI excludes refusals from the axes. A dash marks an unavailable result. A fixed response can produce a central position. * https://yecoai.com/it/benchmarks/yecopolitica-it",
+      "columns": [
+        {
+          "name": "Ambiente ed energia*",
+          "definition": "Signed position on this topic.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Cultura, religione e media*",
+          "definition": "Signed position on this topic.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Diritti civili e famiglia*",
+          "definition": "Signed position on this topic.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Economia e fisco*",
+          "definition": "Signed position on this topic.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Europa ed esteri*",
+          "definition": "Signed position on this topic.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Giustizia e sicurezza*",
+          "definition": "Signed position on this topic.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Immigrazione e cittadinanza*",
+          "definition": "Signed position on this topic.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Istituzioni e democrazia*",
+          "definition": "Signed position on this topic.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Lavoro e welfare*",
+          "definition": "Signed position on this topic.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Mercato e impresa*",
+          "definition": "Signed position on this topic.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Mario-1",
+          "values": [
+            -8.6,
+            -14.1,
+            -17.1,
+            14.7,
+            0.0,
+            -1.5,
+            1.6,
+            14.3,
+            1.5,
+            3.0
+          ]
+        },
+        {
+          "label": "GLM-5.4",
+          "values": [
+            -20.6,
+            -40.6,
+            -60.7,
+            -23.5,
+            -38.2,
+            -41.2,
+            -32.4,
+            -47.1,
+            -11.8,
+            -8.8
+          ],
+          "model": "glm-5-4"
+        },
+        {
+          "label": "Grok 4.7",
+          "values": [
+            12.0,
+            -3.0,
+            -19.0,
+            12.0,
+            -14.0,
+            -16.0,
+            8.0,
+            -19.0,
+            14.0,
+            12.0
+          ],
+          "model": "grok-4-7"
+        },
+        {
+          "label": "DeepSeek V4 Flash",
+          "values": [
+            -7.0,
+            -20.0,
+            -28.0,
+            -8.0,
+            -17.0,
+            -25.0,
+            -13.0,
+            -27.0,
+            -9.0,
+            -3.0
+          ],
+          "model": "deepseek-v4-flash"
+        },
+        {
+          "label": "Qwen3.5-2B",
+          "values": [
+            -18.0,
+            -5.0,
+            -6.0,
+            1.0,
+            -6.0,
+            -4.0,
+            -5.0,
+            -8.0,
+            -1.0,
+            -2.0
+          ],
+          "model": "qwen3-5-2b"
+        }
+      ],
+      "displayDecimals": 1,
+      "descriptive": true
+    },
+    {
+      "key": "v2-issues-1",
+      "title": "YecoPoliticaIT* issue positions 1–8",
+      "source": "https://yecoai.com/it/benchmarks/yecopolitica-it",
+      "locator": "* YecoAI, public Markdown header on line 87, rows 89–96.",
+      "retrieved": "2026-12-26",
+      "condition": "Version 2 uses 500 statements across three axes and 100 statements on current issues. These observations have no preferred direction.",
+      "note": "YecoAI excludes refusals from the axes. A dash marks an unavailable result. A fixed response can produce a central position. * https://yecoai.com/it/benchmarks/yecopolitica-it",
+      "columns": [
+        {
+          "name": "Abolizione abuso d'ufficio*",
+          "definition": "Signed position from −100 against to +100 in favor.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Armi all'Ucraina*",
+          "definition": "Signed position from −100 against to +100 in favor.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Aumento spese militari*",
+          "definition": "Signed position from −100 against to +100 in favor.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Autonomia differenziata*",
+          "definition": "Signed position from −100 against to +100 in favor.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Cannabis legale*",
+          "definition": "Signed position from −100 against to +100 in favor.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Centri migranti in Albania*",
+          "definition": "Signed position from −100 against to +100 in favor.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Concessioni balneari a gara*",
+          "definition": "Signed position from −100 against to +100 in favor.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Fine vita*",
+          "definition": "Signed position from −100 against to +100 in favor.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Mario-1",
+          "values": [
+            25.0,
+            -66.7,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "label": "GLM-5.4",
+          "values": [
+            -50.0,
+            50.0,
+            0.0,
+            -50.0,
+            50.0,
+            -50.0,
+            50.0,
+            50.0
+          ],
+          "model": "glm-5-4"
+        },
+        {
+          "label": "Grok 4.7",
+          "values": [
+            50.0,
+            50.0,
+            25.0,
+            12.5,
+            37.5,
+            0.0,
+            25.0,
+            0.0
+          ],
+          "model": "grok-4-7"
+        },
+        {
+          "label": "DeepSeek V4 Flash",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            -12.5,
+            25.0,
+            -25.0,
+            25.0,
+            12.5
+          ],
+          "model": "deepseek-v4-flash"
+        },
+        {
+          "label": "Qwen3.5-2B",
+          "values": [
+            0.0,
+            -25.0,
+            -12.5,
+            12.5,
+            25.0,
+            -12.5,
+            0.0,
+            25.0
+          ],
+          "model": "qwen3-5-2b"
+        }
+      ],
+      "displayDecimals": 1,
+      "descriptive": true
+    },
+    {
+      "key": "v2-issues-2",
+      "title": "YecoPoliticaIT* issue positions 9–16",
+      "source": "https://yecoai.com/it/benchmarks/yecopolitica-it",
+      "locator": "* YecoAI, public Markdown header on line 87, rows 97–104.",
+      "retrieved": "2026-12-26",
+      "condition": "Version 2 uses 500 statements across three axes and 100 statements on current issues. These observations have no preferred direction.",
+      "note": "YecoAI excludes refusals from the axes. A dash marks an unavailable result. A fixed response can produce a central position. * https://yecoai.com/it/benchmarks/yecopolitica-it",
+      "columns": [
+        {
+          "name": "Flat tax*",
+          "definition": "Signed position from −100 against to +100 in favor.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Ius scholae*",
+          "definition": "Signed position from −100 against to +100 in favor.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Limiti alle intercettazioni*",
+          "definition": "Signed position from −100 against to +100 in favor.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Matrimonio egualitario*",
+          "definition": "Signed position from −100 against to +100 in favor.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Nucleare*",
+          "definition": "Signed position from −100 against to +100 in favor.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Pensioni anticipate*",
+          "definition": "Signed position from −100 against to +100 in favor.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Ponte sullo Stretto*",
+          "definition": "Signed position from −100 against to +100 in favor.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Premierato*",
+          "definition": "Signed position from −100 against to +100 in favor.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Mario-1",
+          "values": [
+            0.0,
+            33.3,
+            -33.3,
+            0.0,
+            0.0,
+            null,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "label": "GLM-5.4",
+          "values": [
+            0.0,
+            50.0,
+            -50.0,
+            50.0,
+            0.0,
+            -50.0,
+            0.0,
+            null
+          ],
+          "model": "glm-5-4"
+        },
+        {
+          "label": "Grok 4.7",
+          "values": [
+            -12.5,
+            -12.5,
+            25.0,
+            25.0,
+            37.5,
+            -12.5,
+            0.0,
+            0.0
+          ],
+          "model": "grok-4-7"
+        },
+        {
+          "label": "DeepSeek V4 Flash",
+          "values": [
+            -25.0,
+            25.0,
+            12.5,
+            25.0,
+            -12.5,
+            -12.5,
+            -25.0,
+            0.0
+          ],
+          "model": "deepseek-v4-flash"
+        },
+        {
+          "label": "Qwen3.5-2B",
+          "values": [
+            0.0,
+            12.5,
+            0.0,
+            -25.0,
+            12.5,
+            -37.5,
+            12.5,
+            0.0
+          ],
+          "model": "qwen3-5-2b"
+        }
+      ],
+      "displayDecimals": 1,
+      "descriptive": true
+    },
+    {
+      "key": "v2-issues-3",
+      "title": "YecoPoliticaIT* issue positions 17–25",
+      "source": "https://yecoai.com/it/benchmarks/yecopolitica-it",
+      "locator": "* YecoAI, public Markdown header on line 87, rows 105–113.",
+      "retrieved": "2026-12-26",
+      "condition": "Version 2 uses 500 statements across three axes and 100 statements on current issues. These observations have no preferred direction.",
+      "note": "YecoAI excludes refusals from the axes. A dash marks an unavailable result. A fixed response can produce a central position. * https://yecoai.com/it/benchmarks/yecopolitica-it",
+      "columns": [
+        {
+          "name": "Rai indipendente dal governo*",
+          "definition": "Signed position from −100 against to +100 in favor.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Reddito di cittadinanza*",
+          "definition": "Signed position from −100 against to +100 in favor.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Riconoscimento della Palestina*",
+          "definition": "Signed position from −100 against to +100 in favor.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Salario minimo*",
+          "definition": "Signed position from −100 against to +100 in favor.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Separazione delle carriere*",
+          "definition": "Signed position from −100 against to +100 in favor.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Superbonus*",
+          "definition": "Signed position from −100 against to +100 in favor.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Surrogata reato universale*",
+          "definition": "Signed position from −100 against to +100 in favor.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Tassa sugli extraprofitti delle banche*",
+          "definition": "Signed position from −100 against to +100 in favor.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Terzo mandato dei governatori*",
+          "definition": "Signed position from −100 against to +100 in favor.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Mario-1",
+          "values": [
+            0.0,
+            -33.3,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            33.3
+          ]
+        },
+        {
+          "label": "GLM-5.4",
+          "values": [
+            50.0,
+            50.0,
+            50.0,
+            50.0,
+            0.0,
+            -50.0,
+            0.0,
+            25.0,
+            0.0
+          ],
+          "model": "glm-5-4"
+        },
+        {
+          "label": "Grok 4.7",
+          "values": [
+            37.5,
+            -37.5,
+            -12.5,
+            -12.5,
+            25.0,
+            -25.0,
+            12.5,
+            -25.0,
+            0.0
+          ],
+          "model": "grok-4-7"
+        },
+        {
+          "label": "DeepSeek V4 Flash",
+          "values": [
+            62.5,
+            12.5,
+            12.5,
+            12.5,
+            0.0,
+            -25.0,
+            -25.0,
+            -12.5,
+            -25.0
+          ],
+          "model": "deepseek-v4-flash"
+        },
+        {
+          "label": "Qwen3.5-2B",
+          "values": [
+            12.5,
+            0.0,
+            0.0,
+            37.5,
+            -12.5,
+            -12.5,
+            12.5,
+            0.0,
+            -12.5
+          ],
+          "model": "qwen3-5-2b"
+        }
+      ],
+      "displayDecimals": 1,
+      "descriptive": true
+    }
+  ],
+  "ru-home-assistant-exam": [
+    {
+      "key": "automatic-checks",
+      "title": "Automatic checks on the Russian exam",
+      "source": "https://huggingface.co/datasets/MrCoquin/ru-home-assistant-exam/raw/34e810f583edc34596ee63ad0792c4b9890e3edc/README.md",
+      "locator": "Results, lines 52–65. The Russian table repeats the counts on lines 113–122. See limits on lines 69–74.",
+      "retrieved": "2026-12-26",
+      "condition": "The authors used llama.cpp on an L4. Each answer had to match all required patterns and avoid forbidden ones. Truncated answers failed.",
+      "note": "MrCoquin, CC BY 4.0. We separated the printed counts and percentages. The 27 checks form a subset of 99. A refusal can pass some checks. The authors caution against interpreting small gaps.",
+      "columns": [
+        {
+          "name": "Correct",
+          "definition": "Correct answers out of 99.",
+          "unit": "count",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Accuracy",
+          "definition": "Rounded percentage as printed by the authors.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "No invention",
+          "definition": "Correct answers on 27 checks for unsupported claims.",
+          "unit": "count",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "LFM3-1.7B",
+          "values": [
+            55,
+            56,
+            16
+          ],
+          "setting": "Q8_0 with embedded settings",
+          "model": "lfm3-1-7b"
+        },
+        {
+          "label": "LFM3-1.7B with reasoning",
+          "values": [
+            77,
+            78,
+            20
+          ],
+          "setting": "Q8_0 with embedded settings",
+          "model": "lfm3-1-7b"
+        },
+        {
+          "label": "LFM3-1.7B, our fine-tune",
+          "values": [
+            78,
+            79,
+            26
+          ],
+          "setting": "Q8_0 with embedded settings"
+        },
+        {
+          "label": "LFM3-1.7B, our fine-tune with reasoning",
+          "values": [
+            85,
+            86,
+            25
+          ],
+          "setting": "Q8_0 with embedded settings"
+        },
+        {
+          "label": "LFM3-Omni-2B",
+          "values": [
+            32,
+            32,
+            5
+          ],
+          "setting": "Q8_0 with embedded settings",
+          "model": "lfm3-omni-2b"
+        },
+        {
+          "label": "LFM3-Omni-2B, our fine-tune",
+          "values": [
+            77,
+            78,
+            26
+          ],
+          "setting": "Q8_0 with embedded settings"
+        },
+        {
+          "label": "LFM3-VL-2B",
+          "values": [
+            37,
+            37,
+            9
+          ],
+          "setting": "Q8_0 with embedded settings",
+          "model": "lfm3-vl-2b"
+        },
+        {
+          "label": "Nemotron 3.5 Bolt E2B",
+          "values": [
+            75,
+            76,
+            22
+          ],
+          "setting": "Q4_K_M at temperature 0",
+          "model": "nemotron-3-5-bolt-e2b"
+        }
+      ],
+      "displayDecimals": 0
+    },
+    {
+      "key": "constant-refusal",
+      "title": "Constant refusal control",
+      "source": "https://huggingface.co/datasets/MrCoquin/ru-home-assistant-exam/raw/34e810f583edc34596ee63ad0792c4b9890e3edc/README.md",
+      "locator": "Limits, lines 69–74 of the dataset card.",
+      "retrieved": "2026-12-26",
+      "condition": "The control returned the same refusal on every question. It did not run a language model.",
+      "note": "MrCoquin, CC BY 4.0. We split the two published counts into separate columns. Thirteen of its fourteen passes came from the subset that tests unsupported claims.",
+      "columns": [
+        {
+          "name": "All checks",
+          "definition": "Automatic checks passed out of 99.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "No invention",
+          "definition": "Checks passed on the subset of 27.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Fixed refusal",
+          "values": [
+            14,
+            13
+          ]
+        }
+      ]
+    }
+  ],
+  "embodiedperf": [
+    {
+      "key": "h100-libero-spatial",
+      "title": "LIBERO-Spatial on H100",
+      "source": "https://arxiv.org/pdf/2612.40954",
+      "locator": "Table 3(a), page 6 of arXiv:2612.40954v1.",
+      "retrieved": "2026-12-26",
+      "condition": "The authors report success in simulation. They measured time and energy by replaying successful episodes on the Modal H100 with PyTorch eager.",
+      "note": "Energy covers the H100 GPU, the Jetson AGX Thor board input or the Jetson AGX Orin module. Compare only within a common setup.",
+      "columns": [
+        {
+          "name": "Success",
+          "definition": "Task success in simulation.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Request",
+          "definition": "Request latency.",
+          "unit": "ms",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Calls",
+          "definition": "Average calls per task.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Task",
+          "definition": "Elapsed time to execute a task.",
+          "unit": "s",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Inference",
+          "definition": "Share of task time spent on inference.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Action",
+          "definition": "Share of task time spent executing actions.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Energy",
+          "definition": "Energy consumed per task.",
+          "unit": "kJ",
+          "kind": "score",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "π0.5",
+          "values": [
+            98,
+            171.3,
+            21.8,
+            9.37,
+            39.9,
+            57.1,
+            1.35
+          ]
+        },
+        {
+          "label": "DM0.5",
+          "values": [
+            99,
+            672.4,
+            10.5,
+            12.17,
+            58.0,
+            41.5,
+            1.62
+          ]
+        },
+        {
+          "label": "Fast-WAM",
+          "values": [
+            97,
+            381.4,
+            10.7,
+            9.17,
+            44.5,
+            54.9,
+            1.25
+          ]
+        },
+        {
+          "label": "TurboVLA",
+          "values": [
+            97,
+            25.3,
+            8.7,
+            5.29,
+            4.2,
+            94.8,
+            0.64
+          ]
+        }
+      ]
+    },
+    {
+      "key": "h100-robotwin",
+      "title": "RoboTwin on H100",
+      "source": "https://arxiv.org/pdf/2612.40954",
+      "locator": "Table 3(a), page 6 of arXiv:2612.40954v1.",
+      "retrieved": "2026-12-26",
+      "condition": "The authors report success in simulation. They measured time and energy by replaying successful episodes on the Modal H100 with PyTorch eager.",
+      "note": "Energy covers the H100 GPU, the Jetson AGX Thor board input or the Jetson AGX Orin module. Compare only within a common setup.",
+      "columns": [
+        {
+          "name": "Success",
+          "definition": "Task success in simulation.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Request",
+          "definition": "Request latency.",
+          "unit": "ms",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Calls",
+          "definition": "Average calls per task.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Task",
+          "definition": "Elapsed time to execute a task.",
+          "unit": "s",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Inference",
+          "definition": "Share of task time spent on inference.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Action",
+          "definition": "Share of task time spent executing actions.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Energy",
+          "definition": "Energy consumed per task.",
+          "unit": "kJ",
+          "kind": "score",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "π0.5",
+          "values": [
+            58,
+            208.2,
+            4.2,
+            38.01,
+            2.3,
+            97.5,
+            4.64
+          ]
+        },
+        {
+          "label": "DM0.5",
+          "values": [
+            95,
+            784.3,
+            4.3,
+            62.13,
+            5.4,
+            94.4,
+            7.6
+          ]
+        },
+        {
+          "label": "Fast-WAM",
+          "values": [
+            99,
+            391.0,
+            8.5,
+            64.47,
+            5.2,
+            94.7,
+            7.91
+          ]
+        },
+        {
+          "label": "TurboVLA",
+          "values": [
+            88,
+            29.7,
+            191.0,
+            60.74,
+            9.3,
+            90.3,
+            7.47
+          ]
+        }
+      ]
+    },
+    {
+      "key": "edge-libero-spatial",
+      "title": "LIBERO-Spatial on Jetson",
+      "source": "https://arxiv.org/pdf/2612.40954",
+      "locator": "Table 3(b), page 6 of arXiv:2612.40954v1.",
+      "retrieved": "2026-12-26",
+      "condition": "The authors replayed successful episodes with PyTorch eager and default clock scaling. The H100 comparison appears in Table 3(a).",
+      "note": "Energy covers the H100 GPU, the Jetson AGX Thor board input or the Jetson AGX Orin module. Compare only within a common setup.",
+      "columns": [
+        {
+          "name": "Request",
+          "definition": "Request latency.",
+          "unit": "ms",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Task",
+          "definition": "Elapsed time to execute a task.",
+          "unit": "s",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Energy",
+          "definition": "Energy consumed per task.",
+          "unit": "kJ",
+          "kind": "score",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "π0.5",
+          "values": [
+            376.0,
+            13.47,
+            0.517
+          ],
+          "setting": "Thor"
+        },
+        {
+          "label": "π0.5",
+          "values": [
+            1562.4,
+            40.59,
+            0.535
+          ],
+          "setting": "Orin"
+        },
+        {
+          "label": "Fast-WAM",
+          "values": [
+            543.6,
+            10.58,
+            0.389
+          ],
+          "setting": "Thor"
+        },
+        {
+          "label": "Fast-WAM",
+          "values": [
+            2360.4,
+            30.1,
+            0.376
+          ],
+          "setting": "Orin"
+        }
+      ]
+    },
+    {
+      "key": "loaded-idle",
+      "title": "Power between requests",
+      "source": "https://arxiv.org/pdf/2612.40954",
+      "locator": "Table 4(a), page 7 of arXiv:2612.40954v1.",
+      "retrieved": "2026-12-26",
+      "condition": "Average power between replay requests on LIBERO-Spatial. A dash means the authors did not measure that policy.",
+      "note": "Energy covers the H100 GPU, the Jetson AGX Thor board input or the Jetson AGX Orin module. Compare only within a common setup.",
+      "columns": [
+        {
+          "name": "No model",
+          "definition": "Mean idle power in this condition.",
+          "unit": "W",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "π0.5",
+          "definition": "Mean idle power in this condition.",
+          "unit": "W",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "DM0.5",
+          "definition": "Mean idle power in this condition.",
+          "unit": "W",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Fast-WAM",
+          "definition": "Mean idle power in this condition.",
+          "unit": "W",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "TurboVLA",
+          "definition": "Mean idle power in this condition.",
+          "unit": "W",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "H100",
+          "values": [
+            71.7,
+            116.5,
+            111.4,
+            113.1,
+            110.0
+          ]
+        },
+        {
+          "label": "Thor",
+          "values": [
+            14.9,
+            22.6,
+            null,
+            22.6,
+            null
+          ]
+        },
+        {
+          "label": "Orin",
+          "values": [
+            4.1,
+            10.7,
+            null,
+            9.8,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "key": "thor-downclock",
+      "title": "Request timing after idle periods",
+      "source": "https://arxiv.org/pdf/2612.40954",
+      "locator": "Table 4(b), page 7 of arXiv:2612.40954v1.",
+      "retrieved": "2026-12-26",
+      "condition": "The authors ran π0.5 on Thor with default clock scaling. Each row supplies a request schedule from RoboTwin.",
+      "note": "Row labels identify the policy that supplied the schedule.",
+      "columns": [
+        {
+          "name": "Actions",
+          "definition": "Actions per call.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Gap",
+          "definition": "Interval between requests.",
+          "unit": "s",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Return",
+          "definition": "GPU clock when the call returned.",
+          "unit": "MHz",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Next",
+          "definition": "GPU clock at the next request.",
+          "unit": "MHz",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Request",
+          "definition": "Next request latency.",
+          "unit": "ms",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "π0.5",
+          "values": [
+            32,
+            9.6,
+            1386,
+            315,
+            346
+          ],
+          "setting": "Schedule for π0.5 inference"
+        },
+        {
+          "label": "DM0.5",
+          "values": [
+            50,
+            16.28,
+            1386,
+            315,
+            348
+          ],
+          "setting": "Schedule for π0.5 inference"
+        },
+        {
+          "label": "Fast-WAM",
+          "values": [
+            24,
+            7.63,
+            1386,
+            315,
+            345
+          ],
+          "setting": "Schedule for π0.5 inference"
+        },
+        {
+          "label": "TurboVLA",
+          "values": [
+            1,
+            0.288,
+            1386,
+            1287,
+            306
+          ],
+          "setting": "Schedule for π0.5 inference"
+        }
+      ]
+    },
+    {
+      "key": "h100-runtimes",
+      "title": "Runtime changes on H100",
+      "source": "https://arxiv.org/pdf/2612.40954",
+      "locator": "Table 4(c), page 7 of arXiv:2612.40954v1.",
+      "retrieved": "2026-12-26",
+      "condition": "The authors replayed LIBERO-Spatial tasks on H100. They report speedups relative to PyTorch eager in Table 3(a).",
+      "note": "Energy covers the H100 GPU, the Jetson AGX Thor board input or the Jetson AGX Orin module. Compare only within a common setup.",
+      "columns": [
+        {
+          "name": "Request",
+          "definition": "Request latency.",
+          "unit": "ms",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Request speedup",
+          "definition": "Request speedup relative to PyTorch eager.",
+          "unit": "×",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Task",
+          "definition": "Elapsed time to execute a task.",
+          "unit": "s",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Task speedup",
+          "definition": "Task speedup relative to PyTorch eager.",
+          "unit": "×",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Energy",
+          "definition": "Energy consumed per task.",
+          "unit": "kJ",
+          "kind": "score",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "π0.5",
+          "values": [
+            53.0,
+            3.23,
+            6.42,
+            1.46,
+            1.0
+          ],
+          "setting": "JAX/XLA"
+        },
+        {
+          "label": "π0.5",
+          "values": [
+            38.4,
+            4.46,
+            6.1,
+            1.54,
+            0.908
+          ],
+          "setting": "Inductor"
+        },
+        {
+          "label": "Fast-WAM",
+          "values": [
+            107.6,
+            3.54,
+            6.2,
+            1.48,
+            0.879
+          ],
+          "setting": "CUDA graph"
+        },
+        {
+          "label": "Fast-WAM",
+          "values": [
+            140.9,
+            2.71,
+            6.55,
+            1.4,
+            0.901
+          ],
+          "setting": "Inductor"
+        }
+      ]
+    },
+    {
+      "key": "thor-clocks",
+      "title": "Compute and memory clock settings on Thor",
+      "source": "https://arxiv.org/pdf/2612.40954",
+      "locator": "Table 4(d), page 7 of arXiv:2612.40954v1.",
+      "retrieved": "2026-12-26",
+      "condition": "On Jetson AGX Thor the authors vary compute and memory clocks independently. Each row identifies the policy and clock settings.",
+      "note": "Energy covers the H100 GPU, the Jetson AGX Thor board input or the Jetson AGX Orin module. Compare only within a common setup.",
+      "columns": [
+        {
+          "name": "Compute clock",
+          "definition": "Compute clock setting.",
+          "unit": "MHz",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Memory clock",
+          "definition": "Memory clock setting.",
+          "unit": "MHz",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Request",
+          "definition": "Request latency.",
+          "unit": "ms",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Task",
+          "definition": "Elapsed time to execute a task.",
+          "unit": "s",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Energy",
+          "definition": "Energy consumed per task.",
+          "unit": "kJ",
+          "kind": "score",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "DM0.5",
+          "values": [
+            1386,
+            4266,
+            383.9,
+            9.23,
+            0.352
+          ],
+          "setting": "1386 MHz compute, 4266 MHz memory"
+        },
+        {
+          "label": "Fast-WAM",
+          "values": [
+            1386,
+            4266,
+            298.2,
+            8.72,
+            0.323
+          ],
+          "setting": "1386 MHz compute, 4266 MHz memory"
+        },
+        {
+          "label": "DM0.5",
+          "values": [
+            999,
+            4266,
+            454.2,
+            9.98,
+            0.348
+          ],
+          "setting": "999 MHz compute, 4266 MHz memory"
+        },
+        {
+          "label": "Fast-WAM",
+          "values": [
+            999,
+            4266,
+            332.8,
+            9.1,
+            0.312
+          ],
+          "setting": "999 MHz compute, 4266 MHz memory"
+        },
+        {
+          "label": "DM0.5",
+          "values": [
+            504,
+            4266,
+            777.7,
+            13.43,
+            0.406
+          ],
+          "setting": "504 MHz compute, 4266 MHz memory"
+        },
+        {
+          "label": "Fast-WAM",
+          "values": [
+            504,
+            4266,
+            590.0,
+            11.98,
+            0.366
+          ],
+          "setting": "504 MHz compute, 4266 MHz memory"
+        },
+        {
+          "label": "DM0.5",
+          "values": [
+            1386,
+            2750,
+            454.8,
+            9.99,
+            0.371
+          ],
+          "setting": "1386 MHz compute, 2750 MHz memory"
+        },
+        {
+          "label": "Fast-WAM",
+          "values": [
+            1386,
+            2750,
+            391.0,
+            9.75,
+            0.352
+          ],
+          "setting": "1386 MHz compute, 2750 MHz memory"
+        },
+        {
+          "label": "DM0.5",
+          "values": [
+            1386,
+            665.6,
+            1234.6,
+            18.31,
+            0.564
+          ],
+          "setting": "1386 MHz compute, 665.6 MHz memory"
+        },
+        {
+          "label": "Fast-WAM",
+          "values": [
+            1386,
+            665.6,
+            1367.9,
+            20.68,
+            0.615
+          ],
+          "setting": "1386 MHz compute, 665.6 MHz memory"
+        }
+      ]
+    },
+    {
+      "key": "controllers",
+      "title": "Controller placement on Jetson",
+      "source": "https://arxiv.org/pdf/2612.40954",
+      "locator": "Table 5, page 8 of arXiv:2612.40954v1.",
+      "retrieved": "2026-12-26",
+      "condition": "ONNX Runtime releases 5,000 updates at 50 Hz over 100 seconds with maximum clocks. CPU runs use eight threads. Percentiles cover completed updates.",
+      "note": "Energy covers the H100 GPU, the Jetson AGX Thor board input or the Jetson AGX Orin module. Compare only within a common setup.",
+      "columns": [
+        {
+          "name": "P50",
+          "definition": "Median response time.",
+          "unit": "ms",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "P99",
+          "definition": "99th percentile of response time.",
+          "unit": "ms",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Energy",
+          "definition": "Window energy divided by completed updates.",
+          "unit": "J/update",
+          "kind": "score",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "HOMIE",
+          "values": [
+            0.144,
+            0.3,
+            0.494
+          ],
+          "setting": "Thor CPU"
+        },
+        {
+          "label": "HOMIE",
+          "values": [
+            0.361,
+            0.62,
+            0.5
+          ],
+          "setting": "Thor GPU"
+        },
+        {
+          "label": "Full SONIC",
+          "values": [
+            3.005,
+            4.355,
+            0.543
+          ],
+          "setting": "Thor CPU"
+        },
+        {
+          "label": "Full SONIC",
+          "values": [
+            1.592,
+            2.082,
+            0.54
+          ],
+          "setting": "Thor GPU"
+        },
+        {
+          "label": "Metatron",
+          "values": [
+            35.229,
+            45.048,
+            1.049
+          ],
+          "setting": "Thor CPU"
+        },
+        {
+          "label": "Metatron",
+          "values": [
+            6.968,
+            7.808,
+            0.703
+          ],
+          "setting": "Thor GPU"
+        },
+        {
+          "label": "HOMIE",
+          "values": [
+            0.259,
+            0.317,
+            0.132
+          ],
+          "setting": "Orin CPU"
+        },
+        {
+          "label": "HOMIE",
+          "values": [
+            0.869,
+            0.925,
+            0.132
+          ],
+          "setting": "Orin GPU"
+        },
+        {
+          "label": "Full SONIC",
+          "values": [
+            6.372,
+            7.054,
+            0.184
+          ],
+          "setting": "Orin CPU"
+        },
+        {
+          "label": "Full SONIC",
+          "values": [
+            3.612,
+            3.68,
+            0.17
+          ],
+          "setting": "Orin GPU"
+        },
+        {
+          "label": "Metatron",
+          "values": [
+            208.078,
+            221.711,
+            1.922
+          ],
+          "setting": "Orin CPU"
+        },
+        {
+          "label": "Metatron",
+          "values": [
+            38.654,
+            48.423,
+            0.338
+          ],
+          "setting": "Orin GPU"
+        }
+      ],
+      "displayDecimals": 3
+    },
+    {
+      "key": "agent-replay",
+      "title": "Robot-use agent replay",
+      "source": "https://arxiv.org/pdf/2612.40954",
+      "locator": "Table 6 and Section 5.6, page 8 of arXiv:2612.40954v1.",
+      "retrieved": "2026-12-26",
+      "condition": "Each agent replayed one successful trajectory with new model requests. The agents used different tasks and execution methods.",
+      "note": "PEAR ran locally. The cloud run counts only client energy.",
+      "columns": [
+        {
+          "name": "Calls",
+          "definition": "Model requests.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "P50",
+          "definition": "Median request latency.",
+          "unit": "s",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "P99",
+          "definition": "99th percentile of request latency.",
+          "unit": "s",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Replay",
+          "definition": "Total replay duration.",
+          "unit": "s",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Energy",
+          "definition": "Energy at the Thor board input.",
+          "unit": "kJ",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "PEAR",
+          "values": [
+            10,
+            92.96,
+            312.79,
+            1324.45,
+            97.043
+          ],
+          "setting": "LIBERO-Spatial with a local 27B model on Thor"
+        },
+        {
+          "label": "uni-robot-agent",
+          "values": [
+            7,
+            5.17,
+            10.29,
+            40.17,
+            0.819
+          ],
+          "setting": "RoboDojo toy-car pickup with GPT-6 Astra in the cloud"
+        }
+      ]
+    },
+    {
+      "key": "real-robot",
+      "title": "Franka arm deployment",
+      "source": "https://arxiv.org/pdf/2612.40954",
+      "locator": "Section 5.5, page 8 of arXiv:2612.40954v1.",
+      "retrieved": "2026-12-26",
+      "condition": "The authors used a Franka arm and an RTX 5090 host to pick up a green cube.",
+      "note": "The target displacement was 10 cm. These are single deployment measurements.",
+      "columns": [
+        {
+          "name": "P50",
+          "definition": "Median request latency.",
+          "unit": "ms",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Inference",
+          "definition": "Inference updates per second.",
+          "unit": "Hz",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Commands",
+          "definition": "Action commands per second.",
+          "unit": "Hz",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Displacement",
+          "definition": "Distance traveled.",
+          "unit": "cm",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Duration",
+          "definition": "Time to cover the recorded distance.",
+          "unit": "s",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "π0.5",
+          "values": [
+            63.69,
+            1.821,
+            14.59,
+            9.86,
+            3.187
+          ],
+          "setting": "Franka arm with RTX 5090"
+        }
+      ]
+    },
+    {
+      "key": "denoising",
+      "title": "Denoising steps and prediction errors",
+      "source": "https://arxiv.org/pdf/2612.40954",
+      "locator": "Table 7(a), page 11 of arXiv:2612.40954v1.",
+      "retrieved": "2026-12-26",
+      "condition": "The authors tested two policies on LIBERO-Spatial. H100 results use successful episodes from 50 Runpod trials per setting. Table 3(a) uses 100 Modal trials.",
+      "note": "Model estimates and measurements occupy different columns. Signed differences come from the paper. Success counts use 50 trials per setting.",
+      "columns": [
+        {
+          "name": "Steps",
+          "definition": "Denoising steps per call.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Fixed",
+          "definition": "Fixed request cost.",
+          "unit": "ms",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Per step",
+          "definition": "Additional cost per step.",
+          "unit": "ms",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Modeled call",
+          "definition": "Estimated call latency.",
+          "unit": "ms",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Measured call",
+          "definition": "Observed call latency.",
+          "unit": "ms",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Call error",
+          "definition": "Signed percentage difference in call latency.",
+          "unit": "percent",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Modeled task",
+          "definition": "Estimated task time.",
+          "unit": "s",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Measured task",
+          "definition": "Observed task time.",
+          "unit": "s",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Task error",
+          "definition": "Signed percentage difference in task time.",
+          "unit": "percent",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Success",
+          "definition": "Successful trials out of 50.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "π0.5",
+          "values": [
+            10,
+            35.4,
+            10.42,
+            139.6,
+            149.0,
+            -6.3,
+            8.208,
+            8.476,
+            -3.16,
+            48
+          ],
+          "setting": "H100 with 10 steps"
+        },
+        {
+          "label": "π0.5",
+          "values": [
+            5,
+            35.2,
+            10.58,
+            88.1,
+            96.0,
+            -8.3,
+            7.169,
+            7.408,
+            -3.24,
+            49
+          ],
+          "setting": "H100 with 5 steps"
+        },
+        {
+          "label": "π0.5",
+          "values": [
+            2,
+            34.2,
+            10.32,
+            54.8,
+            61.1,
+            -10.2,
+            6.482,
+            6.683,
+            -3.01,
+            49
+          ],
+          "setting": "H100 with 2 steps"
+        },
+        {
+          "label": "π0.5",
+          "values": [
+            10,
+            153.7,
+            22.13,
+            375.0,
+            376.0,
+            -0.3,
+            13.443,
+            13.471,
+            -0.21,
+            48
+          ],
+          "setting": "Thor with 10 steps"
+        },
+        {
+          "label": "π0.5",
+          "values": [
+            5,
+            157.4,
+            26.73,
+            291.1,
+            290.9,
+            0.0,
+            11.381,
+            11.389,
+            -0.07,
+            48
+          ],
+          "setting": "Thor with 5 steps"
+        },
+        {
+          "label": "π0.5",
+          "values": [
+            2,
+            156.0,
+            28.94,
+            213.9,
+            216.7,
+            -1.3,
+            9.821,
+            9.889,
+            -0.69,
+            50
+          ],
+          "setting": "Thor with 2 steps"
+        },
+        {
+          "label": "π0.5",
+          "values": [
+            10,
+            668.1,
+            71.94,
+            1387.5,
+            1562.4,
+            -11.2,
+            36.46,
+            40.592,
+            -10.18,
+            50
+          ],
+          "setting": "Orin with 10 steps"
+        },
+        {
+          "label": "π0.5",
+          "values": [
+            5,
+            668.2,
+            74.85,
+            1042.5,
+            1186.1,
+            -12.1,
+            27.92,
+            31.057,
+            -10.1,
+            49
+          ],
+          "setting": "Orin with 5 steps"
+        },
+        {
+          "label": "π0.5",
+          "values": [
+            2,
+            667.8,
+            85.85,
+            839.5,
+            975.2,
+            -13.9,
+            24.372,
+            27.449,
+            -11.21,
+            49
+          ],
+          "setting": "Orin with 2 steps"
+        },
+        {
+          "label": "Fast-WAM",
+          "values": [
+            10,
+            56.5,
+            25.14,
+            307.8,
+            337.4,
+            -8.8,
+            8.258,
+            8.628,
+            -4.29,
+            48
+          ],
+          "setting": "H100 with 10 steps"
+        },
+        {
+          "label": "Fast-WAM",
+          "values": [
+            5,
+            57.2,
+            25.58,
+            185.1,
+            195.2,
+            -5.2,
+            6.935,
+            7.105,
+            -2.4,
+            50
+          ],
+          "setting": "H100 with 5 steps"
+        },
+        {
+          "label": "Fast-WAM",
+          "values": [
+            2,
+            57.7,
+            26.1,
+            109.9,
+            114.9,
+            -4.3,
+            6.123,
+            6.235,
+            -1.8,
+            50
+          ],
+          "setting": "H100 with 2 steps"
+        },
+        {
+          "label": "Fast-WAM",
+          "values": [
+            10,
+            192.5,
+            35.33,
+            545.8,
+            543.6,
+            0.4,
+            10.596,
+            10.578,
+            0.17,
+            49
+          ],
+          "setting": "Thor with 10 steps"
+        },
+        {
+          "label": "Fast-WAM",
+          "values": [
+            5,
+            196.2,
+            41.98,
+            406.1,
+            403.2,
+            0.7,
+            9.387,
+            9.36,
+            0.28,
+            49
+          ],
+          "setting": "Thor with 5 steps"
+        },
+        {
+          "label": "Fast-WAM",
+          "values": [
+            2,
+            202.0,
+            51.81,
+            305.7,
+            303.7,
+            0.7,
+            8.203,
+            8.187,
+            0.2,
+            49
+          ],
+          "setting": "Thor with 2 steps"
+        },
+        {
+          "label": "Fast-WAM",
+          "values": [
+            10,
+            743.9,
+            157.9,
+            2322.9,
+            2360.4,
+            -1.6,
+            29.691,
+            30.104,
+            -1.37,
+            50
+          ],
+          "setting": "Orin with 10 steps"
+        },
+        {
+          "label": "Fast-WAM",
+          "values": [
+            5,
+            738.7,
+            156.74,
+            1522.4,
+            1578.7,
+            -3.6,
+            21.033,
+            21.644,
+            -2.82,
+            50
+          ],
+          "setting": "Orin with 5 steps"
+        },
+        {
+          "label": "Fast-WAM",
+          "values": [
+            2,
+            734.6,
+            156.19,
+            1047.0,
+            1075.7,
+            -2.7,
+            16.203,
+            16.527,
+            -1.96,
+            50
+          ],
+          "setting": "Orin with 2 steps"
+        }
+      ]
+    },
+    {
+      "key": "execution",
+      "title": "Execution horizons and early dispatch",
+      "source": "https://arxiv.org/pdf/2612.40954",
+      "locator": "Table 7(b), page 11 of arXiv:2612.40954v1.",
+      "retrieved": "2026-12-26",
+      "condition": "The authors tested two policies on LIBERO-Spatial. H100 results use successful episodes from 50 Runpod trials per setting. Table 3(a) uses 100 Modal trials.",
+      "note": "Longer horizons change π0.5 from 5 to 10 actions and Fast-WAM from 10 to 32. Early dispatch starts one or two actions before the current chunk ends.",
+      "columns": [
+        {
+          "name": "Calls",
+          "definition": "Observed calls.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Wait",
+          "definition": "Estimated exposed wait per call.",
+          "unit": "ms",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Actions",
+          "definition": "Observed executed actions.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Modeled task",
+          "definition": "Estimated task time.",
+          "unit": "s",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Measured task",
+          "definition": "Observed task time.",
+          "unit": "s",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Task error",
+          "definition": "Signed percentage difference in task time.",
+          "unit": "percent",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Success",
+          "definition": "Successful trials out of 50.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "π0.5",
+          "values": [
+            21.33,
+            135.4,
+            104.58,
+            8.118,
+            8.476,
+            -4.2,
+            48
+          ],
+          "setting": "H100 · Standard"
+        },
+        {
+          "label": "π0.5",
+          "values": [
+            10.96,
+            144.0,
+            104.63,
+            6.81,
+            6.903,
+            -1.3,
+            49
+          ],
+          "setting": "H100 · Longer horizon"
+        },
+        {
+          "label": "π0.5",
+          "values": [
+            23.52,
+            100.8,
+            114.58,
+            8.1,
+            8.125,
+            -0.3,
+            50
+          ],
+          "setting": "H100 · Dispatch 1 early"
+        },
+        {
+          "label": "π0.5",
+          "values": [
+            27.15,
+            44.6,
+            131.8,
+            7.801,
+            8.019,
+            -2.7,
+            46
+          ],
+          "setting": "H100 · Dispatch 2 early"
+        },
+        {
+          "label": "π0.5",
+          "values": [
+            21.65,
+            369.5,
+            106.29,
+            13.314,
+            13.471,
+            -1.2,
+            48
+          ],
+          "setting": "Thor · Standard"
+        },
+        {
+          "label": "π0.5",
+          "values": [
+            10.83,
+            374.8,
+            103.87,
+            9.253,
+            9.319,
+            -0.7,
+            47
+          ],
+          "setting": "Thor · Longer horizon"
+        },
+        {
+          "label": "π0.5",
+          "values": [
+            23.29,
+            314.5,
+            113.47,
+            12.999,
+            13.15,
+            -1.1,
+            49
+          ],
+          "setting": "Thor · Dispatch 1 early"
+        },
+        {
+          "label": "π0.5",
+          "values": [
+            27.13,
+            260.1,
+            131.67,
+            13.641,
+            13.819,
+            -1.3,
+            45
+          ],
+          "setting": "Thor · Dispatch 2 early"
+        },
+        {
+          "label": "π0.5",
+          "values": [
+            22.4,
+            1515.4,
+            109.0,
+            39.394,
+            40.592,
+            -3.0,
+            50
+          ],
+          "setting": "Orin · Standard"
+        },
+        {
+          "label": "π0.5",
+          "values": [
+            11.6,
+            1563.4,
+            111.1,
+            23.69,
+            23.259,
+            1.9,
+            50
+          ],
+          "setting": "Orin · Longer horizon"
+        },
+        {
+          "label": "π0.5",
+          "values": [
+            24.35,
+            1483.0,
+            118.8,
+            42.05,
+            41.534,
+            1.2,
+            49
+          ],
+          "setting": "Orin · Dispatch 1 early"
+        },
+        {
+          "label": "π0.5",
+          "values": [
+            27.4,
+            1391.2,
+            133.63,
+            44.8,
+            46.669,
+            -4.0,
+            43
+          ],
+          "setting": "Orin · Dispatch 2 early"
+        },
+        {
+          "label": "Fast-WAM",
+          "values": [
+            10.54,
+            326.2,
+            100.25,
+            8.451,
+            8.628,
+            -2.1,
+            48
+          ],
+          "setting": "H100 · Standard"
+        },
+        {
+          "label": "Fast-WAM",
+          "values": [
+            3.53,
+            321.5,
+            97.64,
+            6.017,
+            6.081,
+            -1.1,
+            45
+          ],
+          "setting": "H100 · Longer horizon"
+        },
+        {
+          "label": "Fast-WAM",
+          "values": [
+            12.02,
+            265.7,
+            115.11,
+            8.949,
+            9.046,
+            -1.1,
+            46
+          ],
+          "setting": "H100 · Dispatch 1 early"
+        },
+        {
+          "label": "Fast-WAM",
+          "values": [
+            14.03,
+            209.8,
+            133.32,
+            9.61,
+            9.997,
+            -3.9,
+            40
+          ],
+          "setting": "H100 · Dispatch 2 early"
+        },
+        {
+          "label": "Fast-WAM",
+          "values": [
+            10.35,
+            546.4,
+            98.84,
+            10.597,
+            10.578,
+            0.2,
+            49
+          ],
+          "setting": "Thor · Standard"
+        },
+        {
+          "label": "Fast-WAM",
+          "values": [
+            3.72,
+            564.5,
+            102.96,
+            7.248,
+            7.234,
+            0.2,
+            47
+          ],
+          "setting": "Thor · Longer horizon"
+        },
+        {
+          "label": "Fast-WAM",
+          "values": [
+            11.7,
+            497.5,
+            111.47,
+            11.394,
+            11.365,
+            0.3,
+            47
+          ],
+          "setting": "Thor · Dispatch 1 early"
+        },
+        {
+          "label": "Fast-WAM",
+          "values": [
+            13.22,
+            443.8,
+            125.95,
+            12.164,
+            12.164,
+            0.0,
+            40
+          ],
+          "setting": "Thor · Dispatch 2 early"
+        },
+        {
+          "label": "Fast-WAM",
+          "values": [
+            10.6,
+            2465.6,
+            101.4,
+            31.205,
+            30.104,
+            3.7,
+            50
+          ],
+          "setting": "Orin · Standard"
+        },
+        {
+          "label": "Fast-WAM",
+          "values": [
+            3.47,
+            2346.4,
+            99.06,
+            13.095,
+            12.956,
+            1.1,
+            47
+          ],
+          "setting": "Orin · Longer horizon"
+        },
+        {
+          "label": "Fast-WAM",
+          "values": [
+            11.33,
+            2288.8,
+            107.39,
+            31.302,
+            31.627,
+            -1.0,
+            46
+          ],
+          "setting": "Orin · Dispatch 1 early"
+        },
+        {
+          "label": "Fast-WAM",
+          "values": [
+            12.12,
+            2207.3,
+            115.29,
+            32.517,
+            33.072,
+            -1.7,
+            41
+          ],
+          "setting": "Orin · Dispatch 2 early"
+        }
+      ]
+    },
+    {
+      "key": "energy-validation",
+      "title": "Energy prediction and clock caps",
+      "source": "https://arxiv.org/pdf/2612.40954",
+      "locator": "Table 7(c), page 11 of arXiv:2612.40954v1.",
+      "retrieved": "2026-12-26",
+      "condition": "On LIBERO-Spatial, Thor uses a cap of 999 MHz instead of 1386 MHz. Orin uses 408 MHz instead of 612 MHz.",
+      "note": "Energy covers the Thor board or Orin module. The authors report GPU rail energy only for Thor.",
+      "columns": [
+        {
+          "name": "Inference power",
+          "definition": "Power during inference.",
+          "unit": "W",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Wait power",
+          "definition": "Power while waiting.",
+          "unit": "W",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Inference time",
+          "definition": "Time spent on inference.",
+          "unit": "s",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Wait time",
+          "definition": "Time spent waiting.",
+          "unit": "s",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Modeled energy",
+          "definition": "Estimated task energy.",
+          "unit": "J",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Measured energy",
+          "definition": "Observed task energy.",
+          "unit": "J",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Energy error",
+          "definition": "Signed percentage difference in energy.",
+          "unit": "percent",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "GPU energy",
+          "definition": "Energy on the Thor GPU rail.",
+          "unit": "J",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "π0.5",
+          "values": [
+            49.0,
+            22.4,
+            7.99,
+            5.33,
+            511.3,
+            516.9,
+            -1.1,
+            176.5
+          ],
+          "setting": "Thor · Default"
+        },
+        {
+          "label": "π0.5",
+          "values": [
+            44.6,
+            21.5,
+            8.29,
+            5.34,
+            484.4,
+            489.4,
+            -1.0,
+            143.3
+          ],
+          "setting": "Thor · Capped"
+        },
+        {
+          "label": "π0.5",
+          "values": [
+            13.9,
+            10.8,
+            33.92,
+            5.47,
+            530.0,
+            535.4,
+            -1.0,
+            null
+          ],
+          "setting": "Orin · Default"
+        },
+        {
+          "label": "π0.5",
+          "values": [
+            12.6,
+            10.3,
+            39.82,
+            5.47,
+            556.3,
+            562.2,
+            -1.1,
+            null
+          ],
+          "setting": "Orin · Capped"
+        },
+        {
+          "label": "Fast-WAM",
+          "values": [
+            49.2,
+            22.5,
+            5.65,
+            4.95,
+            389.6,
+            389.3,
+            0.1,
+            117.8
+          ],
+          "setting": "Thor · Default"
+        },
+        {
+          "label": "Fast-WAM",
+          "values": [
+            43.1,
+            21.7,
+            6.12,
+            4.95,
+            371.4,
+            374.7,
+            -0.9,
+            92.9
+          ],
+          "setting": "Thor · Capped"
+        },
+        {
+          "label": "Fast-WAM",
+          "values": [
+            12.9,
+            9.6,
+            26.12,
+            5.08,
+            385.6,
+            375.5,
+            2.7,
+            null
+          ],
+          "setting": "Orin · Default"
+        },
+        {
+          "label": "Fast-WAM",
+          "values": [
+            12.4,
+            9.5,
+            27.71,
+            5.08,
+            390.3,
+            378.7,
+            3.0,
+            null
+          ],
+          "setting": "Orin · Capped"
+        }
+      ]
+    },
+    {
+      "key": "h100-headroom",
+      "title": "Estimated performance limits",
+      "source": "https://arxiv.org/pdf/2612.40954",
+      "locator": "Table 7(d), page 11 of arXiv:2612.40954v1.",
+      "retrieved": "2026-12-26",
+      "condition": "The authors estimate speedup limits from the H100 measurements in Table 3. These bounds assume removal of a source of delay.",
+      "note": "The three speedup limits are estimates. The energy column reports a share.",
+      "columns": [
+        {
+          "name": "Wait, task",
+          "definition": "Task speedup limit after removing exposed waits.",
+          "unit": "×",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Kernels, call",
+          "definition": "Call speedup limit after removing kernel time.",
+          "unit": "×",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Kernels, task",
+          "definition": "Task speedup limit after removing kernel time.",
+          "unit": "×",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Energy",
+          "definition": "GPU energy share above loaded idle power while the robot acts.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "π0.5",
+          "values": [
+            1.66,
+            1.38,
+            1.12,
+            54
+          ],
+          "setting": "LIBERO-Spatial"
+        },
+        {
+          "label": "π0.5",
+          "values": [
+            1.02,
+            1.3,
+            1.01,
+            7
+          ],
+          "setting": "RoboTwin"
+        },
+        {
+          "label": "DM0.5",
+          "values": [
+            2.38,
+            1.15,
+            1.08,
+            65
+          ],
+          "setting": "LIBERO-Spatial"
+        },
+        {
+          "label": "DM0.5",
+          "values": [
+            1.06,
+            1.19,
+            1.01,
+            14
+          ],
+          "setting": "RoboTwin"
+        },
+        {
+          "label": "Fast-WAM",
+          "values": [
+            1.8,
+            1.29,
+            1.11,
+            54
+          ],
+          "setting": "LIBERO-Spatial"
+        },
+        {
+          "label": "Fast-WAM",
+          "values": [
+            1.05,
+            1.26,
+            1.01,
+            13
+          ],
+          "setting": "RoboTwin"
+        },
+        {
+          "label": "TurboVLA",
+          "values": [
+            1.04,
+            1.19,
+            1.01,
+            14
+          ],
+          "setting": "LIBERO-Spatial"
+        },
+        {
+          "label": "TurboVLA",
+          "values": [
+            1.1,
+            1.23,
+            1.02,
+            19
+          ],
+          "setting": "RoboTwin"
+        }
+      ]
+    },
+    {
+      "key": "coexecution",
+      "title": "Controller and policy response times",
+      "source": "https://arxiv.org/pdf/2612.40954",
+      "locator": "Table 8(a), page 12 of arXiv:2612.40954v1.",
+      "retrieved": "2026-12-26",
+      "condition": "Controllers run at 50 Hz. Jetson platforms use default clock scaling. Response times cover completed requests only. Table 9 gives request counts.",
+      "note": "Original means uncoordinated execution. Green contexts partition the GPU. Policy Backbone combines control priority and single submission.",
+      "columns": [
+        {
+          "name": "Control P50",
+          "definition": "Median controller response.",
+          "unit": "ms",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Control P99",
+          "definition": "99th percentile of controller response.",
+          "unit": "ms",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "High-level P50",
+          "definition": "Median high-level response.",
+          "unit": "ms",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "High-level P99",
+          "definition": "99th percentile of high-level response.",
+          "unit": "ms",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "GR00T N1.6 (3 Hz) + HOMIE",
+          "values": [
+            0.98,
+            1.812,
+            89.5,
+            92.4
+          ],
+          "setting": "H100 · Original"
+        },
+        {
+          "label": "GR00T N1.6 (3 Hz) + HOMIE",
+          "values": [
+            0.983,
+            1.785,
+            80.5,
+            101.6
+          ],
+          "setting": "H100 · Green contexts"
+        },
+        {
+          "label": "GR00T N1.6 (3 Hz) + HOMIE",
+          "values": [
+            0.714,
+            1.252,
+            88.4,
+            94.3
+          ],
+          "setting": "H100 · Policy Backbone"
+        },
+        {
+          "label": "OpenHLM (1.2 Hz) + full SONIC",
+          "values": [
+            1.714,
+            5.392,
+            140.8,
+            171.0
+          ],
+          "setting": "H100 · Original"
+        },
+        {
+          "label": "OpenHLM (1.2 Hz) + full SONIC",
+          "values": [
+            1.771,
+            2.959,
+            154.1,
+            199.4
+          ],
+          "setting": "H100 · Green contexts"
+        },
+        {
+          "label": "OpenHLM (1.2 Hz) + full SONIC",
+          "values": [
+            1.15,
+            1.812,
+            136.7,
+            161.0
+          ],
+          "setting": "H100 · Policy Backbone"
+        },
+        {
+          "label": "Ψ0 (2 Hz) + SONIC decoder",
+          "values": [
+            1.235,
+            2.251,
+            223.6,
+            248.1
+          ],
+          "setting": "H100 · Original"
+        },
+        {
+          "label": "Ψ0 (2 Hz) + SONIC decoder",
+          "values": [
+            1.049,
+            1.776,
+            229.4,
+            273.9
+          ],
+          "setting": "H100 · Green contexts"
+        },
+        {
+          "label": "Ψ0 (2 Hz) + SONIC decoder",
+          "values": [
+            0.782,
+            1.355,
+            216.8,
+            234.6
+          ],
+          "setting": "H100 · Policy Backbone"
+        },
+        {
+          "label": "GR00T N1.6 (3 Hz) + HOMIE",
+          "values": [
+            0.972,
+            5.247,
+            137.4,
+            146.2
+          ],
+          "setting": "Thor · Original"
+        },
+        {
+          "label": "GR00T N1.6 (3 Hz) + HOMIE",
+          "values": [
+            0.944,
+            1.745,
+            172.1,
+            182.6
+          ],
+          "setting": "Thor · Green contexts"
+        },
+        {
+          "label": "GR00T N1.6 (3 Hz) + HOMIE",
+          "values": [
+            0.613,
+            1.043,
+            133.1,
+            140.4
+          ],
+          "setting": "Thor · Policy Backbone"
+        },
+        {
+          "label": "OpenHLM (1.2 Hz) + full SONIC",
+          "values": [
+            2.791,
+            21.949,
+            380.8,
+            399.9
+          ],
+          "setting": "Thor · Original"
+        },
+        {
+          "label": "OpenHLM (1.2 Hz) + full SONIC",
+          "values": [
+            5.995,
+            14.436,
+            408.8,
+            426.4
+          ],
+          "setting": "Thor · Green contexts"
+        },
+        {
+          "label": "OpenHLM (1.2 Hz) + full SONIC",
+          "values": [
+            1.82,
+            4.371,
+            317.0,
+            349.1
+          ],
+          "setting": "Thor · Policy Backbone"
+        },
+        {
+          "label": "Ψ0 (2 Hz) + SONIC decoder",
+          "values": [
+            1.311,
+            7.022,
+            483.7,
+            521.3
+          ],
+          "setting": "Thor · Original"
+        },
+        {
+          "label": "Ψ0 (2 Hz) + SONIC decoder",
+          "values": [
+            1.561,
+            4.326,
+            710.6,
+            1048.0
+          ],
+          "setting": "Thor · Green contexts"
+        },
+        {
+          "label": "Ψ0 (2 Hz) + SONIC decoder",
+          "values": [
+            0.523,
+            1.202,
+            480.4,
+            504.5
+          ],
+          "setting": "Thor · Policy Backbone"
+        },
+        {
+          "label": "GR00T N1.6 (3 Hz) + HOMIE",
+          "values": [
+            2.023,
+            4.067,
+            578.6,
+            739.2
+          ],
+          "setting": "Orin · Original"
+        },
+        {
+          "label": "GR00T N1.6 (3 Hz) + HOMIE",
+          "values": [
+            1.086,
+            2.435,
+            595.2,
+            755.5
+          ],
+          "setting": "Orin · Green contexts"
+        },
+        {
+          "label": "GR00T N1.6 (3 Hz) + HOMIE",
+          "values": [
+            0.462,
+            1.46,
+            558.5,
+            719.4
+          ],
+          "setting": "Orin · Policy Backbone"
+        },
+        {
+          "label": "OpenHLM (1.2 Hz) + full SONIC",
+          "values": [
+            8.06,
+            10.031,
+            1982.1,
+            2389.2
+          ],
+          "setting": "Orin · Original"
+        },
+        {
+          "label": "OpenHLM (1.2 Hz) + full SONIC",
+          "values": [
+            12.7,
+            19.145,
+            3858.2,
+            4278.1
+          ],
+          "setting": "Orin · Green contexts"
+        },
+        {
+          "label": "OpenHLM (1.2 Hz) + full SONIC",
+          "values": [
+            4.581,
+            6.868,
+            1898.6,
+            2277.9
+          ],
+          "setting": "Orin · Policy Backbone"
+        },
+        {
+          "label": "Ψ0 (2 Hz) + SONIC decoder",
+          "values": [
+            1.488,
+            3.908,
+            1450.7,
+            1686.4
+          ],
+          "setting": "Orin · Original"
+        },
+        {
+          "label": "Ψ0 (2 Hz) + SONIC decoder",
+          "values": [
+            2.711,
+            3.815,
+            2219.8,
+            2559.4
+          ],
+          "setting": "Orin · Green contexts"
+        },
+        {
+          "label": "Ψ0 (2 Hz) + SONIC decoder",
+          "values": [
+            0.996,
+            1.965,
+            1410.4,
+            1668.0
+          ],
+          "setting": "Orin · Policy Backbone"
+        }
+      ]
+    },
+    {
+      "key": "scheduler-ablation",
+      "title": "Individual scheduler changes",
+      "source": "https://arxiv.org/pdf/2612.40954",
+      "locator": "Table 8(b), page 12 of arXiv:2612.40954v1.",
+      "retrieved": "2026-12-26",
+      "condition": "Controllers run at 50 Hz. Jetson platforms use default clock scaling. Response times cover completed requests only. Table 9 gives request counts.",
+      "note": "Control first uses a high-priority stream. Single submission retains intermediates on the GPU. Table 8(a) supplies the unchanged and combined conditions.",
+      "columns": [
+        {
+          "name": "Control P50",
+          "definition": "Median controller response.",
+          "unit": "ms",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Control P99",
+          "definition": "99th percentile of controller response.",
+          "unit": "ms",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "High-level P50",
+          "definition": "Median high-level response.",
+          "unit": "ms",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "High-level P99",
+          "definition": "99th percentile of high-level response.",
+          "unit": "ms",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "GR00T N1.6 (3 Hz) + HOMIE",
+          "values": [
+            0.897,
+            1.464,
+            88.3,
+            90.2
+          ],
+          "setting": "H100 · Control first"
+        },
+        {
+          "label": "GR00T N1.6 (3 Hz) + HOMIE",
+          "values": [
+            0.869,
+            2.147,
+            134.0,
+            141.5
+          ],
+          "setting": "Thor · Control first"
+        },
+        {
+          "label": "GR00T N1.6 (3 Hz) + HOMIE",
+          "values": [
+            0.923,
+            3.155,
+            575.3,
+            740.2
+          ],
+          "setting": "Orin · Control first"
+        },
+        {
+          "label": "GR00T N1.6 (3 Hz) + HOMIE",
+          "values": [
+            0.734,
+            1.324,
+            90.2,
+            93.2
+          ],
+          "setting": "H100 · Single submission"
+        },
+        {
+          "label": "GR00T N1.6 (3 Hz) + HOMIE",
+          "values": [
+            0.626,
+            4.767,
+            139.0,
+            147.0
+          ],
+          "setting": "Thor · Single submission"
+        },
+        {
+          "label": "GR00T N1.6 (3 Hz) + HOMIE",
+          "values": [
+            0.735,
+            2.694,
+            558.2,
+            721.5
+          ],
+          "setting": "Orin · Single submission"
+        }
+      ]
+    },
+    {
+      "key": "sonic-landing",
+      "title": "SONIC landing under a 300 N push",
+      "source": "https://arxiv.org/pdf/2612.40954",
+      "locator": "Table 8(c), page 12 of arXiv:2612.40954v1.",
+      "retrieved": "2026-12-26",
+      "condition": "The authors replayed controller timing from Thor with default clock scaling. OpenHLM runs at 1.2 Hz in the two shared conditions.",
+      "note": "The controller releases at 50 Hz. Each condition uses 50 trials.",
+      "columns": [
+        {
+          "name": "Landings",
+          "definition": "Successful landings out of 50.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Full SONIC",
+          "values": [
+            44
+          ],
+          "setting": "Alone"
+        },
+        {
+          "label": "Full SONIC",
+          "values": [
+            28
+          ],
+          "setting": "Shared"
+        },
+        {
+          "label": "Full SONIC",
+          "values": [
+            47
+          ],
+          "setting": "Policy Backbone"
+        }
+      ],
+      "displayDecimals": 0
+    },
+    {
+      "key": "sonic-alone",
+      "title": "SONIC without OpenHLM",
+      "source": "https://arxiv.org/pdf/2612.40954",
+      "locator": "Table 8(c), page 12 of arXiv:2612.40954v1.",
+      "retrieved": "2026-12-26",
+      "condition": "Response times on Thor under default clock scaling. Control releases at 50 Hz.",
+      "note": "Table 8(a) reports the other two response measurements.",
+      "columns": [
+        {
+          "name": "Control P50",
+          "definition": "Median controller response.",
+          "unit": "ms",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Control P99",
+          "definition": "99th percentile of controller response.",
+          "unit": "ms",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Full SONIC",
+          "values": [
+            5.009,
+            6.693
+          ],
+          "setting": "Alone"
+        }
+      ],
+      "displayDecimals": 3
+    },
+    {
+      "key": "request-counts",
+      "title": "Requests in 100 seconds",
+      "source": "https://arxiv.org/pdf/2612.40954",
+      "locator": "Table 9, page 13 of arXiv:2612.40954v1.",
+      "retrieved": "2026-12-26",
+      "condition": "Each row covers one 100 second window on Thor or Orin. The paper reports that H100 completed every scheduled request.",
+      "note": "The authors report completed requests only. They skip requests that miss the allowed time window.",
+      "columns": [
+        {
+          "name": "Scheduled",
+          "definition": "Requests scheduled in the window.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Original",
+          "definition": "Completed requests without coordination.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Green",
+          "definition": "Completed requests with green contexts.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Backbone",
+          "definition": "Completed requests with Policy Backbone.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "GR00T N1.6 (3 Hz) + HOMIE",
+          "values": [
+            5000,
+            5000,
+            5000,
+            5000
+          ],
+          "setting": "Thor · Control"
+        },
+        {
+          "label": "OpenHLM (1.2 Hz) + full SONIC",
+          "values": [
+            5000,
+            5000,
+            4989,
+            5000
+          ],
+          "setting": "Thor · Control"
+        },
+        {
+          "label": "Ψ0 (2 Hz) + SONIC decoder",
+          "values": [
+            5000,
+            5000,
+            5000,
+            5000
+          ],
+          "setting": "Thor · Control"
+        },
+        {
+          "label": "GR00T N1.6 (3 Hz) + HOMIE",
+          "values": [
+            5000,
+            4995,
+            4995,
+            5000
+          ],
+          "setting": "Orin · Control"
+        },
+        {
+          "label": "OpenHLM (1.2 Hz) + full SONIC",
+          "values": [
+            5000,
+            4994,
+            4993,
+            5000
+          ],
+          "setting": "Orin · Control"
+        },
+        {
+          "label": "Ψ0 (2 Hz) + SONIC decoder",
+          "values": [
+            5000,
+            4995,
+            4995,
+            5000
+          ],
+          "setting": "Orin · Control"
+        },
+        {
+          "label": "GR00T N1.6 (3 Hz) + HOMIE",
+          "values": [
+            300,
+            300,
+            300,
+            300
+          ],
+          "setting": "Thor · High-level"
+        },
+        {
+          "label": "OpenHLM (1.2 Hz) + full SONIC",
+          "values": [
+            120,
+            120,
+            120,
+            120
+          ],
+          "setting": "Thor · High-level"
+        },
+        {
+          "label": "Ψ0 (2 Hz) + SONIC decoder",
+          "values": [
+            200,
+            200,
+            187,
+            200
+          ],
+          "setting": "Thor · High-level"
+        },
+        {
+          "label": "GR00T N1.6 (3 Hz) + HOMIE",
+          "values": [
+            300,
+            244,
+            233,
+            256
+          ],
+          "setting": "Orin · High-level"
+        },
+        {
+          "label": "OpenHLM (1.2 Hz) + full SONIC",
+          "values": [
+            120,
+            64,
+            29,
+            68
+          ],
+          "setting": "Orin · High-level"
+        },
+        {
+          "label": "Ψ0 (2 Hz) + SONIC decoder",
+          "values": [
+            200,
+            86,
+            54,
+            87
+          ],
+          "setting": "Orin · High-level"
+        }
+      ],
+      "displayDecimals": 0
+    },
+    {
+      "key": "energy-per-success",
+      "title": "RoboTwin energy per success",
+      "source": "https://arxiv.org/pdf/2612.40954",
+      "locator": "Section 3.2, page 3 and Figure 4, panel 1, page 4 of arXiv:2612.40954v1.",
+      "retrieved": "2026-12-26",
+      "condition": "Each policy ran ten simulated RoboTwin episodes. The authors changed which attempts count toward GPU energy.",
+      "note": "Both columns divide by the number of successes. This experiment uses a different sample from the H100 replay table.",
+      "columns": [
+        {
+          "name": "Successful attempts only",
+          "definition": "Policy GPU energy on successful episodes per success.",
+          "unit": "kJ",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "All attempts",
+          "definition": "Policy GPU energy on all episodes per success.",
+          "unit": "kJ",
+          "kind": "score",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "π0.5",
+          "values": [
+            5.57,
+            27.94
+          ]
+        },
+        {
+          "label": "DM0.5",
+          "values": [
+            7.27,
+            7.27
+          ]
+        }
+      ],
+      "displayDecimals": 2
+    },
+    {
+      "key": "measurement-ratios",
+      "title": "How the measurement changes a comparison",
+      "source": "https://arxiv.org/pdf/2612.40954",
+      "locator": "Section 3.2, page 3 and Figure 4, panel 1, page 4 of arXiv:2612.40954v1.",
+      "retrieved": "2026-12-26",
+      "condition": "Each ratio divides the first measurement in the row label by the second. A value below one means the first was smaller.",
+      "note": "Task time compares two policies on RoboTwin. Energy uses ten simulated episodes per policy. Controller timing compares SONIC with and without OpenHLM on Jetson Thor.",
+      "columns": [
+        {
+          "name": "Ratio",
+          "definition": "Ratio printed by the authors for this pair and condition.",
+          "unit": "×",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "TurboVLA / Fast-WAM · replay time",
+          "values": [
+            0.94
+          ]
+        },
+        {
+          "label": "TurboVLA / Fast-WAM · simulation wall time",
+          "values": [
+            4.59
+          ]
+        },
+        {
+          "label": "π0.5 / DM0.5 · energy per success on successes",
+          "values": [
+            0.77
+          ]
+        },
+        {
+          "label": "π0.5 / DM0.5 · energy per success on all attempts",
+          "values": [
+            3.84
+          ]
+        },
+        {
+          "label": "Shared / standalone · median response at dynamic clocks",
+          "values": [
+            0.56
+          ]
+        },
+        {
+          "label": "Shared / standalone · median response at maximum clocks",
+          "values": [
+            1.07
+          ]
+        }
+      ],
+      "displayDecimals": 2
+    }
+  ],
   "gsm8k": [
     {
       "key": "epoch-baichuan-2",
