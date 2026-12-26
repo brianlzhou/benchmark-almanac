@@ -513,7 +513,8 @@ const rows: LeaderboardRow[] = [
 const board: Leaderboard = {
   benchmark: 'cmo-bench',
   url: 'https://arxiv.org/abs/2612.22656',
-  feed: 'https://arxiv.org/pdf/2612.22656',
+  // Pin the original tables. The unversioned PDF changes as the authors revise the paper.
+  feed: 'https://arxiv.org/html/2612.22656v1',
   terms: 'Zou et al., arXiv:2612.22656v1, Tables 3, 4 and 8–10.',
   headline:
     'The authors average 160 task scores on a 0–1 scale. Each task has one retained attempt. Costs and token counts cover all 160 tasks.',
@@ -682,7 +683,7 @@ const board: Leaderboard = {
   costPer: 'run',
   harnesses: 'system',
   async fetch() {
-    return paperChartRows(board.feed, 'faecda665556ead85ced340ece6a6637b704297464e9522363b9ff4af6718d73', rows);
+    return paperChartRows(board.feed, '44a84fdcdcca30334e1bddde7cc77f705d105d7c3d8978da71132140de843ac8', rows);
   },
 };
 export default board;
