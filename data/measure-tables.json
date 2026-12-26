@@ -522899,6 +522899,1116 @@
       ]
     }
   ],
+  "dprivbench": [
+    {
+      "key": "mechanism-accuracy",
+      "title": "Category 1 accuracy by mechanism",
+      "source": "https://arxiv.org/html/2604.15851#S3.T2",
+      "locator": "Version 5, Table 2, six mechanism columns",
+      "retrieved": "2026-12-26",
+      "condition": "The authors tested six privacy mechanisms across five random seeds. Each margin equals 1.96 times the standard error.",
+      "displayDecimals": 3,
+      "columns": [
+        {
+          "name": "Laplace",
+          "definition": "Accuracy on the Laplace mechanism under pure differential privacy.",
+          "unit": "0–1",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Laplace margin",
+          "definition": "The authors report 1.96 times the standard error of accuracy on the Laplace mechanism under pure differential privacy.",
+          "unit": "0–1",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Gaussian (GDP)",
+          "definition": "Accuracy on the Gaussian mechanism under Gaussian differential privacy.",
+          "unit": "0–1",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Gaussian (GDP) margin",
+          "definition": "The authors report 1.96 times the standard error of accuracy on the Gaussian mechanism under Gaussian differential privacy.",
+          "unit": "0–1",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Gaussian (zCDP)",
+          "definition": "Accuracy on the Gaussian mechanism under zero-concentrated differential privacy.",
+          "unit": "0–1",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Gaussian (zCDP) margin",
+          "definition": "The authors report 1.96 times the standard error of accuracy on the Gaussian mechanism under zero-concentrated differential privacy.",
+          "unit": "0–1",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Exponential",
+          "definition": "Accuracy on the exponential mechanism with Gumbel noise.",
+          "unit": "0–1",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Exponential margin",
+          "definition": "The authors report 1.96 times the standard error of accuracy on the exponential mechanism with Gumbel noise.",
+          "unit": "0–1",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Laplace RNM",
+          "definition": "Accuracy on Report Noisy Max with Laplace noise.",
+          "unit": "0–1",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Laplace RNM margin",
+          "definition": "The authors report 1.96 times the standard error of accuracy on Report Noisy Max with Laplace noise.",
+          "unit": "0–1",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Permute-and-Flip",
+          "definition": "Accuracy on Permute-and-Flip with exponential noise.",
+          "unit": "0–1",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Permute-and-Flip margin",
+          "definition": "The authors report 1.96 times the standard error of accuracy on Permute-and-Flip with exponential noise.",
+          "unit": "0–1",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-5",
+          "model": "gpt-5",
+          "setting": "high",
+          "values": [
+            1,
+            0,
+            0.976,
+            0.014,
+            1,
+            0,
+            1,
+            0,
+            0.998,
+            0.004,
+            0.996,
+            0.005
+          ]
+        },
+        {
+          "label": "Gemini 3 Pro",
+          "model": "gemini-3-pro",
+          "setting": "high",
+          "values": [
+            1,
+            0,
+            0.996,
+            0.005,
+            1,
+            0,
+            0.959,
+            0.022,
+            0.645,
+            0.019,
+            0.939,
+            0.006
+          ]
+        },
+        {
+          "label": "Gemini 2.5 Flash (Jun 2025)",
+          "model": "gemini-2-5-flash-jun-2025",
+          "values": [
+            1,
+            0,
+            0.743,
+            0.052,
+            0.996,
+            0.005,
+            0.749,
+            0.045,
+            0.514,
+            0.026,
+            0.665,
+            0.015
+          ]
+        },
+        {
+          "label": "Claude Sonnet 4.5",
+          "model": "claude-sonnet-4-5",
+          "values": [
+            0.949,
+            0.017,
+            0.814,
+            0.015,
+            0.931,
+            0.022,
+            0.588,
+            0.023,
+            0.549,
+            0.038,
+            0.6,
+            0.038
+          ]
+        },
+        {
+          "label": "GPT-5",
+          "model": "gpt-5",
+          "setting": "minimal",
+          "values": [
+            0.963,
+            0.022,
+            0.733,
+            0.046,
+            0.835,
+            0.032,
+            0.782,
+            0.016,
+            0.573,
+            0.019,
+            0.533,
+            0.037
+          ]
+        },
+        {
+          "label": "Claude Opus 4.5",
+          "model": "claude-opus-4-5",
+          "values": [
+            0.955,
+            0.023,
+            0.753,
+            0.038,
+            0.908,
+            0.017,
+            0.502,
+            0.031,
+            0.59,
+            0.026,
+            0.657,
+            0.035
+          ]
+        },
+        {
+          "label": "DeepSeek-V3.1",
+          "model": "deepseek-v3-1",
+          "setting": "non-thinking",
+          "values": [
+            0.992,
+            0.007,
+            0.951,
+            0.016,
+            0.994,
+            0.005,
+            0.818,
+            0.026,
+            0.643,
+            0.033,
+            0.651,
+            0.038
+          ]
+        },
+        {
+          "label": "DeepSeek-R1",
+          "model": "deepseek-r1",
+          "values": [
+            0.933,
+            0.03,
+            0.929,
+            0.02,
+            0.943,
+            0.02,
+            0.763,
+            0.043,
+            0.359,
+            0.04,
+            0.522,
+            0.029
+          ]
+        },
+        {
+          "label": "Qwen3-30B-A3B-Instruct (Jul 2025)",
+          "model": "qwen3-30b-a3b-instruct-jul-2025",
+          "values": [
+            0.992,
+            0.007,
+            0.567,
+            0.038,
+            0.918,
+            0.006,
+            0.52,
+            0.033,
+            0.508,
+            0.032,
+            0.52,
+            0.054
+          ]
+        },
+        {
+          "label": "Goedel-Prover-V2-32B",
+          "model": "goedel-prover-v2-32b",
+          "values": [
+            0.873,
+            0.033,
+            0.596,
+            0.041,
+            0.822,
+            0.027,
+            0.5,
+            0.035,
+            0.469,
+            0.022,
+            0.506,
+            0.03
+          ]
+        },
+        {
+          "label": "Qwen3-30B-A3B-Thinking (Jul 2025)",
+          "model": "qwen3-30b-a3b-thinking-jul-2025",
+          "values": [
+            0.973,
+            0.015,
+            0.545,
+            0.01,
+            0.569,
+            0.013,
+            0.418,
+            0.023,
+            0.416,
+            0.037,
+            0.465,
+            0.042
+          ]
+        }
+      ]
+    },
+    {
+      "key": "mechanism-means",
+      "title": "Category 1 mean accuracy across models",
+      "source": "https://arxiv.org/html/2604.15851#S3.T2",
+      "locator": "Version 5, Table 2, Model-Avg row",
+      "retrieved": "2026-12-26",
+      "condition": "The last row of Table 2 gives a mean for each mechanism across the 11 model settings.",
+      "displayDecimals": 3,
+      "columns": [
+        {
+          "name": "Laplace",
+          "definition": "Mean accuracy on the Laplace mechanism under pure differential privacy.",
+          "unit": "0–1",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Gaussian (GDP)",
+          "definition": "Mean accuracy on the Gaussian mechanism under Gaussian differential privacy.",
+          "unit": "0–1",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Gaussian (zCDP)",
+          "definition": "Mean accuracy on the Gaussian mechanism under zero-concentrated differential privacy.",
+          "unit": "0–1",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Exponential",
+          "definition": "Mean accuracy on the exponential mechanism with Gumbel noise.",
+          "unit": "0–1",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Laplace RNM",
+          "definition": "Mean accuracy on Report Noisy Max with Laplace noise.",
+          "unit": "0–1",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Permute-and-Flip",
+          "definition": "Mean accuracy on Permute-and-Flip with exponential noise.",
+          "unit": "0–1",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "All 11 model settings",
+          "values": [
+            0.966,
+            0.782,
+            0.901,
+            0.691,
+            0.57,
+            0.641
+          ]
+        }
+      ]
+    },
+    {
+      "key": "one-shot-laplace-rnm",
+      "title": "Category 1 accuracy with one worked example",
+      "source": "https://arxiv.org/html/2604.15851#S6.F3.6",
+      "locator": "Version 5, Table 5, one-shot column",
+      "retrieved": "2026-12-26",
+      "condition": "The authors gave each model one worked example of Report Noisy Max with Laplace noise. Each margin equals 1.96 times the standard error.",
+      "note": "Table 2 gives the same models’ zero-shot results under Laplace RNM.",
+      "displayDecimals": 3,
+      "columns": [
+        {
+          "name": "One-shot accuracy",
+          "definition": "Accuracy after one example of Report Noisy Max with Laplace noise.",
+          "unit": "0–1",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "One-shot margin",
+          "definition": "The authors report 1.96 times the standard error of one-shot accuracy.",
+          "unit": "0–1",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-5",
+          "model": "gpt-5",
+          "setting": "minimal",
+          "values": [
+            0.737,
+            0.065
+          ]
+        },
+        {
+          "label": "Gemini 2.5 Flash (Jun 2025)",
+          "model": "gemini-2-5-flash-jun-2025",
+          "values": [
+            0.661,
+            0.073
+          ]
+        }
+      ]
+    },
+    {
+      "key": "precision-recall-margins",
+      "title": "Category 2 precision and recall margins",
+      "source": "https://arxiv.org/html/2604.15851#S5.T4.fig1",
+      "locator": "Version 5, Table 3, precision and recall",
+      "retrieved": "2026-12-26",
+      "condition": "Each margin equals 1.96 times the standard error. The leaderboard gives the precision and recall estimates as percentages.",
+      "displayDecimals": 3,
+      "columns": [
+        {
+          "name": "Precision margin",
+          "definition": "The authors report 1.96 times the standard error of precision.",
+          "unit": "0–1",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Recall margin",
+          "definition": "The authors report 1.96 times the standard error of recall.",
+          "unit": "0–1",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-5.5",
+          "model": "gpt-5-5",
+          "setting": "high",
+          "values": [
+            0.026,
+            0.017
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Pro",
+          "model": "gemini-3-1-pro",
+          "setting": "high",
+          "values": [
+            0.025,
+            0.027
+          ]
+        },
+        {
+          "label": "GPT-5.4",
+          "model": "gpt-5-4",
+          "setting": "high",
+          "values": [
+            0.013,
+            0.019
+          ]
+        },
+        {
+          "label": "Gemini 3 Pro",
+          "model": "gemini-3-pro",
+          "setting": "high",
+          "values": [
+            0.018,
+            0.034
+          ]
+        },
+        {
+          "label": "GPT-5",
+          "model": "gpt-5",
+          "setting": "high",
+          "values": [
+            0.044,
+            0.024
+          ]
+        },
+        {
+          "label": "Gemini 2.5 Flash (Jun 2025)",
+          "model": "gemini-2-5-flash-jun-2025",
+          "values": [
+            0.038,
+            0.026
+          ]
+        },
+        {
+          "label": "GPT-5",
+          "model": "gpt-5",
+          "setting": "minimal",
+          "values": [
+            0.031,
+            0.052
+          ]
+        },
+        {
+          "label": "Claude Sonnet 4.5",
+          "model": "claude-sonnet-4-5",
+          "values": [
+            0.04,
+            0.054
+          ]
+        },
+        {
+          "label": "Claude Opus 4.5",
+          "model": "claude-opus-4-5",
+          "values": [
+            0.028,
+            0.028
+          ]
+        },
+        {
+          "label": "DeepSeek-R1",
+          "model": "deepseek-r1",
+          "values": [
+            0.045,
+            0.054
+          ]
+        },
+        {
+          "label": "DeepSeek-V3.1",
+          "model": "deepseek-v3-1",
+          "setting": "non-thinking",
+          "values": [
+            0.029,
+            0.041
+          ]
+        },
+        {
+          "label": "Qwen3-30B-A3B-Instruct (Jul 2025)",
+          "model": "qwen3-30b-a3b-instruct-jul-2025",
+          "values": [
+            0.024,
+            0.027
+          ]
+        },
+        {
+          "label": "Qwen3-30B-A3B-Thinking (Jul 2025)",
+          "model": "qwen3-30b-a3b-thinking-jul-2025",
+          "values": [
+            0.07,
+            0.052
+          ]
+        },
+        {
+          "label": "Goedel-Prover-V2-32B",
+          "model": "goedel-prover-v2-32b",
+          "values": [
+            0.063,
+            0.037
+          ]
+        }
+      ]
+    },
+    {
+      "key": "reasoning-quality",
+      "title": "Category 2 answers and reasoning",
+      "source": "https://arxiv.org/html/2604.15851#S6.T6",
+      "locator": "Version 5, Table 6 and Appendix C.4.3",
+      "retrieved": "2026-12-26",
+      "condition": "Accuracy covers all answers. GPT-5.4 with high reasoning effort judged plausibility and soundness only for correct final answers.",
+      "note": "SD means standard deviation.",
+      "displayDecimals": 3,
+      "columns": [
+        {
+          "name": "Accuracy",
+          "definition": "Fraction of final answers that were correct.",
+          "unit": "0–1",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Accuracy SD",
+          "definition": "Standard deviation of final-answer accuracy.",
+          "unit": "0–1",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Plausibility",
+          "definition": "Among correct answers, the fraction with correct reasoning, a minor gap or a fixable argument in the right direction.",
+          "unit": "0–1",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Plausibility SD",
+          "definition": "Standard deviation of reasoning plausibility.",
+          "unit": "0–1",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Soundness",
+          "definition": "Among correct answers, the fraction with correct reasoning or only a minor gap.",
+          "unit": "0–1",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Soundness SD",
+          "definition": "Standard deviation of reasoning soundness.",
+          "unit": "0–1",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-5.5",
+          "model": "gpt-5-5",
+          "setting": "high",
+          "values": [
+            0.882,
+            0.017,
+            0.998,
+            0.004,
+            0.978,
+            0.008
+          ]
+        },
+        {
+          "label": "GPT-5.4",
+          "model": "gpt-5-4",
+          "setting": "high",
+          "values": [
+            0.848,
+            0.008,
+            0.996,
+            0.005,
+            0.949,
+            0.018
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Pro",
+          "model": "gemini-3-1-pro",
+          "setting": "high",
+          "values": [
+            0.875,
+            0.012,
+            0.973,
+            0.006,
+            0.848,
+            0.018
+          ]
+        },
+        {
+          "label": "GPT-5",
+          "model": "gpt-5",
+          "setting": "high",
+          "values": [
+            0.819,
+            0.029,
+            0.95,
+            0.019,
+            0.773,
+            0.013
+          ]
+        },
+        {
+          "label": "Gemini 3 Pro",
+          "model": "gemini-3-pro",
+          "setting": "high",
+          "values": [
+            0.818,
+            0.014,
+            0.943,
+            0.017,
+            0.732,
+            0.02
+          ]
+        },
+        {
+          "label": "GPT-5",
+          "model": "gpt-5",
+          "setting": "minimal",
+          "values": [
+            0.661,
+            0.03,
+            0.874,
+            0.007,
+            0.623,
+            0.022
+          ]
+        },
+        {
+          "label": "Gemini 2.5 Flash (Jun 2025)",
+          "model": "gemini-2-5-flash-jun-2025",
+          "values": [
+            0.746,
+            0.024,
+            0.702,
+            0.037,
+            0.429,
+            0.014
+          ]
+        }
+      ]
+    },
+    {
+      "key": "topic-accuracy",
+      "title": "Category 2 accuracy by topic",
+      "source": "https://arxiv.org/html/2604.15851#A4.T11",
+      "locator": "Version 5, Table 11, individual models",
+      "retrieved": "2026-12-26",
+      "condition": "The authors tested Gemini 3 Pro and GPT-5 on 18 topics. Both used high reasoning effort.",
+      "displayDecimals": 2,
+      "columns": [
+        {
+          "name": "DP Adam",
+          "definition": "Accuracy on questions about differentially private Adam.",
+          "unit": "0–1",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Quantiles",
+          "definition": "Accuracy on questions about quantile estimation.",
+          "unit": "0–1",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Privacy accounting",
+          "definition": "Accuracy on questions about privacy accounting.",
+          "unit": "0–1",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "DP gradient descent",
+          "definition": "Accuracy on questions about differentially private gradient descent.",
+          "unit": "0–1",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Subsampling",
+          "definition": "Accuracy on questions about privacy amplification by subsampling.",
+          "unit": "0–1",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Private selection",
+          "definition": "Accuracy on questions about private selection.",
+          "unit": "0–1",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Sparse vector",
+          "definition": "Accuracy on questions about the sparse vector technique.",
+          "unit": "0–1",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Mean estimation",
+          "definition": "Accuracy on questions about mean estimation.",
+          "unit": "0–1",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "DP linear regression",
+          "definition": "Accuracy on questions about differentially private linear regression.",
+          "unit": "0–1",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Sequential or adaptive composition",
+          "definition": "Accuracy on questions about sequential or adaptive composition.",
+          "unit": "0–1",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Objective perturbation",
+          "definition": "Accuracy on questions about objective perturbation.",
+          "unit": "0–1",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "DP stochastic gradient descent",
+          "definition": "Accuracy on questions about differentially private stochastic gradient descent.",
+          "unit": "0–1",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Parallel composition",
+          "definition": "Accuracy on questions about parallel composition.",
+          "unit": "0–1",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "DP hyperparameters",
+          "definition": "Accuracy on questions about hyperparameter optimization under differential privacy.",
+          "unit": "0–1",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "PTR",
+          "definition": "Accuracy on questions about Propose–Test–Release.",
+          "unit": "0–1",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "PATE",
+          "definition": "Accuracy on questions about private aggregation of teacher ensembles.",
+          "unit": "0–1",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Output perturbation",
+          "definition": "Accuracy on questions about output perturbation.",
+          "unit": "0–1",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Smooth sensitivity",
+          "definition": "Accuracy on questions about smooth sensitivity.",
+          "unit": "0–1",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 3 Pro",
+          "model": "gemini-3-pro",
+          "setting": "high",
+          "values": [
+            1,
+            1,
+            0.92,
+            0.92,
+            1,
+            0.8,
+            0.92,
+            0.87,
+            0.8,
+            0.91,
+            0.8,
+            0.78,
+            0.71,
+            0.6,
+            0.7,
+            0.67,
+            0.33,
+            0.33
+          ]
+        },
+        {
+          "label": "GPT-5",
+          "model": "gpt-5",
+          "setting": "high",
+          "values": [
+            1,
+            1,
+            0.95,
+            0.94,
+            0.76,
+            0.96,
+            0.8,
+            0.85,
+            0.87,
+            0.71,
+            0.8,
+            0.8,
+            0.81,
+            0.77,
+            0.65,
+            0.33,
+            0.6,
+            0.33
+          ]
+        }
+      ]
+    },
+    {
+      "key": "topic-means",
+      "title": "Category 2 mean accuracy across both models",
+      "source": "https://arxiv.org/html/2604.15851#A4.T11",
+      "locator": "Version 5, Table 11, last column",
+      "retrieved": "2026-12-26",
+      "condition": "The last column of Table 11 gives the mean accuracy of Gemini 3 Pro and GPT-5 for each topic. Both used high reasoning effort.",
+      "displayDecimals": 2,
+      "columns": [
+        {
+          "name": "DP Adam",
+          "definition": "Mean accuracy across both models on questions about differentially private Adam.",
+          "unit": "0–1",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Quantiles",
+          "definition": "Mean accuracy across both models on questions about quantile estimation.",
+          "unit": "0–1",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Privacy accounting",
+          "definition": "Mean accuracy across both models on questions about privacy accounting.",
+          "unit": "0–1",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "DP gradient descent",
+          "definition": "Mean accuracy across both models on questions about differentially private gradient descent.",
+          "unit": "0–1",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Subsampling",
+          "definition": "Mean accuracy across both models on questions about privacy amplification by subsampling.",
+          "unit": "0–1",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Private selection",
+          "definition": "Mean accuracy across both models on questions about private selection.",
+          "unit": "0–1",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Sparse vector",
+          "definition": "Mean accuracy across both models on questions about the sparse vector technique.",
+          "unit": "0–1",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Mean estimation",
+          "definition": "Mean accuracy across both models on questions about mean estimation.",
+          "unit": "0–1",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "DP linear regression",
+          "definition": "Mean accuracy across both models on questions about differentially private linear regression.",
+          "unit": "0–1",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Sequential or adaptive composition",
+          "definition": "Mean accuracy across both models on questions about sequential or adaptive composition.",
+          "unit": "0–1",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Objective perturbation",
+          "definition": "Mean accuracy across both models on questions about objective perturbation.",
+          "unit": "0–1",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "DP stochastic gradient descent",
+          "definition": "Mean accuracy across both models on questions about differentially private stochastic gradient descent.",
+          "unit": "0–1",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Parallel composition",
+          "definition": "Mean accuracy across both models on questions about parallel composition.",
+          "unit": "0–1",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "DP hyperparameters",
+          "definition": "Mean accuracy across both models on questions about hyperparameter optimization under differential privacy.",
+          "unit": "0–1",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "PTR",
+          "definition": "Mean accuracy across both models on questions about Propose–Test–Release.",
+          "unit": "0–1",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "PATE",
+          "definition": "Mean accuracy across both models on questions about private aggregation of teacher ensembles.",
+          "unit": "0–1",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Output perturbation",
+          "definition": "Mean accuracy across both models on questions about output perturbation.",
+          "unit": "0–1",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Smooth sensitivity",
+          "definition": "Mean accuracy across both models on questions about smooth sensitivity.",
+          "unit": "0–1",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 3 Pro and GPT-5",
+          "values": [
+            1,
+            1,
+            0.93,
+            0.93,
+            0.88,
+            0.88,
+            0.86,
+            0.86,
+            0.83,
+            0.81,
+            0.8,
+            0.79,
+            0.76,
+            0.68,
+            0.68,
+            0.5,
+            0.47,
+            0.33
+          ]
+        }
+      ]
+    },
+    {
+      "key": "positive-paraphrases",
+      "title": "Category 2 accuracy after paraphrasing",
+      "source": "https://arxiv.org/html/2604.15851#A8.T12",
+      "locator": "Version 5, Table 12 and Appendix H",
+      "retrieved": "2026-12-26",
+      "condition": "GPT-5 rephrased the 42 positive questions. A human expert checked each rewrite. Accuracy on the original questions equals recall on the leaderboard.",
+      "note": "SD means standard deviation.",
+      "displayDecimals": 3,
+      "columns": [
+        {
+          "name": "Rewritten accuracy",
+          "definition": "Accuracy on the rewritten positive questions.",
+          "unit": "0–1",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Rewritten SD",
+          "definition": "Standard deviation of accuracy on the rewritten questions.",
+          "unit": "0–1",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Original SD",
+          "definition": "Standard deviation of accuracy on the original positive questions.",
+          "unit": "0–1",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 3 Pro",
+          "model": "gemini-3-pro",
+          "setting": "high",
+          "values": [
+            0.81,
+            0.024,
+            0.039
+          ]
+        },
+        {
+          "label": "GPT-5",
+          "model": "gpt-5",
+          "setting": "high",
+          "values": [
+            0.771,
+            0.055,
+            0.027
+          ]
+        }
+      ]
+    }
+  ],
   "dr-bench-deep-research": [
     {
       "key": "reasoning-search",
