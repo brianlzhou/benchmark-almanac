@@ -2,6 +2,21 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { arcRunSetting, epochNamedClaim, epochReleaseDate, epochModelOverride, epochSetting, epochScoreColumn, epochSecondaryMetrics, epochBenchmarkOverride, epochRecord, futureSearchScore, retainsFutureSearch } from './epoch-mapping.ts';
 
+test('Mistral 7B Instruct v0.3 and the shared API name do not become the base weights', () => {
+  const instruct = { id: 'mistral-7b-instruct-v0-3', released: '2024-05-22' };
+  for (const benchmark of ['GPQA diamond', 'MATH level 5', 'MMLU', 'DTBench']) {
+    assert.deepEqual(epochModelOverride(benchmark, 'Mistral-7B-Instruct-v0.3'), { id: instruct.id });
+    assert.deepEqual(epochModelOverride(benchmark, 'open-mistral-7b'), { unmatched: 'open-mistral-7b' });
+    for (const version of ['Mistral-7B-v0.3', 'Mistral-7B-Instruct-v0.3-ft', 'open-mistral-7b-2405'])
+      assert.equal(epochModelOverride(benchmark, version), undefined);
+  }
+  assert.equal(epochReleaseDate(instruct, '2024-05-27'), '2024-05-22');
+  for (const date of [null, '2023-09-27', '2024-05-22', '2025-01-02'])
+    assert.equal(epochReleaseDate(instruct, date), date);
+  for (const model of [undefined, { ...instruct, id: 'mistral-7b-v0-3' }, { ...instruct, released: '2024-05-21' }])
+    assert.equal(epochReleaseDate(model, '2024-05-27'), '2024-05-27');
+});
+
 test('Inkling-Small uses its own July release without moving other dates', () => {
   const small = { id: 'inkling-small', released: '2026-07-30' };
   assert.equal(epochReleaseDate(small, '2026-07-15'), '2026-07-30');

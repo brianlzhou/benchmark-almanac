@@ -3,6 +3,11 @@
 export type EpochModelOverride = { id: string } | { unmatched: string };
 
 export function epochModelOverride(benchmark: string, version: string): EpochModelOverride | undefined {
+  // Epoch groups both the named Instruct weights and a reused API name under
+  // the base v0.3 checkpoint. The API was called mistral-tiny before v0.3 existed.
+  // https://docs.mistral.ai/resources/release-notes/2024-02-26-mistral-large-and-mistral-small-api-endpoints
+  if (version === 'Mistral-7B-Instruct-v0.3') return { id: 'mistral-7b-instruct-v0-3' };
+  if (version === 'open-mistral-7b') return { unmatched: version };
   // The Conceptual Reasoning export dates this API version to December 2025.
   // It identifies neither the 2024 Ministral 3B nor a specific open checkpoint.
   if ((benchmark === 'DTBench' || benchmark === 'LMCA') && version === 'ministral-3b-2512') return { unmatched: version };
@@ -14,6 +19,10 @@ export function epochModelOverride(benchmark: string, version: string): EpochMod
 // Epoch gives Inkling-Small the original Inkling date. Thinking Machines dates
 // the smaller model to July 30 (https://thinkingmachines.ai/news/inkling-small/).
 export function epochReleaseDate(model: { id: string; released?: string } | undefined, date: string | null) {
+  // The export dates Instruct to May 27. Mistral uploaded the weights on May 22.
+  // https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.3/commit/062d6296eacfb6b23f603635cbb5cfb0b05e85fb
+  if (model?.id === 'mistral-7b-instruct-v0-3' && model.released === '2024-05-22' && date === '2024-05-27')
+    return model.released;
   return model?.id === 'inkling-small' && model.released === '2026-07-30' && date === '2026-07-15' ? model.released : date;
 }
 
