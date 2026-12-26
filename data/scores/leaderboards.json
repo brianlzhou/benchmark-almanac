@@ -330843,11 +330843,16 @@
       }
     },
     "hebrew-transcription-leaderboard-ivrit": {
-      "url": "https://huggingface.co/spaces/ivrit-ai/hebrew-transcription-leaderboard",
-      "feed": "https://huggingface.co/spaces/ivrit-ai/hebrew-transcription-leaderboard/raw/main/benchmark.csv",
+      "url": "https://huggingface.co/spaces/ivrit-ai/hebrew-transcription-leaderboard/blob/a9979174db992e406206e7dd16d0e45728379989/benchmark.csv",
+      "feed": "https://huggingface.co/spaces/ivrit-ai/hebrew-transcription-leaderboard/raw/a9979174db992e406206e7dd16d0e45728379989/benchmark.csv",
       "terms": "Apache-2.0 Hugging Face Space published by ivrit.ai with robots.txt permitting raw file reads.",
-      "headline": "Mean Word Error Rate (WER) across all five Hebrew speech evaluation datasets in benchmark.csv.",
-      "retrieved": "2026-12-23",
+      "headline": "The Almanac averages five word error rates from the December 1, 2026 CSV. The current leaderboard uses nine test sets.",
+      "static": "paper",
+      "retrieved": "2026-12-01",
+      "archived": {
+        "date": "2026-12-01",
+        "url": "https://huggingface.co/spaces/ivrit-ai/hebrew-transcription-leaderboard/raw/a9979174db992e406206e7dd16d0e45728379989/benchmark.csv"
+      },
       "rows": 7,
       "unmatched": [
         "amazon-transcribe/batch",
@@ -330894,10 +330899,6 @@
           "group": "Dataset",
           "better": "lower"
         }
-      },
-      "failed": {
-        "date": "2026-12-25",
-        "error": "404 https://huggingface.co/spaces/ivrit-ai/hebrew-transcription-leaderboard/raw/main/benchmark.csv"
       }
     },
     "hedge-bench": {
@@ -379583,6 +379584,123 @@
           "name": "Minutes per completed rollout",
           "unit": "minutes",
           "better": "lower"
+        }
+      }
+    },
+    "ivrit-ai-hebrew-asr-nine": {
+      "url": "https://leaderboard.ivrit.ai/en/",
+      "feed": "https://leaderboard.ivrit.ai/leaderboard.json",
+      "terms": "ivrit.ai publishes aggregate results as JSON and CSV and documents the evaluation in its public Hebrew ASR repository.",
+      "headline": "The publisher averages errors per reference word across nine equally weighted sets. A score of 0.1 means 10% WER. Only complete evaluations have a mean. Lower is better.",
+      "retrieved": "2026-12-26",
+      "rows": 16,
+      "unmatched": [
+        "AssemblyAI STT 3.7",
+        "AssemblyAI STT 3.7 (real-time)",
+        "AssemblyAI STT 3.7 (real-time, Hebrew hint)",
+        "AssemblyAI Universal-3.5 Pro",
+        "Caspi 1.7B (Qwen3-ASR)",
+        "Deepgram Whisper Large",
+        "ElevenLabs Scribe v2",
+        "ElevenLabs Scribe v2 (real-time)",
+        "ElevenLabs Scribe v3",
+        "ElevenLabs Scribe v3 Live (real-time)",
+        "GigaAM-He 220M",
+        "Google Speech-to-Text v1",
+        "HebSTT he v11 (phone fine-tune of ivrit-ai turbo)",
+        "Hebrew Whisper Small (Mighty1234)",
+        "KolStream (EmbeddingGemma 2 ASR)",
+        "Nemotron 3.5 streaming 0.6B Hebrew (notmax123)",
+        "OpenAI whisper-1",
+        "Portal Daf Yomi Whisper turbo (Talmud)",
+        "Qwen3-ASR 0.6B Hebrew (flowty1)",
+        "Soniox v6",
+        "Soniox v6 (real-time)",
+        "Speechmatics Enhanced",
+        "Speechmatics Enhanced (real-time)",
+        "Speechmatics Melia-1",
+        "Speechmatics Melia-1 (real-time)",
+        "Speechmatics Standard",
+        "Speechmatics Standard (real-time)",
+        "Yoob ASR Pro v2",
+        "dm15 Parakeet Hebrew v4",
+        "ivrit-ai Whisper large-v3",
+        "ivrit-ai Whisper large-v3-turbo",
+        "ivrit-ai Whisper large-v3-turbo (WhisperLive",
+        "thewh1teagle/parakeet-tdt-0.6b-v3-he",
+        "thewh1teagle/zipformer2-66m-streaming-he",
+        "zipformer2-66m streaming (real-time)"
+      ],
+      "parts": {
+        "evalD1": {
+          "name": "eval-d1",
+          "group": "Test set",
+          "unit": "score",
+          "note": "Errors per reference word. Values can exceed one.",
+          "better": "lower"
+        },
+        "evalWhatsapp": {
+          "name": "eval-whatsapp",
+          "group": "Test set",
+          "unit": "score",
+          "note": "Errors per reference word. Values can exceed one.",
+          "better": "lower"
+        },
+        "saspeech": {
+          "name": "SASpeech",
+          "group": "Test set",
+          "unit": "score",
+          "note": "Errors per reference word. Values can exceed one.",
+          "better": "lower"
+        },
+        "fleursClean": {
+          "name": "FLEURS, filtered",
+          "group": "Test set",
+          "unit": "score",
+          "note": "Errors per reference word. Values can exceed one.",
+          "better": "lower"
+        },
+        "kan": {
+          "name": "Kan",
+          "group": "Test set",
+          "unit": "score",
+          "note": "Errors per reference word. Values can exceed one.",
+          "better": "lower"
+        },
+        "commonVoiceClean": {
+          "name": "Common Voice 17, filtered",
+          "group": "Test set",
+          "unit": "score",
+          "note": "Errors per reference word. Values can exceed one.",
+          "better": "lower"
+        },
+        "hannaNumbers": {
+          "name": "Hanna and Yosef",
+          "group": "Test set",
+          "unit": "score",
+          "note": "Errors per reference word. Values can exceed one.",
+          "better": "lower"
+        },
+        "huji": {
+          "name": "HUJI Corpus of Spoken Hebrew",
+          "group": "Test set",
+          "unit": "score",
+          "note": "Errors per reference word. Values can exceed one.",
+          "better": "lower"
+        },
+        "reversim": {
+          "name": "Reversim",
+          "group": "Test set",
+          "unit": "score",
+          "note": "Errors per reference word. Values can exceed one.",
+          "better": "lower"
+        }
+      },
+      "stats": {
+        "usdPerAudioHour": {
+          "name": "List price per audio hour",
+          "unit": "usd",
+          "note": "Vendor list price per hour of audio. See the dated price table."
         }
       }
     },

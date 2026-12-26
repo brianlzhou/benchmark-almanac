@@ -143,6 +143,7 @@ export const reportSources = new Map<string, string>([
   ['healthbench-consensus-global-health', 'https://cdn.openai.com/gpt-5-system-card.pdf'],
   ['healthbench-consensus-urgent', 'https://cdn.openai.com/gpt-5-system-card.pdf'],
   ['healthbench-hard-hallucinations', 'https://cdn.openai.com/gpt-5-system-card.pdf'],
+  ['hebrew-transcription-leaderboard-ivrit', 'https://huggingface.co/spaces/ivrit-ai/hebrew-transcription-leaderboard/blob/a9979174db992e406206e7dd16d0e45728379989/benchmark.csv'],
   ['hle-verified', 'https://deepmind.google/models/model-cards/gemini-3-8-flash/'],
   ['holstep', 'https://github.com/pfnet-research/chainer-formulanet#results'],
   ['honeybench-v0-2-2', 'https://web.archive.org/web/20261212081418id_/https://goodhartlabs.com/honeybench'],

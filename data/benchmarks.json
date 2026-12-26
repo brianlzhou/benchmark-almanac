@@ -156866,21 +156866,27 @@
     "level": "everyday",
     "scoring": "verified",
     "format": "open-ended",
-    "description": "Hebrew speech-to-text models transcribe audio across ivrit.ai's eval-d1, eval-whatsapp, and saspeech benchmarks alongside FLEURS Hebrew and KAN broadcast speech. Scored by word error rate (WER).",
+    "description": "Models transcribe Hebrew from five sources. The tests include WhatsApp messages, broadcast speech and read speech.",
     "org": "ivrit.ai",
     "released": "2024-08-14",
     "links": {
-      "leaderboard": "https://huggingface.co/spaces/ivrit-ai/hebrew-transcription-leaderboard"
+      "leaderboard": "https://huggingface.co/spaces/ivrit-ai/hebrew-transcription-leaderboard/blob/a9979174db992e406206e7dd16d0e45728379989/benchmark.csv"
     },
     "access": "public",
-    "note": "Live Hugging Face Space with 37 likes evaluating 24 Hebrew ASR engines and models.",
+    "note": "The Almanac averages the five published word error rates in the December 1, 2026 CSV. On December 24, ivrit.ai replaced this leaderboard with a nine-set evaluation.",
     "unit": "%",
     "better": "lower",
     "confidence": "verified",
     "evidence": [
-      "https://huggingface.co/spaces/ivrit-ai/hebrew-transcription-leaderboard"
+      "https://huggingface.co/spaces/ivrit-ai/hebrew-transcription-leaderboard",
+      "https://huggingface.co/spaces/ivrit-ai/hebrew-transcription-leaderboard/blob/a9979174db992e406206e7dd16d0e45728379989/benchmark.csv",
+      "https://huggingface.co/spaces/ivrit-ai/hebrew-transcription-leaderboard/commits/main"
     ],
-    "added": "2026-12-10"
+    "added": "2026-12-10",
+    "family": "ivrit-ai-hebrew-asr",
+    "version": "Five test sets",
+    "successor": "ivrit-ai-hebrew-asr-nine",
+    "metric": "Mean word error rate across five sets"
   },
   {
     "id": "hedge-gym",
@@ -178369,6 +178375,41 @@
       "https://huggingface.co/api/datasets?author=micro1-inc"
     ],
     "added": "2026-11-01"
+  },
+  {
+    "id": "ivrit-ai-hebrew-asr-nine",
+    "name": "ivrit.ai Hebrew ASR and Speech-to-Text Leaderboard",
+    "aliases": [
+      "Hebrew ASR and speech-to-text leaderboard",
+      "ivrit.ai Hebrew ASR (nine test sets)"
+    ],
+    "category": "audio-video",
+    "subcategory": "audio-speech",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "open-ended",
+    "family": "ivrit-ai-hebrew-asr",
+    "version": "Nine test sets",
+    "description": "Models transcribe Hebrew speech from nine test sets. Each set contributes equally to the mean word error rate. A score of 0.1 means ten word errors per 100 reference words.",
+    "org": "ivrit.ai",
+    "released": "2026-12-24",
+    "links": {
+      "leaderboard": "https://leaderboard.ivrit.ai/en/",
+      "repo": "https://github.com/ivrit-ai/hebrew-asr-bench"
+    },
+    "access": "public+restricted-inputs",
+    "note": "The publisher filters FLEURS and Common Voice 17 for accuracy. Timing uses all clips from both sets. The project documents how to rebuild four private test splits.",
+    "metric": "Mean word error rate (errors per reference word)",
+    "unit": "score",
+    "better": "lower",
+    "confidence": "verified",
+    "evidence": [
+      "https://leaderboard.ivrit.ai/en/#method",
+      "https://leaderboard.ivrit.ai/leaderboard.json",
+      "https://github.com/ivrit-ai/hebrew-asr-bench/blob/63dda76059820ae8a045b81725cab969ad8c4828/README.md#datasets-in-the-suite",
+      "https://huggingface.co/spaces/ivrit-ai/hebrew-transcription-leaderboard/commits/main"
+    ],
+    "added": "2026-12-26"
   },
   {
     "id": "ivy-fake",
