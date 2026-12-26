@@ -1625512,6 +1625512,3345 @@
       ]
     }
   ],
+  "stagehand-model-scorecard": [
+    {
+      "key": "reference",
+      "title": "Reference harness across all runs",
+      "source": "https://tokenspend.dev/evals/stagehand",
+      "locator": "Table 1",
+      "retrieved": "2026-12-26",
+      "condition": "All graded attempts in tokenspend-mini v1. The reference agent had five tools, 60 turns and 30 minutes. Containers had four CPUs, 5 GB of memory and no network.",
+      "note": "Opus 5.5, GPT-6 Astra and DeepSeek V4.1 Flash ran three times. Other models ran once. Costs include unsuccessful attempts and retries, except the three discarded stalls.",
+      "columns": [
+        {
+          "name": "Resolved",
+          "definition": "Attempts that passed the test and regression checks.",
+          "unit": "count",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Attempts",
+          "definition": "Number of graded attempts.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Pass rate",
+          "definition": "Published percentage across all runs.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Standard error",
+          "definition": "Standard error across the three runs, where available.",
+          "unit": "percentage points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Cost per resolved task",
+          "definition": "Total cost including unsuccessful attempts, divided by resolutions. Cursor uses estimates.",
+          "unit": "USD",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Median time in seconds",
+          "definition": "Median attempt duration when the report uses seconds.",
+          "unit": "seconds",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Median time in minutes",
+          "definition": "Median attempt duration when the report uses minutes.",
+          "unit": "minutes",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Median turns",
+          "definition": "Median number of model requests per attempt.",
+          "unit": "turns",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Tests failed",
+          "definition": "Attempts with the reported failure reason “Tests failed”.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Turn limit",
+          "definition": "Attempts with the reported failure reason “Turn limit”.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Time limit",
+          "definition": "Attempts with the reported failure reason “Time limit”.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Broke the build",
+          "definition": "Attempts with the reported failure reason “Broke the build”.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Opus 5.5",
+          "model": "claude-opus-5-5",
+          "harnessId": "tokenspend-mini",
+          "setting": "tokenspend-mini v1",
+          "values": [
+            36,
+            36,
+            100,
+            0,
+            0.184,
+            64,
+            null,
+            10,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "harnessId": "tokenspend-mini",
+          "setting": "tokenspend-mini v1",
+          "values": [
+            36,
+            36,
+            100,
+            0,
+            0.495,
+            null,
+            2.3,
+            12,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "harnessId": "tokenspend-mini",
+          "setting": "tokenspend-mini v1",
+          "values": [
+            35,
+            36,
+            97,
+            3,
+            0.021,
+            null,
+            3.8,
+            47,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Fable 5.1",
+          "model": "claude-fable-5-1",
+          "harnessId": "tokenspend-mini",
+          "setting": "tokenspend-mini v1",
+          "values": [
+            12,
+            12,
+            100,
+            null,
+            1.12,
+            null,
+            3.4,
+            16,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "GPT-6 Sol",
+          "model": "gpt-6-sol",
+          "harnessId": "tokenspend-mini",
+          "setting": "tokenspend-mini v1",
+          "values": [
+            11,
+            12,
+            92,
+            null,
+            0.15,
+            null,
+            2.4,
+            20,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Grok 4.7",
+          "model": "grok-4-7",
+          "harnessId": "tokenspend-mini",
+          "setting": "tokenspend-mini v1",
+          "values": [
+            11,
+            12,
+            92,
+            null,
+            0.998,
+            null,
+            3,
+            29,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "harnessId": "tokenspend-mini",
+          "setting": "tokenspend-mini v1",
+          "values": [
+            8,
+            12,
+            67,
+            null,
+            1.38,
+            null,
+            6.2,
+            45,
+            3,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "GLM 5.3",
+          "model": "glm-5-3",
+          "harnessId": "tokenspend-mini",
+          "setting": "tokenspend-mini v1",
+          "values": [
+            6,
+            12,
+            50,
+            null,
+            1.27,
+            null,
+            11.7,
+            60,
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "key": "reference-tasks",
+      "title": "Reference results by pull request",
+      "source": "https://tokenspend.dev/evals/stagehand",
+      "locator": "Table 2, including cell details",
+      "retrieved": "2026-12-26",
+      "condition": "All graded attempts in tokenspend-mini v1. The reference agent had five tools, 60 turns and 30 minutes. Containers had four CPUs, 5 GB of memory and no network.",
+      "note": "The setting lists outcomes in the order shown by the report. GLM 5.3 reached the 12,000-token reply limit while reasoning on five of its six failures.",
+      "columns": [
+        {
+          "name": "Resolved",
+          "definition": "Attempts that passed the test and regression checks.",
+          "unit": "count",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Attempts",
+          "definition": "Number of graded attempts.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Tests failed",
+          "definition": "Attempts with the reported failure reason “Tests failed”.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Turn limit",
+          "definition": "Attempts with the reported failure reason “Turn limit”.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Time limit",
+          "definition": "Attempts with the reported failure reason “Time limit”.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Broke the build",
+          "definition": "Attempts with the reported failure reason “Broke the build”.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Opus 5.5",
+          "model": "claude-opus-5-5",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2213 · Resolved, Resolved, Resolved",
+          "values": [
+            3,
+            3,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Opus 5.5",
+          "model": "claude-opus-5-5",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2220 · Resolved, Resolved, Resolved",
+          "values": [
+            3,
+            3,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Opus 5.5",
+          "model": "claude-opus-5-5",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2306 · Resolved, Resolved, Resolved",
+          "values": [
+            3,
+            3,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Opus 5.5",
+          "model": "claude-opus-5-5",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2335 · Resolved, Resolved, Resolved",
+          "values": [
+            3,
+            3,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Opus 5.5",
+          "model": "claude-opus-5-5",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2347 · Resolved, Resolved, Resolved",
+          "values": [
+            3,
+            3,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Opus 5.5",
+          "model": "claude-opus-5-5",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2361 · Resolved, Resolved, Resolved",
+          "values": [
+            3,
+            3,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Opus 5.5",
+          "model": "claude-opus-5-5",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2542 · Resolved, Resolved, Resolved",
+          "values": [
+            3,
+            3,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Opus 5.5",
+          "model": "claude-opus-5-5",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2752 · Resolved, Resolved, Resolved",
+          "values": [
+            3,
+            3,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Opus 5.5",
+          "model": "claude-opus-5-5",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2787 · Resolved, Resolved, Resolved",
+          "values": [
+            3,
+            3,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Opus 5.5",
+          "model": "claude-opus-5-5",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2799 · Resolved, Resolved, Resolved",
+          "values": [
+            3,
+            3,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Opus 5.5",
+          "model": "claude-opus-5-5",
+          "harnessId": "tokenspend-mini",
+          "setting": "#3034 · Resolved, Resolved, Resolved",
+          "values": [
+            3,
+            3,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Opus 5.5",
+          "model": "claude-opus-5-5",
+          "harnessId": "tokenspend-mini",
+          "setting": "#3052 · Resolved, Resolved, Resolved",
+          "values": [
+            3,
+            3,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2213 · Resolved, Resolved, Resolved",
+          "values": [
+            3,
+            3,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2220 · Resolved, Resolved, Resolved",
+          "values": [
+            3,
+            3,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2306 · Resolved, Resolved, Resolved",
+          "values": [
+            3,
+            3,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2335 · Resolved, Resolved, Resolved",
+          "values": [
+            3,
+            3,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2347 · Resolved, Resolved, Resolved",
+          "values": [
+            3,
+            3,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2361 · Resolved, Resolved, Resolved",
+          "values": [
+            3,
+            3,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2542 · Resolved, Resolved, Resolved",
+          "values": [
+            3,
+            3,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2752 · Resolved, Resolved, Resolved",
+          "values": [
+            3,
+            3,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2787 · Resolved, Resolved, Resolved",
+          "values": [
+            3,
+            3,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2799 · Resolved, Resolved, Resolved",
+          "values": [
+            3,
+            3,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "harnessId": "tokenspend-mini",
+          "setting": "#3034 · Resolved, Resolved, Resolved",
+          "values": [
+            3,
+            3,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "harnessId": "tokenspend-mini",
+          "setting": "#3052 · Resolved, Resolved, Resolved",
+          "values": [
+            3,
+            3,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2213 · Resolved, Resolved, Resolved",
+          "values": [
+            3,
+            3,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2220 · Resolved, Resolved, Resolved",
+          "values": [
+            3,
+            3,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2306 · Resolved, Resolved, Resolved",
+          "values": [
+            3,
+            3,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2335 · Resolved, Resolved, Resolved",
+          "values": [
+            3,
+            3,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2347 · Resolved, Resolved, Resolved",
+          "values": [
+            3,
+            3,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2361 · Resolved, Resolved, Resolved",
+          "values": [
+            3,
+            3,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2542 · Resolved, Resolved, Resolved",
+          "values": [
+            3,
+            3,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2752 · Resolved, Resolved, Resolved",
+          "values": [
+            3,
+            3,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2787 · Resolved, Resolved, Resolved",
+          "values": [
+            3,
+            3,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2799 · Resolved, Resolved, Tests failed",
+          "values": [
+            2,
+            3,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "harnessId": "tokenspend-mini",
+          "setting": "#3034 · Resolved, Resolved, Resolved",
+          "values": [
+            3,
+            3,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "harnessId": "tokenspend-mini",
+          "setting": "#3052 · Resolved, Resolved, Resolved",
+          "values": [
+            3,
+            3,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Fable 5.1",
+          "model": "claude-fable-5-1",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2213 · Resolved",
+          "values": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Fable 5.1",
+          "model": "claude-fable-5-1",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2220 · Resolved",
+          "values": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Fable 5.1",
+          "model": "claude-fable-5-1",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2306 · Resolved",
+          "values": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Fable 5.1",
+          "model": "claude-fable-5-1",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2335 · Resolved",
+          "values": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Fable 5.1",
+          "model": "claude-fable-5-1",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2347 · Resolved",
+          "values": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Fable 5.1",
+          "model": "claude-fable-5-1",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2361 · Resolved",
+          "values": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Fable 5.1",
+          "model": "claude-fable-5-1",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2542 · Resolved",
+          "values": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Fable 5.1",
+          "model": "claude-fable-5-1",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2752 · Resolved",
+          "values": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Fable 5.1",
+          "model": "claude-fable-5-1",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2787 · Resolved",
+          "values": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Fable 5.1",
+          "model": "claude-fable-5-1",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2799 · Resolved",
+          "values": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Fable 5.1",
+          "model": "claude-fable-5-1",
+          "harnessId": "tokenspend-mini",
+          "setting": "#3034 · Resolved",
+          "values": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Fable 5.1",
+          "model": "claude-fable-5-1",
+          "harnessId": "tokenspend-mini",
+          "setting": "#3052 · Resolved",
+          "values": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "GPT-6 Sol",
+          "model": "gpt-6-sol",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2213 · Resolved",
+          "values": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "GPT-6 Sol",
+          "model": "gpt-6-sol",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2220 · Resolved",
+          "values": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "GPT-6 Sol",
+          "model": "gpt-6-sol",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2306 · Resolved",
+          "values": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "GPT-6 Sol",
+          "model": "gpt-6-sol",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2335 · Resolved",
+          "values": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "GPT-6 Sol",
+          "model": "gpt-6-sol",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2347 · Resolved",
+          "values": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "GPT-6 Sol",
+          "model": "gpt-6-sol",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2361 · Resolved",
+          "values": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "GPT-6 Sol",
+          "model": "gpt-6-sol",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2542 · Resolved",
+          "values": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "GPT-6 Sol",
+          "model": "gpt-6-sol",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2752 · Resolved",
+          "values": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "GPT-6 Sol",
+          "model": "gpt-6-sol",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2787 · Resolved",
+          "values": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "GPT-6 Sol",
+          "model": "gpt-6-sol",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2799 · Tests failed",
+          "values": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "GPT-6 Sol",
+          "model": "gpt-6-sol",
+          "harnessId": "tokenspend-mini",
+          "setting": "#3034 · Resolved",
+          "values": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "GPT-6 Sol",
+          "model": "gpt-6-sol",
+          "harnessId": "tokenspend-mini",
+          "setting": "#3052 · Resolved",
+          "values": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Grok 4.7",
+          "model": "grok-4-7",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2213 · Resolved",
+          "values": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Grok 4.7",
+          "model": "grok-4-7",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2220 · Resolved",
+          "values": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Grok 4.7",
+          "model": "grok-4-7",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2306 · Resolved",
+          "values": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Grok 4.7",
+          "model": "grok-4-7",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2335 · Resolved",
+          "values": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Grok 4.7",
+          "model": "grok-4-7",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2347 · Resolved",
+          "values": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Grok 4.7",
+          "model": "grok-4-7",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2361 · Resolved",
+          "values": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Grok 4.7",
+          "model": "grok-4-7",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2542 · Resolved",
+          "values": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Grok 4.7",
+          "model": "grok-4-7",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2752 · Resolved",
+          "values": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Grok 4.7",
+          "model": "grok-4-7",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2787 · Resolved",
+          "values": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Grok 4.7",
+          "model": "grok-4-7",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2799 · Tests failed",
+          "values": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Grok 4.7",
+          "model": "grok-4-7",
+          "harnessId": "tokenspend-mini",
+          "setting": "#3034 · Resolved",
+          "values": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Grok 4.7",
+          "model": "grok-4-7",
+          "harnessId": "tokenspend-mini",
+          "setting": "#3052 · Resolved",
+          "values": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2213 · Resolved",
+          "values": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2220 · Resolved",
+          "values": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2306 · Resolved",
+          "values": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2335 · Resolved",
+          "values": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2347 · Tests failed",
+          "values": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2361 · Resolved",
+          "values": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2542 · Tests failed",
+          "values": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2752 · Resolved",
+          "values": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2787 · Resolved",
+          "values": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2799 · Tests failed",
+          "values": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "harnessId": "tokenspend-mini",
+          "setting": "#3034 · Turn limit",
+          "values": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "harnessId": "tokenspend-mini",
+          "setting": "#3052 · Resolved",
+          "values": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "GLM 5.3",
+          "model": "glm-5-3",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2213 · Resolved",
+          "values": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "GLM 5.3",
+          "model": "glm-5-3",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2220 · Turn limit",
+          "values": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "GLM 5.3",
+          "model": "glm-5-3",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2306 · Broke the build",
+          "values": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "label": "GLM 5.3",
+          "model": "glm-5-3",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2335 · Resolved",
+          "values": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "GLM 5.3",
+          "model": "glm-5-3",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2347 · Broke the build",
+          "values": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "label": "GLM 5.3",
+          "model": "glm-5-3",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2361 · Resolved",
+          "values": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "GLM 5.3",
+          "model": "glm-5-3",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2542 · Resolved",
+          "values": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "GLM 5.3",
+          "model": "glm-5-3",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2752 · Resolved",
+          "values": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "GLM 5.3",
+          "model": "glm-5-3",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2787 · Time limit",
+          "values": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "label": "GLM 5.3",
+          "model": "glm-5-3",
+          "harnessId": "tokenspend-mini",
+          "setting": "#2799 · Time limit",
+          "values": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "label": "GLM 5.3",
+          "model": "glm-5-3",
+          "harnessId": "tokenspend-mini",
+          "setting": "#3034 · Broke the build",
+          "values": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "label": "GLM 5.3",
+          "model": "glm-5-3",
+          "harnessId": "tokenspend-mini",
+          "setting": "#3052 · Resolved",
+          "values": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "first-attempts",
+      "title": "Tasks resolved and cost by setup",
+      "source": "https://tokenspend.dev/evals/stagehand",
+      "locator": "Tables 3 and 4, plus the single runs in Tables 1 and 8",
+      "retrieved": "2026-12-26",
+      "condition": "First attempts on 12 tasks. Only the reference harness ran Fable 5.1 and GPT-6 Sol. Their cache shares are unavailable. The nine untested cells in Table 3 have no rows.",
+      "note": "Cursor reports estimated costs and no turns. Hermes ignored its turn limit. Four GLM 5.3 solves in Pi took 63, 78, 105 and 122 requests. Four solves in Hermes exceeded 60 requests across models. No Codex run exceeded 60.",
+      "columns": [
+        {
+          "name": "Resolved",
+          "definition": "Attempts that passed the test and regression checks.",
+          "unit": "count",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Tasks",
+          "definition": "Number of tasks in the comparison.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Cost per resolved task",
+          "definition": "Total cost including unsuccessful attempts, divided by resolutions. Cursor uses estimates.",
+          "unit": "USD",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Median turns",
+          "definition": "Median number of model requests per attempt.",
+          "unit": "turns",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Median time in seconds",
+          "definition": "Median attempt duration when the report uses seconds.",
+          "unit": "seconds",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Median time in minutes",
+          "definition": "Median attempt duration when the report uses minutes.",
+          "unit": "minutes",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Prompt read from cache",
+          "definition": "Share of prompt tokens read from cache.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Opus 5.5",
+          "model": "claude-opus-5-5",
+          "harnessId": "pi",
+          "setting": "Pi 0.99.2 · First attempts, 30 min, no turn limit",
+          "values": [
+            12,
+            12,
+            0.168,
+            10,
+            61,
+            null,
+            89
+          ]
+        },
+        {
+          "label": "Opus 5.5",
+          "model": "claude-opus-5-5",
+          "harnessId": "tokenspend-mini",
+          "setting": "tokenspend-mini v1 · First attempts, 30 min, 60 turns, 12,000 tokens per reply, spend cap",
+          "values": [
+            12,
+            12,
+            0.178,
+            11,
+            65,
+            null,
+            87
+          ]
+        },
+        {
+          "label": "Opus 5.5",
+          "model": "claude-opus-5-5",
+          "harnessId": "claude-code",
+          "setting": "Claude Code 2.1.286 · First attempts, 30 min, 60 turns",
+          "values": [
+            12,
+            12,
+            0.242,
+            8,
+            78,
+            null,
+            93
+          ]
+        },
+        {
+          "label": "Opus 5.5",
+          "model": "claude-opus-5-5",
+          "harnessId": "hermes-agent",
+          "setting": "Hermes main-612d8e4 · First attempts, 30 min, no turn limit, medium reasoning effort, no output limit",
+          "values": [
+            12,
+            12,
+            0.338,
+            14,
+            null,
+            1.6,
+            94
+          ]
+        },
+        {
+          "label": "Opus 5.5",
+          "model": "claude-opus-5-5",
+          "harnessId": "cursor-cli",
+          "setting": "Cursor 2026.09.28-64d2043 · First attempts, 30 min, no turn limit, estimated cost, medium effort, 300K context",
+          "values": [
+            12,
+            12,
+            0.365,
+            null,
+            null,
+            2.1,
+            93
+          ]
+        },
+        {
+          "label": "Opus 5.5",
+          "model": "claude-opus-5-5",
+          "harnessId": "mini-swe-agent",
+          "setting": "mini-swe-agent 2.4.6 · First attempts, 30 min, 60 turns",
+          "values": [
+            11,
+            12,
+            0.238,
+            9,
+            89,
+            null,
+            89
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "harnessId": "tokenspend-mini",
+          "setting": "tokenspend-mini v1 · First attempts, 30 min, 60 turns, 12,000 tokens per reply, spend cap",
+          "values": [
+            12,
+            12,
+            0.485,
+            12,
+            null,
+            2,
+            84
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "harnessId": "codex",
+          "setting": "Codex 0.159.3 · First attempts, 30 min, no turn limit, standard Responses profile",
+          "values": [
+            12,
+            12,
+            0.559,
+            11,
+            66,
+            null,
+            90
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "harnessId": "pi",
+          "setting": "Pi 0.99.2 · First attempts, 30 min, no turn limit",
+          "values": [
+            12,
+            12,
+            0.57,
+            12,
+            null,
+            1.6,
+            89
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "harnessId": "mini-swe-agent",
+          "setting": "mini-swe-agent 2.4.6 · First attempts, 30 min, 60 turns",
+          "values": [
+            12,
+            12,
+            0.736,
+            12,
+            null,
+            1.6,
+            87
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "harnessId": "hermes-agent",
+          "setting": "Hermes main-612d8e4 · First attempts, 30 min, no turn limit, medium reasoning effort, no output limit",
+          "values": [
+            12,
+            12,
+            1.14,
+            12,
+            null,
+            2.3,
+            88
+          ]
+        },
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "harnessId": "cursor-cli",
+          "setting": "Cursor 2026.09.28-64d2043 · First attempts, 30 min, no turn limit, estimated cost, max effort",
+          "values": [
+            11,
+            12,
+            0.978,
+            null,
+            null,
+            4.7,
+            95
+          ]
+        },
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "harnessId": "pi",
+          "setting": "Pi 0.99.2 · First attempts, 30 min, no turn limit",
+          "values": [
+            10,
+            12,
+            0.862,
+            35,
+            null,
+            6.5,
+            95
+          ]
+        },
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "harnessId": "hermes-agent",
+          "setting": "Hermes main-612d8e4 · First attempts, 30 min, no turn limit, medium reasoning effort, no output limit",
+          "values": [
+            10,
+            12,
+            1.18,
+            39,
+            null,
+            6.4,
+            97
+          ]
+        },
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "harnessId": "claude-code",
+          "setting": "Claude Code 2.1.286 · First attempts, 30 min, 60 turns, extended thinking off",
+          "values": [
+            10,
+            12,
+            1.3,
+            33,
+            null,
+            10.4,
+            96
+          ]
+        },
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "harnessId": "tokenspend-mini",
+          "setting": "tokenspend-mini v1 · First attempts, 30 min, 60 turns, 12,000 tokens per reply, spend cap",
+          "values": [
+            8,
+            12,
+            1.38,
+            45,
+            null,
+            6.2,
+            93
+          ]
+        },
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "harnessId": "mini-swe-agent",
+          "setting": "mini-swe-agent 2.4.6 · First attempts, 30 min, 60 turns",
+          "values": [
+            8,
+            12,
+            1.72,
+            50,
+            null,
+            14.9,
+            96
+          ]
+        },
+        {
+          "label": "Grok 4.7",
+          "model": "grok-4-7",
+          "harnessId": "tokenspend-mini",
+          "setting": "tokenspend-mini v1 · First attempts, 30 min, 60 turns, 12,000 tokens per reply, spend cap",
+          "values": [
+            11,
+            12,
+            0.998,
+            29,
+            null,
+            3,
+            84
+          ]
+        },
+        {
+          "label": "Grok 4.7",
+          "model": "grok-4-7",
+          "harnessId": "cursor-cli",
+          "setting": "Cursor 2026.09.28-64d2043 · First attempts, 30 min, no turn limit, estimated cost",
+          "values": [
+            10,
+            12,
+            0.911,
+            null,
+            null,
+            5.1,
+            85
+          ]
+        },
+        {
+          "label": "Grok 4.7",
+          "model": "grok-4-7",
+          "harnessId": "pi",
+          "setting": "Pi 0.99.2 · First attempts, 30 min, no turn limit",
+          "values": [
+            10,
+            12,
+            1.32,
+            37,
+            null,
+            5.4,
+            82
+          ]
+        },
+        {
+          "label": "Grok 4.7",
+          "model": "grok-4-7",
+          "harnessId": "claude-code",
+          "setting": "Claude Code 2.1.286 · First attempts, 30 min, 60 turns, extended thinking off",
+          "values": [
+            10,
+            12,
+            1.5,
+            26,
+            null,
+            3.4,
+            88
+          ]
+        },
+        {
+          "label": "Grok 4.7",
+          "model": "grok-4-7",
+          "harnessId": "mini-swe-agent",
+          "setting": "mini-swe-agent 2.4.6 · First attempts, 30 min, 60 turns",
+          "values": [
+            8,
+            12,
+            1.88,
+            28,
+            null,
+            4.5,
+            86
+          ]
+        },
+        {
+          "label": "Grok 4.7",
+          "model": "grok-4-7",
+          "harnessId": "hermes-agent",
+          "setting": "Hermes main-612d8e4 · First attempts, 30 min, no turn limit, medium reasoning effort, no output limit",
+          "values": [
+            8,
+            12,
+            3.58,
+            34,
+            null,
+            5.6,
+            91
+          ]
+        },
+        {
+          "label": "GLM 5.3",
+          "model": "glm-5-3",
+          "harnessId": "pi",
+          "setting": "Pi 0.99.2 · First attempts, 30 min, no turn limit",
+          "values": [
+            11,
+            12,
+            0.658,
+            52,
+            null,
+            11.9,
+            97
+          ]
+        },
+        {
+          "label": "GLM 5.3",
+          "model": "glm-5-3",
+          "harnessId": "claude-code",
+          "setting": "Claude Code 2.1.286 · First attempts, 30 min, 60 turns, extended thinking off",
+          "values": [
+            10,
+            12,
+            0.756,
+            56,
+            null,
+            8.2,
+            97
+          ]
+        },
+        {
+          "label": "GLM 5.3",
+          "model": "glm-5-3",
+          "harnessId": "tokenspend-mini",
+          "setting": "tokenspend-mini v1 · First attempts, 30 min, 60 turns, 12,000 tokens per reply, spend cap",
+          "values": [
+            6,
+            12,
+            1.27,
+            60,
+            null,
+            11.7,
+            97
+          ]
+        },
+        {
+          "label": "GLM 5.3",
+          "model": "glm-5-3",
+          "harnessId": "mini-swe-agent",
+          "setting": "mini-swe-agent 2.4.6 · First attempts, 30 min, 60 turns",
+          "values": [
+            5,
+            12,
+            1.32,
+            57,
+            null,
+            13.2,
+            95
+          ]
+        },
+        {
+          "label": "GLM 5.3",
+          "model": "glm-5-3",
+          "harnessId": "hermes-agent",
+          "setting": "Hermes main-612d8e4 · First attempts, 30 min, no turn limit, medium reasoning effort, no output limit",
+          "values": [
+            3,
+            12,
+            2.7,
+            29,
+            null,
+            30,
+            96
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "harnessId": "tokenspend-mini",
+          "setting": "tokenspend-mini v1 · First attempts, 30 min, 60 turns, 12,000 tokens per reply, spend cap",
+          "values": [
+            12,
+            12,
+            0.021,
+            45,
+            null,
+            3.6,
+            96
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "harnessId": "claude-code",
+          "setting": "Claude Code 2.1.286 · First attempts, 30 min, 60 turns, extended thinking off",
+          "values": [
+            10,
+            12,
+            0.025,
+            30,
+            null,
+            2.7,
+            97
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "harnessId": "mini-swe-agent",
+          "setting": "mini-swe-agent 2.4.6 · First attempts, 30 min, 60 turns",
+          "values": [
+            10,
+            12,
+            0.031,
+            38,
+            null,
+            4.4,
+            95
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "harnessId": "hermes-agent",
+          "setting": "Hermes main-612d8e4 · First attempts, 30 min, no turn limit, medium reasoning effort, no output limit",
+          "values": [
+            9,
+            12,
+            0.047,
+            45,
+            null,
+            5.2,
+            97
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "harnessId": "pi",
+          "setting": "Pi 0.99.2 · First attempts, 30 min, no turn limit",
+          "values": [
+            8,
+            12,
+            0.034,
+            32,
+            null,
+            6.5,
+            96
+          ]
+        },
+        {
+          "label": "Fable 5.1",
+          "model": "claude-fable-5-1",
+          "harnessId": "tokenspend-mini",
+          "setting": "tokenspend-mini v1 · First attempts, 30 min, 60 turns, 12,000 tokens per reply, spend cap",
+          "values": [
+            12,
+            12,
+            1.12,
+            16,
+            null,
+            3.4,
+            null
+          ]
+        },
+        {
+          "label": "GPT-6 Sol",
+          "model": "gpt-6-sol",
+          "harnessId": "tokenspend-mini",
+          "setting": "tokenspend-mini v1 · First attempts, 30 min, 60 turns, 12,000 tokens per reply, spend cap",
+          "values": [
+            11,
+            12,
+            0.15,
+            20,
+            null,
+            2.4,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ability",
+      "title": "Model ability across harnesses",
+      "source": "https://tokenspend.dev/evals/stagehand",
+      "locator": "Table 5",
+      "retrieved": "2026-12-26",
+      "condition": "The item response model sets average task difficulty to 1,000 points.",
+      "note": "The authors resampled tasks for the ranges. GPT-6 Astra and Fable 5.1 never missed a task, so their estimates are lower bounds.",
+      "columns": [
+        {
+          "name": "Ability",
+          "definition": "Point estimate of model ability.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Lower bound",
+          "definition": "Reported score with a plus sign.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Lower endpoint",
+          "definition": "Lower endpoint of the reported 90% range.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Upper endpoint",
+          "definition": "Upper endpoint of the reported 90% range.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "values": [
+            null,
+            1939,
+            1871,
+            1996
+          ]
+        },
+        {
+          "label": "Opus 5.5",
+          "model": "claude-opus-5-5",
+          "values": [
+            1838,
+            null,
+            1715,
+            1999
+          ]
+        },
+        {
+          "label": "Fable 5.1",
+          "model": "claude-fable-5-1",
+          "values": [
+            null,
+            1629,
+            1583,
+            1663
+          ]
+        },
+        {
+          "label": "GPT-6 Sol",
+          "model": "gpt-6-sol",
+          "values": [
+            1456,
+            null,
+            1256,
+            1643
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "values": [
+            1425,
+            null,
+            1299,
+            1616
+          ]
+        },
+        {
+          "label": "Grok 4.7",
+          "model": "grok-4-7",
+          "values": [
+            1317,
+            null,
+            1131,
+            1535
+          ]
+        },
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "values": [
+            1317,
+            null,
+            1207,
+            1455
+          ]
+        },
+        {
+          "label": "GLM 5.3",
+          "model": "glm-5-3",
+          "values": [
+            1103,
+            null,
+            990,
+            1219
+          ]
+        }
+      ]
+    },
+    {
+      "key": "harness-effects",
+      "title": "Harness effects relative to tokenspend-mini",
+      "source": "https://tokenspend.dev/evals/stagehand",
+      "locator": "Table 6",
+      "retrieved": "2026-12-26",
+      "condition": "The item response model assumes the same harness effect for every model.",
+      "note": "Every Codex attempt passed. The authors could not estimate its effect. The authors give no range for the reference harness.",
+      "columns": [
+        {
+          "name": "Effect",
+          "definition": "Change relative to tokenspend-mini.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Solve probability",
+          "definition": "Probability on a task that tokenspend-mini solves half the time.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Lower endpoint",
+          "definition": "Lower endpoint of the reported 90% range.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Upper endpoint",
+          "definition": "Upper endpoint of the reported 90% range.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Cursor 2026.09.28-64d2043",
+          "harnessId": "cursor-cli",
+          "values": [
+            87,
+            62,
+            -57,
+            219
+          ]
+        },
+        {
+          "label": "Claude Code 2.1.286",
+          "harnessId": "claude-code",
+          "values": [
+            76,
+            61,
+            -35,
+            196
+          ]
+        },
+        {
+          "label": "Pi 0.99.2",
+          "harnessId": "pi",
+          "values": [
+            51,
+            57,
+            -71,
+            172
+          ]
+        },
+        {
+          "label": "tokenspend-mini v1",
+          "harnessId": "tokenspend-mini",
+          "values": [
+            0,
+            50,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "mini-swe-agent 2.4.6",
+          "harnessId": "mini-swe-agent",
+          "values": [
+            -144,
+            30,
+            -248,
+            -60
+          ]
+        },
+        {
+          "label": "Hermes main-612d8e4",
+          "harnessId": "hermes-agent",
+          "values": [
+            -144,
+            30,
+            -233,
+            -78
+          ]
+        }
+      ]
+    },
+    {
+      "key": "difficulty",
+      "title": "Task difficulty and resolved attempts",
+      "source": "https://tokenspend.dev/evals/stagehand",
+      "locator": "Table 7",
+      "retrieved": "2026-12-26",
+      "condition": "All 492 graded attempts, including repeats.",
+      "note": "Each row identifies a merged pull request by number.",
+      "columns": [
+        {
+          "name": "Difficulty",
+          "definition": "Task difficulty on the model ability scale.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Resolved",
+          "definition": "Attempts that passed.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Attempts",
+          "definition": "Number of graded attempts.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "#2799",
+          "values": [
+            1395,
+            24,
+            41
+          ]
+        },
+        {
+          "label": "#2306",
+          "values": [
+            1370,
+            25,
+            41
+          ]
+        },
+        {
+          "label": "#3034",
+          "values": [
+            1174,
+            32,
+            41
+          ]
+        },
+        {
+          "label": "#2347",
+          "values": [
+            1104,
+            34,
+            41
+          ]
+        },
+        {
+          "label": "#2542",
+          "values": [
+            1022,
+            36,
+            41
+          ]
+        },
+        {
+          "label": "#2220",
+          "values": [
+            973,
+            37,
+            41
+          ]
+        },
+        {
+          "label": "#2335",
+          "values": [
+            916,
+            38,
+            41
+          ]
+        },
+        {
+          "label": "#2787",
+          "values": [
+            916,
+            38,
+            41
+          ]
+        },
+        {
+          "label": "#2361",
+          "values": [
+            848,
+            39,
+            41
+          ]
+        },
+        {
+          "label": "#3052",
+          "values": [
+            761,
+            40,
+            41
+          ]
+        },
+        {
+          "label": "#2752",
+          "values": [
+            761,
+            40,
+            41
+          ]
+        },
+        {
+          "label": "#2213",
+          "values": [
+            761,
+            40,
+            41
+          ]
+        }
+      ]
+    },
+    {
+      "key": "arena",
+      "title": "Cost-aware Bradley–Terry ratings",
+      "source": "https://tokenspend.dev/evals/stagehand",
+      "locator": "Table 8",
+      "retrieved": "2026-12-26",
+      "condition": "The authors compared setups on each task using first attempts only. The table covers 6,820 comparisons.",
+      "note": "Solving beats failing. When both solve a task, the cheaper setup wins. Costs within 5% draw. Two failures do not count. Cursor costs are estimates.",
+      "columns": [
+        {
+          "name": "Rank",
+          "definition": "Published order.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Rating",
+          "definition": "Cost-aware rating on a scale with mean 1,000.",
+          "unit": "points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Lower endpoint",
+          "definition": "Lower endpoint of the reported 90% range.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Upper endpoint",
+          "definition": "Upper endpoint of the reported 90% range.",
+          "unit": "points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Won",
+          "definition": "Comparisons won.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Lost",
+          "definition": "Comparisons lost.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Drawn",
+          "definition": "Comparisons tied.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "harnessId": "tokenspend-mini",
+          "setting": "tokenspend-mini v1 · First attempts, 30 min, 60 turns, 12,000 tokens per reply, spend cap",
+          "values": [
+            1,
+            1704,
+            1672,
+            1899,
+            393,
+            15,
+            0
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "harnessId": "claude-code",
+          "setting": "Claude Code 2.1.286 · First attempts, 30 min, 60 turns, extended thinking off",
+          "values": [
+            2,
+            1420,
+            1201,
+            1933,
+            328,
+            60,
+            1
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "harnessId": "mini-swe-agent",
+          "setting": "mini-swe-agent 2.4.6 · First attempts, 30 min, 60 turns",
+          "values": [
+            3,
+            1404,
+            1232,
+            1726,
+            321,
+            65,
+            1
+          ]
+        },
+        {
+          "label": "Opus 5.5",
+          "model": "claude-opus-5-5",
+          "harnessId": "pi",
+          "setting": "Pi 0.99.2 · First attempts, 30 min, no turn limit",
+          "values": [
+            4,
+            1387,
+            1371,
+            1466,
+            335,
+            69,
+            4
+          ]
+        },
+        {
+          "label": "Opus 5.5",
+          "model": "claude-opus-5-5",
+          "harnessId": "tokenspend-mini",
+          "setting": "tokenspend-mini v1 · First attempts, 30 min, 60 turns, 12,000 tokens per reply, spend cap",
+          "values": [
+            5,
+            1379,
+            1360,
+            1474,
+            332,
+            70,
+            6
+          ]
+        },
+        {
+          "label": "GPT-6 Sol",
+          "model": "gpt-6-sol",
+          "harnessId": "tokenspend-mini",
+          "setting": "tokenspend-mini v1 · First attempts, 30 min, 60 turns, 12,000 tokens per reply, spend cap",
+          "values": [
+            6,
+            1366,
+            1262,
+            1533,
+            317,
+            73,
+            3
+          ]
+        },
+        {
+          "label": "Opus 5.5",
+          "model": "claude-opus-5-5",
+          "harnessId": "mini-swe-agent",
+          "setting": "mini-swe-agent 2.4.6 · First attempts, 30 min, 60 turns",
+          "values": [
+            7,
+            1298,
+            1203,
+            1436,
+            298,
+            91,
+            4
+          ]
+        },
+        {
+          "label": "Opus 5.5",
+          "model": "claude-opus-5-5",
+          "harnessId": "claude-code",
+          "setting": "Claude Code 2.1.286 · First attempts, 30 min, 60 turns",
+          "values": [
+            8,
+            1287,
+            1262,
+            1353,
+            306,
+            96,
+            6
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "harnessId": "hermes-agent",
+          "setting": "Hermes main-612d8e4 · First attempts, 30 min, no turn limit, medium reasoning effort, no output limit",
+          "values": [
+            9,
+            1284,
+            1068,
+            1623,
+            280,
+            94,
+            0
+          ]
+        },
+        {
+          "label": "Opus 5.5",
+          "model": "claude-opus-5-5",
+          "harnessId": "hermes-agent",
+          "setting": "Hermes main-612d8e4 · First attempts, 30 min, no turn limit, medium reasoning effort, no output limit",
+          "values": [
+            10,
+            1242,
+            1217,
+            1298,
+            292,
+            110,
+            6
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "harnessId": "pi",
+          "setting": "Pi 0.99.2 · First attempts, 30 min, no turn limit",
+          "values": [
+            11,
+            1209,
+            950,
+            1599,
+            258,
+            116,
+            0
+          ]
+        },
+        {
+          "label": "Opus 5.5",
+          "model": "claude-opus-5-5",
+          "harnessId": "cursor-cli",
+          "setting": "Cursor 2026.09.28-64d2043 · First attempts, 30 min, no turn limit, estimated cost, medium effort, 300K context",
+          "values": [
+            12,
+            1206,
+            1176,
+            1266,
+            281,
+            122,
+            5
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "harnessId": "tokenspend-mini",
+          "setting": "tokenspend-mini v1 · First attempts, 30 min, 60 turns, 12,000 tokens per reply, spend cap",
+          "values": [
+            13,
+            1091,
+            1035,
+            1155,
+            238,
+            159,
+            11
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "harnessId": "pi",
+          "setting": "Pi 0.99.2 · First attempts, 30 min, no turn limit",
+          "values": [
+            14,
+            1055,
+            983,
+            1119,
+            224,
+            171,
+            13
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "harnessId": "codex",
+          "setting": "Codex 0.159.3 · First attempts, 30 min, no turn limit, standard Responses profile",
+          "values": [
+            15,
+            1018,
+            938,
+            1091,
+            212,
+            187,
+            9
+          ]
+        },
+        {
+          "label": "GLM 5.3",
+          "model": "glm-5-3",
+          "harnessId": "pi",
+          "setting": "Pi 0.99.2 · First attempts, 30 min, no turn limit",
+          "values": [
+            16,
+            1015,
+            888,
+            1114,
+            200,
+            182,
+            11
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "harnessId": "mini-swe-agent",
+          "setting": "mini-swe-agent 2.4.6 · First attempts, 30 min, 60 turns",
+          "values": [
+            17,
+            1007,
+            896,
+            1093,
+            208,
+            191,
+            9
+          ]
+        },
+        {
+          "label": "GLM 5.3",
+          "model": "glm-5-3",
+          "harnessId": "claude-code",
+          "setting": "Claude Code 2.1.286 · First attempts, 30 min, 60 turns, extended thinking off",
+          "values": [
+            18,
+            946,
+            871,
+            1011,
+            164,
+            198,
+            16
+          ]
+        },
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "harnessId": "pi",
+          "setting": "Pi 0.99.2 · First attempts, 30 min, no turn limit",
+          "values": [
+            19,
+            900,
+            808,
+            966,
+            145,
+            212,
+            21
+          ]
+        },
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "harnessId": "hermes-agent",
+          "setting": "Hermes main-612d8e4 · First attempts, 30 min, no turn limit, medium reasoning effort, no output limit",
+          "values": [
+            20,
+            892,
+            751,
+            988,
+            149,
+            224,
+            14
+          ]
+        },
+        {
+          "label": "Grok 4.7",
+          "model": "grok-4-7",
+          "harnessId": "tokenspend-mini",
+          "setting": "tokenspend-mini v1 · First attempts, 30 min, 60 turns, 12,000 tokens per reply, spend cap",
+          "values": [
+            21,
+            852,
+            715,
+            945,
+            138,
+            239,
+            16
+          ]
+        },
+        {
+          "label": "Grok 4.7",
+          "model": "grok-4-7",
+          "harnessId": "cursor-cli",
+          "setting": "Cursor 2026.09.28-64d2043 · First attempts, 30 min, no turn limit, estimated cost",
+          "values": [
+            22,
+            839,
+            751,
+            898,
+            126,
+            236,
+            16
+          ]
+        },
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "harnessId": "cursor-cli",
+          "setting": "Cursor 2026.09.28-64d2043 · First attempts, 30 min, no turn limit, estimated cost, max effort",
+          "values": [
+            23,
+            835,
+            723,
+            902,
+            129,
+            244,
+            20
+          ]
+        },
+        {
+          "label": "Fable 5.1",
+          "model": "claude-fable-5-1",
+          "harnessId": "tokenspend-mini",
+          "setting": "tokenspend-mini v1 · First attempts, 30 min, 60 turns, 12,000 tokens per reply, spend cap",
+          "values": [
+            24,
+            787,
+            650,
+            871,
+            121,
+            273,
+            14
+          ]
+        },
+        {
+          "label": "Grok 4.7",
+          "model": "grok-4-7",
+          "harnessId": "claude-code",
+          "setting": "Claude Code 2.1.286 · First attempts, 30 min, 60 turns, extended thinking off",
+          "values": [
+            25,
+            758,
+            572,
+            876,
+            103,
+            275,
+            7
+          ]
+        },
+        {
+          "label": "Grok 4.7",
+          "model": "grok-4-7",
+          "harnessId": "pi",
+          "setting": "Pi 0.99.2 · First attempts, 30 min, no turn limit",
+          "values": [
+            26,
+            754,
+            539,
+            891,
+            102,
+            276,
+            7
+          ]
+        },
+        {
+          "label": "GLM 5.3",
+          "model": "glm-5-3",
+          "harnessId": "mini-swe-agent",
+          "setting": "mini-swe-agent 2.4.6 · First attempts, 30 min, 60 turns",
+          "values": [
+            27,
+            748,
+            474,
+            920,
+            91,
+            266,
+            4
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "harnessId": "hermes-agent",
+          "setting": "Hermes main-612d8e4 · First attempts, 30 min, no turn limit, medium reasoning effort, no output limit",
+          "values": [
+            28,
+            748,
+            613,
+            833,
+            106,
+            287,
+            15
+          ]
+        },
+        {
+          "label": "GLM 5.3",
+          "model": "glm-5-3",
+          "harnessId": "tokenspend-mini",
+          "setting": "tokenspend-mini v1 · First attempts, 30 min, 60 turns, 12,000 tokens per reply, spend cap",
+          "values": [
+            29,
+            727,
+            556,
+            839,
+            81,
+            269,
+            9
+          ]
+        },
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "harnessId": "claude-code",
+          "setting": "Claude Code 2.1.286 · First attempts, 30 min, 60 turns, extended thinking off",
+          "values": [
+            30,
+            718,
+            574,
+            796,
+            84,
+            282,
+            19
+          ]
+        },
+        {
+          "label": "Grok 4.7",
+          "model": "grok-4-7",
+          "harnessId": "mini-swe-agent",
+          "setting": "mini-swe-agent 2.4.6 · First attempts, 30 min, 60 turns",
+          "values": [
+            31,
+            703,
+            509,
+            817,
+            84,
+            292,
+            4
+          ]
+        },
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "harnessId": "tokenspend-mini",
+          "setting": "tokenspend-mini v1 · First attempts, 30 min, 60 turns, 12,000 tokens per reply, spend cap",
+          "values": [
+            32,
+            678,
+            531,
+            777,
+            73,
+            292,
+            10
+          ]
+        },
+        {
+          "label": "Grok 4.7",
+          "model": "grok-4-7",
+          "harnessId": "hermes-agent",
+          "setting": "Hermes main-612d8e4 · First attempts, 30 min, no turn limit, medium reasoning effort, no output limit",
+          "values": [
+            33,
+            646,
+            446,
+            760,
+            62,
+            296,
+            9
+          ]
+        },
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "harnessId": "mini-swe-agent",
+          "setting": "mini-swe-agent 2.4.6 · First attempts, 30 min, 60 turns",
+          "values": [
+            34,
+            630,
+            456,
+            726,
+            64,
+            314,
+            6
+          ]
+        },
+        {
+          "label": "GLM 5.3",
+          "model": "glm-5-3",
+          "harnessId": "hermes-agent",
+          "setting": "Hermes main-612d8e4 · First attempts, 30 min, no turn limit, medium reasoning effort, no output limit",
+          "values": [
+            35,
+            468,
+            195,
+            586,
+            25,
+            324,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "key": "harness-ranges",
+      "title": "Published ranges across harnesses",
+      "source": "https://tokenspend.dev/evals/stagehand",
+      "locator": "Figures 2 and 3, panel labels",
+      "retrieved": "2026-12-26",
+      "condition": "First attempts on 12 tasks for the six models that ran in multiple harnesses. Turn limits and model profiles vary.",
+      "note": "The report rounds the cost multiples. Cursor costs are estimates. The panel labels reflect the available harnesses for each model.",
+      "columns": [
+        {
+          "name": "Fewest resolved",
+          "definition": "Smallest number of tasks resolved in a tested harness.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Most resolved",
+          "definition": "Largest number of tasks resolved in a tested harness.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Cost multiple",
+          "definition": "Published multiple from cheapest to most expensive cost per resolved task.",
+          "unit": "×",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "GLM 5.3",
+          "model": "glm-5-3",
+          "values": [
+            3,
+            11,
+            4
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "values": [
+            8,
+            12,
+            2
+          ]
+        },
+        {
+          "label": "Grok 4.7",
+          "model": "grok-4-7",
+          "values": [
+            8,
+            11,
+            4
+          ]
+        },
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "values": [
+            8,
+            11,
+            2
+          ]
+        },
+        {
+          "label": "Opus 5.5",
+          "model": "claude-opus-5-5",
+          "values": [
+            11,
+            12,
+            2
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "values": [
+            12,
+            12,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "key": "reruns",
+      "title": "How reruns affected the results",
+      "source": "https://huggingface.co/datasets/haseebc/stagehand-model-scorecard/blob/bdcafb0f9ab25544899f350dd92897af095bb53d/README.md",
+      "locator": "First-attempt table, footnote † and Limitations, lines 48–62 and 93–104",
+      "retrieved": "2026-12-26",
+      "condition": "The author also reports counts with the original stalls, and with eight overloaded attempts counted as failures. Each comparison covers 12 tasks.",
+      "note": "On December 25 the author replaced three stalled attempts and excluded their $0.52 cost. Six of eight overloaded attempts passed on rerun. The author also reran 18 reference attempts after provider errors. The author removed duplicate cache charges for DeepSeek V4.1 Flash and GLM 5.3 in Pi and Hermes.",
+      "columns": [
+        {
+          "name": "Published",
+          "definition": "Tasks resolved after the reruns.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Alternative",
+          "definition": "Tasks resolved under the author’s alternative rule.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "harnessId": "tokenspend-mini",
+          "setting": "tokenspend-mini v1 · Stalls on #2361 and #3052",
+          "values": [
+            8,
+            6
+          ]
+        },
+        {
+          "label": "GLM 5.3",
+          "model": "glm-5-3",
+          "harnessId": "tokenspend-mini",
+          "setting": "tokenspend-mini v1 · Stall on #3052",
+          "values": [
+            6,
+            5
+          ]
+        },
+        {
+          "label": "GLM 5.3",
+          "model": "glm-5-3",
+          "harnessId": "pi",
+          "setting": "Pi 0.99.2 · Machine overload",
+          "values": [
+            11,
+            10
+          ]
+        },
+        {
+          "label": "GLM 5.3",
+          "model": "glm-5-3",
+          "harnessId": "hermes-agent",
+          "setting": "Hermes main-612d8e4 · Machine overload",
+          "values": [
+            3,
+            2
+          ]
+        }
+      ]
+    }
+  ],
   "standardized-agent-exams-kaggle": [
     {
       "key": "december-20-2026",
