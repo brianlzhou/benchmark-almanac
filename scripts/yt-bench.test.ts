@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { readYtBench } from './leaderboards/yt-bench.ts';
+import { readYtBench } from './lib/boards/yt-day7.ts';
 
 const models = [
   ['google/gemini-4-neon', 'Gemini 4 Neon'],

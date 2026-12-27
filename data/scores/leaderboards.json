@@ -912045,15 +912045,14 @@
       }
     },
     "yt-bench": {
-      "url": "https://hitfactorapp.com/benchmark",
-      "feed": "https://hitfactorapp.com/benchmark",
-      "terms": "Hitfactor publishes yt-bench under the MIT License and robots.txt allows /benchmark.",
-      "headline": "Day 7 title and thumbnail accuracy across 235 videos on 33 channels. The earlier 243-video results have a separate table. Cost and latency are per video.",
-      "retrieved": "2026-12-25",
-      "rows": 18,
+      "url": "https://hitfactorapp.com/benchmark/views",
+      "feed": "https://hitfactorapp.com/benchmark/views",
+      "terms": "Hitfactor publishes the results on its public leaderboard. Its robots.txt allows the three benchmark pages and their linked data.",
+      "headline": "Day 30 title and thumbnail accuracy on 253 videos from 40 channels. The earlier Day 7 results have separate tables. Cost and latency are per video.",
+      "retrieved": "2026-12-27",
+      "rows": 3,
       "unmatched": [
-        "Hitfactor",
-        "Qwen3-VL 30B"
+        "Hitfactor"
       ],
       "chart": {
         "title": "Accuracy versus latency",
@@ -912072,7 +912071,7 @@
       },
       "stats": {
         "significant": {
-          "name": "Significant channels out of 33",
+          "name": "Significant channels out of 40",
           "unit": "count"
         },
         "ties05": {
@@ -912100,10 +912099,103 @@
           "unit": "seconds",
           "better": "lower"
         }
-      },
-      "failed": {
-        "date": "2026-12-26",
-        "error": "Review yt-bench comparison"
+      }
+    },
+    "yt-bench-hooks": {
+      "url": "https://hitfactorapp.com/benchmark/hooks",
+      "feed": "https://hitfactorapp.com/benchmark/hooks",
+      "terms": "Hitfactor publishes the results on its public leaderboard. Its robots.txt allows the three benchmark pages and their linked data.",
+      "headline": "Accuracy across five channels without prior examples. Each channel has equal weight. The study compares 2,943 pairs at a minimum retention gap of 0.15.",
+      "retrieved": "2026-12-27",
+      "rows": 4,
+      "unmatched": [
+        "Hitfactor"
+      ],
+      "stats": {
+        "pairWeighted": {
+          "name": "Pair-weighted accuracy",
+          "unit": "%",
+          "better": "higher"
+        },
+        "broad": {
+          "name": "Broad accuracy",
+          "unit": "%",
+          "better": "higher",
+          "note": "Equal weight per channel on 8,968 pairs at a minimum gap of 0.05."
+        },
+        "broadWeighted": {
+          "name": "Broad pair-weighted accuracy",
+          "unit": "%",
+          "better": "higher"
+        },
+        "rho": {
+          "name": "Spearman correlation",
+          "unit": "score",
+          "better": "higher"
+        },
+        "q4q1": {
+          "name": "AWR Q4 minus Q1 in percentage points",
+          "unit": "score"
+        },
+        "clipCost": {
+          "name": "Reported cost per clip",
+          "unit": "usd",
+          "better": "lower"
+        },
+        "latency": {
+          "name": "Latency per clip",
+          "unit": "ms",
+          "better": "lower"
+        },
+        "pareto": {
+          "name": "On the publisher’s Pareto frontier",
+          "unit": "count",
+          "note": "The publisher marks each system on its frontier with a one."
+        }
+      }
+    },
+    "yt-bench-packaging": {
+      "url": "https://hitfactorapp.com/benchmark",
+      "feed": "https://hitfactorapp.com/benchmark",
+      "terms": "Hitfactor publishes the results on its public leaderboard. Its robots.txt allows the three benchmark pages and their linked data.",
+      "headline": "Accuracy on 263 title and thumbnail tests. The publisher weights each pair equally and presents both orders. Ties earn half credit.",
+      "retrieved": "2026-12-27",
+      "rows": 3,
+      "unmatched": [
+        "Hitfactor"
+      ],
+      "stats": {
+        "singlePass": {
+          "name": "Single-pass accuracy",
+          "unit": "%",
+          "better": "higher"
+        },
+        "flips": {
+          "name": "Choice changes after reversal",
+          "unit": "%",
+          "better": "lower"
+        },
+        "bias": {
+          "name": "Position bias in percentage points",
+          "unit": "score"
+        },
+        "clear": {
+          "name": "Studio accuracy, gap of at least 5 points",
+          "unit": "%",
+          "better": "higher",
+          "note": "The 134 pairs with a watch-time share gap of at least five percentage points."
+        },
+        "strong": {
+          "name": "Studio accuracy, gap of at least 8 points",
+          "unit": "%",
+          "better": "higher",
+          "note": "The 82 pairs with a watch-time share gap of at least eight percentage points."
+        },
+        "latency": {
+          "name": "Latency",
+          "unit": "ms",
+          "better": "lower"
+        }
       }
     },
     "z-ai-code-bench": {

@@ -415873,32 +415873,101 @@
     "id": "yt-bench",
     "name": "yt-bench",
     "aliases": [
-      "YouTube Prediction Benchmark"
+      "YouTube Prediction Benchmark",
+      "View Prediction Benchmark (yt-bench)"
     ],
     "category": "forecasting",
     "subcategory": "forecasting-events",
     "level": "everyday",
     "scoring": "outcome",
     "format": "prediction",
-    "description": "Models rank videos from the same YouTube channel before publication. The benchmark compares each ranking with actual views after seven days and weights each channel equally.",
+    "description": "Models rank unpublished videos from the same YouTube channel. Hitfactor compares the rankings with views after 30 days. Each channel has equal weight.",
     "org": "Hitfactor",
     "released": "2026-11",
     "links": {
-      "site": "https://hitfactorapp.com/benchmark",
+      "site": "https://hitfactorapp.com/benchmark/views",
       "repo": "https://github.com/HitFactorApp/yt-bench",
       "dataset": "https://huggingface.co/datasets/hitfactor/yt-bench",
-      "leaderboard": "https://hitfactorapp.com/benchmark"
+      "leaderboard": "https://hitfactorapp.com/benchmark/views"
     },
     "access": "public",
-    "note": "The December preview covers 235 videos on 33 channels. The leaderboard uses titles and thumbnails. Separate tables show predictions with titles alone and with the opening transcript. The earlier preview covered 243 videos on 34 channels.",
+    "note": "The December preview covers 253 videos on 40 channels. The main ranking uses titles, thumbnails and channel history. A separate table omits thumbnails. Two earlier previews measured views after seven days on different samples of 235 and 243 videos.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://hitfactorapp.com/benchmark",
-      "https://huggingface.co/datasets/hitfactor/yt-bench"
+      "https://huggingface.co/datasets/hitfactor/yt-bench",
+      "https://hitfactorapp.com/benchmark/views",
+      "https://github.com/HitfactorApp/yt-bench/blob/b4d82ed37df85f7ed132c8a725a90896ecf3089b/README.md",
+      "https://github.com/HitfactorApp/yt-bench/blob/b4d82ed37df85f7ed132c8a725a90896ecf3089b/SPEC.md#L86-L93"
     ],
-    "added": "2026-12-10"
+    "added": "2026-12-10",
+    "metric": "Kendall tau-b ranking accuracy"
+  },
+  {
+    "id": "yt-bench-hooks",
+    "name": "yt-bench Hook Prediction",
+    "aliases": [
+      "30-Second Hook Retention Benchmark (yt-bench)"
+    ],
+    "category": "forecasting",
+    "subcategory": "forecasting-events",
+    "level": "everyday",
+    "scoring": "outcome",
+    "format": "prediction",
+    "description": "Models predict which of two openings keeps more viewers watching at 30 seconds. Hitfactor pairs videos of similar length on the same channel.",
+    "org": "Hitfactor",
+    "released": "2026-12",
+    "links": {
+      "site": "https://hitfactorapp.com/benchmark/hooks",
+      "repo": "https://github.com/HitFactorApp/yt-bench",
+      "leaderboard": "https://hitfactorapp.com/benchmark/hooks"
+    },
+    "access": "private",
+    "note": "The main comparison covers 267 videos on five channels without prior examples. A separate test uses 150 future uploads from one channel. Hitfactor and the other systems receive different amounts of history in that test. The retention curves stay private.",
+    "metric": "Channel-averaged pair accuracy",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://hitfactorapp.com/benchmark/hooks",
+      "https://github.com/HitfactorApp/yt-bench/blob/b4d82ed37df85f7ed132c8a725a90896ecf3089b/README.md",
+      "https://github.com/HitfactorApp/yt-bench/blob/b4d82ed37df85f7ed132c8a725a90896ecf3089b/SPEC.md"
+    ],
+    "added": "2026-12-27"
+  },
+  {
+    "id": "yt-bench-packaging",
+    "name": "yt-bench Packaging A/B",
+    "aliases": [
+      "Hitfactor Packaging A/B"
+    ],
+    "category": "forecasting",
+    "subcategory": "forecasting-events",
+    "level": "everyday",
+    "scoring": "outcome",
+    "format": "prediction",
+    "description": "A model predicts the winning title, thumbnail or combination for a video. Hitfactor tests both presentation orders against real YouTube A/B results.",
+    "org": "Hitfactor",
+    "released": "2026-12",
+    "links": {
+      "site": "https://hitfactorapp.com/benchmark",
+      "repo": "https://github.com/HitFactorApp/yt-bench",
+      "leaderboard": "https://hitfactorapp.com/benchmark"
+    },
+    "access": "public+private-holdout",
+    "note": "The December preview has 48 public title pairs and 215 held-out YouTube Studio pairs. The displayed result weights each pair equally. The general specification describes equal weight per source. Ties earn half credit.",
+    "metric": "Two-order accuracy",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://hitfactorapp.com/benchmark",
+      "https://github.com/HitfactorApp/yt-bench/blob/b4d82ed37df85f7ed132c8a725a90896ecf3089b/README.md",
+      "https://github.com/HitfactorApp/yt-bench/blob/b4d82ed37df85f7ed132c8a725a90896ecf3089b/SPEC.md"
+    ],
+    "added": "2026-12-27"
   },
   {
     "id": "yupp-vibe-score",
