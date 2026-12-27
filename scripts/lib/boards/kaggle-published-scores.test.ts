@@ -87,6 +87,7 @@ test('BotBowl excludes only the reviewed unrated entries and keeps Elo in rating
   missing.modelVersionName = 'Grok 4.7';
   missing.modelVersionSlug = 'grok-4.7';
   const task = missing.taskResults[1].result;
+  assert.ok('evaluationDate' in task);
   for (const stamp of ['2026-12-23T23:20:58.293421Z', '2026-12-26T20:54:30.228688Z']) {
     task.evaluationDate = stamp;
     assert.deepEqual(await botbowl.fetch(), result);
