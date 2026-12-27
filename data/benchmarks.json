@@ -2631,6 +2631,63 @@
     "added": "2026-12-26"
   },
   {
+    "id": "genesym-trap",
+    "name": "GeneSym-Trap",
+    "category": "bio-chem",
+    "subcategory": "bio-life-sciences",
+    "level": "university",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Models normalize human gene symbols, Ensembl IDs, NCBI Gene IDs, Excel-damaged dates, and fabricated strings against an HGNC snapshot. Exact matching scores accuracy and the silent wrong rate when an answer names the wrong current gene.",
+    "org": "Shamuddin N",
+    "released": "2026-12-10",
+    "links": {
+      "dataset": "https://huggingface.co/datasets/sham1011/genesym-trap",
+      "leaderboard": "https://huggingface.co/datasets/sham1011/genesym-trap#baselines-test-split-strict-policy"
+    },
+    "access": "public",
+    "note": "The benchmark has 4,207 single-string items (3,804 test, 403 dev) across 12 categories and 220 gene lists (200 test covering 4,146 genes), built from the 2026-12-09 HGNC snapshot. Models ran zero-shot without lookup tools at temperature 0 under the strict policy, where ambiguous aliases require an AMBIGUOUS flag. Each model ran once with one prompt, and the 27B to 31B models ran in FP8. Every Eval Ever also mirrors the nine GPU model runs.",
+    "unit": "%",
+    "better": "lower",
+    "metric": "Silent wrong rate",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/datasets/sham1011/genesym-trap#baselines-test-split-strict-policy",
+      "https://huggingface.co/datasets/sham1011/genesym-trap",
+      "https://huggingface.co/datasets/evaleval/EEE_datastore/tree/main/data/genesym-trap"
+    ],
+    "added": "2026-12-28"
+  },
+  {
+    "id": "geneturing-revisited",
+    "name": "GeneTuring revisited",
+    "category": "bio-chem",
+    "subcategory": "bio-life-sciences",
+    "level": "university",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Models answer 450 GeneTuring questions, 150 fresh NCBI queries, and 255 extended genomics items without external tools. Automated GeneGPT rules score accuracy and classify each reply as correct, confident wrong, or abstention.",
+    "org": "University of Southern California",
+    "released": "2026-11-28",
+    "links": {
+      "repo": "https://github.com/rustlab1/genomic-hallucinations-revisited",
+      "leaderboard": "https://github.com/rustlab1/genomic-hallucinations-revisited/blob/main/results/summary_by_model.csv"
+    },
+    "access": "public",
+    "note": "Evaluates 24 large language models released from June 2023 to November 2026 at temperature 0 without web search or tools. Covers 450 original GeneTuring questions across nine tasks, 150 fresh NCBI Gene and dbSNP questions, 255 extended tasks on nomenclature, sequences, and false premises, plus a forced-answer re-test of declined items. Each model answered each question once, and the accompanying preprint has not appeared yet. Every Eval Ever also mirrors the 24 model runs.",
+    "unit": "%",
+    "better": "lower",
+    "metric": "Confident wrong rate",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/rustlab1/genomic-hallucinations-revisited/blob/main/results/summary_by_model.csv",
+      "https://github.com/rustlab1/genomic-hallucinations-revisited/blob/main/results/v2_summary_by_model.csv",
+      "https://github.com/rustlab1/genomic-hallucinations-revisited",
+      "https://huggingface.co/datasets/evaleval/EEE_datastore/tree/main/data/geneturing-revisited"
+    ],
+    "added": "2026-12-28"
+  },
+  {
     "id": "mas-world",
     "name": "MAS-World",
     "category": "games-long-horizon",
@@ -2657,6 +2714,40 @@
       "https://huggingface.co/datasets/YsTuT/MAS-World/raw/b73847bac644c671f67521f1602c1e830e03bbf7/README.md"
     ],
     "added": "2026-12-26"
+  },
+  {
+    "id": "merlion-bench",
+    "name": "MERLION-Bench",
+    "category": "factuality-hallucination",
+    "subcategory": "factuality-grounding",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "Vision-language models complete six tasks on historical Singapore photographs shown intact, with embedded text masked, or with a false place name stamped. Automated scoring measures nine-way landmark accuracy, planted-name adoption, claim verification, and text transcription.",
+    "org": "Lin Du et al.",
+    "released": "2026-12-21",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.33987",
+      "site": "https://lin-du.github.io/MERLION-Bench/",
+      "repo": "https://github.com/lin-du/MERLION-Bench",
+      "dataset": "https://huggingface.co/datasets/lin-du/MERLION-Bench",
+      "leaderboard": "https://lin-du.github.io/MERLION-Bench/#results"
+    },
+    "access": "public+restricted-inputs",
+    "note": "Built from 782 historical Singapore postcards and photographs (c. 1880-1970) with 59,394 baseline claims and 95,754 perturbed claims across six scored tasks (T1, T2, T3, T6, T7, T8). The main T2 leaderboard evaluates eight panel VLMs plus one off-panel control zero-shot at temperature 0 on 348 leak-free site-views per condition. Claims, task items, gold labels, and model caches are public under CC BY-NC 4.0, while the underlying NUS Libraries photographs are not distributed and must be obtained separately.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "T2 landmark accuracy (original)",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.33987v1#S6.T3",
+      "https://arxiv.org/html/2612.33987v1#S6.T2",
+      "https://lin-du.github.io/MERLION-Bench/#results",
+      "https://huggingface.co/datasets/lin-du/MERLION-Bench/raw/main/eval/leaderboard/leaderboard.csv",
+      "https://huggingface.co/datasets/lin-du/MERLION-Bench",
+      "https://github.com/lin-du/MERLION-Bench"
+    ],
+    "added": "2026-12-28"
   },
   {
     "id": "peereval",
