@@ -1,4 +1,391 @@
 {
+  "geo-bench-earth-monitoring-2": [
+    {
+      "key": "superseded-core-cc6f0fce",
+      "title": "Earlier Core submission for MS-ConvNeXt-XL",
+      "source": "https://huggingface.co/spaces/aialliance/GEO-Bench-2-Leaderboard/blob/4455b464dcce2b887bb7caec6c2c2d36df0cdae1/results/compiled.pkl",
+      "locator": "Fully fine-tuned backbone, normalized Core score, submission cc6f0fce",
+      "retrieved": "2026-12-27",
+      "condition": "The authors replaced submission cc6f0fce on December 24, 2026. Its replacement retains all 60 runs across the 12 Core datasets and adds seven datasets.",
+      "note": "The current ranking uses the replacement, 5de87bef. Both submissions scored 91.1 on Core.",
+      "columns": [
+        {
+          "name": "Core",
+          "definition": "The published normalized score across 12 Core datasets.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Parameters",
+          "definition": "The authors report this model size in millions of parameters.",
+          "unit": "million",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "MS-ConvNeXt-XL (Satlyst)",
+          "setting": "Fully fine-tuned, submission cc6f0fce",
+          "values": [
+            91.1,
+            350
+          ]
+        }
+      ]
+    },
+    {
+      "key": "partial-full-ft-dec-2026",
+      "title": "Fully fine-tuned models without a Core score",
+      "source": "https://huggingface.co/spaces/aialliance/GEO-Bench-2-Leaderboard/blob/2fd647c76fb2c16f7ca58920729ff9e0610f3d0b/results/compiled.pkl",
+      "locator": "GEO-Bench-2, overall performance tables, full_ft, normalized. December 2026.",
+      "retrieved": "2026-12-27",
+      "condition": "The authors fine-tuned each backbone.",
+      "note": "These submissions have no published Core score. The leaderboard excludes them from its Core ranking. The authors report only classification for MS-ConvNeXt-L.",
+      "columns": [
+        {
+          "name": "Multispectral",
+          "definition": "Normalized score for the Multi-Spectral-Dependent group in the published table.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Multitemporal",
+          "definition": "Normalized score for the Multi-Temporal group in the published table.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Pixel level",
+          "definition": "Normalized score for the Pixel-wise group in the published table.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Classification",
+          "definition": "Normalized score for the Classification group in the published table.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Resolution below 10 m",
+          "definition": "Normalized score for the Under 10m Resolution group in the published table.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Resolution of 10 m or more",
+          "definition": "Normalized score for the 10m and Above Resolution group in the published table.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "RGB and near infrared",
+          "definition": "Normalized score for the RGB/NIR group in the published table.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Parameters",
+          "definition": "The authors report this model size in millions of parameters.",
+          "unit": "million",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "MS-ConvNeXt-L (Satlyst)",
+          "setting": "Fully fine-tuned, submission 8e9ad785",
+          "values": [
+            null,
+            null,
+            null,
+            81.5,
+            null,
+            null,
+            null,
+            230
+          ]
+        },
+        {
+          "label": "DOFA-ViT-B",
+          "setting": "Fully fine-tuned, submission 114be1f0",
+          "values": [
+            53.4,
+            64.1,
+            60.4,
+            61.7,
+            65.2,
+            58.7,
+            64.0,
+            100
+          ]
+        },
+        {
+          "label": "Satlas-Resnet50",
+          "setting": "Fully fine-tuned, submission 114be1f0",
+          "values": [
+            37.2,
+            32.2,
+            46.2,
+            33.2,
+            44.6,
+            37.5,
+            42.3,
+            25
+          ]
+        },
+        {
+          "label": "Resnet50-DINO",
+          "setting": "Fully fine-tuned, submission 114be1f0",
+          "values": [
+            37.2,
+            47.7,
+            43.4,
+            33.7,
+            35.7,
+            41.0,
+            34.7,
+            25
+          ]
+        },
+        {
+          "label": "Resnet50-MOCO",
+          "setting": "Fully fine-tuned, submission 114be1f0",
+          "values": [
+            38.5,
+            48.3,
+            45.4,
+            41.8,
+            38.7,
+            46.3,
+            37.8,
+            25
+          ]
+        }
+      ],
+      "displayDecimals": 1
+    },
+    {
+      "key": "frozen-features-dec-2026",
+      "title": "Frozen backbones",
+      "source": "https://huggingface.co/spaces/aialliance/GEO-Bench-2-Leaderboard/blob/2fd647c76fb2c16f7ca58920729ff9e0610f3d0b/results/compiled.pkl",
+      "locator": "GEO-Bench-2, overall performance tables, frozen, normalized. December 2026.",
+      "retrieved": "2026-12-27",
+      "condition": "The authors kept each backbone’s weights fixed.",
+      "note": "These submissions have no published Core score. The leaderboard excludes them from its Core ranking. The publisher reports negative normalized scores for some tasks.",
+      "columns": [
+        {
+          "name": "Multispectral",
+          "definition": "Normalized score for the Multi-Spectral-Dependent group in the published table.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Multitemporal",
+          "definition": "Normalized score for the Multi-Temporal group in the published table.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Pixel level",
+          "definition": "Normalized score for the Pixel-wise group in the published table.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Classification",
+          "definition": "Normalized score for the Classification group in the published table.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Resolution below 10 m",
+          "definition": "Normalized score for the Under 10m Resolution group in the published table.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Resolution of 10 m or more",
+          "definition": "Normalized score for the 10m and Above Resolution group in the published table.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "RGB and near infrared",
+          "definition": "Normalized score for the RGB/NIR group in the published table.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Parameters",
+          "definition": "The authors report this model size in millions of parameters.",
+          "unit": "million",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Clay-V1 ViT-B",
+          "setting": "Frozen, submission 80100fc6",
+          "values": [
+            40.2,
+            62.3,
+            59.4,
+            5.0,
+            38.0,
+            54.8,
+            58.5,
+            100
+          ]
+        },
+        {
+          "label": "ConvNext-XLarge-ImageNet",
+          "setting": "Frozen, submission 80100fc6",
+          "values": [
+            24.0,
+            31.9,
+            36.6,
+            15.2,
+            35.2,
+            31.2,
+            33.6,
+            390
+          ]
+        },
+        {
+          "label": "DinoV3-ConvNext-Large-WEB",
+          "setting": "Frozen, submission 80100fc6",
+          "values": [
+            -4.4,
+            26.6,
+            34.5,
+            5.7,
+            45.9,
+            11.3,
+            34.2,
+            230
+          ]
+        },
+        {
+          "label": "DinoV3-ViT-L-SAT",
+          "setting": "Frozen, submission 80100fc6",
+          "values": [
+            17.1,
+            47.1,
+            43.3,
+            30.4,
+            56.1,
+            32.0,
+            48.4,
+            300
+          ]
+        },
+        {
+          "label": "DOFA-ViT 300M",
+          "setting": "Frozen, submission 80100fc6",
+          "values": [
+            18.3,
+            34.6,
+            37.2,
+            27.3,
+            35.8,
+            36.3,
+            34.2,
+            300
+          ]
+        },
+        {
+          "label": "Prithvi-EO-V2 600M TL",
+          "setting": "Frozen, submission 80100fc6",
+          "values": [
+            23.7,
+            55.4,
+            37.9,
+            -6.1,
+            16.4,
+            34.2,
+            25.8,
+            600
+          ]
+        },
+        {
+          "label": "Satlas-Resnet50",
+          "setting": "Frozen, submission 80100fc6",
+          "values": [
+            -9.8,
+            11.4,
+            4.9,
+            -45.2,
+            -13.1,
+            -2.9,
+            -2.6,
+            25
+          ]
+        },
+        {
+          "label": "Satlas-Swin 100M",
+          "setting": "Frozen, submission 80100fc6",
+          "values": [
+            -15.3,
+            43.7,
+            17.0,
+            -65.0,
+            -23.1,
+            -0.3,
+            -9.5,
+            100
+          ]
+        },
+        {
+          "label": "Resnet50-DeCUR",
+          "setting": "Frozen, submission 80100fc6",
+          "values": [
+            6.7,
+            33.9,
+            24.1,
+            -22.1,
+            -0.5,
+            20.0,
+            7.3,
+            25
+          ]
+        },
+        {
+          "label": "TerraMind-V1-Large",
+          "setting": "Frozen, submission 80100fc6",
+          "values": [
+            21.9,
+            72.0,
+            37.1,
+            19.2,
+            7.7,
+            36.7,
+            10.6,
+            300
+          ]
+        }
+      ],
+      "displayDecimals": 1
+    }
+  ],
   "liecraft": [
     {
       "key": "liecraft-trueskill-global",
