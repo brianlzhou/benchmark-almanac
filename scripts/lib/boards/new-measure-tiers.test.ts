@@ -75,3 +75,24 @@ for (const tier of ['large', 'frontier'] as const) {
     assert.throws(() => tierLiteral(literal + literal, tier), /data/);
   });
 }
+
+test('New Measure accepts the pending Frontier layout only for Large and still checks the reviewed data hash', async t => {
+  const path = '/_next/static/chunks/app/indexes/open-weight/page-0123abcd4567ef89.js?dpl=dpl_abc';
+  const html = 'Open-weight model index Up to 4B Tiny Phones and laptops 4–16B Small Laptops and gaming PCs ' +
+    '16–50B Medium Workstations and single GPUs 50–150B Large Single servers Coming soon Frontier Multi-GPU servers ' +
+    'Large models · 50–150B Overall score Code 40 % Knowledge work 40 % Alignment 20 % <script src="' + path + '"></script>';
+  let page = html;
+  let asset = "JSON.parse('" + JSON.stringify({ slug: 'open-weight-large', version: 'v1' }) + "')";
+  t.mock.method(globalThis, 'fetch', async (url: unknown) => new Response(String(url).endsWith(path) ? asset : page));
+  const large = newMeasureTier('large');
+  assert.equal(large.retainParticipants, true);
+  assert.equal(newMeasureTier('frontier').retainParticipants, true);
+  await assert.rejects(newMeasureTier('frontier').fetch(), /tier labels/);
+  await assert.rejects(large.fetch(), /large release/);
+  for (page of [html.replace('50–150B', '50–175B'), html.replace('4–16B', '4–20B'),
+    html.replace('Code 40', 'Code 45'), html.replace('Coming soon', 'Available'), html + ' Over 150B Frontier',
+    html + ' Medium models · 16–50B Overall score']) await assert.rejects(large.fetch(), /tier labels/);
+  page = html;
+  asset += '"slug":"open-weight-frontier"';
+  await assert.rejects(large.fetch(), /unexpected Frontier data/);
+});

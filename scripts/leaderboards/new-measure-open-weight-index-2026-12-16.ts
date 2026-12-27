@@ -48,6 +48,16 @@ export function indexAsset(html: string) {
   return new URL(paths[0][1], url).href;
 }
 
+// The page can open on Large and mark Frontier as coming soon.
+// Require the reviewed size labels and Large weights before accepting that layout.
+export function largeWithPendingFrontier(plain: string) {
+  return plain.includes('Up to 4B Tiny Phones and laptops 4–16B Small Laptops and gaming PCs ' +
+    '16–50B Medium Workstations and single GPUs 50–150B Large Single servers ' +
+    'Coming soon Frontier Multi-GPU servers Large models · 50–150B Overall score') &&
+    plain.includes('Code 40 % Knowledge work 40 % Alignment 20 %') &&
+    !plain.includes('Over 150B Frontier') && (plain.match(/(?:Tiny|Small|Medium|Large|Frontier) models ·/g) ?? []).length === 1;
+}
+
 export function indexRows(html: string, asset: string): LeaderboardRow[] {
   const plain = text(html);
   // Large and Frontier have separate formulas. When either is open by default,
@@ -56,6 +66,7 @@ export function indexRows(html: string, asset: string): LeaderboardRow[] {
   const frontier = plain.includes('Frontier models · Over 150B Overall score');
   check(['Open-weight model index', 'Up to 4B Tiny', '4–16B Small', '16–50B Medium']
     .every(s => plain.includes(s)), 'size groups');
+  if ((large || frontier) && plain.includes('Coming soon Frontier')) check(largeWithPendingFrontier(plain), 'tier labels');
   if (frontier) {
     check(!large && plain.includes('Over 150B Frontier') &&
       plain.includes('Coding & science 40 % Cyber 20 % Alignment 20 % Knowledge work 20 %') &&
@@ -78,13 +89,15 @@ export function indexRows(html: string, asset: string): LeaderboardRow[] {
   check(literals.length === 1 && asset.split('"slug":"open-weight"').length === 2, 'index data');
   // On December 21 Muse joined Medium. The text still says 17 checkpoints.
   // Count records separately from ranks because Inkling-2-Mini has no overall score.
-  const reviewed = frontier
-    ? { records: 18, ranks: 17, sha256: '36310677cd9687ba2cd190b25524ebc21b6c151f76808778f21d6f62ebf0cd79' }
+  const digest = createHash('sha256').update(literals[0][1]).digest('hex');
+  const december21 = '36310677cd9687ba2cd190b25524ebc21b6c151f76808778f21d6f62ebf0cd79';
+  // The December 27 page opens on Large again, but still serves the December 21 results.
+  const reviewed = frontier || (large && digest === december21 && largeWithPendingFrontier(plain))
+    ? { records: 18, ranks: 17, sha256: december21 }
     : large
       ? { records: 17, ranks: 16, sha256: '9807d19e2e98476be20388a931f6a8694e6d7e21bf86b09efa05ce26b51f4ff1' }
       : undefined;
-  if (reviewed) check(createHash('sha256').update(literals[0][1]).digest('hex') === reviewed.sha256,
-    'previously verified tier data');
+  if (reviewed) check(digest === reviewed.sha256, 'previously verified tier data');
   const data = JSON.parse(literals[0][1]);
   check(data.version === 'v1' && data.schemaVersion === '1.2' && data.source === 'index_results_reference_v4.json' &&
     data.overallFormula === formula && JSON.stringify(data.segments) === '["tiny","small","medium"]' &&
@@ -157,6 +170,7 @@ const board: Leaderboard = {
   aliases: { 'GLM-4.7-Flash (31B-A3B)': 'glm-4-7-flash' },
   terms: 'New Measure publishes these aggregates in a public page script. Its robots.txt allows both paths.',
   headline: 'The December 16 revision gives capability 40%. Quantization, RL fine-tuning and safety each count for 20%. Compare models within one size group.',
+  retainParticipants: true,
   parts, exactMetrics: Object.keys(parts),
   async fetch() {
     const html = await fetchText(url, { redirect: 'error' });

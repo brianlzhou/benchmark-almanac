@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import type { BoardPart, BoardStat, Leaderboard, LeaderboardRow } from '../../leaderboards/types.ts';
-import { indexAsset } from '../../leaderboards/new-measure-open-weight-index-2026-12-16.ts';
+import { indexAsset, largeWithPendingFrontier } from '../../leaderboards/new-measure-open-weight-index-2026-12-16.ts';
 import { text } from '../html.ts';
 import { fetchText } from '../util.ts';
 
@@ -145,13 +145,17 @@ export function newMeasureTier(tier: Tier): Leaderboard {
     benchmark: 'new-measure-open-weight-index-' + tier, url, feed: url + ' (public data, ' + editions[tier].run + ')',
     terms: 'New Measure publishes aggregate scores in the public index page script. Its robots file allows both paths.',
     headline: 'New Measure gives each of five components 20%. Compare models within this size group only.',
+    retainParticipants: true,
     aliases: editions[tier].aliases, aliasesOnly: true, parts, stats,
     exactMetrics: [...Object.keys(parts), ...Object.keys(stats)],
     async fetch() {
       const page = await fetchText(url, { redirect: 'error' });
       const plain = text(page);
-      check(['Open-weight model index', '50–150B Large', 'Over 150B Frontier'].every(x => plain.includes(x)), 'tier labels');
+      const pending = plain.includes('Coming soon Frontier');
+      check(plain.includes('Open-weight model index') && plain.includes('50–150B Large') &&
+        (pending ? large && largeWithPendingFrontier(plain) : plain.includes('Over 150B Frontier')), 'tier labels');
       const asset = await fetchText(indexAsset(page), { redirect: 'error' });
+      if (pending) check(!asset.includes('"slug":"open-weight-frontier"'), 'unexpected Frontier data');
       const json = tierLiteral(asset, tier);
       const rows = tierRows(tier, json);
       if (plain.includes(large ? 'Large models · 50–150B Overall score' : 'Frontier models · Over 150B Overall score')) {
