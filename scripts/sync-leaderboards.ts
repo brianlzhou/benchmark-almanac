@@ -20,7 +20,7 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ROOT, dataPath, readJson, today, bodyHooks } from './lib/util.ts';
 import { ROWS_DIR, readScores, shardOf, updateScoreSections, writeScores } from './lib/scores.ts';
-import { intervalValue, scoreValues, validCachedInputRaw, validPriceDate } from './lib/score-precision.ts';
+import { intervalValue, scoreValues, validCachedInputRaw, validCalendarDay, validPriceDate } from './lib/score-precision.ts';
 import { checkBoardIdentities, checkRetainedParticipants, checkRetainedRuns } from './lib/board-identities.ts';
 import { pausedBoard } from '../src/lib/source-pauses.ts';
 import { LOCAL_BOARDS } from './lib/local-boards.ts';
@@ -54,6 +54,8 @@ interface Info {
   run?: string;
   /** The board's release date for the model, distinct from the date of the run. */
   reportedRelease?: string;
+  /** The day the publisher created the leaderboard entry, independent of the evaluation and model release. */
+  sourceCreated?: string;
   /** The publisher's as-of date for the input and output list prices, independent of release and run dates. */
   priceAsOf?: string;
   /** Miðeind price.cached_input as published. Its billing unit is unspecified. */
@@ -111,11 +113,13 @@ const finite = (v: unknown, digits = 5) => (typeof v === 'number' && Number.isFi
  */
 function infoOf(r: LeaderboardRow, resolve: ReturnType<typeof makeResolver>, runDiffers: boolean, fixed: boolean): Info | undefined {
   const i: Info = {};
-  if (r.reportedRelease) {
-    const d = r.reportedRelease;
-    if (!FULL_DATE.test(d) || !Number.isFinite(Date.parse(d)) || new Date(d).toISOString().slice(0, 10) !== d)
-      throw new Error('Invalid reported model release for ' + r.model);
-    i.reportedRelease = d;
+  if (r.reportedRelease !== undefined) {
+    if (!validCalendarDay(r.reportedRelease)) throw new Error('Invalid reported model release for ' + r.model);
+    i.reportedRelease = r.reportedRelease;
+  }
+  if (r.sourceCreated !== undefined) {
+    if (!validCalendarDay(r.sourceCreated)) throw new Error('Invalid leaderboard entry date for ' + r.model);
+    i.sourceCreated = r.sourceCreated;
   }
   if (clean(r.submitter)) i.submitter = clean(r.submitter);
   if (clean(r.agentOrg)) i.agentOrg = clean(r.agentOrg);
