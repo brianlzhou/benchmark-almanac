@@ -68833,38 +68833,45 @@
     "title": "Introducing BgGPT 4: Free, powerful and cost-efficient AI models for Bulgaria",
     "url": "https://models.bggpt.ai/blog/bggpt-4-release-en/",
     "tier": "open-weights",
-    "notes": "Scores are BgGPT-4-Q3.8-27B's own full-precision BF16 results from Table 1 of INSAIT's BgGPT 4 release post, run with thinking at extra high. The post gives temperature 0.2 as its evaluation setting while the model card says 0.6, and HMMT 2025 is recorded under the month-unspecified measure. BFCL is left out because the post names no version or category set. The small agentic subsets, AMC 2023, the Bulgarian benchmarks and the quantized variants are also left out.",
+    "notes": "Scores are BgGPT-4-Q3.8-27B's own full-precision BF16 results from Table 1 of INSAIT's BgGPT 4 release post, run with thinking at extra high. The post gives temperature 0.2 as its evaluation setting while the model card says 0.6, and HMMT 2025 is recorded under the month-unspecified measure. INSAIT does not state the BFCL version, split or task count. The BFCL result appears under the version-unspecified measure. The small agentic subsets, AMC 2023, the Bulgarian benchmarks and the quantized variants are also left out.",
     "results": [
       {
         "benchmark": "math-500",
         "score": 96.2,
         "unit": "%",
-        "as_written": "MATH-500 (BgGPT-4-Q3.8-27B row, BF16, thinking extra high, temperature 0.2)"
+        "as_written": "MATH-500 (BgGPT-4-Q3.8-27B row, BF16, thinking extra high)"
       },
       {
         "benchmark": "aime-2024",
         "score": 91.7,
         "unit": "%",
-        "as_written": "AIME 2024 (BgGPT-4-Q3.8-27B row, BF16, thinking extra high, temperature 0.2)"
+        "as_written": "AIME 2024 (BgGPT-4-Q3.8-27B row, BF16, thinking extra high)"
       },
       {
         "benchmark": "aime-2025",
         "score": 89.6,
         "unit": "%",
-        "as_written": "AIME 2025 (BgGPT-4-Q3.8-27B row, BF16, thinking extra high, temperature 0.2)"
+        "as_written": "AIME 2025 (BgGPT-4-Q3.8-27B row, BF16, thinking extra high)"
       },
       {
         "benchmark": "hmmt-2025",
         "score": 82.9,
         "unit": "%",
-        "as_written": "HMMT 2025 (BgGPT-4-Q3.8-27B row, BF16, thinking extra high, temperature 0.2)",
+        "as_written": "HMMT 2025 (BgGPT-4-Q3.8-27B row, BF16, thinking extra high)",
         "measure": "month-unspecified"
       },
       {
         "benchmark": "beyond-aime",
         "score": 62.9,
         "unit": "%",
-        "as_written": "BeyondAIME (BgGPT-4-Q3.8-27B row, BF16, thinking extra high, temperature 0.2)"
+        "as_written": "BeyondAIME (BgGPT-4-Q3.8-27B row, BF16, thinking extra high)"
+      },
+      {
+        "benchmark": "berkeley-function-calling-leaderboard-bfcl",
+        "score": 91.0,
+        "unit": "%",
+        "as_written": "BFCL (BgGPT-4-Q3.8-27B row, BF16)",
+        "measure": "version-unspecified"
       }
     ]
   },
@@ -68876,7 +68883,7 @@
     "title": "Introducing BgGPT 4: Free, powerful and cost-efficient AI models for Bulgaria",
     "url": "https://models.bggpt.ai/blog/bggpt-4-release-en/",
     "tier": "open-weights",
-    "notes": "Scores are BgGPT-4-G4-31B's own full-precision BF16 results from Table 1 of INSAIT's BgGPT 4 release post, run with thinking on. HMMT 2025 is recorded under the month-unspecified measure because the post gives only the year. BFCL is left out because the post names no version or category set. The small agentic subsets, AMC 2023, the Bulgarian benchmarks and the quantized variants are also left out.",
+    "notes": "Scores are BgGPT-4-G4-31B's own full-precision BF16 results from Table 1 of INSAIT's BgGPT 4 release post, run with thinking on. HMMT 2025 is recorded under the month-unspecified measure because the post gives only the year. INSAIT does not state the BFCL version, split or task count. The BFCL result appears under the version-unspecified measure. The small agentic subsets, AMC 2023, the Bulgarian benchmarks and the quantized variants are also left out.",
     "results": [
       {
         "benchmark": "math-500",
@@ -68908,6 +68915,13 @@
         "score": 68.5,
         "unit": "%",
         "as_written": "BeyondAIME (BgGPT-4-G4-31B row, BF16, thinking enabled)"
+      },
+      {
+        "benchmark": "berkeley-function-calling-leaderboard-bfcl",
+        "score": 87.5,
+        "unit": "%",
+        "as_written": "BFCL (BgGPT-4-G4-31B row, BF16)",
+        "measure": "version-unspecified"
       }
     ]
   },
@@ -68956,6 +68970,786 @@
         "score": 2081,
         "unit": "Elo",
         "as_written": "Prompt understanding (H3 Max)"
+      }
+    ]
+  },
+  {
+    "id": "ai2-molmoweb2-2b-2026-12-12",
+    "lab": "ai2",
+    "model": "molmoweb2-2b",
+    "date": "2026-12-12",
+    "title": "MolmoWeb2-2B model card (Ai2)",
+    "url": "https://huggingface.co/allenai/molmoweb2_2B/blob/8390350b4550bfb1f511455bfe6dfb38542a9e7c/README.md",
+    "tier": "open-weights",
+    "notes": "Ai2 reports these results for the final reinforcement learning model. GPT-6 Luna judged Online-Mind2Web. WebTailBench2 reports process and outcome separately.",
+    "results": [
+      {
+        "benchmark": "webvoyager",
+        "score": 68.4,
+        "unit": "%",
+        "as_written": "WebVoyager"
+      },
+      {
+        "benchmark": "online-mind2web",
+        "score": 45.1,
+        "unit": "%",
+        "as_written": "Online-Mind2Web (GPT-6 Luna)"
+      },
+      {
+        "benchmark": "deepshop",
+        "score": 40.9,
+        "unit": "%",
+        "as_written": "DeepShop"
+      },
+      {
+        "benchmark": "webtailbench",
+        "score": 16.8,
+        "unit": "%",
+        "as_written": "WebTailBench2 (outcome)"
+      },
+      {
+        "benchmark": "webtailbench",
+        "score": 30.7,
+        "unit": "%",
+        "as_written": "WebTailBench2 (process)",
+        "measure": "process-success"
+      },
+      {
+        "benchmark": "webtailbench-refusals",
+        "score": 93.4,
+        "unit": "%",
+        "as_written": "WebTailBench-Refusals (refusal rate)"
+      }
+    ]
+  },
+  {
+    "id": "ai2-molmoweb2-2b-stage-1-sft-2026-12-12",
+    "lab": "ai2",
+    "model": "molmoweb2-2b-stage-1-sft",
+    "date": "2026-12-12",
+    "title": "MolmoWeb2-2B (Stage 1 SFT) model card (Ai2)",
+    "url": "https://huggingface.co/allenai/molmoweb2_2B_stage1/blob/afcaccb8a84dbc4b217016a0ff519ef8cb89d691/README.md",
+    "tier": "open-weights",
+    "notes": "Ai2 reports these results for the first supervised checkpoint. GPT-6 Luna judged Online-Mind2Web. WebTailBench2 reports process and outcome separately.",
+    "results": [
+      {
+        "benchmark": "webvoyager",
+        "score": 64.2,
+        "unit": "%",
+        "as_written": "WebVoyager"
+      },
+      {
+        "benchmark": "online-mind2web",
+        "score": 38.3,
+        "unit": "%",
+        "as_written": "Online-Mind2Web (GPT-6 Luna)"
+      },
+      {
+        "benchmark": "deepshop",
+        "score": 22.4,
+        "unit": "%",
+        "as_written": "DeepShop"
+      },
+      {
+        "benchmark": "webtailbench",
+        "score": 6.7,
+        "unit": "%",
+        "as_written": "WebTailBench2 (outcome)"
+      },
+      {
+        "benchmark": "webtailbench",
+        "score": 21.9,
+        "unit": "%",
+        "as_written": "WebTailBench2 (process)",
+        "measure": "process-success"
+      },
+      {
+        "benchmark": "webtailbench-refusals",
+        "score": 6.3,
+        "unit": "%",
+        "as_written": "WebTailBench-Refusals (refusal rate)"
+      }
+    ]
+  },
+  {
+    "id": "ai2-molmoweb2-2b-stage-2-sft-2026-12-12",
+    "lab": "ai2",
+    "model": "molmoweb2-2b-stage-2-sft",
+    "date": "2026-12-12",
+    "title": "MolmoWeb2-2B (Stage 2 SFT) model card (Ai2)",
+    "url": "https://huggingface.co/allenai/molmoweb2_2B_stage2/blob/810c64d0a7242b8a7cf6a896101bf3d03001bfe5/README.md",
+    "tier": "open-weights",
+    "notes": "Ai2 reports these results for the second supervised checkpoint. GPT-6 Luna judged Online-Mind2Web. WebTailBench2 reports process and outcome separately.",
+    "results": [
+      {
+        "benchmark": "webvoyager",
+        "score": 63.3,
+        "unit": "%",
+        "as_written": "WebVoyager"
+      },
+      {
+        "benchmark": "online-mind2web",
+        "score": 37.9,
+        "unit": "%",
+        "as_written": "Online-Mind2Web (GPT-6 Luna)"
+      },
+      {
+        "benchmark": "deepshop",
+        "score": 43.8,
+        "unit": "%",
+        "as_written": "DeepShop"
+      },
+      {
+        "benchmark": "webtailbench",
+        "score": 9.3,
+        "unit": "%",
+        "as_written": "WebTailBench2 (outcome)"
+      },
+      {
+        "benchmark": "webtailbench",
+        "score": 23.6,
+        "unit": "%",
+        "as_written": "WebTailBench2 (process)",
+        "measure": "process-success"
+      },
+      {
+        "benchmark": "webtailbench-refusals",
+        "score": 96.7,
+        "unit": "%",
+        "as_written": "WebTailBench-Refusals (refusal rate)"
+      }
+    ]
+  },
+  {
+    "id": "kakao-brain-kanana-2-o-1-3b-2026-12-11",
+    "lab": "kakao-brain",
+    "model": "kanana-2-o-1-3b",
+    "date": "2026-12-11",
+    "title": "Kanana-2-o 1.3B model card (Kakao)",
+    "url": "https://huggingface.co/kakaocorp/kanana-2-o-1.3b/blob/5112669c1f031c13c2e648c23fdaaa6e33ad88e3/README.md",
+    "tier": "open-weights",
+    "notes": "Kakao used default generation settings in its own versions of NeMo-Skills and VLMEvalKit. MMAU-mini has no stated edition.",
+    "results": [
+      {
+        "benchmark": "mt-bench",
+        "score": 6.71,
+        "unit": "score",
+        "as_written": "MT-Bench"
+      },
+      {
+        "benchmark": "komt-bench",
+        "score": 6.64,
+        "unit": "score",
+        "as_written": "KoMT-Bench"
+      },
+      {
+        "benchmark": "ifbench",
+        "score": 36.67,
+        "unit": "%",
+        "as_written": "IFBench"
+      },
+      {
+        "benchmark": "mbpp",
+        "score": 66.14,
+        "unit": "%",
+        "as_written": "MBPP"
+      },
+      {
+        "benchmark": "mbpp-plus",
+        "score": 55.82,
+        "unit": "%",
+        "as_written": "MBPP+"
+      },
+      {
+        "benchmark": "gsm-plus",
+        "score": 57.76,
+        "unit": "%",
+        "as_written": "GSM-Plus"
+      },
+      {
+        "benchmark": "math-500",
+        "score": 59.6,
+        "unit": "%",
+        "as_written": "MATH-500"
+      },
+      {
+        "benchmark": "mmlu",
+        "score": 57.81,
+        "unit": "%",
+        "as_written": "MMLU"
+      },
+      {
+        "benchmark": "kmmlu",
+        "score": 39.44,
+        "unit": "%",
+        "as_written": "KMMLU"
+      },
+      {
+        "benchmark": "mmmu",
+        "score": 45.11,
+        "unit": "%",
+        "as_written": "MMMU (val)"
+      },
+      {
+        "benchmark": "mmmu-pro",
+        "score": 29.71,
+        "unit": "%",
+        "as_written": "MMMU-Pro"
+      },
+      {
+        "benchmark": "mathvista",
+        "score": 68.3,
+        "unit": "%",
+        "as_written": "MathVista (mini)"
+      },
+      {
+        "benchmark": "mathverse",
+        "score": 38.6,
+        "unit": "%",
+        "as_written": "MathVerse (mini)"
+      },
+      {
+        "benchmark": "math-vision-mathvision",
+        "score": 18.55,
+        "unit": "%",
+        "as_written": "MathVision"
+      },
+      {
+        "benchmark": "we-math",
+        "score": 21.81,
+        "unit": "%",
+        "as_written": "WeMath"
+      },
+      {
+        "benchmark": "logicvista",
+        "score": 32.66,
+        "unit": "%",
+        "as_written": "LogicVista"
+      },
+      {
+        "benchmark": "realworldqa",
+        "score": 69.8,
+        "unit": "%",
+        "as_written": "RealWorldQA"
+      },
+      {
+        "benchmark": "mmstar",
+        "score": 61.53,
+        "unit": "%",
+        "as_written": "MMStar"
+      },
+      {
+        "benchmark": "hallusionbench",
+        "score": 47.51,
+        "unit": "%",
+        "as_written": "HallusionBench"
+      },
+      {
+        "benchmark": "mia-bench",
+        "score": 74.84,
+        "unit": "%",
+        "as_written": "MIA-Bench"
+      },
+      {
+        "benchmark": "mm-ifeval",
+        "score": 47.51,
+        "unit": "%",
+        "as_written": "MM-IFEval"
+      },
+      {
+        "benchmark": "ocrbench",
+        "score": 84.1,
+        "unit": "%",
+        "as_written": "OCRBench"
+      },
+      {
+        "benchmark": "charxiv",
+        "score": 41.6,
+        "unit": "%",
+        "as_written": "CharXiv (reasoning)"
+      },
+      {
+        "benchmark": "big-bench-audio",
+        "score": 49.4,
+        "unit": "%",
+        "as_written": "BigBenchAudio"
+      },
+      {
+        "benchmark": "mmsu",
+        "score": 54.36,
+        "unit": "%",
+        "as_written": "MMSU"
+      },
+      {
+        "benchmark": "omnibench",
+        "score": 43.52,
+        "unit": "%",
+        "as_written": "OmniBench"
+      },
+      {
+        "benchmark": "mmau",
+        "score": 68.5,
+        "unit": "%",
+        "as_written": "MMAU-mini",
+        "measure": "test-mini-edition-unspecified"
+      }
+    ]
+  },
+  {
+    "id": "infix-ai-infix-v1-preview-2026-12-10",
+    "lab": "infix-ai",
+    "model": "infix-v1-preview",
+    "date": "2026-12-10",
+    "title": "InfiX-V1-preview model card",
+    "url": "https://huggingface.co/InfiX-ai/InfiX-V1-preview/blob/f6914710a20bd8da433d60efad49eff5e97efff1/README.md",
+    "tier": "open-weights",
+    "notes": "InfiX tested the released preview in thinking mode with its own evaluation framework. The model card reports that safety alignment changed some results from the technical report.",
+    "results": [
+      {
+        "benchmark": "ifbench",
+        "score": 75.17,
+        "unit": "%",
+        "as_written": "IFBench"
+      },
+      {
+        "benchmark": "autologi",
+        "score": 91.59,
+        "unit": "%",
+        "as_written": "AutoLogi"
+      },
+      {
+        "benchmark": "gpqa-diamond",
+        "score": 90.91,
+        "unit": "%",
+        "as_written": "GPQA Diamond"
+      },
+      {
+        "benchmark": "hmmt-2026",
+        "score": 93.18,
+        "unit": "%",
+        "as_written": "HMMT 2026"
+      },
+      {
+        "benchmark": "scicode",
+        "score": 51.04,
+        "unit": "%",
+        "as_written": "SciCode"
+      },
+      {
+        "benchmark": "swe-bench-verified",
+        "score": 91.4,
+        "unit": "%",
+        "as_written": "SWE-bench Verified"
+      },
+      {
+        "benchmark": "jobbench",
+        "score": 59.91,
+        "unit": "%",
+        "as_written": "JobBench"
+      },
+      {
+        "benchmark": "tau3-banking",
+        "score": 50.52,
+        "unit": "%",
+        "as_written": "τ³-Banking"
+      },
+      {
+        "benchmark": "tau3-bench",
+        "score": 83.12,
+        "unit": "%",
+        "as_written": "τ³-Bench"
+      },
+      {
+        "benchmark": "humanitys-last-exam",
+        "score": 50.0,
+        "unit": "%",
+        "as_written": "HLE w/ Tools",
+        "measure": "tools-unspecified"
+      },
+      {
+        "benchmark": "browsecomp",
+        "score": 84.0,
+        "unit": "%",
+        "as_written": "BrowseComp"
+      },
+      {
+        "benchmark": "browsecomp-zh",
+        "score": 77.51,
+        "unit": "%",
+        "as_written": "BrowseComp-ZH"
+      },
+      {
+        "benchmark": "bfcl-v4",
+        "score": 71.25,
+        "unit": "%",
+        "as_written": "BFCL-v4"
+      },
+      {
+        "benchmark": "deepswe-v1-1",
+        "score": 72.57,
+        "unit": "%",
+        "as_written": "DeepSWE-v1.1"
+      },
+      {
+        "benchmark": "terminal-bench-2-1",
+        "score": 84.27,
+        "unit": "%",
+        "as_written": "Terminal-Bench 2.1"
+      }
+    ]
+  },
+  {
+    "id": "x-square-robot-wall-brain-9b-0930-2026-12-21",
+    "lab": "x-square-robot",
+    "model": "wall-brain-9b-0930",
+    "date": "2026-12-21",
+    "title": "Wall-Brain 0930 model card (X Square Robot)",
+    "url": "https://huggingface.co/x-square-robot/Wall-Brain-9B-0930/blob/13623b1d7dd3591481e75ce658d066814b084a61/README.md",
+    "tier": "open-weights",
+    "notes": "The first bar in each chart gives the result for Wall-Brain-9B-0930. The charts also show a separate 27B model.",
+    "results": [
+      {
+        "benchmark": "blink",
+        "score": 92.7,
+        "unit": "%",
+        "as_written": "BLINK"
+      },
+      {
+        "benchmark": "cvbench",
+        "score": 89.8,
+        "unit": "%",
+        "as_written": "CV-Bench"
+      },
+      {
+        "benchmark": "3dsrbench",
+        "score": 64.1,
+        "unit": "%",
+        "as_written": "3DSRBench"
+      },
+      {
+        "benchmark": "embspatialbench",
+        "score": 81.2,
+        "unit": "%",
+        "as_written": "EmbSpatial-Bench"
+      },
+      {
+        "benchmark": "mindcube",
+        "score": 84.6,
+        "unit": "%",
+        "as_written": "MindCube"
+      },
+      {
+        "benchmark": "mmsi-bench",
+        "score": 45.0,
+        "unit": "%",
+        "as_written": "MMSI-Bench"
+      },
+      {
+        "benchmark": "robospatial-home",
+        "score": 72.6,
+        "unit": "%",
+        "as_written": "RoboSpatial-Home"
+      },
+      {
+        "benchmark": "sat-spatial-aptitude",
+        "score": 78.7,
+        "unit": "%",
+        "as_written": "SAT"
+      },
+      {
+        "benchmark": "vsi-bench",
+        "score": 70.0,
+        "unit": "%",
+        "as_written": "VSI-Bench"
+      },
+      {
+        "benchmark": "viewspatial-bench",
+        "score": 60.1,
+        "unit": "%",
+        "as_written": "ViewSpatial-Bench"
+      },
+      {
+        "benchmark": "egoplan-bench2",
+        "score": 66.0,
+        "unit": "%",
+        "as_written": "EgoPlan-Bench2"
+      },
+      {
+        "benchmark": "erqa",
+        "score": 46.8,
+        "unit": "%",
+        "as_written": "ERQA"
+      },
+      {
+        "benchmark": "point-bench",
+        "score": 74.1,
+        "unit": "%",
+        "as_written": "PointBench"
+      },
+      {
+        "benchmark": "refspatial-bench",
+        "score": 65.0,
+        "unit": "%",
+        "as_written": "RefSpatial-Bench"
+      },
+      {
+        "benchmark": "roboafford-eval",
+        "score": 82.6,
+        "unit": "%",
+        "as_written": "RoboAfford"
+      },
+      {
+        "benchmark": "where2place",
+        "score": 81.0,
+        "unit": "%",
+        "as_written": "Where2Place"
+      }
+    ]
+  },
+  {
+    "id": "shanghai-ai-lab-sage-a1-5-27b-2026-12-22",
+    "lab": "shanghai-ai-lab",
+    "model": "sage-a1-5-27b",
+    "date": "2026-12-22",
+    "title": "Sage-A1.5-27B model card (Shanghai AI Laboratory)",
+    "url": "https://huggingface.co/InternScience/Sage-A1.5-27B/blob/9d673b308dc18ff7d645159b3e3a6102974c3666/README.md",
+    "tier": "open-weights",
+    "notes": "The lab ran both SWE-bench evaluations offline with mini-SWE-agent at temperature 1.0 and a 200K context window. It reports HLE with tools without specifying the split.",
+    "results": [
+      {
+        "benchmark": "gaia",
+        "score": 93.2,
+        "unit": "%",
+        "as_written": "GAIA"
+      },
+      {
+        "benchmark": "browsecomp",
+        "score": 85.6,
+        "unit": "%",
+        "as_written": "BrowseComp"
+      },
+      {
+        "benchmark": "scicode",
+        "score": 44.8,
+        "unit": "%",
+        "as_written": "SciCode"
+      },
+      {
+        "benchmark": "swe-bench-pro",
+        "score": 62.9,
+        "unit": "%",
+        "as_written": "SWE-bench Pro"
+      },
+      {
+        "benchmark": "swe-bench-multilingual",
+        "score": 78.6,
+        "unit": "%",
+        "as_written": "SWE-bench Multilingual"
+      },
+      {
+        "benchmark": "ifbench",
+        "score": 73.5,
+        "unit": "%",
+        "as_written": "IFBench"
+      },
+      {
+        "benchmark": "frontierscience-olympiad",
+        "score": 80.0,
+        "unit": "%",
+        "as_written": "FrontierScience-Olympiad"
+      },
+      {
+        "benchmark": "frontierscience-research",
+        "score": 43.4,
+        "unit": "%",
+        "as_written": "FrontierScience-Research"
+      },
+      {
+        "benchmark": "hipho",
+        "score": 41.8,
+        "unit": "%",
+        "as_written": "HiPhO"
+      },
+      {
+        "benchmark": "humanitys-last-exam",
+        "score": 60.5,
+        "unit": "%",
+        "as_written": "HLE w/ tools",
+        "measure": "tools-unspecified"
+      },
+      {
+        "benchmark": "mattools",
+        "score": 59.1,
+        "unit": "%",
+        "as_written": "MatTools"
+      }
+    ]
+  },
+  {
+    "id": "shanghai-ai-lab-sage-ncp-preview-9b-agent-2026-12-23",
+    "lab": "shanghai-ai-lab",
+    "model": "sage-ncp-preview-9b-agent",
+    "date": "2026-12-23",
+    "title": "Sage-NCP-Preview-9B-Agent model card",
+    "url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Agent/blob/95298e17918412fa16e9fcd45cfb0b8c74e3ca01/README.md",
+    "tier": "open-weights",
+    "notes": "The lab ran AgentCompass with thinking enabled and one rollout per task. The three tests cover the full sets of 600, 97 and 731 tasks respectively.",
+    "results": [
+      {
+        "benchmark": "automationbench",
+        "score": 15.17,
+        "unit": "%",
+        "as_written": "AutomationBench v1.0.6, strict pass rate, 600 tasks"
+      },
+      {
+        "benchmark": "tau3-banking",
+        "score": 20.62,
+        "unit": "%",
+        "as_written": "τ³-Bench Banking v1.0.1, Pass@1"
+      },
+      {
+        "benchmark": "swe-bench-pro-verified-opencompass",
+        "score": 26.95,
+        "unit": "%",
+        "as_written": "SWE-Bench Pro Verified, resolved rate, 731 tasks"
+      }
+    ]
+  },
+  {
+    "id": "kantesti-kantesti-insight-2-30b-2026-12-20",
+    "lab": "kantesti",
+    "model": "kantesti-insight-2-30b",
+    "date": "2026-12-20",
+    "title": "Kantesti Insight 2 30B model card, LabReportBench v1",
+    "url": "https://huggingface.co/kantesti/insight-2-30b/blob/b217d4483a4ecfa19fa01d6bc85d1b714bbe3926/README.md",
+    "tier": "open-weights",
+    "notes": "The score is the model-only emergency recall on 500 synthetic reports. Kantesti made both the model and the benchmark. The result with its safety layer, 0.940, is left out.",
+    "results": [
+      {
+        "benchmark": "labreportbench",
+        "score": 0.87,
+        "unit": "score",
+        "as_written": "Emergency recall, This model"
+      }
+    ]
+  },
+  {
+    "id": "nex-agi-nex-n3-266b-base-2026-12-12",
+    "lab": "nex-agi",
+    "model": "nex-n3-266b-base",
+    "date": "2026-12-12",
+    "title": "Nex N3-266B-Base Technical Report",
+    "url": "https://arxiv.org/html/2612.19608",
+    "tier": "open-weights",
+    "notes": "Table 7 reports prompted results for the base model before supervised fine-tuning. Table 18 gives the prompt and scoring method for each test. HumanEval+ reports pass@1 averaged over four samples.",
+    "results": [
+      {
+        "benchmark": "triviaqa",
+        "score": 85.98,
+        "unit": "%",
+        "as_written": "TriviaQA"
+      },
+      {
+        "benchmark": "arc-challenge",
+        "score": 96.16,
+        "unit": "%",
+        "as_written": "ARC-Challenge"
+      },
+      {
+        "benchmark": "piqa",
+        "score": 92.98,
+        "unit": "%",
+        "as_written": "PIQA"
+      },
+      {
+        "benchmark": "mmlu",
+        "score": 87.38,
+        "unit": "%",
+        "as_written": "MMLU"
+      },
+      {
+        "benchmark": "mmlu-pro",
+        "score": 71.87,
+        "unit": "%",
+        "as_written": "MMLU-Pro"
+      },
+      {
+        "benchmark": "big-bench-hard",
+        "score": 83.74,
+        "unit": "%",
+        "as_written": "BBH"
+      },
+      {
+        "benchmark": "humaneval-plus",
+        "score": 81.4,
+        "unit": "%",
+        "as_written": "HumanEval+"
+      },
+      {
+        "benchmark": "mbpp-plus",
+        "score": 72.75,
+        "unit": "%",
+        "as_written": "MBPP+"
+      },
+      {
+        "benchmark": "gsm8k",
+        "score": 90.9,
+        "unit": "%",
+        "as_written": "GSM-8K"
+      },
+      {
+        "benchmark": "math-500",
+        "score": 62.8,
+        "unit": "%",
+        "as_written": "MATH-500"
+      },
+      {
+        "benchmark": "gpqa-diamond",
+        "score": 47.47,
+        "unit": "%",
+        "as_written": "GPQA-Diamond"
+      },
+      {
+        "benchmark": "supergpqa",
+        "score": 52.63,
+        "unit": "%",
+        "as_written": "SuperGPQA"
+      },
+      {
+        "benchmark": "cmmlu",
+        "score": 87.42,
+        "unit": "%",
+        "as_written": "CMMLU"
+      },
+      {
+        "benchmark": "arc-easy",
+        "score": 98.78,
+        "unit": "%",
+        "as_written": "ARC-Easy"
+      },
+      {
+        "benchmark": "openbookqa",
+        "score": 94,
+        "unit": "%",
+        "as_written": "OpenBookQA"
+      }
+    ]
+  },
+  {
+    "id": "nex-agi-nex-n2-6-2026-11-10",
+    "lab": "nex-agi",
+    "model": "nex-n2-6",
+    "date": "2026-11-10",
+    "title": "Nex-N2.6 model card",
+    "url": "https://huggingface.co/nex-agi/Nex-N2.6/blob/987472298e7867721576ac49a253a6f5b526013e/README.md",
+    "tier": "open-weights",
+    "notes": "Nex AGI reports a model-level result. It did not test the FP8 export separately.",
+    "results": [
+      {
+        "benchmark": "terminal-bench-2-1",
+        "score": 84.1,
+        "unit": "%",
+        "as_written": "Terminal-Bench 2.1"
       }
     ]
   }
