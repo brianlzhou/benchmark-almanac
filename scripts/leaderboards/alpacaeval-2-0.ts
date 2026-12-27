@@ -8,6 +8,24 @@ import { fetchText, parseCsv } from '../lib/util.ts';
 
 const FEED = 'https://raw.githubusercontent.com/tatsu-lab/alpaca_eval/main/docs/data_AlpacaEval_2/weighted_alpaca_eval_gpt4_turbo_leaderboard.csv';
 
+// Short labels can name a base model or a different release. Only the
+// reviewed project or sample links identify these particular submissions.
+export function alpacaModel(name: string, project: string, samples: string) {
+  const results = 'https://github.com/tatsu-lab/alpaca_eval/blob/main/results/';
+  const hf = 'https://huggingface.co/';
+  if (name === 'GPT-4') return 'GPT-4 (snapshot unspecified)';
+  if (name === 'GPT-3.5' && samples === results + 'gpt35_turbo_instruct/model_outputs.json') return 'GPT-3.5 Turbo Instruct';
+  if (name === 'Vicuna 13B' && project === hf + 'lmsys/vicuna-13b-delta-v1.1') return 'vicuna-13b-v1.1';
+  const instruct = name.match(/^(Mistral 7B v0\.[23]|Mixtral 8x7B v0\.1)$/);
+  if (instruct) {
+    const id = name.replace(' v', '-Instruct-v').replace(' ', '-');
+    if (project !== hf + 'mistralai/' + id || samples !== results + id + '/model_outputs.json') {
+      throw new Error('Review the AlpacaEval links for ' + name);
+    }
+  }
+  return name;
+}
+
 const board: Leaderboard = {
   benchmark: 'alpacaeval-2-0',
   harnesses: 'system',
@@ -30,22 +48,26 @@ const board: Leaderboard = {
     'GPT 3.5 Turbo (11/06)': 'gpt-3-5-turbo-nov-2023',
     'Claude 3 Opus (02/29)': 'claude-3-opus',
     'Claude 3 Sonnet (02/29)': 'claude-3-sonnet',
+    'Mistral 7B v0.3': 'mistral-7b-instruct-v0-3',
+    'Mistral 7B v0.2': 'mistral-7b-instruct-v0-2',
+    'Mixtral 8x7B v0.1': 'mixtral-8x7b-instruct-v0-1',
+    'Claude 3.5 Sonnet (06/20)': 'claude-3-5-sonnet',
+    'Tulu 2+DPO 70B': 'tulu-2-dpo-70b',
     'Mistral Large (24/02)': 'mistral-large',
     'Llama 3.1 405B Instruct': 'llama-3-1-405b',
-    'Llama 3.1 70B Instruct': 'llama-3-1-70b',
+    'Llama 3.1 70B Instruct': 'llama-3-1-70b-instruct',
     'Llama 3.1 8B Instruct': 'llama-3-1-8b',
     'Llama 3 70B Instruct': 'llama-3-70b',
     'Llama 3 8B Instruct': 'llama-3-8b',
-    'LLaMA2 Chat 70B': 'llama-2-70b',
-    'LLaMA2 Chat 13B': 'llama-2-13b',
-    'LLaMA2 Chat 7B': 'llama-2-7b',
+    'LLaMA2 Chat 70B': 'llama-2-chat-70b',
+    'LLaMA2 Chat 13B': 'llama-2-chat-13b',
+    'LLaMA2 Chat 7B': 'llama-2-chat-7b',
     'Mixtral 8x22B v0.1': 'mixtral-8x22b',
     'DBRX Instruct': 'dbrx',
-    'Yi 34B Chat': 'yi-34b',
+    'Yi 34B Chat': 'yi-34b-chat',
     'Gemma Instruct (7B)': 'gemma-7b',
     'Gemma Instruct (2B)': 'gemma-2b',
-    'Falcon 40B Instruct': 'falcon-40b',
-    'Falcon 7B Instruct': 'falcon-7b',
+    'Falcon 40B Instruct': 'falcon-40b-instruct',
   },
   async fetch() {
     const rows: LeaderboardRow[] = [];
@@ -58,7 +80,7 @@ const board: Leaderboard = {
       if (r.win_rate?.trim() && Number.isFinite(Number(r.win_rate))) metrics.winRate = Number(r.win_rate);
       if (r.avg_length?.trim() && Number.isFinite(Number(r.avg_length))) metrics.length = Number(r.avg_length);
       const row: LeaderboardRow = {
-        model: name === 'GPT-4' ? 'GPT-4 (snapshot unspecified)' : name,
+        model: alpacaModel(name, r.link, r.samples),
         score, metrics,
         setting: r.filter || 'unclassified submission',
         verified: r.filter === 'verified' ? true : undefined,

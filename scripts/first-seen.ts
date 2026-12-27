@@ -439,6 +439,7 @@ for (const [id] of criSources) correctedBoards.add(id);
 correctedBoards.add('vamos-index');
 correctedBoards.add('l-citeeval');
 correctedBoards.add('helmet');
+correctedBoards.add('alpacaeval-2-0');
 correctedBoards.add('persian-ifeval');
 correctedBoards.add('robocasa365');
 correctedBoards.add('spreadsheetbench-2-verified');
@@ -1295,10 +1296,58 @@ function gtfsSettingMoves(prev: Snapshot, cur: Snapshot, moved: Map<string, stri
   for (const [key, old] of pair) moved.set(key, old);
 }
 
+// These AlpacaEval rows kept their original Stanford sample files. Only the
+// model link, its release date and the first PairRM participant changed.
+function alpacaMoves(prev: Snapshot, cur: Snapshot, moved: Map<string, string>, candidates: Set<string>) {
+  const id = 'alpacaeval-2-0';
+  const repo = 'https://github.com/tatsu-lab/alpaca_eval/blob/main/';
+  const source = {
+    url: 'https://tatsu-lab.github.io/alpaca_eval/',
+    feed: 'https://raw.githubusercontent.com/tatsu-lab/alpaca_eval/main/docs/data_AlpacaEval_2/' +
+      'weighted_alpaca_eval_gpt4_turbo_leaderboard.csv (length_controlled_winrate, all submission groups)',
+  };
+  if (!sameSource(prev.boards[id], source) || !sameSource(cur.boards[id], source)) return;
+  // Previous entry, corrected entry, submission group, sample folder and published measurements.
+  for (const [from, to, setting, sample, score, winRate, length] of [
+    ['~Claude 3.5 Sonnet (06/20)', 'claude-3-5-sonnet', 'community', 'claude-3-5-sonnet-20240620', 52.37, 40.56, 1488],
+    ['llama-3-1-70b', 'llama-3-1-70b-instruct', 'minimal', 'Meta-Llama-3.1-70B-Instruct-Turbo', 38.06, 39.127, 2044],
+    ['yi-34b', 'yi-34b-chat', 'community; best-of-16', 'pairrm-Yi-34B-Chat', 28.81, 31.241, 2195],
+    ['yi-34b', 'yi-34b-chat', 'verified', 'Yi-34B-Chat', 27.19, 29.66, 2123],
+    ['mixtral-8x7b', 'mixtral-8x7b-instruct-v0-1', 'minimal', 'Mixtral-8x7B-Instruct-v0.1', 23.69, 18.255, 1465],
+    ['~Tulu 2+DPO 70B', 'tulu-2-dpo-70b', 'community; best-of-16', 'pairrm-tulu-2-70b', 21.43, 18.639, 1607],
+    ['~Tulu 2+DPO 70B', 'tulu-2-dpo-70b', 'verified', 'tulu-2-dpo-70b', 21.24, 15.983, 1418],
+    ['~GPT-3.5', 'gpt-3-5-turbo-instruct', 'community', 'gpt35_turbo_instruct', 17.73, 8.4624, 1018],
+    ['mistral-7b-v0-2', 'mistral-7b-instruct-v0-2', 'minimal', 'Mistral-7B-Instruct-v0.2', 17.11, 14.723, 1676],
+    ['llama-2-70b', 'llama-2-chat-70b', 'verified', 'llama-2-70b-chat-hf', 14.69, 13.888, 1790],
+    ['~Vicuna 13B', 'vicuna-13b-v1-1', 'verified', 'vicuna-13b', 9.2221, 5.8311, 1037],
+    ['llama-2-13b', 'llama-2-chat-13b', 'verified', 'llama-2-13b-chat-hf', 8.436, 7.7023, 1513],
+    ['falcon-40b', 'falcon-40b-instruct', 'verified', 'falcon-40b-instruct', 5.6075, 3.3429, 662],
+    ['llama-2-7b', 'llama-2-chat-7b', 'verified', 'llama-2-7b-chat-hf', 5.3548, 4.9613, 1479],
+    ['falcon-7b', '~Falcon 7B Instruct', 'verified', 'falcon-7b-instruct', 4.0369, 2.1466, 478],
+  ] as const) {
+    const harness = setting === 'community; best-of-16' ? 'PairRM' : null;
+    const old = rowKey(id, from, setting, harness), key = rowKey(id, to, setting, harness);
+    if (!prev.entries.get(old) || !cur.entries.get(key) || prev.entries.has(key) || cur.entries.has(old) ||
+        candidates.has(key) || moved.has(key)) continue;
+    const link = repo + 'results/' + sample + '/model_outputs.json';
+    function matches(s: Snapshot, k: string, entry: string) {
+      const unlisted = entry.startsWith('~');
+      const release = unlisted ? null : s.released.get(entry);
+      if (!unlisted && !release) return false;
+      const info = harness ? { link, models: [entry, '~PairRM 0.4B'] } : setting === 'verified' ? { link, verified: true } : { link };
+      return isDeepStrictEqual(s.annotated.get(k), [
+        id, unlisted ? entry.slice(1) : entry, setting, harness, score, release, null, null, { winRate, length }, info,
+      ]);
+    }
+    if (matches(prev, old, from) && matches(cur, key, to)) moved.set(key, old);
+  }
+}
+
 function annotationMoves(prev: Snapshot, cur: Snapshot, moved: Map<string, string>, candidates: Set<string>) {
   gtfsSettingMoves(prev, cur, moved);
   restoredLabelMoves(prev, cur, moved, candidates);
   helmetMoves(prev, cur, moved, candidates);
+  alpacaMoves(prev, cur, moved, candidates);
   mistralMoves(prev, cur, moved, candidates);
   meraMoves(prev, cur, moved, candidates);
   persianEffortMoves(prev, cur, moved, candidates);
