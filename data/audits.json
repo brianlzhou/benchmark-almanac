@@ -1519,5 +1519,67 @@
         ]
       }
     ]
+  },
+  {
+    "id": "mohan-cvdp-verified-2026-12-17",
+    "title": "CVDP-Verified: Auditing Verifier Soundness, Automated Harness Repair, and Cross-Family Equivalence Gaps in Hardware LLM Benchmarks",
+    "author": "Veni Mohan",
+    "date": "2026-12-17",
+    "url": "https://arxiv.org/abs/2612.29579",
+    "source": "paper",
+    "findings": [
+      {
+        "benchmark": "cvdp",
+        "problems": [
+          "broken-grader"
+        ],
+        "status": "open",
+        "summary": "Mohan checked all 872 tasks in CVDP 1.1.0. Some graders ignore a failed check or the exit code of a tool. The author patched 213 tasks and set aside 39 with no assertions. Six tasks belong to both groups.",
+        "numbers": "Of 749 executable tasks, 246 have a reachable grading bug. In 61, a failure can pass unnoticed. Of 55 designs that passed the area check across 15 tasks, five failed further checks."
+      }
+    ]
+  },
+  {
+    "id": "ivanova-code-retrieval-hidden-positives-2026-12-20",
+    "title": "Hidden Positives: Why Code Retrieval Benchmarks Underestimate Model Quality",
+    "author": "Maria Ivanova and colleagues",
+    "people": [
+      "Maria Ivanova",
+      "Vitaly Kadulin",
+      "Dmitrii Babaev"
+    ],
+    "date": "2026-12-20",
+    "url": "https://arxiv.org/abs/2612.33656",
+    "source": "paper",
+    "findings": [
+      {
+        "benchmark": "cosqa",
+        "problems": [
+          "wrong-labels"
+        ],
+        "status": "open",
+        "summary": "Ivanova and colleagues found useful code that CoSQA marks as irrelevant. They asked GPT-5.4 to judge query and code pairs, then manually checked every case where it accepted a pair that CoSQA rejected.",
+        "numbers": "GPT-5.4 judged 404 of 1,954 pairs relevant. CoSQA marks 374 of those 404 as irrelevant (92.6%). The authors confirmed 360 of the 374 as relevant (Tables 1 to 3)."
+      }
+    ]
+  },
+  {
+    "id": "parikh-coco-near-duplicates-2026-12-15",
+    "title": "Cross-Split Near-Duplicates in MS COCO: A Compact Audit of Train↔Val Leakage and What It Does to Detector mAP",
+    "author": "Harsh C. Parikh",
+    "date": "2026-12-15",
+    "url": "https://arxiv.org/abs/2612.32476",
+    "source": "paper",
+    "findings": [
+      {
+        "benchmark": "coco",
+        "problems": [
+          "contamination"
+        ],
+        "status": "open",
+        "summary": "Parikh found near copies of COCO 2017 validation images in the training set, often from the same photo session. The study detected no increase in average precision for four detectors. The confidence intervals still allow gains of up to 6.3 points on the affected images.",
+        "numbers": "The automated check flagged 194 of 5,000 validation images (3.88%). The author manually confirmed overlap in 84 of 100 sampled pairs."
+      }
+    ]
   }
 ]
