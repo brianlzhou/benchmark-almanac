@@ -1,4 +1,115 @@
 {
+  "swe-bench-arena": [
+    {
+      "key": "human",
+      "title": "Human patches",
+      "source": "https://swebencharena.com/leaderboard",
+      "locator": "Overall Rankings, Human",
+      "retrieved": "2026-12-27",
+      "condition": "Reviewers see patches without author names. This row groups the human submissions.",
+      "descriptive": true,
+      "columns": [
+        {
+          "name": "Rating",
+          "definition": "The published rating uses 1,000 times the share of comparisons won.",
+          "unit": "rating",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Wins",
+          "definition": "Comparisons where the reviewer chose the human patch.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Losses",
+          "definition": "Comparisons where the reviewer chose the other patch.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Ties",
+          "definition": "Comparisons where the reviewer recorded a tie.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Win rate",
+          "definition": "Wins as a share of all comparisons, including ties.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Total comparisons",
+          "definition": "Number of blind patch comparisons, including ties.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Human",
+          "values": [
+            200,
+            4,
+            7,
+            9,
+            20,
+            20
+          ]
+        }
+      ]
+    },
+    {
+      "key": "pairing",
+      "title": "Agreement across repeated pairings",
+      "source": "https://swebencharena.com/leaderboard",
+      "locator": "Model Pairing Consistency",
+      "retrieved": "2026-12-27",
+      "descriptive": true,
+      "condition": "Each row shows the most common outcome that the board reports for a pair. Several outcomes can be equally frequent.",
+      "columns": [
+        {
+          "name": "Total comparisons",
+          "definition": "Number of blind patch comparisons, including ties.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Consistency",
+          "definition": "Share of comparisons with the most common outcome for this pair.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "20250329_MagentLess_OpenAI-o1 vs Human",
+          "setting": "Most common outcome · 20250329_MagentLess_OpenAI-o1",
+          "values": [
+            2,
+            100
+          ]
+        },
+        {
+          "label": "Google Jules + Gemini 2.0 Flash (v20241212-experimental) vs Human",
+          "setting": "Most common outcome · Tie",
+          "values": [
+            3,
+            33.3
+          ]
+        }
+      ]
+    }
+  ],
   "blackjack-basic-strategy": [
     {
       "key": "prime-strict-format",
