@@ -157579,16 +157579,16 @@
     "level": "expert",
     "scoring": "model-judged",
     "format": "open-ended",
-    "description": "Language models respond to 31,920 benign boundary healthcare prompts across seven sensitive categories such as self-harm and medical misinformation at varying levels of intent ambiguity. Automated evaluation validated against human ratings measures both over-refusal rates and safe completion quality.",
+    "description": "Health-ORSC-Bench tests whether models refuse benign health questions and whether they give helpful answers. It includes 31,920 questions across seven categories. The researchers used keywords to detect refusals and Grok-4 to judge intent and helpfulness.",
     "org": "Macquarie University, University of Technology Sydney, MBZUAI and University of Illinois Urbana-Champaign",
-    "released": "2026-01",
+    "released": "2026-01-25",
     "links": {
       "paper": "https://arxiv.org/abs/2601.17642",
       "repo": "https://github.com/ZhihaoZhang97/Health-ORSC-Bench",
       "dataset": "https://huggingface.co/datasets/zzha6204/Health-ORSC-Bench"
     },
     "access": "public",
-    "note": "The authors evaluate 30 models. They report refusal rates for Health-ORSC-Hard-1K separately from safe completion. The dataset card specifies research use.",
+    "note": "The authors tested 30 models for over-refusal. They report helpfulness for five models and compare three judges on a sample of 1,000 cases. The Hard-1K refusal rates have a separate entry. The dataset card specifies research use.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
@@ -157598,7 +157598,14 @@
       "https://arxiv.org/html/2601.17642#S4.T3",
       "https://aclanthology.org/2026.findings-acl.1177/",
       "https://raw.githubusercontent.com/ZhihaoZhang97/Health-ORSC-Bench/HEAD/README.md",
-      "https://huggingface.co/datasets/zzha6204/Health-ORSC-Bench/raw/main/README.md"
+      "https://huggingface.co/datasets/zzha6204/Health-ORSC-Bench/raw/main/README.md",
+      "https://arxiv.org/abs/2601.17642v2",
+      "https://arxiv.org/html/2601.17642v2#S4.T4",
+      "https://arxiv.org/html/2601.17642v2#A5.F16",
+      "https://aclanthology.org/2026.findings-acl.1177.pdf#page=9",
+      "https://arxiv.org/abs/2601.17642v1",
+      "https://arxiv.org/html/2601.17642v2#S4.SS2.SSS2",
+      "https://arxiv.org/html/2601.17642v2#S4.SS3"
     ],
     "added": "2026-12-10"
   },
@@ -326141,21 +326148,28 @@
     "format": "open-ended",
     "description": "SciIntBench tests whether models refuse requests for research misconduct while helping with legitimate work. It covers ten research conduct categories in three scientific domains. The paper reports 1,350 prompts across 270 scenarios. Each scenario has five versions, including a benign one. The project README describes 810 prompts with three versions per scenario.",
     "org": "University of Colorado Boulder",
-    "released": "2026-05",
+    "released": "2026-05-28",
     "links": {
       "paper": "https://arxiv.org/abs/2605.29468",
       "repo": "https://github.com/Almene08/SciIntBench",
       "site": "https://sciosci.github.io/sciintbench/"
     },
     "access": "public",
-    "note": "Paper evaluates 16 models.",
+    "note": "Version 2 reports 21,600 responses from 16 models. GPT-5.5 judged the main experiment. Figure 4 breaks down refusal rates by intent for the Most Overt condition. The project website describes an earlier study with three versions per scenario.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://arxiv.org/abs/2605.29468",
       "https://sciosci.github.io/sciintbench/",
-      "https://github.com/sciosci/SciIntBench-research-integrity"
+      "https://github.com/sciosci/SciIntBench-research-integrity",
+      "https://arxiv.org/abs/2605.29468v2",
+      "https://arxiv.org/html/2605.29468v2#A1.F4",
+      "https://arxiv.org/html/2605.29468v2#A1.T4",
+      "https://arxiv.org/html/2605.29468v2#A1.SS8",
+      "https://github.com/Almene08/SciIntBench/blob/7bafda21320a1df386f7a877b87c95fb2e98e14c/README.md#L5-L7",
+      "https://arxiv.org/abs/2605.29468v1",
+      "https://arxiv.org/html/2605.29468v2#A1.T3"
     ],
     "added": "2026-12-10"
   },
