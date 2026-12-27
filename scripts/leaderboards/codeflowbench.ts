@@ -642,7 +642,7 @@ const rows: PaperComponents[] = [
 const board: Leaderboard = {
   benchmark: 'codeflowbench',
   url: 'https://arxiv.org/abs/2504.21751',
-  feed: 'https://arxiv.org/html/2504.21751',
+  feed: 'https://arxiv.org/html/2504.21751v4',
   terms: 'Results from arXiv:2504.21751.',
   static: 'paper',
   headline:

@@ -5,7 +5,7 @@ import { publishedArxiv, publishedRows } from '../lib/boards/published-arxiv.ts'
 
 const source: Parameters<typeof publishedArxiv>[0] = {
   benchmark: 'scireplicate-bench',
-  paper: '2504.00255',
+  paper: '2504.00255v2',
   terms: 'Results from Table 3, Table 4 and Table A2 of arXiv:2504.00255. The paper lists CC BY 4.0.',
   headline:
     'Table 3 gives execution accuracy on 100 reproduction tasks. Each model runs alone and with three agent systems. Table 4 adds prompt information about missing or inconsistent implementation details. CodeBLEU remains on a zero-to-one scale.',
@@ -193,7 +193,7 @@ const board: Leaderboard = {
   ...paper,
   async fetch() {
     const html = await paperHtml(paper.feed);
-    if (createHash('sha256').update(html).digest('hex') !== '54f6a8cf5c857d082e417ae630968e92336cafa35f188a4ff1f950d595094263') {
+    if (createHash('sha256').update(html).digest('hex') !== 'd258534915bcfc47c84e419ac65ade40db8a83beac0c26ab01022e9d6397518f') {
       throw Error('Review the paper and its supplemental results');
     }
     const rows = publishedRows(html, source.blocks);

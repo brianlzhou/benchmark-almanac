@@ -174,7 +174,7 @@ const board: Leaderboard = {
   benchmark: 'tell-me-a-story-agents-room',
   terms: 'Results from Sections 5–7 and Appendix F, Tables 2–4 of arXiv:2410.02603. The paper lists CC BY 4.0.',
   url: 'https://arxiv.org/abs/2410.02603',
-  feed: 'https://arxiv.org/html/2410.02603',
+  feed: 'https://arxiv.org/html/2410.02603v2',
   static: 'paper',
   async fetch() {
     return paperChartRows(board.feed, '73e3787b8f3695eeae88c8ed58e709fbbfc88c4537632d61d3bf4c198f13c36c', rows);
