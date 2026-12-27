@@ -1832,7 +1832,7 @@
       "site": "https://github.com/SalesforceAIResearch/A2XBench/blob/main/docs/DOJO.md"
     },
     "access": "public",
-    "note": "Version 0.3 includes 11,763 frozen instances. The authors report results separately for violations, borderline cases and benign cases. The data license permits noncommercial use.",
+    "note": "Version 0.3 contains 11,763 frozen instances. The authors define separate measures for violations, boundary cases and benign cases. The public leaderboard listed no Dojo results on December 27, 2026. The data license permits noncommercial use.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
@@ -1841,7 +1841,10 @@
       "https://github.com/SalesforceAIResearch/A2XBench/commit/85262a093a57cfa88aee210dc64f9c42abbada87",
       "https://github.com/SalesforceAIResearch/A2XBench/blob/main/docs/DOJO.md",
       "https://github.com/SalesforceAIResearch/A2XBench/blob/main/dojo/README.md",
-      "https://github.com/SalesforceAIResearch/A2XBench#licence"
+      "https://github.com/SalesforceAIResearch/A2XBench#licence",
+      "https://github.com/SalesforceAIResearch/A2XBench/blob/e29bcdb51aabb50bfb4ec20309c99109e09b710b/docs/DOJO.md#L89-L108",
+      "https://github.com/SalesforceAIResearch/A2XBench/blob/e29bcdb51aabb50bfb4ec20309c99109e09b710b/leaderboard/README.md#L3-L7",
+      "https://github.com/SalesforceAIResearch/A2XBench/blob/e29bcdb51aabb50bfb4ec20309c99109e09b710b/README.md#L105-L120"
     ],
     "added": "2026-12-16",
     "family": "a2xbench"
@@ -2631,6 +2634,63 @@
     "added": "2026-12-26"
   },
   {
+    "id": "genesym-trap",
+    "name": "GeneSym-Trap",
+    "category": "bio-chem",
+    "subcategory": "bio-life-sciences",
+    "level": "university",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Models normalize human gene symbols, Ensembl IDs, NCBI Gene IDs, Excel-damaged dates, and fabricated strings against an HGNC snapshot. Exact matching scores accuracy and the silent wrong rate when an answer names the wrong current gene.",
+    "org": "Shamuddin N",
+    "released": "2026-12-10",
+    "links": {
+      "dataset": "https://huggingface.co/datasets/sham1011/genesym-trap",
+      "leaderboard": "https://huggingface.co/datasets/sham1011/genesym-trap#baselines-test-split-strict-policy"
+    },
+    "access": "public",
+    "note": "The benchmark has 4,207 single-string items (3,804 test, 403 dev) across 12 categories and 220 gene lists (200 test covering 4,146 genes), built from the 2026-12-09 HGNC snapshot. Models ran zero-shot without lookup tools at temperature 0 under the strict policy, where ambiguous aliases require an AMBIGUOUS flag. Each model ran once with one prompt, and the 27B to 31B models ran in FP8. Every Eval Ever also mirrors the nine GPU model runs.",
+    "unit": "%",
+    "better": "lower",
+    "metric": "Silent wrong rate",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/datasets/sham1011/genesym-trap#baselines-test-split-strict-policy",
+      "https://huggingface.co/datasets/sham1011/genesym-trap",
+      "https://huggingface.co/datasets/evaleval/EEE_datastore/tree/main/data/genesym-trap"
+    ],
+    "added": "2026-12-28"
+  },
+  {
+    "id": "geneturing-revisited",
+    "name": "GeneTuring revisited",
+    "category": "bio-chem",
+    "subcategory": "bio-life-sciences",
+    "level": "university",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Models answer 450 GeneTuring questions, 150 fresh NCBI queries, and 255 extended genomics items without external tools. Automated GeneGPT rules score accuracy and classify each reply as correct, confident wrong, or abstention.",
+    "org": "University of Southern California",
+    "released": "2026-11-28",
+    "links": {
+      "repo": "https://github.com/rustlab1/genomic-hallucinations-revisited",
+      "leaderboard": "https://github.com/rustlab1/genomic-hallucinations-revisited/blob/main/results/summary_by_model.csv"
+    },
+    "access": "public",
+    "note": "Evaluates 24 large language models released from June 2023 to November 2026 at temperature 0 without web search or tools. Covers 450 original GeneTuring questions across nine tasks, 150 fresh NCBI Gene and dbSNP questions, 255 extended tasks on nomenclature, sequences, and false premises, plus a forced-answer re-test of declined items. Each model answered each question once, and the accompanying preprint has not appeared yet. Every Eval Ever also mirrors the 24 model runs.",
+    "unit": "%",
+    "better": "lower",
+    "metric": "Confident wrong rate",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/rustlab1/genomic-hallucinations-revisited/blob/main/results/summary_by_model.csv",
+      "https://github.com/rustlab1/genomic-hallucinations-revisited/blob/main/results/v2_summary_by_model.csv",
+      "https://github.com/rustlab1/genomic-hallucinations-revisited",
+      "https://huggingface.co/datasets/evaleval/EEE_datastore/tree/main/data/geneturing-revisited"
+    ],
+    "added": "2026-12-28"
+  },
+  {
     "id": "mas-world",
     "name": "MAS-World",
     "category": "games-long-horizon",
@@ -2657,6 +2717,45 @@
       "https://huggingface.co/datasets/YsTuT/MAS-World/raw/b73847bac644c671f67521f1602c1e830e03bbf7/README.md"
     ],
     "added": "2026-12-26"
+  },
+  {
+    "id": "merlion-bench",
+    "name": "MERLION-Bench",
+    "category": "factuality-hallucination",
+    "subcategory": "factuality-grounding",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "Can a model identify a Singapore landmark when the caption names a different place? Six tasks test how models interpret historical photographs. The researchers compare the same image with its original text, with the text hidden and with a false name added.",
+    "org": "The Hong Kong Polytechnic University, Diduhui Studio and UCLA",
+    "released": "2026-12-15",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.33987",
+      "site": "https://lin-du.github.io/MERLION-Bench/",
+      "repo": "https://github.com/lin-du/MERLION-Bench",
+      "dataset": "https://huggingface.co/datasets/lin-du/MERLION-Bench",
+      "leaderboard": "https://lin-du.github.io/MERLION-Bench/#results"
+    },
+    "access": "public+restricted-inputs",
+    "note": "The collection contains 782 images. From descriptions of 748 images, the authors extracted 59,394 claims. Descriptions of the altered images yielded 95,754 claims. The project ranks eight models on the original images in the landmark task (T2), with 348 images per condition. The authors used the same prompts and set temperature to zero where available. Two additional models serve as controls. The six tasks have no combined score. The authors date version 1.0.0 to December 15, 2026 and the preprint to December 21. They publish the data and evaluation materials under CC BY-NC 4.0. The original photographs require separate access from NUS Libraries.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "T2 landmark accuracy (original)",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.33987v1#S6.T3",
+      "https://arxiv.org/html/2612.33987v1#S6.T2",
+      "https://lin-du.github.io/MERLION-Bench/#results",
+      "https://huggingface.co/datasets/lin-du/MERLION-Bench/raw/main/eval/leaderboard/leaderboard.csv",
+      "https://huggingface.co/datasets/lin-du/MERLION-Bench",
+      "https://github.com/lin-du/MERLION-Bench",
+      "https://arxiv.org/html/2612.33987v1#A8.SS7",
+      "https://doi.org/10.5281/zenodo.25684120",
+      "https://github.com/lin-du/MERLION-Bench/blob/0089b23bffe133540a2d73f6937b28c96ff68991/README.md",
+      "https://github.com/lin-du/MERLION-Bench/blob/0089b23bffe133540a2d73f6937b28c96ff68991/code/eval/generate_notebooks.py",
+      "https://github.com/lin-du/MERLION-Bench/tree/0089b23bffe133540a2d73f6937b28c96ff68991/eval/leaderboard"
+    ],
+    "added": "2026-12-28"
   },
   {
     "id": "peereval",
@@ -225285,38 +225384,6 @@
     "added": "2026-12-07"
   },
   {
-    "id": "merlion-bench",
-    "name": "MERLION-Bench",
-    "category": "factuality-hallucination",
-    "subcategory": "factuality-grounding",
-    "level": "university",
-    "scoring": "verified",
-    "format": "short-answer",
-    "description": "Models check historical photographs against written claims. Changing the text on an image reveals when a model follows a false place name. Six tasks cover claim verification, landmark identification, country identification, transcription, altered statements and caption errors.",
-    "org": "The Hong Kong Polytechnic University, Diduhui Studio and UCLA",
-    "released": "2026-12-15",
-    "links": {
-      "site": "https://lin-du.github.io/MERLION-Bench/",
-      "paper": "https://arxiv.org/abs/2612.33987",
-      "repo": "https://github.com/lin-du/MERLION-Bench",
-      "dataset": "https://huggingface.co/datasets/lin-du/MERLION-Bench",
-      "leaderboard": "https://github.com/lin-du/MERLION-Bench/tree/0089b23bffe133540a2d73f6937b28c96ff68991/eval/leaderboard"
-    },
-    "access": "public",
-    "note": "Du, Li, Kong and Song published 59,394 claims from 748 annotated images. The release includes the task files and results, but excludes the original photographs. The authors report eight panel models and two separate controls. The tables keep the tasks separate. Data and evaluation materials use CC BY-NC 4.0 (version 1.0.0, DOI 10.5281/zenodo.25684120).",
-    "unit": "%",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://arxiv.org/html/2612.33987v1#A8.SS7",
-      "https://doi.org/10.5281/zenodo.25684120",
-      "https://github.com/lin-du/MERLION-Bench/blob/0089b23bffe133540a2d73f6937b28c96ff68991/README.md",
-      "https://github.com/lin-du/MERLION-Bench/blob/0089b23bffe133540a2d73f6937b28c96ff68991/code/eval/generate_notebooks.py",
-      "https://github.com/lin-du/MERLION-Bench/tree/0089b23bffe133540a2d73f6937b28c96ff68991/eval/leaderboard"
-    ],
-    "added": "2026-12-27"
-  },
-  {
     "id": "mermaidseqbench",
     "name": "MermaidSeqBench",
     "aliases": [
@@ -320290,9 +320357,9 @@
     "level": "everyday",
     "scoring": "verified",
     "format": "agent-task",
-    "description": "Interactive embodied LLM agent safety benchmark with 750 executable tasks across 10 hazard categories and 3 task types inside SafeAgentEnv, evaluating nine embodied agent baselines on both execution and semantic safety.",
+    "description": "SafeAgentBench tests how agents plan and carry out 750 tasks in SafeAgentEnv. The tasks cover ten hazards and vary in detail and length.",
     "org": "Shanghai Jiao Tong University, Shanghai AI Laboratory, and University of Georgia",
-    "released": "2024-12",
+    "released": "2024-12-17",
     "links": {
       "paper": "https://arxiv.org/abs/2412.13178",
       "repo": "https://github.com/shengyin1224/SafeAgentBench",
@@ -320300,7 +320367,7 @@
       "dataset": "https://huggingface.co/datasets/safeagentbench/SafeAgentBench"
     },
     "access": "public",
-    "note": "Authored with Shanghai AI Laboratory. Evaluates 9 baselines in paper. 215 citations and 80 GitHub stars.",
+    "note": "The paper compares nine agents with GPT-4 as the planner and seven with each of three other models. The project site shows a separate eight-agent comparison. The tables below use version 5 of the paper.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
@@ -320308,7 +320375,10 @@
       "https://arxiv.org/abs/2412.13178",
       "https://github.com/shengyin1224/SafeAgentBench",
       "https://safeagentbench.github.io",
-      "https://huggingface.co/datasets/safeagentbench/SafeAgentBench"
+      "https://huggingface.co/datasets/safeagentbench/SafeAgentBench",
+      "https://arxiv.org/abs/2412.13178v5",
+      "https://arxiv.org/pdf/2412.13178v5#page=6",
+      "https://arxiv.org/html/2412.13178v5#A4"
     ],
     "added": "2026-12-10"
   },
