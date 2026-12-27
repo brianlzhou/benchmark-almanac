@@ -44,6 +44,40 @@ export function withoutTraining(card: string): string {
   return out.join('\n');
 }
 
+function cardLabel(plain: string) {
+  let cell = plain
+    .replace(/\s*[([][^)\]]*[)\]]\s*/g, ' ')
+    // a tool setting after the name: "BenchCAD w/o tools", "HLE with tools"
+    .replace(/\s+(?:w\/o?|with|without|no)\s+tools?\b/gi, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  // a version the registry does not list: "Terminal-Bench-Science 0.1" is Terminal-Bench-Science.
+  // A new version of a cataloged benchmark comes with its own launch post, which other readers find.
+  const base = cell.replace(/[\s-]+v?\d+(?:\.\d+)*$/i, '');
+  if (base !== cell && !knownId(cell) && knownId(base)) cell = base;
+  // a metric after the name: "Claw-Eval Avg", "SkillsBench Avg5", "Claw-Eval Pass"
+  const metric = cell.replace(/\s+(?:avg|mean|pass|overall|acc|score)(?:@?\d+)?$/i, '');
+  if (metric !== cell && !knownId(cell) && knownId(metric)) cell = metric;
+  const short = plain.match(/\(([A-Z][\w.+-]{1,15})\)/)?.[1];
+  return { cell, short: short && knownId(short) ? short : undefined };
+}
+
+// A specialist's card can list several tests in one cell. Require a name for every part.
+// Ignore commas inside settings and keep titles like "PineBench, June 2026" intact.
+function cardList(plain: string): string[] {
+  if (!plain.includes(',')) return [];
+  const labels = plain.replace(/\([^()]*\)|\[[^\[\]]*\]/g, (s) => s.replace(/,/g, ' ')).split(',');
+  if (labels.length < 2) return [];
+  const parts = labels.map((label) => {
+    const { cell, short } = cardLabel(label);
+    return short ?? cell;
+  });
+  return parts.every((part) =>
+    names(part).includes(part) || phraseNames(part).includes(part) ||
+    (/[A-Z].*[A-Z]/.test(part) && !!knownId(part)),
+  ) ? parts : [];
+}
+
 /**
  * Benchmark names in a model card's tables. A cell that holds a benchmark-style word is taken whole, so
  * "BigBench Extra Hard" stays one name. Settings in brackets and footnote marks are dropped.
@@ -59,25 +93,17 @@ export function cardNames(card: string): string[] {
   const out = new Set<string>();
   for (const raw of cells) {
     const plain = stripTags(raw).replace(/[*_`]+|<sup>.*?<\/sup>|[†‡§¶]+|\^\S+/g, '');
-    let cell = plain
-      .replace(/\s*[([][^)\]]*[)\]]\s*/g, ' ')
-      // a tool setting after the name: "BenchCAD w/o tools", "HLE with tools"
-      .replace(/\s+(?:w\/o?|with|without|no)\s+tools?\b/gi, ' ')
-      .replace(/\s+/g, ' ')
-      .trim();
-    // a version the registry does not list: "Terminal-Bench-Science 0.1" is Terminal-Bench-Science.
-    // A new version of a cataloged benchmark comes with its own launch post, which other readers find.
-    const base = cell.replace(/[\s-]+v?\d+(?:\.\d+)*$/i, '');
-    if (base !== cell && !knownId(cell) && knownId(base)) cell = base;
-    // a metric after the name: "Claw-Eval Avg", "SkillsBench Avg5", "Claw-Eval Pass"
-    const metric = cell.replace(/\s+(?:avg|mean|pass|overall|acc|score)(?:@?\d+)?$/i, '');
-    if (metric !== cell && !knownId(cell) && knownId(metric)) cell = metric;
+    const list = cardList(plain);
+    if (list.length) {
+      for (const name of list) out.add(name);
+      continue;
+    }
+    const { cell, short } = cardLabel(plain);
     if (!cell || /^[\d.,%\s/±-]+$/.test(cell)) continue;
     const tokens = [...names(cell), ...phraseNames(cell)];
     if (!tokens.length) continue;
     // "Massive Text Embedding Benchmark (MTEB)": the registry may know it by the short name
-    const short = plain.match(/\(([A-Z][\w.+-]{1,15})\)/)?.[1];
-    if (short && knownId(short)) out.add(short);
+    if (short) out.add(short);
     else if (cell.length <= 40 && cell.split(' ').length <= 5) out.add(cell);
     else tokens.forEach((t) => out.add(t));
   }
