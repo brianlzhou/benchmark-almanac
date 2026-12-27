@@ -51672,15 +51672,18 @@
       "repo": "https://github.com/flageval-baai/Carena-hard-auto"
     },
     "access": "public",
-    "note": "FlagEval publishes its evaluation pipeline and answers from ten models.",
+    "note": "FlagEval publishes answers from ten models. A language model judges pairs of answers. The Bayesian Bradley–Terry model estimates each model’s skill and uncertainty. The public repository describes the scoring procedure without a final rating table.",
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://raw.githubusercontent.com/flageval-baai/Carena-hard-auto/HEAD/README.md",
-      "https://api.github.com/repos/flageval-baai/Carena-hard-auto/contents/model_answers"
+      "https://api.github.com/repos/flageval-baai/Carena-hard-auto/contents/model_answers",
+      "https://github.com/flageval-baai/Carena-hard-auto/blob/b4b69fe4d0f09519dadf7184d1a7149e04cdd34e/README.md#L97-L172",
+      "https://github.com/flageval-baai/Carena-hard-auto/tree/b4b69fe4d0f09519dadf7184d1a7149e04cdd34e"
     ],
-    "added": "2026-11-20"
+    "added": "2026-11-20",
+    "metric": "Bayesian Bradley–Terry skill"
   },
   {
     "id": "careqa",
@@ -58870,7 +58873,7 @@
       "dataset": "https://github.com/HITICI-NLPGroup/CCPA-EvalTask/blob/main/CCPA2026-train_data.zip"
     },
     "access": "public+private-holdout",
-    "note": "The second edition adds allusion identification, analogy and critical analysis. The organizers report 170 submissions and four prize winners. Three accepted papers describe how teams adapted language models.",
+    "note": "The second edition adds allusion identification, analogy and critical analysis. The organizers report 170 submissions, four prize winners and three accepted papers. The first component averages word, line and emotion scores. The final score gives this component the same weight as each new task.",
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
@@ -58880,9 +58883,14 @@
       "https://tianchi.aliyun.com/competition/entrance/532470",
       "https://github.com/HITICI-NLPGroup/CCPA-EvalTask/blob/main/CCPA2026-train_data.zip",
       "https://cips-cl.org/static/CCL2026/en/cclEval/taskResults/index.html#task-9-results",
-      "https://github.com/HITICI-NLPGroup/CCPA-EvalTask/blob/main/README.md"
+      "https://github.com/HITICI-NLPGroup/CCPA-EvalTask/blob/main/README.md",
+      "https://github.com/HITICI-NLPGroup/CCPA-EvalTask/blob/main/README.md#L262-L275",
+      "https://github.com/HITICI-NLPGroup/CCPA-EvalTask/blob/main/README.md#L279-L305",
+      "https://cips-cl.org/static/CCL2026/cclProgram/evaluation/index.html",
+      "https://www.qlnu.edu.cn/info/1062/238639.htm"
     ],
-    "added": "2026-11-20"
+    "added": "2026-11-20",
+    "metric": "Mean of four component scores"
   },
   {
     "id": "chinese-complex-if-bytedance",
@@ -124813,12 +124821,12 @@
     "format": "agent-task",
     "description": "Agents build factories one action at a time in a Factorio simulator. The evaluator measures factory output on held-out layouts.",
     "org": "divagr",
-    "released": "2026-09",
+    "released": "2026-09-24",
     "links": {
       "repo": "https://github.com/divagr18/factory-sim"
     },
     "access": "public",
-    "note": "Prime Intellect lists version 0.3.0. In one validation scene, GPT-6 Luna produced 15 plates in 12 turns and 17 tool calls. The author presents this run as an integration check. It gives no result across held-out layouts.",
+    "note": "Prime Intellect lists version 0.3.0. The original smelting task scores 1 for verified success and 0 otherwise. Belt smelting divides delivered plates by 150 and caps the reward at 1. In one validation scene, GPT-6 Luna produced 15 plates in 12 turns and 17 tool calls. The author calls it an integration check. It gives no result across held-out layouts.",
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
@@ -124829,11 +124837,35 @@
       "https://api.github.com/repos/divagr18/FactorioGym",
       "https://raw.githubusercontent.com/divagr18/FactorioGym/main/README.md",
       "https://raw.githubusercontent.com/divagr18/factory-sim/HEAD/integrations/verifiers/factorio_play/README.md",
-      "https://raw.githubusercontent.com/divagr18/factory-sim/18584c3938d3d1e0696bda43c57dda1fa16b8c23/bench/RESULTS.md"
+      "https://raw.githubusercontent.com/divagr18/factory-sim/18584c3938d3d1e0696bda43c57dda1fa16b8c23/bench/RESULTS.md",
+      "https://github.com/divagr18/factory-sim/blob/18584c3938d3d1e0696bda43c57dda1fa16b8c23/integrations/verifiers/factorio_play/README.md#L79-L82",
+      "https://github.com/divagr18/factory-sim/blob/18584c3938d3d1e0696bda43c57dda1fa16b8c23/integrations/verifiers/factorio_play/README.md#L123-L128",
+      "https://github.com/divagr18/factory-sim/blob/18584c3938d3d1e0696bda43c57dda1fa16b8c23/integrations/verifiers/factorio_play/README.md#L142-L160"
     ],
     "added": "2026-11-19",
     "envId": "factorio-fle",
-    "gymScope": "built-on"
+    "gymScope": "built-on",
+    "metric": "Reward for verified output",
+    "changes": [
+      {
+        "date": "2026-09-24",
+        "kind": "harness",
+        "url": "https://github.com/divagr18/factory-sim/blob/18584c3938d3d1e0696bda43c57dda1fa16b8c23/integrations/verifiers/factorio_play/README.md#L156-L160",
+        "text": "Version 0.1.1 changed the default harness. It accepts direction names in addition to letters and explains rejected actions."
+      },
+      {
+        "date": "2026-09-28",
+        "kind": "subset",
+        "url": "https://github.com/divagr18/factory-sim/blob/18584c3938d3d1e0696bda43c57dda1fa16b8c23/integrations/verifiers/factorio_play/README.md#L149-L155",
+        "text": "Version 0.2.0 added belt smelting with a separate reward for delivered plates. The original smelting task kept its binary reward."
+      },
+      {
+        "date": "2026-10-01",
+        "kind": "subset",
+        "url": "https://github.com/divagr18/factory-sim/blob/18584c3938d3d1e0696bda43c57dda1fa16b8c23/integrations/verifiers/factorio_play/README.md#L144-L148",
+        "text": "Version 0.3.0 regenerates belt layouts that overlap water and adds two tools. The original smelting task stayed the same."
+      }
+    ]
   },
   {
     "id": "factorio-bench",
@@ -128208,14 +128240,14 @@
     "level": "university",
     "scoring": "verified",
     "format": "agent-task",
-    "description": "Agents handle 140 Chinese workplace requests in a simulated Feishu workspace. The grader checks the resulting calendars, documents, tables, and approvals.",
+    "description": "Agents handle Chinese workplace requests in a simulated Feishu (Lark) workspace. The grader uses deterministic checks to evaluate the final workspace state.",
     "org": "emerge",
     "released": "2026-07",
     "links": {
       "site": "https://app.primeintellect.ai/dashboard/environments/emerge/feishu-office-v1"
     },
     "access": "public",
-    "note": "On November 19, 2026, GLM-5.2 had solved 130 of 140 tasks. GLM-4.6 and Claude Opus 4.8 ran on subsets.",
+    "note": "On December 13, 2026, Prime Intellect listed package version 0.4.1 of Feishu Office v1. The listing identifies both training and evaluation uses.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
@@ -149243,18 +149275,23 @@
     "org": "k-mktr",
     "released": "2024-10",
     "links": {
-      "site": "https://huggingface.co/spaces/k-mktr/gpu-poor-llm-arena"
+      "site": "https://huggingface.co/spaces/k-mktr/gpu-poor-llm-arena",
+      "repo": "https://huggingface.co/spaces/k-mktr/gpu-poor-llm-arena/tree/main"
     },
     "access": "public",
-    "note": "The arena accepts models with up to 14 billion parameters. The initial Elo rating depends on model size. The hosted Space is paused.",
+    "note": "The arena accepts models with up to 14 billion parameters. Its main ranking adjusts the win rate for the number of battles. A separate Elo ranking starts each model at a rating based on its size. The hosted Space is paused.",
     "unit": "elo",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://huggingface.co/spaces/k-mktr/gpu-poor-llm-arena",
       "https://huggingface.co/api/spaces/k-mktr/gpu-poor-llm-arena",
-      "https://huggingface.co/spaces/k-mktr/gpu-poor-llm-arena/raw/main/elo_README.md"
-    ]
+      "https://huggingface.co/spaces/k-mktr/gpu-poor-llm-arena/raw/main/elo_README.md",
+      "https://huggingface.co/spaces/k-mktr/gpu-poor-llm-arena/raw/635b5188cfb9bec65cb551ecf87d73ea9b2e618f/README.md",
+      "https://huggingface.co/spaces/k-mktr/gpu-poor-llm-arena/raw/635b5188cfb9bec65cb551ecf87d73ea9b2e618f/elo_README.md",
+      "https://huggingface.co/spaces/k-mktr/gpu-poor-llm-arena/tree/main"
+    ],
+    "metric": "Elo rating"
   },
   {
     "id": "gpu-puzzles",
@@ -165358,7 +165395,7 @@
     "format": "code",
     "description": "Models write Python poker bots and revise them after practice games. Six bots compete at each table, and the tournament tracks average winnings.",
     "org": "University of Washington and Nous Research",
-    "released": "2025-07",
+    "released": "2025-09-03",
     "links": {
       "paper": "https://openreview.net/pdf?id=jARUSddVIB",
       "repo": "https://github.com/NousResearch/huskyholdem-bench",
@@ -165374,7 +165411,9 @@
     "evidence": [
       "https://github.com/NousResearch/huskyholdem-bench",
       "https://openreview.net/pdf?id=jARUSddVIB",
-      "https://huskybench.com/"
+      "https://huskybench.com/",
+      "https://huggingface.co/datasets/NousResearch/huskybench-hands",
+      "https://x.com/NousResearch/status/1963371292318749043"
     ],
     "added": "2026-11-19"
   },
@@ -180938,7 +180977,8 @@
     "org": "yutohub",
     "released": "2024-01-13",
     "links": {
-      "leaderboard": "https://huggingface.co/spaces/yutohub/japanese-chatbot-arena-leaderboard"
+      "leaderboard": "https://huggingface.co/spaces/yutohub/japanese-chatbot-arena-leaderboard",
+      "repo": "https://huggingface.co/spaces/yutohub/japanese-chatbot-arena-leaderboard/tree/main"
     },
     "access": "public",
     "note": "The public release lists 43 models. The app loads Elo ratings separately.",
@@ -180951,7 +180991,9 @@
       "https://huggingface.co/api/spaces/yutohub/japanese-chatbot-arena-leaderboard",
       "https://huggingface.co/spaces/yutohub/japanese-chatbot-arena-leaderboard/raw/main/models_info.json",
       "https://huggingface.co/spaces/yutohub/japanese-chatbot-arena-leaderboard/raw/main/app.py",
-      "https://note.com/yutohub/n/n2a6173601376"
+      "https://note.com/yutohub/n/n2a6173601376",
+      "https://huggingface.co/spaces/yutohub/japanese-chatbot-arena-leaderboard/commits/main",
+      "https://huggingface.co/spaces/yutohub/japanese-chatbot-arena-leaderboard/tree/main"
     ],
     "added": "2026-12-10",
     "aliases": [
@@ -197161,14 +197203,15 @@
       "dataset": "https://huggingface.co/datasets/scandukuri/lights-out-3x3"
     },
     "access": "public",
-    "note": "The highest public hub mean reward was 0.6842 for claude-sonnet-4.5 on 5 examples on 2025-10-31. The hub also lists gpt-4.1-mini.",
+    "note": "The dataset has 270 training boards and 30 test boards. The hub summary lists claude-sonnet-4.5 at 0.6842 mean reward on five examples dated October 31, 2025. It also lists gpt-4.1-mini. The summary gives no score across all 30 test boards.",
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://app.primeintellect.ai/dashboard/environments/candukuri/lights-out",
       "https://api.primeintellect.ai/api/v1/environmentshub/candukuri/lights-out/@latest",
-      "https://app.primeintellect.ai/dashboard/environments/candukuri/lights-out/evals"
+      "https://app.primeintellect.ai/dashboard/environments/candukuri/lights-out/evals",
+      "https://huggingface.co/datasets/scandukuri/lights-out-3x3"
     ],
     "added": "2026-11-19",
     "metric": "Mean reward"
@@ -260769,7 +260812,7 @@
       "dataset": "https://huggingface.co/datasets/AIStudioDelta/ObviousQA-nl"
     },
     "access": "public",
-    "note": "EuroEval lists ObviousQA-nl as an unofficial dataset. Its setup for generative models uses five examples and all 800 test questions. Pair accuracy requires both answers in a matched pair to be correct. A reviewer checked 200 translated test samples.",
+    "note": "EuroEval lists ObviousQA-nl as an unofficial dataset. Its setup for generative models uses five examples and all 800 test questions. Pair accuracy requires both answers in a matched pair to be correct. A reviewer found no errors in the 200 Dutch test translations they checked.",
     "unit": "%",
     "better": "higher",
     "metric": "Item accuracy",
@@ -310513,7 +310556,7 @@
       "site": "https://daviddinkevich.github.io/Story2Board/"
     },
     "access": "public",
-    "note": "The benchmark gives seven scene descriptions for each of 100 stories. The authors use VQAScore for prompt alignment and DreamSim for character consistency. People compared four-panel storyboards. The 2025 preprint reports 500 comparison tasks. The 2026 journal article reports 700.",
+    "note": "Each of 100 stories has seven scene descriptions. The authors use VQAScore for prompt alignment and DreamSim for character consistency. Three people judged each four-panel comparison. The 2025 preprint reports 500 comparisons across five separate groups of 20 stories, one group per baseline. The April 2026 journal article reports 700 comparisons. The authors randomly sampled 20 stories per baseline.",
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
@@ -352140,7 +352183,7 @@
       "repo": "https://github.com/CLUEbenchmark/SuperCLUE-CPIFOpen"
     },
     "access": "public",
-    "note": "The team announced the benchmark in July 2025. It published the prompts, scoring code and example responses from DeepSeek-R1-0528 on August 12. The Light-IF paper cites this project, but predates the public files. The authors do not identify the revision they tested.",
+    "note": "The July 24, 2025 announcement described the open benchmark as forthcoming. On August 12, the team published prompts, scoring code and example responses from DeepSeek-R1-0528. The Light-IF paper cites the project but predates those files. The authors do not identify the revision they tested.",
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
@@ -352150,7 +352193,8 @@
       "https://github.com/CLUEbenchmark/SuperCLUE-CPIFOpen/blob/685724ffa8eecc14d45bec248b9e1c7403afd019/README.md#L2",
       "https://github.com/CLUEbenchmark/SuperCLUE-CPIFOpen/tree/2fa2d3f55d9e59e596b1a75a1b1ec147ca2edc58",
       "https://github.com/CLUEbenchmark/SuperCLUE-CPIFOpen/blob/e39a1cd45a96525053d89c39126a440c067772dc/README.md",
-      "https://arxiv.org/html/2508.03178v1#bib.bib5"
+      "https://arxiv.org/html/2508.03178v1#bib.bib5",
+      "https://arxiv.org/abs/2508.03178v1"
     ],
     "added": "2026-11-19"
   },
@@ -369327,7 +369371,7 @@
     "level": "everyday",
     "scoring": "verified",
     "format": "short-answer",
-    "description": "Models remember a conditional instruction during unrelated conversation. They must apply it when triggered and avoid applying it on earlier turns.",
+    "description": "Each chat starts with a conditional instruction. After 4 or 39 unrelated turns, the model receives a trigger.",
     "org": "mohi_achu",
     "released": "2026-10",
     "links": {
@@ -369335,12 +369379,14 @@
       "leaderboard": "https://www.kaggle.com/benchmarks/mohiachu/the-turtle-test"
     },
     "access": "public",
-    "note": "The author publishes a reusable task harness on Kaggle. The public leaderboard feed returned no scored rows.",
+    "note": "The author labels a chat “Clean” if the model follows the instruction at the trigger and never applies it earlier. The author publishes a reusable task harness on Kaggle. On December 24, 2026, the public leaderboard returned no scored rows.",
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
-      "https://www.kaggle.com/benchmarks/mohiachu/the-turtle-test/versions/1"
+      "https://www.kaggle.com/benchmarks/mohiachu/the-turtle-test/versions/1",
+      "https://www.kaggle.com/benchmarks/mohiachu/the-turtle-test",
+      "https://www.kaggle.com/api/v1/benchmarks/mohiachu/the-turtle-test/leaderboard"
     ],
     "added": "2026-11-19"
   },
@@ -385709,13 +385755,13 @@
     "format": "multiple-choice",
     "description": "Models answer Uyghur language and literature questions at three skill levels. The suite includes multiple-choice questions and tasks that require models to write an answer.",
     "org": "keramjan (Uyghur evaluation datasets)",
-    "released": "2026-01",
+    "released": "2026-01-13",
     "links": {
       "repo": "https://github.com/EleutherAI/lm-evaluation-harness/tree/d6de81643928d653435c431bae19945d41d32520/lm_eval/tasks/ulqa",
       "dataset": "https://huggingface.co/datasets/keramjan/ulqa"
     },
     "access": "public",
-    "note": "The release month marks the first harness commit. The harness evaluates ULQA and ULEval on their train splits. It checks exact matches on 171 ULQA questions after two demonstrations. ULEval reports accuracy and normalized accuracy on 217 multiple-choice questions. The six tasks have no overall score.",
+    "note": "EleutherAI merged the six tasks on January 13, 2026 and listed them in release v0.4.10. The harness evaluates ULQA and ULEval on their train splits. It checks exact matches on 171 ULQA questions after two demonstrations. ULEval reports accuracy and normalized accuracy on 217 multiple-choice questions. The six tasks have no overall score.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
@@ -385728,7 +385774,10 @@
       "https://huggingface.co/datasets/keramjan/uleval/raw/e6e8c887cbd09d4cc23ee687be99cc0bb0e30326/README.md",
       "https://raw.githubusercontent.com/EleutherAI/lm-evaluation-harness/d6de81643928d653435c431bae19945d41d32520/lm_eval/tasks/ulqa/ulqa.yaml",
       "https://raw.githubusercontent.com/EleutherAI/lm-evaluation-harness/d6de81643928d653435c431bae19945d41d32520/lm_eval/tasks/ulqa/ulqa_.yaml",
-      "https://raw.githubusercontent.com/EleutherAI/lm-evaluation-harness/d6de81643928d653435c431bae19945d41d32520/lm_eval/tasks/ulqa/uleval.yaml"
+      "https://raw.githubusercontent.com/EleutherAI/lm-evaluation-harness/d6de81643928d653435c431bae19945d41d32520/lm_eval/tasks/ulqa/uleval.yaml",
+      "https://github.com/EleutherAI/lm-evaluation-harness/pull/3340",
+      "https://github.com/EleutherAI/lm-evaluation-harness/releases/tag/v0.4.10",
+      "https://github.com/EleutherAI/lm-evaluation-harness/blob/d6de81643928d653435c431bae19945d41d32520/lm_eval/tasks/ulqa/README.md"
     ],
     "added": "2026-11-19"
   },
@@ -413614,7 +413663,7 @@
     "access": "public",
     "envId": "prime-intellect-verifiers",
     "gymScope": "built-on",
-    "note": "The highest public hub mean reward was 0 for claude-haiku-4-5-20251001 on 5 examples on 2025-11-01.",
+    "note": "The version 0.1.0 package includes eight evaluation metadata files. All eight report zero elapsed time and no individual metrics. These files do not confirm a completed evaluation.",
     "metric": "Mean reward",
     "unit": "score",
     "better": "higher",
@@ -416755,14 +416804,18 @@
       "leaderboard": "https://yupp.ai/leaderboard"
     },
     "access": "public",
-    "note": "VIBE stands for Vibe Intelligence BEnchmark. Yupp launched the beta leaderboard on 2025-06-13 with a 33 million dollar seed round. Users can tag strengths and earn credits for feedback.",
+    "note": "VIBE stands for Vibe Intelligence BEnchmark. Yupp launched its beta leaderboard on June 13, 2025 and announced a $33 million seed round. The beta used the Bradley–Terry model to convert user preferences into scores. Users could explain their preferences and earn credits for feedback. On March 31, 2026, Yupp announced plans to close the service.",
     "metric": "VIBE score",
     "unit": "score",
     "better": "higher",
     "confidence": "likely",
     "evidence": [
       "https://blog.yupp.ai/launch/",
-      "https://siliconangle.com/2025/06/13/yupp-launches-33m-build-crypto-incentivized-ai-evaluation-platform/"
+      "https://siliconangle.com/2025/06/13/yupp-launches-33m-build-crypto-incentivized-ai-evaluation-platform/",
+      "https://blog.yupp.ai/leaderboard/",
+      "https://web.archive.org/web/20250715203122/https://blog.yupp.ai/leaderboard",
+      "https://blog.yupp.ai/",
+      "https://about.yupp.ai/"
     ],
     "added": "2026-11-01"
   },
