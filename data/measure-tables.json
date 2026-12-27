@@ -1,4 +1,2240 @@
 {
+  "ai-intelligence-test": [
+    {
+      "key": "individual-reference",
+      "title": "Reference runs on 44 individual puzzles",
+      "source": "https://github.com/qikeng2/ai-model-tester/blob/87548b2479adf9bb1b7b06996985209bcb360b33/docs/ai-intelligence-test/README.md#source-runs-and-reproduction",
+      "locator": "Source runs and reproduction, ten model settings.",
+      "retrieved": "2026-12-27",
+      "condition": "Each run saw one position per prompt. These counts cover all 44 selected puzzles. The interactive test presents eight positions together.",
+      "displayDecimals": 0,
+      "columns": [
+        {
+          "name": "First move",
+          "definition": "Puzzles with the correct first move out of 44.",
+          "unit": "count",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Solved",
+          "definition": "Puzzles with both moves correct out of 44.",
+          "unit": "count",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "ChessBench v2, high effort",
+          "values": [
+            36,
+            32
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5.6",
+          "model": "claude-sonnet-5-6",
+          "setting": "ChessBench v2, high effort",
+          "values": [
+            28,
+            15
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "ChessBench v2, high effort",
+          "values": [
+            38,
+            32
+          ]
+        },
+        {
+          "label": "GPT-6.2 Astra",
+          "model": "gpt-6-2-astra",
+          "setting": "ChessBench v2, high effort",
+          "values": [
+            42,
+            35
+          ]
+        },
+        {
+          "label": "Gemini 4 Carbon",
+          "model": "gemini-4-carbon",
+          "setting": "ChessBench v2, high effort",
+          "values": [
+            44,
+            41
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "ChessBench v2, high effort",
+          "values": [
+            40,
+            37
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "ChessBench v2, low effort",
+          "values": [
+            35,
+            32
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5.6",
+          "model": "claude-sonnet-5-6",
+          "setting": "ChessBench v2, low effort",
+          "values": [
+            24,
+            9
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "ChessBench v2, low effort",
+          "values": [
+            36,
+            24
+          ]
+        },
+        {
+          "label": "Gemini 4 Carbon",
+          "model": "gemini-4-carbon",
+          "setting": "ChessBench v2, low effort",
+          "values": [
+            35,
+            22
+          ]
+        }
+      ]
+    },
+    {
+      "key": "matched-effort",
+      "title": "Which puzzles did both runs solve?",
+      "source": "https://github.com/qikeng2/ai-model-tester/blob/87548b2479adf9bb1b7b06996985209bcb360b33/docs/ai-intelligence-test/README.md#reasoning-effort-on-matched-puzzles",
+      "locator": "Reasoning effort on matched puzzles, final four columns.",
+      "retrieved": "2026-12-27",
+      "condition": "These counts compare low and high effort on the same 44 positions. Each model had one run at each setting.",
+      "displayDecimals": 0,
+      "columns": [
+        {
+          "name": "Both",
+          "definition": "Puzzles both runs solved.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Low only",
+          "definition": "Puzzles only the low effort run solved.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "High only",
+          "definition": "Puzzles only the high effort run solved.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Neither",
+          "definition": "Puzzles neither run solved.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "values": [
+            28,
+            4,
+            4,
+            8
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5.6",
+          "model": "claude-sonnet-5-6",
+          "values": [
+            6,
+            3,
+            9,
+            26
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "values": [
+            19,
+            5,
+            13,
+            7
+          ]
+        },
+        {
+          "label": "Gemini 4 Carbon",
+          "model": "gemini-4-carbon",
+          "values": [
+            21,
+            1,
+            20,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "key": "difficulty",
+      "title": "Reference attempts by difficulty",
+      "source": "https://github.com/qikeng2/ai-model-tester/blob/87548b2479adf9bb1b7b06996985209bcb360b33/docs/ai-intelligence-test/README.md#results-by-difficulty",
+      "locator": "Results by difficulty, four levels and total.",
+      "retrieved": "2026-12-27",
+      "condition": "The authors group puzzles by how many of the ten runs missed them. The same runs determine the difficulty and the results.",
+      "displayDecimals": 0,
+      "columns": [
+        {
+          "name": "Puzzles",
+          "definition": "Positions in the group.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Attempts",
+          "definition": "Attempts across all ten configurations.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "First move",
+          "definition": "Attempts with the correct first move.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Solved",
+          "definition": "Attempts with both moves correct.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Level 1",
+          "values": [
+            12,
+            120,
+            112,
+            96
+          ]
+        },
+        {
+          "label": "Level 2",
+          "values": [
+            11,
+            110,
+            94,
+            77
+          ]
+        },
+        {
+          "label": "Level 3",
+          "values": [
+            12,
+            120,
+            95,
+            72
+          ]
+        },
+        {
+          "label": "Level 4",
+          "values": [
+            9,
+            90,
+            57,
+            34
+          ]
+        },
+        {
+          "label": "All levels",
+          "values": [
+            44,
+            440,
+            358,
+            279
+          ]
+        }
+      ]
+    }
+  ],
+  "chessbench-v2-vora": [
+    {
+      "key": "november-moves",
+      "title": "Moves and errors on the November 11 set",
+      "source": "https://github.com/vorahardik7/chess-bench/tree/a037d1e2958d3a3a2afdee12abf849bc806d5780/src/bench/results-v2",
+      "locator": "Run summaries for lichess-089f2c83df37, firstMoveCorrect, parsed, illegalMoves, truncated, requestErrors, checkmateAlternatives, sanConverted, totalTurns.",
+      "retrieved": "2026-12-27",
+      "condition": "The 65 runs use puzzles rated 1,200 to 2,400. Each run covers 150 puzzles. A correct first move can precede a later error. The counts overlap.",
+      "displayDecimals": 0,
+      "columns": [
+        {
+          "name": "First move",
+          "definition": "Puzzles with the correct first move, including those the model missed later.",
+          "unit": "count",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Parsed",
+          "definition": "Puzzles where the parser could read a move. Illegal moves can still count here.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Illegal move",
+          "definition": "Puzzles where the model played an illegal move.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Truncated",
+          "definition": "Puzzles where the reply reached the token limit.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Request errors",
+          "definition": "Puzzles where a request failed after retries.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Other mates",
+          "definition": "Puzzles solved by a checkmate that differs from the stored move.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "SAN",
+          "definition": "Puzzles where the parser converted a move from standard algebraic notation.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Turns",
+          "definition": "Model turns across the 150 puzzles.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Fable 5",
+          "model": "claude-fable-5",
+          "setting": "low effort, 32,768 tokens per turn, 2026-11-12",
+          "values": [
+            97,
+            150,
+            17,
+            0,
+            0,
+            2,
+            0,
+            224
+          ]
+        },
+        {
+          "label": "Claude Fable 5",
+          "model": "claude-fable-5",
+          "setting": "medium effort, 32,768 tokens per turn, 2026-11-12",
+          "values": [
+            116,
+            147,
+            16,
+            0,
+            0,
+            1,
+            0,
+            240
+          ]
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "model": "claude-haiku-5-5",
+          "setting": "low effort, 32,768 tokens per turn, 2026-11-11",
+          "values": [
+            73,
+            146,
+            11,
+            0,
+            0,
+            1,
+            27,
+            200
+          ]
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "model": "claude-haiku-5-5",
+          "setting": "medium effort, 32,768 tokens per turn, 2026-11-11",
+          "values": [
+            90,
+            148,
+            2,
+            0,
+            0,
+            1,
+            12,
+            216
+          ]
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "model": "claude-haiku-5-5",
+          "setting": "high effort, 32,768 tokens per turn, 2026-11-11",
+          "values": [
+            105,
+            146,
+            4,
+            3,
+            0,
+            0,
+            7,
+            227
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "low effort, 32,768 tokens per turn, 2026-11-11",
+          "values": [
+            110,
+            150,
+            12,
+            0,
+            0,
+            1,
+            0,
+            236
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "medium effort, 32,768 tokens per turn, 2026-11-11",
+          "values": [
+            131,
+            149,
+            6,
+            0,
+            0,
+            1,
+            0,
+            251
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "high effort, 32,768 tokens per turn, 2026-11-11",
+          "values": [
+            131,
+            149,
+            5,
+            0,
+            0,
+            1,
+            0,
+            251
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "low effort, 32,768 tokens per turn, 2026-12-21",
+          "values": [
+            138,
+            149,
+            7,
+            0,
+            0,
+            1,
+            0,
+            258
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "medium effort, 32,768 tokens per turn, 2026-12-22",
+          "values": [
+            136,
+            148,
+            6,
+            0,
+            0,
+            1,
+            0,
+            257
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "high effort, 32,768 tokens per turn, 2026-12-21",
+          "values": [
+            141,
+            147,
+            5,
+            0,
+            0,
+            1,
+            0,
+            261
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "model": "claude-sonnet-5-5",
+          "setting": "low effort, 32,768 tokens per turn, 2026-11-11",
+          "values": [
+            77,
+            150,
+            12,
+            0,
+            0,
+            0,
+            0,
+            209
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "model": "claude-sonnet-5-5",
+          "setting": "medium effort, 32,768 tokens per turn, 2026-11-11",
+          "values": [
+            72,
+            150,
+            16,
+            0,
+            0,
+            0,
+            0,
+            199
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "model": "claude-sonnet-5-5",
+          "setting": "high effort, 32,768 tokens per turn, 2026-11-11",
+          "values": [
+            99,
+            150,
+            15,
+            0,
+            0,
+            1,
+            1,
+            222
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5.6",
+          "model": "claude-sonnet-5-6",
+          "setting": "low effort, 32,768 tokens per turn, 2026-12-21",
+          "values": [
+            118,
+            150,
+            8,
+            0,
+            0,
+            1,
+            0,
+            240
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5.6",
+          "model": "claude-sonnet-5-6",
+          "setting": "medium effort, 32,768 tokens per turn, 2026-12-21",
+          "values": [
+            125,
+            150,
+            5,
+            0,
+            0,
+            1,
+            0,
+            246
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5.6",
+          "model": "claude-sonnet-5-6",
+          "setting": "high effort, 32,768 tokens per turn, 2026-12-21",
+          "values": [
+            132,
+            150,
+            1,
+            0,
+            0,
+            2,
+            0,
+            253
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "setting": "low effort, 32,768 tokens per turn, 2026-11-13",
+          "values": [
+            129,
+            150,
+            3,
+            0,
+            0,
+            1,
+            0,
+            251
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "setting": "medium effort, 32,768 tokens per turn, 2026-11-13",
+          "values": [
+            132,
+            150,
+            4,
+            0,
+            0,
+            1,
+            0,
+            254
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "setting": "high effort, 32,768 tokens per turn, 2026-11-13",
+          "values": [
+            137,
+            150,
+            1,
+            0,
+            0,
+            2,
+            0,
+            259
+          ]
+        },
+        {
+          "label": "GPT-6 Luna",
+          "model": "gpt-6-luna",
+          "setting": "low effort, 32,768 tokens per turn, 2026-11-11",
+          "values": [
+            59,
+            150,
+            13,
+            0,
+            0,
+            1,
+            1,
+            194
+          ]
+        },
+        {
+          "label": "GPT-6 Luna",
+          "model": "gpt-6-luna",
+          "setting": "medium effort, 32,768 tokens per turn, 2026-11-11",
+          "values": [
+            74,
+            150,
+            10,
+            0,
+            0,
+            2,
+            0,
+            203
+          ]
+        },
+        {
+          "label": "GPT-6 Luna",
+          "model": "gpt-6-luna",
+          "setting": "high effort, 32,768 tokens per turn, 2026-11-11",
+          "values": [
+            91,
+            150,
+            11,
+            0,
+            0,
+            1,
+            0,
+            220
+          ]
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "model": "gpt-6-1-sol",
+          "setting": "low effort, 32,768 tokens per turn, 2026-11-11",
+          "values": [
+            118,
+            150,
+            2,
+            0,
+            0,
+            1,
+            0,
+            243
+          ]
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "model": "gpt-6-1-sol",
+          "setting": "medium effort, 32,768 tokens per turn, 2026-11-11",
+          "values": [
+            128,
+            150,
+            3,
+            0,
+            0,
+            1,
+            0,
+            251
+          ]
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "model": "gpt-6-1-sol",
+          "setting": "high effort, 32,768 tokens per turn, 2026-11-11",
+          "values": [
+            134,
+            150,
+            1,
+            0,
+            0,
+            2,
+            0,
+            257
+          ]
+        },
+        {
+          "label": "GPT-6.1 Terra",
+          "model": "gpt-6-1-terra",
+          "setting": "low effort, 32,768 tokens per turn, 2026-11-11",
+          "values": [
+            102,
+            150,
+            6,
+            0,
+            0,
+            0,
+            0,
+            228
+          ]
+        },
+        {
+          "label": "GPT-6.1 Terra",
+          "model": "gpt-6-1-terra",
+          "setting": "medium effort, 32,768 tokens per turn, 2026-11-11",
+          "values": [
+            116,
+            150,
+            6,
+            0,
+            0,
+            1,
+            0,
+            239
+          ]
+        },
+        {
+          "label": "GPT-6.1 Terra",
+          "model": "gpt-6-1-terra",
+          "setting": "high effort, 32,768 tokens per turn, 2026-11-11",
+          "values": [
+            129,
+            150,
+            3,
+            0,
+            0,
+            2,
+            0,
+            250
+          ]
+        },
+        {
+          "label": "GPT-6.2 Astra",
+          "model": "gpt-6-2-astra",
+          "setting": "low effort, 32,768 tokens per turn, 2026-11-17",
+          "values": [
+            139,
+            150,
+            0,
+            0,
+            0,
+            1,
+            0,
+            262
+          ]
+        },
+        {
+          "label": "GPT-6.2 Astra",
+          "model": "gpt-6-2-astra",
+          "setting": "medium effort, 32,768 tokens per turn, 2026-11-17",
+          "values": [
+            143,
+            150,
+            2,
+            0,
+            0,
+            2,
+            0,
+            265
+          ]
+        },
+        {
+          "label": "GPT-6.2 Astra",
+          "model": "gpt-6-2-astra",
+          "setting": "high effort, 32,768 tokens per turn, 2026-11-17",
+          "values": [
+            148,
+            150,
+            0,
+            0,
+            0,
+            0,
+            0,
+            268
+          ]
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "model": "gpt-6-2-sol",
+          "setting": "low effort, 32,768 tokens per turn, 2026-11-17",
+          "values": [
+            126,
+            150,
+            5,
+            0,
+            0,
+            0,
+            0,
+            252
+          ]
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "model": "gpt-6-2-sol",
+          "setting": "medium effort, 32,768 tokens per turn, 2026-11-17",
+          "values": [
+            139,
+            150,
+            2,
+            0,
+            0,
+            2,
+            0,
+            261
+          ]
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "model": "gpt-6-2-sol",
+          "setting": "high effort, 32,768 tokens per turn, 2026-11-17",
+          "values": [
+            144,
+            150,
+            2,
+            0,
+            0,
+            2,
+            0,
+            265
+          ]
+        },
+        {
+          "label": "GPT-6.3-Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "low effort, 32,768 tokens per turn, 2026-12-11",
+          "values": [
+            133,
+            150,
+            1,
+            0,
+            0,
+            1,
+            0,
+            257
+          ]
+        },
+        {
+          "label": "GPT-6.3-Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "medium effort, 32,768 tokens per turn, 2026-12-11",
+          "values": [
+            141,
+            150,
+            0,
+            0,
+            0,
+            1,
+            0,
+            261
+          ]
+        },
+        {
+          "label": "GPT-6.3-Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "high effort, 32,768 tokens per turn, 2026-12-11",
+          "values": [
+            142,
+            150,
+            1,
+            0,
+            0,
+            1,
+            0,
+            264
+          ]
+        },
+        {
+          "label": "Gemini 3.8 Flash",
+          "model": "gemini-3-8-flash",
+          "setting": "low effort, 32,768 tokens per turn, 2026-11-11",
+          "values": [
+            130,
+            150,
+            11,
+            0,
+            0,
+            1,
+            11,
+            254
+          ]
+        },
+        {
+          "label": "Gemini 3.8 Flash",
+          "model": "gemini-3-8-flash",
+          "setting": "medium effort, 32,768 tokens per turn, 2026-11-11",
+          "values": [
+            138,
+            149,
+            15,
+            0,
+            0,
+            1,
+            15,
+            260
+          ]
+        },
+        {
+          "label": "Gemini 3.8 Flash",
+          "model": "gemini-3-8-flash",
+          "setting": "high effort, 32,768 tokens per turn, 2026-11-11",
+          "values": [
+            145,
+            150,
+            3,
+            0,
+            0,
+            1,
+            2,
+            266
+          ]
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "model": "gemini-4-argon",
+          "setting": "low effort, 32,768 tokens per turn, 2026-11-13",
+          "values": [
+            108,
+            148,
+            0,
+            0,
+            0,
+            1,
+            0,
+            239
+          ]
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "model": "gemini-4-argon",
+          "setting": "medium effort, 32,768 tokens per turn, 2026-11-13",
+          "values": [
+            129,
+            148,
+            1,
+            0,
+            0,
+            1,
+            0,
+            254
+          ]
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "model": "gemini-4-argon",
+          "setting": "high effort, 32,768 tokens per turn, 2026-11-13",
+          "values": [
+            144,
+            145,
+            0,
+            0,
+            0,
+            0,
+            0,
+            264
+          ]
+        },
+        {
+          "label": "Gemini 4 Carbon",
+          "model": "gemini-4-carbon",
+          "setting": "low effort, 32,768 tokens per turn, 2026-11-13",
+          "values": [
+            133,
+            150,
+            2,
+            0,
+            0,
+            1,
+            0,
+            254
+          ]
+        },
+        {
+          "label": "Gemini 4 Carbon",
+          "model": "gemini-4-carbon",
+          "setting": "medium effort, 32,768 tokens per turn, 2026-11-13",
+          "values": [
+            145,
+            150,
+            1,
+            0,
+            0,
+            1,
+            0,
+            266
+          ]
+        },
+        {
+          "label": "Gemini 4 Carbon",
+          "model": "gemini-4-carbon",
+          "setting": "high effort, 32,768 tokens per turn, 2026-11-13",
+          "values": [
+            150,
+            150,
+            0,
+            0,
+            0,
+            1,
+            0,
+            270
+          ]
+        },
+        {
+          "label": "Gemini 4 Hydrogen",
+          "model": "gemini-4-hydrogen",
+          "setting": "low effort, 32,768 tokens per turn, 2026-11-13",
+          "values": [
+            124,
+            149,
+            4,
+            0,
+            0,
+            1,
+            0,
+            249
+          ]
+        },
+        {
+          "label": "Gemini 4 Hydrogen",
+          "model": "gemini-4-hydrogen",
+          "setting": "medium effort, 32,768 tokens per turn, 2026-11-13",
+          "values": [
+            138,
+            149,
+            0,
+            1,
+            0,
+            2,
+            0,
+            260
+          ]
+        },
+        {
+          "label": "Gemini 4 Hydrogen",
+          "model": "gemini-4-hydrogen",
+          "setting": "high effort, 32,768 tokens per turn, 2026-11-13",
+          "values": [
+            136,
+            142,
+            1,
+            7,
+            0,
+            1,
+            0,
+            256
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "low effort, 32,768 tokens per turn, 2026-12-14",
+          "values": [
+            140,
+            150,
+            3,
+            0,
+            0,
+            1,
+            0,
+            262
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "medium effort, 32,768 tokens per turn, 2026-12-14",
+          "values": [
+            146,
+            150,
+            2,
+            0,
+            0,
+            1,
+            0,
+            267
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "high effort, 32,768 tokens per turn, 2026-12-14",
+          "values": [
+            146,
+            146,
+            0,
+            4,
+            0,
+            1,
+            0,
+            266
+          ]
+        },
+        {
+          "label": "Grok 4.3",
+          "model": "grok-4-3",
+          "setting": "low effort, 32,768 tokens per turn, 2026-11-13",
+          "values": [
+            79,
+            150,
+            17,
+            0,
+            0,
+            0,
+            0,
+            209
+          ]
+        },
+        {
+          "label": "Grok 4.3",
+          "model": "grok-4-3",
+          "setting": "medium effort, 32,768 tokens per turn, 2026-11-14",
+          "values": [
+            96,
+            150,
+            7,
+            0,
+            0,
+            0,
+            0,
+            219
+          ]
+        },
+        {
+          "label": "Grok 4.6",
+          "model": "grok-4-6",
+          "setting": "low effort, 32,768 tokens per turn, 2026-11-14",
+          "values": [
+            90,
+            150,
+            16,
+            0,
+            0,
+            0,
+            0,
+            216
+          ]
+        },
+        {
+          "label": "Grok 4.6",
+          "model": "grok-4-6",
+          "setting": "medium effort, 32,768 tokens per turn, 2026-11-16",
+          "values": [
+            127,
+            150,
+            4,
+            0,
+            0,
+            1,
+            0,
+            248
+          ]
+        },
+        {
+          "label": "Kimi K3.1 Pro",
+          "model": "kimi-k3-1-pro",
+          "setting": "low effort, 65,536 tokens per turn, 2026-11-21",
+          "values": [
+            88,
+            149,
+            25,
+            0,
+            0,
+            0,
+            0,
+            215
+          ]
+        },
+        {
+          "label": "Kimi K3.1 Pro",
+          "model": "kimi-k3-1-pro",
+          "setting": "medium effort, 65,536 tokens per turn, 2026-11-21",
+          "values": [
+            119,
+            149,
+            6,
+            0,
+            1,
+            1,
+            0,
+            240
+          ]
+        },
+        {
+          "label": "Kimi K3.1 Pro",
+          "model": "kimi-k3-1-pro",
+          "setting": "high effort, 32,768 tokens per turn, 2026-11-22",
+          "values": [
+            119,
+            147,
+            8,
+            2,
+            1,
+            1,
+            0,
+            241
+          ]
+        },
+        {
+          "label": "Mistral 5 Nano",
+          "model": "mistral-5-nano",
+          "setting": "low effort, 32,768 tokens per turn, 2026-12-22",
+          "values": [
+            97,
+            132,
+            12,
+            18,
+            0,
+            1,
+            0,
+            222
+          ]
+        },
+        {
+          "label": "Mistral 5 Nano",
+          "model": "mistral-5-nano",
+          "setting": "high effort, 32,768 tokens per turn, 2026-12-22",
+          "values": [
+            110,
+            100,
+            0,
+            50,
+            0,
+            1,
+            0,
+            230
+          ]
+        },
+        {
+          "label": "Mistral Large 4",
+          "model": "mistral-large-4-le-chonk",
+          "setting": "low effort, 32,768 tokens per turn, 2026-11-24",
+          "values": [
+            111,
+            142,
+            14,
+            2,
+            6,
+            0,
+            4,
+            229
+          ]
+        },
+        {
+          "label": "Nemotron 3 Ultra 550B",
+          "model": "nemotron-3-ultra",
+          "setting": "medium effort, 32,768 tokens per turn, 2026-11-20",
+          "values": [
+            79,
+            104,
+            11,
+            46,
+            0,
+            1,
+            0,
+            209
+          ]
+        },
+        {
+          "label": "Nemotron 3 Ultra 550B",
+          "model": "nemotron-3-ultra",
+          "setting": "high effort, 32,768 tokens per turn, 2026-11-20",
+          "values": [
+            72,
+            97,
+            5,
+            53,
+            0,
+            0,
+            0,
+            197
+          ]
+        }
+      ]
+    },
+    {
+      "key": "november-billing",
+      "title": "Billed costs and timings on the November 11 set",
+      "source": "https://github.com/vorahardik7/chess-bench/tree/a037d1e2958d3a3a2afdee12abf849bc806d5780/src/bench/results-v2",
+      "locator": "Run summaries for lichess-089f2c83df37, totalCost, averageLatencyMs.",
+      "retrieved": "2026-12-27",
+      "condition": "The 65 runs use puzzles rated 1,200 to 2,400. Each run covers 150 puzzles. The board uses list prices when available and averages only positive timings. The run files record billed amounts and count all timings. A zero charge applies to this run alone.",
+      "displayDecimals": 6,
+      "columns": [
+        {
+          "name": "Billed",
+          "definition": "Total billed cost in US dollars for 150 puzzles.",
+          "unit": "usd",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Mean time",
+          "definition": "Average latency in milliseconds over all 150 puzzles, including zero timings.",
+          "unit": "ms",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Fable 5",
+          "model": "claude-fable-5",
+          "setting": "low effort, 32,768 tokens per turn, 2026-11-12",
+          "values": [
+            15.92285,
+            47130.95333333333
+          ]
+        },
+        {
+          "label": "Claude Fable 5",
+          "model": "claude-fable-5",
+          "setting": "medium effort, 32,768 tokens per turn, 2026-11-12",
+          "values": [
+            23.93017000000001,
+            65761
+          ]
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "model": "claude-haiku-5-5",
+          "setting": "low effort, 32,768 tokens per turn, 2026-11-11",
+          "values": [
+            0.1702849,
+            13141.926666666666
+          ]
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "model": "claude-haiku-5-5",
+          "setting": "medium effort, 32,768 tokens per turn, 2026-11-11",
+          "values": [
+            0.2993408000000001,
+            21897.42
+          ]
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "model": "claude-haiku-5-5",
+          "setting": "high effort, 32,768 tokens per turn, 2026-11-11",
+          "values": [
+            0.46671580000000007,
+            32845.973333333335
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "low effort, 32,768 tokens per turn, 2026-11-11",
+          "values": [
+            3.045272000000001,
+            12858.5
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "medium effort, 32,768 tokens per turn, 2026-11-11",
+          "values": [
+            6.16818,
+            24594.666666666668
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "high effort, 32,768 tokens per turn, 2026-11-11",
+          "values": [
+            7.275331999999999,
+            28663.02
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "low effort, 32,768 tokens per turn, 2026-12-21",
+          "values": [
+            3.0914919999999997,
+            25521.513333333332
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "medium effort, 32,768 tokens per turn, 2026-12-22",
+          "values": [
+            3.2395799999999992,
+            25892.26
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "high effort, 32,768 tokens per turn, 2026-12-21",
+          "values": [
+            3.7778919999999996,
+            26541.206666666665
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "model": "claude-sonnet-5-5",
+          "setting": "low effort, 32,768 tokens per turn, 2026-11-11",
+          "values": [
+            1.8120620000000007,
+            10029.533333333333
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "model": "claude-sonnet-5-5",
+          "setting": "medium effort, 32,768 tokens per turn, 2026-11-11",
+          "values": [
+            1.86828,
+            10541.466666666667
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "model": "claude-sonnet-5-5",
+          "setting": "high effort, 32,768 tokens per turn, 2026-11-11",
+          "values": [
+            4.225109999999998,
+            25612.093333333334
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5.6",
+          "model": "claude-sonnet-5-6",
+          "setting": "low effort, 32,768 tokens per turn, 2026-12-21",
+          "values": [
+            1.8590499999999999,
+            63215.513333333336
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5.6",
+          "model": "claude-sonnet-5-6",
+          "setting": "medium effort, 32,768 tokens per turn, 2026-12-21",
+          "values": [
+            2.201686000000001,
+            25229.97333333333
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5.6",
+          "model": "claude-sonnet-5-6",
+          "setting": "high effort, 32,768 tokens per turn, 2026-12-21",
+          "values": [
+            3.56269,
+            26829.36
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "setting": "low effort, 32,768 tokens per turn, 2026-11-13",
+          "values": [
+            2.2621149999999997,
+            27171.886666666665
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "setting": "medium effort, 32,768 tokens per turn, 2026-11-13",
+          "values": [
+            3.284894999999999,
+            36867.72
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "setting": "high effort, 32,768 tokens per turn, 2026-11-13",
+          "values": [
+            5.6826599999999985,
+            47653.386666666665
+          ]
+        },
+        {
+          "label": "GPT-6 Luna",
+          "model": "gpt-6-luna",
+          "setting": "low effort, 32,768 tokens per turn, 2026-11-11",
+          "values": [
+            0.04353505000000001,
+            48775.39333333333
+          ]
+        },
+        {
+          "label": "GPT-6 Luna",
+          "model": "gpt-6-luna",
+          "setting": "medium effort, 32,768 tokens per turn, 2026-11-11",
+          "values": [
+            0.13587425000000003,
+            73104.81333333334
+          ]
+        },
+        {
+          "label": "GPT-6 Luna",
+          "model": "gpt-6-luna",
+          "setting": "high effort, 32,768 tokens per turn, 2026-11-11",
+          "values": [
+            0.21735025000000008,
+            146133.62666666668
+          ]
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "model": "gpt-6-1-sol",
+          "setting": "low effort, 32,768 tokens per turn, 2026-11-11",
+          "values": [
+            0.43973999999999996,
+            16123.58
+          ]
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "model": "gpt-6-1-sol",
+          "setting": "medium effort, 32,768 tokens per turn, 2026-11-11",
+          "values": [
+            0.6452209999999998,
+            19761.513333333332
+          ]
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "model": "gpt-6-1-sol",
+          "setting": "high effort, 32,768 tokens per turn, 2026-11-11",
+          "values": [
+            1.1105070000000004,
+            34802.253333333334
+          ]
+        },
+        {
+          "label": "GPT-6.1 Terra",
+          "model": "gpt-6-1-terra",
+          "setting": "low effort, 32,768 tokens per turn, 2026-11-11",
+          "values": [
+            0.34687049999999997,
+            14024.82
+          ]
+        },
+        {
+          "label": "GPT-6.1 Terra",
+          "model": "gpt-6-1-terra",
+          "setting": "medium effort, 32,768 tokens per turn, 2026-11-11",
+          "values": [
+            0.7205820000000002,
+            33425.46666666667
+          ]
+        },
+        {
+          "label": "GPT-6.1 Terra",
+          "model": "gpt-6-1-terra",
+          "setting": "high effort, 32,768 tokens per turn, 2026-11-11",
+          "values": [
+            1.2132900000000004,
+            33747.28
+          ]
+        },
+        {
+          "label": "GPT-6.2 Astra",
+          "model": "gpt-6-2-astra",
+          "setting": "low effort, 32,768 tokens per turn, 2026-11-17",
+          "values": [
+            1.8673360000000003,
+            7110.04
+          ]
+        },
+        {
+          "label": "GPT-6.2 Astra",
+          "model": "gpt-6-2-astra",
+          "setting": "medium effort, 32,768 tokens per turn, 2026-11-17",
+          "values": [
+            2.6377200000000007,
+            10916.806666666667
+          ]
+        },
+        {
+          "label": "GPT-6.2 Astra",
+          "model": "gpt-6-2-astra",
+          "setting": "high effort, 32,768 tokens per turn, 2026-11-17",
+          "values": [
+            5.0771039999999985,
+            20463.9
+          ]
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "model": "gpt-6-2-sol",
+          "setting": "low effort, 32,768 tokens per turn, 2026-11-17",
+          "values": [
+            0.5734580000000002,
+            5725.32
+          ]
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "model": "gpt-6-2-sol",
+          "setting": "medium effort, 32,768 tokens per turn, 2026-11-17",
+          "values": [
+            1.088976,
+            9552.053333333333
+          ]
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "model": "gpt-6-2-sol",
+          "setting": "high effort, 32,768 tokens per turn, 2026-11-17",
+          "values": [
+            2.308792,
+            18207.073333333334
+          ]
+        },
+        {
+          "label": "GPT-6.3-Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "low effort, 32,768 tokens per turn, 2026-12-11",
+          "values": [
+            1.5048720000000004,
+            67235.98
+          ]
+        },
+        {
+          "label": "GPT-6.3-Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "medium effort, 32,768 tokens per turn, 2026-12-11",
+          "values": [
+            2.2433199999999993,
+            68388.11333333333
+          ]
+        },
+        {
+          "label": "GPT-6.3-Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "high effort, 32,768 tokens per turn, 2026-12-11",
+          "values": [
+            4.088504,
+            70156.74666666667
+          ]
+        },
+        {
+          "label": "Gemini 3.8 Flash",
+          "model": "gemini-3-8-flash",
+          "setting": "low effort, 32,768 tokens per turn, 2026-11-11",
+          "values": [
+            1.3466460000000002,
+            26619.553333333333
+          ]
+        },
+        {
+          "label": "Gemini 3.8 Flash",
+          "model": "gemini-3-8-flash",
+          "setting": "medium effort, 32,768 tokens per turn, 2026-11-11",
+          "values": [
+            3.130846499999999,
+            27522.866666666665
+          ]
+        },
+        {
+          "label": "Gemini 3.8 Flash",
+          "model": "gemini-3-8-flash",
+          "setting": "high effort, 32,768 tokens per turn, 2026-11-11",
+          "values": [
+            8.165601,
+            60012.706666666665
+          ]
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "model": "gemini-4-argon",
+          "setting": "low effort, 32,768 tokens per turn, 2026-11-13",
+          "values": [
+            0.5656119999999999,
+            10055.506666666666
+          ]
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "model": "gemini-4-argon",
+          "setting": "medium effort, 32,768 tokens per turn, 2026-11-13",
+          "values": [
+            1.4141839999999997,
+            14387.62
+          ]
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "model": "gemini-4-argon",
+          "setting": "high effort, 32,768 tokens per turn, 2026-11-13",
+          "values": [
+            7.762063999999997,
+            63194.38
+          ]
+        },
+        {
+          "label": "Gemini 4 Carbon",
+          "model": "gemini-4-carbon",
+          "setting": "low effort, 32,768 tokens per turn, 2026-11-13",
+          "values": [
+            3.0176919999999985,
+            33202.24
+          ]
+        },
+        {
+          "label": "Gemini 4 Carbon",
+          "model": "gemini-4-carbon",
+          "setting": "medium effort, 32,768 tokens per turn, 2026-11-13",
+          "values": [
+            7.391008000000002,
+            118026.87333333334
+          ]
+        },
+        {
+          "label": "Gemini 4 Carbon",
+          "model": "gemini-4-carbon",
+          "setting": "high effort, 32,768 tokens per turn, 2026-11-13",
+          "values": [
+            30.978716000000002,
+            360495.05333333334
+          ]
+        },
+        {
+          "label": "Gemini 4 Hydrogen",
+          "model": "gemini-4-hydrogen",
+          "setting": "low effort, 32,768 tokens per turn, 2026-11-13",
+          "values": [
+            1.6638525,
+            8802.06
+          ]
+        },
+        {
+          "label": "Gemini 4 Hydrogen",
+          "model": "gemini-4-hydrogen",
+          "setting": "medium effort, 32,768 tokens per turn, 2026-11-13",
+          "values": [
+            5.344421999999997,
+            33662.64
+          ]
+        },
+        {
+          "label": "Gemini 4 Hydrogen",
+          "model": "gemini-4-hydrogen",
+          "setting": "high effort, 32,768 tokens per turn, 2026-11-13",
+          "values": [
+            7.954457999999999,
+            45579.10666666667
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "low effort, 32,768 tokens per turn, 2026-12-14",
+          "values": [
+            3.404439000000001,
+            68876.52
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "medium effort, 32,768 tokens per turn, 2026-12-14",
+          "values": [
+            7.183079999999998,
+            70872.19333333333
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "high effort, 32,768 tokens per turn, 2026-12-14",
+          "values": [
+            11.315973,
+            78128.63333333333
+          ]
+        },
+        {
+          "label": "Grok 4.3",
+          "model": "grok-4-3",
+          "setting": "low effort, 32,768 tokens per turn, 2026-11-13",
+          "values": [
+            1.3192346499999994,
+            164854.38
+          ]
+        },
+        {
+          "label": "Grok 4.3",
+          "model": "grok-4-3",
+          "setting": "medium effort, 32,768 tokens per turn, 2026-11-14",
+          "values": [
+            3.789720249999999,
+            152883.18666666668
+          ]
+        },
+        {
+          "label": "Grok 4.6",
+          "model": "grok-4-6",
+          "setting": "low effort, 32,768 tokens per turn, 2026-11-14",
+          "values": [
+            3.866975999999999,
+            76992.58
+          ]
+        },
+        {
+          "label": "Grok 4.6",
+          "model": "grok-4-6",
+          "setting": "medium effort, 32,768 tokens per turn, 2026-11-16",
+          "values": [
+            15.766618000000001,
+            379266.38
+          ]
+        },
+        {
+          "label": "Kimi K3.1 Pro",
+          "model": "kimi-k3-1-pro",
+          "setting": "low effort, 65,536 tokens per turn, 2026-11-21",
+          "values": [
+            0,
+            180669.70666666667
+          ]
+        },
+        {
+          "label": "Kimi K3.1 Pro",
+          "model": "kimi-k3-1-pro",
+          "setting": "medium effort, 65,536 tokens per turn, 2026-11-21",
+          "values": [
+            0,
+            546533.18
+          ]
+        },
+        {
+          "label": "Kimi K3.1 Pro",
+          "model": "kimi-k3-1-pro",
+          "setting": "high effort, 32,768 tokens per turn, 2026-11-22",
+          "values": [
+            0,
+            1020706.8666666667
+          ]
+        },
+        {
+          "label": "Mistral 5 Nano",
+          "model": "mistral-5-nano",
+          "setting": "low effort, 32,768 tokens per turn, 2026-12-22",
+          "values": [
+            0.25673302499999995,
+            57672.09333333333
+          ]
+        },
+        {
+          "label": "Mistral 5 Nano",
+          "model": "mistral-5-nano",
+          "setting": "high effort, 32,768 tokens per turn, 2026-12-22",
+          "values": [
+            0.4455051749999998,
+            92330.18
+          ]
+        },
+        {
+          "label": "Mistral Large 4",
+          "model": "mistral-large-4-le-chonk",
+          "setting": "low effort, 32,768 tokens per turn, 2026-11-24",
+          "values": [
+            0,
+            2617189.1666666665
+          ]
+        },
+        {
+          "label": "Nemotron 3 Ultra 550B",
+          "model": "nemotron-3-ultra",
+          "setting": "medium effort, 32,768 tokens per turn, 2026-11-20",
+          "values": [
+            0,
+            363869.02
+          ]
+        },
+        {
+          "label": "Nemotron 3 Ultra 550B",
+          "model": "nemotron-3-ultra",
+          "setting": "high effort, 32,768 tokens per turn, 2026-11-20",
+          "values": [
+            0,
+            404793.76
+          ]
+        }
+      ]
+    },
+    {
+      "key": "earlier-moves",
+      "title": "Moves and errors on the November 10 set",
+      "source": "https://github.com/vorahardik7/chess-bench/tree/a037d1e2958d3a3a2afdee12abf849bc806d5780/src/bench/results-v2",
+      "locator": "Run summaries for lichess-6df9cced576f, correctStrict, firstMoveCorrect, parsed, illegalMoves, truncated, requestErrors, checkmateAlternatives, sanConverted, totalTurns, totalPromptTokens, totalCompletionTokens, totalReasoningTokens.",
+      "retrieved": "2026-12-27",
+      "condition": "These six runs use the earlier 150 puzzles rated 800 to 2,000. The leaderboard excludes this set. A correct first move can precede a later error. The counts overlap.",
+      "displayDecimals": 0,
+      "columns": [
+        {
+          "name": "Solved",
+          "definition": "Puzzles with all required moves correct out of 150.",
+          "unit": "count",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "First move",
+          "definition": "Puzzles with the correct first move, including those the model missed later.",
+          "unit": "count",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Parsed",
+          "definition": "Puzzles where the parser could read a move. Illegal moves can still count here.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Illegal move",
+          "definition": "Puzzles where the model played an illegal move.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Truncated",
+          "definition": "Puzzles where the reply reached the token limit.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Request errors",
+          "definition": "Puzzles where a request failed after retries.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Other mates",
+          "definition": "Puzzles solved by a checkmate that differs from the stored move.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "SAN",
+          "definition": "Puzzles where the parser converted a move from standard algebraic notation.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Turns",
+          "definition": "Model turns across the 150 puzzles.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Input",
+          "definition": "Input tokens across the run.",
+          "unit": "tokens",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Output",
+          "definition": "Output tokens across the run.",
+          "unit": "tokens",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Reasoning",
+          "definition": "Reasoning tokens as recorded by the provider.",
+          "unit": "tokens",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.1 Sol",
+          "model": "gpt-6-1-sol",
+          "setting": "low effort, 32,768 tokens per turn, 2026-11-10",
+          "values": [
+            114,
+            122,
+            150,
+            6,
+            0,
+            0,
+            0,
+            0,
+            244,
+            116872,
+            49182,
+            46776
+          ]
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "model": "gpt-6-1-sol",
+          "setting": "medium effort, 32,768 tokens per turn, 2026-11-10",
+          "values": [
+            118,
+            130,
+            150,
+            5,
+            0,
+            0,
+            3,
+            0,
+            251,
+            121016,
+            72966,
+            70466
+          ]
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "model": "gpt-6-1-sol",
+          "setting": "high effort, 32,768 tokens per turn, 2026-11-10",
+          "values": [
+            136,
+            144,
+            150,
+            1,
+            0,
+            0,
+            3,
+            0,
+            264,
+            128873,
+            148920,
+            146284
+          ]
+        },
+        {
+          "label": "GPT-6.1 Terra",
+          "model": "gpt-6-1-terra",
+          "setting": "low effort, 32,768 tokens per turn, 2026-11-10",
+          "values": [
+            102,
+            117,
+            150,
+            6,
+            0,
+            0,
+            0,
+            0,
+            240,
+            114492,
+            75542,
+            73199
+          ]
+        },
+        {
+          "label": "GPT-6.1 Terra",
+          "model": "gpt-6-1-terra",
+          "setting": "medium effort, 32,768 tokens per turn, 2026-11-10",
+          "values": [
+            125,
+            136,
+            150,
+            4,
+            0,
+            0,
+            3,
+            0,
+            256,
+            124060,
+            179447,
+            176890
+          ]
+        },
+        {
+          "label": "GPT-6.1 Terra",
+          "model": "gpt-6-1-terra",
+          "setting": "high effort, 32,768 tokens per turn, 2026-11-10",
+          "values": [
+            131,
+            137,
+            150,
+            0,
+            0,
+            0,
+            2,
+            0,
+            256,
+            124059,
+            317568,
+            315011
+          ]
+        }
+      ]
+    },
+    {
+      "key": "earlier-billing",
+      "title": "Billed costs and timings on the November 10 set",
+      "source": "https://github.com/vorahardik7/chess-bench/tree/a037d1e2958d3a3a2afdee12abf849bc806d5780/src/bench/results-v2",
+      "locator": "Run summaries for lichess-6df9cced576f, totalCost, averageLatencyMs.",
+      "retrieved": "2026-12-27",
+      "condition": "These six runs use the earlier 150 puzzles rated 800 to 2,000. The leaderboard excludes this set. The board uses list prices when available and averages only positive timings. The run files record billed amounts and count all timings. A zero charge applies to this run alone.",
+      "displayDecimals": 6,
+      "columns": [
+        {
+          "name": "Billed",
+          "definition": "Total billed cost in US dollars for 150 puzzles.",
+          "unit": "usd",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Mean time",
+          "definition": "Average latency in milliseconds over all 150 puzzles, including zero timings.",
+          "unit": "ms",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.1 Sol",
+          "model": "gpt-6-1-sol",
+          "setting": "low effort, 32,768 tokens per turn, 2026-11-10",
+          "values": [
+            0.36278200000000016,
+            19117.28
+          ]
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "model": "gpt-6-1-sol",
+          "setting": "medium effort, 32,768 tokens per turn, 2026-11-10",
+          "values": [
+            0.4858460000000003,
+            20413.97333333333
+          ]
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "model": "gpt-6-1-sol",
+          "setting": "high effort, 32,768 tokens per turn, 2026-11-10",
+          "values": [
+            0.8734730000000002,
+            36376.653333333335
+          ]
+        },
+        {
+          "label": "GPT-6.1 Terra",
+          "model": "gpt-6-1-terra",
+          "setting": "low effort, 32,768 tokens per turn, 2026-11-10",
+          "values": [
+            0.24610100000000004,
+            8564.96
+          ]
+        },
+        {
+          "label": "GPT-6.1 Terra",
+          "model": "gpt-6-1-terra",
+          "setting": "medium effort, 32,768 tokens per turn, 2026-11-10",
+          "values": [
+            0.5106474999999998,
+            15383.666666666666
+          ]
+        },
+        {
+          "label": "GPT-6.1 Terra",
+          "model": "gpt-6-1-terra",
+          "setting": "high effort, 32,768 tokens per turn, 2026-11-10",
+          "values": [
+            0.8559495000000001,
+            24639.873333333333
+          ]
+        }
+      ]
+    }
+  ],
   "omneky-taste-bench-image": [
     {
       "key": "groups",
