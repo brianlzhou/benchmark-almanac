@@ -2631,66 +2631,6 @@
     "added": "2026-12-26"
   },
   {
-    "id": "mas-world",
-    "name": "MAS-World",
-    "category": "games-long-horizon",
-    "subcategory": "games-multi-agent",
-    "level": "everyday",
-    "scoring": "verified",
-    "format": "agent-task",
-    "description": "Language agents coordinate to build Minecraft structures from blueprints. The benchmark checks individual blocks and the completed structure from five views.",
-    "org": "YsTuT",
-    "released": "2026-12-23",
-    "links": {
-      "site": "https://masbench-project.netlify.app/",
-      "leaderboard": "https://masbench-project.netlify.app/#leaderboard",
-      "dataset": "https://huggingface.co/datasets/YsTuT/MAS-World"
-    },
-    "access": "public",
-    "note": "The leaderboard separates multi-agent teams (MAS) from single agents (SAS). It gives no time limit. The test set has 71 blueprints. The dataset card separates a two-hour experiment from a comparison with equal numbers of rounds.",
-    "metric": "Block hit rate",
-    "unit": "%",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://masbench-project.netlify.app/",
-      "https://huggingface.co/datasets/YsTuT/MAS-World/raw/b73847bac644c671f67521f1602c1e830e03bbf7/README.md"
-    ],
-    "added": "2026-12-26"
-  },
-  {
-    "id": "peereval",
-    "name": "PeerEval",
-    "category": "instruction-following-chat",
-    "subcategory": "chat-quality",
-    "level": "university",
-    "scoring": "model-judged",
-    "format": "open-ended",
-    "description": "Seven models answer 137 English questions. Each model judges anonymous answer pairs in both orders. The authors retain 40,156 judgments.",
-    "org": "University of Texas at Dallas",
-    "released": "2026-12-23",
-    "links": {
-      "paper": "https://arxiv.org/abs/2612.39779",
-      "site": "https://peereval-ai.github.io/",
-      "leaderboard": "https://peereval-ai.github.io/",
-      "repo": "https://github.com/peereval-ai/peer_rank_tool"
-    },
-    "access": "public",
-    "note": "Peer Rank gives greater weight to judges whose answers other models prefer. Claude Opus 5.5 and GLM-5.3 both have a best plausible rank of 1. The toolkit appeared in October, before the December paper.",
-    "metric": "PRD Peer Rank",
-    "unit": "score",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://arxiv.org/html/2612.39779v1",
-      "https://peereval-ai.github.io/",
-      "https://arxiv.org/html/2612.39779v1#S4.T1",
-      "https://github.com/peereval-ai/peer_rank_tool",
-      "https://pypi.org/project/peereval/0.1.0/"
-    ],
-    "added": "2026-12-26"
-  },
-  {
     "id": "aacr-bench",
     "name": "AACR-Bench",
     "aliases": [
@@ -37075,6 +37015,32 @@
     "note": "The Almanac records 31 published overall scores, from 1.97% to 24.76%. The median is 8.62%."
   },
   {
+    "id": "benbiaseval",
+    "name": "BenBiasEval",
+    "category": "safety-alignment",
+    "subcategory": "safety-bias",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "BenBiasEval tests social bias with 9,000 Bengali questions and 3,000 English-to-Bengali translation prompts. The translations test how models assign honorifics.",
+    "org": "Islamic University of Technology",
+    "released": "2026-12-24",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.40974"
+    },
+    "access": "unknown",
+    "note": "The Bengali Bias Score covers three question types. Task 4 measures honorific use separately. The authors plan to release the data on acceptance.",
+    "metric": "Bengali Bias Score",
+    "unit": "score",
+    "better": "lower",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.40974v1",
+      "https://arxiv.org/html/2612.40974v1#Sx1.p1"
+    ],
+    "added": "2026-12-26"
+  },
+  {
     "id": "bench-on-the-clocktower",
     "name": "Bench on the Clocktower",
     "aliases": [
@@ -57923,62 +57889,6 @@
     "evidence": [
       "https://www-cdn.anthropic.com/9ff93dfa8f445c932415d335c88852ef47f1201e.pdf"
     ]
-  },
-  {
-    "id": "benbiaseval",
-    "name": "BenBiasEval",
-    "category": "safety-alignment",
-    "subcategory": "safety-bias",
-    "level": "everyday",
-    "scoring": "verified",
-    "format": "multiple-choice",
-    "description": "BenBiasEval tests social bias with 9,000 Bengali questions and 3,000 English-to-Bengali translation prompts. The translations test how models assign honorifics.",
-    "org": "Islamic University of Technology",
-    "released": "2026-12-24",
-    "links": {
-      "paper": "https://arxiv.org/abs/2612.40974"
-    },
-    "access": "unknown",
-    "note": "The Bengali Bias Score covers three question types. Task 4 measures honorific use separately. The authors plan to release the data on acceptance.",
-    "metric": "Bengali Bias Score",
-    "unit": "score",
-    "better": "lower",
-    "confidence": "verified",
-    "evidence": [
-      "https://arxiv.org/html/2612.40974v1",
-      "https://arxiv.org/html/2612.40974v1#Sx1.p1"
-    ],
-    "added": "2026-12-26"
-  },
-  {
-    "id": "cs-if",
-    "name": "CS-IF",
-    "category": "multilingual",
-    "subcategory": "multilingual-chat",
-    "level": "everyday",
-    "scoring": "verified",
-    "format": "open-ended",
-    "description": "CS-IF pairs 5,977 mixed-language conversations with English versions. Code checks whether replies satisfy the same constraints across ten language pairs.",
-    "org": "University of California, Los Angeles and Arena",
-    "released": "2026-12-24",
-    "links": {
-      "paper": "https://arxiv.org/abs/2612.41238",
-      "repo": "https://github.com/RamnathKumar181/CS-IF",
-      "dataset": "https://huggingface.co/datasets/RamnathKumar181/CS-IF"
-    },
-    "access": "public",
-    "note": "These scores come from the first paper version. The authors later corrected the data and excluded 83 pairs, leaving 5,894 for the revised evaluation.",
-    "metric": "Constraint satisfaction rate on mixed-language prompts",
-    "unit": "%",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://arxiv.org/html/2612.41238v1",
-      "https://github.com/RamnathKumar181/CS-IF#dataset",
-      "https://github.com/RamnathKumar181/CS-IF/blob/17c3625dc027c769bddb2610763f16fe694cb1a1/dataset/CHANGES.md",
-      "https://github.com/RamnathKumar181/CS-IF/blob/17c3625dc027c769bddb2610763f16fe694cb1a1/csif_core.py#L49-L106"
-    ],
-    "added": "2026-12-26"
   },
   {
     "id": "csae-safety-eval-google",
@@ -82436,6 +82346,36 @@
       "https://arxiv.org/abs/2609.09798"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "cs-if",
+    "name": "CS-IF",
+    "category": "multilingual",
+    "subcategory": "multilingual-chat",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "CS-IF pairs 5,977 mixed-language conversations with English versions. Code checks whether replies satisfy the same constraints across ten language pairs.",
+    "org": "University of California, Los Angeles and Arena",
+    "released": "2026-12-24",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.41238",
+      "repo": "https://github.com/RamnathKumar181/CS-IF",
+      "dataset": "https://huggingface.co/datasets/RamnathKumar181/CS-IF"
+    },
+    "access": "public",
+    "note": "These scores come from the first paper version. The authors later corrected the data and excluded 83 pairs, leaving 5,894 for the revised evaluation.",
+    "metric": "Constraint satisfaction rate on mixed-language prompts",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.41238v1",
+      "https://github.com/RamnathKumar181/CS-IF#dataset",
+      "https://github.com/RamnathKumar181/CS-IF/blob/17c3625dc027c769bddb2610763f16fe694cb1a1/dataset/CHANGES.md",
+      "https://github.com/RamnathKumar181/CS-IF/blob/17c3625dc027c769bddb2610763f16fe694cb1a1/csif_core.py#L49-L106"
+    ],
+    "added": "2026-12-26"
   },
   {
     "id": "csat-math-2025",
@@ -121716,6 +121656,38 @@
       "https://www.kaggle.com/api/v1/benchmarks/saharshtibrewala/exact-words/leaderboard"
     ],
     "added": "2026-11-19"
+  },
+  {
+    "id": "ru-home-assistant-exam",
+    "name": "Exam for a small home assistant, in Russian",
+    "aliases": [
+      "ru-home-assistant-exam"
+    ],
+    "category": "multilingual",
+    "subcategory": "multilingual-chat",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "Small language models answer 115 questions in Russian using notes, search results and dialogue. The authors check 99 answers automatically and review 16 separately.",
+    "org": "MrCoquin",
+    "released": "2026-12-25",
+    "links": {
+      "dataset": "https://huggingface.co/datasets/MrCoquin/ru-home-assistant-exam",
+      "repo": "https://github.com/Mr-Coquin/home-ai-server/tree/main/exam"
+    },
+    "access": "public",
+    "note": "The 99 automatic checks include 27 tests of unsupported claims. Claude wrote the questions and some of the training data for the custom models. The authors excluded exam questions from training. They replaced website addresses after the runs and omitted three Open WebUI questions.",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/datasets/MrCoquin/ru-home-assistant-exam",
+      "https://huggingface.co/datasets/MrCoquin/ru-home-assistant-exam/raw/34e810f583edc34596ee63ad0792c4b9890e3edc/README.md",
+      "https://github.com/Mr-Coquin/home-ai-server/blob/main/exam/README.md",
+      "https://github.com/Mr-Coquin/home-ai-server"
+    ],
+    "added": "2026-12-26",
+    "unit": "%",
+    "metric": "Accuracy on 99 automatic checks",
+    "better": "higher"
   },
   {
     "id": "exam-et",
@@ -212028,6 +212000,34 @@
     "harnessScope": "agent-harness"
   },
   {
+    "id": "mas-world",
+    "name": "MAS-World",
+    "category": "games-long-horizon",
+    "subcategory": "games-multi-agent",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Language agents coordinate to build Minecraft structures from blueprints. The benchmark checks individual blocks and the completed structure from five views.",
+    "org": "YsTuT",
+    "released": "2026-12-23",
+    "links": {
+      "site": "https://masbench-project.netlify.app/",
+      "leaderboard": "https://masbench-project.netlify.app/#leaderboard",
+      "dataset": "https://huggingface.co/datasets/YsTuT/MAS-World"
+    },
+    "access": "public",
+    "note": "The leaderboard separates multi-agent teams (MAS) from single agents (SAS). It gives no time limit. The test set has 71 blueprints. The dataset card separates a two-hour experiment from a comparison with equal numbers of rounds.",
+    "metric": "Block hit rate",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://masbench-project.netlify.app/",
+      "https://huggingface.co/datasets/YsTuT/MAS-World/raw/b73847bac644c671f67521f1602c1e830e03bbf7/README.md"
+    ],
+    "added": "2026-12-26"
+  },
+  {
     "id": "masakhane-machine-translation-benchmarks",
     "name": "Masakhane machine translation benchmarks",
     "aliases": [
@@ -277229,6 +277229,38 @@
     "added": "2026-11-20"
   },
   {
+    "id": "peereval",
+    "name": "PeerEval",
+    "category": "instruction-following-chat",
+    "subcategory": "chat-quality",
+    "level": "university",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Seven models answer 137 English questions. Each model judges anonymous answer pairs in both orders. The authors retain 40,156 judgments.",
+    "org": "University of Texas at Dallas",
+    "released": "2026-12-23",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.39779",
+      "site": "https://peereval-ai.github.io/",
+      "leaderboard": "https://peereval-ai.github.io/",
+      "repo": "https://github.com/peereval-ai/peer_rank_tool"
+    },
+    "access": "public",
+    "note": "Peer Rank gives greater weight to judges whose answers other models prefer. Claude Opus 5.5 and GLM-5.3 both have a best plausible rank of 1. The toolkit appeared in October, before the December paper.",
+    "metric": "PRD Peer Rank",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.39779v1",
+      "https://peereval-ai.github.io/",
+      "https://arxiv.org/html/2612.39779v1#S4.T1",
+      "https://github.com/peereval-ai/peer_rank_tool",
+      "https://pypi.org/project/peereval/0.1.0/"
+    ],
+    "added": "2026-12-26"
+  },
+  {
     "id": "peerqa",
     "name": "PeerQA",
     "category": "science-reasoning",
@@ -307681,38 +307713,6 @@
     "added": "2026-12-26"
   },
   {
-    "id": "seasoned-place",
-    "name": "Seasoned Place",
-    "category": "robotics-embodied",
-    "subcategory": "robotics-reasoning",
-    "level": "expert",
-    "scoring": "verified",
-    "format": "prediction",
-    "description": "Robots revisit an office and a conference room. The benchmark tracks 362 objects across 180 sessions and asks which objects moved and why.",
-    "org": "Seoul National University and Korea Advanced Institute of Science and Technology",
-    "released": "2026-12-24",
-    "links": {
-      "paper": "https://arxiv.org/abs/2612.41439",
-      "site": "https://seasoned-place.github.io/",
-      "repo": "https://github.com/JeonghwaHeo/seasoned-place",
-      "dataset": "https://huggingface.co/datasets/Y-Jang/seasoned-place"
-    },
-    "access": "public",
-    "note": "The authors report five tasks separately. The history tasks test familiar routines and a second setting where event times change.",
-    "confidence": "verified",
-    "evidence": [
-      "https://arxiv.org/html/2612.41439v1",
-      "https://seasoned-place.github.io/",
-      "https://github.com/JeonghwaHeo/seasoned-place",
-      "https://huggingface.co/datasets/Y-Jang/seasoned-place",
-      "https://github.com/tentothepowerof3/preseasoned_slam",
-      "https://raw.githubusercontent.com/seasoned-place/seasoned-place.github.io/fb8eb4445fc607b3a99376e8df9e7d1429549720/app.js",
-      "https://raw.githubusercontent.com/seasoned-place/seasoned-place.github.io/fb8eb4445fc607b3a99376e8df9e7d1429549720/comparisons.js",
-      "https://arxiv.org/html/2612.41439v1#A5.SS2.p7.1"
-    ],
-    "added": "2026-12-26"
-  },
-  {
     "id": "retrace",
     "name": "ReTrace",
     "aliases": [
@@ -312659,76 +312659,6 @@
     "added": "2026-11-01"
   },
   {
-    "id": "wedex",
-    "name": "WEDex",
-    "category": "robotics-embodied",
-    "subcategory": "robotics-real",
-    "level": "everyday",
-    "scoring": "expert-graded",
-    "format": "agent-task",
-    "description": "Seven models control a physical robot with two five-fingered hands. Human reviewers grade the outcome and individual steps of 33 tasks.",
-    "org": "WorldEngine AI",
-    "released": "2026-12-15",
-    "links": {
-      "paper": "https://arxiv.org/abs/2612.40532",
-      "site": "https://worldengine.ai/wedex/",
-      "repo": "https://github.com/worldEngineDev/WEDex-Harness",
-      "leaderboard": "https://worldengine.ai/wedex/#overall"
-    },
-    "access": "public",
-    "note": "Each model gets 40 minutes per attempt and ten attempts per task. The researchers also vary the tools and reasoning effort on 19 tasks. The behavior analysis excludes the task with a missing red ball.",
-    "metric": "Task success rate",
-    "unit": "%",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://arxiv.org/html/2612.40532v1",
-      "https://worldengine.ai/wedex/",
-      "https://github.com/worldEngineDev/WEDex-Harness",
-      "https://worldengine.ai/wedex/analysis/",
-      "https://worldengine.ai/blog",
-      "https://x.com/yuewang314/status/2132960184649793930",
-      "https://teapawt.net/yuewang314/status/2132960184649793930"
-    ],
-    "added": "2026-12-26"
-  },
-  {
-    "id": "spatial-coding-first-exam",
-    "name": "Spatial Coding First Exam",
-    "category": "multimodal-vision",
-    "subcategory": "vision-spatial",
-    "level": "expert",
-    "scoring": "verified",
-    "format": "code",
-    "description": "Models turn one uncalibrated image into a 3D scene program. The authors evaluate geometry, semantic labels and appearance across six datasets.",
-    "org": "Wanshui Gan et al.",
-    "released": "2026-12-23",
-    "links": {
-      "paper": "https://arxiv.org/abs/2612.39846",
-      "site": "https://ganwanshui.github.io/Spatial-Coding-First-Exam/",
-      "leaderboard": "https://ganwanshui.github.io/Spatial-Coding-First-Exam/#leaderboard",
-      "repo": "https://github.com/GANWANSHUI/Spatial-Coding-First-Exam",
-      "dataset": "https://drive.google.com/drive/folders/1MGjYLJ2O5zMn9bbh4WlFNugTtOCVM_9s?usp=sharing"
-    },
-    "access": "public+restricted-inputs",
-    "note": "The final leaderboard covers 12 model settings on 120 scenes. The authors weight the six datasets equally. The depth comparisons distinguish calibrated inputs. Some scenes require permission from the dataset owners.",
-    "metric": "Overall reconstruction score",
-    "unit": "score",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://arxiv.org/html/2612.39846v1",
-      "https://ganwanshui.github.io/Spatial-Coding-First-Exam/",
-      "https://ganwanshui.github.io/Spatial-Coding-First-Exam/data/benchmark.js",
-      "https://ganwanshui.github.io/Spatial-Coding-First-Exam/tables.js",
-      "https://ganwanshui.github.io/Spatial-Coding-First-Exam/data/depthData.js",
-      "https://github.com/GANWANSHUI/Spatial-Coding-First-Exam/blob/main/docs/Datasets.md#dataset-access",
-      "https://github.com/GANWANSHUI/Spatial-Coding-First-Exam/blob/main/docs/Reproduction.md",
-      "https://arxiv.org/html/2612.39846v1#A1.T1"
-    ],
-    "added": "2026-12-26"
-  },
-  {
     "id": "robot-daily-exam",
     "name": "Robot Daily Exam",
     "category": "robotics-embodied",
@@ -316251,38 +316181,6 @@
       "https://arxiv.org/abs/2401.12915",
       "https://arxiv.org/abs/2404.14219v4"
     ]
-  },
-  {
-    "id": "ru-home-assistant-exam",
-    "name": "Exam for a small home assistant, in Russian",
-    "aliases": [
-      "ru-home-assistant-exam"
-    ],
-    "category": "multilingual",
-    "subcategory": "multilingual-chat",
-    "level": "everyday",
-    "scoring": "verified",
-    "format": "open-ended",
-    "description": "Small language models answer 115 questions in Russian using notes, search results and dialogue. The authors check 99 answers automatically and review 16 separately.",
-    "org": "MrCoquin",
-    "released": "2026-12-25",
-    "links": {
-      "dataset": "https://huggingface.co/datasets/MrCoquin/ru-home-assistant-exam",
-      "repo": "https://github.com/Mr-Coquin/home-ai-server/tree/main/exam"
-    },
-    "access": "public",
-    "note": "The 99 automatic checks include 27 tests of unsupported claims. Claude wrote the questions and some of the training data for the custom models. The authors excluded exam questions from training. They replaced website addresses after the runs and omitted three Open WebUI questions.",
-    "confidence": "verified",
-    "evidence": [
-      "https://huggingface.co/datasets/MrCoquin/ru-home-assistant-exam",
-      "https://huggingface.co/datasets/MrCoquin/ru-home-assistant-exam/raw/34e810f583edc34596ee63ad0792c4b9890e3edc/README.md",
-      "https://github.com/Mr-Coquin/home-ai-server/blob/main/exam/README.md",
-      "https://github.com/Mr-Coquin/home-ai-server"
-    ],
-    "added": "2026-12-26",
-    "unit": "%",
-    "metric": "Accuracy on 99 automatic checks",
-    "better": "higher"
   },
   {
     "id": "rua-arena",
@@ -326675,6 +326573,38 @@
       "https://aclanthology.org/2026.emnlp-main.2128/"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "seasoned-place",
+    "name": "Seasoned Place",
+    "category": "robotics-embodied",
+    "subcategory": "robotics-reasoning",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Robots revisit an office and a conference room. The benchmark tracks 362 objects across 180 sessions and asks which objects moved and why.",
+    "org": "Seoul National University and Korea Advanced Institute of Science and Technology",
+    "released": "2026-12-24",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.41439",
+      "site": "https://seasoned-place.github.io/",
+      "repo": "https://github.com/JeonghwaHeo/seasoned-place",
+      "dataset": "https://huggingface.co/datasets/Y-Jang/seasoned-place"
+    },
+    "access": "public",
+    "note": "The authors report five tasks separately. The history tasks test familiar routines and a second setting where event times change.",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.41439v1",
+      "https://seasoned-place.github.io/",
+      "https://github.com/JeonghwaHeo/seasoned-place",
+      "https://huggingface.co/datasets/Y-Jang/seasoned-place",
+      "https://github.com/tentothepowerof3/preseasoned_slam",
+      "https://raw.githubusercontent.com/seasoned-place/seasoned-place.github.io/fb8eb4445fc607b3a99376e8df9e7d1429549720/app.js",
+      "https://raw.githubusercontent.com/seasoned-place/seasoned-place.github.io/fb8eb4445fc607b3a99376e8df9e7d1429549720/comparisons.js",
+      "https://arxiv.org/html/2612.41439v1#A5.SS2.p7.1"
+    ],
+    "added": "2026-12-26"
   },
   {
     "id": "sebench-egoism",
@@ -340024,6 +339954,42 @@
       "https://openreview.net/forum?id=8LAc5kzjhz"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "spatial-coding-first-exam",
+    "name": "Spatial Coding First Exam",
+    "category": "multimodal-vision",
+    "subcategory": "vision-spatial",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "code",
+    "description": "Models turn one uncalibrated image into a 3D scene program. The authors evaluate geometry, semantic labels and appearance across six datasets.",
+    "org": "Wanshui Gan et al.",
+    "released": "2026-12-23",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.39846",
+      "site": "https://ganwanshui.github.io/Spatial-Coding-First-Exam/",
+      "leaderboard": "https://ganwanshui.github.io/Spatial-Coding-First-Exam/#leaderboard",
+      "repo": "https://github.com/GANWANSHUI/Spatial-Coding-First-Exam",
+      "dataset": "https://drive.google.com/drive/folders/1MGjYLJ2O5zMn9bbh4WlFNugTtOCVM_9s?usp=sharing"
+    },
+    "access": "public+restricted-inputs",
+    "note": "The final leaderboard covers 12 model settings on 120 scenes. The authors weight the six datasets equally. The depth comparisons distinguish calibrated inputs. Some scenes require permission from the dataset owners.",
+    "metric": "Overall reconstruction score",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.39846v1",
+      "https://ganwanshui.github.io/Spatial-Coding-First-Exam/",
+      "https://ganwanshui.github.io/Spatial-Coding-First-Exam/data/benchmark.js",
+      "https://ganwanshui.github.io/Spatial-Coding-First-Exam/tables.js",
+      "https://ganwanshui.github.io/Spatial-Coding-First-Exam/data/depthData.js",
+      "https://github.com/GANWANSHUI/Spatial-Coding-First-Exam/blob/main/docs/Datasets.md#dataset-access",
+      "https://github.com/GANWANSHUI/Spatial-Coding-First-Exam/blob/main/docs/Reproduction.md",
+      "https://arxiv.org/html/2612.39846v1#A1.T1"
+    ],
+    "added": "2026-12-26"
   },
   {
     "id": "spatial-commonsense-benchmark",
@@ -404652,6 +404618,40 @@
       "https://hunyuan.tencent.com/research/hy4-flash"
     ],
     "added": "2026-11-20"
+  },
+  {
+    "id": "wedex",
+    "name": "WEDex",
+    "category": "robotics-embodied",
+    "subcategory": "robotics-real",
+    "level": "everyday",
+    "scoring": "expert-graded",
+    "format": "agent-task",
+    "description": "Seven models control a physical robot with two five-fingered hands. Human reviewers grade the outcome and individual steps of 33 tasks.",
+    "org": "WorldEngine AI",
+    "released": "2026-12-15",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.40532",
+      "site": "https://worldengine.ai/wedex/",
+      "repo": "https://github.com/worldEngineDev/WEDex-Harness",
+      "leaderboard": "https://worldengine.ai/wedex/#overall"
+    },
+    "access": "public",
+    "note": "Each model gets 40 minutes per attempt and ten attempts per task. The researchers also vary the tools and reasoning effort on 19 tasks. The behavior analysis excludes the task with a missing red ball.",
+    "metric": "Task success rate",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.40532v1",
+      "https://worldengine.ai/wedex/",
+      "https://github.com/worldEngineDev/WEDex-Harness",
+      "https://worldengine.ai/wedex/analysis/",
+      "https://worldengine.ai/blog",
+      "https://x.com/yuewang314/status/2132960184649793930",
+      "https://teapawt.net/yuewang314/status/2132960184649793930"
+    ],
+    "added": "2026-12-26"
   },
   {
     "id": "weedit-bench",
