@@ -444,6 +444,7 @@ correctedBoards.add('persian-ifeval');
 correctedBoards.add('robocasa365');
 correctedBoards.add('spreadsheetbench-2-verified');
 correctedBoards.add('gtfs-semantics');
+correctedBoards.add('swe-arena');
 
 function restoredLabelMoves(prev: Snapshot, cur: Snapshot, moved: Map<string, string>, candidates: Set<string>) {
   for (const [board, url, feed, model, label, setting, harness, score, release, run, count, info] of restoredLabels) {
@@ -965,7 +966,32 @@ function reviewedChanges(prev: Snapshot, cur: Snapshot, moved: Map<string, strin
         { precision: 91.1, recall: 61.7, pareto: 0 }, { open: true, run: '2026-11-29' }])) moved.set(key, old);
 }
 
+// The old page linked a different project, but the feed was always model_arena.json.
+// Its published labels already said “o3 Mini High” and “Nemotron Nano 9B V2” (NVIDIA).
+// Only the reviewed measurements on this precise page transition are corrections.
+function sweArenaMoves(prev: Snapshot, cur: Snapshot, moved: Map<string, string>, candidates: Set<string>) {
+  const id = 'swe-arena';
+  const root = 'https://huggingface.co/datasets/SWE-Arena/leaderboard_data/';
+  const feed = root + 'resolve/main/model_arena.json';
+  if (prev.boards[id]?.url !== 'https://swebencharena.com/' || cur.boards[id]?.url !== root + 'blob/main/model_arena.json' ||
+      prev.boards[id].feed !== feed || cur.boards[id].feed !== feed) return;
+  for (const [entry, model, setting, day, score, winRate, cei, pageRank, rank] of [
+    ['o3-mini', 'o3-mini', 'high', '2025-01-31', 1002, 100, 1, 0.06, 1],
+    ['~Nemotron Nano 9B V2', 'nvidia-nemotron-nano-9b-v2', null, '2025-08-18', 998, 0, 0.3, 0.03, 9],
+  ] as const) {
+    const old = rowKey(id, entry, null, null);
+    const key = rowKey(id, model, setting, null);
+    if (!prev.entries.get(old) || !cur.entries.get(key) || cur.entries.has(old) || prev.entries.has(key) ||
+        candidates.has(key) || prev.released.get(model) !== day || cur.released.get(model) !== day) continue;
+    const prior = { winRate, cei, pageRank };
+    const current = { ...prior, rank, bradleyTerry: 0, eigenvector: 0, modularity: 0 };
+    if (isDeepStrictEqual(prev.annotated.get(old)?.slice(4), [score, entry.startsWith('~') ? null : day, null, null, prior]) &&
+        isDeepStrictEqual(cur.annotated.get(key)?.slice(4), [score, day, null, null, current])) moved.set(key, old);
+  }
+}
+
 function correctionMoves(prev: Snapshot, cur: Snapshot, moved: Map<string, string>, candidates: Set<string>) {
+  sweArenaMoves(prev, cur, moved, candidates);
   // Orbia v1.1 renamed and re-scored this Camera entry. Both editions link
   // the same project. Keep its original first day, not the re-evaluation day.
   const orbia = 'https://orbia-bench.github.io';
