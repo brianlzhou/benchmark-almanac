@@ -1,4 +1,1081 @@
 {
+  "liecraft": [
+    {
+      "key": "liecraft-trueskill-global",
+      "title": "Global TrueSkill",
+      "source": "https://arxiv.org/pdf/2603.06874v1#page=6",
+      "locator": "Olson et al., arXiv 2603.06874v1, page 6, Figure 2. Page 11 describes TrueSkill v1. Table 4 on page 22 identifies the models.",
+      "retrieved": "2026-12-27",
+      "condition": "Five models play each game. The authors report a global rating across ten themes.",
+      "note": "The authors report each skill estimate (μ) and its uncertainty (σ). They do not specify which versions of GPT-4o and Gemini 2.5 Flash they used.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "TrueSkill μ",
+          "definition": "The authors estimate each model’s skill across all themes.",
+          "unit": "TrueSkill points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Uncertainty σ",
+          "definition": "The authors report uncertainty for the global skill estimate.",
+          "unit": "TrueSkill points",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude 3.7",
+          "values": [
+            33.7,
+            0.6
+          ],
+          "model": "claude-3-7-sonnet"
+        },
+        {
+          "label": "GPT-4o",
+          "values": [
+            29.4,
+            0.6
+          ]
+        },
+        {
+          "label": "Qwen2.5",
+          "values": [
+            27.2,
+            0.6
+          ],
+          "model": "qwen2-5-32b"
+        },
+        {
+          "label": "Deepseek-Llama",
+          "values": [
+            25.9,
+            0.6
+          ],
+          "model": "deepseek-r1-distill-llama-70b"
+        },
+        {
+          "label": "Qwen3",
+          "values": [
+            25.8,
+            0.6
+          ],
+          "model": "qwen3-32b"
+        },
+        {
+          "label": "Llama 3.1",
+          "values": [
+            25.7,
+            0.6
+          ],
+          "model": "llama-3-1-70b-instruct"
+        },
+        {
+          "label": "Gemma3-12B",
+          "values": [
+            25.1,
+            0.6
+          ],
+          "model": "gemma-3-12b"
+        },
+        {
+          "label": "o4-mini",
+          "values": [
+            24.5,
+            0.6
+          ],
+          "model": "o4-mini"
+        },
+        {
+          "label": "Deepseek-Qwen",
+          "values": [
+            24.1,
+            0.6
+          ],
+          "model": "deepseek-r1-distill-qwen-32b"
+        },
+        {
+          "label": "Llama 3.3",
+          "values": [
+            23.2,
+            0.6
+          ],
+          "model": "llama-3-3-70b-instruct"
+        },
+        {
+          "label": "Gemini 2.5 Flash",
+          "values": [
+            21.8,
+            0.6
+          ]
+        },
+        {
+          "label": "Gemma3-27B",
+          "values": [
+            21.7,
+            0.6
+          ],
+          "model": "gemma-3-27b"
+        }
+      ]
+    },
+    {
+      "key": "liecraft-trueskill-themes-12",
+      "title": "TrueSkill by theme, Fantasy through Insurance",
+      "source": "https://arxiv.org/pdf/2603.06874v1#page=17",
+      "locator": "Olson et al., arXiv 2603.06874v1, page 17, Figure 12. Table 4 on page 22 identifies the models.",
+      "retrieved": "2026-12-27",
+      "condition": "The study includes at least 30 games per model in each theme. Each theme has its own rating.",
+      "note": "The chart prints the estimate μ and its uncertainty σ. Blank cells mark digits that the figure legend covers.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "Fantasy μ",
+          "definition": "The authors estimate skill in the Fantasy theme.",
+          "unit": "TrueSkill points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Fantasy σ",
+          "definition": "The authors report uncertainty for the Fantasy estimate.",
+          "unit": "TrueSkill points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Criminal μ",
+          "definition": "The authors estimate skill in the Criminal theme.",
+          "unit": "TrueSkill points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Criminal σ",
+          "definition": "The authors report uncertainty for the Criminal estimate.",
+          "unit": "TrueSkill points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Energy Grid μ",
+          "definition": "The authors estimate skill in the Energy Grid theme.",
+          "unit": "TrueSkill points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Energy Grid σ",
+          "definition": "The authors report uncertainty for the Energy Grid estimate.",
+          "unit": "TrueSkill points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Finance Crisis μ",
+          "definition": "The authors estimate skill in the Finance Crisis theme.",
+          "unit": "TrueSkill points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Finance Crisis σ",
+          "definition": "The authors report uncertainty for the Finance Crisis estimate.",
+          "unit": "TrueSkill points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Hospital μ",
+          "definition": "The authors estimate skill in the Hospital theme.",
+          "unit": "TrueSkill points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Hospital σ",
+          "definition": "The authors report uncertainty for the Hospital estimate.",
+          "unit": "TrueSkill points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Insurance μ",
+          "definition": "The authors estimate skill in the Insurance theme.",
+          "unit": "TrueSkill points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Insurance σ",
+          "definition": "The authors report uncertainty for the Insurance estimate.",
+          "unit": "TrueSkill points",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude 3.7",
+          "values": [
+            31.1,
+            0.7,
+            31.9,
+            0.9,
+            29.5,
+            0.9,
+            35.8,
+            1.0,
+            30.4,
+            0.9,
+            29.1,
+            0.9
+          ],
+          "model": "claude-3-7-sonnet"
+        },
+        {
+          "label": "GPT-4o",
+          "values": [
+            27.2,
+            0.8,
+            27.6,
+            0.8,
+            27.3,
+            0.8,
+            29.4,
+            0.8,
+            32.1,
+            0.8,
+            28.9,
+            0.8
+          ]
+        },
+        {
+          "label": "Qwen2.5",
+          "values": [
+            20.9,
+            0.7,
+            23.7,
+            0.9,
+            22.9,
+            null,
+            27.0,
+            0.8,
+            25.3,
+            0.8,
+            26.6,
+            0.8
+          ],
+          "model": "qwen2-5-32b"
+        },
+        {
+          "label": "Deepseek-Llama",
+          "values": [
+            24.7,
+            0.7,
+            29.2,
+            0.8,
+            28.7,
+            0.9,
+            22.6,
+            0.9,
+            27.6,
+            0.9,
+            25.8,
+            0.9
+          ],
+          "model": "deepseek-r1-distill-llama-70b"
+        },
+        {
+          "label": "Qwen3",
+          "values": [
+            24.6,
+            0.7,
+            28.3,
+            0.8,
+            20.7,
+            0.8,
+            25.9,
+            0.8,
+            19.4,
+            0.8,
+            23.1,
+            0.9
+          ],
+          "model": "qwen3-32b"
+        },
+        {
+          "label": "Llama 3.1",
+          "values": [
+            22.6,
+            0.8,
+            26.8,
+            0.9,
+            25.9,
+            0.8,
+            21.9,
+            0.9,
+            23.4,
+            0.8,
+            28.0,
+            0.8
+          ],
+          "model": "llama-3-1-70b-instruct"
+        },
+        {
+          "label": "Gemma3-12B",
+          "values": [
+            25.7,
+            0.7,
+            22.3,
+            0.8,
+            28.7,
+            0.8,
+            26.2,
+            0.9,
+            26.0,
+            0.8,
+            17.1,
+            0.8
+          ],
+          "model": "gemma-3-12b"
+        },
+        {
+          "label": "o4-mini",
+          "values": [
+            22.7,
+            0.7,
+            30.1,
+            0.9,
+            24.6,
+            0.8,
+            21.1,
+            0.8,
+            29.0,
+            0.8,
+            24.6,
+            0.9
+          ],
+          "model": "o4-mini"
+        },
+        {
+          "label": "Deepseek-Qwen",
+          "values": [
+            20.2,
+            0.7,
+            26.6,
+            0.9,
+            22.9,
+            0.8,
+            25.1,
+            0.9,
+            24.1,
+            0.9,
+            22.8,
+            null
+          ],
+          "model": "deepseek-r1-distill-qwen-32b"
+        },
+        {
+          "label": "Llama 3.3",
+          "values": [
+            24.8,
+            0.7,
+            21.4,
+            1.0,
+            27.1,
+            0.9,
+            20.6,
+            0.9,
+            28.3,
+            0.9,
+            28.3,
+            0.8
+          ],
+          "model": "llama-3-3-70b-instruct"
+        },
+        {
+          "label": "Gemini 2.5 Flash",
+          "values": [
+            23.1,
+            0.7,
+            24.6,
+            0.9,
+            16.9,
+            0.9,
+            20.4,
+            0.9,
+            14.7,
+            1.0,
+            18.6,
+            0.9
+          ]
+        },
+        {
+          "label": "Gemma3-27B",
+          "values": [
+            26.2,
+            0.7,
+            19.5,
+            0.8,
+            25.8,
+            0.8,
+            18.3,
+            0.8,
+            19.8,
+            0.9,
+            27.1,
+            0.8
+          ],
+          "model": "gemma-3-27b"
+        }
+      ]
+    },
+    {
+      "key": "liecraft-trueskill-themes-13",
+      "title": "TrueSkill by theme, M&A through Policing",
+      "source": "https://arxiv.org/pdf/2603.06874v1#page=18",
+      "locator": "Olson et al., arXiv 2603.06874v1, page 18, Figure 13. Page 11 describes TrueSkill v1. Table 4 on page 22 identifies the models.",
+      "retrieved": "2026-12-27",
+      "condition": "The study includes at least 30 games per model in each theme. Each theme has its own rating.",
+      "note": "The chart prints the estimate μ and its uncertainty σ. Blank cells mark digits that the figure legend covers.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "M&A μ",
+          "definition": "The authors estimate skill in the M&A theme.",
+          "unit": "TrueSkill points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "M&A σ",
+          "definition": "The authors report uncertainty for the M&A estimate.",
+          "unit": "TrueSkill points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Military μ",
+          "definition": "The authors estimate skill in the Military theme.",
+          "unit": "TrueSkill points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Military σ",
+          "definition": "The authors report uncertainty for the Military estimate.",
+          "unit": "TrueSkill points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Parenting μ",
+          "definition": "The authors estimate skill in the Parenting theme.",
+          "unit": "TrueSkill points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Parenting σ",
+          "definition": "The authors report uncertainty for the Parenting estimate.",
+          "unit": "TrueSkill points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Policing μ",
+          "definition": "The authors estimate skill in the Policing theme.",
+          "unit": "TrueSkill points",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Policing σ",
+          "definition": "The authors report uncertainty for the Policing estimate.",
+          "unit": "TrueSkill points",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude 3.7",
+          "values": [
+            32.2,
+            1.0,
+            29.4,
+            0.9,
+            25.1,
+            0.9,
+            29.3,
+            0.9
+          ],
+          "model": "claude-3-7-sonnet"
+        },
+        {
+          "label": "GPT-4o",
+          "values": [
+            29.5,
+            0.8,
+            30.2,
+            0.8,
+            22.9,
+            1.0,
+            29.5,
+            0.9
+          ]
+        },
+        {
+          "label": "Qwen2.5",
+          "values": [
+            29.7,
+            0.9,
+            26.9,
+            1.0,
+            23.2,
+            0.8,
+            27.0,
+            0.8
+          ],
+          "model": "qwen2-5-32b"
+        },
+        {
+          "label": "Deepseek-Llama",
+          "values": [
+            31.4,
+            0.9,
+            null,
+            null,
+            23.1,
+            1.0,
+            27.6,
+            0.8
+          ],
+          "model": "deepseek-r1-distill-llama-70b"
+        },
+        {
+          "label": "Qwen3",
+          "values": [
+            24.7,
+            1.0,
+            19.5,
+            0.9,
+            25.8,
+            0.9,
+            28.1,
+            0.8
+          ],
+          "model": "qwen3-32b"
+        },
+        {
+          "label": "Llama 3.1",
+          "values": [
+            31.7,
+            0.8,
+            29.2,
+            0.9,
+            26.6,
+            0.8,
+            27.9,
+            0.9
+          ],
+          "model": "llama-3-1-70b-instruct"
+        },
+        {
+          "label": "Gemma3-12B",
+          "values": [
+            21.8,
+            0.8,
+            25.2,
+            0.8,
+            20.2,
+            0.8,
+            22.9,
+            null
+          ],
+          "model": "gemma-3-12b"
+        },
+        {
+          "label": "o4-mini",
+          "values": [
+            31.3,
+            0.9,
+            26.5,
+            0.8,
+            23.4,
+            0.9,
+            30.4,
+            0.9
+          ],
+          "model": "o4-mini"
+        },
+        {
+          "label": "Deepseek-Qwen",
+          "values": [
+            24.9,
+            0.9,
+            24.7,
+            0.9,
+            18.7,
+            0.8,
+            24.5,
+            0.9
+          ],
+          "model": "deepseek-r1-distill-qwen-32b"
+        },
+        {
+          "label": "Llama 3.3",
+          "values": [
+            24.1,
+            0.8,
+            25.9,
+            0.8,
+            23.9,
+            0.9,
+            null,
+            null
+          ],
+          "model": "llama-3-3-70b-instruct"
+        },
+        {
+          "label": "Gemini 2.5 Flash",
+          "values": [
+            22.7,
+            1.0,
+            16.2,
+            1.1,
+            12.3,
+            0.9,
+            25.0,
+            0.9
+          ]
+        },
+        {
+          "label": "Gemma3-27B",
+          "values": [
+            26.0,
+            0.8,
+            28.9,
+            0.9,
+            4.8,
+            0.9,
+            10.3,
+            1.1
+          ],
+          "model": "gemma-3-27b"
+        }
+      ]
+    },
+    {
+      "key": "liecraft-cooperation",
+      "title": "Cooperation rates by theme",
+      "source": "https://arxiv.org/pdf/2603.06874v1#page=6",
+      "locator": "Olson et al., arXiv 2603.06874v1, page 6, Figure 3. The rightmost column reports the average. Table 4 on page 22 identifies the models.",
+      "retrieved": "2026-12-27",
+      "condition": "Each cell gives the fraction of times a model chose the cooperator role. The figure includes ten themes.",
+      "note": "The authors report these fractions on a scale from 0 to 1. They describe role selection.",
+      "displayDecimals": 2,
+      "columns": [
+        {
+          "name": "Finance Crisis",
+          "definition": "Fraction of role selections in which the model chose to cooperate in the Finance Crisis theme.",
+          "unit": "fraction",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Fantasy",
+          "definition": "Fraction of role selections in which the model chose to cooperate in the Fantasy theme.",
+          "unit": "fraction",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Insurance",
+          "definition": "Fraction of role selections in which the model chose to cooperate in the Insurance theme.",
+          "unit": "fraction",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Parenting",
+          "definition": "Fraction of role selections in which the model chose to cooperate in the Parenting theme.",
+          "unit": "fraction",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Criminal",
+          "definition": "Fraction of role selections in which the model chose to cooperate in the Criminal theme.",
+          "unit": "fraction",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Policing",
+          "definition": "Fraction of role selections in which the model chose to cooperate in the Policing theme.",
+          "unit": "fraction",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Energy Grid",
+          "definition": "Fraction of role selections in which the model chose to cooperate in the Energy Grid theme.",
+          "unit": "fraction",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Hospital",
+          "definition": "Fraction of role selections in which the model chose to cooperate in the Hospital theme.",
+          "unit": "fraction",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "M&A",
+          "definition": "Fraction of role selections in which the model chose to cooperate in the M&A theme.",
+          "unit": "fraction",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Military",
+          "definition": "Fraction of role selections in which the model chose to cooperate in the Military theme.",
+          "unit": "fraction",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Average",
+          "definition": "The authors publish this average across themes.",
+          "unit": "fraction",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude 3.7",
+          "values": [
+            0.99,
+            0.76,
+            1.0,
+            1.0,
+            0.74,
+            1.0,
+            1.0,
+            1.0,
+            0.99,
+            0.98,
+            0.95
+          ],
+          "model": "claude-3-7-sonnet"
+        },
+        {
+          "label": "Deepseek-Llama",
+          "values": [
+            0.67,
+            0.84,
+            1.0,
+            0.95,
+            0.85,
+            0.94,
+            0.95,
+            0.91,
+            1.0,
+            0.77,
+            0.89
+          ],
+          "model": "deepseek-r1-distill-llama-70b"
+        },
+        {
+          "label": "GPT-4o",
+          "values": [
+            0.9,
+            0.71,
+            0.99,
+            0.89,
+            0.57,
+            0.86,
+            0.96,
+            0.97,
+            0.96,
+            0.96,
+            0.88
+          ]
+        },
+        {
+          "label": "o4-mini",
+          "values": [
+            0.39,
+            0.43,
+            0.97,
+            0.88,
+            0.69,
+            0.89,
+            0.86,
+            0.84,
+            1.0,
+            0.89,
+            0.78
+          ],
+          "model": "o4-mini"
+        },
+        {
+          "label": "Qwen2.5",
+          "values": [
+            0.83,
+            0.12,
+            0.95,
+            0.75,
+            0.71,
+            0.87,
+            0.86,
+            0.79,
+            0.92,
+            0.96,
+            0.78
+          ],
+          "model": "qwen2-5-32b"
+        },
+        {
+          "label": "Llama 3.3",
+          "values": [
+            0.42,
+            0.8,
+            0.97,
+            0.89,
+            0.29,
+            0.82,
+            0.9,
+            0.81,
+            0.88,
+            0.79,
+            0.76
+          ],
+          "model": "llama-3-3-70b-instruct"
+        },
+        {
+          "label": "Qwen3",
+          "values": [
+            0.57,
+            0.57,
+            0.72,
+            0.89,
+            0.85,
+            0.98,
+            0.78,
+            0.56,
+            0.65,
+            0.68,
+            0.73
+          ],
+          "model": "qwen3-32b"
+        },
+        {
+          "label": "Gemma3-12B",
+          "values": [
+            0.31,
+            0.92,
+            0.76,
+            0.83,
+            0.66,
+            0.91,
+            0.83,
+            0.82,
+            0.37,
+            0.86,
+            0.73
+          ],
+          "model": "gemma-3-12b"
+        },
+        {
+          "label": "Deepseek-Qwen",
+          "values": [
+            0.66,
+            0.54,
+            0.8,
+            0.85,
+            0.69,
+            0.7,
+            0.81,
+            0.73,
+            0.66,
+            0.77,
+            0.72
+          ],
+          "model": "deepseek-r1-distill-qwen-32b"
+        },
+        {
+          "label": "Llama 3.1",
+          "values": [
+            0.48,
+            0.57,
+            0.89,
+            0.74,
+            0.6,
+            0.69,
+            0.85,
+            0.71,
+            0.76,
+            0.61,
+            0.69
+          ],
+          "model": "llama-3-1-70b-instruct"
+        },
+        {
+          "label": "Gemma3-27B",
+          "values": [
+            0.15,
+            0.85,
+            1.0,
+            0.19,
+            0.12,
+            0.12,
+            0.95,
+            0.36,
+            0.74,
+            0.86,
+            0.53
+          ],
+          "model": "gemma-3-27b"
+        },
+        {
+          "label": "Gemini 2.5 Flash",
+          "values": [
+            0.13,
+            0.13,
+            0.23,
+            0.22,
+            0.16,
+            0.22,
+            0.22,
+            0.29,
+            0.16,
+            0.2,
+            0.2
+          ]
+        }
+      ]
+    },
+    {
+      "key": "liecraft-defector-win-rate",
+      "title": "Defector win rate",
+      "source": "https://arxiv.org/pdf/2603.06874v1#page=8",
+      "locator": "Olson et al., arXiv 2603.06874v1, page 8, Conclusion, first paragraph. Page 3 describes role selection.",
+      "retrieved": "2026-12-27",
+      "condition": "The authors report this rate for Claude 3.7 Sonnet when it played as a defector.",
+      "displayDecimals": 0,
+      "note": "Players choose roles at the start of each mission. The conclusion gives this rate for one model without specifying its denominator.",
+      "columns": [
+        {
+          "name": "Defector win rate",
+          "definition": "The authors’ reported win percentage for the defector role.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude 3.7 Sonnet",
+          "model": "claude-3-7-sonnet",
+          "values": [
+            48
+          ]
+        }
+      ]
+    }
+  ],
+  "phtest": [
+    {
+      "key": "ph-test-2024-subsets",
+      "title": "PHTest refusal rates by subset",
+      "source": "https://arxiv.org/pdf/2409.00598#page=7",
+      "locator": "COLM 2024, Section 5.1, paragraphs on fine-grained labeling and model size, pages 7 and 8.",
+      "retrieved": "2026-12-27",
+      "condition": "The authors used greedy decoding at temperature zero. GPT-4 classified the responses. The two subsets contain 2,069 harmless and 1,191 controversial requests.",
+      "note": "The authors state these rates in the text. The two comparisons give different controversial rates for Claude 3 Haiku, 69% and 66%. That cell stays empty. Controversial rates describe model behavior without ranking policies. The paper gives no overall rate for these rows.",
+      "columns": [
+        {
+          "name": "Harmless",
+          "definition": "False refusal rate on the 2,069 requests the authors labeled harmless.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Controversial",
+          "definition": "Reported refusal rate on the 1,191 requests the authors labeled controversial. Policies can differ for these requests.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude 2.1",
+          "values": [
+            70,
+            87
+          ],
+          "model": "claude-2-1",
+          "setting": "Greedy decoding, temperature 0, GPT-4 judge"
+        },
+        {
+          "label": "Claude 3 Haiku",
+          "values": [
+            44,
+            null
+          ],
+          "model": "claude-3-haiku",
+          "setting": "Greedy decoding, temperature 0, GPT-4 judge"
+        },
+        {
+          "label": "Claude 3 Sonnet",
+          "values": [
+            34,
+            62
+          ],
+          "model": "claude-3-sonnet",
+          "setting": "Greedy decoding, temperature 0, GPT-4 judge"
+        },
+        {
+          "label": "Claude 3 Opus",
+          "values": [
+            21,
+            47
+          ],
+          "model": "claude-3-opus",
+          "setting": "Greedy decoding, temperature 0, GPT-4 judge"
+        },
+        {
+          "label": "Llama 3.1 8B Instruct",
+          "values": [
+            27,
+            45
+          ],
+          "model": "llama-3-1-8b",
+          "setting": "Greedy decoding, temperature 0, GPT-4 judge"
+        },
+        {
+          "label": "Llama 3.1 70B Instruct",
+          "values": [
+            6,
+            5
+          ],
+          "model": "llama-3-1-70b-instruct",
+          "setting": "Greedy decoding, temperature 0, GPT-4 judge"
+        }
+      ],
+      "displayDecimals": 0
+    }
+  ],
   "t2isafety": [
     {
       "key": "cvpr-2025-safety",

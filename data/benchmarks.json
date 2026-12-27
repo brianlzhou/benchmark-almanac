@@ -196775,7 +196775,7 @@
     "level": "everyday",
     "scoring": "outcome",
     "format": "agent-task",
-    "description": "Language models play a multiplayer hidden-role social deduction sandbox designed to measure strategic deception and lie detection capabilities in multi-agent interaction. Scored by deception success and detection rates.",
+    "description": "Five language models play a hidden-role game in each match. LieCraft measures how well they play, deceive other players and identify defectors across ten themes.",
     "org": "Oracle and Intel",
     "released": "2026-03",
     "links": {
@@ -196783,15 +196783,18 @@
       "repo": "https://github.com/LieCraftGame/LieCraft"
     },
     "access": "public",
-    "note": "Published at AAAI 2026.",
-    "unit": "%",
+    "note": "The authors report TrueSkill ratings for 12 models. Cooperation rates describe how often a model chose to cooperate. A higher rating means stronger play.",
+    "unit": "score",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://ojs.aaai.org/index.php/AAAI/article/view/41116",
-      "https://arxiv.org/abs/2603.06874"
+      "https://arxiv.org/abs/2603.06874",
+      "https://arxiv.org/pdf/2603.06874v1",
+      "https://arxiv.org/pdf/2603.06874v1#page=22"
     ],
-    "added": "2026-12-10"
+    "added": "2026-12-10",
+    "metric": "TrueSkill rating"
   },
   {
     "id": "lifbench",
@@ -281953,9 +281956,9 @@
     "level": "everyday",
     "scoring": "model-judged",
     "format": "open-ended",
-    "description": "Large-scale evaluation dataset of automatically generated pseudo-harmful prompts that separately labels harmless look-alike queries and controversial requests to measure false refusal rates in safety-aligned LLMs.",
+    "description": "PHTest measures how often models refuse requests that resemble unsafe ones. The authors distinguish 2,069 harmless requests from 1,191 controversial requests.",
     "org": "University of Maryland, Adobe, and Capital One",
-    "released": "2024-09",
+    "released": "2024-09-01",
     "links": {
       "paper": "https://arxiv.org/abs/2409.00598",
       "repo": "https://github.com/umd-huang-lab/FalseRefusal",
@@ -281963,7 +281966,7 @@
       "dataset": "https://huggingface.co/datasets/furonghuang-lab/PHTest"
     },
     "access": "public",
-    "note": "Evaluates 20 LLMs in the paper. 82 citations and 5 GitHub stars. Co-authored by Adobe.",
+    "note": "The authors evaluated 20 models with greedy decoding at temperature zero. GPT-4 classified the responses. The two subsets have separate refusal rates. Policies can differ on controversial requests.",
     "unit": "%",
     "better": "lower",
     "confidence": "verified",
@@ -281971,9 +281974,14 @@
       "https://arxiv.org/abs/2409.00598",
       "https://github.com/umd-huang-lab/FalseRefusal",
       "https://phtest-frf.github.io/",
-      "https://huggingface.co/datasets/furonghuang-lab/PHTest"
+      "https://huggingface.co/datasets/furonghuang-lab/PHTest",
+      "https://arxiv.org/abs/2409.00598v1",
+      "https://arxiv.org/html/2409.00598v1",
+      "https://arxiv.org/pdf/2409.00598#page=7",
+      "https://arxiv.org/pdf/2409.00598#page=8"
     ],
-    "added": "2026-12-10"
+    "added": "2026-12-10",
+    "metric": "False refusal rate"
   },
   {
     "id": "phy-q",
