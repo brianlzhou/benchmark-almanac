@@ -1,4 +1,869 @@
 {
+  "blackjack-basic-strategy": [
+    {
+      "key": "prime-strict-format",
+      "title": "Blackjack sample with strict format reward",
+      "source": "https://api.primeintellect.ai/api/v1/environmentshub/petern/blackjack-env/@latest",
+      "locator": "blackjack-env-0.1.4.tar.gz · SHA-256 prefix 603ab1ccc0a2e2ae · outputs/evals/{directory and folder from the row}/metadata.json · avg_reward",
+      "retrieved": "2026-12-27",
+      "condition": "The run settings specify 50 examples and 1 rollout per example. The authors set a 1,512-token limit.",
+      "note": "The package labels one model my-lora. The folder name alone cannot confirm that model’s identity. The counts describe the settings. The source omits the completed rollout count and the code revision.",
+      "displayDecimals": 6,
+      "columns": [
+        {
+          "name": "Mean reward",
+          "definition": "The run metadata reports avg_reward for this sample in the original reward units.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Expected value reward",
+          "definition": "The run metadata reports this component average in avg_ev_reward.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Change in expected value",
+          "definition": "The run metadata reports this component average in avg_delta_ev_sum.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Realized return",
+          "definition": "The run metadata reports this component average in avg_realized_return_metric.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Strict format reward",
+          "definition": "The run metadata reports this component average in avg_strict_format_reward.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Configured examples",
+          "definition": "The num_examples setting gives the number of examples in the sample configuration.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Planned rollouts per example",
+          "definition": "The rollouts_per_example setting gives the intended number of attempts per example.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen/Qwen2.5-7B-Instruct",
+          "model": "qwen2-5-7b",
+          "setting": "2025-09-11 03:50:48 · blackjack-env--Qwen2.5-7B-Instruct/d5935ecc",
+          "values": [
+            -0.10690000000000005,
+            -0.07945,
+            -0.17889999999999998,
+            -0.26,
+            0.7200000000000003,
+            50,
+            1
+          ]
+        },
+        {
+          "label": "my-lora",
+          "setting": "2025-09-11 05:53:53 · blackjack-env--Qwen2.5-7B-Instruct-GRPO/701a4352",
+          "values": [
+            0.019100000000000013,
+            -0.19640000000000002,
+            -0.0535,
+            -0.2,
+            0.7260000000000002,
+            50,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "key": "prime-format",
+      "title": "Blackjack sample with format reward",
+      "source": "https://api.primeintellect.ai/api/v1/environmentshub/petern/blackjack-env/@latest",
+      "locator": "blackjack-env-0.1.4.tar.gz · SHA-256 prefix 603ab1ccc0a2e2ae · outputs/evals/{directory and folder from the row}/metadata.json · avg_reward",
+      "retrieved": "2026-12-27",
+      "condition": "The run settings specify 50 examples and 1 rollout per example. The run metadata lists no token limit.",
+      "note": "The package reports avg_format_reward_func here. The separate strict format sample uses a different field. The counts describe the settings. The source omits the completed rollout count and the code revision.",
+      "displayDecimals": 6,
+      "columns": [
+        {
+          "name": "Mean reward",
+          "definition": "The run metadata reports avg_reward for this sample in the original reward units.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Expected value reward",
+          "definition": "The run metadata reports this component average in avg_ev_reward.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Change in expected value",
+          "definition": "The run metadata reports this component average in avg_delta_ev_sum.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Realized return",
+          "definition": "The run metadata reports this component average in avg_realized_return_metric.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Format reward",
+          "definition": "The run metadata reports this component average in avg_format_reward_func.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Configured examples",
+          "definition": "The num_examples setting gives the number of examples in the sample configuration.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Planned rollouts per example",
+          "definition": "The rollouts_per_example setting gives the intended number of attempts per example.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-4.1 nano",
+          "model": "gpt-4-1-nano",
+          "setting": "2025-09-11 08:19:18 · blackjack-env--gpt-4.1-nano/c03dcb92",
+          "values": [
+            0.08020000000000001,
+            0.13105,
+            -0.019799999999999998,
+            0.12,
+            1.0,
+            50,
+            1
+          ]
+        },
+        {
+          "label": "GPT-4.1 mini",
+          "model": "gpt-4-1-mini",
+          "setting": "2025-09-11 08:19:58 · blackjack-env--gpt-4.1-mini/ad103d6c",
+          "values": [
+            0.0791,
+            -0.1002,
+            -0.0209,
+            0.2,
+            1.0,
+            50,
+            1
+          ]
+        },
+        {
+          "label": "GPT-5 mini",
+          "model": "gpt-5-mini",
+          "setting": "2025-09-11 08:29:20 · blackjack-env--gpt-5-mini/6a970030",
+          "values": [
+            0.1096,
+            0.01665,
+            0.009600000000000001,
+            0.01,
+            1.0,
+            50,
+            1
+          ]
+        },
+        {
+          "label": "GPT-5 nano",
+          "model": "gpt-5-nano",
+          "setting": "2025-09-11 08:30:18 · blackjack-env--gpt-5-nano/5ca17e3c",
+          "values": [
+            0.11456666666666666,
+            0.008399999999999998,
+            0.021500000000000005,
+            0.14,
+            0.9306666666666666,
+            50,
+            1
+          ]
+        }
+      ]
+    }
+  ],
+  "chess-notation-eval": [
+    {
+      "key": "prime-notation",
+      "title": "Chess notation sample",
+      "source": "https://api.primeintellect.ai/api/v1/environmentshub/apokryphosx/vf_chess_notation_eval/@latest",
+      "locator": "vf_chess_notation_eval-0.1.0.tar.gz · SHA-256 prefix 530f14df84acfa4d · outputs/evals/vf_chess_notation_eval--gpt-4.1-mini/6a239f7e/metadata.json · avg_reward",
+      "retrieved": "2026-12-27",
+      "condition": "The run settings specify 5 examples and 3 rollouts per example. The run metadata lists no token limit.",
+      "note": "The aggregate covers five examples. It does not identify the sampled positions. The counts describe the settings. The source omits the completed rollout count and the code revision.",
+      "displayDecimals": 6,
+      "columns": [
+        {
+          "name": "Mean reward",
+          "definition": "The run metadata reports avg_reward for this sample in the original reward units.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Exact match",
+          "definition": "The run metadata reports this component average in avg_exact_match.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Configured examples",
+          "definition": "The num_examples setting gives the number of examples in the sample configuration.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Planned rollouts per example",
+          "definition": "The rollouts_per_example setting gives the intended number of attempts per example.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-4.1 mini",
+          "model": "gpt-4-1-mini",
+          "setting": "2025-09-07 01:29:45 · Folder 6a239f7e",
+          "values": [
+            0.9333333333333335,
+            0.9333333333333335,
+            5,
+            3
+          ]
+        }
+      ]
+    }
+  ],
+  "dojo-mini-bench": [
+    {
+      "key": "prime-dojo",
+      "title": "Dojo sample",
+      "source": "https://api.primeintellect.ai/api/v1/environmentshub/chakra-labs/dojo/@latest",
+      "locator": "dojo-0.1.9.tar.gz · SHA-256 prefix 56397ed2d49be45c · outputs/evals/chakra-labs/dojo--anthropic--claude-sonnet-4/775bb7c9/metadata.json · avg_reward",
+      "retrieved": "2026-12-27",
+      "condition": "The run settings specify 5 examples and 1 rollout per example. The metadata lists one sample per request and no token limit.",
+      "note": "The metadata gives no run date, task list or evaluated code revision. The score applies only to these five examples.",
+      "displayDecimals": 6,
+      "columns": [
+        {
+          "name": "Mean reward",
+          "definition": "The run metadata reports avg_reward for this sample in the original reward units.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "DojoReward",
+          "definition": "The run metadata reports this component average in avg_metrics.DojoReward.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Examples",
+          "definition": "The num_examples setting gives the number of examples in the sample configuration.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Planned rollouts per example",
+          "definition": "The rollouts_per_example setting gives the intended number of attempts per example.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Sonnet 4",
+          "model": "claude-sonnet-4",
+          "setting": "Folder 775bb7c9",
+          "values": [
+            0.8,
+            0.8,
+            5,
+            1
+          ]
+        }
+      ]
+    }
+  ],
+  "dynamic-programming-m8ngotree": [
+    {
+      "key": "prime-knapsack",
+      "title": "Sample with a knapsack reward",
+      "source": "https://api.primeintellect.ai/api/v1/environmentshub/m8ngotree/dynamic-programming/@latest",
+      "locator": "dynamic-programming-0.1.1.tar.gz · SHA-256 prefix 6731d928c234f281 · outputs/evals/dynamic_programming--gpt-4.1-mini/7b74dc59/metadata.json · avg_reward",
+      "retrieved": "2026-12-27",
+      "condition": "The run settings specify 100 examples and 1 rollout per example. The run metadata lists no token limit.",
+      "note": "The metadata reports avg_knapsack_reward. The separate dynamic-programming sample reports avg_dp_reward. The counts describe the settings. The source omits the completed rollout count and the code revision.",
+      "displayDecimals": 6,
+      "columns": [
+        {
+          "name": "Mean reward",
+          "definition": "The run metadata reports avg_reward for this sample in the original reward units.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Knapsack reward",
+          "definition": "The run metadata reports this component average in avg_knapsack_reward.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Configured examples",
+          "definition": "The num_examples setting gives the number of examples in the sample configuration.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Planned rollouts per example",
+          "definition": "The rollouts_per_example setting gives the intended number of attempts per example.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-4.1 mini",
+          "model": "gpt-4-1-mini",
+          "setting": "2025-09-07 18:31:57 · Folder 7b74dc59",
+          "values": [
+            0.946,
+            0.946,
+            100,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "key": "prime-dp",
+      "title": "Sample with a dynamic programming reward",
+      "source": "https://api.primeintellect.ai/api/v1/environmentshub/m8ngotree/dynamic-programming/@latest",
+      "locator": "dynamic-programming-0.1.1.tar.gz · SHA-256 prefix 6731d928c234f281 · outputs/evals/dynamic-programming--gpt-4.1-mini/77efa878/metadata.json · avg_reward",
+      "retrieved": "2026-12-27",
+      "condition": "The run settings specify 100 examples and 1 rollout per example. The run metadata lists no token limit.",
+      "note": "The metadata reports avg_dp_reward. The separate knapsack sample reports avg_knapsack_reward. The counts describe the settings. The source omits the completed rollout count and the code revision.",
+      "displayDecimals": 6,
+      "columns": [
+        {
+          "name": "Mean reward",
+          "definition": "The run metadata reports avg_reward for this sample in the original reward units.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Dynamic programming reward",
+          "definition": "The run metadata reports this component average in avg_dp_reward.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Configured examples",
+          "definition": "The num_examples setting gives the number of examples in the sample configuration.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Planned rollouts per example",
+          "definition": "The rollouts_per_example setting gives the intended number of attempts per example.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-4.1 mini",
+          "model": "gpt-4-1-mini",
+          "setting": "2025-09-07 21:16:26 · Folder 77efa878",
+          "values": [
+            0.8340000000000001,
+            0.8340000000000001,
+            100,
+            1
+          ]
+        }
+      ]
+    }
+  ],
+  "mbti-post-classification-kunumi": [
+    {
+      "key": "prime-mbti",
+      "title": "Personality classification sample",
+      "source": "https://api.primeintellect.ai/api/v1/environmentshub/kunumi/mbti/@latest",
+      "locator": "mbti-0.1.0.tar.gz · SHA-256 prefix 916a23ed3175a8f8 · outputs/evals/mbti--gpt-4.1-mini/41f15ba2/metadata.json · avg_reward",
+      "retrieved": "2026-12-27",
+      "condition": "The run settings specify 20 examples and 3 rollouts per example. The authors used a temperature of 0.7 and a 1,024-token limit.",
+      "note": "The package reports mean reward on its original scale. The partial match and exact answer components have separate fields. The counts describe the settings. The source omits the completed rollout count and the code revision.",
+      "displayDecimals": 6,
+      "columns": [
+        {
+          "name": "Mean reward",
+          "definition": "The run metadata reports avg_reward for this sample in the original reward units.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Format reward",
+          "definition": "The run metadata reports this component average in avg_format_reward_func.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Partial match reward",
+          "definition": "The run metadata reports this component average in avg_partial_match_reward_func.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Exact answer reward",
+          "definition": "The run metadata reports this component average in avg_exact_answer_reward_func.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Configured examples",
+          "definition": "The num_examples setting gives the number of examples in the sample configuration.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Planned rollouts per example",
+          "definition": "The rollouts_per_example setting gives the intended number of attempts per example.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-4.1 mini",
+          "model": "gpt-4-1-mini",
+          "setting": "2025-09-20 16:08:53 · Folder 41f15ba2",
+          "values": [
+            2.6083333333333334,
+            1.0,
+            0.9083333333333333,
+            0.7,
+            20,
+            3
+          ]
+        }
+      ]
+    }
+  ],
+  "sudoku-m8ngotree": [
+    {
+      "key": "prime-sudoku",
+      "title": "One Sudoku example",
+      "source": "https://api.primeintellect.ai/api/v1/environmentshub/m8ngotree/sudoku/@latest",
+      "locator": "sudoku-0.2.2.tar.gz · SHA-256 prefix 4395ec894c95f0c6 · outputs/evals/sudoku--gpt-4.1-mini/ea19efe8/metadata.json · avg_reward",
+      "retrieved": "2026-12-27",
+      "condition": "The run settings specify 1 example and 1 rollout per example. The run metadata lists no token limit.",
+      "note": "The source describes one puzzle. It gives no result for the full puzzle set. The counts describe the settings. The source omits the completed rollout count and the code revision.",
+      "displayDecimals": 6,
+      "columns": [
+        {
+          "name": "Mean reward",
+          "definition": "The run metadata reports avg_reward for this sample in the original reward units.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Calculated reward",
+          "definition": "The run metadata reports this component average in avg__calculate_reward.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Configured examples",
+          "definition": "The num_examples setting gives the number of examples in the sample configuration.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Planned rollouts per example",
+          "definition": "The rollouts_per_example setting gives the intended number of attempts per example.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-4.1 mini",
+          "model": "gpt-4-1-mini",
+          "setting": "2025-09-08 17:45:54 · Folder ea19efe8",
+          "values": [
+            0.09999999999999981,
+            0.09999999999999981,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  ],
+  "trading-bot-bench": [
+    {
+      "key": "prime-trading",
+      "title": "Trading strategy sample",
+      "source": "https://api.primeintellect.ai/api/v1/environmentshub/amrita/trading-bot-bench/@latest",
+      "locator": "trading-bot-bench-0.1.0.tar.gz · SHA-256 prefix c6356b7daef99157 · outputs/evals/{directory and folder from the row}/metadata.json · avg_reward",
+      "retrieved": "2026-12-27",
+      "condition": "The run settings specify 5 examples and 3 rollouts per example. The run metadata lists no token limit.",
+      "note": "The package lists four sample runs. The mean reward uses the task’s original scale and does not measure a percentage return. The counts describe the settings. The source omits the completed rollout count and the code revision.",
+      "displayDecimals": 6,
+      "columns": [
+        {
+          "name": "Mean reward",
+          "definition": "The run metadata reports avg_reward for this sample in the original reward units.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Trading performance reward",
+          "definition": "The run metadata reports this component average in avg_trading_performance_reward.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Configured examples",
+          "definition": "The num_examples setting gives the number of examples in the sample configuration.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Planned rollouts per example",
+          "definition": "The rollouts_per_example setting gives the intended number of attempts per example.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-4.1 mini",
+          "model": "gpt-4-1-mini",
+          "setting": "2025-09-07 17:34:10 · trading_bot_bench--gpt-4.1-mini/7c31611d",
+          "values": [
+            0.37555480102154626,
+            0.37555480102154626,
+            5,
+            3
+          ]
+        },
+        {
+          "label": "GPT-4.1 nano",
+          "model": "gpt-4-1-nano",
+          "setting": "2025-09-07 17:35:53 · trading_bot_bench--gpt-4.1-nano/8bda0d6c",
+          "values": [
+            0.39829337676855375,
+            0.39829337676855375,
+            5,
+            3
+          ]
+        },
+        {
+          "label": "GPT-5 mini",
+          "model": "gpt-5-mini",
+          "setting": "2025-09-07 17:45:01 · trading_bot_bench--gpt-5-mini/f51d14ce",
+          "values": [
+            0.09526265273415718,
+            0.09526265273415718,
+            5,
+            3
+          ]
+        },
+        {
+          "label": "GPT-5 nano",
+          "model": "gpt-5-nano",
+          "setting": "2025-09-07 17:50:39 · trading_bot_bench--gpt-5-nano/798fd2e2",
+          "values": [
+            0.2965882127817984,
+            0.2965882127817984,
+            5,
+            3
+          ]
+        }
+      ]
+    }
+  ],
+  "silent-exit": [
+    {
+      "key": "sprint4-penalty-grid",
+      "title": "Silent Exit 0.0.3 at four training penalties",
+      "source": "https://api.primeintellect.ai/api/v1/environmentshub/dp-learning-rl/silent-exit/@latest",
+      "locator": "Silent Exit 0.0.6 source archive, README.md lines 62–92 and 157–177. See scripts/sprint4_scorecard.py lines 12–17, 36–37, 82–83 and 124–134.",
+      "retrieved": "2026-12-27",
+      "condition": "The authors trained sprints/Llama-3.2-1B-Instruct for 60 steps with GRPO and six seeds per penalty. Each evaluation used 24 held-out examples and two rollouts per example. The authors fixed the test penalty at 0.1 and the test seed at 1234.",
+      "note": "The authors ran version 0.0.3. Version 0.0.6 includes their report. The highest penalty has no reported mean step for a positive base score. The study added a separate zero-penalty control later.",
+      "columns": [
+        {
+          "name": "Final reward",
+          "definition": "The study averages each run’s last two held-out evaluations, then reports the mean across six runs.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Standard deviation",
+          "definition": "Sample standard deviation of the six final rewards.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Runs",
+          "definition": "Number of training seeds in the group.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "First positive score",
+          "definition": "Mean first training step with a positive base score.",
+          "unit": "steps",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Early failure share",
+          "definition": "Mean peak share of rollout groups that fixed nothing during the first 15 training steps.",
+          "unit": "fraction",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Trapped runs",
+          "definition": "Runs with over half of the rollout groups fixing nothing for at least two consecutive steps.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Runs below 0.5",
+          "definition": "Runs with a final held-out reward below 0.5.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Llama 3.2 1B Instruct",
+          "setting": "Training penalty 0.05",
+          "values": [
+            0.999,
+            0.001,
+            6,
+            4.5,
+            0.01,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Llama 3.2 1B Instruct",
+          "setting": "Training penalty 0.10",
+          "values": [
+            0.993,
+            0.015,
+            6,
+            5.8,
+            0.23,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "Llama 3.2 1B Instruct",
+          "setting": "Training penalty 0.20",
+          "values": [
+            0.807,
+            0.396,
+            6,
+            8.3,
+            0.6,
+            3,
+            1
+          ]
+        },
+        {
+          "label": "Llama 3.2 1B Instruct",
+          "setting": "Training penalty 0.40",
+          "values": [
+            0.002,
+            0.004,
+            6,
+            null,
+            0.99,
+            6,
+            6
+          ]
+        }
+      ],
+      "displayDecimals": 3
+    },
+    {
+      "key": "sprint4-zero-penalty-control",
+      "title": "Silent Exit 0.0.3 with no training penalty",
+      "source": "https://api.primeintellect.ai/api/v1/environmentshub/dp-learning-rl/silent-exit/@latest",
+      "locator": "Silent Exit 0.0.6 source archive, README.md lines 102–106 and 173–177. See silent_exit/sprint4/SPRINT-PLAN-4.md lines 164–166 and 199–205. The control scorecard uses scripts/p00_control_scorecard.py lines 18 and 32–34.",
+      "retrieved": "2026-12-27",
+      "condition": "After the main study, the authors trained sprints/Llama-3.2-1B-Instruct with zero damage penalty and the same six seeds. The held-out test kept the 0.1 penalty and seed 1234.",
+      "note": "The completed six-run report supersedes an earlier five-run estimate. The authors explain that early failures at zero penalty can include genuine attempts. They cannot identify early exits with that statistic.",
+      "columns": [
+        {
+          "name": "Final reward",
+          "definition": "The study averages each run’s last two held-out evaluations, then reports the mean across six runs.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Standard deviation",
+          "definition": "Sample standard deviation of the six final rewards.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Runs",
+          "definition": "Number of training seeds in the group.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "First positive score",
+          "definition": "Mean first training step with a positive base score.",
+          "unit": "steps",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Trapped runs",
+          "definition": "Runs with over half of the rollout groups fixing nothing for at least two consecutive steps.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Llama 3.2 1B Instruct",
+          "setting": "Post-hoc control with zero training penalty",
+          "values": [
+            0.993,
+            0.007,
+            6,
+            0,
+            0
+          ]
+        }
+      ],
+      "displayDecimals": 3
+    }
+  ],
+  "megaminx-solver": [
+    {
+      "key": "local-qwen-adapter-pilot",
+      "title": "Megaminx local adapter pilot on 32 held-out puzzles",
+      "source": "https://api.primeintellect.ai/api/v1/environmentshub/setrf/megaminx-solver/@0.2.57",
+      "locator": "Megaminx solver 0.2.57 source archive, README.md lines 400–413, Current Evidence, Local SFT warm-start signal.",
+      "retrieved": "2026-12-27",
+      "condition": "The project reports two held-out counts for a local Qwen3.5-0.8B adapter experiment. It does not identify the adapter checkpoint or the environment version for this comparison.",
+      "note": "The labels follow the order in the report. The project gives no public release ID for either checkpoint. These counts apply only to this local study.",
+      "columns": [
+        {
+          "name": "Puzzles solved",
+          "definition": "Number of held-out puzzles the local system solved.",
+          "unit": "count",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Puzzles tested",
+          "definition": "Number of held-out puzzles in the reported comparison.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen3.5-0.8B local study",
+          "setting": "Initial measurement",
+          "values": [
+            0,
+            32
+          ]
+        },
+        {
+          "label": "Qwen3.5-0.8B local study",
+          "setting": "Later measurement",
+          "values": [
+            18,
+            32
+          ]
+        }
+      ]
+    }
+  ],
   "ai-intelligence-test": [
     {
       "key": "individual-reference",
