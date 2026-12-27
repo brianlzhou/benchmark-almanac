@@ -118955,6 +118955,72 @@
         "error": "fetch failed (ENOTFOUND) https://chessbench.org/data/leaderboard.json"
       }
     },
+    "chessbench-v2-vora": {
+      "url": "https://www.chess-bench.com/leaderboard",
+      "feed": "https://www.chess-bench.com/leaderboard",
+      "terms": "The public standings include the run summaries. The site allows this page and excludes its API.",
+      "headline": "Each run covers 150 puzzles, with 30 for each tactic. A puzzle counts only when the model finds every required move. The board shows the latest run for each setting.",
+      "retrieved": "2026-12-27",
+      "rows": 65,
+      "unmatched": [],
+      "costPer": "run",
+      "parts": {
+        "mateIn1": {
+          "name": "Mate in 1"
+        },
+        "mateIn2": {
+          "name": "Mate in 2"
+        },
+        "fork": {
+          "name": "Fork"
+        },
+        "pin": {
+          "name": "Pin"
+        },
+        "hangingPiece": {
+          "name": "Hanging piece"
+        }
+      },
+      "stats": {
+        "solved": {
+          "name": "Puzzles solved",
+          "unit": "count",
+          "better": "higher"
+        },
+        "totalCost": {
+          "name": "Published run cost",
+          "unit": "usd",
+          "note": "The site uses saved list prices when available and billed costs otherwise. Some runs show zero."
+        },
+        "prompt": {
+          "name": "Input tokens",
+          "unit": "tokens"
+        },
+        "completion": {
+          "name": "Output tokens",
+          "unit": "tokens"
+        },
+        "reasoning": {
+          "name": "Reasoning tokens",
+          "unit": "tokens",
+          "note": "The site reports reasoning separately. Do not add it to the output total."
+        },
+        "avgOutput": {
+          "name": "Output tokens per puzzle",
+          "unit": "tokens"
+        },
+        "latency": {
+          "name": "Mean time per timed puzzle",
+          "unit": "ms",
+          "better": "lower",
+          "note": "The board averages attempts with positive timings. The run files include all 150 puzzles."
+        },
+        "limit": {
+          "name": "Token limit per turn",
+          "unit": "tokens"
+        }
+      }
+    },
     "chest-imagenome": {
       "url": "https://arxiv.org/abs/2108.00316",
       "feed": "https://arxiv.org/html/2108.00316",
