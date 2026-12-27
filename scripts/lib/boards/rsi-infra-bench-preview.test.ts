@@ -92,3 +92,26 @@ test('GLM-5.4 drops the estimate qualifier only with an explicit list-price sour
   assert.equal(costRows(estimate, [{ ...run, estimate: true }]).get(run.id)?.total, 16);
   assert.throws(() => costRows(estimate, [run]), /basis/);
 });
+
+test('only the listed MiniMax M4 pairs its model link with a separate task link', () => {
+  const m4 = { id: 'm4', model: 'MiniMax M4', short: 'MiniMax M4', estimate: false };
+  const source = '<a href="https://platform.minimax.io/docs/pricing/overview" rel="noopener">MiniMax</a>' +
+    '<br>Standard list price; checked Dec 26, 2026';
+  let html = costFixture().replace('id="m-fixture"', 'id="m-m4"')
+    .replace(/<tr><th>Fixture Pro.*?<\/tr>/, '<tr><th>MiniMax M4</th><td>$0.80</td><td>$0.05</td><td>—</td>' +
+      '<td>$3.10</td><td>' + source + '</td></tr>')
+    .replaceAll('Fixture', m4.model).replace('$21 <i>11 runs', '$16 <i>8 runs');
+  for (const [task, label] of Object.entries(tasks)) {
+    html = html.replace('<th>' + label + '</th>', '<th><a href="' + task + '.html">' + label + '</a></th>')
+      .replace('t-' + task + '-fixture.html', 'm-m4.html');
+  }
+  assert.equal(costRows(html, [m4]).get('m4')?.metrics.yocoCost, 2);
+  for (const [a, b] of [['m-m4.html', 'm-mm.html'], ['llava.html', 'yoco.html'],
+    ['platform.minimax.io', 'example.org'], ['Standard list price', 'Estimated price'],
+    ['$0.05', '$0.50'], ['8 runs', '9 runs'], ['$2 / task', '$3 / task']]) {
+    const changed = html.replace(a, b);
+    assert.notEqual(changed, html);
+    assert.throws(() => costRows(changed, [m4]), /MiniMax M4/);
+  }
+  assert.throws(() => costRows(costFixture().replace('t-llava-fixture.html', 'm-fixture.html'), [sample]), /task cost identity/);
+});

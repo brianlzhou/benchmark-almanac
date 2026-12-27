@@ -14,6 +14,9 @@ const makers = new Map([['Claude Code', 'Anthropic'], ['Codex', 'OpenAI'], ['Ant
 const taskList = Object.entries(tasks);
 const stats: Record<string, BoardStat> = {
   ...costStats,
+  allRuns20261223: { name: 'All runs reported on December 23, 2026', unit: 'count' },
+  allRunsCost20261223: { name: 'API cost of all runs reported on December 23, 2026', unit: 'usd',
+    note: 'The December 26 price update revised the MiniMax M3.1 Flash total. The eight scored runs cost the same.' },
   rank: { name: 'Overall rank', unit: 'count', better: 'lower' },
   bestOn: { name: 'Tasks won', unit: 'count', better: 'higher' },
   inputTokens: { name: 'Input tokens across eight tasks', unit: 'tokens' },
@@ -161,12 +164,16 @@ function completeRun(run: Entry, count: number, detail: Costs | undefined, html:
   metrics.cacheHit = readNumber(cache[1]);
   const printed: string = values[estimate ? 'API cost (est.)' : 'API cost'];
   check(printed && printed.startsWith('≈') === approximate && metrics.cacheHit <= 100, blocked('summary cost'));
-  // Earlier summaries gave an approximate M4 total. The December 16
-  // revision omits it from both plots and prints dashes in all nine cells.
+  // M4 had an approximate total, then no published cost. The December 26
+  // revision restores both plots and lists all eight costs on the summary.
   const total = run.chart === undefined ? undefined : readNumber(printed.replace(/^≈/, ''), '$');
   if (detail) {
     check(detail.total === total && ['inputTokens', 'outputTokens', 'cacheHit'].every(k => metrics[k] === detail.metrics[k]),
       blocked('cost and token totals'));
+    if (id === 'm4') {
+      check(lab === 'MiniMax' && harness === 'Codex' && context === '272k' && !warning && !approximate &&
+        !html.includes('Estimated from total token usage and MiniMax list prices'), blocked('listed cost identity'));
+    }
     Object.assign(metrics, detail.metrics);
   } else {
     const method = html.includes('Estimated from total token usage and MiniMax list prices');
@@ -177,7 +184,12 @@ function completeRun(run: Entry, count: number, detail: Costs | undefined, html:
   check(!extra && table.length === 9 && table[0].map(c => c.text).join('|') ===
     'Task|Judged|Rank|Tier|Self-best|Rounds|Hours|API cost|', blocked('summary fields'));
   for (const [key, name] of taskList) {
-    const cells = table.find(r => r[0].text === name)?.map(c => c.text);
+    const row = table.find(r => r[0].text === name);
+    if (id === 'm4' && detail) {
+      check(row?.[0].html === '<a href="' + key + '.html">' + name + '</a>' && row[8]?.html === '—',
+        blocked(name + ' cost identity'));
+    }
+    const cells = row?.map(c => c.text);
     check(cells?.length === 9 && Math.abs(readNumber(cells[1], '×') - metrics[key]) <= 0.005051 &&
       cells[2] === metrics[key + 'Rank'] + ' / ' + count && /^N[01]$/.test(cells[3]) && /^\d+$/.test(cells[5]) &&
       (detail ? readNumber(cells[7], '$') === metrics[key + 'Cost'] : cells[7] === '—'), blocked(name + ' measures'));
@@ -212,6 +224,21 @@ export async function readPreview(get: (url: string) => Promise<string>): Promis
   for (const run of runs) {
     const summary = await sameRevision(base + 'm-' + run.id + '.html');
     rows.push(completeRun(run, runs.length, costs.get(run.id), summary));
+  }
+  check(costs.has('m4') === (asOf >= '2026-12-26'), 'MiniMax M4 pricing revision');
+  if (costs.has('m4')) {
+    // Preserve the earlier all-runs figures only for this unchanged set of scored runs.
+    // https://github.com/AI4AI-for-Anything/AI4AI-for-Anything.github.io/blob/dc5dab5a7dc7180588d91c60aa10c49b58fa2867/blog/rsi-infra-bench/leaderboard/cost.html
+    const flash = rows.find(r => r.link === base + 'm-mm.html');
+    const m = flash?.metrics;
+    check(flash?.model === 'MiniMax M3.1 Flash' && flash.harness === 'Codex' &&
+      flash.setting === '10 h per task · 272k context' && flash.cost === 43.9 &&
+      m?.allRuns === 15 && m.allRunsCost === 83.9 && m.inputTokens === 1785000000 && m.outputTokens === 16000000 &&
+      m.llava === 2.3388 && m.yoco === 1.5872 && m.nanochat === 1.1268 && m.bagel_sft === 1.4935 &&
+      m.r3 === 1.6165 && m['3dgs'] === 2.538 && m.slime_grpo === 1.9085 && m.slime_opd === 1.3997,
+      'MiniMax M3.1 Flash cost revision');
+    m.allRuns20261223 = 23;
+    m.allRunsCost20261223 = 106;
   }
   return rows;
 }

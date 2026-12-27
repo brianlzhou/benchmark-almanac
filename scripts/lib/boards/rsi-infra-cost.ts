@@ -32,7 +32,7 @@ const prices = {
 };
 export const costStats: Record<string, BoardStat> = {
   cost: { name: 'API cost for eight tasks', unit: 'usd', better: 'lower',
-    note: 'The price schedule identifies estimates and list prices. The authors no longer report a MiniMax M4 cost.' },
+    note: 'The price schedule identifies estimates and list prices. The MiniMax M4 cost uses the published list price.' },
   meanTaskCost: { name: 'Mean API cost per task', unit: 'usd', better: 'lower' },
   allRunsCost: { name: 'API cost of all runs', unit: 'usd', note: 'This includes runs outside the eight scored results.' },
   allRuns: { name: 'All runs', unit: 'count' },
@@ -111,11 +111,25 @@ export function costRows(html: string, runs: CostRun[]) {
       allRunsCost: readNumber(all[1], '$'), allRuns: Number(all[2]), ...priceRow(rate),
     };
     requireInfra(total > 0 && metrics.allRunsCost >= total && metrics.cacheHit <= 100, 'cost totals ' + name);
+    // M4 has no task traces. Its eight cost links lead to its model summary.
+    // The task links in both tables identify each row independently.
+    const m4 = id === 'm4' || model === 'MiniMax M4';
+    if (m4) {
+      requireInfra(id === 'm4' && model === 'MiniMax M4' && name === model && !estimate &&
+        rate[5].html.startsWith('<a href="https://platform.minimax.io/docs/pricing/overview" ') &&
+        /^MiniMax Standard list price; checked [A-Z][a-z]{2} \d{1,2}, \d{4}$/.test(rate[5].text) &&
+        rate.slice(1, 5).map(c => c.text).join('|') === '$0.80|$0.05|—|$3.10', 'MiniMax M4 price source');
+      requireInfra(metrics.allRuns === tasksByName.size && metrics.allRunsCost === total &&
+        metrics.meanTaskCost * tasksByName.size === total, 'MiniMax M4 cost basis');
+    }
     let sum = 0;
     let tolerance = 0;
     for (const [label, task] of tasksByName) {
-      const c = fields.get(label)![col];
-      requireInfra(c.html.includes('href="t-' + task + '-' + id + '.html"'), 'task cost identity ' + name);
+      const row = fields.get(label)!;
+      const c = row[col];
+      requireInfra(m4
+        ? row[0].html === '<a href="' + task + '.html">' + label + '</a>' && c.html === '<a href="m-m4.html">' + c.text + '</a>'
+        : c.html.includes('href="t-' + task + '-' + id + '.html"'), 'task cost identity ' + name);
       metrics[task + 'Cost'] = readNumber(c.text, '$');
       sum += metrics[task + 'Cost'];
       tolerance += 0.5 * 10 ** -(c.text.split('.')[1]?.length ?? 0);
