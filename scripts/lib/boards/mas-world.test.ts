@@ -18,7 +18,7 @@ const page = [
   "['DeepSeek-V4-Pro','deepseek',[3,4],[1,2]],",
   "['GLM-5.3','glm',[2,4],[4,6]],",
   "['Qwen4-Max','qwen',[5,5],[0.02,1.5]],",
-  "['Grok 4.7','grok',null,[5,7]]",
+  "['Grok 4.7','grok',[4.7697,6.3175],[5.83,7.51]]",
   '].map(([name,logo,mas,sas])=>{ const score=([bhr,vhr])=>({bhr,vhr});',
   'return {name,logo,mas:mas&&score(mas),sas:sas&&score(sas)}; });',
   "let view='mas',sort='bhr',dir=-1;",
@@ -28,11 +28,13 @@ const page = [
 
 test('MAS-World keeps MAS and SAS separate with exact percentages and no inferred budget', () => {
   const rows = masWorldRows(page);
-  assert.equal(rows.length, 15);
-  assert.equal(rows.filter(r => r.setting === 'MAS').length, 9);
+  assert.equal(rows.length, 16);
+  assert.equal(rows.filter(r => r.setting === 'MAS').length, 10);
+  assert.equal(rows.filter(r => r.setting === 'SAS').length, 6);
   assert.deepEqual(rows[0], {model:'GPT-6.2 Astra', setting:'MAS', score:41.1234, metrics:{vhr:32.4567}, preserveSourceNumbers:true});
   assert.deepEqual(rows.filter(r => r.model === 'GPT-6.2 Sol').map(r => [r.setting, r.score, r.metrics?.vhr]), [['MAS',18,22],['SAS',0,0]]);
-  assert.deepEqual(rows.filter(r => r.model === 'Grok 4.7').map(r => r.setting), ['SAS']);
+  assert.deepEqual(rows.filter(r => r.model === 'Grok 4.7').map(r => [r.setting, r.score, r.metrics?.vhr]),
+    [['MAS',4.7697,6.3175],['SAS',5.83,7.51]]);
   assert.equal(rows.filter(r => r.model === 'Kimi K3.1').length, 2);
   assert.equal(Object.hasOwn(board.aliases, 'Kimi K3.1'), false);
   assert.equal(board.aliasesOnly, true);
@@ -51,8 +53,9 @@ for (const [what, before, after] of [
   ['a duplicate','GPT-6.2 Astra','GPT-6.2 Sol'],
   ['a new snapshot','Kimi K3.1','Kimi K3.1 Pro'],
   ['a provider change',"'grok'","'glm'"],
-  ['a missing system','[6,7]','null'],
-  ['a new system','null,[5,7]','[9,3],[5,7]'],
+  ['a missing SAS result','[6,7]','null'],
+  ['a missing Grok MAS result','[4.7697,6.3175]','null'],
+  ['an unexpected SAS result','[10,7]]','[10,7],[9,3]]'],
   ['an incomplete pair','[6,7]','[6]'],
   ['a quoted score','[6,7]',"['6',7]"],
   ['an impossible rate','[6,7]','[6,101]'],

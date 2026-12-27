@@ -14,7 +14,7 @@ const roster = new Map<string, [string, string, string?]>([
   ['DeepSeek-V4-Pro', ['deepseek', 'both', 'deepseek-v4-pro']],
   ['GLM-5.3', ['glm', 'both', 'glm-5-3']],
   ['Qwen4-Max', ['qwen', 'both', 'qwen4-max']],
-  ['Grok 4.7', ['grok', 'sas', 'grok-4-7']],
+  ['Grok 4.7', ['grok', 'both', 'grok-4-7']],
 ]);
 
 function check(ok: unknown, why: string): asserts ok {
