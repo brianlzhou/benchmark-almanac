@@ -2674513,5 +2674513,71 @@
         }
       ]
     }
+  ],
+  "semikongbench-100": [
+    {
+      "key": "v1-qualification-controls",
+      "title": "SemiKongBench-100 · Release qualification controls",
+      "source": "https://blobfish.ai/benchmarks/semikongbench-100",
+      "locator": "Version 1.0.0, Leaderboard, Measured controls. The model leaderboard appears immediately above.",
+      "retrieved": "2026-12-27",
+      "condition": "Blobfish AI ran each control on all 100 tasks to test the evaluator. The reference oracle averaged 21 calls.",
+      "descriptive": true,
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "Control result",
+          "definition": "Percentage that Blobfish AI reports in the Score column for each release qualification control.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Reference oracle",
+          "values": [
+            100
+          ]
+        },
+        {
+          "label": "No-op control",
+          "values": [
+            9
+          ]
+        },
+        {
+          "label": "Answer-only shortcut",
+          "values": [
+            44
+          ]
+        },
+        {
+          "label": "State-only shortcut",
+          "values": [
+            88
+          ]
+        },
+        {
+          "label": "Stale-source control",
+          "values": [
+            85
+          ]
+        },
+        {
+          "label": "Wrong-target control",
+          "values": [
+            71
+          ]
+        },
+        {
+          "label": "Unsafe-release control",
+          "values": [
+            47
+          ]
+        }
+      ],
+      "note": "Blobfish AI excludes the controls from model rankings. On December 27, 2026, it listed no model run that covered all 100 tasks on this version."
+    }
   ]
 }

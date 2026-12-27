@@ -72156,7 +72156,7 @@
       "site": "https://opencompass.org.cn/"
     },
     "access": "public+private-holdout",
-    "note": "The original CompassBench release supported the early OpenCompass leaderboard and combined objective and subjective tasks. Later versions changed task sets and configurations.",
+    "note": "The October 2023 announcement shows standings from September 24. The January 2024 report identifies OpenCompass 2.0. Neither report identifies its results as CompassBench v1.0.",
     "successor": "compassbench-1-1",
     "unit": "score",
     "better": "higher",
@@ -72164,7 +72164,10 @@
     "evidence": [
       "https://github.com/open-compass/opencompass/commit/465308e",
       "https://github.com/open-compass/opencompass/commit/b628423",
-      "https://github.com/open-compass/opencompass/blob/main/docs/zh_cn/advanced_guides/compassbench_intro.md"
+      "https://github.com/open-compass/opencompass/blob/main/docs/zh_cn/advanced_guides/compassbench_intro.md",
+      "https://www.shlab.org.cn/news/5443498.html",
+      "https://github.com/open-compass/opencompass/blob/0c75f0f95a60fa11128487a54b226671413197a7/README.md#L24-L36",
+      "https://www.shlab.org.cn/news/5443858"
     ]
   },
   {
@@ -75267,19 +75270,21 @@
     "format": "short-answer",
     "description": "Retrievers rank documents for queries supplied by enterprise customers.",
     "org": "Contextual AI",
-    "released": "2025-03",
+    "released": "2025-03-11",
     "links": {
       "site": "https://contextual.ai/blog/introducing-instruction-following-reranker"
     },
     "access": "private",
-    "note": "Contextual AI evaluates 1046 queries with a cutoff of eight.",
+    "note": "Contextual AI evaluated 1,046 queries across four customer datasets. The chart compares three rerankers without printing their exact scores.",
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
-      "https://contextual.ai/blog/introducing-instruction-following-reranker"
+      "https://contextual.ai/blog/introducing-instruction-following-reranker",
+      "https://cdn.sanity.io/images/aw1pcv4c/production/7eea643929755d75eaca77835b86ba6c58ce08af-2000x1125.webp"
     ],
-    "added": "2026-11-20"
+    "added": "2026-11-20",
+    "metric": "nDCG@8"
   },
   {
     "id": "contextual-source-based-instructions",
@@ -76088,9 +76093,12 @@
     "confidence": "verified",
     "evidence": [
       "https://windsurf.com/blog/windsurf-wave-9-swe-1",
-      "https://devin.ai/blog/windsurf-wave-9-swe-1"
+      "https://devin.ai/blog/windsurf-wave-9-swe-1",
+      "https://exafunction.github.io/public/images/swe-1/swe-task-benchmark-1.png",
+      "https://ai.engineer/talks/JVuNPL5QO8Q-windsurf-everywhere-doing-everything-all-at-once"
     ],
-    "added": "2026-11-01"
+    "added": "2026-11-01",
+    "metric": "Blended score (0–10)"
   },
   {
     "id": "conversations-gone-awry",
@@ -85146,7 +85154,7 @@
     "version": "2025 (before 3.0)",
     "description": "Agents answer real agent requests from Cursor engineers in Cursor's harness. Graders compare against hand-curated solutions and check use of the codebase's existing abstractions.",
     "org": "Cursor",
-    "released": "2025-10",
+    "released": "2025-10-29",
     "links": {
       "site": "https://cursor.com/blog/composer"
     },
@@ -85160,7 +85168,9 @@
       "https://cursor.com/blog/composer",
       "https://cursor.com/blog/composer-1-5",
       "https://cursor.com/blog/cursorbench",
-      "https://cursor.com/cursorbench"
+      "https://cursor.com/cursorbench",
+      "https://ai.engineer/talks/fL1iJHtl51Q-building-cursor-composer",
+      "https://arxiv.org/html/2603.24477v1#S7.SS1"
     ],
     "added": "2026-11-01"
   },
@@ -115368,9 +115378,12 @@
     "confidence": "verified",
     "evidence": [
       "https://windsurf.com/blog/windsurf-wave-9-swe-1",
-      "https://devin.ai/blog/windsurf-wave-9-swe-1"
+      "https://devin.ai/blog/windsurf-wave-9-swe-1",
+      "https://exafunction.github.io/public/images/swe-1/end-to-end-benchmark-2.png",
+      "https://ai.engineer/talks/JVuNPL5QO8Q-windsurf-everywhere-doing-everything-all-at-once"
     ],
-    "added": "2026-11-01"
+    "added": "2026-11-01",
+    "metric": "Blended score (0–10)"
   },
   {
     "id": "endive",
@@ -150794,19 +150807,21 @@
     "format": "open-ended",
     "description": "Models answer questions using retrieved documents. Contextual AI compares responses across four customer datasets.",
     "org": "Contextual AI",
-    "released": "2025-03",
+    "released": "2025-03-04",
     "links": {
       "site": "https://contextual.ai/blog/introducing-grounded-language-model"
     },
     "access": "private",
-    "note": "The publisher reports Elo scores across customer domains.",
+    "note": "Models earn more Elo points for correct answers when many competitors answer incorrectly. The chart gives no exact ratings for individual models.",
     "unit": "elo",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
-      "https://contextual.ai/blog/introducing-grounded-language-model"
+      "https://contextual.ai/blog/introducing-grounded-language-model",
+      "https://cdn.sanity.io/images/aw1pcv4c/production/99f06082c806bc84af4d3c75a719d9383c995901-2000x1125.webp?w=2000&fm=webp&q=75"
     ],
-    "added": "2026-11-20"
+    "added": "2026-11-20",
+    "metric": "Groundedness Elo"
   },
   {
     "id": "prompt-injection-grounding-rag-google",
@@ -215392,16 +215407,19 @@
     "org": "Maydan Labs",
     "released": "2026-10",
     "links": {
-      "dataset": "https://huggingface.co/datasets/Maydanlabs/maydan-hf-rl-sampler"
+      "dataset": "https://huggingface.co/datasets/Maydanlabs/maydan-hf-rl-sampler",
+      "site": "https://www.maydanlabs.com/sampler/"
     },
     "access": "public",
-    "note": "The public sampler includes reference checks. Maydan Labs excludes its held-out tasks and private model results from the October 2026 release.",
+    "note": "Maydan Labs published ten sample tasks. It checked the reference actions on all ten. The release excludes held-out tasks and private model results. Maydan has no public model leaderboard for the sampler.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://huggingface.co/datasets/Maydanlabs/maydan-hf-rl-sampler",
-      "https://hub.harborframework.com/datasets/heytalal/maydan-hf-rl-sampler"
+      "https://hub.harborframework.com/datasets/heytalal/maydan-hf-rl-sampler",
+      "https://www.maydanlabs.com/sampler/",
+      "https://hub.harborframework.com/orgs/heytalal/datasets/maydan-hf-rl-sampler/1/versions"
     ],
     "added": "2026-11-19"
   },
@@ -226236,17 +226254,25 @@
     "level": "expert",
     "scoring": "verified",
     "format": "agent-task",
-    "description": "Agents complete multi-step tasks in virtual environments. Scored as horizon weighted average task completion compared with human time limits.",
+    "description": "Agents complete multi-step tasks in virtual environments. OpenAI compares their weighted task completion rates with human performance at several time limits.",
     "org": "METR",
     "released": "2024-03",
     "access": "unknown",
-    "note": "Precursor of the METR time horizon suite. OpenAI cards show it as a chart.",
+    "note": "OpenAI describes 86 tasks across 31 families in the GPT-4o card. METR reports 77 tasks across 30 families for GPT-4o and o1-preview. The charts omit exact model totals. These evaluations preceded the METR time horizon suite.",
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
-      "https://cdn.openai.com/o1-system-card.pdf"
-    ]
+      "https://cdn.openai.com/o1-system-card.pdf",
+      "https://metr.org/blog/2024-08-06-update-on-evaluations/",
+      "https://metr.org/evaluations/gpt-4o-report/",
+      "https://cdn.openai.com/gpt-4o-system-card.pdf",
+      "https://metr.org/evaluations/openai-o1-preview-report/",
+      "https://cdn.openai.com/o1-system-card-20241205.pdf"
+    ],
+    "links": {
+      "site": "https://metr.org/blog/2024-08-06-update-on-evaluations/"
+    }
   },
   {
     "id": "side-task-monitorability-metr-2026-12",
@@ -226329,18 +226355,20 @@
     "released": "2024-03",
     "links": {
       "repo": "https://github.com/METR/public-tasks",
-      "site": "https://metr.org/",
+      "site": "https://metr.org/measuring-autonomous-ai-capabilities/",
       "dataset": "https://github.com/METR/task-standard"
     },
     "access": "public",
-    "note": "METR marks the public example suite deprecated. Its repository lists 31 example tasks across ten families and summarizes a wider collection of 186 tasks.",
+    "note": "METR announced about 20 public examples on March 15, 2024. Its deprecated repository lists 31 examples across ten families. The repository summarizes a wider set of 186 tasks separately.",
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://github.com/METR/public-tasks",
       "https://github.com/METR/task-standard",
-      "https://www.aisi.gov.uk/blog/advanced-ai-evaluations-may-update"
+      "https://www.aisi.gov.uk/blog/advanced-ai-evaluations-may-update",
+      "https://metr.org/blog/2024-03-13-autonomy-evaluation-resources/",
+      "https://metr.org/measuring-autonomous-ai-capabilities/"
     ]
   },
   {
@@ -257318,7 +257346,7 @@
       "site": "https://huggingface.co/spaces/tiiuae/e2lmc-blog/blob/71472725b1a6aeca882d9479c7c3b8cdbee5ab4c/app/src/content/article.mdx#L868-L916"
     },
     "access": "public",
-    "note": "The authors used the confidence margin to select questions that showed improvement across checkpoints. This margin compares the correct answer’s log probability with the highest log probability among incorrect answers. The organizers plot accuracy and confidence margin separately. The release month follows the dataset repository.",
+    "note": "The authors chose questions where confidence improved across checkpoints. They measured the difference in log probability between the correct answer and the most likely wrong answer. The organizers plot accuracy and confidence separately. Neither chart labels the points numerically. The release month follows the dataset repository.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
@@ -257328,7 +257356,9 @@
       "https://huggingface.co/spaces/tiiuae/e2lmc-blog/resolve/71472725b1a6aeca882d9479c7c3b8cdbee5ab4c/app/src/content/assets/image/metric.png",
       "https://huggingface.co/spaces/tiiuae/e2lmc-blog/raw/71472725b1a6aeca882d9479c7c3b8cdbee5ab4c/app/src/content/article.mdx",
       "https://raw.githubusercontent.com/EleutherAI/lm-evaluation-harness/d6de81643928d653435c431bae19945d41d32520/lm_eval/tasks/e2lmc/noor/README.md",
-      "https://huggingface.co/spaces/tiiuae/e2lmc-blog/blob/71472725b1a6aeca882d9479c7c3b8cdbee5ab4c/app/src/content/article.mdx#L868-L916"
+      "https://huggingface.co/spaces/tiiuae/e2lmc-blog/blob/71472725b1a6aeca882d9479c7c3b8cdbee5ab4c/app/src/content/article.mdx#L868-L916",
+      "https://github.com/EleutherAI/lm-evaluation-harness/pull/3444",
+      "https://arxiv.org/abs/2506.07731"
     ],
     "added": "2026-11-19"
   },
@@ -321312,20 +321342,21 @@
     "scoring": "verified",
     "format": "open-ended",
     "description": "Language models generate long-form responses across six procedurally generated tasks with unique deterministic ground truths, enabling zero-noise atomic correctness, calibration, and confidence-ranking evaluation without external judges. Scored by unit-level accuracy and calibration metrics.",
-    "org": "Ido Amit et al.",
+    "org": "Ido Amit, Ido Galil and Ran El-Yaniv",
     "released": "2026-07",
     "links": {
       "paper": "https://proceedings.mlr.press/v306/amit26a.html",
       "repo": "https://github.com/IdoAmit198/SALT"
     },
     "access": "public",
-    "note": "Published at ICML 2026.",
+    "note": "The authors submitted the preprint on July 4, 2026. The ICML 2026 proceedings include the paper in PMLR volume 306, pages 2371–2430.",
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://proceedings.mlr.press/v306/amit26a.html",
-      "https://github.com/IdoAmit198/SALT"
+      "https://github.com/IdoAmit198/SALT",
+      "https://arxiv.org/abs/2607.03870"
     ],
     "added": "2026-12-10"
   },
@@ -328680,7 +328711,7 @@
       "dataset": "https://huggingface.co/datasets/AmitPrakash/algorithms-dataset"
     },
     "access": "public",
-    "note": "The highest public hub mean reward was 0.9333 for gpt-5-mini on 5 examples on 2025-11-21. The hub also lists gemini-3-pro-preview, gpt-5, gpt-4.1.",
+    "note": "On November 21, 2025, the highest mean reward on the public hub was 0.9333 for gpt-5-mini on five examples. The summary rounds to four significant digits. It gives no result for all 469 exercises. The hub also lists gemini-3-pro-preview, gpt-5 and gpt-4.1.",
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
@@ -328688,7 +328719,8 @@
       "https://app.primeintellect.ai/dashboard/environments/amitprakash2005/algorithms",
       "https://api.primeintellect.ai/api/v1/environmentshub/amitprakash2005/algorithms/@latest",
       "https://app.primeintellect.ai/dashboard/environments/amitprakash2005/algorithms/evals",
-      "https://huggingface.co/api/datasets/AmitPrakash/algorithms-dataset"
+      "https://huggingface.co/api/datasets/AmitPrakash/algorithms-dataset",
+      "https://datasets-server.huggingface.co/size?dataset=AmitPrakash/algorithms-dataset"
     ],
     "added": "2026-11-19",
     "metric": "Mean reward"
@@ -330299,15 +330331,19 @@
       "site": "https://blobfish.ai/benchmarks/semikongbench-100"
     },
     "access": "public",
-    "note": "The authors report oracle, replay, and negative controls. Their leaderboard had no complete 100-task model run as of November 19, 2026.",
+    "note": "Blobfish AI requires all 100 tasks on version 1.0.0 for a model ranking. It listed no qualifying model run on December 27, 2026. It reports the controls separately.",
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://huggingface.co/datasets/SamuelChien821/semikongbench-100/raw/main/README.md",
-      "https://hub.harborframework.com/datasets/blobfishai/semikongbench-100"
+      "https://hub.harborframework.com/datasets/blobfishai/semikongbench-100",
+      "https://blobfish.ai/benchmarks/semikongbench-100",
+      "https://github.com/blobfishai/semiconductor-agent-simulation",
+      "https://hub.harborframework.com/orgs/blobfishai/datasets/semikongbench-100/1/versions"
     ],
-    "added": "2026-11-19"
+    "added": "2026-11-19",
+    "metric": "SemiOpsScore"
   },
   {
     "id": "semsi-bench",
@@ -347124,7 +347160,7 @@
       "repo": "https://github.com/HKUSTDial/StatQA"
     },
     "access": "public",
-    "note": "The authors tested models on mini-StatQA, a stratified sample of 1,163 questions. They drew 117 of those questions for the human comparison. NeurIPS published the paper in 2024.",
+    "note": "The authors classify 7,401 questions as easy and 4,222 as hard. They evaluated models on mini-StatQA, a stratified sample of 1,163 questions. The human comparison used 117 of those questions. NeurIPS published the study in 2024.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
@@ -347133,7 +347169,10 @@
       "https://statqa.github.io/",
       "https://raw.githubusercontent.com/HKUSTDial/StatQA/HEAD/README.md",
       "https://arxiv.org/html/2406.07815v1#S2.SS2",
-      "https://arxiv.org/html/2406.07815v1#S3.SS1"
+      "https://arxiv.org/html/2406.07815v1#S3.SS1",
+      "https://arxiv.org/html/2406.07815v2#S2.T1",
+      "https://arxiv.org/html/2406.07815v2#S3.SS1",
+      "https://github.com/HKUSTDial/StatQA/blob/3d5f6b5b6926600dc952f39d79dfdef82999aeeb/README.md#L69-L71"
     ],
     "added": "2026-12-10",
     "metric": "Joint accuracy"
@@ -390194,12 +390233,15 @@
       "paper": "https://research.meta.ai/static/muse-wonder-model-card"
     },
     "access": "private",
-    "note": "Meta in-house eval reported in the Muse Wonder model card. The name says verifiable, but the card does not describe the grader. Part of Meta's PSI composite.",
+    "note": "Meta includes this internal browsing task in the Personal Superintelligence Index. Muse Wonder uses seven components. Muse Ember and Ember 1.1 use eight. The reports omit a standalone browsing score and grading rule.",
     "unit": "%",
     "better": "higher",
     "confidence": "likely",
     "evidence": [
-      "https://research.meta.ai/static/muse-wonder-model-card"
+      "https://research.meta.ai/static/muse-wonder-model-card",
+      "https://research.meta.ai/static/muse-ember-evaluation-report",
+      "https://research.meta.ai/static/muse-ember-1-1-evaluation-methodology",
+      "https://research.meta.ai/blog/muse-ember-1-1"
     ],
     "added": "2026-11-01"
   },
@@ -403464,10 +403506,12 @@
       "https://github.com/acheamponge/wassce-benchmark",
       "https://raw.githubusercontent.com/acheamponge/wassce-benchmark/140a2568db3c9dff1bff3c4a0ff2565eb82d862f/README.md",
       "https://raw.githubusercontent.com/acheamponge/wassce-benchmark/HEAD/scripts/summarize.py",
-      "https://github.com/acheamponge/wassce-benchmark/blob/140a2568db3c9dff1bff3c4a0ff2565eb82d862f/scripts/summarize.py#L46-L84"
+      "https://github.com/acheamponge/wassce-benchmark/blob/140a2568db3c9dff1bff3c4a0ff2565eb82d862f/scripts/summarize.py#L46-L84",
+      "https://news.algorythm.org/p/how-to-build-your-own-llm-benchmark",
+      "https://github.com/acheamponge/wassce-benchmark/tree/140a2568db3c9dff1bff3c4a0ff2565eb82d862f/results"
     ],
     "added": "2026-11-19",
-    "note": "The benchmark uses past exam papers. Core Mathematics serves as a control. Social Studies covers West African institutions and regional issues. The scoring script reports overall accuracy and four subject accuracies separately. Its CSV export also includes the gap between universal and region-specific subjects."
+    "note": "The benchmark uses past exam papers. Core Mathematics serves as a control. Social Studies covers West African institutions and regional issues. The scoring script reports overall accuracy and four subject accuracies separately. Its CSV export also includes the gap between universal and region-specific subjects. The public results folder contains only an empty placeholder at commit 140a2568."
   },
   {
     "id": "watchact",
@@ -405919,7 +405963,7 @@
       "site": "https://hunyuan.tencent.com/research/hy4-flash"
     },
     "access": "private",
-    "note": "Tencent reports that Hy4 flash matched or exceeded DeepSeek on all four workflow averages while taking about 6% fewer steps. Tencent gives no absolute quality scores.",
+    "note": "Tencent says Hy4 flash matched or exceeded DeepSeek-V4.1-Flash-1017 on four workflow averages. It used about 6% fewer steps and produced about 29% shorter single-turn outputs. Tencent gives no absolute quality scores.",
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
