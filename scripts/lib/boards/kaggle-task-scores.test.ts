@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import chess from '../../leaderboards/chessstate.ts';
 import hype from '../../leaderboards/kaggle-hypebench.ts';
 import dssg from '../../leaderboards/kaggle-dssg-berlin-social-care-agent-safety-pilot.ts';
 import { checkMeasureTables } from '../../../src/lib/measure-tables.ts';
@@ -127,3 +128,28 @@ for (const board of [hype, dssg]) {
     });
   });
 }
+
+test('ChessState pins the board and task versions and preserves the two published precisions', async t => {
+  const path = '/benchmarks/syedasimalishah/chessstate-exact-chess-board-reconstruction/versions/1';
+  assert.equal(chess.url, 'https://www.kaggle.com' + path);
+  assert.equal(chess.feed, 'https://www.kaggle.com/api/v1' + path + '/leaderboard');
+  assert.ok(!hype.feed?.includes('/versions/'));
+  const rows = source(false).rows.slice(0, 6);
+  for (const [i, row] of rows.entries()) {
+    row.taskResults = [cell('(Overall)', '', 1, i ? 0.6666666666666665 : 0),
+      cell('ChessState', 'syedasimalishah/chessstate', 1, i ? 0.6666666666666666 : 0)];
+  }
+  t.mock.method(globalThis, 'fetch', async (url: string) => {
+    assert.equal(url, chess.feed);
+    return new Response(JSON.stringify({ rows }));
+  });
+  const result = await chess.fetchWithTables!(() => undefined, retrieved);
+  assert.equal(result.rows.length, 6);
+  assert.equal(result.rows[0].score, 0);
+  assert.equal(result.rows[1].score, 0.6666666666666665);
+  assert.equal(result.tables.chessstate[0].rows[1].values[0], 0.6666666666666666);
+  Object.assign(rows[0].taskResults[1], { taskVersion: 2, taskVersionNullable: 2 });
+  await assert.rejects(chess.fetch(), /task identity or version/);
+  rows.shift();
+  await assert.rejects(chess.fetch(), /too few distinct model versions/);
+});

@@ -8,6 +8,7 @@ type Board = {
   benchmark: string;
   owner: string;
   slug: string;
+  boardVersion?: number;
   minimum: number;
   kind: 'fraction' | 'boolean';
   tasks: Task[];
@@ -106,8 +107,11 @@ function values(spec: Board, results: TaskCell[]) {
 }
 
 export function kaggleTaskScores(spec: Board): Leaderboard {
-  const feed = kaggleFeed(spec.owner, spec.slug);
-  const url = 'https://www.kaggle.com/benchmarks/' + spec.owner + '/' + spec.slug;
+  const version = spec.boardVersion;
+  if (version !== undefined) requireKaggle(Number.isSafeInteger(version) && version > 0, 'invalid benchmark version');
+  const suffix = version === undefined ? '' : '/versions/' + version;
+  const feed = kaggleFeed(spec.owner, spec.slug).replace(/\/leaderboard$/, suffix + '/leaderboard');
+  const url = 'https://www.kaggle.com/benchmarks/' + spec.owner + '/' + spec.slug + suffix;
   const binary = spec.kind === 'boolean';
   const unit = binary ? 'A pass is 1 and a failure is 0.' : 'Scores range from 0 to 1.';
   const headline = binary
