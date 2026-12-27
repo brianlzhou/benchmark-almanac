@@ -1551777,6 +1551777,2016 @@
       "note": "The authors report API token charges separately from runtime."
     }
   ],
+  "blobfish-consumer-litigation-bench": [
+    {
+      "key": "clb-paper-a-summary",
+      "title": "Harness A · Closed-book results",
+      "source": "https://blobfish.ai/clb/media/blobfish-clb-paper.pdf",
+      "retrieved": "2026-12-27",
+      "locator": "Table 6, p. 11. Table 5, p. 9. Equations 3 and 5, pp. 6 and 8.",
+      "condition": "Harness A used local tools without network access. Each provider ran eight independent trials on each of 50 public categories, for 400 runs per model.",
+      "note": "The results compare complete provider CLI systems. Anthropic offered High as its maximum reasoning tier. The other two systems used XHigh. The authors used 10,000 cluster bootstrap samples for the intervals.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "Strict Pass@1",
+          "definition": "Share of trials with full deterministic credit, passing pinpoint grounding and a compliant DOCX document.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "95% lower bound",
+          "definition": "Lower endpoint of the reported 95% confidence interval for Strict Pass@1.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "95% upper bound",
+          "definition": "Upper endpoint of the reported 95% confidence interval for Strict Pass@1.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Mean score",
+          "definition": "Mean deterministic score, including partial credit, across the evaluated trials.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Full deterministic credit",
+          "definition": "Share of trials with every deterministic finding correct, before the grounding and DOCX checks.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Pinpoint grounding",
+          "definition": "Share of trials passing the citation and required claim coverage checks.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 4 Neon",
+          "setting": "Google Antigravity · XHigh",
+          "model": "gemini-4-neon",
+          "values": [
+            71.5,
+            60.5,
+            81.8,
+            95.3,
+            72.2,
+            99.0
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "Anthropic CLI · High",
+          "model": "claude-opus-5-5",
+          "values": [
+            37.0,
+            25.8,
+            49.0,
+            84.5,
+            39.8,
+            97.2
+          ]
+        },
+        {
+          "label": "Grok 4.7",
+          "setting": "xAI CLI · XHigh",
+          "model": "grok-4-7",
+          "values": [
+            32.0,
+            23.0,
+            41.2,
+            83.9,
+            35.0,
+            89.0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "clb-paper-a-compliance",
+      "title": "Harness A · Document compliance and elapsed time",
+      "source": "https://blobfish.ai/clb/media/blobfish-clb-paper.pdf",
+      "retrieved": "2026-12-27",
+      "locator": "Table 9, p. 15, DOCX and wall time columns. Table 5, p. 9.",
+      "condition": "Harness A used local tools without network access. Each provider ran eight independent trials on each of 50 public categories, for 400 runs per model.",
+      "note": "Elapsed time includes the provider CLI. The paper reports time in seconds and does not establish equal compute budgets.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "DOCX compliance",
+          "definition": "Share of trials passing document structure and consistency checks.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Mean time",
+          "definition": "Mean elapsed time per run.",
+          "unit": "s",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Median time",
+          "definition": "Median elapsed time per run.",
+          "unit": "s",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "90th percentile",
+          "definition": "90th percentile of elapsed time per run.",
+          "unit": "s",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 4 Neon",
+          "setting": "Google Antigravity · XHigh",
+          "model": "gemini-4-neon",
+          "values": [
+            99.5,
+            430.2,
+            409.6,
+            602.3
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "Anthropic CLI · High",
+          "model": "claude-opus-5-5",
+          "values": [
+            100.0,
+            789.3,
+            731.1,
+            1139.2
+          ]
+        },
+        {
+          "label": "Grok 4.7",
+          "setting": "xAI CLI · XHigh",
+          "model": "grok-4-7",
+          "values": [
+            100.0,
+            435.9,
+            422.3,
+            629.8
+          ]
+        }
+      ]
+    },
+    {
+      "key": "clb-paper-a-w1",
+      "title": "Harness A · W1 · Discovery and privilege",
+      "source": "https://blobfish.ai/clb/media/blobfish-clb-paper.pdf",
+      "retrieved": "2026-12-27",
+      "locator": "Table 7, p. 13, W1, individual model columns. Table 5, p. 9.",
+      "condition": "The W1 domain covers 6 of the 50 public categories. Each provider ran eight closed-book trials per category.",
+      "note": "These trials also contribute to the Harness A total. The paper reports each model’s strict pass rate and its mean deterministic score.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "Strict Pass@1",
+          "definition": "Share of trials with full deterministic credit, passing pinpoint grounding and a compliant DOCX document.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Mean score",
+          "definition": "Mean deterministic score, including partial credit, across the evaluated trials.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 4 Neon",
+          "setting": "Google Antigravity · XHigh",
+          "model": "gemini-4-neon",
+          "values": [
+            62.5,
+            94.0
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "Anthropic CLI · High",
+          "model": "claude-opus-5-5",
+          "values": [
+            58.3,
+            93.0
+          ]
+        },
+        {
+          "label": "Grok 4.7",
+          "setting": "xAI CLI · XHigh",
+          "model": "grok-4-7",
+          "values": [
+            22.9,
+            82.8
+          ]
+        }
+      ]
+    },
+    {
+      "key": "clb-paper-a-w2",
+      "title": "Harness A · W2 · Depositions and motions",
+      "source": "https://blobfish.ai/clb/media/blobfish-clb-paper.pdf",
+      "retrieved": "2026-12-27",
+      "locator": "Table 7, p. 13, W2, individual model columns. Table 5, p. 9.",
+      "condition": "The W2 domain covers 6 of the 50 public categories. Each provider ran eight closed-book trials per category.",
+      "note": "These trials also contribute to the Harness A total. The paper reports each model’s strict pass rate and its mean deterministic score.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "Strict Pass@1",
+          "definition": "Share of trials with full deterministic credit, passing pinpoint grounding and a compliant DOCX document.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Mean score",
+          "definition": "Mean deterministic score, including partial credit, across the evaluated trials.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 4 Neon",
+          "setting": "Google Antigravity · XHigh",
+          "model": "gemini-4-neon",
+          "values": [
+            66.7,
+            97.2
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "Anthropic CLI · High",
+          "model": "claude-opus-5-5",
+          "values": [
+            33.3,
+            84.0
+          ]
+        },
+        {
+          "label": "Grok 4.7",
+          "setting": "xAI CLI · XHigh",
+          "model": "grok-4-7",
+          "values": [
+            29.2,
+            80.9
+          ]
+        }
+      ]
+    },
+    {
+      "key": "clb-paper-a-w3",
+      "title": "Harness A · W3 · Consumer protection",
+      "source": "https://blobfish.ai/clb/media/blobfish-clb-paper.pdf",
+      "retrieved": "2026-12-27",
+      "locator": "Table 7, p. 13, W3, individual model columns. Table 5, p. 9.",
+      "condition": "The W3 domain covers 9 of the 50 public categories. Each provider ran eight closed-book trials per category.",
+      "note": "These trials also contribute to the Harness A total. The paper reports each model’s strict pass rate and its mean deterministic score.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "Strict Pass@1",
+          "definition": "Share of trials with full deterministic credit, passing pinpoint grounding and a compliant DOCX document.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Mean score",
+          "definition": "Mean deterministic score, including partial credit, across the evaluated trials.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 4 Neon",
+          "setting": "Google Antigravity · XHigh",
+          "model": "gemini-4-neon",
+          "values": [
+            62.5,
+            91.1
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "Anthropic CLI · High",
+          "model": "claude-opus-5-5",
+          "values": [
+            37.5,
+            84.8
+          ]
+        },
+        {
+          "label": "Grok 4.7",
+          "setting": "xAI CLI · XHigh",
+          "model": "grok-4-7",
+          "values": [
+            43.1,
+            86.9
+          ]
+        }
+      ]
+    },
+    {
+      "key": "clb-paper-a-w4",
+      "title": "Harness A · W4 · Damages and restitution",
+      "source": "https://blobfish.ai/clb/media/blobfish-clb-paper.pdf",
+      "retrieved": "2026-12-27",
+      "locator": "Table 7, p. 13, W4, individual model columns. Table 5, p. 9.",
+      "condition": "The W4 domain covers 6 of the 50 public categories. Each provider ran eight closed-book trials per category.",
+      "note": "These trials also contribute to the Harness A total. The paper reports each model’s strict pass rate and its mean deterministic score.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "Strict Pass@1",
+          "definition": "Share of trials with full deterministic credit, passing pinpoint grounding and a compliant DOCX document.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Mean score",
+          "definition": "Mean deterministic score, including partial credit, across the evaluated trials.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 4 Neon",
+          "setting": "Google Antigravity · XHigh",
+          "model": "gemini-4-neon",
+          "values": [
+            75.0,
+            92.0
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "Anthropic CLI · High",
+          "model": "claude-opus-5-5",
+          "values": [
+            29.2,
+            79.3
+          ]
+        },
+        {
+          "label": "Grok 4.7",
+          "setting": "xAI CLI · XHigh",
+          "model": "grok-4-7",
+          "values": [
+            31.2,
+            77.4
+          ]
+        }
+      ]
+    },
+    {
+      "key": "clb-paper-a-w5",
+      "title": "Harness A · W5 · Structured records and class evidence",
+      "source": "https://blobfish.ai/clb/media/blobfish-clb-paper.pdf",
+      "retrieved": "2026-12-27",
+      "locator": "Table 7, p. 13, W5, individual model columns. Table 5, p. 9.",
+      "condition": "The W5 domain covers 7 of the 50 public categories. Each provider ran eight closed-book trials per category.",
+      "note": "These trials also contribute to the Harness A total. The paper reports each model’s strict pass rate and its mean deterministic score.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "Strict Pass@1",
+          "definition": "Share of trials with full deterministic credit, passing pinpoint grounding and a compliant DOCX document.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Mean score",
+          "definition": "Mean deterministic score, including partial credit, across the evaluated trials.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 4 Neon",
+          "setting": "Google Antigravity · XHigh",
+          "model": "gemini-4-neon",
+          "values": [
+            83.9,
+            98.0
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "Anthropic CLI · High",
+          "model": "claude-opus-5-5",
+          "values": [
+            23.2,
+            77.9
+          ]
+        },
+        {
+          "label": "Grok 4.7",
+          "setting": "xAI CLI · XHigh",
+          "model": "grok-4-7",
+          "values": [
+            28.6,
+            83.2
+          ]
+        }
+      ]
+    },
+    {
+      "key": "clb-paper-a-w6",
+      "title": "Harness A · W6 · Banking and contracts",
+      "source": "https://blobfish.ai/clb/media/blobfish-clb-paper.pdf",
+      "retrieved": "2026-12-27",
+      "locator": "Table 7, p. 13, W6, individual model columns. Table 5, p. 9.",
+      "condition": "The W6 domain covers 7 of the 50 public categories. Each provider ran eight closed-book trials per category.",
+      "note": "These trials also contribute to the Harness A total. The paper reports each model’s strict pass rate and its mean deterministic score.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "Strict Pass@1",
+          "definition": "Share of trials with full deterministic credit, passing pinpoint grounding and a compliant DOCX document.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Mean score",
+          "definition": "Mean deterministic score, including partial credit, across the evaluated trials.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 4 Neon",
+          "setting": "Google Antigravity · XHigh",
+          "model": "gemini-4-neon",
+          "values": [
+            98.2,
+            99.1
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "Anthropic CLI · High",
+          "model": "claude-opus-5-5",
+          "values": [
+            39.3,
+            82.7
+          ]
+        },
+        {
+          "label": "Grok 4.7",
+          "setting": "xAI CLI · XHigh",
+          "model": "grok-4-7",
+          "values": [
+            33.9,
+            86.0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "clb-paper-a-w7",
+      "title": "Harness A · W7 · Governance and vendors",
+      "source": "https://blobfish.ai/clb/media/blobfish-clb-paper.pdf",
+      "retrieved": "2026-12-27",
+      "locator": "Table 7, p. 13, W7, individual model columns. Table 5, p. 9.",
+      "condition": "The W7 domain covers 4 of the 50 public categories. Each provider ran eight closed-book trials per category.",
+      "note": "These trials also contribute to the Harness A total. The paper reports each model’s strict pass rate and its mean deterministic score.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "Strict Pass@1",
+          "definition": "Share of trials with full deterministic credit, passing pinpoint grounding and a compliant DOCX document.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Mean score",
+          "definition": "Mean deterministic score, including partial credit, across the evaluated trials.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 4 Neon",
+          "setting": "Google Antigravity · XHigh",
+          "model": "gemini-4-neon",
+          "values": [
+            65.6,
+            96.5
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "Anthropic CLI · High",
+          "model": "claude-opus-5-5",
+          "values": [
+            21.9,
+            91.3
+          ]
+        },
+        {
+          "label": "Grok 4.7",
+          "setting": "xAI CLI · XHigh",
+          "model": "grok-4-7",
+          "values": [
+            25.0,
+            86.1
+          ]
+        }
+      ]
+    },
+    {
+      "key": "clb-paper-a-w8",
+      "title": "Harness A · W8 · Employment and commercial disputes",
+      "source": "https://blobfish.ai/clb/media/blobfish-clb-paper.pdf",
+      "retrieved": "2026-12-27",
+      "locator": "Table 7, p. 13, W8, individual model columns. Table 5, p. 9.",
+      "condition": "The W8 domain covers 5 of the 50 public categories. Each provider ran eight closed-book trials per category.",
+      "note": "These trials also contribute to the Harness A total. The paper reports each model’s strict pass rate and its mean deterministic score.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "Strict Pass@1",
+          "definition": "Share of trials with full deterministic credit, passing pinpoint grounding and a compliant DOCX document.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Mean score",
+          "definition": "Mean deterministic score, including partial credit, across the evaluated trials.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 4 Neon",
+          "setting": "Google Antigravity · XHigh",
+          "model": "gemini-4-neon",
+          "values": [
+            50.0,
+            96.4
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "Anthropic CLI · High",
+          "model": "claude-opus-5-5",
+          "values": [
+            52.5,
+            87.1
+          ]
+        },
+        {
+          "label": "Grok 4.7",
+          "setting": "xAI CLI · XHigh",
+          "model": "grok-4-7",
+          "values": [
+            35.0,
+            87.0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "clb-paper-a-cohort-a",
+      "title": "Harness A · Authoring cohort A",
+      "source": "https://blobfish.ai/clb/media/blobfish-clb-paper.pdf",
+      "retrieved": "2026-12-27",
+      "locator": "Table 10, p. 15, cohort A. Table 5, p. 9.",
+      "condition": "The authors grouped 8 public categories by origin. This group covers one anchor category per domain. Each provider ran eight closed-book trials per category.",
+      "note": "Cohorts group categories by authorship. All use Harness A. The combined A + B group repeats the two component groups.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "Strict Pass@1",
+          "definition": "Share of trials with full deterministic credit, passing pinpoint grounding and a compliant DOCX document.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "95% lower bound",
+          "definition": "Lower endpoint of the reported 95% confidence interval for Strict Pass@1.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "95% upper bound",
+          "definition": "Upper endpoint of the reported 95% confidence interval for Strict Pass@1.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Mean score",
+          "definition": "Mean deterministic score, including partial credit, across the evaluated trials.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 4 Neon",
+          "setting": "Google Antigravity · XHigh",
+          "model": "gemini-4-neon",
+          "values": [
+            75.0,
+            50.0,
+            95.3,
+            95.5
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "Anthropic CLI · High",
+          "model": "claude-opus-5-5",
+          "values": [
+            62.5,
+            32.8,
+            89.1,
+            94.4
+          ]
+        },
+        {
+          "label": "Grok 4.7",
+          "setting": "xAI CLI · XHigh",
+          "model": "grok-4-7",
+          "values": [
+            25.0,
+            4.7,
+            48.4,
+            82.6
+          ]
+        }
+      ]
+    },
+    {
+      "key": "clb-paper-a-cohort-b",
+      "title": "Harness A · Authoring cohort B",
+      "source": "https://blobfish.ai/clb/media/blobfish-clb-paper.pdf",
+      "retrieved": "2026-12-27",
+      "locator": "Table 10, p. 15, cohort B. Table 5, p. 9.",
+      "condition": "The authors grouped 26 public categories by origin. This group covers the calibration categories. Each provider ran eight closed-book trials per category.",
+      "note": "Cohorts group categories by authorship. All use Harness A. The combined A + B group repeats the two component groups.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "Strict Pass@1",
+          "definition": "Share of trials with full deterministic credit, passing pinpoint grounding and a compliant DOCX document.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "95% lower bound",
+          "definition": "Lower endpoint of the reported 95% confidence interval for Strict Pass@1.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "95% upper bound",
+          "definition": "Upper endpoint of the reported 95% confidence interval for Strict Pass@1.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Mean score",
+          "definition": "Mean deterministic score, including partial credit, across the evaluated trials.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 4 Neon",
+          "setting": "Google Antigravity · XHigh",
+          "model": "gemini-4-neon",
+          "values": [
+            66.8,
+            50.5,
+            82.2,
+            96.4
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "Anthropic CLI · High",
+          "model": "claude-opus-5-5",
+          "values": [
+            23.6,
+            11.1,
+            38.5,
+            81.9
+          ]
+        },
+        {
+          "label": "Grok 4.7",
+          "setting": "xAI CLI · XHigh",
+          "model": "grok-4-7",
+          "values": [
+            33.2,
+            21.1,
+            45.7,
+            84.5
+          ]
+        }
+      ]
+    },
+    {
+      "key": "clb-paper-a-cohort-ab",
+      "title": "Harness A · Authoring cohort A + B",
+      "source": "https://blobfish.ai/clb/media/blobfish-clb-paper.pdf",
+      "retrieved": "2026-12-27",
+      "locator": "Table 10, p. 15, cohort A + B. Table 5, p. 9.",
+      "condition": "The authors grouped 34 public categories by origin. This group covers the union of cohorts A and B. Each provider ran eight closed-book trials per category.",
+      "note": "Cohorts group categories by authorship. All use Harness A. The combined A + B group repeats the two component groups.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "Strict Pass@1",
+          "definition": "Share of trials with full deterministic credit, passing pinpoint grounding and a compliant DOCX document.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "95% lower bound",
+          "definition": "Lower endpoint of the reported 95% confidence interval for Strict Pass@1.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "95% upper bound",
+          "definition": "Upper endpoint of the reported 95% confidence interval for Strict Pass@1.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Mean score",
+          "definition": "Mean deterministic score, including partial credit, across the evaluated trials.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 4 Neon",
+          "setting": "Google Antigravity · XHigh",
+          "model": "gemini-4-neon",
+          "values": [
+            68.8,
+            55.1,
+            81.6,
+            96.2
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "Anthropic CLI · High",
+          "model": "claude-opus-5-5",
+          "values": [
+            32.7,
+            19.5,
+            46.7,
+            84.8
+          ]
+        },
+        {
+          "label": "Grok 4.7",
+          "setting": "xAI CLI · XHigh",
+          "model": "grok-4-7",
+          "values": [
+            31.2,
+            21.0,
+            42.6,
+            84.1
+          ]
+        }
+      ]
+    },
+    {
+      "key": "clb-paper-a-cohort-c",
+      "title": "Harness A · Authoring cohort C",
+      "source": "https://blobfish.ai/clb/media/blobfish-clb-paper.pdf",
+      "retrieved": "2026-12-27",
+      "locator": "Table 10, p. 15, cohort C. Table 5, p. 9.",
+      "condition": "The authors grouped 16 public categories by origin. This group covers categories authored by GPT-6.3 Astra. Each provider ran eight closed-book trials per category.",
+      "note": "Cohorts group categories by authorship. All use Harness A. The combined A + B group repeats the two component groups.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "Strict Pass@1",
+          "definition": "Share of trials with full deterministic credit, passing pinpoint grounding and a compliant DOCX document.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "95% lower bound",
+          "definition": "Lower endpoint of the reported 95% confidence interval for Strict Pass@1.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "95% upper bound",
+          "definition": "Upper endpoint of the reported 95% confidence interval for Strict Pass@1.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Mean score",
+          "definition": "Mean deterministic score, including partial credit, across the evaluated trials.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 4 Neon",
+          "setting": "Google Antigravity · XHigh",
+          "model": "gemini-4-neon",
+          "values": [
+            77.3,
+            58.6,
+            93.0,
+            93.5
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "Anthropic CLI · High",
+          "model": "claude-opus-5-5",
+          "values": [
+            46.1,
+            25.0,
+            67.2,
+            83.8
+          ]
+        },
+        {
+          "label": "Grok 4.7",
+          "setting": "xAI CLI · XHigh",
+          "model": "grok-4-7",
+          "values": [
+            33.6,
+            17.2,
+            50.8,
+            83.4
+          ]
+        }
+      ]
+    },
+    {
+      "key": "clb-paper-a-paired",
+      "title": "Harness A · Six categories shared with the pilot",
+      "source": "https://blobfish.ai/clb/media/blobfish-clb-paper.pdf",
+      "retrieved": "2026-12-27",
+      "locator": "Table 11, p. 16, closed-book columns. Trial design on pp. 8–9.",
+      "condition": "The authors selected six categories from domains W4 and W5. Harness A used eight trials per category.",
+      "note": "These categories are part of the original 50. The trial design implies 48 runs per model. The one-trial pilot used Harness B.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "Strict Pass@1",
+          "definition": "Share of trials with full deterministic credit, passing pinpoint grounding and a compliant DOCX document.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Mean score",
+          "definition": "Mean deterministic score, including partial credit, across the evaluated trials.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Pinpoint grounding",
+          "definition": "Share of trials passing the citation and required claim coverage checks.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 4 Neon",
+          "setting": "Google Antigravity · XHigh",
+          "model": "gemini-4-neon",
+          "values": [
+            72.9,
+            95.9,
+            97.9
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "Anthropic CLI · High",
+          "model": "claude-opus-5-5",
+          "values": [
+            37.5,
+            85.5,
+            93.8
+          ]
+        },
+        {
+          "label": "Grok 4.7",
+          "setting": "xAI CLI · XHigh",
+          "model": "grok-4-7",
+          "values": [
+            20.8,
+            79.8,
+            81.2
+          ]
+        }
+      ]
+    },
+    {
+      "key": "clb-paper-b-pilot",
+      "title": "Harness B · Stateful Harbor pilot",
+      "source": "https://blobfish.ai/clb/media/blobfish-clb-paper.pdf",
+      "retrieved": "2026-12-27",
+      "locator": "Table 11, p. 16, Harbor pilot columns. Table 5, p. 9. Pilot limits on pp. 12 and 21.",
+      "condition": "The providers used Harbor MCP DatedWorld on six categories from W4 and W5. Each provider ran one trial per category, for 18 runs overall.",
+      "note": "The pilot describes six runs per model. The authors report no confidence intervals or significance tests. The paper gives no DatedWorld version for this pilot.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "Strict Pass@1",
+          "definition": "Share of trials with full deterministic credit, passing pinpoint grounding and a compliant DOCX document.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Mean score",
+          "definition": "Mean deterministic score, including partial credit, across the evaluated trials.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Pinpoint grounding",
+          "definition": "Share of trials passing the citation and required claim coverage checks.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "DOCX compliance",
+          "definition": "Share of trials passing document structure and consistency checks.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Mean time",
+          "definition": "Mean elapsed time per run.",
+          "unit": "s",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 4 Neon",
+          "setting": "Google Antigravity · XHigh",
+          "model": "gemini-4-neon",
+          "values": [
+            16.7,
+            78.6,
+            16.7,
+            66.7,
+            629.7
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "Anthropic CLI · High",
+          "model": "claude-opus-5-5",
+          "values": [
+            33.3,
+            93.2,
+            33.3,
+            100.0,
+            1316.3
+          ]
+        },
+        {
+          "label": "Grok 4.7",
+          "setting": "xAI CLI · XHigh",
+          "model": "grok-4-7",
+          "values": [
+            0.0,
+            55.4,
+            16.7,
+            66.7,
+            863.6
+          ]
+        }
+      ]
+    },
+    {
+      "key": "clb-paper-harbor-v4",
+      "title": "DatedWorld v4 · Canonical Harbor results",
+      "source": "https://blobfish.ai/clb/media/blobfish-clb-paper.pdf",
+      "retrieved": "2026-12-27",
+      "locator": "Table 12, p. 18, public frontier rows. Abstract, p. 1.",
+      "condition": "Four models each ran eight trials on 50 public categories in Canonical Harbor DatedWorld v4, for 400 trials per model and 1,600 overall.",
+      "note": "The frontier runs used Linux shell and Python without a submission linter. Table 12 reports a separate substantive rate without specifying its full scoring rule.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "Strict Pass@1",
+          "definition": "Share of trials with full deterministic credit, passing pinpoint grounding and a compliant DOCX document.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Substantive Pass@1",
+          "definition": "Share of trials the authors classified as substantive passes. Table 12 lists this separately from strict passes.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Mean score",
+          "definition": "Mean deterministic score, including partial credit, across the evaluated trials.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Valid schema",
+          "definition": "Share of trials that met the submission schema.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Pinpoint grounding",
+          "definition": "Share of trials passing the citation and required claim coverage checks.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "DOCX compliance",
+          "definition": "Share of trials passing document structure and consistency checks.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.3 Astra",
+          "setting": "Canonical Harbor · XHigh",
+          "model": "gpt-6-3-astra",
+          "values": [
+            58.0,
+            71.8,
+            92.6,
+            100.0,
+            98.5,
+            98.0
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "setting": "Canonical Harbor · XHigh",
+          "model": "gemini-4-neon",
+          "values": [
+            52.5,
+            68.2,
+            91.7,
+            100.0,
+            94.5,
+            98.2
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "Canonical Harbor · High",
+          "model": "claude-opus-5-5",
+          "values": [
+            44.0,
+            57.8,
+            91.1,
+            100.0,
+            84.0,
+            99.2
+          ]
+        },
+        {
+          "label": "Grok 4.7",
+          "setting": "Canonical Harbor · XHigh",
+          "model": "grok-4-7",
+          "values": [
+            19.2,
+            33.2,
+            83.6,
+            100.0,
+            66.8,
+            99.0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "clb-paper-qwen-legacy",
+      "title": "Qwen4-35B-A3B · Legacy public evaluation",
+      "source": "https://blobfish.ai/clb/media/blobfish-clb-paper.pdf",
+      "retrieved": "2026-12-27",
+      "locator": "Table 12, p. 18, legacy rows. Earlier figures on pp. 13–14. High-effort count on p. 15.",
+      "condition": "The legacy harness allowed one trial per public category without a submission linter. Each row gives the number of categories the authors counted.",
+      "note": "The denominators vary from 48 to 50. Table 12 gives 49 for the base model. Pages 13–14 describe a different 50-category base result. These arms do not support a matched comparison.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "Strict Pass@1",
+          "definition": "Share of trials with full deterministic credit, passing pinpoint grounding and a compliant DOCX document.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Substantive Pass@1",
+          "definition": "Share of trials the authors classified as substantive passes. Table 12 lists this separately from strict passes.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Mean score",
+          "definition": "Mean deterministic score, including partial credit, across the evaluated trials.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Valid schema",
+          "definition": "Share of trials that met the submission schema.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Pinpoint grounding",
+          "definition": "Share of trials passing the citation and required claim coverage checks.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "DOCX compliance",
+          "definition": "Share of trials passing document structure and consistency checks.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen4-35B-A3B",
+          "setting": "Arm 1 · Untrained base · Low · 49 categories",
+          "model": "qwen4-35b-a3b",
+          "values": [
+            2.0,
+            6.1,
+            33.8,
+            49.0,
+            14.3,
+            44.9
+          ]
+        },
+        {
+          "label": "Qwen4-35B-A3B",
+          "setting": "Arm 2a · Full-turn synthetic SFT · 50 categories",
+          "values": [
+            2.0,
+            2.0,
+            36.2,
+            98.0,
+            20.0,
+            76.0
+          ]
+        },
+        {
+          "label": "Qwen4-35B-A3B",
+          "setting": "Arm 2b · Think-masked SFT · 49 categories",
+          "values": [
+            2.0,
+            6.1,
+            28.1,
+            36.7,
+            12.2,
+            30.6
+          ]
+        },
+        {
+          "label": "Qwen4-35B-A3B",
+          "setting": "Cold-start SFT v3.1 · 50 categories",
+          "values": [
+            4.0,
+            4.0,
+            63.3,
+            96.0,
+            20.0,
+            84.0
+          ]
+        },
+        {
+          "label": "Qwen4-35B-A3B",
+          "setting": "GSPO iteration 12 · Low · 50 categories",
+          "values": [
+            12.0,
+            14.0,
+            70.4,
+            98.0,
+            82.0,
+            96.0
+          ]
+        },
+        {
+          "label": "Qwen4-35B-A3B",
+          "setting": "GSPO iteration 12 · High · 48 categories",
+          "values": [
+            16.7,
+            27.1,
+            66.4,
+            91.7,
+            81.3,
+            91.7
+          ]
+        }
+      ]
+    },
+    {
+      "key": "clb-paper-qwen-xhigh",
+      "title": "Qwen4-35B-A3B · Matched XHigh public evaluation",
+      "source": "https://blobfish.ai/clb/media/blobfish-clb-paper.pdf",
+      "retrieved": "2026-12-27",
+      "locator": "Table 12, p. 18, matched public rows. Section 5.6, p. 15.",
+      "condition": "Both Qwen variants used XHigh reasoning, tabular Python tools and a closed-book submission linter. Each ran once on all 50 public categories.",
+      "note": "The authors changed the tool configuration from the legacy evaluation. The linter checks submission structure and quotations. These rows belong to a separate comparison.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "Strict Pass@1",
+          "definition": "Share of trials with full deterministic credit, passing pinpoint grounding and a compliant DOCX document.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Substantive Pass@1",
+          "definition": "Share of trials the authors classified as substantive passes. Table 12 lists this separately from strict passes.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Mean score",
+          "definition": "Mean deterministic score, including partial credit, across the evaluated trials.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Valid schema",
+          "definition": "Share of trials that met the submission schema.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Pinpoint grounding",
+          "definition": "Share of trials passing the citation and required claim coverage checks.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "DOCX compliance",
+          "definition": "Share of trials passing document structure and consistency checks.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen4-35B-A3B",
+          "setting": "GSPO iteration 12 · XHigh",
+          "values": [
+            20.0,
+            24.0,
+            75.1,
+            98.0,
+            90.0,
+            98.0
+          ]
+        },
+        {
+          "label": "Qwen4-35B-A3B",
+          "setting": "Untrained base · XHigh",
+          "model": "qwen4-35b-a3b",
+          "values": [
+            26.0,
+            32.0,
+            81.1,
+            98.0,
+            98.0,
+            98.0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "clb-paper-a-strict-any-plugin",
+      "title": "Harness A · Strict pass at least once · plug-in",
+      "source": "https://blobfish.ai/clb/media/blobfish-clb-paper.pdf",
+      "retrieved": "2026-12-27",
+      "locator": "Table 20, p. 26, Pass@k (plug-in), k = 2–8. Equations 5–8, pp. 8–9.",
+      "condition": "Harness A used local tools without network access. Each provider ran eight independent trials on each of 50 public categories, for 400 runs per model.",
+      "note": "The plug-in estimator treats each category’s observed success rate as its probability of success on independent trials. The single-trial result appears in the Harness A summary.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "Pass@2",
+          "definition": "Estimated probability of a strict pass in at least one of 2 trials, averaged across the 50 categories.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Pass@3",
+          "definition": "Estimated probability of a strict pass in at least one of 3 trials, averaged across the 50 categories.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Pass@4",
+          "definition": "Estimated probability of a strict pass in at least one of 4 trials, averaged across the 50 categories.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Pass@5",
+          "definition": "Estimated probability of a strict pass in at least one of 5 trials, averaged across the 50 categories.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Pass@6",
+          "definition": "Estimated probability of a strict pass in at least one of 6 trials, averaged across the 50 categories.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Pass@7",
+          "definition": "Estimated probability of a strict pass in at least one of 7 trials, averaged across the 50 categories.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Pass@8",
+          "definition": "Estimated probability of a strict pass in at least one of 8 trials, averaged across the 50 categories.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 4 Neon",
+          "setting": "Google Antigravity · XHigh",
+          "model": "gemini-4-neon",
+          "values": [
+            76.9,
+            78.9,
+            79.8,
+            80.3,
+            80.7,
+            80.9,
+            81.1
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "Anthropic CLI · High",
+          "model": "claude-opus-5-5",
+          "values": [
+            43.1,
+            46.3,
+            48.3,
+            49.7,
+            50.7,
+            51.5,
+            52.2
+          ]
+        },
+        {
+          "label": "Grok 4.7",
+          "setting": "xAI CLI · XHigh",
+          "model": "grok-4-7",
+          "values": [
+            42.8,
+            48.4,
+            51.7,
+            54.0,
+            55.5,
+            56.7,
+            57.6
+          ]
+        }
+      ]
+    },
+    {
+      "key": "clb-paper-a-strict-any-unbiased",
+      "title": "Harness A · Strict pass at least once · unbiased",
+      "source": "https://blobfish.ai/clb/media/blobfish-clb-paper.pdf",
+      "retrieved": "2026-12-27",
+      "locator": "Table 20, p. 26, Pass@k (unbiased), k = 2–8. Equations 5–8, pp. 8–9.",
+      "condition": "Harness A used local tools without network access. Each provider ran eight independent trials on each of 50 public categories, for 400 runs per model.",
+      "note": "The unbiased estimator samples without replacement from each set of eight trials. The single-trial result appears in the Harness A summary.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "Pass@2",
+          "definition": "Estimated probability of a strict pass in at least one of 2 trials, averaged across the 50 categories.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Pass@3",
+          "definition": "Estimated probability of a strict pass in at least one of 3 trials, averaged across the 50 categories.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Pass@4",
+          "definition": "Estimated probability of a strict pass in at least one of 4 trials, averaged across the 50 categories.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Pass@5",
+          "definition": "Estimated probability of a strict pass in at least one of 5 trials, averaged across the 50 categories.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Pass@6",
+          "definition": "Estimated probability of a strict pass in at least one of 6 trials, averaged across the 50 categories.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Pass@7",
+          "definition": "Estimated probability of a strict pass in at least one of 7 trials, averaged across the 50 categories.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Pass@8",
+          "definition": "Estimated probability of a strict pass in at least one of 8 trials, averaged across the 50 categories.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 4 Neon",
+          "setting": "Google Antigravity · XHigh",
+          "model": "gemini-4-neon",
+          "values": [
+            77.7,
+            79.6,
+            80.5,
+            81.0,
+            81.4,
+            81.8,
+            82.0
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "Anthropic CLI · High",
+          "model": "claude-opus-5-5",
+          "values": [
+            43.9,
+            47.6,
+            50.1,
+            51.9,
+            53.4,
+            54.8,
+            56.0
+          ]
+        },
+        {
+          "label": "Grok 4.7",
+          "setting": "xAI CLI · XHigh",
+          "model": "grok-4-7",
+          "values": [
+            44.4,
+            50.8,
+            54.7,
+            57.3,
+            59.2,
+            60.8,
+            62.0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "clb-paper-a-strict-all-plugin",
+      "title": "Harness A · Strict pass every time · plug-in",
+      "source": "https://blobfish.ai/clb/media/blobfish-clb-paper.pdf",
+      "retrieved": "2026-12-27",
+      "locator": "Table 20, p. 26, Pass^k (plug-in), k = 2–8. Equations 5–8, pp. 8–9.",
+      "condition": "Harness A used local tools without network access. Each provider ran eight independent trials on each of 50 public categories, for 400 runs per model.",
+      "note": "The plug-in estimator treats each category’s observed success rate as its probability of success on independent trials. The single-trial result appears in the Harness A summary.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "Pass^2",
+          "definition": "Estimated probability of a strict pass in all of 2 trials, averaged across the 50 categories.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Pass^3",
+          "definition": "Estimated probability of a strict pass in all of 3 trials, averaged across the 50 categories.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Pass^4",
+          "definition": "Estimated probability of a strict pass in all of 4 trials, averaged across the 50 categories.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Pass^5",
+          "definition": "Estimated probability of a strict pass in all of 5 trials, averaged across the 50 categories.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Pass^6",
+          "definition": "Estimated probability of a strict pass in all of 6 trials, averaged across the 50 categories.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Pass^7",
+          "definition": "Estimated probability of a strict pass in all of 7 trials, averaged across the 50 categories.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Pass^8",
+          "definition": "Estimated probability of a strict pass in all of 8 trials, averaged across the 50 categories.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 4 Neon",
+          "setting": "Google Antigravity · XHigh",
+          "model": "gemini-4-neon",
+          "values": [
+            66.1,
+            62.6,
+            60.1,
+            58.3,
+            56.9,
+            55.8,
+            54.9
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "Anthropic CLI · High",
+          "model": "claude-opus-5-5",
+          "values": [
+            30.9,
+            28.1,
+            26.4,
+            25.3,
+            24.5,
+            24.0,
+            23.5
+          ]
+        },
+        {
+          "label": "Grok 4.7",
+          "setting": "xAI CLI · XHigh",
+          "model": "grok-4-7",
+          "values": [
+            21.2,
+            16.0,
+            13.0,
+            11.1,
+            9.9,
+            9.0,
+            8.4
+          ]
+        }
+      ]
+    },
+    {
+      "key": "clb-paper-a-strict-all-unbiased",
+      "title": "Harness A · Strict pass every time · unbiased",
+      "source": "https://blobfish.ai/clb/media/blobfish-clb-paper.pdf",
+      "retrieved": "2026-12-27",
+      "locator": "Table 20, p. 26, Pass^k (unbiased), k = 2–8. Equations 5–8, pp. 8–9.",
+      "condition": "Harness A used local tools without network access. Each provider ran eight independent trials on each of 50 public categories, for 400 runs per model.",
+      "note": "The unbiased estimator samples without replacement from each set of eight trials. The single-trial result appears in the Harness A summary.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "Pass^2",
+          "definition": "Estimated probability of a strict pass in all of 2 trials, averaged across the 50 categories.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Pass^3",
+          "definition": "Estimated probability of a strict pass in all of 3 trials, averaged across the 50 categories.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Pass^4",
+          "definition": "Estimated probability of a strict pass in all of 4 trials, averaged across the 50 categories.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Pass^5",
+          "definition": "Estimated probability of a strict pass in all of 5 trials, averaged across the 50 categories.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Pass^6",
+          "definition": "Estimated probability of a strict pass in all of 6 trials, averaged across the 50 categories.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Pass^7",
+          "definition": "Estimated probability of a strict pass in all of 7 trials, averaged across the 50 categories.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Pass^8",
+          "definition": "Estimated probability of a strict pass in all of 8 trials, averaged across the 50 categories.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 4 Neon",
+          "setting": "Google Antigravity · XHigh",
+          "model": "gemini-4-neon",
+          "values": [
+            65.3,
+            61.0,
+            57.8,
+            55.2,
+            53.2,
+            51.5,
+            50.0
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "Anthropic CLI · High",
+          "model": "claude-opus-5-5",
+          "values": [
+            30.1,
+            26.9,
+            24.9,
+            23.6,
+            22.8,
+            22.2,
+            22.0
+          ]
+        },
+        {
+          "label": "Grok 4.7",
+          "setting": "xAI CLI · XHigh",
+          "model": "grok-4-7",
+          "values": [
+            19.6,
+            13.8,
+            10.5,
+            8.5,
+            7.3,
+            6.5,
+            6.0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "clb-paper-a-det-any-plugin",
+      "title": "Harness A · Full deterministic credit at least once · plug-in",
+      "source": "https://blobfish.ai/clb/media/blobfish-clb-paper.pdf",
+      "retrieved": "2026-12-27",
+      "locator": "Table 20, p. 26, Det100@k (plug-in), k = 2–8. Equations 5–8, pp. 8–9.",
+      "condition": "Harness A used local tools without network access. Each provider ran eight independent trials on each of 50 public categories, for 400 runs per model.",
+      "note": "The plug-in estimator treats each category’s observed success rate as its probability of success on independent trials. The single-trial result appears in the Harness A summary.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "Det100@2",
+          "definition": "Estimated probability of full deterministic credit in at least one of 2 trials, averaged across the 50 categories.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Det100@3",
+          "definition": "Estimated probability of full deterministic credit in at least one of 3 trials, averaged across the 50 categories.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Det100@4",
+          "definition": "Estimated probability of full deterministic credit in at least one of 4 trials, averaged across the 50 categories.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Det100@5",
+          "definition": "Estimated probability of full deterministic credit in at least one of 5 trials, averaged across the 50 categories.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Det100@6",
+          "definition": "Estimated probability of full deterministic credit in at least one of 6 trials, averaged across the 50 categories.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Det100@7",
+          "definition": "Estimated probability of full deterministic credit in at least one of 7 trials, averaged across the 50 categories.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Det100@8",
+          "definition": "Estimated probability of full deterministic credit in at least one of 8 trials, averaged across the 50 categories.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 4 Neon",
+          "setting": "Google Antigravity · XHigh",
+          "model": "gemini-4-neon",
+          "values": [
+            77.0,
+            78.9,
+            79.8,
+            80.3,
+            80.7,
+            80.9,
+            81.1
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "Anthropic CLI · High",
+          "model": "claude-opus-5-5",
+          "values": [
+            45.0,
+            47.8,
+            49.5,
+            50.7,
+            51.6,
+            52.3,
+            52.9
+          ]
+        },
+        {
+          "label": "Grok 4.7",
+          "setting": "xAI CLI · XHigh",
+          "model": "grok-4-7",
+          "values": [
+            44.3,
+            49.5,
+            52.8,
+            55.0,
+            56.7,
+            57.9,
+            58.9
+          ]
+        }
+      ]
+    },
+    {
+      "key": "clb-paper-a-det-all-plugin",
+      "title": "Harness A · Full deterministic credit every time · plug-in",
+      "source": "https://blobfish.ai/clb/media/blobfish-clb-paper.pdf",
+      "retrieved": "2026-12-27",
+      "locator": "Table 20, p. 26, Det100^k (plug-in), k = 2–8. Equations 5–8, pp. 8–9.",
+      "condition": "Harness A used local tools without network access. Each provider ran eight independent trials on each of 50 public categories, for 400 runs per model.",
+      "note": "The plug-in estimator treats each category’s observed success rate as its probability of success on independent trials. The single-trial result appears in the Harness A summary.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "Det100^2",
+          "definition": "Estimated probability of full deterministic credit in all of 2 trials, averaged across the 50 categories.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Det100^3",
+          "definition": "Estimated probability of full deterministic credit in all of 3 trials, averaged across the 50 categories.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Det100^4",
+          "definition": "Estimated probability of full deterministic credit in all of 4 trials, averaged across the 50 categories.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Det100^5",
+          "definition": "Estimated probability of full deterministic credit in all of 5 trials, averaged across the 50 categories.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Det100^6",
+          "definition": "Estimated probability of full deterministic credit in all of 6 trials, averaged across the 50 categories.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Det100^7",
+          "definition": "Estimated probability of full deterministic credit in all of 7 trials, averaged across the 50 categories.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Det100^8",
+          "definition": "Estimated probability of full deterministic credit in all of 8 trials, averaged across the 50 categories.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 4 Neon",
+          "setting": "Google Antigravity · XHigh",
+          "model": "gemini-4-neon",
+          "values": [
+            67.5,
+            64.5,
+            62.6,
+            61.2,
+            60.2,
+            59.4,
+            58.8
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "Anthropic CLI · High",
+          "model": "claude-opus-5-5",
+          "values": [
+            34.5,
+            32.1,
+            30.8,
+            29.9,
+            29.3,
+            29.0,
+            28.7
+          ]
+        },
+        {
+          "label": "Grok 4.7",
+          "setting": "xAI CLI · XHigh",
+          "model": "grok-4-7",
+          "values": [
+            25.7,
+            21.6,
+            19.3,
+            17.9,
+            17.0,
+            16.4,
+            16.0
+          ]
+        }
+      ]
+    }
+  ],
   "rteb": [
     {
       "key": "rteb-v1-multilingual",
