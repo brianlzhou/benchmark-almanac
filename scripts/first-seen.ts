@@ -160,6 +160,16 @@ const credits = new Map([
 // participant is a new observation. Never infer a rename from equal scores alone.
 type Identity = [entry: string, setting: string | null, harness: string | null];
 const corrections: [board: string, feed: string, before: Identity, after: Identity, score?: number][] = [];
+// WebWatcher names model families in Table 1. Removing guessed snapshot
+// links leaves the same results, including each separate retrieval run.
+for (const [model, label, harness] of [
+  ['gemini-2-5-flash-sep-2025', 'Gemini-2.5-flash', 'Direct Inference'],
+  ['gemini-2-5-flash-sep-2025', 'Gemini-2.5-flash', 'RAG Workflow'],
+  ['gpt-4o-mar-2025', 'GPT-4o', 'Direct Inference'],
+  ['gpt-4o-mar-2025', 'GPT-4o', 'RAG Workflow'],
+  ['gemini-2-5-pro-jun-2025', 'Gemini-2.5-Pro', 'Reasoning Model'],
+] as const) corrections.push(['hle-vl', 'https://arxiv.org/html/2508.05748',
+  [model, null, harness], ['~' + label, null, harness]]);
 // GLEE contestant names do not establish a model identity.
 for (const [model, agent] of [
   ['claude-2', '2'],
