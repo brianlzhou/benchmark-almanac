@@ -53,7 +53,7 @@ const targets = {
   'springprompt-overall': '087baef1b04cb668abf9f6fb8e04b7b01463a6a9dae64e1600783e6e24ea1bbd',
   'studyarena-audio': '07b60d261d1624597c8489a65c76585768b6ca857794ad6de95d2e6d34a62de5',
   'studyarena-image': '90f06b40411d22433a4a5f9f6b6911a39cd0ddfa3367b5fb623d50ec90527e56',
-  'swe-bench-arena': 'c28bd04666cc667917dc23e32ac4a61972ebe486762f6082ae2bea60f28af768',
+  'swe-bench-arena': '2423bbf67ca2f28ea9045e9745027c478884b21774b8c5dafdc42a0fc650e71e',
   'tuesday-work-index': '806b6432286a23ca321267b2503841fa2c4aefe7d050875a97726403481c276e',
   'twinenv-bench': '660ecc39e8056ec61755848e6743079d1f9981d4d13b1d320808ab7e8f0d6844',
   'vals-harness-benchmark': '4a5f7da0aeee87609cdc0ebca8769ed58fbcf7ad1b63887ac845de42c97f77d2',
