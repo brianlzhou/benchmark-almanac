@@ -648540,6 +648540,220 @@
       ]
     }
   ],
+  "conversa-italian-2024": [
+    {
+      "key": "conversa-fusco-2024",
+      "title": "Italian minimal pairs · 2024 architecture comparison",
+      "source": "https://ceur-ws.org/Vol-3878/45_main_long.pdf",
+      "locator": "Fusco et al. (2024), p. 5, Table 4, final column. Section 2.4 on p. 4 gives the test size. Table 2 on p. 5 gives model sizes.",
+      "retrieved": "2026-12-27",
+      "condition": "The authors evaluated five architectures on the same 344 pairs using lm-eval 0.4.3. They used byte-pair encoding for the comparison.",
+      "note": "The GroNLP model had prior training in English and an Italian adaptation. The authors trained the other four models on their Italian corpus. Table 4 gives no definition for ±.",
+      "displayDecimals": 2,
+      "columns": [
+        {
+          "name": "COnVERSA score",
+          "definition": "The authors’ overall score for the 344 Italian minimal pairs, on the original decimal scale.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Reported ±",
+          "definition": "The number printed after ± in the same cell. The authors do not specify the uncertainty measure.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "GroNLP GPT-2s",
+          "setting": "121M parameters · GPT-2 small adapted to Italian",
+          "values": [
+            0.73,
+            0.02
+          ]
+        },
+        {
+          "label": "BERT",
+          "setting": "113M parameters · Bidirectional transformer trained on the study corpus",
+          "values": [
+            0.43,
+            0.02
+          ]
+        },
+        {
+          "label": "LSTMx2",
+          "setting": "65M parameters · Two recurrent layers of 650 units each",
+          "values": [
+            0.48,
+            0.03
+          ]
+        },
+        {
+          "label": "LSTMx1",
+          "setting": "36M parameters · One recurrent layer of 650 units",
+          "values": [
+            0.52,
+            0.03
+          ]
+        },
+        {
+          "label": "eMG-RNN",
+          "setting": "73M parameters · One eMG-RNN layer of 650 units",
+          "values": [
+            0.61,
+            0.01
+          ]
+        }
+      ]
+    }
+  ],
+  "egolife-with-memory": [
+    {
+      "key": "egolifeqa-egorag-lookback",
+      "title": "EgoLifeQA · Retrieval by required history",
+      "source": "https://arxiv.org/html/2503.03803",
+      "locator": "Yang et al., Table 6, Section 5, “The Effects of EgoRAG”.",
+      "retrieved": "2026-12-27",
+      "displayDecimals": 1,
+      "condition": "The authors report results for one participant’s 500 questions. The first two systems answer from 30-minute segments. EgoGPT+EgoRAG retrieves evidence across segments.",
+      "note": "The columns group questions by how far back the answer requires looking. The paper gives no bin counts or overall score here. It does not identify the EgoGPT training variant.",
+      "columns": [
+        {
+          "name": "< 2h",
+          "definition": "Multiple-choice accuracy for questions requiring less than two hours of history.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "2h – 6h",
+          "definition": "Multiple-choice accuracy for questions requiring two to six hours of history.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "6h – 24h",
+          "definition": "Multiple-choice accuracy for questions requiring six to 24 hours of history.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "> 24h",
+          "definition": "Multiple-choice accuracy for questions requiring more than 24 hours of history.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini-1.5-Pro",
+          "setting": "30-minute segment without EgoRAG",
+          "values": [
+            27.9,
+            14.8,
+            25,
+            18.4
+          ]
+        },
+        {
+          "label": "EgoGPT",
+          "setting": "30-minute segment without EgoRAG",
+          "values": [
+            28.2,
+            29.1,
+            26.8,
+            25
+          ]
+        },
+        {
+          "label": "EgoGPT+EgoRAG",
+          "setting": "EgoRAG retrieval across segments",
+          "values": [
+            27.2,
+            35.7,
+            38.9,
+            35.4
+          ]
+        }
+      ]
+    },
+    {
+      "key": "egolifeqa-egogpt-captions",
+      "title": "EgoLifeQA · Caption source comparison",
+      "source": "https://arxiv.org/html/2503.03803",
+      "locator": "Yang et al., Table 7, Section 5, “Analysis of EgoGPT Variants”.",
+      "retrieved": "2026-12-27",
+      "displayDecimals": 1,
+      "condition": "The authors vary the captions that EgoRAG searches. Table 7 names EgoGPT trained on EgoIT-99K+D1 as the answer model. D1 adds footage from the first day.",
+      "note": "The first three rows use human annotations. The two combined video and audio settings repeat the averages on the leaderboard, 33.1% with EgoIT-99K and 36.0% with EgoIT-99K+D1. The paper does not clarify whether these were separate runs.",
+      "columns": [
+        {
+          "name": "Avg.",
+          "definition": "The authors’ reported average multiple-choice accuracy for each caption source.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Narration",
+          "setting": "visual input · audio input · human annotation",
+          "values": [
+            31.5
+          ]
+        },
+        {
+          "label": "Transcript",
+          "setting": "no visual input · audio input · human annotation",
+          "values": [
+            29.6
+          ]
+        },
+        {
+          "label": "Visual-Audio Caption",
+          "setting": "visual input · audio input · human annotation",
+          "values": [
+            45.5
+          ]
+        },
+        {
+          "label": "EgoGPT (Audio Only)",
+          "setting": "no visual input · audio input · EgoIT-99K",
+          "values": [
+            27.2
+          ]
+        },
+        {
+          "label": "EgoGPT (Audio Only)",
+          "setting": "no visual input · audio input · EgoIT-99K+D1",
+          "values": [
+            28.1
+          ]
+        },
+        {
+          "label": "EgoGPT (Visual Only)",
+          "setting": "visual input · no audio input · EgoIT-99K",
+          "values": [
+            31.2
+          ]
+        },
+        {
+          "label": "EgoGPT (Visual Only)",
+          "setting": "visual input · no audio input · EgoIT-99K+D1",
+          "values": [
+            33.6
+          ]
+        }
+      ]
+    }
+  ],
   "egoshift": [
     {
       "key": "tasks",
