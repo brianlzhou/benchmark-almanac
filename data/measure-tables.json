@@ -1405,6 +1405,581 @@
       ]
     }
   ],
+  "blobfish-taiwan-construction-bench": [
+    {
+      "key": "tcb-2026-12-23-controls",
+      "title": "Calibration proof · Pooled controls",
+      "source": "https://blobfish.ai/tcb/media/blobfish-xd-construction-calibration-proof.pdf",
+      "locator": "PDF creation date 2026-12-23. Section 2, p. 1, CP-3A and CP-3B.",
+      "retrieved": "2026-12-27",
+      "condition": "Each row combines models in one calibration regime. The authors report completed verdict accuracy and a strict pass rate over all runs.",
+      "columns": [
+        {
+          "name": "Completed verdict accuracy",
+          "definition": "Percentage of completed runs receiving full verdict credit.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Raw strict pass rate",
+          "definition": "Percentage of all attempted runs meeting the strict pass criteria.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Total runs",
+          "definition": "Number of runs, including those that did not complete.",
+          "unit": "runs",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Completed runs",
+          "definition": "Number of completed runs used to calculate verdict accuracy.",
+          "unit": "runs",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Correct verdicts",
+          "definition": "Completed runs receiving full verdict credit.",
+          "unit": "runs",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Strict passes",
+          "definition": "Number of runs that met the full strict pass criteria.",
+          "unit": "runs",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "note": "The two rates use different denominators. This proof gives no model-level strict pass rates. The paper repeats the completed verdict counts in Table 9.",
+      "displayDecimals": 1,
+      "rows": [
+        {
+          "label": "CP-3A pooled models",
+          "setting": "Open-book baseline",
+          "values": [
+            97.6,
+            70.5,
+            44,
+            42,
+            41,
+            31
+          ]
+        },
+        {
+          "label": "CP-3B pooled models",
+          "setting": "Taiwan statutory probe",
+          "values": [
+            40.0,
+            25.0,
+            12,
+            10,
+            4,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tcb-2026-12-26-cp3a",
+      "title": "Study 1 · Open-book control",
+      "source": "https://blobfish.ai/tcb/media/blobfish-tcb-paper.pdf",
+      "locator": "PDF creation date 2026-12-26. Tables 8–9, p. 10, CP-3A columns.",
+      "retrieved": "2026-12-27",
+      "condition": "Four models each attempted 11 views of 10 tasks. The authors evaluated verdict accuracy over 42 completed runs out of 44 attempts.",
+      "columns": [
+        {
+          "name": "Completed verdict accuracy",
+          "definition": "Percentage of completed runs receiving full verdict credit.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Correct verdicts",
+          "definition": "Completed runs receiving full verdict credit.",
+          "unit": "runs",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Completed runs",
+          "definition": "Number of completed runs used to calculate verdict accuracy.",
+          "unit": "runs",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Total runs",
+          "definition": "Number of runs, including those that did not complete.",
+          "unit": "runs",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "note": "A completed run can receive full verdict credit without passing the stricter end-to-end evaluation. The calibration proof gives the pooled strict rate.",
+      "displayDecimals": 1,
+      "rows": [
+        {
+          "label": "GPT-6.3 Astra",
+          "setting": "Frontier harness · Max",
+          "model": "gpt-6-3-astra",
+          "values": [
+            100.0,
+            11,
+            11,
+            11
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "Frontier harness · High",
+          "model": "claude-opus-5-5",
+          "values": [
+            100.0,
+            11,
+            11,
+            11
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "setting": "Frontier harness · XHigh",
+          "model": "gemini-4-neon",
+          "values": [
+            100.0,
+            10,
+            10,
+            11
+          ]
+        },
+        {
+          "label": "Grok 4.7",
+          "setting": "Frontier harness · XHigh",
+          "model": "grok-4-7",
+          "values": [
+            90.0,
+            9,
+            10,
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tcb-2026-12-26-cp3b",
+      "title": "Study 2 · Taiwan statutory probe",
+      "source": "https://blobfish.ai/tcb/media/blobfish-tcb-paper.pdf",
+      "locator": "PDF creation date 2026-12-26. Tables 8–9, p. 10, CP-3B columns. Section 5.2, p. 7.",
+      "retrieved": "2026-12-27",
+      "condition": "Three models each attempted four tasks, including a negative control. The authors evaluated verdict accuracy over 10 completed runs out of 12 attempts.",
+      "columns": [
+        {
+          "name": "Completed verdict accuracy",
+          "definition": "Percentage of completed runs receiving full verdict credit.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Class C failure rate",
+          "definition": "Percentage of completed runs the authors attributed to statutory or engineering knowledge errors.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Correct verdicts",
+          "definition": "Completed runs receiving full verdict credit.",
+          "unit": "runs",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Completed runs",
+          "definition": "Number of completed runs used to calculate verdict accuracy.",
+          "unit": "runs",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Total runs",
+          "definition": "Number of runs, including those that did not complete.",
+          "unit": "runs",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "note": "Grok 4.7 had no runs in this study. The paper attributes its absence to provider access. The completed sample differs from the open-book control.",
+      "displayDecimals": 1,
+      "rows": [
+        {
+          "label": "GPT-6.3 Astra",
+          "setting": "Frontier harness · Max",
+          "model": "gpt-6-3-astra",
+          "values": [
+            50.0,
+            50.0,
+            2,
+            4,
+            4
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "Frontier harness · High",
+          "model": "claude-opus-5-5",
+          "values": [
+            33.3,
+            66.7,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "setting": "Frontier harness · XHigh",
+          "model": "gemini-4-neon",
+          "values": [
+            33.3,
+            66.7,
+            1,
+            3,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tcb-2026-12-26-harbor-v4",
+      "title": "Study 3 · Harbor DatedWorld v4",
+      "source": "https://blobfish.ai/tcb/media/blobfish-tcb-paper.pdf",
+      "locator": "PDF creation date 2026-12-26. Table 10, p. 11, four frontier rows. Study design on pp. 7 and 11.",
+      "retrieved": "2026-12-27",
+      "condition": "Table 10 reports 1,809 Harbor DatedWorld v4 runs and says each of the 50 public tasks has equal weight in strict pass@1.",
+      "columns": [
+        {
+          "name": "Strict Pass@1",
+          "definition": "Average strict pass rate across the 50 tasks, weighting each task by 1/50.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Full verdict credit",
+          "definition": "Percentage receiving full verdict credit, independent of the other strict pass requirements.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Mean score",
+          "definition": "Mean deterministic score including partial credit.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Grounding",
+          "definition": "Reported citation grounding rate.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Pass@k",
+          "definition": "Reported probability of at least one strict pass across the trials. The table gives no common k.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Pass^k",
+          "definition": "Reported probability of passing every trial. The table gives no common k.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Verified runs",
+          "definition": "Number of verified runs for this model across the 50 tasks.",
+          "unit": "runs",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Mean elapsed time",
+          "definition": "Average elapsed time per run in seconds.",
+          "unit": "s",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "note": "Blobfish’s research page describes these four percentages as results across the 500 tasks. Its model coverage counts differ. Figure 5 in the paper displays 536 runs. The authors give no common trial count for the two multi-trial measures.",
+      "displayDecimals": 1,
+      "rows": [
+        {
+          "label": "Gemini 4 Neon",
+          "setting": "Harbor DatedWorld v4 · XHigh",
+          "model": "gemini-4-neon",
+          "values": [
+            51.9,
+            54.4,
+            85.2,
+            98.2,
+            52.3,
+            51.3,
+            614,
+            857
+          ],
+          "harnessId": "harbor"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "setting": "Harbor DatedWorld v4 · XHigh",
+          "model": "claude-opus-5-5",
+          "values": [
+            48.8,
+            52.9,
+            81.8,
+            97.1,
+            48.8,
+            48.8,
+            323,
+            1174
+          ],
+          "harnessId": "harbor"
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "setting": "Harbor DatedWorld v4 · Max",
+          "model": "gpt-6-3-astra",
+          "values": [
+            41.0,
+            42.2,
+            80.8,
+            98.7,
+            41.4,
+            40.6,
+            530,
+            528
+          ],
+          "harnessId": "harbor"
+        },
+        {
+          "label": "Grok 4.7",
+          "setting": "Harbor DatedWorld v4 · XHigh",
+          "model": "grok-4-7",
+          "values": [
+            22.6,
+            26.4,
+            69.5,
+            94.0,
+            23.6,
+            21.6,
+            342,
+            1184
+          ],
+          "harnessId": "harbor"
+        }
+      ]
+    },
+    {
+      "key": "tcb-2026-12-26-harbor-pooled",
+      "title": "Study 3 · Pooled frontier runs",
+      "source": "https://blobfish.ai/tcb/media/blobfish-tcb-paper.pdf",
+      "locator": "PDF creation date 2026-12-26. Abstract, p. 1. Table 10, p. 11.",
+      "retrieved": "2026-12-27",
+      "condition": "The authors pooled all 1,809 verified frontier runs in Harbor DatedWorld v4. Each run contributes once.",
+      "columns": [
+        {
+          "name": "Pooled strict pass rate",
+          "definition": "Percentage of verified runs meeting the strict pass criteria.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Strict passes",
+          "definition": "Number of runs that met the full strict pass criteria.",
+          "unit": "runs",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Verified runs",
+          "definition": "Number of verified runs across the four frontier models.",
+          "unit": "runs",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "note": "The four models contributed unequal numbers of runs. The individual Strict Pass@1 scores give each task equal weight. The pooled row excludes the separate Qwen evaluation.",
+      "displayDecimals": 1,
+      "rows": [
+        {
+          "label": "Four frontier models combined",
+          "setting": "Harbor DatedWorld v4 · 50 public tasks",
+          "values": [
+            43.7,
+            790,
+            1809
+          ],
+          "harnessId": "harbor"
+        }
+      ]
+    },
+    {
+      "key": "tcb-2026-12-26-qwen-public",
+      "title": "Study 4 · Qwen4-35B-A3B training variants",
+      "source": "https://blobfish.ai/tcb/media/blobfish-tcb-paper.pdf",
+      "locator": "PDF creation date 2026-12-26. Table 11, p. 12. Trial design on p. 11. Variant names on pp. 1 and 9.",
+      "retrieved": "2026-12-27",
+      "condition": "Each variant ran once on each of 50 public tasks in Harbor DatedWorld v4. The study covers eight domains and 150 evaluations.",
+      "columns": [
+        {
+          "name": "Strict Pass@1",
+          "definition": "Percentage of the 50 single trials meeting the complete strict pass criteria.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Mean score",
+          "definition": "Mean deterministic score including partial credit.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Grounding",
+          "definition": "Reported citation grounding rate.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Valid JSON",
+          "definition": "Percentage of trials producing valid JSON.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Workpaper compliance",
+          "definition": "Percentage of trials passing the spreadsheet workpaper checks.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Strict passes",
+          "definition": "Number of runs that met the full strict pass criteria.",
+          "unit": "runs",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "note": "The two trained variants each passed 23 of 50 trials. They have different mean scores and workpaper results. The released v10 checkpoint adds post-training after supervised training.",
+      "displayDecimals": 1,
+      "rows": [
+        {
+          "label": "Qwen4-35B-A3B",
+          "setting": "Untrained base · one trial per task",
+          "model": "qwen4-35b-a3b",
+          "values": [
+            12.0,
+            56.3,
+            80.0,
+            86.0,
+            14.0,
+            6
+          ],
+          "harnessId": "harbor"
+        },
+        {
+          "label": "TCB-Qwen4-35B-A3B-SFT",
+          "setting": "v10 · Two-stage supervised training · one trial per task",
+          "values": [
+            46.0,
+            85.8,
+            94.0,
+            98.0,
+            52.0,
+            23
+          ],
+          "harnessId": "harbor"
+        },
+        {
+          "label": "TCB-Qwen4-35B-A3B",
+          "setting": "v10 · Released checkpoint · one trial per task",
+          "values": [
+            46.0,
+            83.1,
+            94.0,
+            98.0,
+            54.0,
+            23
+          ],
+          "harnessId": "harbor"
+        }
+      ]
+    },
+    {
+      "key": "tcb-2026-12-26-qwen-verdict",
+      "title": "Study 4 · Verdict accuracy and elapsed time",
+      "source": "https://blobfish.ai/tcb/media/blobfish-tcb-paper.pdf",
+      "locator": "PDF creation date 2026-12-26. Table 10, p. 11, two Qwen rows. Table 11, p. 12.",
+      "retrieved": "2026-12-27",
+      "condition": "The authors used Harbor DatedWorld v4 on the 50 public tasks. The verifier checked the spreadsheet, bilingual memo and verdict together.",
+      "columns": [
+        {
+          "name": "Full verdict credit",
+          "definition": "Percentage receiving full verdict credit, independent of the other strict pass requirements.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Mean elapsed time",
+          "definition": "Average elapsed time per run in seconds.",
+          "unit": "s",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "note": "These are additional measurements from the same single-trial comparison. Table 10 reports these columns for the base and released variants only.",
+      "displayDecimals": 1,
+      "rows": [
+        {
+          "label": "TCB-Qwen4-35B-A3B",
+          "setting": "v10 · Released checkpoint · one trial per task",
+          "values": [
+            50.0,
+            216
+          ],
+          "harnessId": "harbor"
+        },
+        {
+          "label": "Qwen4-35B-A3B",
+          "setting": "Untrained base · one trial per task",
+          "model": "qwen4-35b-a3b",
+          "values": [
+            12.0,
+            337
+          ],
+          "harnessId": "harbor"
+        }
+      ]
+    }
+  ],
   "chessbench-v1-vora": [
     {
       "key": "v1-20260324-0c9c81dd-4096",
