@@ -2599785,6 +2599785,5864 @@
           ]
         }
       ]
+    },
+    {
+      "source": "https://hitfactorapp.com/benchmark/views",
+      "retrieved": "2026-12-27",
+      "locator": "Day 30, T1_TITLE, 2026-12-v2 baseline preview",
+      "condition": "The preview covers 253 videos on 40 channels. Each channel has equal weight. The models receive channel history.",
+      "key": "day30-253-t1-title",
+      "title": "Day 30 · Title and concept",
+      "columns": [
+        {
+          "name": "Accuracy",
+          "definition": "Pairwise ranking accuracy from Kendall’s tau-b. Chance scores 50%.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Accuracy low",
+          "definition": "Lower end of the 95% interval.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Accuracy high",
+          "definition": "Upper end of the 95% interval.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Ties at half credit",
+          "definition": "Pairwise prediction accuracy with half credit for a tie.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "3× breakout",
+          "definition": "Share of the top fifth that reached three times the baseline.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "5× breakout",
+          "definition": "Share of the top fifth that reached five times the baseline.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Flops",
+          "definition": "Share of the predicted top fifth counted as flops.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Latency",
+          "definition": "Time per video.",
+          "unit": "seconds",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Significant channels",
+          "definition": "Channels with p below 0.05 out of 40.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Cost",
+          "definition": "Cost per video. Hitfactor gives no cost for its system.",
+          "unit": "USD",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM",
+          "values": [
+            62.257,
+            56.9214,
+            67.0878,
+            61.6488,
+            41.25,
+            24.5833,
+            6.875,
+            3.005,
+            5,
+            0.004575
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM",
+          "values": [
+            66.0174,
+            61.3105,
+            70.2896,
+            65.6488,
+            41.4583,
+            26.25,
+            5.625,
+            2.165,
+            4,
+            0.002565
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized",
+          "values": [
+            71.6573,
+            67.7849,
+            75.4338,
+            71.619,
+            42.5,
+            26.25,
+            6.25,
+            3.895,
+            11,
+            null
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM",
+          "values": [
+            64.2569,
+            59.3637,
+            68.8818,
+            64.1488,
+            42.5,
+            26.25,
+            5,
+            2.08,
+            6,
+            0.002866
+          ]
+        }
+      ]
+    },
+    {
+      "source": "https://hitfactorapp.com/benchmark/views",
+      "retrieved": "2026-12-27",
+      "locator": "Day 30, T1_TITLE, 2026-12-v2 baseline preview",
+      "condition": "The preview covers 253 videos on 40 channels. Each channel has equal weight. The models receive channel history.",
+      "key": "day30-253-t1-title-channels",
+      "title": "Day 30 · Title and concept by channel",
+      "columns": [
+        {
+          "name": "Videos",
+          "definition": "Videos on this channel.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Accuracy",
+          "definition": "Pairwise ranking accuracy from Kendall’s tau-b. Chance scores 50%.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Ties at half credit",
+          "definition": "Pairwise prediction accuracy with half credit for a tie.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Spearman ρ",
+          "definition": "Rank correlation between predicted and observed views.",
+          "unit": "correlation",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Permutation p",
+          "definition": "Probability from the publisher’s permutation test.",
+          "unit": "probability",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Significant",
+          "definition": "One if the permutation p-value is below 0.05. Zero otherwise.",
+          "unit": "indicator",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Cost",
+          "definition": "Cost per video. Hitfactor gives no cost for its system.",
+          "unit": "USD",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Latency",
+          "definition": "Reported time per video on this channel.",
+          "unit": "ms",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @agenticengineering-ag",
+          "values": [
+            7,
+            42.4906,
+            42.8571,
+            -0.218218,
+            0.722028,
+            0,
+            0.005083,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @amazonwebservices",
+          "values": [
+            6,
+            27.6393,
+            30,
+            -0.5161,
+            0.917108,
+            0,
+            0.004502,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @apexoneit",
+          "values": [
+            7,
+            59.759,
+            59.5238,
+            0.126131,
+            0.337666,
+            0,
+            0.004525,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @averysmith",
+          "values": [
+            5,
+            70,
+            70,
+            0.6,
+            0.242476,
+            0,
+            0.004521,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @beneater",
+          "values": [
+            4,
+            95.6435,
+            91.6667,
+            0.948683,
+            0.080992,
+            0,
+            0.003844,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @benstackdev",
+          "values": [
+            7,
+            52.5031,
+            52.381,
+            0,
+            0.490351,
+            0,
+            0.004239,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @byteofgeek",
+          "values": [
+            7,
+            80.8607,
+            78.5714,
+            0.778312,
+            0.041596,
+            1,
+            0.004509,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @cloudinary",
+          "values": [
+            6,
+            57.4536,
+            56.6667,
+            0.151794,
+            0.417758,
+            0,
+            0.004597,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @code-unpacked",
+          "values": [
+            7,
+            74.3975,
+            73.8095,
+            0.558581,
+            0.089291,
+            0,
+            0.004658,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @confluent",
+          "values": [
+            7,
+            86.0041,
+            83.3333,
+            0.815374,
+            0.016698,
+            1,
+            0.004687,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @convology",
+          "values": [
+            7,
+            72.5282,
+            71.4286,
+            0.600099,
+            0.115088,
+            0,
+            0.004579,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @danielstenberg",
+          "values": [
+            4,
+            50,
+            50,
+            0,
+            0.629337,
+            0,
+            0.004088,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @effect-ts",
+          "values": [
+            7,
+            69.518,
+            69.0476,
+            0.540562,
+            0.149385,
+            0,
+            0.004097,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @eie_for_you",
+          "values": [
+            7,
+            50,
+            50,
+            0.018019,
+            0.557144,
+            0,
+            0.004686,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @geekslesson",
+          "values": [
+            7,
+            60.2869,
+            59.5238,
+            0.256978,
+            0.324468,
+            0,
+            0.004329,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @greatscottlab",
+          "values": [
+            7,
+            80.9524,
+            80.9524,
+            0.821429,
+            0.031397,
+            1,
+            0.004503,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @hyperautomationlabs1045",
+          "values": [
+            7,
+            74.3975,
+            73.8095,
+            0.648675,
+            0.087091,
+            0,
+            0.004762,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @jonocatliff",
+          "values": [
+            4,
+            50,
+            50,
+            0,
+            0.628437,
+            0,
+            0.004681,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @kirodotdev",
+          "values": [
+            7,
+            79.1091,
+            76.1905,
+            0.692345,
+            0.056994,
+            0,
+            0.004045,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @logan-sec",
+          "values": [
+            7,
+            44.8566,
+            45.2381,
+            -0.14825,
+            0.669333,
+            0,
+            0.004291,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @lovable",
+          "values": [
+            4,
+            59.1287,
+            58.3333,
+            0.105409,
+            0.505849,
+            0,
+            0.004233,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @markjszymanski",
+          "values": [
+            7,
+            42.4906,
+            42.8571,
+            -0.218218,
+            0.721228,
+            0,
+            0.004371,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @mavenanalytics",
+          "values": [
+            4,
+            66.6667,
+            66.6667,
+            0.4,
+            0.382962,
+            0,
+            0.004897,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @microsoftazure",
+          "values": [
+            6,
+            73.3333,
+            73.3333,
+            0.714286,
+            0.137186,
+            0,
+            0.004659,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @microsoftdeveloper",
+          "values": [
+            7,
+            64.6385,
+            64.2857,
+            0.198206,
+            0.231877,
+            0,
+            0.00447,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @microsoftlearn",
+          "values": [
+            7,
+            54.8795,
+            54.7619,
+            0.14415,
+            0.440056,
+            0,
+            0.004669,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @mikeshah",
+          "values": [
+            7,
+            64.0859,
+            61.9048,
+            0.374352,
+            0.262974,
+            0,
+            0.004897,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @mspowerplatform",
+          "values": [
+            7,
+            74.3975,
+            73.8095,
+            0.594619,
+            0.085791,
+            0,
+            0.004669,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @ncommander",
+          "values": [
+            7,
+            86.0041,
+            83.3333,
+            0.852437,
+            0.017398,
+            1,
+            0.004554,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @nextgentechera07",
+          "values": [
+            7,
+            82.5407,
+            80.9524,
+            0.763763,
+            0.029197,
+            1,
+            0.005117,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @notion",
+          "values": [
+            7,
+            66.6667,
+            66.6667,
+            0.464286,
+            0.188981,
+            0,
+            0.004442,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @paloaltonetworks",
+          "values": [
+            7,
+            75.7172,
+            73.8095,
+            0.630062,
+            0.084392,
+            0,
+            0.004837,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @relume_ai",
+          "values": [
+            6,
+            61.6775,
+            60,
+            0.277746,
+            0.347465,
+            0,
+            0.004499,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @salesforce",
+          "values": [
+            4,
+            22.6139,
+            25,
+            -0.632456,
+            0.916508,
+            0,
+            0.004802,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @springsourcedev",
+          "values": [
+            7,
+            70.5738,
+            69.0476,
+            0.518875,
+            0.140586,
+            0,
+            0.004712,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @texasinstruments",
+          "values": [
+            7,
+            64.6385,
+            64.2857,
+            0.378394,
+            0.229077,
+            0,
+            0.004187,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @the_ai_vice",
+          "values": [
+            6,
+            60,
+            60,
+            0.142857,
+            0.358964,
+            0,
+            0.005451,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @timetoprogram-yt",
+          "values": [
+            6,
+            36.1987,
+            36.6667,
+            -0.318874,
+            0.827117,
+            0,
+            0.00488,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @wltechblog",
+          "values": [
+            6,
+            22.3974,
+            23.3333,
+            -0.637748,
+            0.959004,
+            0,
+            0.004933,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @zerotoui",
+          "values": [
+            7,
+            63.2314,
+            61.9048,
+            0.28068,
+            0.272873,
+            0,
+            0.004298,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @agenticengineering-ag",
+          "values": [
+            7,
+            66.6667,
+            66.6667,
+            0.428571,
+            0.182482,
+            0,
+            0.002773,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @amazonwebservices",
+          "values": [
+            6,
+            43.0993,
+            43.3333,
+            -0.20292,
+            0.70373,
+            0,
+            0.002564,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @apexoneit",
+          "values": [
+            7,
+            71.4286,
+            71.4286,
+            0.535714,
+            0.119688,
+            0,
+            0.002561,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @averysmith",
+          "values": [
+            5,
+            65.8114,
+            65,
+            0.46169,
+            0.317368,
+            0,
+            0.002546,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @beneater",
+          "values": [
+            4,
+            83.3333,
+            83.3333,
+            0.8,
+            0.170283,
+            0,
+            0.002142,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @benstackdev",
+          "values": [
+            7,
+            69.518,
+            69.0476,
+            0.396412,
+            0.147485,
+            0,
+            0.002525,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @byteofgeek",
+          "values": [
+            7,
+            66.6667,
+            66.6667,
+            0.607143,
+            0.191181,
+            0,
+            0.002503,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @cloudinary",
+          "values": [
+            6,
+            63.8013,
+            63.3333,
+            0.492805,
+            0.294871,
+            0,
+            0.002498,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @code-unpacked",
+          "values": [
+            7,
+            71.4286,
+            71.4286,
+            0.5,
+            0.119888,
+            0,
+            0.002682,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @confluent",
+          "values": [
+            7,
+            71.4286,
+            71.4286,
+            0.535714,
+            0.116588,
+            0,
+            0.002558,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @convology",
+          "values": [
+            7,
+            71.4286,
+            71.4286,
+            0.607143,
+            0.123588,
+            0,
+            0.002488,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @danielstenberg",
+          "values": [
+            4,
+            77.3861,
+            75,
+            0.632456,
+            0.248875,
+            0,
+            0.002864,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @effect-ts",
+          "values": [
+            7,
+            61.9048,
+            61.9048,
+            0.357143,
+            0.279772,
+            0,
+            0.002434,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @eie_for_you",
+          "values": [
+            7,
+            74.3975,
+            73.8095,
+            0.5766,
+            0.088291,
+            0,
+            0.002789,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @geekslesson",
+          "values": [
+            7,
+            74.3975,
+            73.8095,
+            0.684712,
+            0.088791,
+            0,
+            0.002402,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @greatscottlab",
+          "values": [
+            7,
+            66.6667,
+            66.6667,
+            0.5,
+            0.187381,
+            0,
+            0.002489,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @hyperautomationlabs1045",
+          "values": [
+            7,
+            52.381,
+            52.381,
+            0.142857,
+            0.50235,
+            0,
+            0.002594,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @jonocatliff",
+          "values": [
+            4,
+            95.6435,
+            91.6667,
+            0.948683,
+            0.081992,
+            0,
+            0.002518,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @kirodotdev",
+          "values": [
+            7,
+            80.9524,
+            80.9524,
+            0.75,
+            0.032197,
+            1,
+            0.002287,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @logan-sec",
+          "values": [
+            7,
+            76.1905,
+            76.1905,
+            0.642857,
+            0.067193,
+            0,
+            0.002289,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @lovable",
+          "values": [
+            4,
+            50,
+            50,
+            -0.2,
+            0.627837,
+            0,
+            0.002321,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @markjszymanski",
+          "values": [
+            7,
+            85.7143,
+            85.7143,
+            0.785714,
+            0.017098,
+            1,
+            0.002424,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @mavenanalytics",
+          "values": [
+            4,
+            50,
+            50,
+            0.2,
+            0.625437,
+            0,
+            0.002576,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @microsoftazure",
+          "values": [
+            6,
+            66.6667,
+            66.6667,
+            0.371429,
+            0.230977,
+            0,
+            0.002569,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @microsoftdeveloper",
+          "values": [
+            7,
+            64.6385,
+            64.2857,
+            0.198206,
+            0.228877,
+            0,
+            0.002488,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @microsoftlearn",
+          "values": [
+            7,
+            50,
+            50,
+            0.074125,
+            0.557244,
+            0,
+            0.002543,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @mikeshah",
+          "values": [
+            7,
+            61.9048,
+            61.9048,
+            0.357143,
+            0.281872,
+            0,
+            0.002744,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @mspowerplatform",
+          "values": [
+            7,
+            82.5407,
+            80.9524,
+            0.781947,
+            0.030697,
+            1,
+            0.002569,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @ncommander",
+          "values": [
+            7,
+            71.4286,
+            71.4286,
+            0.571429,
+            0.116188,
+            0,
+            0.002733,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @nextgentechera07",
+          "values": [
+            7,
+            76.1905,
+            76.1905,
+            0.714286,
+            0.069893,
+            0,
+            0.002816,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @notion",
+          "values": [
+            7,
+            72.5282,
+            71.4286,
+            0.600099,
+            0.113089,
+            0,
+            0.00259,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @paloaltonetworks",
+          "values": [
+            7,
+            80.9524,
+            80.9524,
+            0.821429,
+            0.035696,
+            1,
+            0.002657,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @relume_ai",
+          "values": [
+            6,
+            73.3333,
+            73.3333,
+            0.542857,
+            0.136186,
+            0,
+            0.002586,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @salesforce",
+          "values": [
+            4,
+            33.3333,
+            33.3333,
+            -0.4,
+            0.835616,
+            0,
+            0.002641,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @springsourcedev",
+          "values": [
+            7,
+            70.5738,
+            69.0476,
+            0.518875,
+            0.140586,
+            0,
+            0.002596,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @texasinstruments",
+          "values": [
+            7,
+            55.1434,
+            54.7619,
+            0,
+            0.445555,
+            0,
+            0.002441,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @the_ai_vice",
+          "values": [
+            6,
+            53.3333,
+            53.3333,
+            0.142857,
+            0.49685,
+            0,
+            0.002885,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @timetoprogram-yt",
+          "values": [
+            6,
+            60.7417,
+            60,
+            0.382518,
+            0.358464,
+            0,
+            0.002777,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @wltechblog",
+          "values": [
+            6,
+            20,
+            20,
+            -0.771429,
+            0.972303,
+            0,
+            0.002732,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @zerotoui",
+          "values": [
+            7,
+            57.1429,
+            57.1429,
+            0.25,
+            0.39696,
+            0,
+            0.002352,
+            2165
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @agenticengineering-ag",
+          "values": [
+            7,
+            85.7143,
+            85.7143,
+            0.857143,
+            0.013899,
+            1,
+            null,
+            4091
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @amazonwebservices",
+          "values": [
+            6,
+            40,
+            40,
+            -0.314286,
+            0.763724,
+            0,
+            null,
+            8609
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @apexoneit",
+          "values": [
+            7,
+            47.619,
+            47.619,
+            -0.285714,
+            0.618338,
+            0,
+            null,
+            2900
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @averysmith",
+          "values": [
+            5,
+            70,
+            70,
+            0.6,
+            0.242476,
+            0,
+            null,
+            7310
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @beneater",
+          "values": [
+            4,
+            83.3333,
+            83.3333,
+            0.8,
+            0.170283,
+            0,
+            null,
+            8608
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @benstackdev",
+          "values": [
+            7,
+            80.9524,
+            80.9524,
+            0.75,
+            0.031197,
+            1,
+            null,
+            3905
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @byteofgeek",
+          "values": [
+            7,
+            80.9524,
+            80.9524,
+            0.821429,
+            0.035796,
+            1,
+            null,
+            7181
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @cloudinary",
+          "values": [
+            6,
+            66.6667,
+            66.6667,
+            0.142857,
+            0.241576,
+            0,
+            null,
+            3946
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @code-unpacked",
+          "values": [
+            7,
+            61.9048,
+            61.9048,
+            0.321429,
+            0.282072,
+            0,
+            null,
+            4033
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @confluent",
+          "values": [
+            7,
+            80.9524,
+            80.9524,
+            0.714286,
+            0.032997,
+            1,
+            null,
+            9971
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @convology",
+          "values": [
+            7,
+            89.036,
+            88.0952,
+            0.900937,
+            0.007599,
+            1,
+            null,
+            3184
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @danielstenberg",
+          "values": [
+            4,
+            50,
+            50,
+            -0.2,
+            0.626737,
+            0,
+            null,
+            10618
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @effect-ts",
+          "values": [
+            7,
+            71.4286,
+            71.4286,
+            0.607143,
+            0.120188,
+            0,
+            null,
+            3009
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @eie_for_you",
+          "values": [
+            7,
+            47.619,
+            47.619,
+            -0.071429,
+            0.612439,
+            0,
+            null,
+            3136
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @geekslesson",
+          "values": [
+            7,
+            76.1905,
+            76.1905,
+            0.714286,
+            0.065793,
+            0,
+            null,
+            2713
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @greatscottlab",
+          "values": [
+            7,
+            90.4762,
+            90.4762,
+            0.928571,
+            0.0041,
+            1,
+            null,
+            3294
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @hyperautomationlabs1045",
+          "values": [
+            7,
+            66.6667,
+            66.6667,
+            0.428571,
+            0.189481,
+            0,
+            null,
+            2985
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @jonocatliff",
+          "values": [
+            4,
+            83.3333,
+            83.3333,
+            0.8,
+            0.164284,
+            0,
+            null,
+            8636
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @kirodotdev",
+          "values": [
+            7,
+            85.7143,
+            85.7143,
+            0.857143,
+            0.013699,
+            1,
+            null,
+            3919
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @logan-sec",
+          "values": [
+            7,
+            57.1429,
+            57.1429,
+            0.285714,
+            0.378162,
+            0,
+            null,
+            3021
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @lovable",
+          "values": [
+            4,
+            66.6667,
+            66.6667,
+            0.6,
+            0.374063,
+            0,
+            null,
+            4665
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @markjszymanski",
+          "values": [
+            7,
+            80.9524,
+            80.9524,
+            0.642857,
+            0.037596,
+            1,
+            null,
+            4168
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @mavenanalytics",
+          "values": [
+            4,
+            83.3333,
+            83.3333,
+            0.8,
+            0.173283,
+            0,
+            null,
+            7821
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @microsoftazure",
+          "values": [
+            6,
+            86.6667,
+            86.6667,
+            0.828571,
+            0.026297,
+            1,
+            null,
+            10125
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @microsoftdeveloper",
+          "values": [
+            7,
+            57.1429,
+            57.1429,
+            0.25,
+            0.379562,
+            0,
+            null,
+            3135
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @microsoftlearn",
+          "values": [
+            7,
+            80.9524,
+            80.9524,
+            0.785714,
+            0.031697,
+            1,
+            null,
+            3177
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @mikeshah",
+          "values": [
+            7,
+            71.4286,
+            71.4286,
+            0.571429,
+            0.121988,
+            0,
+            null,
+            3628
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @mspowerplatform",
+          "values": [
+            7,
+            80.9524,
+            80.9524,
+            0.821429,
+            0.032797,
+            1,
+            null,
+            10486
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @ncommander",
+          "values": [
+            7,
+            76.1905,
+            76.1905,
+            0.75,
+            0.067593,
+            0,
+            null,
+            7569
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @nextgentechera07",
+          "values": [
+            7,
+            71.4286,
+            71.4286,
+            0.607143,
+            0.116888,
+            0,
+            null,
+            3612
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @notion",
+          "values": [
+            7,
+            74.3975,
+            73.8095,
+            0.648675,
+            0.086991,
+            0,
+            null,
+            3237
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @paloaltonetworks",
+          "values": [
+            7,
+            76.1905,
+            76.1905,
+            0.714286,
+            0.069693,
+            0,
+            null,
+            9894
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @relume_ai",
+          "values": [
+            6,
+            60,
+            60,
+            0.257143,
+            0.354565,
+            0,
+            null,
+            10753
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @salesforce",
+          "values": [
+            4,
+            83.3333,
+            83.3333,
+            0.8,
+            0.169783,
+            0,
+            null,
+            10721
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @springsourcedev",
+          "values": [
+            7,
+            66.6667,
+            66.6667,
+            0.357143,
+            0.188781,
+            0,
+            null,
+            4382
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @texasinstruments",
+          "values": [
+            7,
+            76.1905,
+            76.1905,
+            0.571429,
+            0.068593,
+            0,
+            null,
+            2629
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @the_ai_vice",
+          "values": [
+            6,
+            66.6667,
+            66.6667,
+            0.485714,
+            0.229877,
+            0,
+            null,
+            3650
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @timetoprogram-yt",
+          "values": [
+            6,
+            60,
+            60,
+            0.257143,
+            0.357364,
+            0,
+            null,
+            3022
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @wltechblog",
+          "values": [
+            6,
+            60,
+            60,
+            0.142857,
+            0.364864,
+            0,
+            null,
+            9760
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @zerotoui",
+          "values": [
+            7,
+            71.4286,
+            71.4286,
+            0.535714,
+            0.118888,
+            0,
+            null,
+            3685
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @agenticengineering-ag",
+          "values": [
+            7,
+            64.6385,
+            64.2857,
+            0.414431,
+            0.225977,
+            0,
+            0.003148,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @amazonwebservices",
+          "values": [
+            6,
+            26.6667,
+            26.6667,
+            -0.6,
+            0.933407,
+            0,
+            0.002833,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @apexoneit",
+          "values": [
+            7,
+            57.1429,
+            57.1429,
+            0.035714,
+            0.388061,
+            0,
+            0.002857,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @averysmith",
+          "values": [
+            5,
+            80,
+            80,
+            0.7,
+            0.115488,
+            0,
+            0.002834,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @beneater",
+          "values": [
+            4,
+            83.3333,
+            83.3333,
+            0.8,
+            0.170283,
+            0,
+            0.002565,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @benstackdev",
+          "values": [
+            7,
+            57.1429,
+            57.1429,
+            0.285714,
+            0.388661,
+            0,
+            0.002743,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @byteofgeek",
+          "values": [
+            7,
+            71.4286,
+            71.4286,
+            0.642857,
+            0.122188,
+            0,
+            0.00284,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @cloudinary",
+          "values": [
+            6,
+            66.6667,
+            66.6667,
+            0.542857,
+            0.234477,
+            0,
+            0.00275,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @code-unpacked",
+          "values": [
+            7,
+            69.518,
+            69.0476,
+            0.630656,
+            0.150785,
+            0,
+            0.002875,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @confluent",
+          "values": [
+            7,
+            85.7143,
+            85.7143,
+            0.857143,
+            0.015198,
+            1,
+            0.002947,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @convology",
+          "values": [
+            7,
+            57.1429,
+            57.1429,
+            0.178571,
+            0.388261,
+            0,
+            0.002825,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @danielstenberg",
+          "values": [
+            4,
+            59.1287,
+            58.3333,
+            0.210819,
+            0.505749,
+            0,
+            0.00268,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @effect-ts",
+          "values": [
+            7,
+            69.518,
+            69.0476,
+            0.468487,
+            0.151785,
+            0,
+            0.002702,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @eie_for_you",
+          "values": [
+            7,
+            61.9048,
+            61.9048,
+            0.357143,
+            0.289271,
+            0,
+            0.002905,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @geekslesson",
+          "values": [
+            7,
+            57.1429,
+            57.1429,
+            0.178571,
+            0.384062,
+            0,
+            0.002707,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @greatscottlab",
+          "values": [
+            7,
+            57.1429,
+            57.1429,
+            0.107143,
+            0.389461,
+            0,
+            0.002843,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @hyperautomationlabs1045",
+          "values": [
+            7,
+            69.518,
+            69.0476,
+            0.522544,
+            0.149285,
+            0,
+            0.002945,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @jonocatliff",
+          "values": [
+            4,
+            100,
+            100,
+            1,
+            0.038996,
+            1,
+            0.002907,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @kirodotdev",
+          "values": [
+            7,
+            80.9524,
+            80.9524,
+            0.75,
+            0.033797,
+            1,
+            0.00262,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @logan-sec",
+          "values": [
+            7,
+            79.277,
+            78.5714,
+            0.72075,
+            0.044896,
+            1,
+            0.002618,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @lovable",
+          "values": [
+            4,
+            33.3333,
+            33.3333,
+            -0.4,
+            0.832617,
+            0,
+            0.002789,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @markjszymanski",
+          "values": [
+            7,
+            76.1905,
+            76.1905,
+            0.642857,
+            0.073993,
+            0,
+            0.002743,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @mavenanalytics",
+          "values": [
+            4,
+            50,
+            50,
+            0.2,
+            0.625437,
+            0,
+            0.00291,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @microsoftazure",
+          "values": [
+            6,
+            80,
+            80,
+            0.714286,
+            0.064294,
+            0,
+            0.002795,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @microsoftdeveloper",
+          "values": [
+            7,
+            61.9048,
+            61.9048,
+            0.178571,
+            0.277272,
+            0,
+            0.002823,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @microsoftlearn",
+          "values": [
+            7,
+            61.9048,
+            61.9048,
+            0.428571,
+            0.276272,
+            0,
+            0.002926,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @mikeshah",
+          "values": [
+            7,
+            57.1429,
+            57.1429,
+            0.285714,
+            0.388661,
+            0,
+            0.003174,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @mspowerplatform",
+          "values": [
+            7,
+            71.4286,
+            71.4286,
+            0.571429,
+            0.119488,
+            0,
+            0.002925,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @ncommander",
+          "values": [
+            7,
+            57.1429,
+            57.1429,
+            0.25,
+            0.379962,
+            0,
+            0.002894,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @nextgentechera07",
+          "values": [
+            7,
+            84.1565,
+            83.3333,
+            0.810844,
+            0.020798,
+            1,
+            0.003124,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @notion",
+          "values": [
+            7,
+            69.518,
+            69.0476,
+            0.504525,
+            0.146985,
+            0,
+            0.002786,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @paloaltonetworks",
+          "values": [
+            7,
+            80.9524,
+            80.9524,
+            0.714286,
+            0.035396,
+            1,
+            0.002903,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @relume_ai",
+          "values": [
+            6,
+            80,
+            80,
+            0.714286,
+            0.066993,
+            0,
+            0.002869,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @salesforce",
+          "values": [
+            4,
+            33.3333,
+            33.3333,
+            -0.4,
+            0.835616,
+            0,
+            0.00298,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @springsourcedev",
+          "values": [
+            7,
+            76.1905,
+            76.1905,
+            0.607143,
+            0.065793,
+            0,
+            0.002926,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @texasinstruments",
+          "values": [
+            7,
+            52.381,
+            52.381,
+            0.142857,
+            0.50255,
+            0,
+            0.002755,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @the_ai_vice",
+          "values": [
+            6,
+            66.6667,
+            66.6667,
+            0.371429,
+            0.235276,
+            0,
+            0.003236,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @timetoprogram-yt",
+          "values": [
+            6,
+            43.0993,
+            43.3333,
+            -0.173931,
+            0.70473,
+            0,
+            0.003028,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @wltechblog",
+          "values": [
+            6,
+            33.3333,
+            33.3333,
+            -0.485714,
+            0.872213,
+            0,
+            0.003042,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @zerotoui",
+          "values": [
+            7,
+            47.619,
+            47.619,
+            -0.035714,
+            0.619638,
+            0,
+            0.002778,
+            2080
+          ]
+        }
+      ]
+    },
+    {
+      "source": "https://hitfactorapp.com/benchmark/views",
+      "retrieved": "2026-12-27",
+      "locator": "Day 30, T2_PACKAGE, 2026-12-v2 baseline preview",
+      "condition": "The preview covers 253 videos on 40 channels. Each channel has equal weight. The models receive channel history.",
+      "key": "day30-253-t2-package-channels",
+      "title": "Day 30 · Title and thumbnail by channel",
+      "columns": [
+        {
+          "name": "Videos",
+          "definition": "Videos on this channel.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Accuracy",
+          "definition": "Pairwise ranking accuracy from Kendall’s tau-b. Chance scores 50%.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Ties at half credit",
+          "definition": "Pairwise prediction accuracy with half credit for a tie.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Spearman ρ",
+          "definition": "Rank correlation between predicted and observed views.",
+          "unit": "correlation",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Permutation p",
+          "definition": "Probability from the publisher’s permutation test.",
+          "unit": "probability",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Significant",
+          "definition": "One if the permutation p-value is below 0.05. Zero otherwise.",
+          "unit": "indicator",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Cost",
+          "definition": "Cost per video. Hitfactor gives no cost for its system.",
+          "unit": "USD",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Latency",
+          "definition": "Reported time per video on this channel.",
+          "unit": "ms",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @agenticengineering-ag",
+          "values": [
+            7,
+            55.1434,
+            54.7619,
+            0.185312,
+            0.441056,
+            0,
+            0.006233,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @amazonwebservices",
+          "values": [
+            6,
+            27.6393,
+            30,
+            -0.5161,
+            0.918308,
+            0,
+            0.005679,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @apexoneit",
+          "values": [
+            7,
+            44.8566,
+            45.2381,
+            -0.222375,
+            0.670733,
+            0,
+            0.005589,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @averysmith",
+          "values": [
+            5,
+            100,
+            100,
+            1,
+            0.006999,
+            1,
+            0.005741,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @beneater",
+          "values": [
+            4,
+            100,
+            100,
+            1,
+            0.041596,
+            1,
+            0.004968,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @benstackdev",
+          "values": [
+            7,
+            34.5697,
+            35.7143,
+            -0.185312,
+            0.865913,
+            0,
+            0.005383,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @byteofgeek",
+          "values": [
+            7,
+            76.1905,
+            76.1905,
+            0.678571,
+            0.070193,
+            0,
+            0.005664,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @cloudinary",
+          "values": [
+            6,
+            56.9007,
+            56.6667,
+            0.40584,
+            0.434557,
+            0,
+            0.005697,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @code-unpacked",
+          "values": [
+            7,
+            66.6667,
+            66.6667,
+            0.392857,
+            0.190781,
+            0,
+            0.005882,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @confluent",
+          "values": [
+            7,
+            82.5407,
+            80.9524,
+            0.709208,
+            0.032597,
+            1,
+            0.005839,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @convology",
+          "values": [
+            7,
+            85.7143,
+            85.7143,
+            0.857143,
+            0.015398,
+            1,
+            0.005666,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @danielstenberg",
+          "values": [
+            4,
+            70.4124,
+            66.6667,
+            0.447214,
+            0.339866,
+            0,
+            0.005427,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @effect-ts",
+          "values": [
+            7,
+            79.277,
+            78.5714,
+            0.774806,
+            0.046395,
+            1,
+            0.005329,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @eie_for_you",
+          "values": [
+            7,
+            66.6667,
+            66.6667,
+            0.464286,
+            0.194881,
+            0,
+            0.005819,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @geekslesson",
+          "values": [
+            7,
+            76.1905,
+            76.1905,
+            0.642857,
+            0.070393,
+            0,
+            0.005513,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @greatscottlab",
+          "values": [
+            7,
+            76.1905,
+            76.1905,
+            0.678571,
+            0.069893,
+            0,
+            0.005847,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @hyperautomationlabs1045",
+          "values": [
+            7,
+            59.759,
+            59.5238,
+            0.306319,
+            0.329367,
+            0,
+            0.005917,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @jonocatliff",
+          "values": [
+            4,
+            66.6667,
+            66.6667,
+            0.6,
+            0.376362,
+            0,
+            0.005905,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @kirodotdev",
+          "values": [
+            7,
+            90.4762,
+            90.4762,
+            0.892857,
+            0.005699,
+            1,
+            0.005101,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @logan-sec",
+          "values": [
+            7,
+            42.8571,
+            42.8571,
+            -0.5,
+            0.714329,
+            0,
+            0.005478,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @lovable",
+          "values": [
+            4,
+            22.6139,
+            25,
+            -0.632456,
+            0.918708,
+            0,
+            0.005427,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @markjszymanski",
+          "values": [
+            7,
+            69.518,
+            69.0476,
+            0.630656,
+            0.149585,
+            0,
+            0.005655,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @mavenanalytics",
+          "values": [
+            4,
+            66.6667,
+            66.6667,
+            0.4,
+            0.377062,
+            0,
+            0.006001,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @microsoftazure",
+          "values": [
+            6,
+            56.9007,
+            56.6667,
+            0.20292,
+            0.424258,
+            0,
+            0.005709,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @microsoftdeveloper",
+          "values": [
+            7,
+            52.381,
+            52.381,
+            0.035714,
+            0.49765,
+            0,
+            0.0057,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @microsoftlearn",
+          "values": [
+            7,
+            37.4843,
+            38.0952,
+            -0.309142,
+            0.807519,
+            0,
+            0.005758,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @mikeshah",
+          "values": [
+            7,
+            57.5094,
+            57.1429,
+            0.127294,
+            0.387461,
+            0,
+            0.006095,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @mspowerplatform",
+          "values": [
+            7,
+            79.277,
+            78.5714,
+            0.738769,
+            0.048595,
+            1,
+            0.005824,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @ncommander",
+          "values": [
+            7,
+            57.1429,
+            57.1429,
+            0.107143,
+            0.383162,
+            0,
+            0.005909,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @nextgentechera07",
+          "values": [
+            7,
+            90.4762,
+            90.4762,
+            0.928571,
+            0.005899,
+            1,
+            0.006144,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @notion",
+          "values": [
+            7,
+            59.759,
+            59.5238,
+            0.270281,
+            0.331267,
+            0,
+            0.005629,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @paloaltonetworks",
+          "values": [
+            7,
+            57.5094,
+            57.1429,
+            0.200033,
+            0.39566,
+            0,
+            0.006012,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @relume_ai",
+          "values": [
+            6,
+            69.4625,
+            66.6667,
+            0.46291,
+            0.210079,
+            0,
+            0.00559,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @salesforce",
+          "values": [
+            4,
+            66.6667,
+            66.6667,
+            0.4,
+            0.380962,
+            0,
+            0.005831,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @springsourcedev",
+          "values": [
+            7,
+            70.5738,
+            69.0476,
+            0.518875,
+            0.143686,
+            0,
+            0.005859,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @texasinstruments",
+          "values": [
+            7,
+            44.8566,
+            45.2381,
+            -0.055067,
+            0.678532,
+            0,
+            0.005511,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @the_ai_vice",
+          "values": [
+            6,
+            77.6026,
+            76.6667,
+            0.637748,
+            0.094691,
+            0,
+            0.006598,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @timetoprogram-yt",
+          "values": [
+            6,
+            29.298,
+            30,
+            -0.40584,
+            0.90311,
+            0,
+            0.005914,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @wltechblog",
+          "values": [
+            6,
+            72.3607,
+            70,
+            0.698253,
+            0.171183,
+            0,
+            0.006207,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · @zerotoui",
+          "values": [
+            7,
+            71.4286,
+            71.4286,
+            0.535714,
+            0.120688,
+            0,
+            0.005533,
+            3005
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @agenticengineering-ag",
+          "values": [
+            7,
+            79.277,
+            78.5714,
+            0.774806,
+            0.048095,
+            1,
+            0.003385,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @amazonwebservices",
+          "values": [
+            6,
+            40,
+            40,
+            -0.257143,
+            0.768323,
+            0,
+            0.003065,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @apexoneit",
+          "values": [
+            7,
+            64.0859,
+            61.9048,
+            0.374352,
+            0.256674,
+            0,
+            0.003123,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @averysmith",
+          "values": [
+            5,
+            70,
+            70,
+            0.6,
+            0.241876,
+            0,
+            0.003124,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @beneater",
+          "values": [
+            4,
+            83.3333,
+            83.3333,
+            0.8,
+            0.169183,
+            0,
+            0.002786,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @benstackdev",
+          "values": [
+            7,
+            71.4286,
+            71.4286,
+            0.535714,
+            0.125087,
+            0,
+            0.002947,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @byteofgeek",
+          "values": [
+            7,
+            76.1905,
+            76.1905,
+            0.714286,
+            0.062994,
+            0,
+            0.003128,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @cloudinary",
+          "values": [
+            6,
+            60,
+            60,
+            0.371429,
+            0.368563,
+            0,
+            0.003095,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @code-unpacked",
+          "values": [
+            7,
+            72.5282,
+            71.4286,
+            0.52736,
+            0.123188,
+            0,
+            0.003108,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @confluent",
+          "values": [
+            7,
+            93.9155,
+            92.8571,
+            0.936975,
+            0.0024,
+            1,
+            0.003227,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @convology",
+          "values": [
+            7,
+            85.7143,
+            85.7143,
+            0.857143,
+            0.016998,
+            1,
+            0.003073,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @danielstenberg",
+          "values": [
+            4,
+            83.3333,
+            83.3333,
+            0.8,
+            0.169683,
+            0,
+            0.003043,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @effect-ts",
+          "values": [
+            7,
+            71.4286,
+            71.4286,
+            0.571429,
+            0.123088,
+            0,
+            0.00303,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @eie_for_you",
+          "values": [
+            7,
+            69.518,
+            69.0476,
+            0.504525,
+            0.153285,
+            0,
+            0.003189,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @geekslesson",
+          "values": [
+            7,
+            80.9524,
+            80.9524,
+            0.785714,
+            0.034897,
+            1,
+            0.002951,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @greatscottlab",
+          "values": [
+            7,
+            71.4286,
+            71.4286,
+            0.607143,
+            0.122388,
+            0,
+            0.003149,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @hyperautomationlabs1045",
+          "values": [
+            7,
+            66.6667,
+            66.6667,
+            0.428571,
+            0.192781,
+            0,
+            0.003194,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @jonocatliff",
+          "values": [
+            4,
+            100,
+            100,
+            1,
+            0.043196,
+            1,
+            0.003148,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @kirodotdev",
+          "values": [
+            7,
+            84.1565,
+            83.3333,
+            0.810844,
+            0.021398,
+            1,
+            0.00278,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @logan-sec",
+          "values": [
+            7,
+            63.2314,
+            61.9048,
+            0.243256,
+            0.277172,
+            0,
+            0.002916,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @lovable",
+          "values": [
+            4,
+            50,
+            50,
+            -0.2,
+            0.626237,
+            0,
+            0.003046,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @markjszymanski",
+          "values": [
+            7,
+            79.277,
+            78.5714,
+            0.738769,
+            0.045595,
+            1,
+            0.002961,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @mavenanalytics",
+          "values": [
+            4,
+            50,
+            50,
+            0.2,
+            0.630937,
+            0,
+            0.003196,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @microsoftazure",
+          "values": [
+            6,
+            86.6667,
+            86.6667,
+            0.885714,
+            0.028297,
+            1,
+            0.003111,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @microsoftdeveloper",
+          "values": [
+            7,
+            57.1429,
+            57.1429,
+            0.107143,
+            0.385261,
+            0,
+            0.003116,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @microsoftlearn",
+          "values": [
+            7,
+            59.759,
+            59.5238,
+            0.396412,
+            0.329767,
+            0,
+            0.003095,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @mikeshah",
+          "values": [
+            7,
+            61.9048,
+            61.9048,
+            0.25,
+            0.285771,
+            0,
+            0.003263,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @mspowerplatform",
+          "values": [
+            7,
+            71.4286,
+            71.4286,
+            0.607143,
+            0.126387,
+            0,
+            0.003105,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @ncommander",
+          "values": [
+            7,
+            70.5738,
+            69.0476,
+            0.481812,
+            0.150985,
+            0,
+            0.0032,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @nextgentechera07",
+          "values": [
+            7,
+            84.1565,
+            83.3333,
+            0.810844,
+            0.022798,
+            1,
+            0.003358,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @notion",
+          "values": [
+            7,
+            76.1905,
+            76.1905,
+            0.714286,
+            0.070393,
+            0,
+            0.003036,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @paloaltonetworks",
+          "values": [
+            7,
+            74.3975,
+            73.8095,
+            0.630656,
+            0.093091,
+            0,
+            0.003356,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @relume_ai",
+          "values": [
+            6,
+            73.3333,
+            73.3333,
+            0.428571,
+            0.130587,
+            0,
+            0.003027,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @salesforce",
+          "values": [
+            4,
+            40.8713,
+            41.6667,
+            -0.316228,
+            0.753425,
+            0,
+            0.003156,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @springsourcedev",
+          "values": [
+            7,
+            60.2869,
+            59.5238,
+            0.2965,
+            0.323768,
+            0,
+            0.003144,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @texasinstruments",
+          "values": [
+            7,
+            52.381,
+            52.381,
+            -0.035714,
+            0.505649,
+            0,
+            0.002947,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @the_ai_vice",
+          "values": [
+            6,
+            53.3333,
+            53.3333,
+            0.142857,
+            0.506749,
+            0,
+            0.003516,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @timetoprogram-yt",
+          "values": [
+            6,
+            43.0993,
+            43.3333,
+            -0.231908,
+            0.705129,
+            0,
+            0.003289,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @wltechblog",
+          "values": [
+            6,
+            39.2583,
+            40,
+            -0.353094,
+            0.772923,
+            0,
+            0.00335,
+            2165
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · @zerotoui",
+          "values": [
+            7,
+            61.9048,
+            61.9048,
+            0.321429,
+            0.275972,
+            0,
+            0.003137,
+            2165
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @agenticengineering-ag",
+          "values": [
+            7,
+            80.9524,
+            80.9524,
+            0.785714,
+            0.035896,
+            1,
+            null,
+            8182
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @amazonwebservices",
+          "values": [
+            6,
+            40,
+            40,
+            -0.257143,
+            0.765223,
+            0,
+            null,
+            17218
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @apexoneit",
+          "values": [
+            7,
+            52.381,
+            52.381,
+            -0.071429,
+            0.49625,
+            0,
+            null,
+            5799
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @averysmith",
+          "values": [
+            5,
+            70,
+            70,
+            0.6,
+            0.241876,
+            0,
+            null,
+            14620
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @beneater",
+          "values": [
+            4,
+            100,
+            100,
+            1,
+            0.041596,
+            1,
+            null,
+            17214
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @benstackdev",
+          "values": [
+            7,
+            85.7143,
+            85.7143,
+            0.785714,
+            0.017398,
+            1,
+            null,
+            7809
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @byteofgeek",
+          "values": [
+            7,
+            76.1905,
+            76.1905,
+            0.714286,
+            0.068093,
+            0,
+            null,
+            14362
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @cloudinary",
+          "values": [
+            6,
+            66.6667,
+            66.6667,
+            0.142857,
+            0.232477,
+            0,
+            null,
+            7892
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @code-unpacked",
+          "values": [
+            7,
+            66.6667,
+            66.6667,
+            0.392857,
+            0.191981,
+            0,
+            null,
+            8065
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @confluent",
+          "values": [
+            7,
+            85.7143,
+            85.7143,
+            0.821429,
+            0.015898,
+            1,
+            null,
+            19942
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @convology",
+          "values": [
+            7,
+            89.036,
+            88.0952,
+            0.900937,
+            0.008399,
+            1,
+            null,
+            6367
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @danielstenberg",
+          "values": [
+            4,
+            33.3333,
+            33.3333,
+            -0.4,
+            0.838716,
+            0,
+            null,
+            21236
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @effect-ts",
+          "values": [
+            7,
+            85.7143,
+            85.7143,
+            0.821429,
+            0.013499,
+            1,
+            null,
+            6017
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @eie_for_you",
+          "values": [
+            7,
+            52.381,
+            52.381,
+            0.142857,
+            0.50095,
+            0,
+            null,
+            6271
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @geekslesson",
+          "values": [
+            7,
+            76.1905,
+            76.1905,
+            0.714286,
+            0.067693,
+            0,
+            null,
+            5426
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @greatscottlab",
+          "values": [
+            7,
+            90.4762,
+            90.4762,
+            0.928571,
+            0.005699,
+            1,
+            null,
+            6588
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @hyperautomationlabs1045",
+          "values": [
+            7,
+            71.4286,
+            71.4286,
+            0.571429,
+            0.118888,
+            0,
+            null,
+            5970
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @jonocatliff",
+          "values": [
+            4,
+            100,
+            100,
+            1,
+            0.043196,
+            1,
+            null,
+            17272
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @kirodotdev",
+          "values": [
+            7,
+            85.7143,
+            85.7143,
+            0.857143,
+            0.014999,
+            1,
+            null,
+            7837
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @logan-sec",
+          "values": [
+            7,
+            52.381,
+            52.381,
+            0.178571,
+            0.50095,
+            0,
+            null,
+            6042
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @lovable",
+          "values": [
+            4,
+            50,
+            50,
+            0,
+            0.626337,
+            0,
+            null,
+            9330
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @markjszymanski",
+          "values": [
+            7,
+            76.1905,
+            76.1905,
+            0.607143,
+            0.066093,
+            0,
+            null,
+            8336
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @mavenanalytics",
+          "values": [
+            4,
+            83.3333,
+            83.3333,
+            0.8,
+            0.168583,
+            0,
+            null,
+            15642
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @microsoftazure",
+          "values": [
+            6,
+            86.6667,
+            86.6667,
+            0.885714,
+            0.027097,
+            1,
+            null,
+            20249
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @microsoftdeveloper",
+          "values": [
+            7,
+            57.1429,
+            57.1429,
+            0.25,
+            0.380362,
+            0,
+            null,
+            6270
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @microsoftlearn",
+          "values": [
+            7,
+            76.1905,
+            76.1905,
+            0.714286,
+            0.065693,
+            0,
+            null,
+            6353
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @mikeshah",
+          "values": [
+            7,
+            80.9524,
+            80.9524,
+            0.75,
+            0.032897,
+            1,
+            null,
+            7255
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @mspowerplatform",
+          "values": [
+            7,
+            76.1905,
+            76.1905,
+            0.678571,
+            0.072093,
+            0,
+            null,
+            20971
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @ncommander",
+          "values": [
+            7,
+            76.1905,
+            76.1905,
+            0.75,
+            0.072793,
+            0,
+            null,
+            15137
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @nextgentechera07",
+          "values": [
+            7,
+            71.4286,
+            71.4286,
+            0.607143,
+            0.115388,
+            0,
+            null,
+            7224
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @notion",
+          "values": [
+            7,
+            69.518,
+            69.0476,
+            0.612637,
+            0.152785,
+            0,
+            null,
+            6473
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @paloaltonetworks",
+          "values": [
+            7,
+            76.1905,
+            76.1905,
+            0.714286,
+            0.065593,
+            0,
+            null,
+            19788
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @relume_ai",
+          "values": [
+            6,
+            66.6667,
+            66.6667,
+            0.314286,
+            0.225877,
+            0,
+            null,
+            21505
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @salesforce",
+          "values": [
+            4,
+            83.3333,
+            83.3333,
+            0.8,
+            0.166083,
+            0,
+            null,
+            21441
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @springsourcedev",
+          "values": [
+            7,
+            66.6667,
+            66.6667,
+            0.357143,
+            0.19798,
+            0,
+            null,
+            8764
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @texasinstruments",
+          "values": [
+            7,
+            80.9524,
+            80.9524,
+            0.75,
+            0.033897,
+            1,
+            null,
+            5257
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @the_ai_vice",
+          "values": [
+            6,
+            66.6667,
+            66.6667,
+            0.485714,
+            0.230277,
+            0,
+            null,
+            7298
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @timetoprogram-yt",
+          "values": [
+            6,
+            73.3333,
+            73.3333,
+            0.428571,
+            0.135486,
+            0,
+            null,
+            6044
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @wltechblog",
+          "values": [
+            6,
+            66.6667,
+            66.6667,
+            0.371429,
+            0.232977,
+            0,
+            null,
+            19520
+          ]
+        },
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · @zerotoui",
+          "values": [
+            7,
+            66.6667,
+            66.6667,
+            0.5,
+            0.184982,
+            0,
+            null,
+            7369
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @agenticengineering-ag",
+          "values": [
+            7,
+            64.6385,
+            64.2857,
+            0.414431,
+            0.233677,
+            0,
+            0.004107,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @amazonwebservices",
+          "values": [
+            6,
+            53.3333,
+            53.3333,
+            0.028571,
+            0.507449,
+            0,
+            0.003755,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @apexoneit",
+          "values": [
+            7,
+            61.9048,
+            61.9048,
+            0.392857,
+            0.274973,
+            0,
+            0.003862,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @averysmith",
+          "values": [
+            5,
+            80,
+            80,
+            0.7,
+            0.114089,
+            0,
+            0.003838,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @beneater",
+          "values": [
+            4,
+            83.3333,
+            83.3333,
+            0.8,
+            0.167583,
+            0,
+            0.003616,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @benstackdev",
+          "values": [
+            7,
+            50,
+            50,
+            0.072075,
+            0.555444,
+            0,
+            0.003688,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @byteofgeek",
+          "values": [
+            7,
+            71.4286,
+            71.4286,
+            0.642857,
+            0.118588,
+            0,
+            0.003776,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @cloudinary",
+          "values": [
+            6,
+            66.6667,
+            66.6667,
+            0.542857,
+            0.234677,
+            0,
+            0.003723,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @code-unpacked",
+          "values": [
+            7,
+            66.6667,
+            66.6667,
+            0.571429,
+            0.19958,
+            0,
+            0.003886,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @confluent",
+          "values": [
+            7,
+            90.4762,
+            90.4762,
+            0.892857,
+            0.005599,
+            1,
+            0.003861,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @convology",
+          "values": [
+            7,
+            76.1905,
+            76.1905,
+            0.642857,
+            0.070793,
+            0,
+            0.003804,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @danielstenberg",
+          "values": [
+            4,
+            50,
+            50,
+            0,
+            0.629637,
+            0,
+            0.003601,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @effect-ts",
+          "values": [
+            7,
+            76.1905,
+            76.1905,
+            0.642857,
+            0.068093,
+            0,
+            0.003703,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @eie_for_you",
+          "values": [
+            7,
+            66.6667,
+            66.6667,
+            0.5,
+            0.192081,
+            0,
+            0.003867,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @geekslesson",
+          "values": [
+            7,
+            57.1429,
+            57.1429,
+            0.178571,
+            0.388061,
+            0,
+            0.003737,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @greatscottlab",
+          "values": [
+            7,
+            71.4286,
+            71.4286,
+            0.535714,
+            0.118588,
+            0,
+            0.003842,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @hyperautomationlabs1045",
+          "values": [
+            7,
+            71.4286,
+            71.4286,
+            0.535714,
+            0.119188,
+            0,
+            0.003849,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @jonocatliff",
+          "values": [
+            4,
+            83.3333,
+            83.3333,
+            0.8,
+            0.164584,
+            0,
+            0.003863,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @kirodotdev",
+          "values": [
+            7,
+            80.9524,
+            80.9524,
+            0.75,
+            0.035096,
+            1,
+            0.003619,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @logan-sec",
+          "values": [
+            7,
+            66.6667,
+            66.6667,
+            0.392857,
+            0.187581,
+            0,
+            0.003628,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @lovable",
+          "values": [
+            4,
+            50,
+            50,
+            -0.2,
+            0.626237,
+            0,
+            0.00373,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @markjszymanski",
+          "values": [
+            7,
+            71.4286,
+            71.4286,
+            0.428571,
+            0.116888,
+            0,
+            0.003711,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @mavenanalytics",
+          "values": [
+            4,
+            50,
+            50,
+            0.2,
+            0.630937,
+            0,
+            0.003936,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @microsoftazure",
+          "values": [
+            6,
+            77.6026,
+            76.6667,
+            0.695725,
+            0.09679,
+            0,
+            0.003775,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @microsoftdeveloper",
+          "values": [
+            7,
+            52.381,
+            52.381,
+            -0.035714,
+            0.49655,
+            0,
+            0.003774,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @microsoftlearn",
+          "values": [
+            7,
+            61.9048,
+            61.9048,
+            0.285714,
+            0.284372,
+            0,
+            0.003891,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @mikeshah",
+          "values": [
+            7,
+            66.6667,
+            66.6667,
+            0.428571,
+            0.194081,
+            0,
+            0.004141,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @mspowerplatform",
+          "values": [
+            7,
+            80.9524,
+            80.9524,
+            0.75,
+            0.036996,
+            1,
+            0.003909,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @ncommander",
+          "values": [
+            7,
+            76.1905,
+            76.1905,
+            0.714286,
+            0.069893,
+            0,
+            0.003847,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @nextgentechera07",
+          "values": [
+            7,
+            85.7143,
+            85.7143,
+            0.821429,
+            0.015798,
+            1,
+            0.004097,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @notion",
+          "values": [
+            7,
+            76.1905,
+            76.1905,
+            0.714286,
+            0.070393,
+            0,
+            0.003736,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @paloaltonetworks",
+          "values": [
+            7,
+            76.1905,
+            76.1905,
+            0.678571,
+            0.072093,
+            0,
+            0.00385,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @relume_ai",
+          "values": [
+            6,
+            66.6667,
+            66.6667,
+            0.485714,
+            0.229677,
+            0,
+            0.003842,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @salesforce",
+          "values": [
+            4,
+            16.6667,
+            16.6667,
+            -0.8,
+            0.960004,
+            0,
+            0.003911,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @springsourcedev",
+          "values": [
+            7,
+            80.9524,
+            80.9524,
+            0.642857,
+            0.034597,
+            1,
+            0.003894,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @texasinstruments",
+          "values": [
+            7,
+            47.619,
+            47.619,
+            -0.035714,
+            0.618838,
+            0,
+            0.003743,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @the_ai_vice",
+          "values": [
+            6,
+            66.6667,
+            66.6667,
+            0.371429,
+            0.234877,
+            0,
+            0.004242,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @timetoprogram-yt",
+          "values": [
+            6,
+            50,
+            50,
+            -0.086966,
+            0.562544,
+            0,
+            0.004021,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @wltechblog",
+          "values": [
+            6,
+            40,
+            40,
+            -0.314286,
+            0.764824,
+            0,
+            0.004045,
+            2080
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · @zerotoui",
+          "values": [
+            7,
+            59.759,
+            59.5238,
+            0.198206,
+            0.330667,
+            0,
+            0.003814,
+            2080
+          ]
+        }
+      ]
+    },
+    {
+      "key": "day7-235-t2-package",
+      "title": "Day 7 · Title and thumbnail on 235 videos",
+      "source": "https://hitfactorapp.com/benchmark",
+      "retrieved": "2026-12-25",
+      "locator": "Day 7, T2_PACKAGE, 2026-W47 preview on December 25",
+      "condition": "Hitfactor ranked videos on 33 channels using titles and thumbnails. The outcome was the number of views after seven days.",
+      "columns": [
+        {
+          "name": "Accuracy",
+          "definition": "Ranking accuracy from Kendall’s tau-b. A random ordering scores 50%.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "95% low",
+          "definition": "Lower bound of the accuracy interval.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "95% high",
+          "definition": "Upper bound of the accuracy interval.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Ties at half credit",
+          "definition": "Pairwise prediction accuracy with half credit for a tie.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "3× breakout",
+          "definition": "Share of the predicted top fifth that reached three times the baseline.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "5× breakout",
+          "definition": "Share of the predicted top fifth that reached five times the baseline.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Flops",
+          "definition": "Share of the predicted top fifth that the publisher counted as flops.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Latency",
+          "definition": "Reported latency per video.",
+          "unit": "seconds",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Significant channels",
+          "definition": "Channels the publisher marked significant out of 33.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Cost",
+          "definition": "Reported cost per video. Hitfactor does not give a cost for its system.",
+          "unit": "USD",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized",
+          "values": [
+            72.09,
+            66.36,
+            77.09,
+            72.09,
+            22.06,
+            7.35,
+            0,
+            4.675,
+            11,
+            null
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM",
+          "values": [
+            68.71,
+            63.69,
+            73.83,
+            67.34,
+            16.91,
+            7.35,
+            1.47,
+            1.184,
+            8,
+            0.01078
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "Context LLM",
+          "values": [
+            66.77,
+            61.02,
+            71.85,
+            66.3,
+            16.18,
+            5.88,
+            1.47,
+            12.046,
+            8,
+            0.01818
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "Zero-Shot",
+          "values": [
+            66.06,
+            60.38,
+            70.9,
+            65.96,
+            18.38,
+            6.62,
+            0.49,
+            11.151,
+            5,
+            0.01437
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "Context LLM",
+          "values": [
+            65.84,
+            59.45,
+            71.82,
+            65.38,
+            14.71,
+            5.88,
+            1.47,
+            2.417,
+            8,
+            0.0074
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "setting": "Context LLM",
+          "values": [
+            65.63,
+            59.22,
+            71.76,
+            65.62,
+            14.71,
+            5.88,
+            0,
+            3.032,
+            8,
+            0.00933
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Zero-Shot",
+          "values": [
+            65.6,
+            59.58,
+            71.45,
+            63.77,
+            13.21,
+            4.29,
+            1.32,
+            1.144,
+            6,
+            0.00667
+          ]
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "model": "gpt-6-2-sol",
+          "setting": "Context LLM",
+          "values": [
+            65.25,
+            59.31,
+            70.7,
+            64.84,
+            17.65,
+            5.88,
+            1.47,
+            1.692,
+            7,
+            0.00177
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "setting": "Zero-Shot",
+          "values": [
+            65.16,
+            59.39,
+            70.73,
+            64.66,
+            14.71,
+            5.88,
+            0,
+            2.073,
+            7,
+            0.00479
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "setting": "Zero-Shot",
+          "values": [
+            63.53,
+            56.68,
+            69.95,
+            63.44,
+            13.97,
+            4.41,
+            0.74,
+            2.757,
+            5,
+            0.00591
+          ]
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "model": "gpt-6-2-sol",
+          "setting": "Zero-Shot",
+          "values": [
+            63.48,
+            58.83,
+            68.14,
+            63.24,
+            13.24,
+            2.94,
+            0,
+            1.788,
+            3,
+            0.00115
+          ]
+        },
+        {
+          "label": "Qwen 3.8 Max",
+          "model": "qwen-3-8-max",
+          "setting": "Zero-Shot",
+          "values": [
+            62.19,
+            57.9,
+            66.45,
+            61.24,
+            11.57,
+            3.97,
+            3.97,
+            7.837,
+            2,
+            0.00275
+          ]
+        },
+        {
+          "label": "Grok 4.7",
+          "model": "grok-4-7",
+          "setting": "Zero-Shot",
+          "values": [
+            61.42,
+            55.53,
+            67.78,
+            61.12,
+            13.97,
+            3.68,
+            0,
+            11.641,
+            6,
+            0.00785
+          ]
+        },
+        {
+          "label": "GLM-5.3 Flash",
+          "model": "glm-5-3-flash",
+          "setting": "Context LLM",
+          "values": [
+            60.2,
+            54.15,
+            66.05,
+            60.13,
+            18.63,
+            7.35,
+            0.74,
+            1.048,
+            6,
+            0.00009
+          ]
+        },
+        {
+          "label": "Grok 4.7",
+          "model": "grok-4-7",
+          "setting": "Context LLM",
+          "values": [
+            59.55,
+            53.55,
+            65.27,
+            59.01,
+            16.18,
+            7.35,
+            0.74,
+            17.25,
+            3,
+            0.01142
+          ]
+        },
+        {
+          "label": "Qwen 3.8 Max",
+          "model": "qwen-3-8-max",
+          "setting": "Context LLM",
+          "values": [
+            59.08,
+            51.8,
+            65.71,
+            58.54,
+            8.82,
+            4.41,
+            1.47,
+            10.096,
+            3,
+            0.00442
+          ]
+        },
+        {
+          "label": "Qwen3-VL 30B",
+          "setting": "Context LLM",
+          "values": [
+            58.87,
+            53,
+            64.73,
+            58.5,
+            13.48,
+            3.68,
+            3.19,
+            1.856,
+            3,
+            0.00014
+          ]
+        },
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "setting": "Zero-Shot",
+          "values": [
+            58.32,
+            52.83,
+            63.89,
+            57.93,
+            9.56,
+            4.41,
+            3.43,
+            1.461,
+            2,
+            0.00232
+          ]
+        },
+        {
+          "label": "GLM-5.3 Flash",
+          "model": "glm-5-3-flash",
+          "setting": "Zero-Shot",
+          "values": [
+            57.37,
+            51.76,
+            62.89,
+            57.22,
+            15.37,
+            3.43,
+            4.26,
+            0.935,
+            3,
+            0.00005
+          ]
+        },
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "setting": "Context LLM",
+          "values": [
+            56.96,
+            51.28,
+            62.54,
+            56.74,
+            10.29,
+            5.88,
+            2.21,
+            1.474,
+            4,
+            0.00281
+          ]
+        },
+        {
+          "label": "Qwen3-VL 30B",
+          "setting": "Zero-Shot",
+          "values": [
+            55.52,
+            49.14,
+            62.24,
+            53.64,
+            6.16,
+            1.85,
+            8.42,
+            2.292,
+            2,
+            0.00007
+          ]
+        }
+      ],
+      "note": "Hitfactor also used the week label 2026-W47 for the earlier 243-video sample. The two previews have different channel rosters."
+    }
+  ],
+  "yt-bench-hooks": [
+    {
+      "source": "https://hitfactorapp.com/benchmark/hooks",
+      "retrieved": "2026-12-27",
+      "locator": "Hook prediction, 3a, 2026-12-v2",
+      "displayDecimals": 2,
+      "key": "v2-across-broad",
+      "title": "Across channels · Smaller retention gaps",
+      "condition": "The minimum gap falls from 0.15 to 0.05. This comparison covers 8,968 video pairs across five channels without prior examples.",
+      "columns": [
+        {
+          "name": "Accuracy",
+          "definition": "Accuracy with equal weight per channel.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Accuracy low",
+          "definition": "Lower end of the 95% interval.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Accuracy high",
+          "definition": "Upper end of the 95% interval.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Pair-weighted accuracy",
+          "definition": "Accuracy with equal weight per pair.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized",
+          "values": [
+            65.09199453106491,
+            55.13277621028406,
+            75.04971634854283,
+            56.05486173059768
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "No channel history",
+          "values": [
+            51.67795769952923,
+            46.655925085647276,
+            55.98472179342047,
+            48.86819803746655
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "No channel history",
+          "values": [
+            50.48243449403996,
+            42.5030764537063,
+            57.48140225525222,
+            48.98528099910794
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "No channel history",
+          "values": [
+            50.8362740570312,
+            44.519075433662415,
+            58.44992183681823,
+            44.1793041926851
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "No channel history",
+          "values": [
+            48.560078246154326,
+            37.62082586702853,
+            57.24263176447351,
+            46.93354148082069
+          ]
+        }
+      ]
+    },
+    {
+      "source": "https://hitfactorapp.com/benchmark/hooks",
+      "retrieved": "2026-12-27",
+      "locator": "Hook prediction, 3b, 2026-12-v2",
+      "displayDecimals": 2,
+      "key": "v2-single-channel",
+      "title": "Single channel · Future uploads",
+      "condition": "The study covers 150 uploads. Hitfactor uses up to 100 prior curves. The other systems receive ten labeled examples.",
+      "note": "The publisher supplies no single-channel confidence intervals. It reports 73.1% for Hitfactor with ten prior videos separately.",
+      "columns": [
+        {
+          "name": "History",
+          "definition": "Maximum number of prior examples.",
+          "unit": "videos",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Accuracy",
+          "definition": "Results on 2,331 pairs at the 0.15 minimum gap.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Broad accuracy",
+          "definition": "Results on 7,433 pairs at the 0.05 minimum gap.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Spearman ρ",
+          "definition": "Rank correlation with retention.",
+          "kind": "score",
+          "unit": "correlation",
+          "better": "higher"
+        },
+        {
+          "name": "Q4 minus Q1",
+          "definition": "Difference in the publisher’s AWR measure.",
+          "unit": "percentage points",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Cost",
+          "definition": "Reported cost per clip.",
+          "unit": "USD",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Latency",
+          "definition": "Reported time per clip.",
+          "unit": "ms",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Pareto frontier",
+          "definition": "One marks a system on the publisher’s Pareto frontier.",
+          "unit": "indicator",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized · 100 prior videos",
+          "values": [
+            100,
+            80.43758043758044,
+            70.49643481770482,
+            0.4248739943997511,
+            3.7886815789473727,
+            0,
+            20.435000000000002,
+            1
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "Context LLM · 10 prior videos",
+          "values": [
+            10,
+            58.23680823680824,
+            57.00255616843805,
+            0.1538092621870436,
+            3.5803312084257244,
+            0.024089819999999998,
+            10584.5,
+            0
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM · 10 prior videos",
+          "values": [
+            10,
+            54.31145431145431,
+            55.38140723799273,
+            0.1308114855347078,
+            4.2002671153846265,
+            0.006337946666666667,
+            2165,
+            0
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM · 10 prior videos",
+          "values": [
+            10,
+            53.21750321750321,
+            55.42176779227768,
+            0.13703565692065384,
+            3.6505701141473668,
+            0.026069386666666673,
+            1144.5,
+            0
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM · 10 prior videos",
+          "values": [
+            10,
+            44.058344058344055,
+            46.70388806672945,
+            -0.0626524943262388,
+            2.5827460188933893,
+            0.008431280000000003,
+            2080,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "yt-bench-packaging": [
+    {
+      "key": "v2-source-and-modality",
+      "title": "Accuracy by source and input",
+      "retrieved": "2026-12-27",
+      "source": "https://hitfactorapp.com/benchmark",
+      "locator": "Packaging A/B, Full results by source and input filters, 2026-12-v2",
+      "condition": "The 263 pairs include 48 title tests and 215 Studio tests. Each pair appears in both orders. Ties earn half credit.",
+      "note": "The title tests form the public source. Studio combines the thumbnail and both-input tests. The page calculates the two Studio subgroup intervals with the Wilson formula.",
+      "columns": [
+        {
+          "name": "Title",
+          "definition": "48 public title pairs from 37 channels.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Title low",
+          "definition": "Lower end of the 95% interval.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Title high",
+          "definition": "Upper end of the 95% interval.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Thumbnail",
+          "definition": "67 YouTube Studio pairs with different thumbnails.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Thumbnail low",
+          "definition": "Lower end of the 95% interval.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Thumbnail high",
+          "definition": "Upper end of the 95% interval.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Both",
+          "definition": "148 YouTube Studio pairs with different titles and thumbnails.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Both low",
+          "definition": "Lower end of the 95% interval.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Both high",
+          "definition": "Upper end of the 95% interval.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Studio",
+          "definition": "All 215 YouTube Studio pairs from 97 videos.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Studio low",
+          "definition": "Lower end of the 95% interval.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Studio high",
+          "definition": "Upper end of the 95% interval.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "displayDecimals": 2,
+      "rows": [
+        {
+          "label": "Hitfactor",
+          "setting": "Specialized",
+          "values": [
+            67.70833333333334,
+            53.60022731677108,
+            79.19205975755395,
+            62.68656716417911,
+            50.71540719064641,
+            73.28184001882802,
+            65.54054054054053,
+            57.57819862019191,
+            72.71655773770127,
+            64.65116279069767,
+            58.0550402178626,
+            70.73292360740987
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "setting": "Context LLM",
+          "values": [
+            46.875,
+            33.52052921374277,
+            60.69259659667047,
+            59.70149253731343,
+            47.741328881114455,
+            70.60950722024835,
+            54.72972972972973,
+            46.69197679123401,
+            62.52816644812477,
+            56.27906976744186,
+            49.59586636851906,
+            62.74183241374057
+          ]
+        },
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "setting": "Context LLM",
+          "values": [
+            44.79166666666667,
+            31.63547879854097,
+            58.71973088548109,
+            52.23880597014925,
+            40.48519492604335,
+            63.74961340504036,
+            55.06756756756757,
+            47.026423259684336,
+            62.85230163962865,
+            54.1860465116279,
+            47.51091144425054,
+            60.71422107725588
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "setting": "Context LLM",
+          "values": [
+            50,
+            36.389330502679385,
+            63.61066949732062,
+            60.44776119402985,
+            48.48090255424571,
+            71.281536324145,
+            48.31081081081081,
+            40.405118528521,
+            56.30197317170799,
+            52.09302325581395,
+            45.43748485450453,
+            58.67508140624867
+          ]
+        }
+      ]
     }
   ],
   "websitebench": [
