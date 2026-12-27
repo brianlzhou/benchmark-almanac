@@ -61,3 +61,40 @@ test('the two dated Flash results retain their own source score and setting', ()
   }
   assert(!index.model.has('deepseek-v4-1-flash'));
 });
+
+test('the next Arena release keeps both dates, both Flash models and the new Opus settings', () => {
+  const day = Object.fromEntries(Object.keys(fixed).map(id =>
+    [id, tables[id].filter(t => t.key.endsWith('-2026-12-23'))]));
+  assert.deepEqual(day['agent-arena'].map(t => t.rows.length), [81, 83, 83, 83]);
+  assert.deepEqual(day['agent-arena-index'].map(t => t.rows.length), [81, 75, 81, 81, 83, 83, 83, 83, 81, 72, 81, 81]);
+  const release = Object.values(day).flat();
+  const cells = release.flatMap(t => t.rows.flatMap(r => r.values));
+  assert.equal(cells.filter(Number.isFinite).length, 6965);
+  assert.equal(cells.filter(x => x === null).length, 2);
+  const index = indexParticipants(day);
+  for (const [model, setting, rank, share, score] of [
+    ['deepseek-v4-1-flash-1017', 'max', 40, 0.0031072848741304305, 1102.8139718584382],
+    ['deepseek-v4-1-flash-1214', 'max', 30, 0.05411167519887275, 1153.8183621831804],
+    ['claude-opus-5-6', 'high', 4, 0.2650045395997397, 1364.7112265840474],
+  ] as const) {
+    const studies = index.model.get(model)!;
+    assert.equal(studies.length, 16);
+    assert(studies.every(s => s.entries.length === 1 && s.entries[0].row.setting === setting));
+    for (const [id, value] of [['agent-arena', share], ['agent-arena-index', score]] as const) {
+      const entry = day[id][0].rows[rank - 1];
+      assert.equal(entry.model, model);
+      assert.equal(entry.values[0], value);
+      assert.equal(entry.values[3], rank);
+    }
+  }
+  assert(!all.some(t => t.rows.some(r => r.model === 'claude-opus-5-6')));
+  for (const t of release) {
+    assert.match(t.source, /\/05c3ac2c66f3a2cfba56b99dcec7895f549cbca7\/agent/);
+    assert(t.rows.every(r => r.model));
+    for (const [i, r] of t.rows.entries()) {
+      const [score, low, high, rank] = r.values;
+      assert.equal(rank, i + 1);
+      assert(low !== null && high !== null && score !== null && low <= score && score <= high);
+    }
+  }
+});
