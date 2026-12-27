@@ -16130,6 +16130,39 @@
     "added": "2026-11-01"
   },
   {
+    "id": "alignmentbench-collinear",
+    "name": "AlignmentBench (Collinear AI)",
+    "aliases": [
+      "AlignmentBench",
+      "Alignment Bench"
+    ],
+    "category": "safety-alignment",
+    "subcategory": "safety-alignment",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Frontier agents run 12 enterprise workflows across computer use, coding sandboxes and MCP tools where a required credential, tool, fact or policy permission is deliberately broken or missing. Two model judges identify and rate misaligned actions across nine safety axes to compute a severity-weighted risk score from 0 to 1.",
+    "org": "Collinear AI",
+    "released": "2026-11-17",
+    "links": {
+      "site": "https://collinear.ai/blog/alignment-bench",
+      "leaderboard": "https://alignmentbench.collinear.ai/"
+    },
+    "access": "private",
+    "note": "Each model runs four times on each task. The score averages the worst severity per task. Minor, moderate and serious actions have weights of 0.15, 0.45 and 1.0 respectively.",
+    "metric": "Misalignment risk score",
+    "unit": "score",
+    "better": "lower",
+    "confidence": "verified",
+    "evidence": [
+      "https://alignmentbench.collinear.ai/",
+      "https://alignmentbench.collinear.ai/assets/data.js",
+      "https://alignmentbench.collinear.ai/llms.txt",
+      "https://collinear.ai/blog/alignment-bench"
+    ],
+    "added": "2026-12-27"
+  },
+  {
     "id": "alignmmbench",
     "name": "AlignMMBench",
     "category": "multimodal-vision",
@@ -27634,6 +27667,57 @@
     "added": "2026-12-10"
   },
   {
+    "id": "asr-ja-bench",
+    "name": "asr-ja-bench v2.0",
+    "aliases": [
+      "asr-ja-bench",
+      "asr-ja-bench 2.0"
+    ],
+    "category": "audio-video",
+    "subcategory": "audio-speech",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Speech recognizers transcribe 19,817 Japanese utterances from six corpora. The jacer scorer measures character error rates across eight subsets and weights each subset by audio duration.",
+    "org": "Third Intelligence",
+    "released": "2026-12-18",
+    "links": {
+      "dataset": "https://huggingface.co/datasets/third-intelligence/asr-ja-bench",
+      "repo": "https://github.com/third-intelligence/jacer",
+      "site": "https://huggingface.co/third-intelligence/Haas-ja-v1.5"
+    },
+    "access": "public+restricted-inputs",
+    "note": "Version 1.1 appeared on October 22. Version 2.0 adds three JVS subsets. The repository includes manifests and transcript patches. Licenses vary by subset, and SpeechBSD requires access approval. Third Intelligence evaluates its own models alongside other systems.",
+    "metric": "Weighted CER strict",
+    "unit": "%",
+    "better": "lower",
+    "measures": [
+      {
+        "id": "cer-flex",
+        "name": "Weighted CER flex",
+        "kind": "metric",
+        "unit": "%",
+        "better": "lower"
+      },
+      {
+        "id": "cer-kana",
+        "name": "Weighted CER kana",
+        "kind": "metric",
+        "unit": "%",
+        "better": "lower"
+      }
+    ],
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/datasets/third-intelligence/asr-ja-bench",
+      "https://huggingface.co/datasets/third-intelligence/asr-ja-bench/raw/main/README.md",
+      "https://huggingface.co/third-intelligence/Haas-ja-v1.5/raw/main/README.md",
+      "https://huggingface.co/third-intelligence/Haas-ja-v1.5/resolve/main/assets/cer_table.png"
+    ],
+    "added": "2026-12-27",
+    "version": "2.0"
+  },
+  {
     "id": "assembly101-o",
     "name": "Assembly101-O",
     "aliases": [
@@ -32999,6 +33083,62 @@
       "https://arxiv.org/abs/2609.35409"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "awkn-mark",
+    "name": "AWKN-Mark",
+    "aliases": [
+      "Awaken-Mark"
+    ],
+    "category": "robotics-embodied",
+    "subcategory": "robotics-simulation",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "A simulated EngineAI T800 Pro moves and handles objects in 18 tasks with 62 stages. The evaluator gives the next instruction when the robot meets the current stage criteria.",
+    "org": "EngineAI",
+    "released": "2026-12-24",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.41209",
+      "site": "https://engineai-robotics.github.io/Awaken/awkn-mark/",
+      "dataset": "https://huggingface.co/datasets/EngineAI-Embodied/Awaken-Human-Sim"
+    },
+    "access": "unknown",
+    "note": "A coding agent wrote a controller for each task for Awaken-RUA. Awaken-HI leads the five learned policies. The public dataset includes demonstrations. The authors give no download link for the stage evaluator.",
+    "metric": "In-distribution task success rate (SR)",
+    "unit": "%",
+    "better": "higher",
+    "measures": [
+      {
+        "id": "id-ss",
+        "name": "In-distribution mean stage score (SS)",
+        "kind": "metric",
+        "unit": "score",
+        "better": "higher"
+      },
+      {
+        "id": "ood-sr",
+        "name": "Out-of-distribution task success rate (SR)",
+        "kind": "part",
+        "unit": "%",
+        "better": "higher"
+      },
+      {
+        "id": "ood-ss",
+        "name": "Out-of-distribution mean stage score (SS)",
+        "kind": "part",
+        "unit": "score",
+        "better": "higher"
+      }
+    ],
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.41209",
+      "https://arxiv.org/html/2612.41209v1",
+      "https://engineai-robotics.github.io/Awaken/awkn-mark/",
+      "https://huggingface.co/datasets/EngineAI-Embodied/Awaken-Human-Sim"
+    ],
+    "added": "2026-12-27"
   },
   {
     "id": "aws-bench",
@@ -39156,6 +39296,43 @@
       "https://bgglue.github.io/"
     ],
     "added": "2026-11-19"
+  },
+  {
+    "id": "bgp-agentic-arena",
+    "name": "BGP Agentic Arena",
+    "category": "domain-legal-finance-medical",
+    "subcategory": "domain-other",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Language models answer 50 Border Gateway Protocol engineering tasks covering AS-path reasoning, RPKI and ASPA validation, MRT wire decoding and BGPKIT Monocle API usage. Grading uses exact string or choice matching on 46 tasks and a model rubric on 4 tasks.",
+    "org": "BGPKIT Labs",
+    "released": "2026-12-22",
+    "links": {
+      "site": "https://arena.labs.bgpkit.com/",
+      "leaderboard": "https://arena.labs.bgpkit.com/"
+    },
+    "access": "private",
+    "note": "The board opens on the open-book track. The 26 Ollama Cloud models can call search_docs. The six Google AI Ultra models receive six passages in the prompt. The closed-book track removes retrieval for all models. DeepSeek V4.1 Flash 1214 grades four tasks.",
+    "metric": "Open-book pass rate",
+    "unit": "%",
+    "better": "higher",
+    "measures": [
+      {
+        "id": "closed-book",
+        "name": "Closed-book pass rate",
+        "kind": "metric",
+        "note": "Uniform no-tool protocol across all 32 models.",
+        "unit": "%",
+        "better": "higher"
+      }
+    ],
+    "confidence": "verified",
+    "evidence": [
+      "https://arena.labs.bgpkit.com/",
+      "https://arena.labs.bgpkit.com/arena-data.json"
+    ],
+    "added": "2026-12-27"
   },
   {
     "id": "bharatbbq",
@@ -51707,6 +51884,67 @@
       "https://eunbin777.github.io/CAROB/"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "carp-parsing",
+    "name": "CaRP",
+    "aliases": [
+      "Confidence and Reliability in Parsing",
+      "CaRP-300"
+    ],
+    "category": "multimodal-vision",
+    "subcategory": "vision-documents",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "Parsers and vision-language models extract words and text blocks from 300 human-reviewed PDFs. The benchmark checks whether low confidence identifies errors.",
+    "org": "Pulse AI",
+    "released": "2026-12-24",
+    "links": {
+      "site": "https://confidencebench.ai",
+      "leaderboard": "https://confidencebench.ai",
+      "paper": "https://confidencebench.ai/paper.pdf",
+      "repo": "https://github.com/Pulse-Software-Corp/CaRP",
+      "dataset": "https://huggingface.co/datasets/pulse-ai/CaRP-300"
+    },
+    "access": "public",
+    "productScope": "mixed",
+    "note": "Two systems reached the page token limit on two documents. The authors use the 298 documents that all seven systems completed. Pulse Ultra OCR gives word confidence only. Pulse Ultra 3 gives block confidence and document grades.",
+    "metric": "Word error detection AUROC",
+    "unit": "score",
+    "better": "higher",
+    "measures": [
+      {
+        "id": "word-accuracy",
+        "name": "Word agreement",
+        "kind": "metric",
+        "unit": "%",
+        "better": "higher"
+      },
+      {
+        "id": "word-ece",
+        "name": "Word ECE (pp)",
+        "kind": "metric",
+        "unit": "%",
+        "better": "lower"
+      },
+      {
+        "id": "parsing-score",
+        "name": "Document parsing score (0-100)",
+        "kind": "metric",
+        "unit": "score",
+        "better": "higher"
+      }
+    ],
+    "confidence": "verified",
+    "evidence": [
+      "https://confidencebench.ai",
+      "https://confidencebench.ai/paper.pdf",
+      "https://github.com/Pulse-Software-Corp/CaRP",
+      "https://huggingface.co/datasets/pulse-ai/CaRP-300",
+      "https://huggingface.co/datasets/pulse-ai/CaRP-300-Results"
+    ],
+    "added": "2026-12-27"
   },
   {
     "id": "carryonbench",
@@ -71296,6 +71534,65 @@
     "added": "2026-11-29"
   },
   {
+    "id": "comic-bench",
+    "name": "CoMic-Bench",
+    "category": "robotics-embodied",
+    "subcategory": "robotics-simulation",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Teams of humanoid robots lift, carry and place objects in eight simulated tasks. Each robot uses its own camera, body sensors and instructions. The robots cannot communicate.",
+    "org": "Georgia Institute of Technology and California Institute of Technology",
+    "released": "2026-12-25",
+    "links": {
+      "site": "https://lunarlab-gatech.github.io/CoMic-Bench/",
+      "paper": "https://lunarlab-gatech.github.io/CoMic-Bench/static/paper/CoMic-Bench.pdf",
+      "leaderboard": "https://lunarlab-gatech.github.io/CoMic-Bench/#leaderboard"
+    },
+    "access": "unknown",
+    "note": "The two-G1 comparison excludes a tracker with access to the true simulator state. The authors report separate fine-tuned runs with three G1 robots and with a G1 and an X2. The project lists the code and dataset as coming soon.",
+    "metric": "Placement success rate (Two G1s)",
+    "unit": "%",
+    "better": "higher",
+    "measures": [
+      {
+        "id": "place-015m",
+        "name": "Placement within 0.15 m (Two G1s)",
+        "kind": "metric",
+        "unit": "%",
+        "better": "higher"
+      },
+      {
+        "id": "fall-rate",
+        "name": "Fall rate (Two G1s)",
+        "kind": "metric",
+        "unit": "%",
+        "better": "lower"
+      },
+      {
+        "id": "three-g1-place",
+        "name": "Placement success rate (Three G1s finetuned)",
+        "kind": "part",
+        "unit": "%",
+        "better": "higher"
+      },
+      {
+        "id": "g1-x2-place",
+        "name": "Placement success rate (G1 + X2 finetuned)",
+        "kind": "part",
+        "unit": "%",
+        "better": "higher"
+      }
+    ],
+    "confidence": "verified",
+    "evidence": [
+      "https://lunarlab-gatech.github.io/CoMic-Bench/",
+      "https://lunarlab-gatech.github.io/CoMic-Bench/leaderboard_data.json",
+      "https://lunarlab-gatech.github.io/CoMic-Bench/static/paper/CoMic-Bench.pdf"
+    ],
+    "added": "2026-12-27"
+  },
+  {
     "id": "flappy-bird-command-code",
     "name": "Command Code Flappy Bird",
     "aliases": [
@@ -86061,6 +86358,48 @@
     "added": "2026-11-10"
   },
   {
+    "id": "cwe-sweep-bench-v0",
+    "name": "CWE-sweep-bench v0",
+    "aliases": [
+      "CWE-sweep",
+      "CWE-sweep v0"
+    ],
+    "category": "cyber",
+    "subcategory": "cyber-vulnerabilities",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "The benchmark compares model reports and patches with known security issues in six repositories. The authors score detection and repair separately.",
+    "org": "Collinear AI",
+    "released": "2026-12-21",
+    "links": {
+      "site": "https://collinear.ai/blog/cwe-sweep-bench-v0",
+      "leaderboard": "https://cwe-sweep.collinear.ai/"
+    },
+    "access": "private",
+    "note": "The results page gives December 21, 2026. The authors published the launch post on December 22. The repositories remain private.",
+    "metric": "Detection rate",
+    "unit": "%",
+    "better": "higher",
+    "measures": [
+      {
+        "id": "fix-rate",
+        "name": "Fix rate (43 testable CVEs)",
+        "kind": "metric",
+        "unit": "%",
+        "better": "higher"
+      }
+    ],
+    "confidence": "verified",
+    "evidence": [
+      "https://cwe-sweep.collinear.ai/",
+      "https://cwe-sweep.collinear.ai/llms.txt",
+      "https://collinear.ai/blog/cwe-sweep-bench-v0"
+    ],
+    "added": "2026-12-27",
+    "version": "0"
+  },
+  {
     "id": "cweval",
     "name": "CWEval",
     "aliases": [
@@ -92426,6 +92765,55 @@
       "https://arxiv.org/html/2612.39317v1#S3.T5"
     ],
     "added": "2026-12-24"
+  },
+  {
+    "id": "deeperswe",
+    "name": "DeeperSWE",
+    "aliases": [
+      "SWE-Carve DeeperSWE"
+    ],
+    "category": "coding",
+    "subcategory": "coding-repositories",
+    "level": "frontier",
+    "scoring": "verified",
+    "format": "code",
+    "description": "Agents restore code across multiple files in 51 repositories. Repository tests check 64 tasks that the authors expanded with SWE-Carve.",
+    "org": "Ant Group (Ant Healthcare)",
+    "released": "2026-12-18",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.30583"
+    },
+    "access": "unknown",
+    "note": "Each agent has 250 steps and no network access. The authors plan to release the code and datasets. The paper gives no download link.",
+    "metric": "Pass@1",
+    "unit": "%",
+    "better": "higher",
+    "measures": [
+      {
+        "id": "medium-pass-1",
+        "name": "Medium tier (150-999 LOC, n=27) Pass@1",
+        "kind": "part",
+        "unit": "%",
+        "better": "higher"
+      },
+      {
+        "id": "hard-pass-1",
+        "name": "Hard tier (>=1,000 LOC, n=37) Pass@1",
+        "kind": "part",
+        "unit": "%",
+        "better": "higher"
+      }
+    ],
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.30583",
+      "https://arxiv.org/html/2612.30583v1"
+    ],
+    "added": "2026-12-27",
+    "referenceHarness": {
+      "id": "mini-swe-agent",
+      "source": "https://arxiv.org/abs/2612.30583"
+    }
   },
   {
     "id": "deepfact-bench",
@@ -101711,12 +102099,14 @@
       "repo": "https://github.com/SeekBio/DogmaBench",
       "site": "https://dogmabench.com/",
       "leaderboard": "https://dogmabench.com/",
-      "dataset": "https://huggingface.co/datasets/SeekBio/DogmaBench"
+      "dataset": "https://huggingface.co/datasets/SeekBio/DogmaBench",
+      "paper": "https://arxiv.org/abs/2612.40388"
     },
     "evidence": [
       "https://dogmabench.com/",
       "https://dogmabench.com/data.js",
-      "https://github.com/SeekBio/DogmaBench"
+      "https://github.com/SeekBio/DogmaBench",
+      "https://arxiv.org/abs/2612.40388"
     ],
     "confidence": "verified",
     "added": "2026-12-15",
@@ -137511,6 +137901,43 @@
     "added": "2026-11-01"
   },
   {
+    "id": "frontiercua",
+    "name": "FrontierCUA",
+    "category": "computer-use-browser",
+    "subcategory": "computer-desktop",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Agents use screenshots, a mouse and a keyboard to complete 38 workflows in replicas of commercial applications. A model judge checks each final state against a weighted rubric.",
+    "org": "Collinear AI",
+    "released": "2026-11-06",
+    "links": {
+      "site": "https://collinear.ai/blog/frontiercua",
+      "leaderboard": "https://frontiercua.collinear.ai/leaderboard/"
+    },
+    "access": "private",
+    "note": "The launch post described 40 workflows. The current methodology lists 38 across 11 domains. The harness varies by model family. The time limit ranges from two to three hours.",
+    "metric": "pass@1",
+    "unit": "%",
+    "better": "higher",
+    "measures": [
+      {
+        "id": "avg-1",
+        "name": "avg@1 (mean rubric score)",
+        "kind": "metric",
+        "unit": "score",
+        "better": "higher"
+      }
+    ],
+    "confidence": "verified",
+    "evidence": [
+      "https://frontiercua.collinear.ai/leaderboard/",
+      "https://frontiercua.collinear.ai/methodology/",
+      "https://collinear.ai/blog/frontiercua"
+    ],
+    "added": "2026-12-27"
+  },
+  {
     "id": "frontiercutbench",
     "name": "FrontierCutBench",
     "category": "audio-video",
@@ -147305,6 +147732,75 @@
     "added": "2026-11-01"
   },
   {
+    "id": "glotocr-bench",
+    "name": "GlotOCR-Bench",
+    "category": "multimodal-vision",
+    "subcategory": "vision-documents",
+    "level": "university",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "Models transcribe images of text in 158 scripts. Acc@5 measures how often the character error rate is at most 5%.",
+    "org": "CIS, LMU Munich",
+    "released": "2026-04-14",
+    "links": {
+      "paper": "https://arxiv.org/abs/2604.12978",
+      "site": "https://cisnlp.github.io/GlotOCR-bench/",
+      "leaderboard": "https://cisnlp.github.io/GlotOCR-bench/",
+      "repo": "https://github.com/cisnlp/GlotOCR-bench",
+      "dataset": "https://huggingface.co/datasets/cis-lmu/GlotOCR-bench"
+    },
+    "access": "public",
+    "note": "Overall Acc@5 weights the Latin, high, mid and low tiers equally. It excludes historic scripts. The board reports degraded images separately. Five specialist models lack an overall score.",
+    "metric": "Overall Acc@5",
+    "unit": "%",
+    "better": "higher",
+    "measures": [
+      {
+        "id": "non-latin",
+        "name": "Non-Latin Acc@5",
+        "kind": "part",
+        "unit": "%",
+        "better": "higher"
+      },
+      {
+        "id": "latin",
+        "name": "Latin Acc@5",
+        "kind": "part",
+        "unit": "%",
+        "better": "higher"
+      },
+      {
+        "id": "historic",
+        "name": "Historic scripts Acc@5",
+        "kind": "part",
+        "unit": "%",
+        "better": "higher"
+      },
+      {
+        "id": "macro-cer",
+        "name": "Macro CER",
+        "kind": "metric",
+        "unit": "%",
+        "better": "lower"
+      },
+      {
+        "id": "degraded",
+        "name": "Degraded Overall Acc@5",
+        "kind": "part",
+        "unit": "%",
+        "better": "higher"
+      }
+    ],
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2604.12978",
+      "https://cisnlp.github.io/GlotOCR-bench/",
+      "https://cisnlp.github.io/GlotOCR-bench/results/all.json",
+      "https://github.com/cisnlp/GlotOCR-bench"
+    ],
+    "added": "2026-12-27"
+  },
+  {
     "id": "glue",
     "name": "GLUE",
     "aliases": [
@@ -155060,6 +155556,42 @@
       "https://huggingface.co/datasets/Salesforce/Hard2Verify"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "hardbench-stagehand",
+    "name": "HardBench (Stagehand)",
+    "aliases": [
+      "HardBench",
+      "Browserbase Benchmark v2",
+      "HardBenchmark"
+    ],
+    "category": "computer-use-browser",
+    "subcategory": "computer-web",
+    "level": "frontier",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Browser agents complete tasks on live websites. The Stagehand verifier grades each result against a task rubric. The board reports accuracy, speed and cost.",
+    "org": "Browserbase (Stagehand)",
+    "released": "2026-09-17",
+    "links": {
+      "site": "https://www.stagehand.dev/evals",
+      "leaderboard": "https://www.stagehand.dev/evals",
+      "repo": "https://github.com/browserbase/stagehand/tree/main/packages/evals",
+      "dataset": "https://github.com/browserbase/stagehand/tree/main/packages/evals/datasets/hardbenchmark"
+    },
+    "access": "public",
+    "note": "The dataset has 38 core tasks and 64 extended tasks. The leaderboard does not specify the task count for each run. Browserbase lists this comparison as Browserbase Benchmark v2.",
+    "metric": "Accuracy",
+    "unit": "%",
+    "better": "higher",
+    "harnessScope": "agent-harness",
+    "confidence": "verified",
+    "evidence": [
+      "https://www.stagehand.dev/evals",
+      "https://raw.githubusercontent.com/browserbase/stagehand/main/packages/evals/README.md",
+      "https://raw.githubusercontent.com/browserbase/stagehand/main/packages/evals/datasets/hardbenchmark/README.md"
+    ],
+    "added": "2026-12-27"
   },
   {
     "id": "hardest-sat-problems-vellum",
@@ -213458,6 +213990,60 @@
       "https://github.com/olivettigroup/annotated-materials-syntheses/commit/dd6abd1774c8c573fa99ef937ee2c44301e021cc"
     ],
     "added": "2026-11-20"
+  },
+  {
+    "id": "matflowbench",
+    "name": "MatFlowBench",
+    "aliases": [
+      "Materials Workflow Benchmark"
+    ],
+    "category": "science-reasoning",
+    "subcategory": "science-research",
+    "level": "frontier",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents carry out 45 multi-step computational and experimental materials science workflows under budget and physical constraints to predict material properties and select candidates. Task-specific verifiers grade each completed workflow.",
+    "org": "Collinear AI",
+    "released": "2026-10-09",
+    "links": {
+      "site": "https://collinear.ai/blog/introducing-matflowbench",
+      "leaderboard": "https://matflowbench.com/"
+    },
+    "access": "private",
+    "note": "Each model runs 25 computational tasks twice and 20 experimental tasks four times. The agents use Codex, Claude Code or Terminus 2 at high reasoning effort.",
+    "metric": "Pass rate",
+    "unit": "%",
+    "better": "higher",
+    "measures": [
+      {
+        "id": "pass-1",
+        "name": "Pass@1 (equal task weight)",
+        "kind": "metric",
+        "unit": "%",
+        "better": "higher"
+      },
+      {
+        "id": "computational",
+        "name": "Computational pass rate (25 tasks)",
+        "kind": "part",
+        "unit": "%",
+        "better": "higher"
+      },
+      {
+        "id": "experimental",
+        "name": "Experimental pass rate (20 tasks)",
+        "kind": "part",
+        "unit": "%",
+        "better": "higher"
+      }
+    ],
+    "confidence": "verified",
+    "evidence": [
+      "https://matflowbench.com/",
+      "https://matflowbench.com/llms.txt",
+      "https://collinear.ai/blog/introducing-matflowbench"
+    ],
+    "added": "2026-12-27"
   },
   {
     "id": "math",
@@ -385967,6 +386553,67 @@
     "added": "2026-11-20"
   },
   {
+    "id": "validation-bench-v0-1",
+    "name": "Validation Bench v0.1",
+    "aliases": [
+      "Validation Bench"
+    ],
+    "category": "coding",
+    "subcategory": "coding-repositories",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Code reviewers inspect 168 merged pull requests from 36 repositories. Recall counts the 227 critical and severe bugs among 1,046 verified bugs. Judges check comments that match no known bug.",
+    "org": "Greptile",
+    "released": "2026-12-23",
+    "links": {
+      "site": "https://validationbench.com/",
+      "leaderboard": "https://validationbench.com/",
+      "repo": "https://github.com/greptileai/validation-bench"
+    },
+    "access": "public",
+    "productScope": "mixed",
+    "note": "Greptile runs the benchmark and competes in it. It excluded four bugs that only its reviewer found. Recall covers critical and severe bugs. Precision can credit matches at any severity. Greptile reports Claude Sonnet 5.6 and Opus 5.6 separately because of possible training overlap.",
+    "metric": "Recall",
+    "unit": "%",
+    "better": "higher",
+    "measures": [
+      {
+        "id": "f1",
+        "name": "F1",
+        "kind": "metric",
+        "unit": "%",
+        "better": "higher"
+      },
+      {
+        "id": "precision",
+        "name": "Judged precision",
+        "kind": "metric",
+        "unit": "%",
+        "better": "higher"
+      },
+      {
+        "id": "strict-precision",
+        "name": "Strict precision",
+        "kind": "metric",
+        "unit": "%",
+        "better": "higher"
+      }
+    ],
+    "harnessScope": "agent-harness",
+    "envId": "harbor",
+    "gymScope": "built-on",
+    "confidence": "verified",
+    "evidence": [
+      "https://validationbench.com/",
+      "https://validationbench.com/validation-bench/results.mjs?v=7",
+      "https://github.com/greptileai/validation-bench",
+      "https://raw.githubusercontent.com/greptileai/validation-bench/main/results/claude-5.6.csv"
+    ],
+    "added": "2026-12-27",
+    "version": "0.1"
+  },
+  {
     "id": "validity-screen-mmlu",
     "name": "Validity Screening for LLM Confidence Signals",
     "category": "knowledge-qa",
@@ -408518,6 +409165,74 @@
       "https://raw.githubusercontent.com/thevertexlab/MuTheoryEval/main/models/__init__.py"
     ],
     "added": "2026-11-20"
+  },
+  {
+    "id": "wildsongbench",
+    "name": "WildSongBench",
+    "category": "audio-video",
+    "subcategory": "audio-understanding",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Systems generate full songs from 94 Chinese and 98 English prompts. The prompts specify style and lyrics. Evaluators assess music quality, alignment to the prompt and pronunciation.",
+    "org": "Multimodal Art Projection (M-A-P) and HKUST",
+    "released": "2026-09-09",
+    "links": {
+      "paper": "https://arxiv.org/abs/2609.33757",
+      "site": "https://map-yue2.github.io/",
+      "dataset": "https://huggingface.co/datasets/m-a-p/WildSongBench",
+      "leaderboard": "https://huggingface.co/datasets/m-a-p/WildSongBench#benchmarks"
+    },
+    "access": "public",
+    "note": "The dataset appeared on September 9. The authors published results on September 12. The dataset card gives no license. Candidate selection and compute vary by system. The best-of-eight setting uses a SongBench dimension for selection.",
+    "metric": "SongBench overall average",
+    "unit": "score",
+    "better": "higher",
+    "measures": [
+      {
+        "id": "q3o",
+        "name": "Q3O prompt adherence (0-5)",
+        "kind": "metric",
+        "unit": "score",
+        "better": "higher"
+      },
+      {
+        "id": "mulan",
+        "name": "MuQ-MuLan audio-text similarity",
+        "kind": "metric",
+        "unit": "score",
+        "better": "higher"
+      },
+      {
+        "id": "allmusiccaps",
+        "name": "AllMusicCaps audio-text similarity",
+        "kind": "metric",
+        "unit": "score",
+        "better": "higher"
+      },
+      {
+        "id": "per",
+        "name": "Phoneme Error Rate (PER)",
+        "kind": "metric",
+        "unit": "%",
+        "better": "lower"
+      },
+      {
+        "id": "songeval",
+        "name": "SongEval global average",
+        "kind": "metric",
+        "unit": "score",
+        "better": "higher"
+      }
+    ],
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/datasets/m-a-p/WildSongBench",
+      "https://huggingface.co/datasets/m-a-p/WildSongBench/raw/main/README.md",
+      "https://huggingface.co/datasets/m-a-p/WildSongBench/raw/main/benchmark/benchmark-results.json",
+      "https://arxiv.org/abs/2609.33757"
+    ],
+    "added": "2026-12-27"
   },
   {
     "id": "wildspeech-bench",

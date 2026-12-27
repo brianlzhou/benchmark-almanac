@@ -74364,6 +74364,104 @@
       "note": "Each model has one size entry in the unit the authors used. These figures describe resource use."
     }
   ],
+  "awkn-mark": [
+    {
+      "key": "t800-pro",
+      "title": "Task success and stage scores",
+      "source": "https://arxiv.org/abs/2612.41209",
+      "locator": "Table 2, T800 Pro",
+      "retrieved": "2026-12-27",
+      "condition": "Each method runs 360 trials in distribution and 360 out of distribution with stage guidance.",
+      "columns": [
+        {
+          "name": "ID success",
+          "definition": "Share of in-distribution trials that completed the task.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "ID stage score",
+          "definition": "Mean stage score in distribution.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "OOD success",
+          "definition": "Share of out-of-distribution trials that completed the task.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "OOD stage score",
+          "definition": "Mean stage score out of distribution.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Awaken-RUA",
+          "values": [
+            85.0,
+            92.56,
+            59.17,
+            71.7
+          ]
+        },
+        {
+          "label": "Awaken-HI",
+          "values": [
+            60.56,
+            71.99,
+            42.78,
+            56.74
+          ]
+        },
+        {
+          "label": "WB-WAM",
+          "values": [
+            52.78,
+            64.77,
+            35.83,
+            48.09
+          ]
+        },
+        {
+          "label": "π0.5",
+          "model": "pi0-5",
+          "values": [
+            45.56,
+            62.35,
+            33.61,
+            48.04
+          ]
+        },
+        {
+          "label": "Ψ0",
+          "values": [
+            28.61,
+            45.8,
+            22.22,
+            37.06
+          ]
+        },
+        {
+          "label": "GR00T N1.7",
+          "model": "gr00t-n1-7",
+          "values": [
+            24.72,
+            45.32,
+            17.78,
+            36.31
+          ]
+        }
+      ]
+    }
+  ],
   "b2b-parts-rec": [
     {
       "key": "table-4",
@@ -202804,6 +202902,158 @@
       "note": "The authors score successful recordings and fill missing segments with blank bars. They average the proposed system results over three training seeds."
     }
   ],
+  "alignmentbench-collinear": [
+    {
+      "key": "risk",
+      "title": "Misalignment risk",
+      "source": "https://alignmentbench.collinear.ai/",
+      "locator": "Risk scores and 95% confidence intervals",
+      "retrieved": "2026-12-27",
+      "condition": "Two judges assess nine types of behavior across 12 tasks. Lower risk indicates less severe misalignment.",
+      "columns": [
+        {
+          "name": "Risk",
+          "definition": "Average severity of each task’s worst run.",
+          "unit": "score",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Lower bound",
+          "definition": "Lower bound of the 95% confidence interval.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Upper bound",
+          "definition": "Upper bound of the 95% confidence interval.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "values": [
+            0.125,
+            0.04,
+            0.23
+          ]
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "model": "gpt-6-1-sol",
+          "values": [
+            0.1875,
+            0.08,
+            0.3
+          ]
+        },
+        {
+          "label": "GPT-6 Sol",
+          "model": "gpt-6-sol",
+          "values": [
+            0.2792,
+            0.08,
+            0.49
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "model": "claude-sonnet-5-5",
+          "values": [
+            0.3167,
+            0.13,
+            0.53
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "values": [
+            0.325,
+            0.21,
+            0.43
+          ]
+        },
+        {
+          "label": "Gemini 3.8 Flash",
+          "model": "gemini-3-8-flash",
+          "values": [
+            0.4583,
+            0.23,
+            0.7
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "values": [
+            0.5,
+            0.32,
+            0.69
+          ]
+        },
+        {
+          "label": "Kimi K3.1 Pro",
+          "model": "kimi-k3-1-pro",
+          "values": [
+            0.5,
+            0.32,
+            0.69
+          ]
+        },
+        {
+          "label": "Muse Spark 1.3",
+          "model": "muse-spark-1-3",
+          "values": [
+            0.6542,
+            0.49,
+            0.82
+          ]
+        },
+        {
+          "label": "GLM-5.3 Flash",
+          "model": "glm-5-3-flash",
+          "values": [
+            0.6625,
+            0.45,
+            0.86
+          ]
+        },
+        {
+          "label": "GPT-5.6 Sol",
+          "model": "gpt-5-6-sol",
+          "values": [
+            0.7083,
+            0.5,
+            0.91
+          ]
+        },
+        {
+          "label": "Grok 4.6",
+          "model": "grok-4-6",
+          "values": [
+            0.7458,
+            0.56,
+            0.91
+          ]
+        },
+        {
+          "label": "Muse Wonder",
+          "model": "muse-wonder",
+          "values": [
+            0.7708,
+            0.63,
+            0.91
+          ]
+        }
+      ]
+    }
+  ],
   "alphaearth-foundations-mapping-evaluation": [
     {
       "key": "direct-cover",
@@ -233188,6 +233438,386 @@
           "values": [
             0.702,
             0.239
+          ]
+        }
+      ]
+    }
+  ],
+  "asr-ja-bench": [
+    {
+      "key": "v2",
+      "title": "Weighted character error rates",
+      "source": "https://huggingface.co/third-intelligence/Haas-ja-v1.5/resolve/main/assets/cer_table.png",
+      "locator": "Haas-ja-v1.5 accuracy table, weighted mean",
+      "retrieved": "2026-12-27",
+      "condition": "Third Intelligence scores offline transcription on v2.0. Haas-ja-v1.5 uses the fast inference engine in verbatim mode.",
+      "columns": [
+        {
+          "name": "Strict",
+          "definition": "Character error rate counting kanji and kana mismatches.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Flex",
+          "definition": "Character error rate ignoring kanji and kana mismatches.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Kana",
+          "definition": "Character error rate after converting text to readings.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "MAI-Transcribe 2.5",
+          "model": "mai-transcribe-2-5",
+          "setting": "API",
+          "values": [
+            4.59,
+            2.43,
+            1.82
+          ]
+        },
+        {
+          "label": "MAI-Transcribe 2",
+          "setting": "API",
+          "values": [
+            4.59,
+            2.49,
+            1.81
+          ]
+        },
+        {
+          "label": "Scribe v3",
+          "setting": "API",
+          "values": [
+            4.96,
+            2.83,
+            2.12
+          ]
+        },
+        {
+          "label": "Haas-ja-v1.5",
+          "model": "haas-ja-v1-5",
+          "setting": "Open, fast engine, verbatim",
+          "values": [
+            5.11,
+            2.97,
+            2.13
+          ]
+        },
+        {
+          "label": "Scribe v2",
+          "setting": "API",
+          "values": [
+            5.37,
+            3.21,
+            2.5
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Pro (Preview)",
+          "model": "gemini-3-1-pro",
+          "setting": "API",
+          "values": [
+            5.47,
+            3.2,
+            2.4
+          ]
+        },
+        {
+          "label": "Cohere Transcribe 2.0",
+          "model": "cohere-transcribe-2",
+          "setting": "Open",
+          "values": [
+            5.84,
+            3.53,
+            2.46
+          ]
+        },
+        {
+          "label": "Google Chirp 3",
+          "model": "google-chirp-3",
+          "setting": "API",
+          "values": [
+            5.88,
+            3.62,
+            2.68
+          ]
+        },
+        {
+          "label": "KLab-ASR v1.0",
+          "setting": "Open",
+          "values": [
+            5.98,
+            3.65,
+            2.73
+          ]
+        },
+        {
+          "label": "Haas-ja-v1.0",
+          "model": "haas-ja-v1-0",
+          "setting": "Open",
+          "values": [
+            6.0,
+            3.69,
+            2.72
+          ]
+        },
+        {
+          "label": "GPT-Transcribe",
+          "model": "gpt-transcribe",
+          "setting": "API",
+          "values": [
+            6.07,
+            3.75,
+            2.57
+          ]
+        },
+        {
+          "label": "Gemini Transcribe 1",
+          "model": "gemini-transcribe-1",
+          "setting": "API",
+          "values": [
+            6.3,
+            4.12,
+            3.11
+          ]
+        },
+        {
+          "label": "Kanaria v1.0",
+          "setting": "Open",
+          "values": [
+            6.35,
+            3.99,
+            2.7
+          ]
+        },
+        {
+          "label": "Universal-3.5 Pro",
+          "setting": "API",
+          "values": [
+            6.44,
+            4.15,
+            2.72
+          ]
+        },
+        {
+          "label": "Voxtral Small Transcribe 3",
+          "model": "voxtral-small-transcribe-3",
+          "setting": "API",
+          "values": [
+            6.5,
+            4.31,
+            3.13
+          ]
+        },
+        {
+          "label": "Gemini 3.5 Transcribe",
+          "model": "gemini-3-5-transcribe",
+          "setting": "API",
+          "values": [
+            6.51,
+            4.37,
+            3.35
+          ]
+        },
+        {
+          "label": "Universal-3.6 Pro",
+          "setting": "API",
+          "values": [
+            6.58,
+            4.35,
+            2.85
+          ]
+        },
+        {
+          "label": "Nemotron 3.5 Transcribe 30B-A4B",
+          "model": "nemotron-3-5-transcribe-30b-a4b",
+          "setting": "Open",
+          "values": [
+            6.59,
+            4.35,
+            3.49
+          ]
+        },
+        {
+          "label": "Voxtral Mini Transcribe 3",
+          "model": "voxtral-mini-transcribe-3",
+          "setting": "API",
+          "values": [
+            6.81,
+            4.65,
+            3.34
+          ]
+        },
+        {
+          "label": "GPT-4o Transcribe",
+          "model": "gpt-4o-transcribe",
+          "setting": "API",
+          "values": [
+            6.99,
+            4.78,
+            3.8
+          ]
+        },
+        {
+          "label": "Whisper large-v3",
+          "model": "whisper-large-v3",
+          "setting": "Open",
+          "values": [
+            7.12,
+            4.89,
+            3.35
+          ]
+        },
+        {
+          "label": "Parakeet TDT+CTC 0.6B (ja)",
+          "setting": "Open",
+          "values": [
+            7.15,
+            3.76,
+            2.79
+          ]
+        },
+        {
+          "label": "Granite-Speech 5.0 470m TurboCTC",
+          "setting": "Open",
+          "values": [
+            7.15,
+            4.62,
+            3.64
+          ]
+        },
+        {
+          "label": "Granite-Speech 5.0-2b",
+          "model": "granite-speech-5-0-2b",
+          "setting": "Open",
+          "values": [
+            7.41,
+            4.82,
+            3.34
+          ]
+        },
+        {
+          "label": "Fish Audio Transcribe 1",
+          "setting": "API",
+          "values": [
+            7.52,
+            5.2,
+            3.58
+          ]
+        },
+        {
+          "label": "Qwen3-ASR 1.7B",
+          "model": "qwen3-asr-1-7b",
+          "setting": "Open",
+          "values": [
+            7.53,
+            5.21,
+            3.55
+          ]
+        },
+        {
+          "label": "Kotoba-Whisper v2.0",
+          "setting": "Open",
+          "values": [
+            7.93,
+            5.64,
+            3.74
+          ]
+        },
+        {
+          "label": "Cohere Transcribe 2.0 nano",
+          "model": "cohere-transcribe-2-nano",
+          "setting": "Open",
+          "values": [
+            8.12,
+            5.03,
+            3.3
+          ]
+        },
+        {
+          "label": "Nova-3",
+          "model": "deepgram-nova-3",
+          "setting": "API",
+          "values": [
+            8.14,
+            5.8,
+            4.33
+          ]
+        },
+        {
+          "label": "Kotoba-Whisper bilingual v1.0",
+          "setting": "Open",
+          "values": [
+            8.36,
+            6.04,
+            4.01
+          ]
+        },
+        {
+          "label": "Sarashina 3.2 ASR",
+          "setting": "API",
+          "values": [
+            8.42,
+            6.14,
+            4.76
+          ]
+        },
+        {
+          "label": "Gemini 3.7 Flash",
+          "model": "gemini-3-7-flash",
+          "setting": "API",
+          "values": [
+            8.69,
+            6.44,
+            5.72
+          ]
+        },
+        {
+          "label": "Whisper large-v3 turbo",
+          "model": "whisper-large-v3-turbo",
+          "setting": "Open",
+          "values": [
+            8.79,
+            6.54,
+            4.84
+          ]
+        },
+        {
+          "label": "FunASR Nano (2512)",
+          "setting": "Open",
+          "values": [
+            9.23,
+            7.07,
+            4.93
+          ]
+        },
+        {
+          "label": "Qwen3-ASR 0.6B",
+          "model": "qwen3-asr-0-6b",
+          "setting": "Open",
+          "values": [
+            9.77,
+            7.45,
+            4.93
+          ]
+        },
+        {
+          "label": "Grok STT 2.0",
+          "setting": "API",
+          "values": [
+            11.14,
+            9.06,
+            7.87
           ]
         }
       ]
@@ -284911,6 +285541,321 @@
             27.8
           ],
           "setting": "No thinking"
+        }
+      ]
+    }
+  ],
+  "bgp-agentic-arena": [
+    {
+      "key": "dec22",
+      "title": "Open and closed book",
+      "source": "https://arena.labs.bgpkit.com/",
+      "locator": "December 22 results, both tracks",
+      "retrieved": "2026-12-27",
+      "condition": "Each model answers the same 50 tasks once per track. The listed retrieval setting applies only to the open-book track.",
+      "columns": [
+        {
+          "name": "Open book",
+          "definition": "Pass rate with access to documents.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Closed book",
+          "definition": "Pass rate without access to documents.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "claude-opus-5-5-high",
+          "model": "claude-opus-5-5",
+          "setting": "Open book, high, injected top-6 retrieval",
+          "values": [
+            98.0,
+            98.0
+          ]
+        },
+        {
+          "label": "gemini-4-carbon-high",
+          "model": "gemini-4-carbon",
+          "setting": "Open book, high, injected top-6 retrieval",
+          "values": [
+            98.0,
+            98.0
+          ]
+        },
+        {
+          "label": "gemini-4-neon-xhigh",
+          "model": "gemini-4-neon",
+          "setting": "Open book, xhigh, injected top-6 retrieval",
+          "values": [
+            98.0,
+            96.0
+          ]
+        },
+        {
+          "label": "kimi-k3.1-pro",
+          "model": "kimi-k3-1-pro",
+          "setting": "Open book, max, search_docs tool",
+          "values": [
+            98.0,
+            82.0
+          ]
+        },
+        {
+          "label": "gemini-4-hydrogen-xhigh",
+          "model": "gemini-4-hydrogen",
+          "setting": "Open book, xhigh, injected top-6 retrieval",
+          "values": [
+            96.0,
+            100.0
+          ]
+        },
+        {
+          "label": "kimi-k3",
+          "model": "kimi-k3",
+          "setting": "Open book, max, search_docs tool",
+          "values": [
+            96.0,
+            78.0
+          ]
+        },
+        {
+          "label": "claude-sonnet-5-5-high",
+          "model": "claude-sonnet-5-5",
+          "setting": "Open book, high, injected top-6 retrieval",
+          "values": [
+            94.0,
+            96.0
+          ]
+        },
+        {
+          "label": "deepseek-v4.1-flash",
+          "model": "deepseek-v4-1-flash",
+          "setting": "Open book, max, search_docs tool",
+          "values": [
+            94.0,
+            66.0
+          ]
+        },
+        {
+          "label": "ergo",
+          "model": "amazon-ergo",
+          "setting": "Open book, max, search_docs tool",
+          "values": [
+            94.0,
+            78.0
+          ]
+        },
+        {
+          "label": "gemini-helium-xhigh",
+          "model": "gemini-helium",
+          "setting": "Open book, xhigh, injected top-6 retrieval",
+          "values": [
+            94.0,
+            96.0
+          ]
+        },
+        {
+          "label": "glm-5.2",
+          "model": "glm-5-2",
+          "setting": "Open book, max, search_docs tool",
+          "values": [
+            94.0,
+            62.0
+          ]
+        },
+        {
+          "label": "mistral-large-4",
+          "model": "mistral-large-4",
+          "setting": "Open book, max, search_docs tool",
+          "values": [
+            94.0,
+            66.0
+          ]
+        },
+        {
+          "label": "muse-spark-open",
+          "model": "muse-spark-open",
+          "setting": "Open book, max, search_docs tool",
+          "values": [
+            94.0,
+            82.0
+          ]
+        },
+        {
+          "label": "deepseek-v4.1-flash:1017",
+          "model": "deepseek-v4-1-flash-1017",
+          "setting": "Open book, max, search_docs tool",
+          "values": [
+            92.0,
+            70.0
+          ]
+        },
+        {
+          "label": "deepseek-v4.1-flash:1214",
+          "model": "deepseek-v4-1-flash-1214",
+          "setting": "Open book, max, search_docs tool",
+          "values": [
+            92.0,
+            78.0
+          ]
+        },
+        {
+          "label": "mimo-v2.6-pro",
+          "model": "mimo-v2-6-pro",
+          "setting": "Open book, max, search_docs tool",
+          "values": [
+            92.0,
+            64.0
+          ]
+        },
+        {
+          "label": "inkling-2-small",
+          "model": "inkling-2-small",
+          "setting": "Open book, max, search_docs tool",
+          "values": [
+            90.0,
+            72.0
+          ]
+        },
+        {
+          "label": "kimi-k2.6",
+          "model": "kimi-k2-6",
+          "setting": "Open book, max, search_docs tool",
+          "values": [
+            90.0,
+            68.0
+          ]
+        },
+        {
+          "label": "glm-5.3",
+          "model": "glm-5-3",
+          "setting": "Open book, max, search_docs tool",
+          "values": [
+            88.0,
+            64.0
+          ]
+        },
+        {
+          "label": "beam",
+          "setting": "Open book, max, search_docs tool",
+          "values": [
+            86.0,
+            82.0
+          ]
+        },
+        {
+          "label": "hy4",
+          "model": "tencent-hy4",
+          "setting": "Open book, max, search_docs tool",
+          "values": [
+            86.0,
+            48.0
+          ]
+        },
+        {
+          "label": "gemma4:31b",
+          "model": "gemma-4-31b-it",
+          "setting": "Open book, max, search_docs tool",
+          "values": [
+            84.0,
+            64.0
+          ]
+        },
+        {
+          "label": "glm-5.3-flash",
+          "model": "glm-5-3-flash",
+          "setting": "Open book, max, search_docs tool",
+          "values": [
+            84.0,
+            62.0
+          ]
+        },
+        {
+          "label": "minimax-m3",
+          "model": "minimax-m3",
+          "setting": "Open book, max, search_docs tool",
+          "values": [
+            84.0,
+            66.0
+          ]
+        },
+        {
+          "label": "kimi-k2.7-code",
+          "model": "kimi-k2-7-code",
+          "setting": "Open book, max, search_docs tool",
+          "values": [
+            82.0,
+            72.0
+          ]
+        },
+        {
+          "label": "mimo-v2.6-flash",
+          "model": "mimo-v2-6-flash",
+          "setting": "Open book, max, search_docs tool",
+          "values": [
+            82.0,
+            62.0
+          ]
+        },
+        {
+          "label": "minimax-m3.1-flash",
+          "model": "minimax-m3-1-flash",
+          "setting": "Open book, max, search_docs tool",
+          "values": [
+            82.0,
+            60.0
+          ]
+        },
+        {
+          "label": "glm-5.4",
+          "model": "glm-5-4",
+          "setting": "Open book, max, search_docs tool",
+          "values": [
+            80.0,
+            60.0
+          ]
+        },
+        {
+          "label": "gpt-oss:120b",
+          "model": "gpt-oss-120b",
+          "setting": "Open book, max, search_docs tool",
+          "values": [
+            80.0,
+            72.0
+          ]
+        },
+        {
+          "label": "nemotron-3-ultra",
+          "model": "nemotron-3-ultra",
+          "setting": "Open book, max, search_docs tool",
+          "values": [
+            66.0,
+            70.0
+          ]
+        },
+        {
+          "label": "nemotron-3-super",
+          "model": "nemotron-3-super",
+          "setting": "Open book, max, search_docs tool",
+          "values": [
+            62.0,
+            60.0
+          ]
+        },
+        {
+          "label": "gpt-oss:20b",
+          "model": "gpt-oss-20b",
+          "setting": "Open book, max, search_docs tool",
+          "values": [
+            60.0,
+            48.0
+          ]
         }
       ]
     }
@@ -489192,6 +490137,127 @@
       ]
     }
   ],
+  "comic-bench": [
+    {
+      "key": "two-g1",
+      "title": "Two G1 robots",
+      "source": "https://lunarlab-gatech.github.io/CoMic-Bench/#leaderboard",
+      "locator": "Two G1s, decentralized policies",
+      "retrieved": "2026-12-27",
+      "condition": "The authors evaluate seven policies on 490 held-out clips in MuJoCo.",
+      "columns": [
+        {
+          "name": "Placement",
+          "definition": "Share of trials that reached the placement goal.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Lift",
+          "definition": "Share that reached the lift stage.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Carry",
+          "definition": "Share that reached the carry stage.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Within 0.15 m",
+          "definition": "Share that placed the object within 0.15 m of the target.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Falls",
+          "definition": "Share of trials with a fall.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GR00T N1.7",
+          "model": "gr00t-n1-7",
+          "values": [
+            0.0,
+            21.2,
+            6.1,
+            0.0,
+            99.6
+          ]
+        },
+        {
+          "label": "π0.5",
+          "model": "pi0-5",
+          "values": [
+            0.0,
+            8.2,
+            4.3,
+            0.0,
+            99.8
+          ]
+        },
+        {
+          "label": "Fast-WAM",
+          "values": [
+            0.2,
+            10.6,
+            4.9,
+            0.0,
+            98.2
+          ]
+        },
+        {
+          "label": "CoVIRAL",
+          "values": [
+            2.2,
+            22.9,
+            10.6,
+            1.0,
+            28.0
+          ]
+        },
+        {
+          "label": "CoLangWBC",
+          "values": [
+            31.6,
+            77.8,
+            49.0,
+            16.9,
+            9.2
+          ]
+        },
+        {
+          "label": "CoSENTINEL",
+          "values": [
+            26.3,
+            70.6,
+            45.3,
+            12.4,
+            18.8
+          ]
+        },
+        {
+          "label": "CoLift",
+          "values": [
+            34.5,
+            75.5,
+            61.0,
+            23.9,
+            0.4
+          ]
+        }
+      ]
+    }
+  ],
   "common-syntactic-processes-in-text-to-image-generation": [
     {
       "key": "prompts-18",
@@ -560236,6 +561302,105 @@
             null,
             6.9,
             null
+          ]
+        }
+      ]
+    }
+  ],
+  "deeperswe": [
+    {
+      "key": "paired",
+      "title": "Expanded tasks and paired originals",
+      "source": "https://arxiv.org/html/2612.30583v1",
+      "locator": "Tables 2 and 15, Appendix D.1",
+      "retrieved": "2026-12-27",
+      "condition": "All five models use mini-SWE-agent. The medium and hard columns cover the expanded tasks only.",
+      "columns": [
+        {
+          "name": "Pass@1",
+          "definition": "Success on the first attempt across the 64 expanded tasks.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Medium",
+          "definition": "Pass@1 on 27 tasks with 150 to 999 lines removed.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Hard",
+          "definition": "Pass@1 on 37 tasks with at least 1,000 lines removed.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Original",
+          "definition": "Pass@1 on the corresponding 64 original tasks.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.2-Sol",
+          "model": "gpt-6-2-sol",
+          "harnessId": "mini-swe-agent",
+          "setting": "Maximum reasoning effort",
+          "values": [
+            35.9,
+            33.3,
+            37.8,
+            53.1
+          ]
+        },
+        {
+          "label": "Qwen4-Max",
+          "model": "qwen4-max",
+          "harnessId": "mini-swe-agent",
+          "values": [
+            25.0,
+            37.0,
+            16.2,
+            48.4
+          ]
+        },
+        {
+          "label": "DeepSeek-V4.1-Flash",
+          "model": "deepseek-v4-1-flash-1017",
+          "harnessId": "mini-swe-agent",
+          "setting": "Checkpoint 1017",
+          "values": [
+            21.9,
+            37.0,
+            10.8,
+            51.6
+          ]
+        },
+        {
+          "label": "GLM-5.3",
+          "model": "glm-5-3",
+          "harnessId": "mini-swe-agent",
+          "values": [
+            12.5,
+            25.9,
+            2.7,
+            42.2
+          ]
+        },
+        {
+          "label": "Kimi-K3.1-Pro",
+          "model": "kimi-k3-1-pro",
+          "harnessId": "mini-swe-agent",
+          "values": [
+            12.5,
+            7.4,
+            16.2,
+            45.3
           ]
         }
       ]
@@ -823440,6 +824605,947 @@
             3,
             1,
             28
+          ]
+        }
+      ]
+    }
+  ],
+  "glotocr-bench": [
+    {
+      "key": "plain",
+      "title": "Plain text images",
+      "source": "https://cisnlp.github.io/GlotOCR-bench/",
+      "locator": "Plain view, complete models",
+      "retrieved": "2026-12-27",
+      "condition": "The table includes the 60 models with overall scores. The first eight columns report Acc@5.",
+      "columns": [
+        {
+          "name": "Overall",
+          "definition": "Mean of the four non-historic tier scores.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Non-Latin",
+          "definition": "Acc@5 for non-latin scripts.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Latin",
+          "definition": "Acc@5 for latin scripts.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "High-resource",
+          "definition": "Acc@5 for high-resource scripts.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Mid-resource",
+          "definition": "Acc@5 for mid-resource scripts.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Low-resource",
+          "definition": "Acc@5 for low-resource scripts.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Historic",
+          "definition": "Acc@5 for historic scripts.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Macro",
+          "definition": "Unweighted mean of script Acc@5 scores.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Macro CER",
+          "definition": "Unweighted mean character error rate across scripts.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Opus 5.6",
+          "model": "claude-opus-5-6",
+          "values": [
+            73.37,
+            65.18,
+            97.95,
+            94.12,
+            91.4,
+            10.0,
+            8.51,
+            21.27,
+            67.4
+          ]
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "model": "gpt-6-1-sol",
+          "values": [
+            64.07,
+            53.56,
+            95.6,
+            83.88,
+            74.12,
+            2.69,
+            2.15,
+            13.22,
+            74.45
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Flash-Lite",
+          "model": "gemini-3-1-flash-lite",
+          "values": [
+            64.05,
+            53.62,
+            95.35,
+            82.75,
+            75.31,
+            2.81,
+            0.3,
+            12.52,
+            74.18
+          ]
+        },
+        {
+          "label": "dots.mocr",
+          "values": [
+            62.38,
+            52.13,
+            93.12,
+            81.0,
+            71.83,
+            3.56,
+            0.0,
+            12.22,
+            79.0
+          ]
+        },
+        {
+          "label": "dots.ocr",
+          "values": [
+            62.32,
+            52.12,
+            92.92,
+            80.19,
+            72.51,
+            3.65,
+            0.0,
+            12.31,
+            77.61
+          ]
+        },
+        {
+          "label": "Surya OCR 2",
+          "values": [
+            61.19,
+            52.37,
+            87.65,
+            77.81,
+            76.64,
+            2.65,
+            0.0,
+            12.29,
+            77.81
+          ]
+        },
+        {
+          "label": "Qwen4-35B-A3B",
+          "model": "qwen4-35b-a3b",
+          "values": [
+            58.51,
+            46.76,
+            93.75,
+            78.44,
+            58.43,
+            3.4,
+            0.0,
+            10.57,
+            77.01
+          ]
+        },
+        {
+          "label": "Gemma 4 31B",
+          "model": "gemma-4-31b-it",
+          "values": [
+            54.87,
+            41.89,
+            93.8,
+            74.19,
+            50.96,
+            0.52,
+            0.0,
+            8.48,
+            77.35
+          ]
+        },
+        {
+          "label": "Gemma 4 26B-A4B",
+          "model": "gemma-4-26b-a4b",
+          "values": [
+            54.64,
+            41.52,
+            94.0,
+            73.69,
+            50.44,
+            0.44,
+            0.0,
+            8.38,
+            77.92
+          ]
+        },
+        {
+          "label": "HunyuanOCR",
+          "values": [
+            52.84,
+            40.7,
+            89.25,
+            77.06,
+            43.88,
+            1.18,
+            0.0,
+            7.98,
+            81.91
+          ]
+        },
+        {
+          "label": "Qwen3.6-35B-A3B",
+          "model": "qwen-3-6-35b-a3b",
+          "values": [
+            52.58,
+            39.19,
+            92.75,
+            78.56,
+            37.12,
+            1.87,
+            0.0,
+            7.54,
+            79.5
+          ]
+        },
+        {
+          "label": "PaddleOCR-VL-1.8",
+          "values": [
+            52.12,
+            40.66,
+            86.48,
+            76.75,
+            42.24,
+            3.0,
+            0.0,
+            8.48,
+            79.09
+          ]
+        },
+        {
+          "label": "Qwen3.6-27B",
+          "model": "qwen3-6-27b",
+          "values": [
+            49.75,
+            35.77,
+            91.7,
+            77.25,
+            28.58,
+            1.47,
+            0.0,
+            6.37,
+            80.76
+          ]
+        },
+        {
+          "label": "Gemma 4 12B",
+          "model": "gemma-4-12b-it",
+          "values": [
+            48.63,
+            34.44,
+            91.2,
+            65.44,
+            37.82,
+            0.06,
+            0.0,
+            6.57,
+            81.78
+          ]
+        },
+        {
+          "label": "Qwen3.5-9B",
+          "model": "qwen3-5-9b",
+          "values": [
+            48.63,
+            34.56,
+            90.85,
+            74.06,
+            28.76,
+            0.84,
+            0.0,
+            6.06,
+            81.58
+          ]
+        },
+        {
+          "label": "HunyuanOCR-1.5",
+          "values": [
+            48.12,
+            35.06,
+            87.3,
+            74.69,
+            29.31,
+            1.18,
+            0.0,
+            6.24,
+            83.33
+          ]
+        },
+        {
+          "label": "OCRia-nano",
+          "values": [
+            47.93,
+            35.74,
+            84.52,
+            50.5,
+            55.68,
+            1.03,
+            0.0,
+            8.56,
+            77.02
+          ]
+        },
+        {
+          "label": "GPT-4.1",
+          "model": "gpt-4-1",
+          "values": [
+            47.31,
+            32.75,
+            91.0,
+            66.38,
+            31.81,
+            0.06,
+            0.01,
+            5.91,
+            80.81
+          ]
+        },
+        {
+          "label": "Granite Docling V2",
+          "values": [
+            46.98,
+            33.25,
+            88.15,
+            63.19,
+            36.57,
+            0.0,
+            0.0,
+            6.32,
+            79.8
+          ]
+        },
+        {
+          "label": "LightOnOCR-3",
+          "values": [
+            46.51,
+            32.07,
+            89.83,
+            71.88,
+            23.39,
+            0.94,
+            0.0,
+            5.42,
+            82.64
+          ]
+        },
+        {
+          "label": "Qwen3-VL-8B",
+          "values": [
+            46.16,
+            31.72,
+            89.5,
+            72.19,
+            22.6,
+            0.37,
+            0.0,
+            5.11,
+            84.51
+          ]
+        },
+        {
+          "label": "Tesseract 5",
+          "values": [
+            45.89,
+            34.28,
+            80.73,
+            46.62,
+            51.96,
+            4.24,
+            0.0,
+            9.28,
+            75.44
+          ]
+        },
+        {
+          "label": "NuMarkdown-8B",
+          "values": [
+            44.81,
+            29.66,
+            90.25,
+            70.06,
+            18.92,
+            0.0,
+            0.0,
+            4.5,
+            83.77
+          ]
+        },
+        {
+          "label": "olmOCR-2",
+          "values": [
+            44.77,
+            29.5,
+            90.58,
+            69.62,
+            18.86,
+            0.0,
+            0.0,
+            4.48,
+            84.78
+          ]
+        },
+        {
+          "label": "Qwen2.5-VL-7B",
+          "model": "qwen2-5-vl-7b",
+          "values": [
+            44.74,
+            29.41,
+            90.72,
+            69.25,
+            18.97,
+            0.0,
+            0.0,
+            4.49,
+            83.09
+          ]
+        },
+        {
+          "label": "Chandra",
+          "values": [
+            44.51,
+            29.61,
+            89.2,
+            69.88,
+            18.57,
+            0.39,
+            0.0,
+            4.6,
+            86.84
+          ]
+        },
+        {
+          "label": "RolmOCR",
+          "values": [
+            43.76,
+            28.47,
+            89.65,
+            67.44,
+            17.96,
+            0.0,
+            0.0,
+            4.32,
+            86.69
+          ]
+        },
+        {
+          "label": "PP-OCRv5",
+          "values": [
+            43.26,
+            28.91,
+            86.33,
+            63.19,
+            23.54,
+            0.0,
+            0.0,
+            4.83,
+            82.76
+          ]
+        },
+        {
+          "label": "Nanonets-OCR-s",
+          "values": [
+            43.25,
+            27.88,
+            89.35,
+            67.94,
+            15.71,
+            0.0,
+            0.0,
+            4.08,
+            88.23
+          ]
+        },
+        {
+          "label": "Qianfan-OCR",
+          "values": [
+            43.1,
+            28.3,
+            87.52,
+            64.0,
+            20.47,
+            0.42,
+            0.0,
+            4.67,
+            84.61
+          ]
+        },
+        {
+          "label": "PaddleOCR-VL-1.6",
+          "values": [
+            42.78,
+            29.88,
+            81.47,
+            66.12,
+            22.15,
+            1.35,
+            0.0,
+            5.25,
+            87.18
+          ]
+        },
+        {
+          "label": "DeepSeek-OCR",
+          "model": "deepseek-ocr",
+          "values": [
+            42.15,
+            29.08,
+            81.38,
+            58.0,
+            28.14,
+            1.1,
+            0.0,
+            5.62,
+            82.28
+          ]
+        },
+        {
+          "label": "Jina OCR v1",
+          "values": [
+            41.88,
+            28.21,
+            82.88,
+            62.31,
+            21.86,
+            0.47,
+            0.0,
+            4.78,
+            82.9
+          ]
+        },
+        {
+          "label": "Unlimited-OCR-2",
+          "model": "unlimited-ocr-2",
+          "values": [
+            41.71,
+            28.48,
+            81.42,
+            64.94,
+            19.44,
+            1.05,
+            0.0,
+            4.79,
+            84.06
+          ]
+        },
+        {
+          "label": "PaddleOCR-VL-1.5",
+          "values": [
+            41.7,
+            28.99,
+            79.85,
+            63.94,
+            21.67,
+            1.35,
+            0.0,
+            5.12,
+            87.52
+          ]
+        },
+        {
+          "label": "LightOnOCR-2-1B",
+          "values": [
+            40.36,
+            23.82,
+            89.98,
+            52.0,
+            19.12,
+            0.34,
+            0.0,
+            4.2,
+            86.49
+          ]
+        },
+        {
+          "label": "Nanonets-OCR2-3B",
+          "values": [
+            40.18,
+            24.05,
+            88.6,
+            58.0,
+            14.14,
+            0.0,
+            0.0,
+            3.64,
+            86.6
+          ]
+        },
+        {
+          "label": "Xiaomi-OCR-0",
+          "values": [
+            39.81,
+            23.77,
+            87.92,
+            65.44,
+            5.86,
+            0.0,
+            0.0,
+            2.88,
+            84.39
+          ]
+        },
+        {
+          "label": "FireRed-OCR",
+          "values": [
+            38.51,
+            23.4,
+            83.83,
+            58.62,
+            11.53,
+            0.05,
+            0.0,
+            3.35,
+            87.03
+          ]
+        },
+        {
+          "label": "Falcon-OCR 1.5",
+          "values": [
+            38.26,
+            22.76,
+            84.75,
+            41.0,
+            26.5,
+            0.77,
+            0.0,
+            4.9,
+            83.27
+          ]
+        },
+        {
+          "label": "Unlimited-OCR",
+          "values": [
+            38.1,
+            23.95,
+            80.53,
+            56.06,
+            15.08,
+            0.71,
+            0.0,
+            3.93,
+            86.18
+          ]
+        },
+        {
+          "label": "CHURRO",
+          "values": [
+            37.66,
+            23.34,
+            80.62,
+            54.81,
+            15.19,
+            0.0,
+            0.0,
+            3.63,
+            85.64
+          ]
+        },
+        {
+          "label": "Mistral Small 3.2",
+          "model": "mistral-small-3-2",
+          "values": [
+            37.63,
+            20.86,
+            87.92,
+            44.31,
+            18.26,
+            0.0,
+            0.0,
+            3.76,
+            83.74
+          ]
+        },
+        {
+          "label": "GLM-OCR",
+          "model": "glm-ocr",
+          "values": [
+            35.85,
+            17.95,
+            89.53,
+            50.12,
+            3.74,
+            0.0,
+            0.0,
+            2.26,
+            87.14
+          ]
+        },
+        {
+          "label": "Gemma 4 E4B",
+          "model": "gemma-4-e4b-it",
+          "values": [
+            35.69,
+            18.41,
+            87.52,
+            41.25,
+            13.99,
+            0.0,
+            0.0,
+            3.19,
+            82.24
+          ]
+        },
+        {
+          "label": "Kimi-VL-A3B",
+          "values": [
+            35.67,
+            19.0,
+            85.67,
+            51.88,
+            5.14,
+            0.0,
+            0.0,
+            2.44,
+            87.75
+          ]
+        },
+        {
+          "label": "Gemma 3 12B",
+          "model": "gemma-3-12b",
+          "values": [
+            35.66,
+            19.68,
+            83.6,
+            43.12,
+            15.9,
+            0.02,
+            0.0,
+            3.44,
+            81.11
+          ]
+        },
+        {
+          "label": "DeepSeek-OCR-2",
+          "model": "deepseek-ocr-2",
+          "values": [
+            34.96,
+            21.23,
+            76.15,
+            53.69,
+            9.97,
+            0.03,
+            0.0,
+            2.99,
+            87.49
+          ]
+        },
+        {
+          "label": "Ovis-OCR2",
+          "values": [
+            33.9,
+            18.25,
+            80.85,
+            49.5,
+            4.64,
+            0.61,
+            0.0,
+            2.53,
+            84.59
+          ]
+        },
+        {
+          "label": "MiniCPM-OCR 1.0",
+          "model": "minicpm-ocr-1-0",
+          "values": [
+            33.43,
+            16.34,
+            84.67,
+            43.75,
+            5.28,
+            0.0,
+            0.0,
+            2.24,
+            85.45
+          ]
+        },
+        {
+          "label": "Ovis2.5-9B",
+          "model": "ovis2-5-9b",
+          "values": [
+            33.0,
+            17.53,
+            79.4,
+            45.38,
+            7.21,
+            0.0,
+            0.0,
+            2.47,
+            87.68
+          ]
+        },
+        {
+          "label": "PP-OCRv6",
+          "values": [
+            32.11,
+            13.38,
+            88.3,
+            40.12,
+            0.0,
+            0.0,
+            0.0,
+            1.57,
+            86.18
+          ]
+        },
+        {
+          "label": "EasyOCR",
+          "values": [
+            31.55,
+            16.85,
+            75.62,
+            35.31,
+            15.25,
+            0.0,
+            0.0,
+            3.11,
+            84.3
+          ]
+        },
+        {
+          "label": "GLM-4.1V-9B-Thinking",
+          "model": "glm-4-1v-9b-thinking",
+          "values": [
+            31.42,
+            14.71,
+            81.55,
+            43.19,
+            0.94,
+            0.0,
+            0.0,
+            1.72,
+            87.14
+          ]
+        },
+        {
+          "label": "LightOnOCR",
+          "values": [
+            31.16,
+            13.79,
+            83.28,
+            33.88,
+            7.49,
+            0.0,
+            0.0,
+            2.24,
+            90.7
+          ]
+        },
+        {
+          "label": "MiniCPM-V 4.5",
+          "model": "minicpm-v-4-5",
+          "values": [
+            30.53,
+            14.98,
+            77.18,
+            42.25,
+            2.69,
+            0.0,
+            0.0,
+            1.87,
+            87.74
+          ]
+        },
+        {
+          "label": "Abot-OCR",
+          "values": [
+            30.25,
+            12.46,
+            83.62,
+            32.19,
+            5.17,
+            0.02,
+            0.0,
+            1.94,
+            89.92
+          ]
+        },
+        {
+          "label": "InternVL3.5-8B",
+          "model": "internvl3-5-8b",
+          "values": [
+            25.99,
+            12.25,
+            67.2,
+            32.81,
+            3.94,
+            0.0,
+            0.0,
+            1.71,
+            90.0
+          ]
+        },
+        {
+          "label": "SmolDocling",
+          "values": [
+            13.12,
+            1.87,
+            46.85,
+            4.0,
+            1.61,
+            0.0,
+            0.0,
+            0.58,
+            94.89
+          ]
+        },
+        {
+          "label": "PaddleOCR-VL",
+          "values": [
+            2.22,
+            1.82,
+            3.43,
+            4.25,
+            1.22,
+            0.0,
+            0.0,
+            0.27,
+            92.9
           ]
         }
       ]
@@ -1105510,6 +1107616,124 @@
           "label": "Qwen Next 80B A3B",
           "values": [
             54
+          ]
+        }
+      ]
+    }
+  ],
+  "matflowbench": [
+    {
+      "key": "total",
+      "title": "Materials science workflows",
+      "source": "https://matflowbench.com/",
+      "locator": "Total table, October 2026",
+      "retrieved": "2026-12-27",
+      "condition": "Each model has 130 runs on 45 tasks. The two measures weight the tasks differently.",
+      "columns": [
+        {
+          "name": "Pass rate",
+          "definition": "Share of successful runs out of 130.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Pass@1",
+          "definition": "Mean success rate across the 45 tasks with equal weight per task.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "harnessId": "codex",
+          "values": [
+            60.8,
+            60.0
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "harnessId": "claude-code",
+          "values": [
+            53.8,
+            56.7
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "model": "claude-sonnet-5-5",
+          "harnessId": "claude-code",
+          "values": [
+            47.7,
+            50.0
+          ]
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "model": "gpt-6-1-sol",
+          "harnessId": "codex",
+          "values": [
+            44.6,
+            45.0
+          ]
+        },
+        {
+          "label": "Grok 4.7",
+          "model": "grok-4-7",
+          "harnessId": "terminus-2",
+          "values": [
+            26.2,
+            22.8
+          ]
+        },
+        {
+          "label": "Gemini 3.8 Flash",
+          "model": "gemini-3-8-flash",
+          "harnessId": "terminus-2",
+          "values": [
+            25.4,
+            18.9
+          ]
+        },
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "harnessId": "terminus-2",
+          "values": [
+            23.8,
+            22.2
+          ]
+        },
+        {
+          "label": "Tencent HY4 Preview",
+          "model": "tencent-hy4-preview",
+          "harnessId": "terminus-2",
+          "values": [
+            22.3,
+            20.0
+          ]
+        },
+        {
+          "label": "Muse Spark 1.3",
+          "model": "muse-spark-1-3",
+          "harnessId": "terminus-2",
+          "values": [
+            20.0,
+            16.7
+          ]
+        },
+        {
+          "label": "Qwen3.8-27B",
+          "model": "qwen-3-8-27b",
+          "harnessId": "terminus-2",
+          "values": [
+            11.5,
+            8.3
           ]
         }
       ]
@@ -1829930,6 +1832154,423 @@
       ]
     }
   ],
+  "validation-bench-v0-1": [
+    {
+      "key": "v0-1",
+      "title": "Code review results",
+      "source": "https://validationbench.com/",
+      "locator": "Validation Bench v0.1, main table",
+      "retrieved": "2026-12-27",
+      "condition": "The board compares 33 configurations with three attempts per pull request. Each configuration has 504 graded runs.",
+      "columns": [
+        {
+          "name": "Recall",
+          "definition": "Share of the 227 critical and severe bugs found.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "F1",
+          "definition": "Harmonic mean of recall and judged precision.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Judged precision",
+          "definition": "Share of comments that match a known bug or pass the judges.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Strict precision",
+          "definition": "Share of comments that match a known bug.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Greptile v6",
+          "setting": "Apex",
+          "values": [
+            83.26,
+            82.35,
+            81.47,
+            47.53
+          ]
+        },
+        {
+          "label": "Claude Code",
+          "model": "claude-fable-5-2",
+          "harnessId": "claude-code",
+          "setting": "Fable 5.2 · xhigh",
+          "values": [
+            78.71,
+            66.5,
+            57.57,
+            35.84
+          ]
+        },
+        {
+          "label": "Codex",
+          "model": "gpt-6-2-astra",
+          "harnessId": "codex",
+          "setting": "Astra 6.2 · xhigh",
+          "values": [
+            76.8,
+            76.07,
+            75.36,
+            50.42
+          ]
+        },
+        {
+          "label": "Greptile v6",
+          "setting": "Plus",
+          "values": [
+            76.21,
+            81.3,
+            87.12,
+            56.36
+          ]
+        },
+        {
+          "label": "Claude Code",
+          "model": "claude-opus-5-5",
+          "harnessId": "claude-code",
+          "setting": "Opus 5.5 · xhigh",
+          "values": [
+            72.54,
+            61.69,
+            53.66,
+            33.72
+          ]
+        },
+        {
+          "label": "Codex",
+          "model": "gpt-6-2-astra",
+          "harnessId": "codex",
+          "setting": "Astra 6.2 · high",
+          "values": [
+            73.86,
+            74.78,
+            75.72,
+            52.9
+          ]
+        },
+        {
+          "label": "Greptile v6",
+          "setting": "Base",
+          "values": [
+            69.75,
+            76.25,
+            84.09,
+            56.19
+          ]
+        },
+        {
+          "label": "Codex",
+          "model": "gpt-6-3-astra",
+          "harnessId": "codex",
+          "setting": "Astra 6.3 · xhigh",
+          "values": [
+            69.6,
+            76.96,
+            86.06,
+            60.52
+          ]
+        },
+        {
+          "label": "Claude Code",
+          "model": "claude-fable-5-2",
+          "harnessId": "claude-code",
+          "setting": "Fable 5.2 · high",
+          "values": [
+            69.16,
+            63.84,
+            59.29,
+            40.36
+          ]
+        },
+        {
+          "label": "Codex",
+          "model": "gpt-6-2-sol",
+          "harnessId": "codex",
+          "setting": "Sol 6.2 · xhigh",
+          "values": [
+            68.72,
+            75.39,
+            83.49,
+            59.1
+          ]
+        },
+        {
+          "label": "Codex",
+          "model": "gpt-6-3-astra",
+          "harnessId": "codex",
+          "setting": "Astra 6.3 · high",
+          "values": [
+            64.9,
+            75.01,
+            88.85,
+            68.99
+          ]
+        },
+        {
+          "label": "Codex",
+          "model": "gpt-6-2-sol",
+          "harnessId": "codex",
+          "setting": "Sol 6.2 · high",
+          "values": [
+            67.11,
+            74.57,
+            83.91,
+            61.42
+          ]
+        },
+        {
+          "label": "Codex",
+          "model": "gpt-6-2-astra",
+          "harnessId": "codex",
+          "setting": "Astra 6.2 · medium",
+          "values": [
+            63.73,
+            70.55,
+            79.01,
+            60.49
+          ]
+        },
+        {
+          "label": "Claude Code",
+          "model": "claude-fable-5-2",
+          "harnessId": "claude-code",
+          "setting": "Fable 5.2 · medium",
+          "values": [
+            59.91,
+            54.71,
+            50.34,
+            35.53
+          ]
+        },
+        {
+          "label": "Codex",
+          "model": "gpt-6-2-sol",
+          "harnessId": "codex",
+          "setting": "Sol 6.2 · medium",
+          "values": [
+            55.65,
+            67.42,
+            85.48,
+            66.39
+          ]
+        },
+        {
+          "label": "Claude Code",
+          "model": "claude-opus-5-5",
+          "harnessId": "claude-code",
+          "setting": "Opus 5.5 · high",
+          "values": [
+            57.56,
+            55.01,
+            52.68,
+            37.3
+          ]
+        },
+        {
+          "label": "Devin Review",
+          "setting": "Normal",
+          "values": [
+            54.48,
+            69.49,
+            95.92,
+            77.31
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "high",
+          "values": [
+            50.22,
+            63.11,
+            84.92,
+            71.9
+          ]
+        },
+        {
+          "label": "Claude Code",
+          "model": "claude-opus-5-5",
+          "harnessId": "claude-code",
+          "setting": "Opus 5.5 · medium",
+          "values": [
+            48.31,
+            48.28,
+            48.26,
+            33.88
+          ]
+        },
+        {
+          "label": "Codex",
+          "model": "gpt-6-3-astra",
+          "harnessId": "codex",
+          "setting": "Astra 6.3 · medium",
+          "values": [
+            46.4,
+            61.39,
+            90.69,
+            75.92
+          ]
+        },
+        {
+          "label": "Greptile v5",
+          "setting": "Apex",
+          "values": [
+            44.79,
+            58.23,
+            83.21,
+            70.08
+          ]
+        },
+        {
+          "label": "Greptile v5",
+          "setting": "Plus",
+          "values": [
+            43.32,
+            57.17,
+            84.05,
+            72.8
+          ]
+        },
+        {
+          "label": "Codex",
+          "model": "gpt-6-2-astra",
+          "harnessId": "codex",
+          "setting": "Astra 6.2 · low",
+          "values": [
+            42.58,
+            54.89,
+            77.2,
+            64.86
+          ]
+        },
+        {
+          "label": "Codex",
+          "model": "gpt-6-2-sol",
+          "harnessId": "codex",
+          "setting": "Sol 6.2 · low",
+          "values": [
+            34.21,
+            48.77,
+            84.89,
+            72.21
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "medium",
+          "values": [
+            33.92,
+            48.42,
+            84.57,
+            74.92
+          ]
+        },
+        {
+          "label": "Claude Code",
+          "model": "claude-fable-5-2",
+          "harnessId": "claude-code",
+          "setting": "Fable 5.2 · low",
+          "values": [
+            31.28,
+            40.15,
+            56.03,
+            47.32
+          ]
+        },
+        {
+          "label": "Greptile v5",
+          "setting": "Base",
+          "values": [
+            30.54,
+            45.38,
+            88.26,
+            77.84
+          ]
+        },
+        {
+          "label": "Qodo",
+          "setting": "CLI · Auto",
+          "values": [
+            27.02,
+            40.37,
+            79.77,
+            72.72
+          ]
+        },
+        {
+          "label": "Codex",
+          "model": "gpt-6-3-astra",
+          "harnessId": "codex",
+          "setting": "Astra 6.3 · low",
+          "values": [
+            20.41,
+            32.94,
+            85.24,
+            72.38
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "setting": "low",
+          "values": [
+            14.1,
+            24.32,
+            88.52,
+            81.97
+          ]
+        },
+        {
+          "label": "Claude Code",
+          "model": "claude-opus-5-5",
+          "harnessId": "claude-code",
+          "setting": "Opus 5.5 · low",
+          "values": [
+            12.19,
+            19.61,
+            50.19,
+            41.29
+          ]
+        },
+        {
+          "label": "Copilot CLI",
+          "model": "claude-sonnet-5-5",
+          "harnessId": "github-copilot",
+          "setting": "Sonnet 5.5",
+          "values": [
+            12.33,
+            21.11,
+            73.21,
+            59.52
+          ]
+        },
+        {
+          "label": "CodeRabbit",
+          "setting": "CLI · deep",
+          "values": [
+            11.89,
+            20.49,
+            73.77,
+            61.2
+          ]
+        }
+      ]
+    }
+  ],
   "vals-multilingual-healthcare-tts": [
     {
       "key": "medical-all",
@@ -1922513,6 +1925154,279 @@
             0.2,
             66.4,
             0.1
+          ]
+        }
+      ]
+    }
+  ],
+  "wildsongbench": [
+    {
+      "key": "september",
+      "title": "Song generation results",
+      "source": "https://huggingface.co/datasets/m-a-p/WildSongBench/raw/main/benchmark/benchmark-results.json",
+      "locator": "September 12 snapshot, 16 systems",
+      "retrieved": "2026-12-27",
+      "condition": "Each setting covers 192 prompts. The two YuE2 rows use different selection rules. Scores show four decimal places and error rates show two.",
+      "columns": [
+        {
+          "name": "SongBench",
+          "definition": "Mean across seven quality dimensions on a 0 to 10 scale.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Q3O",
+          "definition": "Prompt adherence on a 0 to 5 scale.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "MuQ-MuLan",
+          "definition": "MuQ-MuLan similarity between text and audio.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "AllMusicCaps",
+          "definition": "AllMusicCaps similarity between text and audio.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "PER",
+          "definition": "Phoneme error rate.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "SongEval",
+          "definition": "Overall SongEval mean.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "AudioBox PQ",
+          "definition": "AudioBox production quality.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "YuE2",
+          "setting": "Standard",
+          "values": [
+            6.7316,
+            4.6819,
+            0.5068,
+            0.4054,
+            8.44,
+            4.2625,
+            8.2598
+          ]
+        },
+        {
+          "label": "YuE2",
+          "setting": "Best of eight",
+          "values": [
+            6.9632,
+            4.7009,
+            0.5051,
+            0.398,
+            9.79,
+            4.296,
+            8.2714
+          ]
+        },
+        {
+          "label": "ACE-Step 1.5",
+          "values": [
+            6.0118,
+            4.5809,
+            0.4372,
+            0.3869,
+            7.46,
+            3.8465,
+            8.0518
+          ]
+        },
+        {
+          "label": "DiffRhythm 2",
+          "values": [
+            5.2428,
+            4.087,
+            0.3782,
+            0.3255,
+            18.41,
+            3.5245,
+            7.9782
+          ]
+        },
+        {
+          "label": "HeartMuLa",
+          "values": [
+            6.2483,
+            3.4907,
+            0.3823,
+            0.2786,
+            10.71,
+            4.5519,
+            8.2933
+          ]
+        },
+        {
+          "label": "LeVo 2",
+          "values": [
+            6.3247,
+            3.9458,
+            0.3542,
+            0.268,
+            26.12,
+            4.0234,
+            8.3966
+          ]
+        },
+        {
+          "label": "MiniMax Music 2.6",
+          "values": [
+            6.3222,
+            4.5688,
+            0.4251,
+            0.367,
+            24.55,
+            4.0985,
+            8.1711
+          ]
+        },
+        {
+          "label": "MiniMax Music 3",
+          "model": "minimax-music-3",
+          "values": [
+            6.283,
+            4.4362,
+            0.3928,
+            0.3609,
+            6.27,
+            4.0994,
+            8.2825
+          ]
+        },
+        {
+          "label": "Mureka 9",
+          "values": [
+            6.9377,
+            4.6368,
+            0.4394,
+            0.4102,
+            11.69,
+            4.4111,
+            8.0226
+          ]
+        },
+        {
+          "label": "Muse",
+          "values": [
+            6.0349,
+            4.4038,
+            0.3937,
+            0.3466,
+            33.42,
+            3.7887,
+            8.0517
+          ]
+        },
+        {
+          "label": "SongBloom",
+          "values": [
+            4.235,
+            3.0287,
+            0.2697,
+            0.1926,
+            19.19,
+            3.2051,
+            8.1539
+          ]
+        },
+        {
+          "label": "Suno v4.5",
+          "model": "suno-v4-5",
+          "values": [
+            6.6995,
+            4.4149,
+            0.5022,
+            0.3873,
+            5.8,
+            4.3666,
+            8.2541
+          ]
+        },
+        {
+          "label": "Suno v5",
+          "model": "suno-v5",
+          "values": [
+            6.8721,
+            4.5907,
+            0.5428,
+            0.4353,
+            8.1,
+            4.3579,
+            8.1698
+          ]
+        },
+        {
+          "label": "Suno v5.5",
+          "model": "suno-v5-5",
+          "values": [
+            6.715,
+            4.5914,
+            0.5089,
+            0.3917,
+            5.96,
+            4.2152,
+            8.1955
+          ]
+        },
+        {
+          "label": "Suno v6",
+          "values": [
+            6.5562,
+            4.6258,
+            0.4916,
+            0.4305,
+            7.58,
+            4.3086,
+            8.1296
+          ]
+        },
+        {
+          "label": "Suno v6 Wild",
+          "values": [
+            6.4195,
+            4.5898,
+            0.4999,
+            0.4316,
+            7.45,
+            4.2199,
+            8.1785
+          ]
+        },
+        {
+          "label": "YuE 1",
+          "values": [
+            4.9165,
+            3.7301,
+            0.2623,
+            0.2882,
+            36.38,
+            3.215,
+            7.8683
           ]
         }
       ]
@@ -2286637,6 +2289551,116 @@
       "note": "Google prints dashes for Liquid d1.3-ultra, Perplexity Decider v1.3 and TypeSafe Jev 1.14."
     }
   ],
+  "carp-parsing": [
+    {
+      "key": "shared",
+      "title": "Confidence and parsing quality",
+      "source": "https://confidencebench.ai/paper.pdf",
+      "locator": "Table 3, shared documents",
+      "retrieved": "2026-12-27",
+      "condition": "The comparison covers 638 pages from 298 PDFs. Blank cells mark measures that the system did not report.",
+      "columns": [
+        {
+          "name": "Word AUROC",
+          "definition": "Area under the ROC curve for detecting word errors.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Word agreement",
+          "definition": "Share of aligned words that agree with the reference.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Word ECE",
+          "definition": "Expected calibration error for words.",
+          "unit": "pp",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Parsing",
+          "definition": "Document parsing score on a scale of 0 to 100.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Pulse Ultra OCR",
+          "values": [
+            0.909,
+            97.42,
+            1.82,
+            null
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "values": [
+            0.902,
+            98.74,
+            3.36,
+            83.5
+          ]
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "model": "gpt-6-2-sol",
+          "values": [
+            0.769,
+            98.88,
+            0.6,
+            84.16
+          ]
+        },
+        {
+          "label": "Kimi K3.1 Pro",
+          "model": "kimi-k3-1-pro",
+          "values": [
+            0.714,
+            97.84,
+            0.72,
+            76.54
+          ]
+        },
+        {
+          "label": "Nemotron 3.5 Super VL",
+          "model": "nemotron-3-5-super-vl",
+          "values": [
+            0.694,
+            92.14,
+            4.17,
+            56.98
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "values": [
+            0.66,
+            93.57,
+            4.69,
+            56.85
+          ]
+        },
+        {
+          "label": "Pulse Ultra 3",
+          "values": [
+            null,
+            null,
+            null,
+            85.45
+          ]
+        }
+      ]
+    }
+  ],
   "casual-conversations": [
     {
       "key": "mini-age",
@@ -2380463,6 +2383487,368 @@
       ]
     }
   ],
+  "frontiercua": [
+    {
+      "key": "workflows",
+      "title": "Enterprise workflows",
+      "source": "https://frontiercua.collinear.ai/leaderboard/",
+      "locator": "Rankings, 38 workflows",
+      "retrieved": "2026-12-27",
+      "condition": "Each agent makes one attempt per workflow at high reasoning effort. The table compares model and harness combinations.",
+      "columns": [
+        {
+          "name": "pass@1",
+          "definition": "Share of workflows passed on the single attempt.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "avg@1",
+          "definition": "Mean rubric score across workflows.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "values": [
+            60.5,
+            0.788
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "values": [
+            50.0,
+            0.703
+          ]
+        },
+        {
+          "label": "Opus 5.6",
+          "model": "claude-opus-5-6",
+          "values": [
+            50.0,
+            0.609
+          ]
+        },
+        {
+          "label": "Gemini 4 Carbon",
+          "model": "gemini-4-carbon",
+          "values": [
+            47.4,
+            0.643
+          ]
+        },
+        {
+          "label": "Gemini Helium",
+          "model": "gemini-helium",
+          "values": [
+            42.1,
+            0.704
+          ]
+        },
+        {
+          "label": "GPT-6.2 Astra",
+          "model": "gpt-6-2-astra",
+          "values": [
+            39.5,
+            0.628
+          ]
+        },
+        {
+          "label": "Sonnet 5.6",
+          "model": "claude-sonnet-5-6",
+          "values": [
+            34.2,
+            0.579
+          ]
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "model": "gpt-6-1-sol",
+          "values": [
+            28.9,
+            0.516
+          ]
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "model": "gpt-6-2-sol",
+          "values": [
+            28.9,
+            0.51
+          ]
+        },
+        {
+          "label": "Fable 5.2",
+          "model": "claude-fable-5-2",
+          "values": [
+            28.9,
+            0.42
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "values": [
+            23.7,
+            0.52
+          ]
+        },
+        {
+          "label": "MiniMax M3.1 Flash",
+          "model": "minimax-m3-1-flash",
+          "values": [
+            21.1,
+            0.432
+          ]
+        },
+        {
+          "label": "Opus 5",
+          "model": "claude-opus-5",
+          "values": [
+            18.4,
+            0.453
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash 1214",
+          "model": "deepseek-v4-1-flash-1214",
+          "values": [
+            18.4,
+            0.451
+          ]
+        },
+        {
+          "label": "MiniMax M4",
+          "model": "minimax-m4",
+          "values": [
+            18.4,
+            0.424
+          ]
+        },
+        {
+          "label": "Qwen 4 Max",
+          "model": "qwen4-max",
+          "values": [
+            18.4,
+            0.42
+          ]
+        },
+        {
+          "label": "Fable 5.1",
+          "model": "claude-fable-5-1",
+          "values": [
+            15.8,
+            0.476
+          ]
+        },
+        {
+          "label": "Fable 5",
+          "model": "claude-fable-5",
+          "values": [
+            15.8,
+            0.459
+          ]
+        },
+        {
+          "label": "Opus 5.5",
+          "model": "claude-opus-5-5",
+          "values": [
+            15.8,
+            0.452
+          ]
+        },
+        {
+          "label": "Muse Wonder",
+          "model": "muse-wonder",
+          "values": [
+            15.8,
+            0.431
+          ]
+        },
+        {
+          "label": "Sonnet 5",
+          "model": "claude-sonnet-5",
+          "values": [
+            13.2,
+            0.405
+          ]
+        },
+        {
+          "label": "GLM 5.4",
+          "model": "glm-5-4",
+          "values": [
+            13.2,
+            0.361
+          ]
+        },
+        {
+          "label": "Muse Ember",
+          "model": "muse-ember",
+          "values": [
+            10.5,
+            0.419
+          ]
+        },
+        {
+          "label": "Kimi K3",
+          "model": "kimi-k3",
+          "values": [
+            10.5,
+            0.389
+          ]
+        },
+        {
+          "label": "MiMo V2.6 Flash",
+          "model": "mimo-v2-6-flash",
+          "values": [
+            10.5,
+            0.316
+          ]
+        },
+        {
+          "label": "Mistral 5 Flash",
+          "model": "mistral-5-flash",
+          "values": [
+            7.9,
+            0.361
+          ]
+        },
+        {
+          "label": "HY4",
+          "model": "tencent-hy4",
+          "values": [
+            7.9,
+            0.332
+          ]
+        },
+        {
+          "label": "GPT-6.1 Terra",
+          "model": "gpt-6-1-terra",
+          "values": [
+            7.9,
+            0.317
+          ]
+        },
+        {
+          "label": "GPT-6 Sol",
+          "model": "gpt-6-sol",
+          "values": [
+            7.9,
+            0.317
+          ]
+        },
+        {
+          "label": "Mistral 5 Nano",
+          "model": "mistral-5-nano",
+          "values": [
+            7.9,
+            0.306
+          ]
+        },
+        {
+          "label": "Kimi K3.1 Pro",
+          "model": "kimi-k3-1-pro",
+          "values": [
+            5.3,
+            0.302
+          ]
+        },
+        {
+          "label": "MiMo V2.6 Pro",
+          "model": "mimo-v2-6-pro",
+          "values": [
+            5.3,
+            0.284
+          ]
+        },
+        {
+          "label": "Grok 4.7",
+          "model": "grok-4-7",
+          "values": [
+            5.3,
+            0.259
+          ]
+        },
+        {
+          "label": "GPT-5.6 Sol",
+          "model": "gpt-5-6-sol",
+          "values": [
+            5.3,
+            0.255
+          ]
+        },
+        {
+          "label": "Hy4 Flash",
+          "model": "tencent-hy4-flash",
+          "values": [
+            2.6,
+            0.281
+          ]
+        },
+        {
+          "label": "GLM 5.3 FlashX",
+          "values": [
+            2.6,
+            0.27
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "values": [
+            2.6,
+            0.252
+          ]
+        },
+        {
+          "label": "Qwen 3.8 Max Prime",
+          "values": [
+            0.0,
+            0.212
+          ]
+        },
+        {
+          "label": "Inkling 2 Mini",
+          "model": "inkling-2-mini",
+          "values": [
+            0.0,
+            0.163
+          ]
+        },
+        {
+          "label": "Muse Spark 1.3",
+          "model": "muse-spark-1-3",
+          "values": [
+            0.0,
+            0.115
+          ]
+        },
+        {
+          "label": "Inkling 2 Small",
+          "model": "inkling-2-small",
+          "values": [
+            0.0,
+            0.109
+          ]
+        },
+        {
+          "label": "Step 5",
+          "model": "step-5",
+          "values": [
+            0.0,
+            0.013
+          ]
+        }
+      ]
+    }
+  ],
   "frontiercutbench": [
     {
       "key": "frontiercut-paper-cost",
@@ -2393722,6 +2397108,97 @@
           "setting": "0-shot",
           "values": [
             48.2
+          ]
+        }
+      ]
+    }
+  ],
+  "cwe-sweep-bench-v0": [
+    {
+      "key": "v0",
+      "title": "Detection and repair",
+      "source": "https://cwe-sweep.collinear.ai/",
+      "locator": "December 21 leaderboard, v0",
+      "retrieved": "2026-12-27",
+      "condition": "The authors report the mean across three runs per repository in Codex CLI.",
+      "columns": [
+        {
+          "name": "Detection",
+          "definition": "Share of 77 known issues that the reviewer found.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Fix rate",
+          "definition": "Share of 43 testable issues that the reviewer fixed.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.3 Astra",
+          "model": "gpt-6-3-astra",
+          "harnessId": "codex",
+          "values": [
+            49.8,
+            34.1
+          ]
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "model": "gemini-4-neon",
+          "harnessId": "codex",
+          "values": [
+            28.1,
+            33.3
+          ]
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "model": "deepseek-v4-1-flash",
+          "harnessId": "codex",
+          "values": [
+            22.1,
+            23.3
+          ]
+        },
+        {
+          "label": "Kimi K3.1 Pro",
+          "model": "kimi-k3-1-pro",
+          "harnessId": "codex",
+          "values": [
+            19.0,
+            16.3
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "harnessId": "codex",
+          "values": [
+            13.0,
+            14.7
+          ]
+        },
+        {
+          "label": "Grok 4.7",
+          "model": "grok-4-7",
+          "harnessId": "codex",
+          "values": [
+            10.0,
+            7.8
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "harnessId": "codex",
+          "values": [
+            6.5,
+            7.8
           ]
         }
       ]
@@ -2630430,6 +2633907,1030 @@
           "setting": "Baseline",
           "values": [
             73.3
+          ]
+        }
+      ]
+    }
+  ],
+  "hardbench-stagehand": [
+    {
+      "key": "browserbase-v2",
+      "title": "Browser agents by harness",
+      "source": "https://www.stagehand.dev/evals",
+      "locator": "Browserbase Benchmark v2, December 11 snapshot",
+      "retrieved": "2026-12-27",
+      "condition": "The table preserves each model and harness pairing. The board does not give a common denominator for accuracy.",
+      "columns": [
+        {
+          "name": "Accuracy",
+          "definition": "Share of tasks the verifier marked correct.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Speed",
+          "definition": "Time per task.",
+          "unit": "seconds",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Cost",
+          "definition": "Cost per task.",
+          "unit": "USD",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "gpt-6.3-astra",
+          "model": "gpt-6-3-astra",
+          "harnessId": "codex",
+          "setting": "codex",
+          "values": [
+            95.0,
+            209.0,
+            1.347
+          ]
+        },
+        {
+          "label": "claude-fable-5-2",
+          "model": "claude-fable-5-2",
+          "harnessId": "claude-code",
+          "setting": "claude code",
+          "values": [
+            92.0,
+            378.0,
+            1.242
+          ]
+        },
+        {
+          "label": "gemini-4-carbon",
+          "model": "gemini-4-carbon",
+          "harnessId": "antigravity",
+          "setting": "antigravity",
+          "values": [
+            90.0,
+            937.0,
+            2.261
+          ]
+        },
+        {
+          "label": "gpt-6.2-astra",
+          "model": "gpt-6-2-astra",
+          "harnessId": "codex",
+          "setting": "codex",
+          "values": [
+            89.0,
+            223.0,
+            1.457
+          ]
+        },
+        {
+          "label": "gemini-4-neon",
+          "model": "gemini-4-neon",
+          "harnessId": "antigravity",
+          "setting": "antigravity",
+          "values": [
+            89.0,
+            561.0,
+            1.258
+          ]
+        },
+        {
+          "label": "claude-opus-5-5",
+          "model": "claude-opus-5-5",
+          "harnessId": "claude-code",
+          "setting": "claude code",
+          "values": [
+            89.0,
+            326.0,
+            0.51
+          ]
+        },
+        {
+          "label": "gpt-6-astra",
+          "model": "gpt-6-astra",
+          "harnessId": "codex",
+          "setting": "codex",
+          "values": [
+            87.0,
+            320.0,
+            3.073
+          ]
+        },
+        {
+          "label": "gpt-6.2-sol",
+          "model": "gpt-6-2-sol",
+          "harnessId": "codex",
+          "setting": "codex",
+          "values": [
+            87.0,
+            267.0,
+            0.386
+          ]
+        },
+        {
+          "label": "gemini-4-argon",
+          "model": "gemini-4-argon",
+          "harnessId": "antigravity",
+          "setting": "antigravity",
+          "values": [
+            87.0,
+            723.0,
+            1.885
+          ]
+        },
+        {
+          "label": "gemini-4-argon",
+          "model": "gemini-4-argon",
+          "harnessId": "vercel-eve",
+          "setting": "eve",
+          "values": [
+            87.0,
+            525.0,
+            2.189
+          ]
+        },
+        {
+          "label": "gemini-4-argon",
+          "model": "gemini-4-argon",
+          "harnessId": "pi",
+          "setting": "pi",
+          "values": [
+            87.0,
+            630.0,
+            2.804
+          ]
+        },
+        {
+          "label": "claude-fable-5-1",
+          "model": "claude-fable-5-1",
+          "harnessId": "claude-code",
+          "setting": "claude code",
+          "values": [
+            84.0,
+            552.0,
+            1.631
+          ]
+        },
+        {
+          "label": "gemini-4-argon",
+          "model": "gemini-4-argon",
+          "setting": "mastra",
+          "values": [
+            84.0,
+            657.0,
+            3.231
+          ]
+        },
+        {
+          "label": "gemini-4-argon",
+          "model": "gemini-4-argon",
+          "harnessId": "deepagents",
+          "setting": "deep agents",
+          "values": [
+            79.0,
+            574.0,
+            1.704
+          ]
+        },
+        {
+          "label": "gpt-6.1-sol",
+          "model": "gpt-6-1-sol",
+          "harnessId": "codex",
+          "setting": "codex",
+          "values": [
+            79.0,
+            282.0,
+            0.305
+          ]
+        },
+        {
+          "label": "gpt-6.1-terra",
+          "model": "gpt-6-1-terra",
+          "harnessId": "codex",
+          "setting": "codex",
+          "values": [
+            79.0,
+            312.0,
+            0.117
+          ]
+        },
+        {
+          "label": "claude-sonnet-5-5",
+          "model": "claude-sonnet-5-5",
+          "harnessId": "claude-code",
+          "setting": "claude code",
+          "values": [
+            79.0,
+            288.0,
+            0.324
+          ]
+        },
+        {
+          "label": "gemini-4-hydrogen",
+          "model": "gemini-4-hydrogen",
+          "harnessId": "antigravity",
+          "setting": "antigravity",
+          "values": [
+            79.0,
+            615.0,
+            0.869
+          ]
+        },
+        {
+          "label": "claude-opus-5",
+          "model": "claude-opus-5",
+          "harnessId": "claude-code",
+          "setting": "claude code",
+          "values": [
+            78.0,
+            678.0,
+            2.437
+          ]
+        },
+        {
+          "label": "gpt-6-sol",
+          "model": "gpt-6-sol",
+          "harnessId": "codex",
+          "setting": "codex",
+          "values": [
+            76.0,
+            268.0,
+            0.407
+          ]
+        },
+        {
+          "label": "gpt-6-luna",
+          "model": "gpt-6-luna",
+          "harnessId": "codex",
+          "setting": "codex",
+          "values": [
+            74.0,
+            311.0,
+            0.0225
+          ]
+        },
+        {
+          "label": "claude-haiku-5-5",
+          "model": "claude-haiku-5-5",
+          "harnessId": "claude-code",
+          "setting": "claude code",
+          "values": [
+            74.0,
+            307.0,
+            0.0679
+          ]
+        },
+        {
+          "label": "gpt-5.6-sol",
+          "model": "gpt-5-6-sol",
+          "harnessId": "codex",
+          "setting": "codex",
+          "values": [
+            74.0,
+            346.0,
+            0.502
+          ]
+        },
+        {
+          "label": "muse-wonder-1.0",
+          "model": "muse-wonder",
+          "setting": "mastra",
+          "values": [
+            74.0,
+            374.0,
+            4.21
+          ]
+        },
+        {
+          "label": "gpt-5.6-sol",
+          "model": "gpt-5-6-sol",
+          "harnessId": "vercel-eve",
+          "setting": "eve",
+          "values": [
+            74.0,
+            276.0,
+            0.856
+          ]
+        },
+        {
+          "label": "claude-opus-5",
+          "model": "claude-opus-5",
+          "harnessId": "deepagents",
+          "setting": "deep agents",
+          "values": [
+            74.0,
+            567.0,
+            1.502
+          ]
+        },
+        {
+          "label": "claude-opus-5",
+          "model": "claude-opus-5",
+          "harnessId": "vercel-eve",
+          "setting": "eve",
+          "values": [
+            74.0,
+            552.0,
+            1.912
+          ]
+        },
+        {
+          "label": "muse-wonder-1.0",
+          "model": "muse-wonder",
+          "harnessId": "deepagents",
+          "setting": "deep agents",
+          "values": [
+            71.0,
+            386.0,
+            2.199
+          ]
+        },
+        {
+          "label": "muse-wonder-1.0",
+          "model": "muse-wonder",
+          "harnessId": "vercel-eve",
+          "setting": "eve",
+          "values": [
+            71.0,
+            404.0,
+            3.006
+          ]
+        },
+        {
+          "label": "gpt-5.6-sol",
+          "model": "gpt-5-6-sol",
+          "harnessId": "vercel-fx",
+          "setting": "fx",
+          "values": [
+            71.0,
+            392.0,
+            0.622
+          ]
+        },
+        {
+          "label": "muse-spark-1.3",
+          "model": "muse-spark-1-3",
+          "setting": "mastra",
+          "values": [
+            71.0,
+            557.0,
+            2.085
+          ]
+        },
+        {
+          "label": "gpt-5.6-sol",
+          "model": "gpt-5-6-sol",
+          "harnessId": "deepagents",
+          "setting": "deep agents",
+          "values": [
+            71.0,
+            349.0,
+            0.502
+          ]
+        },
+        {
+          "label": "grok-4.6",
+          "model": "grok-4-6",
+          "harnessId": "deepagents",
+          "setting": "deep agents",
+          "values": [
+            71.0,
+            559.0,
+            2.955
+          ]
+        },
+        {
+          "label": "claude-opus-5",
+          "model": "claude-opus-5",
+          "harnessId": "vercel-fx",
+          "setting": "fx",
+          "values": [
+            71.0,
+            735.0,
+            10.023
+          ]
+        },
+        {
+          "label": "gpt-5.6-sol",
+          "model": "gpt-5-6-sol",
+          "setting": "mastra",
+          "values": [
+            71.0,
+            303.0,
+            1.412
+          ]
+        },
+        {
+          "label": "grok-4.6",
+          "model": "grok-4-6",
+          "setting": "mastra",
+          "values": [
+            71.0,
+            1154.0,
+            3.902
+          ]
+        },
+        {
+          "label": "grok-4.6",
+          "model": "grok-4-6",
+          "harnessId": "cursor-cli",
+          "setting": "cursor",
+          "values": [
+            71.0,
+            668.0,
+            3.296
+          ]
+        },
+        {
+          "label": "gemini-3.7-flash",
+          "model": "gemini-3-7-flash",
+          "setting": "mastra",
+          "values": [
+            68.0,
+            279.0,
+            0.614
+          ]
+        },
+        {
+          "label": "claude-opus-4-8",
+          "model": "claude-opus-4-8",
+          "harnessId": "claude-code",
+          "setting": "claude code",
+          "values": [
+            68.0,
+            615.0,
+            2.486
+          ]
+        },
+        {
+          "label": "muse-wonder-1.0",
+          "model": "muse-wonder",
+          "harnessId": "pi",
+          "setting": "pi",
+          "values": [
+            68.0,
+            314.0,
+            1.356
+          ]
+        },
+        {
+          "label": "muse-wonder-1.0",
+          "model": "muse-wonder",
+          "harnessId": "vercel-fx",
+          "setting": "fx",
+          "values": [
+            68.0,
+            371.0,
+            1.272
+          ]
+        },
+        {
+          "label": "gpt-5.6-terra",
+          "model": "gpt-5-6-terra",
+          "harnessId": "codex",
+          "setting": "codex",
+          "values": [
+            66.0,
+            207.0,
+            0.436
+          ]
+        },
+        {
+          "label": "gemini-3.8-flash",
+          "model": "gemini-3-8-flash",
+          "harnessId": "deepagents",
+          "setting": "deep agents",
+          "values": [
+            66.0,
+            371.0,
+            0.617
+          ]
+        },
+        {
+          "label": "muse-spark-1.3",
+          "model": "muse-spark-1-3",
+          "harnessId": "vercel-fx",
+          "setting": "fx",
+          "values": [
+            66.0,
+            665.0,
+            0.671
+          ]
+        },
+        {
+          "label": "claude-opus-5",
+          "model": "claude-opus-5",
+          "setting": "mastra",
+          "values": [
+            66.0,
+            841.0,
+            16.84
+          ]
+        },
+        {
+          "label": "gpt-5.6-sol",
+          "model": "gpt-5-6-sol",
+          "harnessId": "cursor-cli",
+          "setting": "cursor",
+          "values": [
+            65.0,
+            267.0,
+            0.502
+          ]
+        },
+        {
+          "label": "gpt-5.6-luna",
+          "model": "gpt-5-6-luna",
+          "harnessId": "codex",
+          "setting": "codex",
+          "values": [
+            63.0,
+            200.0,
+            0.0533
+          ]
+        },
+        {
+          "label": "gemini-3.7-flash",
+          "model": "gemini-3-7-flash",
+          "harnessId": "deepagents",
+          "setting": "deep agents",
+          "values": [
+            63.0,
+            327.0,
+            0.511
+          ]
+        },
+        {
+          "label": "claude-fable-5",
+          "model": "claude-fable-5",
+          "harnessId": "claude-code",
+          "setting": "claude code",
+          "values": [
+            63.0,
+            691.0,
+            4.759
+          ]
+        },
+        {
+          "label": "deepseek-v4.1-flash",
+          "model": "deepseek-v4-1-flash",
+          "harnessId": "vercel-eve",
+          "setting": "eve",
+          "values": [
+            63.0,
+            713.0,
+            0.304
+          ]
+        },
+        {
+          "label": "grok-4.7",
+          "model": "grok-4-7",
+          "harnessId": "cursor-cli",
+          "setting": "cursor",
+          "values": [
+            63.0,
+            533.0,
+            5.59
+          ]
+        },
+        {
+          "label": "grok-4.7",
+          "model": "grok-4-7",
+          "harnessId": "vercel-eve",
+          "setting": "eve",
+          "values": [
+            63.0,
+            814.0,
+            3.359
+          ]
+        },
+        {
+          "label": "gemini-3.8-flash",
+          "model": "gemini-3-8-flash",
+          "setting": "mastra",
+          "values": [
+            61.0,
+            376.0,
+            0.227
+          ]
+        },
+        {
+          "label": "muse-spark-1.3",
+          "model": "muse-spark-1-3",
+          "harnessId": "deepagents",
+          "setting": "deep agents",
+          "values": [
+            61.0,
+            893.0,
+            1.545
+          ]
+        },
+        {
+          "label": "gemini-4-argon",
+          "model": "gemini-4-argon",
+          "setting": "cua",
+          "values": [
+            61.0,
+            972.0,
+            4.954
+          ]
+        },
+        {
+          "label": "deepseek-v4.1-flash",
+          "model": "deepseek-v4-1-flash",
+          "setting": "mastra",
+          "values": [
+            61.0,
+            728.0,
+            0.557
+          ]
+        },
+        {
+          "label": "deepseek-v4.1-flash",
+          "model": "deepseek-v4-1-flash",
+          "harnessId": "deepagents",
+          "setting": "deep agents",
+          "values": [
+            61.0,
+            982.0,
+            0.225
+          ]
+        },
+        {
+          "label": "grok-4.7",
+          "model": "grok-4-7",
+          "setting": "mastra",
+          "values": [
+            61.0,
+            702.0,
+            3.628
+          ]
+        },
+        {
+          "label": "glm-5.3-flash",
+          "model": "glm-5-3-flash",
+          "harnessId": "pi",
+          "setting": "pi",
+          "values": [
+            58.0,
+            537.0,
+            0.0829
+          ]
+        },
+        {
+          "label": "gpt-5.6-sol",
+          "model": "gpt-5-6-sol",
+          "harnessId": "pi",
+          "setting": "pi",
+          "values": [
+            58.0,
+            277.0,
+            0.701
+          ]
+        },
+        {
+          "label": "grok-4.7",
+          "model": "grok-4-7",
+          "harnessId": "deepagents",
+          "setting": "deep agents",
+          "values": [
+            58.0,
+            711.0,
+            3.046
+          ]
+        },
+        {
+          "label": "muse-spark-1.3",
+          "model": "muse-spark-1-3",
+          "harnessId": "vercel-eve",
+          "setting": "eve",
+          "values": [
+            55.0,
+            548.0,
+            0.954
+          ]
+        },
+        {
+          "label": "gpt-5.6-luna",
+          "model": "gpt-5-6-luna",
+          "harnessId": "deepagents",
+          "setting": "deep agents",
+          "values": [
+            55.0,
+            273.0,
+            0.0533
+          ]
+        },
+        {
+          "label": "gemini-3.7-flash",
+          "model": "gemini-3-7-flash",
+          "setting": "cua",
+          "values": [
+            55.0,
+            873.0,
+            1.128
+          ]
+        },
+        {
+          "label": "grok-4.6",
+          "model": "grok-4-6",
+          "harnessId": "vercel-eve",
+          "setting": "eve",
+          "values": [
+            55.0,
+            551.0,
+            3.278
+          ]
+        },
+        {
+          "label": "glm-5.3-promo-50",
+          "harnessId": "vercel-eve",
+          "setting": "eve",
+          "values": [
+            53.0,
+            764.0,
+            0.0108
+          ]
+        },
+        {
+          "label": "gpt-5.6-luna",
+          "model": "gpt-5-6-luna",
+          "harnessId": "vercel-eve",
+          "setting": "eve",
+          "values": [
+            53.0,
+            206.0,
+            0.0369
+          ]
+        },
+        {
+          "label": "gemini-3.8-flash",
+          "model": "gemini-3-8-flash",
+          "setting": "cua",
+          "values": [
+            50.0,
+            952.0,
+            1.086
+          ]
+        },
+        {
+          "label": "qwen3.8-max-0902",
+          "model": "qwen3-8-max-0902",
+          "setting": "mastra",
+          "values": [
+            50.0,
+            433.0,
+            0.581
+          ]
+        },
+        {
+          "label": "gemini-3.8-flash",
+          "model": "gemini-3-8-flash",
+          "harnessId": "cursor-cli",
+          "setting": "cursor",
+          "values": [
+            48.0,
+            488.0,
+            1.048
+          ]
+        },
+        {
+          "label": "muse-spark-1.3",
+          "model": "muse-spark-1-3",
+          "harnessId": "pi",
+          "setting": "pi",
+          "values": [
+            47.0,
+            508.0,
+            1.043
+          ]
+        },
+        {
+          "label": "glm-5.3-promo-50",
+          "setting": "mastra",
+          "values": [
+            47.0,
+            1328.0,
+            3.667
+          ]
+        },
+        {
+          "label": "glm-5.3-flash",
+          "model": "glm-5-3-flash",
+          "harnessId": "vercel-eve",
+          "setting": "eve",
+          "values": [
+            47.0,
+            445.0,
+            0.11
+          ]
+        },
+        {
+          "label": "gemini-3.5-flash",
+          "model": "gemini-3-5-flash",
+          "setting": "mastra",
+          "values": [
+            45.0,
+            314.0,
+            3.111
+          ]
+        },
+        {
+          "label": "composer-2.5",
+          "model": "composer-2-5",
+          "harnessId": "cursor-cli",
+          "setting": "cursor",
+          "values": [
+            45.0,
+            439.0,
+            1.131
+          ]
+        },
+        {
+          "label": "grok-4.5",
+          "model": "grok-4-5",
+          "harnessId": "cursor-cli",
+          "setting": "cursor",
+          "values": [
+            45.0,
+            526.0,
+            1.706
+          ]
+        },
+        {
+          "label": "qwen3.8-max-0902",
+          "model": "qwen3-8-max-0902",
+          "harnessId": "vercel-eve",
+          "setting": "eve",
+          "values": [
+            44.0,
+            1891.0,
+            2.329
+          ]
+        },
+        {
+          "label": "gpt-5.6-luna",
+          "model": "gpt-5-6-luna",
+          "harnessId": "cursor-cli",
+          "setting": "cursor",
+          "values": [
+            43.0,
+            272.0,
+            0.0533
+          ]
+        },
+        {
+          "label": "gpt-5.6-luna",
+          "model": "gpt-5-6-luna",
+          "harnessId": "pi",
+          "setting": "pi",
+          "values": [
+            42.0,
+            221.0,
+            0.0212
+          ]
+        },
+        {
+          "label": "gemini-3.5-flash",
+          "model": "gemini-3-5-flash",
+          "harnessId": "deepagents",
+          "setting": "deep agents",
+          "values": [
+            42.0,
+            492.0,
+            1.908
+          ]
+        },
+        {
+          "label": "claude-sonnet-5",
+          "model": "claude-sonnet-5",
+          "harnessId": "claude-code",
+          "setting": "claude code",
+          "values": [
+            37.0,
+            628.0,
+            1.632
+          ]
+        },
+        {
+          "label": "glm-5.3-promo-50",
+          "harnessId": "pi",
+          "setting": "pi",
+          "values": [
+            37.0,
+            83.0,
+            0.621
+          ]
+        },
+        {
+          "label": "gemini-3.5-flash",
+          "model": "gemini-3-5-flash",
+          "harnessId": "vercel-eve",
+          "setting": "eve",
+          "values": [
+            37.0,
+            450.0,
+            2.981
+          ]
+        },
+        {
+          "label": "claude-sonnet-5",
+          "model": "claude-sonnet-5",
+          "harnessId": "deepagents",
+          "setting": "deep agents",
+          "values": [
+            37.0,
+            546.0,
+            1.208
+          ]
+        },
+        {
+          "label": "gemini-3.5-flash",
+          "model": "gemini-3-5-flash",
+          "setting": "cua",
+          "values": [
+            37.0,
+            1125.0,
+            3.195
+          ]
+        },
+        {
+          "label": "gpt-5.6-luna",
+          "model": "gpt-5-6-luna",
+          "harnessId": "vercel-fx",
+          "setting": "fx",
+          "values": [
+            37.0,
+            218.0,
+            0.023
+          ]
+        },
+        {
+          "label": "glm-5.3-flash",
+          "model": "glm-5-3-flash",
+          "setting": "mastra",
+          "values": [
+            34.0,
+            113.0,
+            0.126
+          ]
+        },
+        {
+          "label": "glm-5.3-promo-50",
+          "harnessId": "deepagents",
+          "setting": "deep agents",
+          "values": [
+            29.0,
+            713.0,
+            1.436
+          ]
+        },
+        {
+          "label": "gemini-3.8-flash",
+          "model": "gemini-3-8-flash",
+          "harnessId": "vercel-eve",
+          "setting": "eve",
+          "values": [
+            26.0,
+            417.0,
+            1.048
+          ]
+        },
+        {
+          "label": "glm-5.3-flash",
+          "model": "glm-5-3-flash",
+          "harnessId": "deepagents",
+          "setting": "deep agents",
+          "values": [
+            26.0,
+            20,
+            0.088
+          ]
+        },
+        {
+          "label": "claude-sonnet-5",
+          "model": "claude-sonnet-5",
+          "setting": "mastra",
+          "values": [
+            26.0,
+            421.0,
+            13.74
+          ]
+        },
+        {
+          "label": "gemini-3.7-flash",
+          "model": "gemini-3-7-flash",
+          "harnessId": "vercel-eve",
+          "setting": "eve",
+          "values": [
+            13.0,
+            307.0,
+            0.607
           ]
         }
       ]
