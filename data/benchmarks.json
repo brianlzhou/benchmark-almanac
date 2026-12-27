@@ -160237,7 +160237,7 @@
       "site": "https://www.futurehouse.org/research/hle-exam",
       "dataset": "https://huggingface.co/datasets/futurehouse/hle-gold-bio-chem"
     },
-    "access": "public",
+    "access": "registration",
     "note": "The EIGEN-1 paper reports results on 149 questions using six base models and several agent systems. The dataset requires accepting access conditions.",
     "unit": "%",
     "better": "higher",
@@ -160245,7 +160245,10 @@
     "evidence": [
       "https://www.futurehouse.org/research/hle-exam",
       "https://openreview.net/pdf/d60de566c94414aadeeb1dca0bc348d8cc147b20.pdf",
-      "https://advances.edisonscientific.com/research/edison-literature-agent"
+      "https://advances.edisonscientific.com/research/edison-literature-agent",
+      "https://huggingface.co/datasets/futurehouse/hle-gold-bio-chem",
+      "https://huggingface.co/api/datasets/futurehouse/hle-gold-bio-chem?expand%5B%5D=sha&expand%5B%5D=gated&expand%5B%5D=private&expand%5B%5D=lastModified&expand%5B%5D=createdAt",
+      "https://huggingface.co/docs/hub/datasets-gated"
     ],
     "added": "2026-11-20"
   },
@@ -160348,7 +160351,7 @@
     "format": "short-answer",
     "family": "hle",
     "version": "Diamond",
-    "description": "Models answer 1,000 cleaned expert questions from Humanity's Last Exam, 500 on reasoning and 500 on knowledge, closed book. Graded on exact answers.",
+    "description": "The authors selected 1,000 expert questions from Humanity’s Last Exam. They score exact answers on 500 reasoning questions and 500 knowledge questions. The main ranking excludes tools. CAIS also reports a separate comparison with web and code access.",
     "org": "Center for AI Safety and Scale AI",
     "released": "2026-09",
     "links": {
@@ -160358,14 +160361,17 @@
       "dataset": "https://huggingface.co/datasets/cais/hle-diamond",
       "leaderboard": "https://lastexam.ai/blog/hle-diamond"
     },
-    "access": "public",
+    "access": "registration",
     "note": "The makers built it after a year of cleaning as a migration path for when the original set hits its noise ceiling.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://lastexam.ai/blog/hle-diamond",
-      "https://lastexam.ai/"
+      "https://lastexam.ai/",
+      "https://huggingface.co/datasets/cais/hle-diamond",
+      "https://huggingface.co/api/datasets/cais/hle-diamond?blobs=true",
+      "https://huggingface.co/docs/hub/datasets-gated"
     ],
     "added": "2026-11-01",
     "measures": [
@@ -160419,7 +160425,27 @@
       "https://huggingface.co/api/datasets/cais/hle-rolling/revision/1b2af89fd59f246737cdad8ff74affa19b8852fe",
       "https://huggingface.co/docs/hub/datasets-gated"
     ],
-    "added": "2026-11-01"
+    "added": "2026-11-01",
+    "changes": [
+      {
+        "date": "2026-02-20",
+        "kind": "subset",
+        "text": "The maintainers restored 166 questions, removed 27 and updated eight. This changed the set of questions in HLE-Rolling.",
+        "url": "https://github.com/centerforaisafety/hle/blob/main/hle-rolling-changes.txt"
+      },
+      {
+        "date": "2026-07-27",
+        "kind": "subset",
+        "text": "A rolling release added 79 questions and removed 6. Scores from before and after use different questions.",
+        "url": "https://github.com/centerforaisafety/hle/blob/main/hle-rolling-changes.txt"
+      },
+      {
+        "date": "2026-09-17",
+        "kind": "subset",
+        "text": "CAIS published a revision with 1,000 questions. The July revision had 2,689. Compare scores only for matching revisions and filters.",
+        "url": "https://huggingface.co/api/datasets/cais/hle-rolling/revision/1b2af89fd59f246737cdad8ff74affa19b8852fe"
+      }
+    ]
   },
   {
     "id": "hle-verified",
@@ -160504,12 +160530,13 @@
       "site": "https://lastexam.ai"
     },
     "access": "public",
-    "note": "Qwen reports it with tools, so its scores are not comparable with no-tool HLE runs.",
+    "note": "The WebWatcher paper averages three runs per result. It gives no snapshot IDs for GPT-4o, Gemini 2.5 Flash or Gemini 2.5 Pro. Compare direct inference and retrieval separately. Qwen reports a separate result with tools.",
     "unit": "%",
     "better": "higher",
     "confidence": "likely",
     "evidence": [
-      "https://arxiv.org/abs/2501.14249"
+      "https://arxiv.org/abs/2501.14249",
+      "https://arxiv.org/html/2508.05748v3"
     ]
   },
   {
@@ -163909,18 +163936,6 @@
         "kind": "harness",
         "text": "The maintainers replaced the two system prompts in the official evaluation script, one for exact-answer questions and one for multiple-choice questions, with a single prompt. Runs of the official script before and after this date prompted exact-answer questions differently.",
         "url": "https://github.com/centerforaisafety/hle/commit/67b325111a0c3678eeb563eb30f98344f06846ad"
-      },
-      {
-        "date": "2026-02-20",
-        "kind": "subset",
-        "text": "The maintainers began rolling updates to the question set, restoring 166 questions, removing 27 and updating 8. Scores from before and after use different questions.",
-        "url": "https://github.com/centerforaisafety/hle/blob/main/hle-rolling-changes.txt"
-      },
-      {
-        "date": "2026-07-27",
-        "kind": "subset",
-        "text": "A rolling release added 79 questions and removed 6. Scores from before and after use different questions.",
-        "url": "https://github.com/centerforaisafety/hle/blob/main/hle-rolling-changes.txt"
       }
     ],
     "links": {

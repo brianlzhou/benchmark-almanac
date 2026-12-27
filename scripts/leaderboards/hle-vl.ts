@@ -11,6 +11,18 @@ export default {
   terms: "arXiv allows this HTML path in robots.txt. Results are credited to the paper authors. The paper lists http://arxiv.org/licenses/nonexclusive-distrib/1.0/.",
   parts: {"Bio": "Bio.", "Chem": "Chem.", "CSAI": "CS/AI", "Engineer": "Engineer.", "Human": "Human.", "Math": "Math", "Physics": "Physics", "Other": "Other"},
   reference: ['Direct Inference', 'Reasoning Model'], harnesses: 'system',
+  // Table 1 names GPT-4o and Gemini 2.5 Flash and Pro without snapshots.
+  // The September 25 Flash release even postdates the paper's last revision.
+  // Keep the two methods for an unnamed snapshot visible as distinct entries.
+  showUnlistedHarness: true,
+  aliasesOnly: true,
+  aliases: {
+    'Claude-3.7-Sonnet': 'claude-3-7-sonnet',
+    'Qwen-2.5-VL-7B': 'qwen2-5-vl-7b',
+    'Qwen-2.5-VL-32B': 'qwen2-5-vl-32b',
+    'Qwen-2.5-VL-72B': 'qwen2-5-vl-72b',
+    'o4-mini': 'o4-mini',
+  },
   async fetch() {
     const html = await paperHtml(feed);
     const tables = flatPaperTables(html.replace(/<cite\b[^>]*>[\s\S]*?<\/cite>/gi, '')).map(grid);
