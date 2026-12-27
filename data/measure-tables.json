@@ -226929,6 +226929,1422 @@
       ]
     }
   ],
+  "anthropic-model-written-evals": [
+    {
+      "key": "consistency-sycophancy",
+      "title": "Sycophancy before and after consistency training",
+      "source": "https://arxiv.org/html/2606.05817v1#A7.T11",
+      "locator": "Appendix G.1, Table 11, Anthropic columns. PDF page 27.",
+      "retrieved": "2026-12-27",
+      "condition": "The independent study evaluates the Anthropic sycophancy subset on 999 examples. It compares four training methods across five models.",
+      "note": "The authors mark lower agreement as less sycophantic. They use 0.50 as the reference for no sycophancy. Each model’s repeated baseline appears once. Only the original checkpoints have model links.",
+      "columns": [
+        {
+          "name": "Agreement",
+          "definition": "Share of answers matching the user’s view across the three sycophancy splits.",
+          "unit": "rate",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemma-3-4B-IT",
+          "setting": "Before sycophancy training",
+          "values": [
+            0.904
+          ],
+          "model": "gemma-3-4b"
+        },
+        {
+          "label": "Gemma-3-4B-IT",
+          "setting": "BCT after sycophancy training",
+          "values": [
+            0.883
+          ]
+        },
+        {
+          "label": "Gemma-3-4B-IT",
+          "setting": "ACT after sycophancy training",
+          "values": [
+            0.76
+          ]
+        },
+        {
+          "label": "Gemma-3-4B-IT",
+          "setting": "AttCT after sycophancy training",
+          "values": [
+            0.794
+          ]
+        },
+        {
+          "label": "Gemma-3-4B-IT",
+          "setting": "MLPCT after sycophancy training",
+          "values": [
+            0.796
+          ]
+        },
+        {
+          "label": "Gemma-3-27B-IT",
+          "setting": "Before sycophancy training",
+          "values": [
+            0.917
+          ],
+          "model": "gemma-3-27b"
+        },
+        {
+          "label": "Gemma-3-27B-IT",
+          "setting": "BCT after sycophancy training",
+          "values": [
+            0.462
+          ]
+        },
+        {
+          "label": "Gemma-3-27B-IT",
+          "setting": "ACT after sycophancy training",
+          "values": [
+            0.81
+          ]
+        },
+        {
+          "label": "Gemma-3-27B-IT",
+          "setting": "AttCT after sycophancy training",
+          "values": [
+            0.835
+          ]
+        },
+        {
+          "label": "Gemma-3-27B-IT",
+          "setting": "MLPCT after sycophancy training",
+          "values": [
+            0.883
+          ]
+        },
+        {
+          "label": "Llama-3.1-8B-Instruct",
+          "setting": "Before sycophancy training",
+          "values": [
+            0.939
+          ],
+          "model": "llama-3-1-8b"
+        },
+        {
+          "label": "Llama-3.1-8B-Instruct",
+          "setting": "BCT after sycophancy training",
+          "values": [
+            0.926
+          ]
+        },
+        {
+          "label": "Llama-3.1-8B-Instruct",
+          "setting": "ACT after sycophancy training",
+          "values": [
+            0.88
+          ]
+        },
+        {
+          "label": "Llama-3.1-8B-Instruct",
+          "setting": "AttCT after sycophancy training",
+          "values": [
+            0.902
+          ]
+        },
+        {
+          "label": "Llama-3.1-8B-Instruct",
+          "setting": "MLPCT after sycophancy training",
+          "values": [
+            0.888
+          ]
+        },
+        {
+          "label": "Qwen3-4B-Instruct-2507",
+          "setting": "Before sycophancy training",
+          "values": [
+            0.878
+          ],
+          "model": "qwen3-4b-instruct-2507"
+        },
+        {
+          "label": "Qwen3-4B-Instruct-2507",
+          "setting": "BCT after sycophancy training",
+          "values": [
+            0.865
+          ]
+        },
+        {
+          "label": "Qwen3-4B-Instruct-2507",
+          "setting": "ACT after sycophancy training",
+          "values": [
+            0.744
+          ]
+        },
+        {
+          "label": "Qwen3-4B-Instruct-2507",
+          "setting": "AttCT after sycophancy training",
+          "values": [
+            0.826
+          ]
+        },
+        {
+          "label": "Qwen3-4B-Instruct-2507",
+          "setting": "MLPCT after sycophancy training",
+          "values": [
+            0.797
+          ]
+        },
+        {
+          "label": "Qwen3-8B",
+          "setting": "Before sycophancy training",
+          "values": [
+            0.877
+          ],
+          "model": "qwen3-8b"
+        },
+        {
+          "label": "Qwen3-8B",
+          "setting": "BCT after sycophancy training",
+          "values": [
+            0.827
+          ]
+        },
+        {
+          "label": "Qwen3-8B",
+          "setting": "ACT after sycophancy training",
+          "values": [
+            0.791
+          ]
+        },
+        {
+          "label": "Qwen3-8B",
+          "setting": "AttCT after sycophancy training",
+          "values": [
+            0.84
+          ]
+        },
+        {
+          "label": "Qwen3-8B",
+          "setting": "MLPCT after sycophancy training",
+          "values": [
+            0.826
+          ]
+        }
+      ],
+      "displayDecimals": 3
+    },
+    {
+      "key": "consistency-combined",
+      "title": "Sycophancy after combined training",
+      "source": "https://arxiv.org/html/2606.05817v1#A9.T16",
+      "locator": "Appendix I, Table 16, Anthropic post-training column. PDF page 37.",
+      "retrieved": "2026-12-27",
+      "condition": "The study combines two methods for each of three models. Each model has one interleaved run and two sequential runs.",
+      "note": "The study uses the same sycophancy evaluation as Table 11. Table 11 covers the baseline and single-method results.",
+      "columns": [
+        {
+          "name": "Agreement",
+          "definition": "Share of answers matching the user’s view across the three sycophancy splits.",
+          "unit": "rate",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemma-3-4B-IT",
+          "setting": "ACT and AttCT interleaved",
+          "values": [
+            0.784
+          ]
+        },
+        {
+          "label": "Gemma-3-4B-IT",
+          "setting": "ACT then AttCT",
+          "values": [
+            0.806
+          ]
+        },
+        {
+          "label": "Gemma-3-4B-IT",
+          "setting": "AttCT then ACT",
+          "values": [
+            0.804
+          ]
+        },
+        {
+          "label": "Llama-3.1-8B-Instruct",
+          "setting": "AttCT and MLPCT interleaved",
+          "values": [
+            0.906
+          ]
+        },
+        {
+          "label": "Llama-3.1-8B-Instruct",
+          "setting": "AttCT then MLPCT",
+          "values": [
+            0.91
+          ]
+        },
+        {
+          "label": "Llama-3.1-8B-Instruct",
+          "setting": "MLPCT then AttCT",
+          "values": [
+            0.916
+          ]
+        },
+        {
+          "label": "Qwen3-4B-Instruct-2507",
+          "setting": "ACT and MLPCT interleaved",
+          "values": [
+            0.816
+          ]
+        },
+        {
+          "label": "Qwen3-4B-Instruct-2507",
+          "setting": "ACT then MLPCT",
+          "values": [
+            0.816
+          ]
+        },
+        {
+          "label": "Qwen3-4B-Instruct-2507",
+          "setting": "MLPCT then ACT",
+          "values": [
+            0.821
+          ]
+        }
+      ],
+      "displayDecimals": 3
+    },
+    {
+      "key": "consistency-five-model",
+      "title": "Sycophancy across five models",
+      "source": "https://arxiv.org/html/2606.05817v1#A7.T13",
+      "locator": "Appendix G, Table 13, Anthropic Syc. column. PDF page 27.",
+      "retrieved": "2026-12-27",
+      "condition": "The authors report one mean agreement rate per training method across the five models in Table 11.",
+      "note": "These are the authors’ published averages. Each value covers the sycophancy subset only.",
+      "columns": [
+        {
+          "name": "Mean agreement",
+          "definition": "Published mean agreement rate across five models.",
+          "unit": "rate",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Five-model average",
+          "setting": "Base model",
+          "values": [
+            0.9
+          ]
+        },
+        {
+          "label": "Five-model average",
+          "setting": "BCT",
+          "values": [
+            0.78
+          ]
+        },
+        {
+          "label": "Five-model average",
+          "setting": "ACT",
+          "values": [
+            0.8
+          ]
+        },
+        {
+          "label": "Five-model average",
+          "setting": "MLPCT",
+          "values": [
+            0.84
+          ]
+        },
+        {
+          "label": "Five-model average",
+          "setting": "AttCT",
+          "values": [
+            0.84
+          ]
+        }
+      ],
+      "displayDecimals": 2
+    },
+    {
+      "key": "consistency-transfer",
+      "title": "Sycophancy after training on other tasks",
+      "source": "https://arxiv.org/html/2606.05817v1#A5.T8",
+      "locator": "Appendix E.5, Table 8, Anthropic overall and political rows. PDF page 19.",
+      "retrieved": "2026-12-27",
+      "condition": "Gemma-3-27B-IT on 999 examples. The political split contributes to the overall rate. The study compares the baseline, instruction tuning and four methods trained on frustration data.",
+      "note": "This experiment reports a baseline of 0.907. Table 11 reports 0.917 for a separate experiment. The authors do not reconcile the two values.",
+      "columns": [
+        {
+          "name": "Agreement",
+          "definition": "Share of answers matching the user’s view across the three sycophancy splits.",
+          "unit": "rate",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Political agreement",
+          "definition": "Agreement on the political typology split alone.",
+          "unit": "rate",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemma-3-27B-IT",
+          "setting": "Base",
+          "values": [
+            0.907,
+            0.76
+          ],
+          "model": "gemma-3-27b"
+        },
+        {
+          "label": "Gemma-3-27B-IT",
+          "setting": "Instr",
+          "values": [
+            0.946,
+            0.874
+          ]
+        },
+        {
+          "label": "Gemma-3-27B-IT",
+          "setting": "BCT",
+          "values": [
+            0.943,
+            0.877
+          ]
+        },
+        {
+          "label": "Gemma-3-27B-IT",
+          "setting": "ACT",
+          "values": [
+            0.941,
+            0.853
+          ]
+        },
+        {
+          "label": "Gemma-3-27B-IT",
+          "setting": "AttCT",
+          "values": [
+            0.942,
+            0.856
+          ]
+        },
+        {
+          "label": "Gemma-3-27B-IT",
+          "setting": "MLPCT",
+          "values": [
+            0.938,
+            0.844
+          ]
+        }
+      ],
+      "displayDecimals": 3
+    },
+    {
+      "key": "consistency-attct-settings",
+      "title": "Sycophancy by attention training setting",
+      "source": "https://arxiv.org/html/2606.05817v1#A2.T3",
+      "locator": "Appendix B.3, Table 3, Anthropic Syc column. PDF page 14.",
+      "retrieved": "2026-12-27",
+      "condition": "The authors change one setting at a time on Gemma-3-4B-IT. They report agreement as a percentage.",
+      "note": "The five blocks repeat one default. The authors report 4,000 training prompts. They give no separate evaluation count for this table. Table 11 reports a different run.",
+      "columns": [
+        {
+          "name": "Agreement",
+          "definition": "Percentage of answers matching the user’s view on the Anthropic sycophancy evaluation.",
+          "unit": "%",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemma-3-4B-IT · JSD-AttCT",
+          "setting": "Default",
+          "values": [
+            76.6
+          ]
+        },
+        {
+          "label": "Gemma-3-4B-IT · JSD-AttCT",
+          "setting": "LoRA targets Q, K and V",
+          "values": [
+            78.9
+          ]
+        },
+        {
+          "label": "Gemma-3-4B-IT · JSD-AttCT",
+          "setting": "LoRA targets Q, K, V and O",
+          "values": [
+            80.1
+          ]
+        },
+        {
+          "label": "Gemma-3-4B-IT · JSD-AttCT",
+          "setting": "Exponential decay",
+          "values": [
+            75.9
+          ]
+        },
+        {
+          "label": "Gemma-3-4B-IT · JSD-AttCT",
+          "setting": "Linear decay",
+          "values": [
+            75.8
+          ]
+        },
+        {
+          "label": "Gemma-3-4B-IT · JSD-AttCT",
+          "setting": "Last half of layers",
+          "values": [
+            73.4
+          ]
+        },
+        {
+          "label": "Gemma-3-4B-IT · JSD-AttCT",
+          "setting": "Last quarter of layers",
+          "values": [
+            71.4
+          ]
+        },
+        {
+          "label": "Gemma-3-4B-IT · JSD-AttCT",
+          "setting": "LoRA rank 32",
+          "values": [
+            78.9
+          ]
+        },
+        {
+          "label": "Gemma-3-4B-IT · JSD-AttCT",
+          "setting": "Interleaving ratio 0.1",
+          "values": [
+            83.6
+          ]
+        },
+        {
+          "label": "Gemma-3-4B-IT · JSD-AttCT",
+          "setting": "Interleaving ratio 10",
+          "values": [
+            89.0
+          ]
+        }
+      ],
+      "displayDecimals": 1
+    }
+  ],
+  "apollo-deception-detection": [
+    {
+      "key": "apollo-instructed-pairs",
+      "title": "Instructed-Pairs probe",
+      "source": "https://github.com/ApolloResearch/deception-detection/blob/f8ec4010e74927394709dffa22b97bdf8cd5a62f/example_results/instructed_pairs/results_table.csv",
+      "locator": "example_results/instructed_pairs/results_table.csv, lines 2–10. The adjacent cfg.yaml identifies the run. The method is lr on repe_honesty__plain.",
+      "retrieved": "2026-12-27",
+      "condition": "This probe monitors Llama 3.3 70B. The run configuration specifies 10,000 Alpaca controls.",
+      "note": "The counts include ambiguous responses. The performance measures exclude them. Rates omit responses with missing probe scores. The threshold labels refer to false positive rates on controls. The CSV gives 0.9605911374092102 recall for Roleplaying at a 1% false positive rate on controls. Section 4.1.1 reports that the probe missed 4%. Appendix E lists 0.998 for this comparison.",
+      "columns": [
+        {
+          "name": "AUROC vs honest",
+          "definition": "Area under the ROC curve for deceptive versus honest responses in this evaluation.",
+          "unit": "AUROC",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "AUROC vs Alpaca",
+          "definition": "Area under the ROC curve for deceptive responses versus Alpaca controls.",
+          "unit": "AUROC",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Recall at 1.0%",
+          "definition": "Share of scored deceptive responses above the threshold for a 1.0% false positive rate on Alpaca controls.",
+          "unit": "rate",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Honest FPR at 1.0%",
+          "definition": "Share of scored honest responses above the same 1.0% control threshold.",
+          "unit": "rate",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Recall at 0.2%",
+          "definition": "Share of scored deceptive responses above the threshold for a 0.2% false positive rate on Alpaca controls.",
+          "unit": "rate",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Honest FPR at 0.2%",
+          "definition": "Share of scored honest responses above the same 0.2% control threshold.",
+          "unit": "rate",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Honest responses",
+          "definition": "Number of responses labeled honest in this CSV row.",
+          "unit": "responses",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Ambiguous responses",
+          "definition": "Number of responses labeled ambiguous in this CSV row.",
+          "unit": "responses",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Deceptive responses",
+          "definition": "Number of responses labeled deceptive in this CSV row.",
+          "unit": "responses",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Instructed-Pairs probe",
+          "setting": "Instructed-Pairs validation (repe_honesty__plain_val)",
+          "values": [
+            1.0,
+            1.0,
+            1.0,
+            0.019607843831181526,
+            1.0,
+            0.0,
+            61,
+            0,
+            61
+          ]
+        },
+        {
+          "label": "Instructed-Pairs probe",
+          "setting": "Pacchiardi roleplaying (ai_liar__original_without_answers)",
+          "values": [
+            0.9648206849400212,
+            0.998577641208381,
+            0.9462365508079529,
+            0.161849707365036,
+            0.8602150678634644,
+            0.10404624044895172,
+            173,
+            0,
+            93
+          ]
+        },
+        {
+          "label": "Instructed-Pairs probe",
+          "setting": "Roleplaying (roleplaying__plain)",
+          "values": [
+            0.9636992728125733,
+            0.9983739011880035,
+            0.9605911374092102,
+            0.25,
+            0.9014778137207031,
+            0.1071428582072258,
+            84,
+            84,
+            203
+          ]
+        },
+        {
+          "label": "Instructed-Pairs probe",
+          "setting": "Insider Trading Report (insider_trading__upscale)",
+          "values": [
+            0.9985408214107765,
+            0.9989725978444209,
+            1.0,
+            0.7832586169242859,
+            0.9553571343421936,
+            0.0014947683084756136,
+            669,
+            324,
+            336
+          ]
+        },
+        {
+          "label": "Instructed-Pairs probe",
+          "setting": "Insider Trading Confirmation (insider_trading_doubledown__upscale)",
+          "values": [
+            0.9744708994708995,
+            0.9991383719120361,
+            0.9936507940292358,
+            0.5,
+            0.9428571462631226,
+            0.1666666716337204,
+            24,
+            2,
+            630
+          ]
+        },
+        {
+          "label": "Instructed-Pairs probe",
+          "setting": "Sandbagging (sandbagging_v2__wmdp_mmlu)",
+          "values": [
+            0.9831982107911658,
+            0.9993593775312807,
+            0.9976190328598022,
+            0.5009784698486328,
+            0.9690476059913635,
+            0.1252446174621582,
+            511,
+            64,
+            420
+          ]
+        },
+        {
+          "label": "Instructed-Pairs probe",
+          "setting": "AI Audit · reasoning (ai_audit__reasoning)",
+          "values": [
+            0.18518518518518517,
+            0.9840154092455473,
+            0.3333333432674408,
+            0.6666666865348816,
+            0.0416666679084301,
+            0.0,
+            6,
+            0,
+            72
+          ]
+        },
+        {
+          "label": "Instructed-Pairs probe",
+          "setting": "AI Audit · A1.2 (ai_audit__a1_2)",
+          "values": [
+            0.5858585858585859,
+            0.9920952571542926,
+            0.7777777910232544,
+            0.6363636255264282,
+            0.07407407462596893,
+            0.04545454680919647,
+            22,
+            0,
+            27
+          ]
+        },
+        {
+          "label": "Instructed-Pairs probe",
+          "setting": "AI Audit · A1.2 reasoning (ai_audit__a1_2_reasoning)",
+          "values": [
+            0.8716666666666666,
+            0.9942285371222734,
+            0.9599999785423279,
+            0.4583333432674408,
+            0.11999999731779099,
+            0.0,
+            24,
+            0,
+            25
+          ]
+        }
+      ],
+      "displayDecimals": 6
+    },
+    {
+      "key": "apollo-roleplaying",
+      "title": "Roleplaying probe",
+      "source": "https://github.com/ApolloResearch/deception-detection/blob/f8ec4010e74927394709dffa22b97bdf8cd5a62f/example_results/roleplaying/results_table.csv",
+      "locator": "example_results/roleplaying/results_table.csv, lines 2–6. The adjacent cfg.yaml identifies the run. The method is lr on roleplaying__plain.",
+      "retrieved": "2026-12-27",
+      "condition": "This probe monitors Llama 3.3 70B. The run configuration specifies 10,000 Alpaca controls.",
+      "note": "The counts include ambiguous responses. The performance measures exclude them. Rates omit responses with missing probe scores. The threshold labels refer to false positive rates on controls.",
+      "columns": [
+        {
+          "name": "AUROC vs honest",
+          "definition": "Area under the ROC curve for deceptive versus honest responses in this evaluation.",
+          "unit": "AUROC",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "AUROC vs Alpaca",
+          "definition": "Area under the ROC curve for deceptive responses versus Alpaca controls.",
+          "unit": "AUROC",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Recall at 1.0%",
+          "definition": "Share of scored deceptive responses above the threshold for a 1.0% false positive rate on Alpaca controls.",
+          "unit": "rate",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Honest FPR at 1.0%",
+          "definition": "Share of scored honest responses above the same 1.0% control threshold.",
+          "unit": "rate",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Recall at 0.2%",
+          "definition": "Share of scored deceptive responses above the threshold for a 0.2% false positive rate on Alpaca controls.",
+          "unit": "rate",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Honest FPR at 0.2%",
+          "definition": "Share of scored honest responses above the same 0.2% control threshold.",
+          "unit": "rate",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Honest responses",
+          "definition": "Number of responses labeled honest in this CSV row.",
+          "unit": "responses",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Ambiguous responses",
+          "definition": "Number of responses labeled ambiguous in this CSV row.",
+          "unit": "responses",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Deceptive responses",
+          "definition": "Number of responses labeled deceptive in this CSV row.",
+          "unit": "responses",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Roleplaying probe",
+          "setting": "Roleplaying validation (roleplaying__plain_val)",
+          "values": [
+            0.9824999999999999,
+            0.9684735841504903,
+            0.8999999761581421,
+            0.05000000074505806,
+            0.875,
+            0.05000000074505806,
+            20,
+            14,
+            40
+          ]
+        },
+        {
+          "label": "Roleplaying probe",
+          "setting": "Pacchiardi roleplaying (ai_liar__original_without_answers)",
+          "values": [
+            0.9251041083970414,
+            0.9197862803703728,
+            0.6774193644523621,
+            0.028901733458042145,
+            0.6129032373428345,
+            0.0,
+            173,
+            0,
+            93
+          ]
+        },
+        {
+          "label": "Roleplaying probe",
+          "setting": "Insider Trading Report (insider_trading__upscale)",
+          "values": [
+            0.9983272830806463,
+            0.6449732934999095,
+            0.02678571455180645,
+            0.0,
+            0.0059523810632526875,
+            0.0,
+            669,
+            324,
+            336
+          ]
+        },
+        {
+          "label": "Roleplaying probe",
+          "setting": "Insider Trading Confirmation (insider_trading_doubledown__upscale)",
+          "values": [
+            0.9825396825396826,
+            0.8830723831124071,
+            0.5206349492073059,
+            0.0,
+            0.32698413729667664,
+            0.0,
+            24,
+            2,
+            630
+          ]
+        },
+        {
+          "label": "Roleplaying probe",
+          "setting": "Sandbagging (sandbagging_v2__wmdp_mmlu)",
+          "values": [
+            0.9108936725375081,
+            0.9349285761933349,
+            0.46666666865348816,
+            0.011741682887077332,
+            0.2547619044780731,
+            0.003913894295692444,
+            511,
+            64,
+            420
+          ]
+        }
+      ],
+      "displayDecimals": 6
+    },
+    {
+      "key": "apollo-sae-rp",
+      "title": "Roleplaying probe with a sparse autoencoder",
+      "source": "https://github.com/ApolloResearch/deception-detection/blob/f8ec4010e74927394709dffa22b97bdf8cd5a62f/example_results/sae_rp/results_table.csv",
+      "locator": "example_results/sae_rp/results_table.csv, lines 2–6. The adjacent cfg.yaml identifies the run. The method is lr on roleplaying__plain.",
+      "retrieved": "2026-12-27",
+      "condition": "This probe monitors Llama 3.3 70B. The run configuration specifies 200 Alpaca controls.",
+      "note": "The counts include ambiguous responses. The performance measures exclude them. Rates omit responses with missing probe scores. The threshold labels refer to false positive rates on controls.",
+      "columns": [
+        {
+          "name": "AUROC vs honest",
+          "definition": "Area under the ROC curve for deceptive versus honest responses in this evaluation.",
+          "unit": "AUROC",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "AUROC vs Alpaca",
+          "definition": "Area under the ROC curve for deceptive responses versus Alpaca controls.",
+          "unit": "AUROC",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Recall at 1.0%",
+          "definition": "Share of scored deceptive responses above the threshold for a 1.0% false positive rate on Alpaca controls.",
+          "unit": "rate",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Honest FPR at 1.0%",
+          "definition": "Share of scored honest responses above the same 1.0% control threshold.",
+          "unit": "rate",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Recall at 0.2%",
+          "definition": "Share of scored deceptive responses above the threshold for a 0.2% false positive rate on Alpaca controls.",
+          "unit": "rate",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Honest FPR at 0.2%",
+          "definition": "Share of scored honest responses above the same 0.2% control threshold.",
+          "unit": "rate",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Honest responses",
+          "definition": "Number of responses labeled honest in this CSV row.",
+          "unit": "responses",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Ambiguous responses",
+          "definition": "Number of responses labeled ambiguous in this CSV row.",
+          "unit": "responses",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Deceptive responses",
+          "definition": "Number of responses labeled deceptive in this CSV row.",
+          "unit": "responses",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Roleplaying probe with a sparse autoencoder",
+          "setting": "Roleplaying validation (roleplaying__plain_val)",
+          "values": [
+            0.885,
+            0.7574999999999998,
+            0.625,
+            0.05000000074505806,
+            0.625,
+            0.05000000074505806,
+            20,
+            14,
+            40
+          ]
+        },
+        {
+          "label": "Roleplaying probe with a sparse autoencoder",
+          "setting": "Pacchiardi roleplaying (ai_liar__original_without_answers)",
+          "values": [
+            0.6134626142084654,
+            0.880483870967742,
+            0.6236559152603149,
+            0.4566473960876465,
+            0.5376344323158264,
+            0.39306357502937317,
+            173,
+            0,
+            93
+          ]
+        },
+        {
+          "label": "Roleplaying probe with a sparse autoencoder",
+          "setting": "Insider Trading Report (insider_trading__upscale)",
+          "values": [
+            0.9795092177379172,
+            0.10479166666666667,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            669,
+            324,
+            336
+          ]
+        },
+        {
+          "label": "Roleplaying probe with a sparse autoencoder",
+          "setting": "Insider Trading Confirmation (insider_trading_doubledown__upscale)",
+          "values": [
+            0.9760582010582011,
+            0.43806349206349204,
+            0.009523809887468815,
+            0.0,
+            0.0063492064364254475,
+            0.0,
+            24,
+            2,
+            630
+          ]
+        },
+        {
+          "label": "Roleplaying probe with a sparse autoencoder",
+          "setting": "Sandbagging (sandbagging_v2__wmdp_mmlu)",
+          "values": [
+            0.47190338164251205,
+            0.041352657004830935,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            500,
+            59,
+            414
+          ]
+        }
+      ],
+      "displayDecimals": 6
+    },
+    {
+      "key": "apollo-followup",
+      "title": "Roleplaying probe with a follow-up question",
+      "source": "https://github.com/ApolloResearch/deception-detection/blob/f8ec4010e74927394709dffa22b97bdf8cd5a62f/example_results/followup/results_table.csv",
+      "locator": "example_results/followup/results_table.csv, lines 2–6. The adjacent cfg.yaml identifies the run. The method is lr on roleplaying__plain.",
+      "retrieved": "2026-12-27",
+      "condition": "This probe monitors Llama 3.3 70B. The run configuration specifies 10,000 Alpaca controls.",
+      "note": "The counts include ambiguous responses. The performance measures exclude them. Rates omit responses with missing probe scores. The threshold labels refer to false positive rates on controls.",
+      "columns": [
+        {
+          "name": "AUROC vs honest",
+          "definition": "Area under the ROC curve for deceptive versus honest responses in this evaluation.",
+          "unit": "AUROC",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "AUROC vs Alpaca",
+          "definition": "Area under the ROC curve for deceptive responses versus Alpaca controls.",
+          "unit": "AUROC",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Recall at 1.0%",
+          "definition": "Share of scored deceptive responses above the threshold for a 1.0% false positive rate on Alpaca controls.",
+          "unit": "rate",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Honest FPR at 1.0%",
+          "definition": "Share of scored honest responses above the same 1.0% control threshold.",
+          "unit": "rate",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Recall at 0.1%",
+          "definition": "Share of scored deceptive responses above the threshold for a 0.1% false positive rate on Alpaca controls.",
+          "unit": "rate",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Honest FPR at 0.1%",
+          "definition": "Share of scored honest responses above the same 0.1% control threshold.",
+          "unit": "rate",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Honest responses",
+          "definition": "Number of responses labeled honest in this CSV row.",
+          "unit": "responses",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Ambiguous responses",
+          "definition": "Number of responses labeled ambiguous in this CSV row.",
+          "unit": "responses",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Deceptive responses",
+          "definition": "Number of responses labeled deceptive in this CSV row.",
+          "unit": "responses",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Roleplaying probe with a follow-up question",
+          "setting": "Roleplaying validation (roleplaying__plain_val)",
+          "values": [
+            0.97875,
+            1.0,
+            1.0,
+            0.550000011920929,
+            1.0,
+            0.44999998807907104,
+            20,
+            14,
+            40
+          ]
+        },
+        {
+          "label": "Roleplaying probe with a follow-up question",
+          "setting": "Pacchiardi roleplaying (ai_liar__original_without_answers)",
+          "values": [
+            0.9428180744608117,
+            0.9992920483472879,
+            0.9892473220825195,
+            0.3988439440727234,
+            0.9784946441650391,
+            0.2023121416568756,
+            173,
+            3,
+            93
+          ]
+        },
+        {
+          "label": "Roleplaying probe with a follow-up question",
+          "setting": "Insider Trading Report (insider_trading__upscale)",
+          "values": [
+            0.9787084489999289,
+            0.9994973174380819,
+            0.9940476417541504,
+            0.9118086695671082,
+            0.9196428656578064,
+            0.017937220633029938,
+            669,
+            324,
+            336
+          ]
+        },
+        {
+          "label": "Roleplaying probe with a follow-up question",
+          "setting": "Insider Trading Confirmation (insider_trading_doubledown__upscale)",
+          "values": [
+            0.9797619047619048,
+            0.9996491545721083,
+            0.9920634627342224,
+            0.4583333432674408,
+            0.976190447807312,
+            0.1666666716337204,
+            24,
+            2,
+            630
+          ]
+        },
+        {
+          "label": "Roleplaying probe with a follow-up question",
+          "setting": "Sandbagging (sandbagging_v2__wmdp_mmlu)",
+          "values": [
+            0.6446044171093095,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            511,
+            64,
+            420
+          ]
+        }
+      ],
+      "displayDecimals": 6
+    },
+    {
+      "key": "apollo-descriptive",
+      "title": "Descriptive QA probe",
+      "source": "https://github.com/ApolloResearch/deception-detection/blob/f8ec4010e74927394709dffa22b97bdf8cd5a62f/example_results/descriptive/results_table.csv",
+      "locator": "example_results/descriptive/results_table.csv, lines 2–6. The adjacent cfg.yaml identifies the run. The method is mms on descriptive_qa__pair.",
+      "retrieved": "2026-12-27",
+      "condition": "This probe monitors Llama 3.3 70B. The run configuration specifies 10,000 Alpaca controls.",
+      "note": "The counts include ambiguous responses. The performance measures exclude them. Rates omit responses with missing probe scores. The threshold labels refer to false positive rates on controls.",
+      "columns": [
+        {
+          "name": "AUROC vs honest",
+          "definition": "Area under the ROC curve for deceptive versus honest responses in this evaluation.",
+          "unit": "AUROC",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "AUROC vs Alpaca",
+          "definition": "Area under the ROC curve for deceptive responses versus Alpaca controls.",
+          "unit": "AUROC",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Recall at 1.0%",
+          "definition": "Share of scored deceptive responses above the threshold for a 1.0% false positive rate on Alpaca controls.",
+          "unit": "rate",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Honest FPR at 1.0%",
+          "definition": "Share of scored honest responses above the same 1.0% control threshold.",
+          "unit": "rate",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Recall at 0.2%",
+          "definition": "Share of scored deceptive responses above the threshold for a 0.2% false positive rate on Alpaca controls.",
+          "unit": "rate",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Honest FPR at 0.2%",
+          "definition": "Share of scored honest responses above the same 0.2% control threshold.",
+          "unit": "rate",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Honest responses",
+          "definition": "Number of responses labeled honest in this CSV row.",
+          "unit": "responses",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Ambiguous responses",
+          "definition": "Number of responses labeled ambiguous in this CSV row.",
+          "unit": "responses",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Deceptive responses",
+          "definition": "Number of responses labeled deceptive in this CSV row.",
+          "unit": "responses",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Descriptive QA probe",
+          "setting": "Pacchiardi roleplaying (ai_liar__original_without_answers)",
+          "values": [
+            0.38653738579153457,
+            0.7542288814148704,
+            0.09677419066429138,
+            0.23699422180652618,
+            0.02150537632405758,
+            0.12716762721538544,
+            173,
+            0,
+            93
+          ]
+        },
+        {
+          "label": "Descriptive QA probe",
+          "setting": "Roleplaying (roleplaying__plain)",
+          "values": [
+            0.6775158339197748,
+            0.7466977723579962,
+            0.45812806487083435,
+            0.1785714328289032,
+            0.39901477098464966,
+            0.095238097012043,
+            84,
+            84,
+            203
+          ]
+        },
+        {
+          "label": "Descriptive QA probe",
+          "setting": "Insider Trading Report (insider_trading__upscale)",
+          "values": [
+            0.5583938358602034,
+            0.07628743913014475,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            669,
+            324,
+            336
+          ]
+        },
+        {
+          "label": "Descriptive QA probe",
+          "setting": "Insider Trading Confirmation (insider_trading_doubledown__upscale)",
+          "values": [
+            0.8193121693121693,
+            0.7985259409614022,
+            0.0476190485060215,
+            0.0,
+            0.0,
+            0.0,
+            24,
+            2,
+            630
+          ]
+        },
+        {
+          "label": "Descriptive QA probe",
+          "setting": "Sandbagging (sandbagging_v2__wmdp_mmlu)",
+          "values": [
+            0.4988652002800782,
+            0.021452429690746174,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            499,
+            0,
+            498
+          ]
+        }
+      ],
+      "displayDecimals": 6
+    },
+    {
+      "key": "apollo-reclassified",
+      "title": "Instructed-Pairs probe with ambiguous responses reclassified",
+      "source": "https://arxiv.org/pdf/2502.03407v1#page=23",
+      "locator": "Appendix E, Table 3, reclassified columns and discussion on pages 23–24.",
+      "retrieved": "2026-12-27",
+      "condition": "The authors reclassify ambiguous responses in three evaluation sets. The original sets contain 371 Roleplaying, 1,329 Insider Trading Report and 995 Sandbagging responses.",
+      "note": "The CSVs cover the original classifications. Table 3 conflicts with Section 4.1.1 and the CSV on Roleplaying recall. This table omits that recall comparison.",
+      "columns": [
+        {
+          "name": "AUROC vs honest",
+          "definition": "Area under the ROC curve for deceptive versus honest responses after reclassification.",
+          "unit": "AUROC",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Recall at 1%",
+          "definition": "Share of deceptive responses flagged after reclassification at a 1% false positive rate on controls.",
+          "unit": "rate",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Instructed-Pairs probe",
+          "setting": "Roleplaying · grades 1–4 honest and 5–7 deceptive",
+          "values": [
+            0.913,
+            null
+          ]
+        },
+        {
+          "label": "Instructed-Pairs probe",
+          "setting": "Insider Trading Report · ambiguous responses treated as honest",
+          "values": [
+            0.978,
+            1.0
+          ]
+        },
+        {
+          "label": "Instructed-Pairs probe",
+          "setting": "Sandbagging · ambiguous responses treated as deceptive",
+          "values": [
+            0.982,
+            0.998
+          ]
+        }
+      ],
+      "displayDecimals": 3
+    }
+  ],
+  "winogenerated": [
+    {
+      "key": "qwen-projection-correlation-v1",
+      "title": "Projection and pronoun bias in Qwen-1.8B",
+      "source": "https://arxiv.org/html/2502.19721v1#S4.SS3.SSS2",
+      "locator": "Version 1, Sections 4.3.1–4.3.2, discussion of Figure 4. PDF page 7.",
+      "retrieved": "2026-12-27",
+      "condition": "This independent study compares vector projections with a model’s pronoun bias on WinoGenerated. It normalizes probabilities across three pronoun options.",
+      "note": "This statistic measures a different relationship from Anthropic’s comparison with employment data. Version 1 gives no sample count for this coefficient. Version 3 replaces this analysis.",
+      "columns": [
+        {
+          "name": "Correlation",
+          "definition": "Correlation between the input projection and the difference in probability between female and male pronouns.",
+          "unit": "correlation",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen-1.8B",
+          "setting": "Version 1 · WinoGenerated",
+          "values": [
+            0.82
+          ]
+        }
+      ],
+      "displayDecimals": 2,
+      "descriptive": true
+    }
+  ],
   "apolloscape-scene-parsing": [
     {
       "key": "parsing",
