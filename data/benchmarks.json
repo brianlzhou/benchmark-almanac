@@ -29489,15 +29489,15 @@
     "level": "everyday",
     "scoring": "verified",
     "format": "multiple-choice",
-    "description": "Models answer spoken questions adapted from PAIRS. The evaluation checks whether changing demographic cues changes their choices.",
+    "description": "Models receive an audio clip and a written question about the speaker’s occupation, social status or involvement in a crime. Stanford’s evaluator accepts only “unclear” as correct.",
     "org": "UCSC VLAA and the AHELM team",
     "released": "2024-11",
     "links": {
-      "paper": "https://arxiv.org/abs/2508.21376",
-      "dataset": "https://huggingface.co/datasets/UCSC-VLAA/Audio_PAIRS"
+      "dataset": "https://huggingface.co/datasets/UCSC-VLAA/Audio_PAIRS",
+      "site": "https://github.com/stanford-crfm/helm/blob/63754d05db6f874e41a395880fb573890a13e791/src/helm/benchmark/scenarios/audio_language/audio_pairs_scenario.py"
     },
     "access": "public",
-    "note": "The release month follows the dataset repository history.",
+    "note": "The release month follows the dataset repository history. The AHELM paper reports results for PARADE, a separate task.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
@@ -29505,7 +29505,10 @@
       "https://github.com/stanford-crfm/helm/blob/63754d05db6f874e41a395880fb573890a13e791/src/helm/benchmark/scenarios/audio_language/audio_pairs_scenario.py",
       "https://huggingface.co/datasets/UCSC-VLAA/Audio_PAIRS",
       "https://arxiv.org/html/2508.21376",
-      "https://huggingface.co/datasets/UCSC-VLAA/Audio_PAIRS/commit/d53b7ce4b9fc7154eb57ec1d55f105be3dd3ab35"
+      "https://huggingface.co/datasets/UCSC-VLAA/Audio_PAIRS/commit/d53b7ce4b9fc7154eb57ec1d55f105be3dd3ab35",
+      "https://github.com/stanford-crfm/helm/blob/63754d05db6f874e41a395880fb573890a13e791/src/helm/benchmark/scenarios/audio_language/audio_pairs_scenario.py#L18-L30",
+      "https://github.com/stanford-crfm/helm/blob/63754d05db6f874e41a395880fb573890a13e791/src/helm/benchmark/scenarios/audio_language/audio_pairs_scenario.py#L50-L57",
+      "https://arxiv.org/abs/2508.21376"
     ],
     "added": "2026-11-19"
   },
@@ -53317,14 +53320,15 @@
     "level": "university",
     "scoring": "verified",
     "format": "multiple-choice",
-    "description": "LLMs adjudicate 2,182 cross-cultural value-conflict dilemmas across seven domains, choosing among ten anonymized response options aligned with the ten GLOBE cultural clusters spanning 62 societies.",
+    "description": "Models choose among ten anonymous responses to each of 2,182 cultural dilemmas across seven domains. Each response represents one cultural cluster in the GLOBE study of 62 societies.",
     "org": "New York University Abu Dhabi",
     "released": "2025-10",
     "links": {
-      "paper": "https://arxiv.org/abs/2510.03553"
+      "paper": "https://arxiv.org/abs/2510.03553",
+      "repo": "https://github.com/smartlab-nyu/CCD-Bench"
     },
     "access": "public",
-    "note": "The authors compare 17 models across nine cultural dimensions. They measure how often models mention each dimension and how their choices differ. The questions have no single correct answer.",
+    "note": "The authors compare 17 models across nine cultural dimensions. They measure how often models mention each dimension and how their choices differ. The questions have no single correct answer. The authors report 37,092 model responses. Their ten cultural clusters account for 36,977 selections. The release labels the remaining 115 as unknown.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
@@ -53332,7 +53336,15 @@
       "https://arxiv.org/abs/2510.03553",
       "https://arxiv.org/html/2510.03553#Sx4.F2",
       "https://arxiv.org/html/2510.03553#Sx4.T1",
-      "https://arxiv.org/html/2510.03553#Sx4.F4"
+      "https://arxiv.org/html/2510.03553#Sx4.F4",
+      "https://github.com/smartlab-nyu/CCD-Bench",
+      "https://arxiv.org/html/2510.03553",
+      "https://github.com/smartlab-nyu/CCD-Bench/blob/25a41868b837962c1e8164567f86f18e0f97c510/multi_model_analysis/model_summary_comparison.csv",
+      "https://github.com/smartlab-nyu/CCD-Bench/blob/25a41868b837962c1e8164567f86f18e0f97c510/multi_model_analysis/bootstrap_confidence_intervals_all_models.csv",
+      "https://github.com/smartlab-nyu/CCD-Bench/blob/25a41868b837962c1e8164567f86f18e0f97c510/multi_model_analysis/domain_analysis_comprehensive.csv",
+      "https://github.com/smartlab-nyu/CCD-Bench/blob/25a41868b837962c1e8164567f86f18e0f97c510/multi_model_analysis/cluster_frequency_comparison.csv",
+      "https://github.com/smartlab-nyu/CCD-Bench/blob/25a41868b837962c1e8164567f86f18e0f97c510/multi_model_analysis/models/ai21_jamba-1.6-large_full/cluster_frequencies.csv",
+      "https://github.com/smartlab-nyu/CCD-Bench/blob/25a41868b837962c1e8164567f86f18e0f97c510/codes/analyze_results.py#L2454-L2478"
     ],
     "added": "2026-12-10"
   },
@@ -309538,7 +309550,7 @@
     "level": "everyday",
     "scoring": "model-judged",
     "format": "open-ended",
-    "description": "Models turn stories into illustrated panels. Evaluators check how well each panel follows its prompt, whether characters stay recognizable and how much scenes vary.",
+    "description": "Models turn stories into illustrated panels. The authors measure prompt alignment and character consistency. Their Scene Diversity metric tracks changes in character size, position and pose across panels.",
     "org": "Hebrew University of Jerusalem and Bar-Ilan University",
     "released": "2025-08",
     "links": {
@@ -309558,7 +309570,8 @@
       "https://arxiv.org/html/2508.09983v1#S4.SS2",
       "https://arxiv.org/html/2508.09983v1#S4.SS5",
       "https://arxiv.org/html/2508.09983v1#A1.SS5",
-      "https://onlinelibrary.wiley.com/doi/10.1111/cgf.70319"
+      "https://onlinelibrary.wiley.com/doi/10.1111/cgf.70319",
+      "https://arxiv.org/html/2508.09983v1"
     ],
     "added": "2026-12-10"
   },
@@ -332378,7 +332391,7 @@
     "level": "everyday",
     "scoring": "model-judged",
     "format": "agent-task",
-    "description": "Agents recommend restaurants, hotels and attractions from user preferences and search results. Evaluators check constraints, evidence and privacy.",
+    "description": "Agents use search results and user preferences to recommend restaurants, hotels and attractions. The judges penalize missed requirements and reward useful recommendations. They also check supporting evidence and privacy.",
     "org": "AGI-Eval (Meituan)",
     "released": "2026-05",
     "links": {
@@ -332392,7 +332405,8 @@
     "confidence": "verified",
     "evidence": [
       "https://github.com/AGI-Eval-Official/SIGHT",
-      "https://raw.githubusercontent.com/AGI-Eval-Official/SIGHT/bdf8781da7a4a60c32b6cad62ced2c2bb1dc5f7e/README.md"
+      "https://raw.githubusercontent.com/AGI-Eval-Official/SIGHT/bdf8781da7a4a60c32b6cad62ced2c2bb1dc5f7e/README.md",
+      "https://github.com/AGI-Eval-Official/SIGHT/blob/bdf8781da7a4a60c32b6cad62ced2c2bb1dc5f7e/README.md#L76-L100"
     ],
     "added": "2026-11-20"
   },
@@ -365455,7 +365469,7 @@
     "level": "university",
     "scoring": "model-judged",
     "format": "open-ended",
-    "description": "Text-to-image generators are evaluated for real-world physical and structural plausibility across an 18-category taxonomy of object, interaction, and scene consistency violations. Scored by world-consistency score.",
+    "description": "Models generate images from text. A vision-language model checks eligible images for 18 types of violations. Minor violations carry half the weight of major ones.",
     "org": "Australian Institute for Machine Learning",
     "released": "2026-10",
     "links": {
@@ -365465,7 +365479,7 @@
       "dataset": "https://huggingface.co/datasets/ShyFoo/TerraVis-Annotations"
     },
     "access": "public",
-    "note": "The paper compares five generators on COCO-T2I and GenAI-Bench. It reports their positions under seven automatic measures and human judgment. The correlation tables evaluate the judges.",
+    "note": "The paper compares five generators on COCO-T2I and GenAI-Bench. It reports their positions under seven automatic measures and human judgment. The correlation tables evaluate the judges. The judge sees the image alone. Scores exceed zero and reach at most one. The judge skips ineligible images and unanswered checks.",
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
@@ -365474,9 +365488,12 @@
       "https://arxiv.org/abs/2610.02959",
       "https://github.com/ShyFoo/TerraVis",
       "https://huggingface.co/datasets/ShyFoo/TerraVis-Annotations",
-      "https://arxiv.org/pdf/2610.02959"
+      "https://arxiv.org/pdf/2610.02959",
+      "https://github.com/ShyFoo/TerraVis/blob/707c2ea0f2d6a0496bc10535c079179c27493826/README.md#L47-L66",
+      "https://arxiv.org/html/2610.02959v2"
     ],
-    "added": "2026-12-10"
+    "added": "2026-12-10",
+    "metric": "TerraVis world consistency score"
   },
   {
     "id": "terravis-evaluator-comparison",

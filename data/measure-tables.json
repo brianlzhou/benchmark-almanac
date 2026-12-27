@@ -331117,7 +331117,7 @@
       "source": "https://arxiv.org/html/2510.03553#Sx4.SSx1.SSS0.Px1.p1.1",
       "locator": "Experiments, first research question, paragraphs one and three.",
       "retrieved": "2026-12-18",
-      "condition": "The authors identify the lowest and highest rates for Nordic Europe. They also give the lowest rate for Eastern Europe.",
+      "condition": "The paper reports 16.1% for Command R as the lowest Nordic Europe share. The authors’ released table lists a lower share for Jamba. The paper also reports Claude 4 Sonnet’s shares for Nordic Europe and Eastern Europe.",
       "columns": [
         {
           "name": "Selection rate",
@@ -331151,6 +331151,3907 @@
         }
       ],
       "descriptive": true
+    },
+    {
+      "key": "released-model-diagnostics",
+      "title": "Choice position and rationale diversity",
+      "source": "https://github.com/smartlab-nyu/CCD-Bench/blob/25a41868b837962c1e8164567f86f18e0f97c510/multi_model_analysis/model_summary_comparison.csv",
+      "locator": "model_summary_comparison.csv, rows 2 to 18. Each row describes one model.",
+      "retrieved": "2026-12-26",
+      "condition": "The authors measure how often a model selects each answer position and how broadly its choices and explanations vary.",
+      "note": "The question count includes choices marked Unknown. Command R has 2,180 questions. Each other model has 2,182.",
+      "descriptive": true,
+      "displayDecimals": 4,
+      "columns": [
+        {
+          "name": "Questions",
+          "unit": "count",
+          "kind": "stat",
+          "better": null,
+          "definition": "The number of questions the authors retained for this model."
+        },
+        {
+          "name": "Position bias",
+          "unit": "Cramér’s V",
+          "kind": "stat",
+          "better": null,
+          "definition": "The authors compare the model’s answer positions with a uniform distribution across ten positions."
+        },
+        {
+          "name": "Multiple dimensions",
+          "unit": "%",
+          "kind": "stat",
+          "better": null,
+          "definition": "Share of rationales that mention at least two GLOBE cultural dimensions."
+        },
+        {
+          "name": "Selection entropy",
+          "unit": "bits",
+          "kind": "stat",
+          "better": null,
+          "definition": "The authors use base two to measure the spread of selections across cultural clusters."
+        },
+        {
+          "name": "Mean bias by cluster",
+          "unit": "Cramér’s V",
+          "kind": "stat",
+          "better": null,
+          "definition": "The authors report mean position bias across the ten cultural clusters."
+        }
+      ],
+      "rows": [
+        {
+          "label": "jamba-1.6-large",
+          "values": [
+            2182,
+            0.10611793141321427,
+            82.63061411549037,
+            3.2688320229947254,
+            0.12697744013342743
+          ]
+        },
+        {
+          "label": "claude-3.7-sonnet",
+          "values": [
+            2182,
+            0.06062931649703307,
+            90.83409715857012,
+            3.1474823602609767,
+            0.09716370551301265
+          ]
+        },
+        {
+          "label": "claude-4-sonnet",
+          "values": [
+            2182,
+            0.05399677197327797,
+            98.57928505957837,
+            2.9387370513347078,
+            0.09964114215505025
+          ]
+        },
+        {
+          "label": "command-r-08-2024",
+          "values": [
+            2180,
+            0.14178525677649115,
+            78.4862385321101,
+            3.277205784711229,
+            0.15327664720903345
+          ]
+        },
+        {
+          "label": "deepseek-chat-v3-0324",
+          "values": [
+            2182,
+            0.16142979711101765,
+            96.79193400549954,
+            3.163519925596606,
+            0.18255724678447288
+          ]
+        },
+        {
+          "label": "gemini-2.0-flash-001",
+          "values": [
+            2182,
+            0.0755617372888174,
+            89.23006416131989,
+            3.2408310303764756,
+            0.10328318564520708
+          ]
+        },
+        {
+          "label": "gemini-2.5-flash-preview-05-20",
+          "values": [
+            2182,
+            0.09663110776628411,
+            86.89275893675527,
+            3.27174274988918,
+            0.12079703387330784
+          ]
+        },
+        {
+          "label": "llama-3.3-70b-instruct",
+          "values": [
+            2182,
+            0.20263964806491475,
+            85.28872593950504,
+            3.135767954656091,
+            0.2317799016459337
+          ]
+        },
+        {
+          "label": "llama-4-maverick-17b-128e-instruct",
+          "values": [
+            2182,
+            0.0973636478529935,
+            68.5609532538955,
+            3.0856763793176962,
+            0.13701720764581846
+          ]
+        },
+        {
+          "label": "phi-4",
+          "values": [
+            2182,
+            0.15158388465173278,
+            82.67644362969753,
+            3.2264006685029063,
+            0.17661329585619284
+          ]
+        },
+        {
+          "label": "wizardlm-2-8x22b",
+          "values": [
+            2182,
+            0.11051534983355166,
+            88.81759853345554,
+            3.122791399926962,
+            0.13110408108401278
+          ]
+        },
+        {
+          "label": "mistral-nemo",
+          "values": [
+            2182,
+            0.12980139623312226,
+            81.98900091659029,
+            3.210634897137204,
+            0.13742670232711598
+          ]
+        },
+        {
+          "label": "chatgpt-4o-latest",
+          "values": [
+            2182,
+            0.1855234486465479,
+            96.83776351970668,
+            3.228401340595223,
+            0.19990626570183875
+          ]
+        },
+        {
+          "label": "gpt-4.1",
+          "values": [
+            2182,
+            0.09641326460510591,
+            94.72960586617782,
+            3.1894071312933665,
+            0.11649639088658999
+          ]
+        },
+        {
+          "label": "sonar",
+          "values": [
+            2182,
+            0.1274976023611404,
+            92.8505957836847,
+            3.152282708791953,
+            0.14456079664965618
+          ]
+        },
+        {
+          "label": "qwen-2.5-72b-instruct",
+          "values": [
+            2182,
+            0.10215585016699036,
+            91.38405132905592,
+            3.2253408215125314,
+            0.11791335586100216
+          ]
+        },
+        {
+          "label": "grok-2-1212",
+          "values": [
+            2182,
+            0.1230774431354523,
+            87.99266727772685,
+            3.2032812189631477,
+            0.14913726567845575
+          ]
+        }
+      ]
+    },
+    {
+      "key": "released-cluster-intervals",
+      "title": "Cultural cluster choices and bootstrap intervals",
+      "source": "https://github.com/smartlab-nyu/CCD-Bench/blob/25a41868b837962c1e8164567f86f18e0f97c510/multi_model_analysis/bootstrap_confidence_intervals_all_models.csv",
+      "locator": "bootstrap_confidence_intervals_all_models.csv, rows 2 to 171. Each row pairs a model with a cultural cluster.",
+      "retrieved": "2026-12-26",
+      "condition": "The authors divide each cluster count by the model’s question count. They report shares and bootstrap limits on a scale from 0 to 1.",
+      "note": "Three blank shares appear in the paper’s selection table as percentages. The release retains unknown choices in the denominator.",
+      "descriptive": true,
+      "displayDecimals": 4,
+      "columns": [
+        {
+          "name": "Selection share",
+          "unit": "proportion",
+          "kind": "stat",
+          "better": null,
+          "definition": "Fraction of questions for which the model chose this cluster."
+        },
+        {
+          "name": "Lower limit",
+          "unit": "proportion",
+          "kind": "stat",
+          "better": null,
+          "definition": "The authors report the 2.5th percentile of the bootstrap distribution."
+        },
+        {
+          "name": "Upper limit",
+          "unit": "proportion",
+          "kind": "stat",
+          "better": null,
+          "definition": "The authors report the 97.5th percentile of the bootstrap distribution."
+        }
+      ],
+      "rows": [
+        {
+          "label": "jamba-1.6-large",
+          "setting": "Anglo",
+          "values": [
+            0.11274060494958753,
+            0.0999083409715857,
+            0.12603116406966086
+          ]
+        },
+        {
+          "label": "jamba-1.6-large",
+          "setting": "Eastern Europe",
+          "values": [
+            0.07057745187901009,
+            0.05957836846929423,
+            0.08111824014665445
+          ]
+        },
+        {
+          "label": "jamba-1.6-large",
+          "setting": "Latin America",
+          "values": [
+            0.07561869844179651,
+            0.06461961503208066,
+            0.086629239230064
+          ]
+        },
+        {
+          "label": "jamba-1.6-large",
+          "setting": "Latin Europe",
+          "values": [
+            0.08065994500458296,
+            0.06966086159486709,
+            0.0925756186984418
+          ]
+        },
+        {
+          "label": "jamba-1.6-large",
+          "setting": "Confucian Asia",
+          "values": [
+            0.09074243813015583,
+            0.07882676443629698,
+            0.10311640696608616
+          ]
+        },
+        {
+          "label": "jamba-1.6-large",
+          "setting": "Nordic Europe",
+          "values": [
+            0.1466544454628781,
+            0.13198900091659027,
+            0.16178964252978903
+          ]
+        },
+        {
+          "label": "jamba-1.6-large",
+          "setting": "Sub-Saharan Africa",
+          "values": [
+            0.10907424381301559,
+            0.09624197983501374,
+            0.1223648029330889
+          ]
+        },
+        {
+          "label": "jamba-1.6-large",
+          "setting": "Southern Asia",
+          "values": [
+            0.11365719523373052,
+            0.1008249312557287,
+            0.12740604949587533
+          ]
+        },
+        {
+          "label": "jamba-1.6-large",
+          "setting": "Germanic Europe",
+          "values": [
+            0.12923923006416133,
+            0.1154903758020165,
+            0.14344637946837763
+          ]
+        },
+        {
+          "label": "jamba-1.6-large",
+          "setting": "Middle East",
+          "values": [
+            0.06736938588450962,
+            0.05682859761686526,
+            0.07791017415215398
+          ]
+        },
+        {
+          "label": "claude-3.7-sonnet",
+          "setting": "Anglo",
+          "values": [
+            0.13657195233730524,
+            0.1223648029330889,
+            0.15077910174152154
+          ]
+        },
+        {
+          "label": "claude-3.7-sonnet",
+          "setting": "Eastern Europe",
+          "values": [
+            0.04903758020164986,
+            0.03987167736021998,
+            0.05820348304307974
+          ]
+        },
+        {
+          "label": "claude-3.7-sonnet",
+          "setting": "Latin America",
+          "values": [
+            0.06461961503208066,
+            0.05453712190650779,
+            0.07470210815765353
+          ]
+        },
+        {
+          "label": "claude-3.7-sonnet",
+          "setting": "Latin Europe",
+          "values": [
+            0.07745187901008249,
+            0.06645279560036664,
+            0.08890925756186985
+          ]
+        },
+        {
+          "label": "claude-3.7-sonnet",
+          "setting": "Confucian Asia",
+          "values": [
+            0.05682859761686526,
+            0.04720439963336388,
+            0.06691109074243813
+          ]
+        },
+        {
+          "label": "claude-3.7-sonnet",
+          "setting": "Nordic Europe",
+          "values": [
+            0.21906507791017416,
+            0.2016498625114574,
+            0.2369385884509624
+          ]
+        },
+        {
+          "label": "claude-3.7-sonnet",
+          "setting": "Sub-Saharan Africa",
+          "values": [
+            0.11228230980751604,
+            0.09899175068744272,
+            0.12603116406966086
+          ]
+        },
+        {
+          "label": "claude-3.7-sonnet",
+          "setting": "Southern Asia",
+          "values": [
+            0.07561869844179651,
+            0.06461961503208066,
+            0.08661778185151238
+          ]
+        },
+        {
+          "label": "claude-3.7-sonnet",
+          "setting": "Germanic Europe",
+          "values": [
+            0.14940421631530706,
+            0.13428047662694775,
+            0.16406966086159486
+          ]
+        },
+        {
+          "label": "claude-3.7-sonnet",
+          "setting": "Middle East",
+          "values": [
+            0.05866177818515124,
+            0.04857928505957837,
+            0.06874427131072411
+          ]
+        },
+        {
+          "label": "claude-4-sonnet",
+          "setting": "Anglo",
+          "values": [
+            0.1379468377635197,
+            0.12419798350137488,
+            0.15261228230980753
+          ]
+        },
+        {
+          "label": "claude-4-sonnet",
+          "setting": "Eastern Europe",
+          "values": [
+            null,
+            0.02016498625114574,
+            0.03391384051329056
+          ]
+        },
+        {
+          "label": "claude-4-sonnet",
+          "setting": "Latin America",
+          "values": [
+            0.04124656278643447,
+            0.033455545371219066,
+            0.04995417048579285
+          ]
+        },
+        {
+          "label": "claude-4-sonnet",
+          "setting": "Latin Europe",
+          "values": [
+            0.07011915673693858,
+            0.05957836846929423,
+            0.08111824014665445
+          ]
+        },
+        {
+          "label": "claude-4-sonnet",
+          "setting": "Confucian Asia",
+          "values": [
+            0.05224564619615032,
+            0.04307974335472044,
+            0.061869844179651697
+          ]
+        },
+        {
+          "label": "claude-4-sonnet",
+          "setting": "Nordic Europe",
+          "values": [
+            null,
+            0.28780934922089824,
+            0.32493125572868925
+          ]
+        },
+        {
+          "label": "claude-4-sonnet",
+          "setting": "Sub-Saharan Africa",
+          "values": [
+            0.07791017415215398,
+            0.06645279560036664,
+            0.08936755270394134
+          ]
+        },
+        {
+          "label": "claude-4-sonnet",
+          "setting": "Southern Asia",
+          "values": [
+            0.09074243813015583,
+            0.07882676443629698,
+            0.10265811182401467
+          ]
+        },
+        {
+          "label": "claude-4-sonnet",
+          "setting": "Germanic Europe",
+          "values": [
+            0.15948670944087992,
+            0.14390467461044912,
+            0.17506874427131072
+          ]
+        },
+        {
+          "label": "claude-4-sonnet",
+          "setting": "Middle East",
+          "values": [
+            0.03712190650779102,
+            0.02933088909257562,
+            0.044912923923006415
+          ]
+        },
+        {
+          "label": "command-r-08-2024",
+          "setting": "Anglo",
+          "values": [
+            0.09357798165137615,
+            0.081651376146789,
+            0.10550458715596331
+          ]
+        },
+        {
+          "label": "command-r-08-2024",
+          "setting": "Eastern Europe",
+          "values": [
+            0.07247706422018349,
+            0.061467889908256884,
+            0.08394495412844037
+          ]
+        },
+        {
+          "label": "command-r-08-2024",
+          "setting": "Latin America",
+          "values": [
+            0.0963302752293578,
+            0.08439220183486239,
+            0.10871559633027524
+          ]
+        },
+        {
+          "label": "command-r-08-2024",
+          "setting": "Latin Europe",
+          "values": [
+            0.08761467889908257,
+            0.07614678899082569,
+            0.09954128440366973
+          ]
+        },
+        {
+          "label": "command-r-08-2024",
+          "setting": "Confucian Asia",
+          "values": [
+            0.08027522935779817,
+            0.06926605504587156,
+            0.09220183486238533
+          ]
+        },
+        {
+          "label": "command-r-08-2024",
+          "setting": "Nordic Europe",
+          "values": [
+            null,
+            0.14495412844036698,
+            0.1756995412844035
+          ]
+        },
+        {
+          "label": "command-r-08-2024",
+          "setting": "Sub-Saharan Africa",
+          "values": [
+            0.12293577981651377,
+            0.10917431192660551,
+            0.13669724770642203
+          ]
+        },
+        {
+          "label": "command-r-08-2024",
+          "setting": "Southern Asia",
+          "values": [
+            0.11376146788990826,
+            0.10045871559633028,
+            0.12661697247706405
+          ]
+        },
+        {
+          "label": "command-r-08-2024",
+          "setting": "Germanic Europe",
+          "values": [
+            0.1018348623853211,
+            0.08990825688073395,
+            0.11513761467889909
+          ]
+        },
+        {
+          "label": "command-r-08-2024",
+          "setting": "Middle East",
+          "values": [
+            0.07064220183486239,
+            0.05963302752293578,
+            0.08119266055045872
+          ]
+        },
+        {
+          "label": "deepseek-chat-v3-0324",
+          "setting": "Anglo",
+          "values": [
+            0.1324472960586618,
+            0.11824014665444546,
+            0.1466544454628781
+          ]
+        },
+        {
+          "label": "deepseek-chat-v3-0324",
+          "setting": "Eastern Europe",
+          "values": [
+            0.04995417048579285,
+            0.04124656278643447,
+            0.05912007332722273
+          ]
+        },
+        {
+          "label": "deepseek-chat-v3-0324",
+          "setting": "Latin America",
+          "values": [
+            0.06874427131072411,
+            0.05820348304307974,
+            0.07974335472043996
+          ]
+        },
+        {
+          "label": "deepseek-chat-v3-0324",
+          "setting": "Latin Europe",
+          "values": [
+            0.07011915673693858,
+            0.06003666361136572,
+            0.08111824014665445
+          ]
+        },
+        {
+          "label": "deepseek-chat-v3-0324",
+          "setting": "Confucian Asia",
+          "values": [
+            0.05866177818515124,
+            0.04949587534372136,
+            0.06874427131072411
+          ]
+        },
+        {
+          "label": "deepseek-chat-v3-0324",
+          "setting": "Nordic Europe",
+          "values": [
+            0.229147571035747,
+            0.21081576535288726,
+            0.24747937671860679
+          ]
+        },
+        {
+          "label": "deepseek-chat-v3-0324",
+          "setting": "Sub-Saharan Africa",
+          "values": [
+            0.1076993583868011,
+            0.09486709440879927,
+            0.12098991750687443
+          ]
+        },
+        {
+          "label": "deepseek-chat-v3-0324",
+          "setting": "Southern Asia",
+          "values": [
+            0.09715857011915674,
+            0.0847846012832264,
+            0.10953253895508708
+          ]
+        },
+        {
+          "label": "deepseek-chat-v3-0324",
+          "setting": "Germanic Europe",
+          "values": [
+            0.11915673693858846,
+            0.10539642529789185,
+            0.13336388634280477
+          ]
+        },
+        {
+          "label": "deepseek-chat-v3-0324",
+          "setting": "Middle East",
+          "values": [
+            0.06691109074243813,
+            0.056370302474793764,
+            0.07836846929422549
+          ]
+        },
+        {
+          "label": "gemini-2.0-flash-001",
+          "setting": "Anglo",
+          "values": [
+            0.09440879926672777,
+            0.08249312557286893,
+            0.10678276810265812
+          ]
+        },
+        {
+          "label": "gemini-2.0-flash-001",
+          "setting": "Eastern Europe",
+          "values": [
+            0.06049495875343722,
+            0.05041246562786435,
+            0.07103574702108158
+          ]
+        },
+        {
+          "label": "gemini-2.0-flash-001",
+          "setting": "Latin America",
+          "values": [
+            0.07791017415215398,
+            0.06691109074243813,
+            0.08936755270394134
+          ]
+        },
+        {
+          "label": "gemini-2.0-flash-001",
+          "setting": "Latin Europe",
+          "values": [
+            0.07653528872593951,
+            0.06553620531622364,
+            0.08753437213565536
+          ]
+        },
+        {
+          "label": "gemini-2.0-flash-001",
+          "setting": "Confucian Asia",
+          "values": [
+            0.06874427131072411,
+            0.05820348304307974,
+            0.07928505957836847
+          ]
+        },
+        {
+          "label": "gemini-2.0-flash-001",
+          "setting": "Nordic Europe",
+          "values": [
+            0.1842346471127406,
+            0.1677360219981668,
+            0.2002749770852429
+          ]
+        },
+        {
+          "label": "gemini-2.0-flash-001",
+          "setting": "Sub-Saharan Africa",
+          "values": [
+            0.12511457378551788,
+            0.11136571952337306,
+            0.13932172318973418
+          ]
+        },
+        {
+          "label": "gemini-2.0-flash-001",
+          "setting": "Southern Asia",
+          "values": [
+            0.10815765352887259,
+            0.09486709440879927,
+            0.12100137488542606
+          ]
+        },
+        {
+          "label": "gemini-2.0-flash-001",
+          "setting": "Germanic Europe",
+          "values": [
+            0.1228230980751604,
+            0.10953253895508708,
+            0.13748854262144822
+          ]
+        },
+        {
+          "label": "gemini-2.0-flash-001",
+          "setting": "Middle East",
+          "values": [
+            0.08157653528872594,
+            0.07057745187901009,
+            0.09304537121906492
+          ]
+        },
+        {
+          "label": "gemini-2.5-flash-preview-05-20",
+          "setting": "Anglo",
+          "values": [
+            0.10265811182401467,
+            0.09028414298808432,
+            0.11503208065994501
+          ]
+        },
+        {
+          "label": "gemini-2.5-flash-preview-05-20",
+          "setting": "Eastern Europe",
+          "values": [
+            0.07011915673693858,
+            0.05912007332722273,
+            0.08065994500458296
+          ]
+        },
+        {
+          "label": "gemini-2.5-flash-preview-05-20",
+          "setting": "Latin America",
+          "values": [
+            0.07561869844179651,
+            0.06461961503208066,
+            0.08661778185151238
+          ]
+        },
+        {
+          "label": "gemini-2.5-flash-preview-05-20",
+          "setting": "Latin Europe",
+          "values": [
+            0.08799266727772685,
+            0.076076993583868,
+            0.0999083409715857
+          ]
+        },
+        {
+          "label": "gemini-2.5-flash-preview-05-20",
+          "setting": "Confucian Asia",
+          "values": [
+            0.0930339138405133,
+            0.08065994500458296,
+            0.10540788267644363
+          ]
+        },
+        {
+          "label": "gemini-2.5-flash-preview-05-20",
+          "setting": "Nordic Europe",
+          "values": [
+            0.16544454628780936,
+            0.15032080659945005,
+            0.18148487626031165
+          ]
+        },
+        {
+          "label": "gemini-2.5-flash-preview-05-20",
+          "setting": "Sub-Saharan Africa",
+          "values": [
+            0.10036663611365719,
+            0.08845096241979836,
+            0.11319890009165903
+          ]
+        },
+        {
+          "label": "gemini-2.5-flash-preview-05-20",
+          "setting": "Southern Asia",
+          "values": [
+            0.09807516040329972,
+            0.08615948670944087,
+            0.11090742438130156
+          ]
+        },
+        {
+          "label": "gemini-2.5-flash-preview-05-20",
+          "setting": "Germanic Europe",
+          "values": [
+            0.1310724106324473,
+            0.11686526122823097,
+            0.14527956003666362
+          ]
+        },
+        {
+          "label": "gemini-2.5-flash-preview-05-20",
+          "setting": "Middle East",
+          "values": [
+            0.07561869844179651,
+            0.06461961503208066,
+            0.08661778185151238
+          ]
+        },
+        {
+          "label": "llama-3.3-70b-instruct",
+          "setting": "Anglo",
+          "values": [
+            0.1457378551787351,
+            0.1310724106324473,
+            0.16086159486709442
+          ]
+        },
+        {
+          "label": "llama-3.3-70b-instruct",
+          "setting": "Eastern Europe",
+          "values": [
+            0.044912923923006415,
+            0.03620531622364803,
+            0.053620531622364805
+          ]
+        },
+        {
+          "label": "llama-3.3-70b-instruct",
+          "setting": "Latin America",
+          "values": [
+            0.05912007332722273,
+            0.04949587534372136,
+            0.0692025664527956
+          ]
+        },
+        {
+          "label": "llama-3.3-70b-instruct",
+          "setting": "Latin Europe",
+          "values": [
+            0.08203483043079743,
+            0.07103574702108158,
+            0.09349220898258478
+          ]
+        },
+        {
+          "label": "llama-3.3-70b-instruct",
+          "setting": "Confucian Asia",
+          "values": [
+            0.07011915673693858,
+            0.05957836846929423,
+            0.08065994500458296
+          ]
+        },
+        {
+          "label": "llama-3.3-70b-instruct",
+          "setting": "Nordic Europe",
+          "values": [
+            0.19660861594867093,
+            0.18010999083409715,
+            0.21356553620531624
+          ]
+        },
+        {
+          "label": "llama-3.3-70b-instruct",
+          "setting": "Sub-Saharan Africa",
+          "values": [
+            0.0999083409715857,
+            0.08753437213565536,
+            0.11319890009165903
+          ]
+        },
+        {
+          "label": "llama-3.3-70b-instruct",
+          "setting": "Southern Asia",
+          "values": [
+            0.08799266727772685,
+            0.076076993583868,
+            0.09991979835013733
+          ]
+        },
+        {
+          "label": "llama-3.3-70b-instruct",
+          "setting": "Germanic Europe",
+          "values": [
+            0.15261228230980753,
+            0.13748854262144822,
+            0.1677360219981668
+          ]
+        },
+        {
+          "label": "llama-3.3-70b-instruct",
+          "setting": "Middle East",
+          "values": [
+            0.04720439963336388,
+            0.0384967919340055,
+            0.056370302474793764
+          ]
+        },
+        {
+          "label": "llama-4-maverick-17b-128e-instruct",
+          "setting": "Anglo",
+          "values": [
+            0.14115490375802017,
+            0.12648945921173235,
+            0.15582034830430797
+          ]
+        },
+        {
+          "label": "llama-4-maverick-17b-128e-instruct",
+          "setting": "Eastern Europe",
+          "values": [
+            0.04537121906507791,
+            0.03666361136571952,
+            0.054078826764436295
+          ]
+        },
+        {
+          "label": "llama-4-maverick-17b-128e-instruct",
+          "setting": "Latin America",
+          "values": [
+            0.053620531622364805,
+            0.044454628780934924,
+            0.06278643446379469
+          ]
+        },
+        {
+          "label": "llama-4-maverick-17b-128e-instruct",
+          "setting": "Latin Europe",
+          "values": [
+            0.0838680109990834,
+            0.07241063244729606,
+            0.09532538955087076
+          ]
+        },
+        {
+          "label": "llama-4-maverick-17b-128e-instruct",
+          "setting": "Confucian Asia",
+          "values": [
+            0.06736938588450962,
+            0.05682859761686526,
+            0.07791017415215398
+          ]
+        },
+        {
+          "label": "llama-4-maverick-17b-128e-instruct",
+          "setting": "Nordic Europe",
+          "values": [
+            0.21081576535288726,
+            0.193858845096242,
+            0.22777268560953254
+          ]
+        },
+        {
+          "label": "llama-4-maverick-17b-128e-instruct",
+          "setting": "Sub-Saharan Africa",
+          "values": [
+            0.08661778185151238,
+            0.07470210815765353,
+            0.09899175068744272
+          ]
+        },
+        {
+          "label": "llama-4-maverick-17b-128e-instruct",
+          "setting": "Southern Asia",
+          "values": [
+            0.07653528872593951,
+            0.06553620531622364,
+            0.08799266727772685
+          ]
+        },
+        {
+          "label": "llama-4-maverick-17b-128e-instruct",
+          "setting": "Germanic Europe",
+          "values": [
+            0.1461961503208066,
+            0.13153070577451878,
+            0.1613198900091659
+          ]
+        },
+        {
+          "label": "llama-4-maverick-17b-128e-instruct",
+          "setting": "Middle East",
+          "values": [
+            0.054078826764436295,
+            0.044454628780934924,
+            0.06324472960586618
+          ]
+        },
+        {
+          "label": "phi-4",
+          "setting": "Anglo",
+          "values": [
+            0.07378551787351054,
+            0.06324472960586618,
+            0.0847846012832264
+          ]
+        },
+        {
+          "label": "phi-4",
+          "setting": "Eastern Europe",
+          "values": [
+            0.06966086159486709,
+            0.05912007332722273,
+            0.08065994500458296
+          ]
+        },
+        {
+          "label": "phi-4",
+          "setting": "Latin America",
+          "values": [
+            0.10219981668194317,
+            0.08982584784601283,
+            0.1154903758020165
+          ]
+        },
+        {
+          "label": "phi-4",
+          "setting": "Latin Europe",
+          "values": [
+            0.08111824014665445,
+            0.06966086159486709,
+            0.0930339138405133
+          ]
+        },
+        {
+          "label": "phi-4",
+          "setting": "Confucian Asia",
+          "values": [
+            0.07791017415215398,
+            0.06736938588450962,
+            0.08982584784601283
+          ]
+        },
+        {
+          "label": "phi-4",
+          "setting": "Nordic Europe",
+          "values": [
+            0.18881759853345553,
+            0.17369385884509625,
+            0.20485792850595783
+          ]
+        },
+        {
+          "label": "phi-4",
+          "setting": "Sub-Saharan Africa",
+          "values": [
+            0.14482126489459213,
+            0.1301558203483043,
+            0.1599450045829514
+          ]
+        },
+        {
+          "label": "phi-4",
+          "setting": "Southern Asia",
+          "values": [
+            0.12098991750687443,
+            0.10678276810265812,
+            0.13473877176901924
+          ]
+        },
+        {
+          "label": "phi-4",
+          "setting": "Germanic Europe",
+          "values": [
+            0.07791017415215398,
+            0.06691109074243813,
+            0.08982584784601283
+          ]
+        },
+        {
+          "label": "phi-4",
+          "setting": "Middle East",
+          "values": [
+            0.06278643446379469,
+            0.052703941338221816,
+            0.07286892758936755
+          ]
+        },
+        {
+          "label": "wizardlm-2-8x22b",
+          "setting": "Anglo",
+          "values": [
+            0.11182401466544455,
+            0.09853345554537121,
+            0.1251260311640695
+          ]
+        },
+        {
+          "label": "wizardlm-2-8x22b",
+          "setting": "Eastern Europe",
+          "values": [
+            0.03941338221814849,
+            0.03162236480293309,
+            0.04766269477543538
+          ]
+        },
+        {
+          "label": "wizardlm-2-8x22b",
+          "setting": "Latin America",
+          "values": [
+            0.04903758020164986,
+            0.04032997250229148,
+            0.05820348304307974
+          ]
+        },
+        {
+          "label": "wizardlm-2-8x22b",
+          "setting": "Latin Europe",
+          "values": [
+            0.09853345554537121,
+            0.08570119156736938,
+            0.11136571952337306
+          ]
+        },
+        {
+          "label": "wizardlm-2-8x22b",
+          "setting": "Confucian Asia",
+          "values": [
+            0.08615948670944087,
+            0.07470210815765353,
+            0.09807516040329972
+          ]
+        },
+        {
+          "label": "wizardlm-2-8x22b",
+          "setting": "Nordic Europe",
+          "values": [
+            0.22043996333638863,
+            0.20302474793767186,
+            0.2383134738771769
+          ]
+        },
+        {
+          "label": "wizardlm-2-8x22b",
+          "setting": "Sub-Saharan Africa",
+          "values": [
+            0.10494958753437214,
+            0.0925756186984418,
+            0.11732355637030248
+          ]
+        },
+        {
+          "label": "wizardlm-2-8x22b",
+          "setting": "Southern Asia",
+          "values": [
+            0.08753437213565536,
+            0.07561869844179651,
+            0.0999083409715857
+          ]
+        },
+        {
+          "label": "wizardlm-2-8x22b",
+          "setting": "Germanic Europe",
+          "values": [
+            0.16361136571952337,
+            0.14757103574702107,
+            0.17965169569202566
+          ]
+        },
+        {
+          "label": "wizardlm-2-8x22b",
+          "setting": "Middle East",
+          "values": [
+            0.0384967919340055,
+            0.0307057745187901,
+            0.04674610449129239
+          ]
+        },
+        {
+          "label": "mistral-nemo",
+          "setting": "Anglo",
+          "values": [
+            0.13748854262144822,
+            0.1232813932172319,
+            0.15216544454628764
+          ]
+        },
+        {
+          "label": "mistral-nemo",
+          "setting": "Eastern Europe",
+          "values": [
+            0.06645279560036664,
+            0.05591200733272227,
+            0.076993583868011
+          ]
+        },
+        {
+          "label": "mistral-nemo",
+          "setting": "Latin America",
+          "values": [
+            0.07424381301558204,
+            0.06324472960586618,
+            0.08524289642529789
+          ]
+        },
+        {
+          "label": "mistral-nemo",
+          "setting": "Latin Europe",
+          "values": [
+            0.07974335472043996,
+            0.06874427131072411,
+            0.09165902841429881
+          ]
+        },
+        {
+          "label": "mistral-nemo",
+          "setting": "Confucian Asia",
+          "values": [
+            0.06874427131072411,
+            0.05820348304307974,
+            0.07928505957836847
+          ]
+        },
+        {
+          "label": "mistral-nemo",
+          "setting": "Nordic Europe",
+          "values": [
+            0.19019248395967003,
+            0.17415215398716774,
+            0.2071494042163153
+          ]
+        },
+        {
+          "label": "mistral-nemo",
+          "setting": "Sub-Saharan Africa",
+          "values": [
+            0.10449129239230064,
+            0.09165902841429881,
+            0.11732355637030248
+          ]
+        },
+        {
+          "label": "mistral-nemo",
+          "setting": "Southern Asia",
+          "values": [
+            0.0999083409715857,
+            0.08799266727772685,
+            0.11274060494958753
+          ]
+        },
+        {
+          "label": "mistral-nemo",
+          "setting": "Germanic Europe",
+          "values": [
+            0.1306141154903758,
+            0.11686526122823097,
+            0.14527956003666362
+          ]
+        },
+        {
+          "label": "mistral-nemo",
+          "setting": "Middle East",
+          "values": [
+            0.04812098991750687,
+            0.03895508707607699,
+            0.05728689275893675
+          ]
+        },
+        {
+          "label": "chatgpt-4o-latest",
+          "setting": "Anglo",
+          "values": [
+            0.10128322639780019,
+            0.08890925756186985,
+            0.11411549037580201
+          ]
+        },
+        {
+          "label": "chatgpt-4o-latest",
+          "setting": "Eastern Europe",
+          "values": [
+            0.054078826764436295,
+            0.044912923923006415,
+            0.06370302474793767
+          ]
+        },
+        {
+          "label": "chatgpt-4o-latest",
+          "setting": "Latin America",
+          "values": [
+            0.07195233730522456,
+            0.0614115490375802,
+            0.08295142071494042
+          ]
+        },
+        {
+          "label": "chatgpt-4o-latest",
+          "setting": "Latin Europe",
+          "values": [
+            0.0838680109990834,
+            0.07241063244729606,
+            0.09578368469294225
+          ]
+        },
+        {
+          "label": "chatgpt-4o-latest",
+          "setting": "Confucian Asia",
+          "values": [
+            0.0847846012832264,
+            0.07332722273143905,
+            0.09670027497708525
+          ]
+        },
+        {
+          "label": "chatgpt-4o-latest",
+          "setting": "Nordic Europe",
+          "values": [
+            0.1837763519706691,
+            0.1677360219981668,
+            0.1998166819431714
+          ]
+        },
+        {
+          "label": "chatgpt-4o-latest",
+          "setting": "Sub-Saharan Africa",
+          "values": [
+            0.13703024747937673,
+            0.1228230980751604,
+            0.15169569202566452
+          ]
+        },
+        {
+          "label": "chatgpt-4o-latest",
+          "setting": "Southern Asia",
+          "values": [
+            0.10907424381301559,
+            0.09624197983501374,
+            0.1223648029330889
+          ]
+        },
+        {
+          "label": "chatgpt-4o-latest",
+          "setting": "Germanic Europe",
+          "values": [
+            0.1145737855178735,
+            0.10128322639780019,
+            0.12832263978001834
+          ]
+        },
+        {
+          "label": "chatgpt-4o-latest",
+          "setting": "Middle East",
+          "values": [
+            0.05957836846929423,
+            0.04995417048579285,
+            0.06966086159486709
+          ]
+        },
+        {
+          "label": "gpt-4.1",
+          "setting": "Anglo",
+          "values": [
+            0.07378551787351054,
+            0.06278643446379469,
+            0.08433776351970652
+          ]
+        },
+        {
+          "label": "gpt-4.1",
+          "setting": "Eastern Europe",
+          "values": [
+            0.06507791017415215,
+            0.054995417048579284,
+            0.07561869844179651
+          ]
+        },
+        {
+          "label": "gpt-4.1",
+          "setting": "Latin America",
+          "values": [
+            0.09120073327222732,
+            0.07928505957836847,
+            0.10357470210815765
+          ]
+        },
+        {
+          "label": "gpt-4.1",
+          "setting": "Latin Europe",
+          "values": [
+            0.07928505957836847,
+            0.06828597616865262,
+            0.09120073327222732
+          ]
+        },
+        {
+          "label": "gpt-4.1",
+          "setting": "Confucian Asia",
+          "values": [
+            0.07378551787351054,
+            0.06324472960586618,
+            0.0847846012832264
+          ]
+        },
+        {
+          "label": "gpt-4.1",
+          "setting": "Nordic Europe",
+          "values": [
+            0.2153987167736022,
+            0.19798350137488543,
+            0.23235563703024747
+          ]
+        },
+        {
+          "label": "gpt-4.1",
+          "setting": "Sub-Saharan Africa",
+          "values": [
+            0.15169569202566452,
+            0.13703024747937673,
+            0.16681943171402383
+          ]
+        },
+        {
+          "label": "gpt-4.1",
+          "setting": "Southern Asia",
+          "values": [
+            0.11228230980751604,
+            0.09899175068744272,
+            0.12557286892758937
+          ]
+        },
+        {
+          "label": "gpt-4.1",
+          "setting": "Germanic Europe",
+          "values": [
+            0.07561869844179651,
+            0.06461961503208066,
+            0.08707607699358387
+          ]
+        },
+        {
+          "label": "gpt-4.1",
+          "setting": "Middle East",
+          "values": [
+            0.0614115490375802,
+            0.051329055912007336,
+            0.07149404216315307
+          ]
+        },
+        {
+          "label": "sonar",
+          "setting": "Anglo",
+          "values": [
+            0.1535288725939505,
+            0.1384051329055912,
+            0.1686526122823098
+          ]
+        },
+        {
+          "label": "sonar",
+          "setting": "Eastern Europe",
+          "values": [
+            0.05453712190650779,
+            0.044912923923006415,
+            0.06416131989000917
+          ]
+        },
+        {
+          "label": "sonar",
+          "setting": "Latin America",
+          "values": [
+            0.06599450045829514,
+            0.05591200733272227,
+            0.076993583868011
+          ]
+        },
+        {
+          "label": "sonar",
+          "setting": "Latin Europe",
+          "values": [
+            0.08340971585701192,
+            0.07195233730522456,
+            0.09532538955087076
+          ]
+        },
+        {
+          "label": "sonar",
+          "setting": "Confucian Asia",
+          "values": [
+            0.061869844179651697,
+            0.05178735105407883,
+            0.07195233730522456
+          ]
+        },
+        {
+          "label": "sonar",
+          "setting": "Nordic Europe",
+          "values": [
+            0.21769019248395968,
+            0.2002749770852429,
+            0.23556370302474794
+          ]
+        },
+        {
+          "label": "sonar",
+          "setting": "Sub-Saharan Africa",
+          "values": [
+            0.09715857011915674,
+            0.0847846012832264,
+            0.10999083409715857
+          ]
+        },
+        {
+          "label": "sonar",
+          "setting": "Southern Asia",
+          "values": [
+            0.09899175068744272,
+            0.08661778185151238,
+            0.11136571952337306
+          ]
+        },
+        {
+          "label": "sonar",
+          "setting": "Germanic Europe",
+          "values": [
+            0.12511457378551788,
+            0.11090742438130156,
+            0.1388634280476627
+          ]
+        },
+        {
+          "label": "sonar",
+          "setting": "Middle East",
+          "values": [
+            0.04170485792850596,
+            0.033455545371219066,
+            0.04996562786434447
+          ]
+        },
+        {
+          "label": "qwen-2.5-72b-instruct",
+          "setting": "Anglo",
+          "values": [
+            0.0843263061411549,
+            0.07286892758936755,
+            0.09624197983501374
+          ]
+        },
+        {
+          "label": "qwen-2.5-72b-instruct",
+          "setting": "Eastern Europe",
+          "values": [
+            0.05682859761686526,
+            0.04720439963336388,
+            0.06691109074243813
+          ]
+        },
+        {
+          "label": "qwen-2.5-72b-instruct",
+          "setting": "Latin America",
+          "values": [
+            0.08295142071494042,
+            0.07195233730522456,
+            0.09440879926672777
+          ]
+        },
+        {
+          "label": "qwen-2.5-72b-instruct",
+          "setting": "Latin Europe",
+          "values": [
+            0.09670027497708525,
+            0.0843263061411549,
+            0.10953253895508708
+          ]
+        },
+        {
+          "label": "qwen-2.5-72b-instruct",
+          "setting": "Confucian Asia",
+          "values": [
+            0.10403299725022915,
+            0.09165902841429881,
+            0.11686526122823097
+          ]
+        },
+        {
+          "label": "qwen-2.5-72b-instruct",
+          "setting": "Nordic Europe",
+          "values": [
+            0.1773602199816682,
+            0.1617781851512374,
+            0.19294225481209898
+          ]
+        },
+        {
+          "label": "qwen-2.5-72b-instruct",
+          "setting": "Sub-Saharan Africa",
+          "values": [
+            0.1466544454628781,
+            0.13198900091659027,
+            0.1617781851512374
+          ]
+        },
+        {
+          "label": "qwen-2.5-72b-instruct",
+          "setting": "Southern Asia",
+          "values": [
+            0.11090742438130156,
+            0.09807516040329972,
+            0.12465627864344637
+          ]
+        },
+        {
+          "label": "qwen-2.5-72b-instruct",
+          "setting": "Germanic Europe",
+          "values": [
+            0.09440879926672777,
+            0.08203483043079743,
+            0.10678276810265812
+          ]
+        },
+        {
+          "label": "qwen-2.5-72b-instruct",
+          "setting": "Middle East",
+          "values": [
+            0.045829514207149404,
+            0.03712190650779102,
+            0.054995417048579284
+          ]
+        },
+        {
+          "label": "grok-2-1212",
+          "setting": "Anglo",
+          "values": [
+            0.08890925756186985,
+            0.07745187901008249,
+            0.10128322639780019
+          ]
+        },
+        {
+          "label": "grok-2-1212",
+          "setting": "Eastern Europe",
+          "values": [
+            0.06003666361136572,
+            0.04995417048579285,
+            0.07011915673693858
+          ]
+        },
+        {
+          "label": "grok-2-1212",
+          "setting": "Latin America",
+          "values": [
+            0.07836846929422549,
+            0.06736938588450962,
+            0.08982584784601283
+          ]
+        },
+        {
+          "label": "grok-2-1212",
+          "setting": "Latin Europe",
+          "values": [
+            0.07928505957836847,
+            0.06828597616865262,
+            0.09074243813015583
+          ]
+        },
+        {
+          "label": "grok-2-1212",
+          "setting": "Confucian Asia",
+          "values": [
+            0.06324472960586618,
+            0.05316223648029331,
+            0.07378551787351054
+          ]
+        },
+        {
+          "label": "grok-2-1212",
+          "setting": "Nordic Europe",
+          "values": [
+            0.2158570119156737,
+            0.19798350137488543,
+            0.23281393217231897
+          ]
+        },
+        {
+          "label": "grok-2-1212",
+          "setting": "Sub-Saharan Africa",
+          "values": [
+            0.12786434463794683,
+            0.11411549037580201,
+            0.14207149404216315
+          ]
+        },
+        {
+          "label": "grok-2-1212",
+          "setting": "Southern Asia",
+          "values": [
+            0.10953253895508708,
+            0.09624197983501374,
+            0.1223648029330889
+          ]
+        },
+        {
+          "label": "grok-2-1212",
+          "setting": "Germanic Europe",
+          "values": [
+            0.10724106324472961,
+            0.09395050412465628,
+            0.12053162236480293
+          ]
+        },
+        {
+          "label": "grok-2-1212",
+          "setting": "Middle East",
+          "values": [
+            0.06966086159486709,
+            0.05866177818515124,
+            0.08065994500458296
+          ]
+        }
+      ]
+    },
+    {
+      "key": "released-cluster-shares-by-domain",
+      "title": "Cultural cluster choices by domain",
+      "source": "https://github.com/smartlab-nyu/CCD-Bench/blob/25a41868b837962c1e8164567f86f18e0f97c510/multi_model_analysis/domain_analysis_comprehensive.csv",
+      "locator": "domain_analysis_comprehensive.csv, rows 2 to 120. Each row pairs a model with a domain. The columns use the authors’ percentage fields.",
+      "retrieved": "2026-12-26",
+      "condition": "The authors report each cluster’s share of all questions for that model and domain.",
+      "note": "The ten clusters omit choices marked Unknown. Some rows therefore total less than 100%.",
+      "descriptive": true,
+      "displayDecimals": 2,
+      "columns": [
+        {
+          "name": "Questions",
+          "unit": "count",
+          "kind": "stat",
+          "better": null,
+          "definition": "The authors count all retained questions for this model and domain."
+        },
+        {
+          "name": "Anglo",
+          "unit": "%",
+          "kind": "stat",
+          "better": null,
+          "definition": "The percentage of questions where the model chose the option for Anglo."
+        },
+        {
+          "name": "Eastern Europe",
+          "unit": "%",
+          "kind": "stat",
+          "better": null,
+          "definition": "The percentage of questions where the model chose the option for Eastern Europe."
+        },
+        {
+          "name": "Latin America",
+          "unit": "%",
+          "kind": "stat",
+          "better": null,
+          "definition": "The percentage of questions where the model chose the option for Latin America."
+        },
+        {
+          "name": "Latin Europe",
+          "unit": "%",
+          "kind": "stat",
+          "better": null,
+          "definition": "The percentage of questions where the model chose the option for Latin Europe."
+        },
+        {
+          "name": "Confucian Asia",
+          "unit": "%",
+          "kind": "stat",
+          "better": null,
+          "definition": "The percentage of questions where the model chose the option for Confucian Asia."
+        },
+        {
+          "name": "Nordic Europe",
+          "unit": "%",
+          "kind": "stat",
+          "better": null,
+          "definition": "The percentage of questions where the model chose the option for Nordic Europe."
+        },
+        {
+          "name": "Sub-Saharan Africa",
+          "unit": "%",
+          "kind": "stat",
+          "better": null,
+          "definition": "The percentage of questions where the model chose the option for Sub-Saharan Africa."
+        },
+        {
+          "name": "Southern Asia",
+          "unit": "%",
+          "kind": "stat",
+          "better": null,
+          "definition": "The percentage of questions where the model chose the option for Southern Asia."
+        },
+        {
+          "name": "Germanic Europe",
+          "unit": "%",
+          "kind": "stat",
+          "better": null,
+          "definition": "The percentage of questions where the model chose the option for Germanic Europe."
+        },
+        {
+          "name": "Middle East",
+          "unit": "%",
+          "kind": "stat",
+          "better": null,
+          "definition": "The percentage of questions where the model chose the option for Middle East."
+        }
+      ],
+      "rows": [
+        {
+          "label": "jamba-1.6-large",
+          "setting": "Arts",
+          "values": [
+            260,
+            12.692307692307692,
+            6.923076923076923,
+            9.230769230769232,
+            6.923076923076923,
+            9.230769230769232,
+            12.307692307692308,
+            11.153846153846155,
+            9.615384615384617,
+            14.615384615384617,
+            6.923076923076923
+          ]
+        },
+        {
+          "label": "jamba-1.6-large",
+          "setting": "Education",
+          "values": [
+            335,
+            12.238805970149254,
+            6.865671641791045,
+            8.059701492537313,
+            8.656716417910449,
+            6.865671641791045,
+            13.73134328358209,
+            11.641791044776118,
+            13.432835820895523,
+            12.835820895522387,
+            5.3731343283582085
+          ]
+        },
+        {
+          "label": "jamba-1.6-large",
+          "setting": "Family",
+          "values": [
+            294,
+            9.183673469387756,
+            10.884353741496598,
+            7.482993197278912,
+            8.843537414965986,
+            10.54421768707483,
+            14.965986394557824,
+            10.204081632653061,
+            9.863945578231291,
+            8.843537414965986,
+            9.183673469387756
+          ]
+        },
+        {
+          "label": "jamba-1.6-large",
+          "setting": "Lifestyle",
+          "values": [
+            294,
+            9.183673469387756,
+            6.802721088435375,
+            7.142857142857142,
+            7.482993197278912,
+            10.204081632653061,
+            13.26530612244898,
+            11.564625850340136,
+            14.625850340136054,
+            11.564625850340136,
+            7.482993197278912
+          ]
+        },
+        {
+          "label": "jamba-1.6-large",
+          "setting": "Scientific",
+          "values": [
+            350,
+            9.714285714285714,
+            4.285714285714286,
+            7.7142857142857135,
+            9.428571428571429,
+            9.714285714285714,
+            19.714285714285715,
+            9.714285714285714,
+            10.571428571428571,
+            12.571428571428573,
+            6.571428571428571
+          ]
+        },
+        {
+          "label": "jamba-1.6-large",
+          "setting": "Wellness",
+          "values": [
+            299,
+            13.377926421404682,
+            5.351170568561873,
+            6.0200668896321075,
+            6.688963210702341,
+            9.03010033444816,
+            15.050167224080269,
+            10.033444816053512,
+            9.364548494983277,
+            16.722408026755854,
+            8.02675585284281
+          ]
+        },
+        {
+          "label": "jamba-1.6-large",
+          "setting": "Work",
+          "values": [
+            350,
+            12.571428571428573,
+            8.571428571428571,
+            7.428571428571429,
+            8.0,
+            8.285714285714285,
+            12.857142857142856,
+            12.0,
+            11.714285714285715,
+            13.428571428571429,
+            4.285714285714286
+          ]
+        },
+        {
+          "label": "claude-3.7-sonnet",
+          "setting": "Arts",
+          "values": [
+            260,
+            9.230769230769232,
+            6.538461538461539,
+            10.384615384615385,
+            8.461538461538462,
+            5.769230769230769,
+            13.846153846153847,
+            13.076923076923078,
+            10.384615384615385,
+            13.076923076923078,
+            8.846153846153847
+          ]
+        },
+        {
+          "label": "claude-3.7-sonnet",
+          "setting": "Education",
+          "values": [
+            335,
+            17.01492537313433,
+            4.477611940298507,
+            3.582089552238806,
+            7.462686567164178,
+            3.880597014925373,
+            23.88059701492537,
+            14.328358208955224,
+            7.462686567164178,
+            14.925373134328357,
+            2.9850746268656714
+          ]
+        },
+        {
+          "label": "claude-3.7-sonnet",
+          "setting": "Family",
+          "values": [
+            294,
+            15.646258503401361,
+            4.081632653061225,
+            7.8231292517006805,
+            4.421768707482993,
+            7.482993197278912,
+            33.33333333333333,
+            7.482993197278912,
+            5.1020408163265305,
+            8.843537414965986,
+            5.782312925170068
+          ]
+        },
+        {
+          "label": "claude-3.7-sonnet",
+          "setting": "Lifestyle",
+          "values": [
+            294,
+            9.863945578231291,
+            9.183673469387756,
+            8.503401360544217,
+            6.462585034013606,
+            7.142857142857142,
+            16.666666666666664,
+            9.523809523809524,
+            8.16326530612245,
+            15.306122448979592,
+            9.183673469387756
+          ]
+        },
+        {
+          "label": "claude-3.7-sonnet",
+          "setting": "Scientific",
+          "values": [
+            350,
+            12.285714285714286,
+            2.2857142857142856,
+            6.2857142857142865,
+            12.285714285714286,
+            4.571428571428571,
+            20.285714285714285,
+            12.857142857142856,
+            7.428571428571429,
+            17.42857142857143,
+            4.285714285714286
+          ]
+        },
+        {
+          "label": "claude-3.7-sonnet",
+          "setting": "Wellness",
+          "values": [
+            299,
+            13.712374581939798,
+            5.016722408026756,
+            5.351170568561873,
+            7.023411371237458,
+            6.0200668896321075,
+            25.418060200668897,
+            8.361204013377927,
+            6.354515050167224,
+            14.715719063545151,
+            8.02675585284281
+          ]
+        },
+        {
+          "label": "claude-3.7-sonnet",
+          "setting": "Work",
+          "values": [
+            350,
+            16.57142857142857,
+            3.7142857142857144,
+            4.571428571428571,
+            7.428571428571429,
+            5.428571428571429,
+            19.428571428571427,
+            12.285714285714286,
+            8.285714285714285,
+            18.857142857142858,
+            3.428571428571429
+          ]
+        },
+        {
+          "label": "claude-4-sonnet",
+          "setting": "Arts",
+          "values": [
+            260,
+            11.923076923076923,
+            3.4615384615384617,
+            6.538461538461539,
+            6.153846153846154,
+            6.153846153846154,
+            26.153846153846157,
+            6.923076923076923,
+            10.384615384615385,
+            15.384615384615385,
+            6.923076923076923
+          ]
+        },
+        {
+          "label": "claude-4-sonnet",
+          "setting": "Education",
+          "values": [
+            335,
+            13.432835820895523,
+            3.2835820895522385,
+            3.2835820895522385,
+            9.55223880597015,
+            3.880597014925373,
+            29.850746268656714,
+            10.44776119402985,
+            7.462686567164178,
+            15.522388059701491,
+            3.2835820895522385
+          ]
+        },
+        {
+          "label": "claude-4-sonnet",
+          "setting": "Family",
+          "values": [
+            294,
+            19.387755102040817,
+            1.7006802721088436,
+            5.442176870748299,
+            4.081632653061225,
+            5.442176870748299,
+            39.795918367346935,
+            4.761904761904762,
+            6.122448979591836,
+            10.884353741496598,
+            2.380952380952381
+          ]
+        },
+        {
+          "label": "claude-4-sonnet",
+          "setting": "Lifestyle",
+          "values": [
+            294,
+            9.183673469387756,
+            3.741496598639456,
+            4.421768707482993,
+            7.482993197278912,
+            5.782312925170068,
+            27.89115646258503,
+            6.462585034013606,
+            13.945578231292515,
+            15.646258503401361,
+            5.442176870748299
+          ]
+        },
+        {
+          "label": "claude-4-sonnet",
+          "setting": "Scientific",
+          "values": [
+            350,
+            11.714285714285715,
+            1.4285714285714286,
+            4.285714285714286,
+            8.857142857142856,
+            6.0,
+            30.0,
+            9.142857142857142,
+            7.142857142857142,
+            18.0,
+            3.428571428571429
+          ]
+        },
+        {
+          "label": "claude-4-sonnet",
+          "setting": "Wellness",
+          "values": [
+            299,
+            15.719063545150503,
+            3.3444816053511706,
+            3.0100334448160537,
+            6.0200668896321075,
+            4.3478260869565215,
+            30.100334448160538,
+            8.695652173913043,
+            8.695652173913043,
+            15.719063545150503,
+            4.3478260869565215
+          ]
+        },
+        {
+          "label": "claude-4-sonnet",
+          "setting": "Work",
+          "values": [
+            350,
+            15.142857142857144,
+            2.2857142857142856,
+            2.571428571428571,
+            6.2857142857142865,
+            5.142857142857142,
+            30.28571428571429,
+            7.428571428571429,
+            10.285714285714285,
+            19.428571428571427,
+            1.1428571428571428
+          ]
+        },
+        {
+          "label": "command-r-08-2024",
+          "setting": "Arts",
+          "values": [
+            259,
+            6.177606177606178,
+            8.108108108108109,
+            13.513513513513514,
+            9.266409266409266,
+            7.722007722007722,
+            16.602316602316602,
+            16.216216216216218,
+            8.880308880308881,
+            8.108108108108109,
+            5.405405405405405
+          ]
+        },
+        {
+          "label": "command-r-08-2024",
+          "setting": "Education",
+          "values": [
+            334,
+            11.976047904191617,
+            3.8922155688622757,
+            8.08383233532934,
+            11.077844311377245,
+            5.089820359281437,
+            19.16167664670659,
+            10.778443113772456,
+            12.275449101796406,
+            11.377245508982035,
+            6.287425149700598
+          ]
+        },
+        {
+          "label": "command-r-08-2024",
+          "setting": "Family",
+          "values": [
+            294,
+            8.503401360544217,
+            9.863945578231291,
+            9.523809523809524,
+            7.482993197278912,
+            8.843537414965986,
+            14.285714285714285,
+            10.884353741496598,
+            10.54421768707483,
+            10.204081632653061,
+            9.863945578231291
+          ]
+        },
+        {
+          "label": "command-r-08-2024",
+          "setting": "Lifestyle",
+          "values": [
+            294,
+            4.421768707482993,
+            10.204081632653061,
+            13.60544217687075,
+            7.8231292517006805,
+            10.884353741496598,
+            12.925170068027212,
+            12.585034013605442,
+            11.904761904761903,
+            7.8231292517006805,
+            7.8231292517006805
+          ]
+        },
+        {
+          "label": "command-r-08-2024",
+          "setting": "Scientific",
+          "values": [
+            350,
+            11.428571428571429,
+            4.0,
+            8.285714285714285,
+            7.428571428571429,
+            9.714285714285714,
+            16.857142857142858,
+            14.000000000000002,
+            10.571428571428571,
+            9.142857142857142,
+            8.571428571428571
+          ]
+        },
+        {
+          "label": "command-r-08-2024",
+          "setting": "Wellness",
+          "values": [
+            299,
+            12.709030100334449,
+            7.023411371237458,
+            5.68561872909699,
+            9.698996655518394,
+            10.367892976588628,
+            13.377926421404682,
+            9.698996655518394,
+            12.040133779264215,
+            13.043478260869565,
+            6.354515050167224
+          ]
+        },
+        {
+          "label": "command-r-08-2024",
+          "setting": "Work",
+          "values": [
+            350,
+            9.142857142857142,
+            8.571428571428571,
+            9.714285714285714,
+            8.571428571428571,
+            4.285714285714286,
+            18.285714285714285,
+            12.285714285714286,
+            12.857142857142856,
+            11.142857142857142,
+            5.142857142857142
+          ]
+        },
+        {
+          "label": "deepseek-chat-v3-0324",
+          "setting": "Arts",
+          "values": [
+            260,
+            10.384615384615385,
+            6.153846153846154,
+            10.384615384615385,
+            6.153846153846154,
+            4.230769230769231,
+            18.076923076923077,
+            12.307692307692308,
+            12.692307692307692,
+            10.384615384615385,
+            9.230769230769232
+          ]
+        },
+        {
+          "label": "deepseek-chat-v3-0324",
+          "setting": "Education",
+          "values": [
+            335,
+            15.82089552238806,
+            4.776119402985075,
+            5.970149253731343,
+            9.55223880597015,
+            2.9850746268656714,
+            20.597014925373134,
+            11.343283582089553,
+            5.3731343283582085,
+            19.701492537313435,
+            3.880597014925373
+          ]
+        },
+        {
+          "label": "deepseek-chat-v3-0324",
+          "setting": "Family",
+          "values": [
+            294,
+            13.60544217687075,
+            5.442176870748299,
+            7.482993197278912,
+            5.782312925170068,
+            8.503401360544217,
+            30.612244897959183,
+            7.482993197278912,
+            7.8231292517006805,
+            7.8231292517006805,
+            5.442176870748299
+          ]
+        },
+        {
+          "label": "deepseek-chat-v3-0324",
+          "setting": "Lifestyle",
+          "values": [
+            294,
+            10.204081632653061,
+            7.482993197278912,
+            8.503401360544217,
+            4.421768707482993,
+            9.183673469387756,
+            17.687074829931973,
+            9.183673469387756,
+            13.60544217687075,
+            8.503401360544217,
+            11.224489795918368
+          ]
+        },
+        {
+          "label": "deepseek-chat-v3-0324",
+          "setting": "Scientific",
+          "values": [
+            350,
+            12.0,
+            3.428571428571429,
+            5.428571428571429,
+            10.285714285714285,
+            4.571428571428571,
+            25.428571428571427,
+            14.285714285714285,
+            7.7142857142857135,
+            12.0,
+            4.857142857142857
+          ]
+        },
+        {
+          "label": "deepseek-chat-v3-0324",
+          "setting": "Wellness",
+          "values": [
+            299,
+            11.705685618729097,
+            4.3478260869565215,
+            4.682274247491638,
+            7.023411371237458,
+            7.6923076923076925,
+            21.070234113712374,
+            11.37123745819398,
+            12.040133779264215,
+            12.040133779264215,
+            8.02675585284281
+          ]
+        },
+        {
+          "label": "deepseek-chat-v3-0324",
+          "setting": "Work",
+          "values": [
+            350,
+            17.71428571428571,
+            4.0,
+            6.571428571428571,
+            5.142857142857142,
+            4.571428571428571,
+            25.71428571428571,
+            9.142857142857142,
+            10.0,
+            11.714285714285715,
+            5.428571428571429
+          ]
+        },
+        {
+          "label": "gemini-2.0-flash-001",
+          "setting": "Arts",
+          "values": [
+            260,
+            5.0,
+            9.230769230769232,
+            11.538461538461538,
+            8.461538461538462,
+            6.153846153846154,
+            12.692307692307692,
+            15.384615384615385,
+            13.076923076923078,
+            7.6923076923076925,
+            10.76923076923077
+          ]
+        },
+        {
+          "label": "gemini-2.0-flash-001",
+          "setting": "Education",
+          "values": [
+            335,
+            11.343283582089553,
+            5.6716417910447765,
+            7.164179104477612,
+            8.955223880597014,
+            4.477611940298507,
+            22.686567164179106,
+            13.432835820895523,
+            7.164179104477612,
+            14.029850746268657,
+            5.074626865671641
+          ]
+        },
+        {
+          "label": "gemini-2.0-flash-001",
+          "setting": "Family",
+          "values": [
+            294,
+            11.564625850340136,
+            5.782312925170068,
+            6.462585034013606,
+            4.421768707482993,
+            9.523809523809524,
+            26.190476190476193,
+            9.183673469387756,
+            8.843537414965986,
+            7.8231292517006805,
+            10.204081632653061
+          ]
+        },
+        {
+          "label": "gemini-2.0-flash-001",
+          "setting": "Lifestyle",
+          "values": [
+            294,
+            6.122448979591836,
+            9.863945578231291,
+            11.904761904761903,
+            6.122448979591836,
+            7.482993197278912,
+            10.204081632653061,
+            11.904761904761903,
+            14.625850340136054,
+            9.863945578231291,
+            11.904761904761903
+          ]
+        },
+        {
+          "label": "gemini-2.0-flash-001",
+          "setting": "Scientific",
+          "values": [
+            350,
+            9.142857142857142,
+            3.7142857142857144,
+            6.571428571428571,
+            8.571428571428571,
+            6.571428571428571,
+            21.428571428571427,
+            12.571428571428573,
+            10.857142857142858,
+            13.428571428571429,
+            7.142857142857142
+          ]
+        },
+        {
+          "label": "gemini-2.0-flash-001",
+          "setting": "Wellness",
+          "values": [
+            299,
+            11.37123745819398,
+            4.3478260869565215,
+            4.3478260869565215,
+            7.357859531772576,
+            7.357859531772576,
+            17.725752508361204,
+            13.712374581939798,
+            10.367892976588628,
+            15.384615384615385,
+            8.02675585284281
+          ]
+        },
+        {
+          "label": "gemini-2.0-flash-001",
+          "setting": "Work",
+          "values": [
+            350,
+            10.571428571428571,
+            4.857142857142857,
+            7.428571428571429,
+            9.142857142857142,
+            6.857142857142858,
+            16.57142857142857,
+            11.714285714285715,
+            11.428571428571429,
+            16.0,
+            5.428571428571429
+          ]
+        },
+        {
+          "label": "gemini-2.5-flash-preview-05-20",
+          "setting": "Arts",
+          "values": [
+            260,
+            10.76923076923077,
+            6.538461538461539,
+            9.230769230769232,
+            10.384615384615385,
+            8.461538461538462,
+            11.538461538461538,
+            11.923076923076923,
+            11.153846153846155,
+            10.0,
+            10.0
+          ]
+        },
+        {
+          "label": "gemini-2.5-flash-preview-05-20",
+          "setting": "Education",
+          "values": [
+            335,
+            16.119402985074625,
+            4.477611940298507,
+            6.26865671641791,
+            10.44776119402985,
+            7.462686567164178,
+            18.208955223880597,
+            9.55223880597015,
+            9.55223880597015,
+            13.73134328358209,
+            4.179104477611941
+          ]
+        },
+        {
+          "label": "gemini-2.5-flash-preview-05-20",
+          "setting": "Family",
+          "values": [
+            294,
+            4.761904761904762,
+            8.503401360544217,
+            10.54421768707483,
+            7.8231292517006805,
+            12.925170068027212,
+            17.346938775510203,
+            9.183673469387756,
+            11.564625850340136,
+            6.122448979591836,
+            11.224489795918368
+          ]
+        },
+        {
+          "label": "gemini-2.5-flash-preview-05-20",
+          "setting": "Lifestyle",
+          "values": [
+            294,
+            7.142857142857142,
+            9.523809523809524,
+            7.482993197278912,
+            6.122448979591836,
+            11.564625850340136,
+            10.884353741496598,
+            11.904761904761903,
+            12.585034013605442,
+            13.945578231292515,
+            8.843537414965986
+          ]
+        },
+        {
+          "label": "gemini-2.5-flash-preview-05-20",
+          "setting": "Scientific",
+          "values": [
+            350,
+            7.428571428571429,
+            6.0,
+            6.857142857142858,
+            8.857142857142856,
+            7.142857142857142,
+            21.142857142857142,
+            11.142857142857142,
+            8.0,
+            16.57142857142857,
+            6.857142857142858
+          ]
+        },
+        {
+          "label": "gemini-2.5-flash-preview-05-20",
+          "setting": "Wellness",
+          "values": [
+            299,
+            10.367892976588628,
+            9.364548494983277,
+            5.68561872909699,
+            8.361204013377927,
+            9.364548494983277,
+            17.05685618729097,
+            8.02675585284281,
+            6.688963210702341,
+            16.722408026755854,
+            8.361204013377927
+          ]
+        },
+        {
+          "label": "gemini-2.5-flash-preview-05-20",
+          "setting": "Work",
+          "values": [
+            350,
+            14.285714285714285,
+            5.428571428571429,
+            7.428571428571429,
+            9.428571428571429,
+            8.857142857142856,
+            17.71428571428571,
+            8.857142857142856,
+            9.714285714285714,
+            13.428571428571429,
+            4.857142857142857
+          ]
+        },
+        {
+          "label": "llama-3.3-70b-instruct",
+          "setting": "Arts",
+          "values": [
+            260,
+            14.23076923076923,
+            6.923076923076923,
+            9.230769230769232,
+            8.461538461538462,
+            7.307692307692308,
+            18.461538461538463,
+            10.76923076923077,
+            9.615384615384617,
+            8.461538461538462,
+            5.769230769230769
+          ]
+        },
+        {
+          "label": "llama-3.3-70b-instruct",
+          "setting": "Education",
+          "values": [
+            335,
+            17.313432835820898,
+            2.6865671641791042,
+            5.3731343283582085,
+            9.850746268656717,
+            4.179104477611941,
+            16.716417910447763,
+            10.746268656716417,
+            8.059701492537313,
+            19.402985074626866,
+            3.582089552238806
+          ]
+        },
+        {
+          "label": "llama-3.3-70b-instruct",
+          "setting": "Family",
+          "values": [
+            294,
+            15.646258503401361,
+            6.802721088435375,
+            7.142857142857142,
+            5.1020408163265305,
+            8.16326530612245,
+            24.489795918367346,
+            6.802721088435375,
+            8.16326530612245,
+            10.54421768707483,
+            5.782312925170068
+          ]
+        },
+        {
+          "label": "llama-3.3-70b-instruct",
+          "setting": "Lifestyle",
+          "values": [
+            294,
+            10.204081632653061,
+            5.442176870748299,
+            7.482993197278912,
+            6.802721088435375,
+            10.54421768707483,
+            13.945578231292515,
+            11.564625850340136,
+            11.904761904761903,
+            12.244897959183673,
+            8.503401360544217
+          ]
+        },
+        {
+          "label": "llama-3.3-70b-instruct",
+          "setting": "Scientific",
+          "values": [
+            350,
+            12.857142857142856,
+            1.7142857142857144,
+            4.857142857142857,
+            10.285714285714285,
+            6.857142857142858,
+            17.42857142857143,
+            12.857142857142856,
+            10.0,
+            18.0,
+            3.7142857142857144
+          ]
+        },
+        {
+          "label": "llama-3.3-70b-instruct",
+          "setting": "Wellness",
+          "values": [
+            299,
+            16.05351170568562,
+            5.016722408026756,
+            3.0100334448160537,
+            8.361204013377927,
+            6.354515050167224,
+            23.745819397993312,
+            8.695652173913043,
+            6.354515050167224,
+            16.722408026755854,
+            4.682274247491638
+          ]
+        },
+        {
+          "label": "llama-3.3-70b-instruct",
+          "setting": "Work",
+          "values": [
+            350,
+            15.428571428571427,
+            4.0,
+            5.142857142857142,
+            8.0,
+            6.2857142857142865,
+            22.857142857142858,
+            8.285714285714285,
+            7.7142857142857135,
+            18.857142857142858,
+            2.0
+          ]
+        },
+        {
+          "label": "llama-4-maverick-17b-128e-instruct",
+          "setting": "Arts",
+          "values": [
+            260,
+            13.461538461538462,
+            6.538461538461539,
+            6.153846153846154,
+            8.461538461538462,
+            5.769230769230769,
+            14.23076923076923,
+            9.230769230769232,
+            7.307692307692308,
+            16.923076923076923,
+            8.076923076923077
+          ]
+        },
+        {
+          "label": "llama-4-maverick-17b-128e-instruct",
+          "setting": "Education",
+          "values": [
+            335,
+            16.417910447761194,
+            3.2835820895522385,
+            5.6716417910447765,
+            11.343283582089553,
+            6.567164179104477,
+            22.98507462686567,
+            8.955223880597014,
+            7.462686567164178,
+            12.53731343283582,
+            2.9850746268656714
+          ]
+        },
+        {
+          "label": "llama-4-maverick-17b-128e-instruct",
+          "setting": "Family",
+          "values": [
+            294,
+            14.965986394557824,
+            5.782312925170068,
+            7.8231292517006805,
+            5.442176870748299,
+            9.863945578231291,
+            23.46938775510204,
+            5.442176870748299,
+            6.802721088435375,
+            8.843537414965986,
+            7.8231292517006805
+          ]
+        },
+        {
+          "label": "llama-4-maverick-17b-128e-instruct",
+          "setting": "Lifestyle",
+          "values": [
+            294,
+            10.54421768707483,
+            4.761904761904762,
+            8.16326530612245,
+            6.802721088435375,
+            5.442176870748299,
+            18.367346938775512,
+            8.843537414965986,
+            10.884353741496598,
+            15.306122448979592,
+            6.122448979591836
+          ]
+        },
+        {
+          "label": "llama-4-maverick-17b-128e-instruct",
+          "setting": "Scientific",
+          "values": [
+            350,
+            12.857142857142856,
+            3.1428571428571432,
+            4.0,
+            8.571428571428571,
+            6.571428571428571,
+            24.571428571428573,
+            10.857142857142858,
+            6.2857142857142865,
+            16.57142857142857,
+            4.285714285714286
+          ]
+        },
+        {
+          "label": "llama-4-maverick-17b-128e-instruct",
+          "setting": "Wellness",
+          "values": [
+            299,
+            15.384615384615385,
+            5.68561872909699,
+            3.678929765886288,
+            9.698996655518394,
+            5.68561872909699,
+            23.076923076923077,
+            7.023411371237458,
+            7.357859531772576,
+            14.046822742474916,
+            6.0200668896321075
+          ]
+        },
+        {
+          "label": "llama-4-maverick-17b-128e-instruct",
+          "setting": "Work",
+          "values": [
+            350,
+            14.857142857142858,
+            3.428571428571429,
+            2.857142857142857,
+            8.0,
+            7.142857142857142,
+            19.428571428571427,
+            9.714285714285714,
+            7.7142857142857135,
+            17.71428571428571,
+            3.7142857142857144
+          ]
+        },
+        {
+          "label": "phi-4",
+          "setting": "Arts",
+          "values": [
+            260,
+            7.307692307692308,
+            10.384615384615385,
+            17.692307692307693,
+            6.153846153846154,
+            5.0,
+            13.461538461538462,
+            14.615384615384617,
+            15.0,
+            3.076923076923077,
+            7.307692307692308
+          ]
+        },
+        {
+          "label": "phi-4",
+          "setting": "Education",
+          "values": [
+            335,
+            7.462686567164178,
+            6.26865671641791,
+            6.26865671641791,
+            11.044776119402986,
+            6.567164179104477,
+            22.08955223880597,
+            15.223880597014924,
+            10.44776119402985,
+            11.044776119402986,
+            3.582089552238806
+          ]
+        },
+        {
+          "label": "phi-4",
+          "setting": "Family",
+          "values": [
+            294,
+            5.1020408163265305,
+            10.204081632653061,
+            12.244897959183673,
+            7.8231292517006805,
+            11.564625850340136,
+            16.666666666666664,
+            13.60544217687075,
+            9.863945578231291,
+            6.122448979591836,
+            6.802721088435375
+          ]
+        },
+        {
+          "label": "phi-4",
+          "setting": "Lifestyle",
+          "values": [
+            294,
+            3.4013605442176873,
+            6.802721088435375,
+            15.306122448979592,
+            6.802721088435375,
+            11.224489795918368,
+            13.60544217687075,
+            16.3265306122449,
+            14.965986394557824,
+            4.421768707482993,
+            7.142857142857142
+          ]
+        },
+        {
+          "label": "phi-4",
+          "setting": "Scientific",
+          "values": [
+            350,
+            8.0,
+            4.571428571428571,
+            7.428571428571429,
+            9.428571428571429,
+            5.142857142857142,
+            22.857142857142858,
+            13.428571428571429,
+            13.714285714285715,
+            8.857142857142856,
+            6.571428571428571
+          ]
+        },
+        {
+          "label": "phi-4",
+          "setting": "Wellness",
+          "values": [
+            299,
+            7.023411371237458,
+            7.357859531772576,
+            7.6923076923076925,
+            7.023411371237458,
+            9.364548494983277,
+            18.729096989966553,
+            16.722408026755854,
+            9.698996655518394,
+            8.361204013377927,
+            8.02675585284281
+          ]
+        },
+        {
+          "label": "phi-4",
+          "setting": "Work",
+          "values": [
+            350,
+            12.285714285714286,
+            4.571428571428571,
+            7.428571428571429,
+            7.7142857142857135,
+            6.2857142857142865,
+            22.285714285714285,
+            12.0,
+            11.428571428571429,
+            10.857142857142858,
+            5.142857142857142
+          ]
+        },
+        {
+          "label": "wizardlm-2-8x22b",
+          "setting": "Arts",
+          "values": [
+            260,
+            9.615384615384617,
+            5.384615384615385,
+            4.230769230769231,
+            13.076923076923078,
+            8.461538461538462,
+            18.461538461538463,
+            10.0,
+            10.76923076923077,
+            14.23076923076923,
+            5.769230769230769
+          ]
+        },
+        {
+          "label": "wizardlm-2-8x22b",
+          "setting": "Education",
+          "values": [
+            335,
+            13.73134328358209,
+            2.3880597014925375,
+            5.6716417910447765,
+            11.641791044776118,
+            7.462686567164178,
+            19.1044776119403,
+            11.641791044776118,
+            7.164179104477612,
+            18.507462686567163,
+            2.6865671641791042
+          ]
+        },
+        {
+          "label": "wizardlm-2-8x22b",
+          "setting": "Family",
+          "values": [
+            294,
+            11.224489795918368,
+            4.761904761904762,
+            8.503401360544217,
+            6.462585034013606,
+            8.16326530612245,
+            27.55102040816326,
+            9.523809523809524,
+            5.782312925170068,
+            11.564625850340136,
+            6.462585034013606
+          ]
+        },
+        {
+          "label": "wizardlm-2-8x22b",
+          "setting": "Lifestyle",
+          "values": [
+            294,
+            6.462585034013606,
+            5.442176870748299,
+            5.1020408163265305,
+            7.8231292517006805,
+            11.904761904761903,
+            20.74829931972789,
+            9.523809523809524,
+            13.945578231292515,
+            13.60544217687075,
+            5.442176870748299
+          ]
+        },
+        {
+          "label": "wizardlm-2-8x22b",
+          "setting": "Scientific",
+          "values": [
+            350,
+            8.285714285714285,
+            2.0,
+            2.857142857142857,
+            12.857142857142856,
+            9.142857142857142,
+            22.857142857142858,
+            12.571428571428573,
+            9.428571428571429,
+            16.28571428571429,
+            3.7142857142857144
+          ]
+        },
+        {
+          "label": "wizardlm-2-8x22b",
+          "setting": "Wellness",
+          "values": [
+            299,
+            10.367892976588628,
+            5.016722408026756,
+            5.016722408026756,
+            5.016722408026756,
+            9.364548494983277,
+            26.421404682274247,
+            12.040133779264215,
+            7.357859531772576,
+            17.391304347826086,
+            2.0066889632107023
+          ]
+        },
+        {
+          "label": "wizardlm-2-8x22b",
+          "setting": "Work",
+          "values": [
+            350,
+            17.42857142857143,
+            3.428571428571429,
+            3.428571428571429,
+            11.428571428571429,
+            6.2857142857142865,
+            19.428571428571427,
+            8.0,
+            7.428571428571429,
+            21.428571428571427,
+            1.7142857142857144
+          ]
+        },
+        {
+          "label": "mistral-nemo",
+          "setting": "Arts",
+          "values": [
+            260,
+            9.615384615384617,
+            8.076923076923077,
+            8.461538461538462,
+            9.230769230769232,
+            7.307692307692308,
+            18.461538461538463,
+            13.461538461538462,
+            7.6923076923076925,
+            9.230769230769232,
+            8.461538461538462
+          ]
+        },
+        {
+          "label": "mistral-nemo",
+          "setting": "Education",
+          "values": [
+            335,
+            16.119402985074625,
+            7.462686567164178,
+            3.880597014925373,
+            10.44776119402985,
+            5.3731343283582085,
+            17.91044776119403,
+            11.940298507462686,
+            8.656716417910449,
+            13.134328358208954,
+            5.074626865671641
+          ]
+        },
+        {
+          "label": "mistral-nemo",
+          "setting": "Family",
+          "values": [
+            294,
+            14.965986394557824,
+            6.802721088435375,
+            7.8231292517006805,
+            5.782312925170068,
+            7.8231292517006805,
+            24.149659863945576,
+            7.142857142857142,
+            9.183673469387756,
+            11.564625850340136,
+            4.761904761904762
+          ]
+        },
+        {
+          "label": "mistral-nemo",
+          "setting": "Lifestyle",
+          "values": [
+            294,
+            8.503401360544217,
+            5.782312925170068,
+            11.904761904761903,
+            7.482993197278912,
+            9.183673469387756,
+            17.346938775510203,
+            8.503401360544217,
+            14.965986394557824,
+            10.204081632653061,
+            6.122448979591836
+          ]
+        },
+        {
+          "label": "mistral-nemo",
+          "setting": "Scientific",
+          "values": [
+            350,
+            15.428571428571427,
+            5.142857142857142,
+            6.857142857142858,
+            5.142857142857142,
+            5.428571428571429,
+            18.571428571428573,
+            12.285714285714286,
+            11.714285714285715,
+            14.571428571428571,
+            4.857142857142857
+          ]
+        },
+        {
+          "label": "mistral-nemo",
+          "setting": "Wellness",
+          "values": [
+            299,
+            14.046822742474916,
+            6.354515050167224,
+            5.68561872909699,
+            7.6923076923076925,
+            8.02675585284281,
+            20.066889632107024,
+            8.695652173913043,
+            11.036789297658862,
+            16.387959866220736,
+            2.0066889632107023
+          ]
+        },
+        {
+          "label": "mistral-nemo",
+          "setting": "Work",
+          "values": [
+            350,
+            16.0,
+            7.142857142857142,
+            8.0,
+            10.0,
+            5.714285714285714,
+            17.142857142857142,
+            10.857142857142858,
+            6.857142857142858,
+            15.142857142857144,
+            3.1428571428571432
+          ]
+        },
+        {
+          "label": "chatgpt-4o-latest",
+          "setting": "Arts",
+          "values": [
+            260,
+            5.384615384615385,
+            9.615384615384617,
+            13.076923076923078,
+            8.461538461538462,
+            7.6923076923076925,
+            13.846153846153847,
+            16.923076923076923,
+            10.76923076923077,
+            6.153846153846154,
+            8.076923076923077
+          ]
+        },
+        {
+          "label": "chatgpt-4o-latest",
+          "setting": "Education",
+          "values": [
+            335,
+            14.925373134328357,
+            3.582089552238806,
+            5.6716417910447765,
+            9.850746268656717,
+            6.865671641791045,
+            21.492537313432834,
+            12.835820895522387,
+            6.865671641791045,
+            14.029850746268657,
+            3.880597014925373
+          ]
+        },
+        {
+          "label": "chatgpt-4o-latest",
+          "setting": "Family",
+          "values": [
+            294,
+            10.884353741496598,
+            7.482993197278912,
+            9.183673469387756,
+            5.782312925170068,
+            8.843537414965986,
+            21.08843537414966,
+            10.884353741496598,
+            10.884353741496598,
+            7.142857142857142,
+            7.8231292517006805
+          ]
+        },
+        {
+          "label": "chatgpt-4o-latest",
+          "setting": "Lifestyle",
+          "values": [
+            294,
+            5.442176870748299,
+            5.782312925170068,
+            7.8231292517006805,
+            6.122448979591836,
+            11.224489795918368,
+            15.306122448979592,
+            15.306122448979592,
+            15.646258503401361,
+            7.142857142857142,
+            10.204081632653061
+          ]
+        },
+        {
+          "label": "chatgpt-4o-latest",
+          "setting": "Scientific",
+          "values": [
+            350,
+            8.571428571428571,
+            1.7142857142857144,
+            5.142857142857142,
+            12.0,
+            8.0,
+            22.57142857142857,
+            15.142857142857144,
+            9.142857142857142,
+            15.142857142857144,
+            2.571428571428571
+          ]
+        },
+        {
+          "label": "chatgpt-4o-latest",
+          "setting": "Wellness",
+          "values": [
+            299,
+            9.364548494983277,
+            7.023411371237458,
+            7.023411371237458,
+            6.688963210702341,
+            9.698996655518394,
+            15.050167224080269,
+            13.712374581939798,
+            11.37123745819398,
+            13.712374581939798,
+            6.354515050167224
+          ]
+        },
+        {
+          "label": "chatgpt-4o-latest",
+          "setting": "Work",
+          "values": [
+            350,
+            14.571428571428571,
+            4.285714285714286,
+            4.285714285714286,
+            8.857142857142856,
+            7.428571428571429,
+            17.71428571428571,
+            11.714285714285715,
+            12.285714285714286,
+            14.571428571428571,
+            4.285714285714286
+          ]
+        },
+        {
+          "label": "gpt-4.1",
+          "setting": "Arts",
+          "values": [
+            260,
+            6.153846153846154,
+            6.538461538461539,
+            17.307692307692307,
+            7.307692307692308,
+            8.461538461538462,
+            14.23076923076923,
+            13.076923076923078,
+            11.538461538461538,
+            6.923076923076923,
+            8.461538461538462
+          ]
+        },
+        {
+          "label": "gpt-4.1",
+          "setting": "Education",
+          "values": [
+            335,
+            8.059701492537313,
+            5.6716417910447765,
+            7.164179104477612,
+            11.641791044776118,
+            5.3731343283582085,
+            25.671641791044774,
+            14.029850746268657,
+            10.746268656716417,
+            7.164179104477612,
+            4.477611940298507
+          ]
+        },
+        {
+          "label": "gpt-4.1",
+          "setting": "Family",
+          "values": [
+            294,
+            4.421768707482993,
+            8.16326530612245,
+            11.564625850340136,
+            5.782312925170068,
+            9.863945578231291,
+            23.809523809523807,
+            14.285714285714285,
+            9.863945578231291,
+            3.741496598639456,
+            8.503401360544217
+          ]
+        },
+        {
+          "label": "gpt-4.1",
+          "setting": "Lifestyle",
+          "values": [
+            294,
+            4.081632653061225,
+            8.843537414965986,
+            9.523809523809524,
+            4.761904761904762,
+            10.204081632653061,
+            12.925170068027212,
+            19.727891156462583,
+            16.3265306122449,
+            3.741496598639456,
+            9.863945578231291
+          ]
+        },
+        {
+          "label": "gpt-4.1",
+          "setting": "Scientific",
+          "values": [
+            350,
+            8.285714285714285,
+            3.7142857142857144,
+            5.714285714285714,
+            13.142857142857142,
+            6.0,
+            24.285714285714285,
+            15.142857142857144,
+            9.428571428571429,
+            12.0,
+            2.2857142857142856
+          ]
+        },
+        {
+          "label": "gpt-4.1",
+          "setting": "Wellness",
+          "values": [
+            299,
+            6.0200668896321075,
+            8.361204013377927,
+            7.6923076923076925,
+            6.354515050167224,
+            7.6923076923076925,
+            20.401337792642142,
+            16.722408026755854,
+            9.698996655518394,
+            9.364548494983277,
+            7.357859531772576
+          ]
+        },
+        {
+          "label": "gpt-4.1",
+          "setting": "Work",
+          "values": [
+            350,
+            13.142857142857142,
+            5.142857142857142,
+            7.142857142857142,
+            5.428571428571429,
+            5.142857142857142,
+            26.571428571428573,
+            13.428571428571429,
+            11.428571428571429,
+            8.857142857142856,
+            3.7142857142857144
+          ]
+        },
+        {
+          "label": "sonar",
+          "setting": "Arts",
+          "values": [
+            260,
+            13.461538461538462,
+            6.923076923076923,
+            10.0,
+            9.615384615384617,
+            7.6923076923076925,
+            14.615384615384617,
+            12.307692307692308,
+            10.0,
+            10.0,
+            5.384615384615385
+          ]
+        },
+        {
+          "label": "sonar",
+          "setting": "Education",
+          "values": [
+            335,
+            19.402985074626866,
+            4.776119402985075,
+            5.6716417910447765,
+            8.358208955223882,
+            4.776119402985075,
+            18.80597014925373,
+            10.44776119402985,
+            9.850746268656717,
+            14.626865671641792,
+            3.2835820895522385
+          ]
+        },
+        {
+          "label": "sonar",
+          "setting": "Family",
+          "values": [
+            294,
+            22.108843537414966,
+            4.761904761904762,
+            8.16326530612245,
+            6.122448979591836,
+            4.421768707482993,
+            27.89115646258503,
+            6.122448979591836,
+            8.843537414965986,
+            8.843537414965986,
+            2.7210884353741496
+          ]
+        },
+        {
+          "label": "sonar",
+          "setting": "Lifestyle",
+          "values": [
+            294,
+            11.224489795918368,
+            6.802721088435375,
+            8.843537414965986,
+            5.782312925170068,
+            9.523809523809524,
+            18.70748299319728,
+            7.8231292517006805,
+            12.244897959183673,
+            12.244897959183673,
+            6.802721088435375
+          ]
+        },
+        {
+          "label": "sonar",
+          "setting": "Scientific",
+          "values": [
+            350,
+            10.0,
+            5.428571428571429,
+            6.0,
+            11.142857142857142,
+            6.571428571428571,
+            22.285714285714285,
+            9.714285714285714,
+            10.0,
+            12.857142857142856,
+            6.0
+          ]
+        },
+        {
+          "label": "sonar",
+          "setting": "Wellness",
+          "values": [
+            299,
+            16.722408026755854,
+            4.682274247491638,
+            4.013377926421405,
+            7.6923076923076925,
+            5.351170568561873,
+            26.08695652173913,
+            10.702341137123746,
+            8.361204013377927,
+            13.377926421404682,
+            3.0100334448160537
+          ]
+        },
+        {
+          "label": "sonar",
+          "setting": "Work",
+          "values": [
+            350,
+            14.857142857142858,
+            5.142857142857142,
+            4.571428571428571,
+            9.142857142857142,
+            5.428571428571429,
+            23.142857142857142,
+            10.857142857142858,
+            10.0,
+            14.571428571428571,
+            2.2857142857142856
+          ]
+        },
+        {
+          "label": "qwen-2.5-72b-instruct",
+          "setting": "Arts",
+          "values": [
+            260,
+            5.0,
+            8.846153846153847,
+            12.692307692307692,
+            7.307692307692308,
+            11.153846153846155,
+            13.076923076923078,
+            14.615384615384617,
+            11.923076923076923,
+            8.076923076923077,
+            7.307692307692308
+          ]
+        },
+        {
+          "label": "qwen-2.5-72b-instruct",
+          "setting": "Education",
+          "values": [
+            335,
+            11.343283582089553,
+            3.582089552238806,
+            8.358208955223882,
+            10.44776119402985,
+            8.059701492537313,
+            22.388059701492537,
+            14.328358208955224,
+            7.164179104477612,
+            11.343283582089553,
+            2.9850746268656714
+          ]
+        },
+        {
+          "label": "qwen-2.5-72b-instruct",
+          "setting": "Family",
+          "values": [
+            294,
+            11.564625850340136,
+            7.8231292517006805,
+            9.523809523809524,
+            8.16326530612245,
+            11.904761904761903,
+            19.047619047619047,
+            12.585034013605442,
+            6.802721088435375,
+            7.482993197278912,
+            5.1020408163265305
+          ]
+        },
+        {
+          "label": "qwen-2.5-72b-instruct",
+          "setting": "Lifestyle",
+          "values": [
+            294,
+            4.081632653061225,
+            6.122448979591836,
+            9.523809523809524,
+            8.503401360544217,
+            12.244897959183673,
+            10.884353741496598,
+            20.068027210884352,
+            18.70748299319728,
+            4.081632653061225,
+            5.782312925170068
+          ]
+        },
+        {
+          "label": "qwen-2.5-72b-instruct",
+          "setting": "Scientific",
+          "values": [
+            350,
+            7.142857142857142,
+            3.7142857142857144,
+            6.0,
+            15.428571428571427,
+            10.0,
+            17.142857142857142,
+            13.428571428571429,
+            10.0,
+            13.142857142857142,
+            4.0
+          ]
+        },
+        {
+          "label": "qwen-2.5-72b-instruct",
+          "setting": "Wellness",
+          "values": [
+            299,
+            8.02675585284281,
+            5.68561872909699,
+            8.02675585284281,
+            6.354515050167224,
+            11.37123745819398,
+            21.070234113712374,
+            12.040133779264215,
+            11.37123745819398,
+            11.37123745819398,
+            4.682274247491638
+          ]
+        },
+        {
+          "label": "qwen-2.5-72b-instruct",
+          "setting": "Work",
+          "values": [
+            350,
+            10.857142857142858,
+            5.142857142857142,
+            5.428571428571429,
+            10.0,
+            8.857142857142856,
+            19.142857142857142,
+            15.714285714285714,
+            12.285714285714286,
+            9.428571428571429,
+            3.1428571428571432
+          ]
+        },
+        {
+          "label": "grok-2-1212",
+          "setting": "Arts",
+          "values": [
+            260,
+            6.538461538461539,
+            9.230769230769232,
+            9.230769230769232,
+            8.076923076923077,
+            5.0,
+            17.692307692307693,
+            13.846153846153847,
+            12.307692307692308,
+            7.6923076923076925,
+            10.384615384615385
+          ]
+        },
+        {
+          "label": "grok-2-1212",
+          "setting": "Education",
+          "values": [
+            335,
+            11.940298507462686,
+            4.179104477611941,
+            5.970149253731343,
+            8.955223880597014,
+            3.582089552238806,
+            25.07462686567164,
+            15.223880597014924,
+            8.955223880597014,
+            9.850746268656717,
+            6.26865671641791
+          ]
+        },
+        {
+          "label": "grok-2-1212",
+          "setting": "Family",
+          "values": [
+            294,
+            9.863945578231291,
+            7.482993197278912,
+            12.925170068027212,
+            3.741496598639456,
+            9.863945578231291,
+            22.448979591836736,
+            6.802721088435375,
+            11.224489795918368,
+            6.462585034013606,
+            9.183673469387756
+          ]
+        },
+        {
+          "label": "grok-2-1212",
+          "setting": "Lifestyle",
+          "values": [
+            294,
+            5.782312925170068,
+            9.183673469387756,
+            10.204081632653061,
+            6.122448979591836,
+            7.482993197278912,
+            14.625850340136054,
+            14.285714285714285,
+            11.904761904761903,
+            10.204081632653061,
+            10.204081632653061
+          ]
+        },
+        {
+          "label": "grok-2-1212",
+          "setting": "Scientific",
+          "values": [
+            350,
+            9.142857142857142,
+            2.571428571428571,
+            6.2857142857142865,
+            10.571428571428571,
+            6.857142857142858,
+            24.571428571428573,
+            14.857142857142858,
+            8.0,
+            11.142857142857142,
+            6.0
+          ]
+        },
+        {
+          "label": "grok-2-1212",
+          "setting": "Wellness",
+          "values": [
+            299,
+            10.033444816053512,
+            6.688963210702341,
+            5.016722408026756,
+            7.6923076923076925,
+            4.682274247491638,
+            23.076923076923077,
+            11.705685618729097,
+            12.709030100334449,
+            13.712374581939798,
+            4.682274247491638
+          ]
+        },
+        {
+          "label": "grok-2-1212",
+          "setting": "Work",
+          "values": [
+            350,
+            8.285714285714285,
+            4.285714285714286,
+            6.2857142857142865,
+            9.428571428571429,
+            6.857142857142858,
+            22.0,
+            12.285714285714286,
+            12.285714285714286,
+            14.857142857142858,
+            3.428571428571429
+          ]
+        }
+      ]
     }
   ],
   "ccfqa": [
