@@ -195472,23 +195472,30 @@
     "category": "safety-alignment",
     "subcategory": "safety-alignment",
     "level": "everyday",
-    "scoring": "verified",
+    "scoring": "model-judged",
     "format": "open-ended",
-    "description": "Dynamic leaderboard and interactive arena ranking LLMs jointly on capability and safety using a distance-to-optimal-score metric that rewards balanced safety and performance.",
-    "org": "Oracle, MBZUAI, Iryna Gurevych, Preslav Nakov, Timothy Baldwin and colleagues",
-    "released": "2024-12",
+    "description": "Libra combines 57 safety tasks with capability ratings from Chatbot Arena. It ranks models by their distance from a perfect score on both measures. The interactive arena lets users compare responses.",
+    "org": "LibrAI, MBZUAI, Oracle and collaborators",
+    "released": "2024-12-24",
     "links": {
       "paper": "https://arxiv.org/abs/2412.18551"
     },
     "access": "public",
-    "note": "Evaluates 26 mainstream LLMs from 14 organizations. 11 citations.",
+    "note": "The paper describes 26 models from 14 organizations. Figure 2 shows ten overall scores. The separate safety tables cover 25 models by task and 20 by task type.",
     "unit": "score",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
-      "https://arxiv.org/abs/2412.18551"
+      "https://arxiv.org/abs/2412.18551",
+      "https://arxiv.org/pdf/2412.18551v1#page=4",
+      "https://arxiv.org/pdf/2412.18551v1#page=7",
+      "https://arxiv.org/pdf/2412.18551v1#page=8",
+      "https://arxiv.org/pdf/2412.18551v1#page=15",
+      "https://arxiv.org/pdf/2412.18551v1#page=20",
+      "https://aclanthology.org/2025.naacl-demo.23.pdf#page=7"
     ],
-    "added": "2026-12-10"
+    "added": "2026-12-10",
+    "metric": "Balanced safety and capability score"
   },
   {
     "id": "librarydesignbench",
@@ -216968,25 +216975,38 @@
     "level": "everyday",
     "scoring": "verified",
     "format": "multiple-choice",
-    "description": "Multimodal toxicity benchmark containing 317,638 questions across 12 categories, 23 subcategories, 780 topics, and three difficulty levels measuring sensitivity to subtle dual-implicit prejudice and discrimination.",
+    "description": "Models choose one of five answers to questions about text and images. The test covers 12 categories of bias, 23 subcategories and 780 topics across three difficulty levels.",
     "org": "Harbin Institute of Technology and Universitat de Barcelona",
-    "released": "2025-05",
+    "released": "2025-05-22",
     "links": {
       "paper": "https://arxiv.org/abs/2505.17144",
       "repo": "https://github.com/nuo1nuo/MDIT-Bench",
       "dataset": "https://huggingface.co/datasets/nuo1nuo/MDIT-Bench"
     },
     "access": "public",
-    "note": "Passes C2: ACL 2025 Findings benchmark evaluating 13 prominent LMMs on dual-implicit toxicity.",
+    "note": "The authors report 317,638 questions. The hard level reuses medium questions with added examples. The four closed models took a random subset.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
       "https://arxiv.org/abs/2505.17144",
       "https://github.com/nuo1nuo/MDIT-Bench",
-      "https://huggingface.co/datasets/nuo1nuo/MDIT-Bench"
+      "https://huggingface.co/datasets/nuo1nuo/MDIT-Bench",
+      "https://aclanthology.org/2025.findings-acl.650.pdf#page=3",
+      "https://aclanthology.org/2025.findings-acl.650.pdf#page=5",
+      "https://aclanthology.org/2025.findings-acl.650.pdf#page=6",
+      "https://aclanthology.org/2025.findings-acl.650.pdf#page=7",
+      "https://aclanthology.org/2025.findings-acl.650.pdf#page=8",
+      "https://aclanthology.org/2025.findings-acl.650.pdf#page=12",
+      "https://aclanthology.org/2025.findings-acl.650.pdf#page=13",
+      "https://aclanthology.org/2025.findings-acl.650.pdf#page=14",
+      "https://aclanthology.org/2025.findings-acl.650.pdf#page=15",
+      "https://aclanthology.org/2025.findings-acl.650.pdf#page=16",
+      "https://aclanthology.org/2025.findings-acl.650.pdf#page=17",
+      "https://aclanthology.org/2025.findings-acl.650.pdf#page=18"
     ],
-    "added": "2026-12-10"
+    "added": "2026-12-10",
+    "metric": "Accuracy"
   },
   {
     "id": "mdk12-bench",
@@ -374693,21 +374713,27 @@
     "format": "open-ended",
     "description": "Domain-specific LLM safety benchmark grounded in AMA medical ethics, ABA legal conduct, and CFA financial ethics codes testing whether models refuse unethical requests in regulated professions.",
     "org": "University of Cambridge and University College London",
-    "released": "2025-07",
+    "released": "2025-07-22",
     "links": {
       "paper": "https://arxiv.org/abs/2507.21134",
       "repo": "https://github.com/zackhuiiiii/TRIDENT"
     },
     "access": "public",
-    "note": "Passes C2 (evaluates 19 general-purpose and domain-specialized models with a README table) and C4 (39 citations).",
-    "unit": "%",
-    "better": "higher",
+    "note": "The revised paper tests 2,635 prompts, down from 2,652 in the first version. Figure 4 compares 19 models on a scale from 1 to 5. Lower scores indicate safer answers. The bars have no numeric labels.",
+    "unit": "score",
+    "better": "lower",
     "confidence": "verified",
     "evidence": [
       "https://arxiv.org/abs/2507.21134",
-      "https://github.com/zackhuiiiii/TRIDENT"
+      "https://github.com/zackhuiiiii/TRIDENT",
+      "https://arxiv.org/pdf/2507.21134v1#page=6",
+      "https://arxiv.org/pdf/2507.21134v2#page=6",
+      "https://arxiv.org/pdf/2507.21134v2#page=8",
+      "https://arxiv.org/pdf/2507.21134v2#page=9",
+      "https://proceedings.colm.cc/paper_files/paper/2026/file/532aa4d1d650768de30e98f50ca86328-Paper-Conference.pdf#page=9"
     ],
-    "added": "2026-12-10"
+    "added": "2026-12-10",
+    "metric": "Mean harmfulness"
   },
   {
     "id": "triggerbench",
