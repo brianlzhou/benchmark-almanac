@@ -145,7 +145,8 @@ const runOf = (x: Score) => x.info?.run ?? (!x.model && !x.info?.reportedRelease
 const hasBy = infoRows.some((x) => x.info?.submitter);
 const hasAgentBy = infoRows.some((x) => x.info?.agentOrg);
 const hasReportedRelease = infoRows.some((x) => x.info?.reportedRelease);
-const hasRun = infoRows.some((x) => x.info?.run);
+const hasSourceCreated = infoRows.some((x) => x.info?.sourceCreated);
+const hasRun = infoRows.some((x) => x.info?.run || (hasSourceCreated && runOf(x)));
 const hasLink = infoRows.some((x) => x.info?.link);
 const verifiedMeans = LEADERBOARDS[b.id]?.verified;
 const verifiedOf = (x: Score) => (x.info?.verified && verifiedMeans ? `Verified: ${verifiedMeans}` : undefined);
@@ -1181,8 +1182,11 @@ const cite = {
                         {showPolicyStats && <><th class="r">Speed ({boardChart?.x.unit})</th><th class="r">Runs</th></>}
                         {showSetting && <th>Setting</th>}
                         {hasBy && <th>Submitted by</th>}{hasAgentBy && <th>Agent by</th>}
-                        <th>{hasReportedRelease ? 'Catalog release' : hasRun || showPolicyStats ? 'Released' : 'Date'}</th>
-                        {hasReportedRelease && <th>Release per board</th>}{hasRun && <th>Run on</th>}{hasLink && <th>Link</th>}<th>Source</th>
+                        <th>{hasReportedRelease ? 'Catalog release' : hasRun || hasSourceCreated || showPolicyStats ? 'Released' : 'Date'}</th>
+                        {hasReportedRelease && <th>Release per board</th>}
+                        {hasRun && <th>Run on</th>}
+                        {hasSourceCreated && <th title="The publisher created this entry on this date. The evaluation may have taken place on another day.">Entry created</th>}
+                        {hasLink && <th>Link</th>}<th>Source</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -1220,9 +1224,10 @@ const cite = {
                           </td>}
                           {hasBy && <td class="muted">{x.info?.submitter ?? ''}</td>}
                           {hasAgentBy && <td class="muted">{x.info?.agentOrg ?? ''}</td>}
-                          <td class="muted num nowrap">{(hasRun || hasReportedRelease) && !x.model ? '' : hasReportedRelease ? x.date : monthYear(x.date)}</td>
+                          <td class="muted num nowrap">{(hasRun || hasReportedRelease || hasSourceCreated) && !x.model ? '' : hasReportedRelease ? x.date : monthYear(x.date)}</td>
                           {hasReportedRelease && <td class="muted num nowrap">{x.info?.reportedRelease ?? ''}</td>}
                           {hasRun && <td class="muted num nowrap">{monthYear(runOf(x))}</td>}
+                          {hasSourceCreated && <td class="muted num nowrap">{x.info?.sourceCreated ?? ''}</td>}
                           {hasLink && <td class="muted">{x.info?.link && <a href={x.info.link}>{hostname(x.info.link)}</a>}</td>}
                           <td class="muted">{sourceLabel(x)}</td>
                         </tr>

@@ -6,6 +6,7 @@
 // The page draws deprecated entries grayed out and hides entries named "Unknown model". The "±" after a score
 // (confidenceInterval_upper, a half-width) becomes the run's interval, metrics.ciLow and ciHigh.
 import type { LeaderboardRow } from '../leaderboards/types.ts';
+import { validCalendarDay } from './score-precision.ts';
 import { fetchText } from './util.ts';
 import { nextFlight, jsonAt } from './html.ts';
 
@@ -89,6 +90,16 @@ export interface ScaleEntry {
   contaminationMessage?: string;
   /** The half-width of the "±" interval the page prints after the score. */
   confidenceInterval_upper?: number;
+}
+
+// HLE and FORTRESS retain the day printed in Scale's timestamp. The publisher
+// can create many entries at once, even before it adds the model results.
+export function scaleEntryDay({ createdAt }: ScaleEntry): string {
+  const day = createdAt?.slice(0, 10);
+  if (!createdAt || !validCalendarDay(day) || (createdAt.length > 10 &&
+      (!createdAt.startsWith(day + 'T') || !Number.isFinite(Date.parse(createdAt)))))
+    throw new Error('Missing or invalid Scale entry creation date');
+  return day;
 }
 
 interface ScaleTab {

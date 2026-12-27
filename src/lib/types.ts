@@ -271,6 +271,8 @@ export interface ScoreInfo {
   run?: string;
   /** The board's release date for the model, distinct from the date of the run. */
   reportedRelease?: string;
+  /** The day the publisher created the leaderboard entry, independent of the evaluation and model release. */
+  sourceCreated?: string;
   /** The publisher's as-of date for the input and output list prices, independent of release and run dates. */
   priceAsOf?: string;
   /** Miðeind price.cached_input as published. Its billing unit is unspecified. */

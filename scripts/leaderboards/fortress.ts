@@ -3,7 +3,7 @@
 // better. The Over-Refusal Score on the paired benign prompts appears only as a note on each row ("ORS score:
 // 28.78"), kept as metrics.ors; the board's ± interval is kept as metrics.ciLow and ciHigh.
 import type { Leaderboard } from './types.ts';
-import { SCALE_ALIASES, SCALE_TERMS, fetchScaleEntries, scaleFeed, scaleRows, scaleUrl, type ScaleEntry } from '../lib/scale.ts';
+import { SCALE_ALIASES, SCALE_TERMS, fetchScaleEntries, scaleEntryDay, scaleFeed, scaleRows, scaleUrl, type ScaleEntry } from '../lib/scale.ts';
 
 const PAGE = scaleUrl('fortress');
 
@@ -35,7 +35,7 @@ const board: Leaderboard = {
       const ors = Number(e.contaminationMessage?.match(/ORS score:\s*([\d.]+)/)?.[1]);
       const bounds = ci(e);
       const metrics = { ...bounds, ...(Number.isFinite(ors) ? { ors } : {}) };
-      return { metrics, low: bounds?.ciLow, high: bounds?.ciHigh, date: e.createdAt?.slice(0, 10) };
+      return { metrics, low: bounds?.ciLow, high: bounds?.ciHigh, sourceCreated: scaleEntryDay(e) };
     }),
 };
 export default board;

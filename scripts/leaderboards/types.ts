@@ -27,6 +27,8 @@ export interface LeaderboardRow {
   date?: string;
   /** The model release day as printed by this board. It may differ from our catalog or the day of the run. */
   reportedRelease?: string;
+  /** The day the publisher created the leaderboard entry, independent of the evaluation and model release. */
+  sourceCreated?: string;
   /** The publisher's as-of date for the input and output list prices, independent of release and run dates. */
   priceAsOf?: string;
   /** Miðeind price.cached_input as published. Its billing unit is unspecified. */
