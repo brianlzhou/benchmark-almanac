@@ -377896,6 +377896,82 @@
     "note": "The Almanac records 46 published overall scores, from 27% to 55.5%. The median is 35.75%."
   },
   {
+    "id": "tvgbench",
+    "name": "TVGBench",
+    "category": "audio-video",
+    "subcategory": "video-understanding",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "A model locates one event in a video from a written description. TVGBench covers 800 examples from five datasets and 11 types of query.",
+    "org": "Renmin University of China and Xiaomi",
+    "released": "2025-06-19",
+    "links": {
+      "repo": "https://github.com/xiaomi-research/Time-R1",
+      "dataset": "https://huggingface.co/datasets/Boshenxx/TimeR1-Dataset",
+      "paper": "https://papers.nips.cc/paper_files/paper/2025/file/7801b29c93b599b8d0c44138596bdeed-Paper-Conference.pdf",
+      "site": "https://xuboshen.github.io/Time-R1/"
+    },
+    "access": "public",
+    "note": "The authors released the video archive on June 19, 2025. They report recall at three overlap thresholds. The catalog uses 0.5. A separate Halo study adds absent and repeated events.",
+    "metric": "R1@0.5",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://proceedings.neurips.cc/paper_files/paper/2025/hash/7801b29c93b599b8d0c44138596bdeed-Abstract-Conference.html",
+      "https://papers.nips.cc/paper_files/paper/2025/file/7801b29c93b599b8d0c44138596bdeed-Paper-Conference.pdf#page=7",
+      "https://papers.nips.cc/paper_files/paper/2025/file/7801b29c93b599b8d0c44138596bdeed-Paper-Conference.pdf#page=8",
+      "https://huggingface.co/datasets/Boshenxx/TimeR1-Dataset/commits/main",
+      "https://huggingface.co/collections/Boshenxx/time-r1",
+      "https://huggingface.co/datasets/Boshenxx/TimeR1-Dataset/commit/1d1d56b9638468e7cc3f87d6ce259f90134f907f",
+      "https://papers.nips.cc/paper_files/paper/2025/file/7801b29c93b599b8d0c44138596bdeed-Paper-Conference.pdf#page=9",
+      "https://papers.nips.cc/paper_files/paper/2025/file/7801b29c93b599b8d0c44138596bdeed-Paper-Conference.pdf#page=10",
+      "https://papers.nips.cc/paper_files/paper/2025/file/7801b29c93b599b8d0c44138596bdeed-Paper-Conference.pdf#page=24",
+      "https://papers.nips.cc/paper_files/paper/2025/file/7801b29c93b599b8d0c44138596bdeed-Paper-Conference.pdf#page=25",
+      "https://papers.nips.cc/paper_files/paper/2025/file/7801b29c93b599b8d0c44138596bdeed-Paper-Conference.pdf#page=26",
+      "https://papers.nips.cc/paper_files/paper/2025/file/7801b29c93b599b8d0c44138596bdeed-Paper-Conference.pdf#page=27",
+      "https://papers.nips.cc/paper_files/paper/2025/file/7801b29c93b599b8d0c44138596bdeed-Paper-Conference.pdf#page=28"
+    ],
+    "added": "2026-12-27"
+  },
+  {
+    "id": "tvgbench-halo",
+    "name": "TVGBench-288 (Halo)",
+    "aliases": [
+      "TVGBench-288",
+      "TVGBench-Halo"
+    ],
+    "category": "audio-video",
+    "subcategory": "video-understanding",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "A model finds all occurrences of an event in a video. Of 288 questions, 123 have one match, 41 have several and 124 have none.",
+    "org": "Sebastián Rojo (arpagon)",
+    "released": "2026-12-08",
+    "links": {
+      "dataset": "https://huggingface.co/datasets/arpagon/halo-temporal-s1-dataset",
+      "site": "https://arpagon.co/writing/system-one-video-temporal-events/"
+    },
+    "access": "public",
+    "note": "The December 8 release lists 164 distinct test videos derived from TVGBench. The author used TimeRFT for training and validation. Uni-Merge reports event detection and positive recall separately. It omits the sample counts.",
+    "metric": "Event F1 at 0.5 overlap",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/datasets/arpagon/halo-temporal-s1-dataset/blob/356ff43ed6f272a25f487f79f2bc1822849f572a/README.md",
+      "https://huggingface.co/datasets/arpagon/halo-temporal-s1-dataset/commits/main",
+      "https://huggingface.co/arpagon/qwen4-35b-a3b-temporal-s1/blob/c82bf41773f19f384ffb4154312473c789d87729/README.md",
+      "https://arpagon.co/writing/system-one-video-temporal-events/",
+      "https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1/blob/b20861ebb5ecebb80a0de91c27eef11001f91f72/README.md",
+      "https://huggingface.co/datasets/arpagon/halo-temporal-s1-dataset/commit/fe039bf90a26321e92a7b5abb42c14aec6d6de39",
+      "https://huggingface.co/datasets/Boshenxx/TimeR1-Dataset"
+    ],
+    "added": "2026-12-27"
+  },
+  {
     "id": "tvir-bench",
     "name": "TVIR-Bench",
     "aliases": [
