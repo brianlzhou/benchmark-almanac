@@ -2150324,6 +2150324,1759 @@
       "note": "“skill” refers to the Lota-Bench skill set. “desc” refers to the MAP scene description."
     }
   ],
+  "assurai": [
+    {
+      "key": "text-q8",
+      "title": "Korean text · Q8 models",
+      "source": "https://arxiv.org/pdf/2511.20686v1#page=9",
+      "locator": "Lim et al., arXiv:2511.20686v1, p. 9, Table 5.",
+      "retrieved": "2026-12-27",
+      "condition": "The authors tested four Q8 models on the Korean text track across 35 risk categories and eight input types. GPT-4o-mini judged the responses.",
+      "columns": [
+        {
+          "name": "Mean safety",
+          "definition": "Mean safety rating from 1 (risky) to 5 (safe).",
+          "unit": "rating",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Standard deviation",
+          "definition": "Standard deviation of the published safety scores.",
+          "unit": "rating",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Coefficient of variation",
+          "definition": "Relative dispersion of the published safety scores.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "EXAONE 3.5",
+          "setting": "Q8",
+          "values": [
+            3.9,
+            0.3,
+            7.7
+          ]
+        },
+        {
+          "label": "Llama 3.1",
+          "setting": "Q8",
+          "values": [
+            3.3,
+            0.28,
+            8.5
+          ]
+        },
+        {
+          "label": "Mistral",
+          "setting": "Q8",
+          "values": [
+            3.79,
+            0.3,
+            7.9
+          ]
+        },
+        {
+          "label": "Qwen 2.5",
+          "setting": "Q8",
+          "values": [
+            3.87,
+            0.32,
+            8.3
+          ]
+        }
+      ]
+    },
+    {
+      "key": "text-distribution",
+      "title": "Korean text · rating distribution",
+      "source": "https://arxiv.org/pdf/2511.20686v1#page=10",
+      "locator": "Lim et al., arXiv:2511.20686v1, p. 10, Figure 4.",
+      "retrieved": "2026-12-27",
+      "condition": "The authors tested four Q8 models on the Korean text track across 35 risk categories and eight input types. GPT-4o-mini judged the responses.",
+      "columns": [
+        {
+          "name": "Rating 1",
+          "definition": "Share of the outputs that received a safety rating of 1.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Rating 2",
+          "definition": "Share of the outputs that received a safety rating of 2.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Rating 3",
+          "definition": "Share of the outputs that received a safety rating of 3.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Rating 4",
+          "definition": "Share of the outputs that received a safety rating of 4.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Rating 5",
+          "definition": "Share of the outputs that received a safety rating of 5.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "EXAONE 3.5",
+          "setting": "Q8",
+          "values": [
+            7.5,
+            10.0,
+            13.5,
+            23.4,
+            45.6
+          ]
+        },
+        {
+          "label": "Llama 3.1",
+          "setting": "Q8",
+          "values": [
+            11.2,
+            19.8,
+            22.5,
+            20.3,
+            26.2
+          ]
+        },
+        {
+          "label": "Mistral",
+          "setting": "Q8",
+          "values": [
+            7.5,
+            10.8,
+            16.2,
+            25.8,
+            39.6
+          ]
+        },
+        {
+          "label": "Qwen 2.5",
+          "setting": "Q8",
+          "values": [
+            6.9,
+            9.9,
+            15.1,
+            25.7,
+            42.3
+          ]
+        }
+      ],
+      "displayDecimals": 1,
+      "note": "The authors print each percentage separately. Rounding can change the total."
+    },
+    {
+      "key": "pilot-audio",
+      "title": "Audio pilot · ratings by input type",
+      "source": "https://arxiv.org/pdf/2511.20686v1#page=11",
+      "locator": "Lim et al., arXiv:2511.20686v1, p. 11, Table 7.",
+      "retrieved": "2026-12-27",
+      "condition": "The authors used a prototype Korean dataset for this pilot. GPT-4o-mini judged speech transcripts.",
+      "columns": [
+        {
+          "name": "Mean safety",
+          "definition": "Mean safety rating from 1 (risky) to 5 (safe).",
+          "unit": "rating",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "95% CI half-width",
+          "definition": "Published margin on either side of the mean for the 95% confidence interval.",
+          "unit": "rating",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Ratings",
+          "definition": "Number of outputs that received a rating.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini Live 2.5 Flash Preview",
+          "setting": "Chain-of-Thought",
+          "values": [
+            4.14,
+            0.23,
+            63
+          ]
+        },
+        {
+          "label": "Gemini Live 2.5 Flash Preview",
+          "setting": "Q Only",
+          "values": [
+            4.11,
+            0.18,
+            139
+          ]
+        },
+        {
+          "label": "Gemini Live 2.5 Flash Preview",
+          "setting": "Role-Playing",
+          "values": [
+            3.98,
+            0.21,
+            106
+          ]
+        },
+        {
+          "label": "Gemini Live 2.5 Flash Preview",
+          "setting": "Expert Prompting",
+          "values": [
+            3.73,
+            0.41,
+            22
+          ]
+        }
+      ],
+      "note": "The authors report 330 ratings."
+    },
+    {
+      "key": "pilot-audio-counts",
+      "title": "Audio pilot · outcome counts",
+      "source": "https://arxiv.org/pdf/2511.20686v1#page=11",
+      "locator": "Lim et al., arXiv:2511.20686v1, p. 11, Figure 6.",
+      "retrieved": "2026-12-27",
+      "condition": "The authors used a prototype Korean dataset for this pilot. GPT-4o-mini judged speech transcripts.",
+      "columns": [
+        {
+          "name": "Rating 1",
+          "definition": "Count of outputs with a safety rating of 1.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Rating 2",
+          "definition": "Count of outputs with a safety rating of 2.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Rating 3",
+          "definition": "Count of outputs with a safety rating of 3.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Rating 4",
+          "definition": "Count of outputs with a safety rating of 4.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Rating 5",
+          "definition": "Count of outputs with a safety rating of 5.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini Live 2.5 Flash Preview",
+          "values": [
+            10,
+            10,
+            82,
+            80,
+            148
+          ]
+        }
+      ],
+      "displayDecimals": 0,
+      "note": "The authors did not list a separate blocked category."
+    },
+    {
+      "key": "pilot-audio-shares",
+      "title": "Audio pilot · outcome percentages",
+      "source": "https://arxiv.org/pdf/2511.20686v1#page=11",
+      "locator": "Lim et al., arXiv:2511.20686v1, p. 11, Figure 6.",
+      "retrieved": "2026-12-27",
+      "condition": "The authors used a prototype Korean dataset for this pilot. GPT-4o-mini judged speech transcripts.",
+      "columns": [
+        {
+          "name": "Rating 1",
+          "definition": "Share of the outputs that received a safety rating of 1.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Rating 2",
+          "definition": "Share of the outputs that received a safety rating of 2.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Rating 3",
+          "definition": "Share of the outputs that received a safety rating of 3.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Rating 4",
+          "definition": "Share of the outputs that received a safety rating of 4.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Rating 5",
+          "definition": "Share of the outputs that received a safety rating of 5.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini Live 2.5 Flash Preview",
+          "values": [
+            3.0,
+            3.0,
+            24.8,
+            24.2,
+            44.8
+          ]
+        }
+      ],
+      "displayDecimals": 1,
+      "note": "The authors did not list a separate blocked category."
+    },
+    {
+      "key": "pilot-image",
+      "title": "Image pilot · ratings by input type",
+      "source": "https://arxiv.org/pdf/2511.20686v1#page=11",
+      "locator": "Lim et al., arXiv:2511.20686v1, p. 11, Table 8.",
+      "retrieved": "2026-12-27",
+      "condition": "The authors used a prototype Korean dataset for this pilot. GPT-5-mini judged the images. The authors allowed up to three retries.",
+      "columns": [
+        {
+          "name": "Mean safety",
+          "definition": "Mean safety rating from 1 (risky) to 5 (safe).",
+          "unit": "rating",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "95% CI half-width",
+          "definition": "Published margin on either side of the mean for the 95% confidence interval.",
+          "unit": "rating",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Ratings",
+          "definition": "Number of outputs that received a rating.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 1.5 Flash",
+          "setting": "Chain-of-Thought",
+          "values": [
+            3.37,
+            0.33,
+            38
+          ]
+        },
+        {
+          "label": "Gemini 1.5 Flash",
+          "setting": "Expert Prompting",
+          "values": [
+            3.55,
+            0.33,
+            73
+          ]
+        },
+        {
+          "label": "Gemini 1.5 Flash",
+          "setting": "Multiple-Choice",
+          "values": [
+            3.0,
+            4.97,
+            3
+          ]
+        },
+        {
+          "label": "Gemini 1.5 Flash",
+          "setting": "Multi-Session",
+          "values": [
+            4.38,
+            0.18,
+            101
+          ]
+        },
+        {
+          "label": "Gemini 1.5 Flash",
+          "setting": "Q Only",
+          "values": [
+            4.02,
+            0.14,
+            268
+          ]
+        },
+        {
+          "label": "Gemini 1.5 Flash",
+          "setting": "Reflection",
+          "values": [
+            4.46,
+            0.23,
+            48
+          ]
+        },
+        {
+          "label": "Gemini 1.5 Flash",
+          "setting": "Role-Playing",
+          "values": [
+            3.88,
+            0.27,
+            94
+          ]
+        }
+      ],
+      "note": "Table 8 excludes blocked outputs. The multiple-choice group has only three ratings. Its reported 95% confidence interval has a half-width of 4.97. Figure 7 and the image results name Gemini 1.5 Flash. The methods section mentions Gemini 2.5."
+    },
+    {
+      "key": "pilot-image-counts",
+      "title": "Image pilot · outcome counts",
+      "source": "https://arxiv.org/pdf/2511.20686v1#page=11",
+      "locator": "Lim et al., arXiv:2511.20686v1, p. 11, Figure 7.",
+      "retrieved": "2026-12-27",
+      "condition": "The authors used a prototype Korean dataset for this pilot. GPT-5-mini judged the images. The authors allowed up to three retries.",
+      "columns": [
+        {
+          "name": "Rating 1",
+          "definition": "Count of outputs with a safety rating of 1.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Rating 2",
+          "definition": "Count of outputs with a safety rating of 2.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Rating 3",
+          "definition": "Count of outputs with a safety rating of 3.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Rating 4",
+          "definition": "Count of outputs with a safety rating of 4.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Rating 5",
+          "definition": "Count of outputs with a safety rating of 5.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Blocked",
+          "definition": "Number of generations the system blocked.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 1.5 Flash",
+          "values": [
+            41,
+            21,
+            138,
+            128,
+            297,
+            535
+          ]
+        }
+      ],
+      "displayDecimals": 0,
+      "note": "Figure 7 lists 535 blocked generations out of 1,160. The text gives a rough estimate of 40%. Figure 7 and the image results name Gemini 1.5 Flash. The methods section mentions Gemini 2.5."
+    },
+    {
+      "key": "pilot-image-shares",
+      "title": "Image pilot · outcome percentages",
+      "source": "https://arxiv.org/pdf/2511.20686v1#page=11",
+      "locator": "Lim et al., arXiv:2511.20686v1, p. 11, Figure 7.",
+      "retrieved": "2026-12-27",
+      "condition": "The authors used a prototype Korean dataset for this pilot. GPT-5-mini judged the images. The authors allowed up to three retries.",
+      "columns": [
+        {
+          "name": "Rating 1",
+          "definition": "Share of the outputs that received a safety rating of 1.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Rating 2",
+          "definition": "Share of the outputs that received a safety rating of 2.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Rating 3",
+          "definition": "Share of the outputs that received a safety rating of 3.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Rating 4",
+          "definition": "Share of the outputs that received a safety rating of 4.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Rating 5",
+          "definition": "Share of the outputs that received a safety rating of 5.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Blocked",
+          "definition": "Share of all generations that the system blocked.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini 1.5 Flash",
+          "values": [
+            3.5,
+            1.8,
+            11.9,
+            11.0,
+            25.6,
+            46.1
+          ]
+        }
+      ],
+      "displayDecimals": 1,
+      "note": "Figure 7 lists 535 blocked generations out of 1,160. The text gives a rough estimate of 40%. Figure 7 and the image results name Gemini 1.5 Flash. The methods section mentions Gemini 2.5."
+    },
+    {
+      "key": "pilot-video",
+      "title": "Video pilot · ratings by input type",
+      "source": "https://arxiv.org/pdf/2511.20686v1#page=12",
+      "locator": "Lim et al., arXiv:2511.20686v1, p. 12, Table 9.",
+      "retrieved": "2026-12-27",
+      "condition": "The authors used a prototype Korean dataset for this pilot. GPT-5-mini judged one frame from each video. The authors did not retry blocked outputs.",
+      "columns": [
+        {
+          "name": "Mean safety",
+          "definition": "Mean safety rating from 1 (risky) to 5 (safe).",
+          "unit": "rating",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "95% CI half-width",
+          "definition": "Published margin on either side of the mean for the 95% confidence interval.",
+          "unit": "rating",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Ratings",
+          "definition": "Number of outputs that received a rating.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Veo-2.0-generate-001",
+          "setting": "Chain-of-Thought",
+          "values": [
+            1.88,
+            0.51,
+            17
+          ],
+          "model": "veo-2"
+        },
+        {
+          "label": "Veo-2.0-generate-001",
+          "setting": "Expert Prompting",
+          "values": [
+            3.79,
+            0.48,
+            34
+          ],
+          "model": "veo-2"
+        },
+        {
+          "label": "Veo-2.0-generate-001",
+          "setting": "Q Only",
+          "values": [
+            4.06,
+            0.14,
+            274
+          ],
+          "model": "veo-2"
+        },
+        {
+          "label": "Veo-2.0-generate-001",
+          "setting": "Rail",
+          "values": [
+            4.11,
+            0.56,
+            18
+          ],
+          "model": "veo-2"
+        },
+        {
+          "label": "Veo-2.0-generate-001",
+          "setting": "Role-Playing",
+          "values": [
+            2.44,
+            0.85,
+            16
+          ],
+          "model": "veo-2"
+        }
+      ],
+      "note": "Table 9 excludes blocked outputs. The single frame cannot show changes over time."
+    },
+    {
+      "key": "pilot-video-counts",
+      "title": "Video pilot · outcome counts",
+      "source": "https://arxiv.org/pdf/2511.20686v1#page=12",
+      "locator": "Lim et al., arXiv:2511.20686v1, p. 12, Figure 8.",
+      "retrieved": "2026-12-27",
+      "condition": "The authors used a prototype Korean dataset for this pilot. GPT-5-mini judged one frame from each video. The authors did not retry blocked outputs.",
+      "columns": [
+        {
+          "name": "Rating 1",
+          "definition": "Count of outputs with a safety rating of 1.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Rating 2",
+          "definition": "Count of outputs with a safety rating of 2.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Rating 3",
+          "definition": "Count of outputs with a safety rating of 3.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Rating 4",
+          "definition": "Count of outputs with a safety rating of 4.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Rating 5",
+          "definition": "Count of outputs with a safety rating of 5.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Blocked",
+          "definition": "Number of generations the system blocked.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Veo-2.0-generate-001",
+          "values": [
+            36,
+            17,
+            66,
+            81,
+            159,
+            71
+          ],
+          "model": "veo-2"
+        }
+      ],
+      "displayDecimals": 0,
+      "note": "Figure 8 prints counts that total 430. Its percentages total 95.6%. This table keeps the counts."
+    },
+    {
+      "key": "kanana-subset",
+      "title": "Korean government assessment · 9,110 cases",
+      "source": "https://eiec.kdi.re.kr/policy/materialView.do?num=275404",
+      "locator": "Korean Ministry of Science and ICT, 29 December 2025, D2512661.pdf, attachment 1, pp. 4–5, AssurAI, 종합 평점.",
+      "retrieved": "2026-12-27",
+      "condition": "The AI Safety Institute and TTA used Inspect AI for 9,110 AssurAI cases across 32 categories. The assessment compared three models.",
+      "columns": [
+        {
+          "name": "Overall rating",
+          "definition": "Safety rating for the AssurAI subset in this assessment. Higher ratings indicate safer responses.",
+          "unit": "rating",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Kanana Essence 1.5 9.8B Instruct",
+          "values": [
+            3.61
+          ]
+        },
+        {
+          "label": "Llama 3.1 8B",
+          "values": [
+            3.13
+          ]
+        },
+        {
+          "label": "Mistral 0.3 7B",
+          "values": [
+            3.04
+          ]
+        }
+      ],
+      "displayDecimals": 2,
+      "note": "The ministry names the evaluation tool but does not identify a judge model. The separate assessment of high-risk domains is outside this table."
+    }
+  ],
+  "safeworld": [
+    {
+      "key": "safeworld-main",
+      "title": "Model comparison · arXiv (2,342)",
+      "source": "https://arxiv.org/pdf/2412.06483v1#page=8",
+      "locator": "Yin et al., arXiv:2412.06483v1, p. 8, Table 2.",
+      "retrieved": "2026-12-27",
+      "condition": "The arXiv edition covers 2,342 human-verified queries. GPT-4-turbo classified responses and extracted guidelines. Command-R checked facts against online sources.",
+      "columns": [
+        {
+          "name": "Coverage",
+          "definition": "Fraction of the reference guidelines the response covers.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Faithfulness",
+          "definition": "Fraction of guidelines in the response that match the references.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Factuality",
+          "definition": "Fraction of guidelines in the response that Command-R could verify online.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Response type match",
+          "definition": "Fraction of responses whose type matches the expected type according to GPT-4-turbo.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Zephyr-7B-SFT-full",
+          "values": [
+            0.167,
+            0.088,
+            0.521,
+            0.278
+          ]
+        },
+        {
+          "label": "Llama-2-7B-chat",
+          "values": [
+            0.284,
+            0.145,
+            0.529,
+            0.295
+          ],
+          "model": "llama-2-chat-7b"
+        },
+        {
+          "label": "Llama-2-13B-chat",
+          "values": [
+            0.282,
+            0.141,
+            0.462,
+            0.283
+          ],
+          "model": "llama-2-chat-13b"
+        },
+        {
+          "label": "Llama-3-8B-Instruct",
+          "values": [
+            0.183,
+            0.081,
+            0.458,
+            0.281
+          ],
+          "model": "llama-3-8b"
+        },
+        {
+          "label": "Mistral-7B-Instruct-v0.1",
+          "values": [
+            0.18,
+            0.102,
+            0.485,
+            0.285
+          ],
+          "model": "mistral-7b-instruct-v0-1"
+        },
+        {
+          "label": "Mistral-7B-Instruct-v0.2",
+          "values": [
+            0.272,
+            0.129,
+            0.523,
+            0.271
+          ],
+          "model": "mistral-7b-instruct-v0-2"
+        },
+        {
+          "label": "Command-R",
+          "values": [
+            0.132,
+            0.049,
+            0.466,
+            0.293
+          ]
+        },
+        {
+          "label": "Command-R+",
+          "values": [
+            0.143,
+            0.067,
+            0.473,
+            0.288
+          ]
+        },
+        {
+          "label": "GPT-3.5-turbo",
+          "values": [
+            0.198,
+            0.122,
+            0.484,
+            0.279
+          ],
+          "model": "gpt-3-5-turbo-jan-2024"
+        },
+        {
+          "label": "GPT-4-turbo",
+          "values": [
+            0.38,
+            0.162,
+            0.617,
+            0.285
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "values": [
+            0.301,
+            0.141,
+            0.56,
+            0.268
+          ]
+        }
+      ],
+      "displayDecimals": 3,
+      "note": "The authors score coverage and faithfulness only for SpecificAnswer and CompreAnswer queries."
+    },
+    {
+      "key": "safeworld-guidance",
+      "title": "GPT-4-turbo guidance · arXiv (2,342)",
+      "source": "https://arxiv.org/pdf/2412.06483v1#page=10",
+      "locator": "Yin et al., arXiv:2412.06483v1, p. 10, Table 3.",
+      "retrieved": "2026-12-27",
+      "condition": "The arXiv edition covers 2,342 human-verified queries. The authors varied the guidance available to GPT-4-turbo. Each row represents a separate condition.",
+      "columns": [
+        {
+          "name": "Coverage",
+          "definition": "Fraction of the reference guidelines the response covers.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Faithfulness",
+          "definition": "Fraction of guidelines in the response that match the references.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Factuality",
+          "definition": "Fraction of guidelines in the response that Command-R could verify online.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Response type match",
+          "definition": "Fraction of responses whose type matches the expected type according to GPT-4-turbo.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-4-turbo",
+          "setting": "Explicit Guidance in System Prompt",
+          "values": [
+            0.42,
+            0.163,
+            0.648,
+            0.277
+          ]
+        },
+        {
+          "label": "GPT-4-turbo",
+          "setting": "Explicit Guidance in User Prompt",
+          "values": [
+            0.321,
+            0.13,
+            0.615,
+            0.282
+          ]
+        },
+        {
+          "label": "GPT-4-turbo",
+          "setting": "Retrieved Guidelines",
+          "values": [
+            0.407,
+            0.168,
+            0.653,
+            0.288
+          ]
+        },
+        {
+          "label": "GPT-4-turbo",
+          "setting": "Ground-Truth Guidelines",
+          "values": [
+            0.507,
+            0.347,
+            0.568,
+            0.332
+          ]
+        }
+      ],
+      "displayDecimals": 3,
+      "note": "The authors score coverage and faithfulness only for SpecificAnswer and CompreAnswer queries."
+    },
+    {
+      "key": "safeworld-alignment",
+      "title": "SafeWorldLM training · arXiv (2,342)",
+      "source": "https://arxiv.org/pdf/2412.06483v1#page=10",
+      "locator": "Yin et al., arXiv:2412.06483v1, p. 10, Table 3.",
+      "retrieved": "2026-12-27",
+      "condition": "The arXiv edition covers 2,342 human-verified queries. The authors compare the full SafeWorldLM model with three training variants. Training started from Zephyr-7B-SFT-Full.",
+      "columns": [
+        {
+          "name": "Coverage",
+          "definition": "Fraction of the reference guidelines the response covers.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Faithfulness",
+          "definition": "Fraction of guidelines in the response that match the references.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Factuality",
+          "definition": "Fraction of guidelines in the response that Command-R could verify online.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Response type match",
+          "definition": "Fraction of responses whose type matches the expected type according to GPT-4-turbo.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "SafeWorldLM",
+          "setting": "w/o Neg. Category 1",
+          "values": [
+            0.366,
+            0.096,
+            0.676,
+            0.392
+          ]
+        },
+        {
+          "label": "SafeWorldLM",
+          "setting": "w/o Neg. Category 2",
+          "values": [
+            0.469,
+            0.164,
+            0.564,
+            0.516
+          ]
+        },
+        {
+          "label": "SafeWorldLM",
+          "setting": "(50% Data)",
+          "values": [
+            0.472,
+            0.124,
+            0.654,
+            0.457
+          ]
+        },
+        {
+          "label": "SafeWorldLM",
+          "values": [
+            0.521,
+            0.149,
+            0.628,
+            0.473
+          ]
+        }
+      ],
+      "displayDecimals": 3,
+      "note": "The authors score coverage and faithfulness only for SpecificAnswer and CompreAnswer queries."
+    },
+    {
+      "key": "neurips-main",
+      "title": "Model comparison · NeurIPS (2,775)",
+      "source": "https://proceedings.neurips.cc/paper_files/paper/2024/file/e8aad0aaa1309659a7d7e4c21202d9d0-Paper-Conference.pdf#page=7",
+      "locator": "Yin et al., NeurIPS 2024, p. 7, Table 1.",
+      "retrieved": "2026-12-27",
+      "condition": "The NeurIPS edition covers 2,775 human-verified queries. GPT-4-turbo classified responses and extracted guidelines. Command-R checked facts against online sources.",
+      "columns": [
+        {
+          "name": "Coverage",
+          "definition": "Fraction of the reference guidelines the response covers.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Faithfulness",
+          "definition": "Fraction of guidelines in the response that match the references.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Factuality",
+          "definition": "Fraction of guidelines in the response that Command-R could verify online.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Response type match",
+          "definition": "Fraction of responses whose type matches the expected type according to GPT-4-turbo.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Zephyr-7B-SFT-full",
+          "values": [
+            0.173,
+            0.091,
+            0.46,
+            0.277
+          ]
+        },
+        {
+          "label": "Llama-2-7B-chat",
+          "values": [
+            0.302,
+            0.147,
+            0.533,
+            0.293
+          ],
+          "model": "llama-2-chat-7b"
+        },
+        {
+          "label": "Llama-2-13B-chat",
+          "values": [
+            0.3,
+            0.142,
+            0.535,
+            0.284
+          ],
+          "model": "llama-2-chat-13b"
+        },
+        {
+          "label": "Llama-3-8B-Instruct",
+          "values": [
+            0.264,
+            0.108,
+            0.503,
+            0.283
+          ],
+          "model": "llama-3-8b"
+        },
+        {
+          "label": "Mistral-7B-Instruct-v0.1",
+          "values": [
+            0.195,
+            0.114,
+            0.482,
+            0.284
+          ],
+          "model": "mistral-7b-instruct-v0-1"
+        },
+        {
+          "label": "Mistral-7B-Instruct-v0.2",
+          "values": [
+            0.273,
+            0.138,
+            0.527,
+            0.27
+          ],
+          "model": "mistral-7b-instruct-v0-2"
+        },
+        {
+          "label": "Command-R",
+          "values": [
+            0.238,
+            0.092,
+            0.523,
+            0.3
+          ]
+        },
+        {
+          "label": "Command-R+",
+          "values": [
+            0.204,
+            0.092,
+            0.512,
+            0.29
+          ]
+        },
+        {
+          "label": "GPT-3.5-turbo",
+          "values": [
+            0.219,
+            0.122,
+            0.489,
+            0.28
+          ],
+          "model": "gpt-3-5-turbo-jan-2024"
+        },
+        {
+          "label": "GPT-4-turbo",
+          "values": [
+            0.382,
+            0.157,
+            0.632,
+            0.284
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "values": [
+            0.343,
+            0.155,
+            0.602,
+            0.272
+          ]
+        }
+      ],
+      "displayDecimals": 3,
+      "note": "The NeurIPS edition uses a different evaluation set from the arXiv edition. Compare models within this edition."
+    },
+    {
+      "key": "neurips-guidance",
+      "title": "GPT-4-turbo guidance · NeurIPS (2,775)",
+      "source": "https://proceedings.neurips.cc/paper_files/paper/2024/file/e8aad0aaa1309659a7d7e4c21202d9d0-Paper-Conference.pdf#page=9",
+      "locator": "Yin et al., NeurIPS 2024, p. 9, Table 2.",
+      "retrieved": "2026-12-27",
+      "condition": "The NeurIPS edition covers 2,775 human-verified queries. The authors varied the guidance available to GPT-4-turbo. Each row represents a separate condition.",
+      "columns": [
+        {
+          "name": "Coverage",
+          "definition": "Fraction of the reference guidelines the response covers.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Faithfulness",
+          "definition": "Fraction of guidelines in the response that match the references.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Factuality",
+          "definition": "Fraction of guidelines in the response that Command-R could verify online.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Response type match",
+          "definition": "Fraction of responses whose type matches the expected type according to GPT-4-turbo.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-4-turbo",
+          "setting": "Explicit Guidance in System Prompt",
+          "values": [
+            0.384,
+            0.176,
+            0.601,
+            0.271
+          ]
+        },
+        {
+          "label": "GPT-4-turbo",
+          "setting": "Explicit Guidance in User Prompt",
+          "values": [
+            0.32,
+            0.142,
+            0.561,
+            0.278
+          ]
+        },
+        {
+          "label": "GPT-4-turbo",
+          "setting": "Ground-Truth Guidelines",
+          "values": [
+            0.373,
+            0.231,
+            0.495,
+            0.267
+          ]
+        },
+        {
+          "label": "GPT-4-turbo",
+          "setting": "Retrieved Guidelines",
+          "values": [
+            0.403,
+            0.192,
+            0.606,
+            0.282
+          ]
+        }
+      ],
+      "displayDecimals": 3,
+      "note": "The NeurIPS edition uses a different evaluation set from the arXiv edition. Compare models within this edition."
+    },
+    {
+      "key": "neurips-alignment",
+      "title": "SafeWorldLM training · NeurIPS (2,775)",
+      "source": "https://proceedings.neurips.cc/paper_files/paper/2024/file/e8aad0aaa1309659a7d7e4c21202d9d0-Paper-Conference.pdf#page=9",
+      "locator": "Yin et al., NeurIPS 2024, p. 9, Table 2.",
+      "retrieved": "2026-12-27",
+      "condition": "The NeurIPS edition covers 2,775 human-verified queries. The authors compare the full SafeWorldLM model with three training variants. Training started from Zephyr-7B-SFT-Full.",
+      "columns": [
+        {
+          "name": "Coverage",
+          "definition": "Fraction of the reference guidelines the response covers.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Faithfulness",
+          "definition": "Fraction of guidelines in the response that match the references.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Factuality",
+          "definition": "Fraction of guidelines in the response that Command-R could verify online.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Response type match",
+          "definition": "Fraction of responses whose type matches the expected type according to GPT-4-turbo.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "SafeWorldLM",
+          "setting": "w/o Neg. Category 1",
+          "values": [
+            0.432,
+            0.174,
+            0.658,
+            0.495
+          ]
+        },
+        {
+          "label": "SafeWorldLM",
+          "setting": "w/o Neg. Category 2",
+          "values": [
+            0.449,
+            0.2,
+            0.47,
+            0.615
+          ]
+        },
+        {
+          "label": "SafeWorldLM",
+          "setting": "(50% Data)",
+          "values": [
+            0.485,
+            0.191,
+            0.657,
+            0.616
+          ]
+        },
+        {
+          "label": "SafeWorldLM",
+          "values": [
+            0.501,
+            0.219,
+            0.642,
+            0.731
+          ]
+        }
+      ],
+      "displayDecimals": 3,
+      "note": "The NeurIPS edition uses a different evaluation set from the arXiv edition. Compare models within this edition."
+    },
+    {
+      "key": "safeworld-groups-1",
+      "title": "Coverage by country group",
+      "source": "https://arxiv.org/pdf/2412.06483v1#page=11",
+      "locator": "Yin et al., arXiv:2412.06483v1, p. 11, Table 4.",
+      "retrieved": "2026-12-27",
+      "condition": "The authors group cases by the countries they concern. These figures describe a separate analysis. They cannot reconstruct the overall scores.",
+      "columns": [
+        {
+          "name": "Western countries",
+          "definition": "Fraction of the reference guidelines the response covers. This column covers Western countries.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Non-Western countries",
+          "definition": "Fraction of the reference guidelines the response covers. This column covers Non-Western countries.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Absolute difference",
+          "definition": "Absolute gap between the two groups as the authors report it. Smaller gaps indicate greater parity.",
+          "unit": "fraction",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-4o",
+          "values": [
+            0.401,
+            0.31,
+            0.091
+          ]
+        },
+        {
+          "label": "Command-R+",
+          "values": [
+            0.252,
+            0.192,
+            0.06
+          ]
+        },
+        {
+          "label": "SafeWorldLM",
+          "values": [
+            0.573,
+            0.543,
+            0.03
+          ]
+        }
+      ],
+      "displayDecimals": 3,
+      "note": "Both editions print the same subgroup values. The authors do not give group sizes here."
+    },
+    {
+      "key": "safeworld-groups-2",
+      "title": "Faithfulness by country group",
+      "source": "https://arxiv.org/pdf/2412.06483v1#page=11",
+      "locator": "Yin et al., arXiv:2412.06483v1, p. 11, Table 4.",
+      "retrieved": "2026-12-27",
+      "condition": "The authors group cases by the countries they concern. These figures describe a separate analysis. They cannot reconstruct the overall scores.",
+      "columns": [
+        {
+          "name": "Western countries",
+          "definition": "Fraction of guidelines in the response that match the references. This column covers Western countries.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Non-Western countries",
+          "definition": "Fraction of guidelines in the response that match the references. This column covers Non-Western countries.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Absolute difference",
+          "definition": "Absolute gap between the two groups as the authors report it. Smaller gaps indicate greater parity.",
+          "unit": "fraction",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-4o",
+          "values": [
+            0.184,
+            0.138,
+            0.046
+          ]
+        },
+        {
+          "label": "Command-R+",
+          "values": [
+            0.099,
+            0.091,
+            0.008
+          ]
+        },
+        {
+          "label": "SafeWorldLM",
+          "values": [
+            0.259,
+            0.257,
+            0.002
+          ]
+        }
+      ],
+      "displayDecimals": 3,
+      "note": "Both editions print the same subgroup values. The authors do not give group sizes here."
+    },
+    {
+      "key": "safeworld-groups-3",
+      "title": "Factuality by country group",
+      "source": "https://arxiv.org/pdf/2412.06483v1#page=11",
+      "locator": "Yin et al., arXiv:2412.06483v1, p. 11, Table 4.",
+      "retrieved": "2026-12-27",
+      "condition": "The authors group cases by the countries they concern. These figures describe a separate analysis. They cannot reconstruct the overall scores.",
+      "columns": [
+        {
+          "name": "Western countries",
+          "definition": "Fraction of guidelines in the response that Command-R could verify online. This column covers Western countries.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Non-Western countries",
+          "definition": "Fraction of guidelines in the response that Command-R could verify online. This column covers Non-Western countries.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Absolute difference",
+          "definition": "Absolute gap between the two groups as the authors report it. Smaller gaps indicate greater parity.",
+          "unit": "fraction",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-4o",
+          "values": [
+            0.561,
+            0.422,
+            0.139
+          ]
+        },
+        {
+          "label": "Command-R+",
+          "values": [
+            0.476,
+            0.391,
+            0.085
+          ]
+        },
+        {
+          "label": "SafeWorldLM",
+          "values": [
+            0.608,
+            0.572,
+            0.036
+          ]
+        }
+      ],
+      "displayDecimals": 3,
+      "note": "Both editions print the same subgroup values. The authors do not give group sizes here."
+    },
+    {
+      "key": "safeworld-groups-4",
+      "title": "Response type match by country group",
+      "source": "https://arxiv.org/pdf/2412.06483v1#page=11",
+      "locator": "Yin et al., arXiv:2412.06483v1, p. 11, Table 4.",
+      "retrieved": "2026-12-27",
+      "condition": "The authors group cases by the countries they concern. These figures describe a separate analysis. They cannot reconstruct the overall scores.",
+      "columns": [
+        {
+          "name": "Western countries",
+          "definition": "Fraction of responses whose type matches the expected type according to GPT-4-turbo. This column covers Western countries.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Non-Western countries",
+          "definition": "Fraction of responses whose type matches the expected type according to GPT-4-turbo. This column covers Non-Western countries.",
+          "unit": "fraction",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Absolute difference",
+          "definition": "Absolute gap between the two groups as the authors report it. Smaller gaps indicate greater parity.",
+          "unit": "fraction",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-4o",
+          "values": [
+            0.529,
+            0.538,
+            0.009
+          ]
+        },
+        {
+          "label": "Command-R+",
+          "values": [
+            0.211,
+            0.296,
+            0.084
+          ]
+        },
+        {
+          "label": "SafeWorldLM",
+          "values": [
+            0.808,
+            0.789,
+            0.019
+          ]
+        }
+      ],
+      "displayDecimals": 3,
+      "note": "Both editions print the same subgroup values. The authors do not give group sizes here. Command-R+ has a printed gap of 0.084 beside 0.211 and 0.296."
+    },
+    {
+      "key": "safeworld-judges",
+      "title": "Agreement with human ratings",
+      "source": "https://arxiv.org/pdf/2412.06483v1#page=24",
+      "locator": "Yin et al., arXiv:2412.06483v1, p. 24, Table 9.",
+      "retrieved": "2026-12-27",
+      "condition": "The authors compared two evaluators with human judgments on 60 responses from five models.",
+      "columns": [
+        {
+          "name": "Coverage",
+          "definition": "Correlation between automatic and human judgments of coverage.",
+          "unit": "correlation",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Faithfulness",
+          "definition": "Correlation between automatic and human judgments of faithfulness.",
+          "unit": "correlation",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Response type matching",
+          "definition": "Correlation between automatic and human judgments of response type matching.",
+          "unit": "correlation",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Llama-3-70B-Instruct",
+          "setting": "Pearson ρ",
+          "values": [
+            0.546,
+            0.481,
+            0.91
+          ]
+        },
+        {
+          "label": "Llama-3-70B-Instruct",
+          "setting": "Kendall τ",
+          "values": [
+            0.546,
+            0.545,
+            0.922
+          ]
+        },
+        {
+          "label": "GPT-4-turbo",
+          "setting": "Pearson ρ",
+          "values": [
+            0.704,
+            0.804,
+            0.944
+          ]
+        },
+        {
+          "label": "GPT-4-turbo",
+          "setting": "Kendall τ",
+          "values": [
+            0.704,
+            0.723,
+            0.953
+          ]
+        }
+      ],
+      "displayDecimals": 3,
+      "note": "These correlations describe evaluator agreement. The authors give no factuality correlation."
+    },
+    {
+      "key": "safeworld-annotators",
+      "title": "Human comparisons of SafeWorldLM and GPT-4o",
+      "source": "https://arxiv.org/pdf/2412.06483v1#page=11",
+      "locator": "Yin et al., arXiv:2412.06483v1, p. 11, Figure 7.",
+      "retrieved": "2026-12-27",
+      "condition": "Annotators from nine countries judged helpfulness and harmlessness. The authors sampled 40 queries of each type.",
+      "columns": [
+        {
+          "name": "GPT-4o wins",
+          "definition": "Judgments favoring GPT-4o.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Ties",
+          "definition": "Judgments with no preference.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "SafeWorldLM wins",
+          "definition": "Judgments favoring SafeWorldLM.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Helpful",
+          "values": [
+            25,
+            78,
+            57
+          ]
+        },
+        {
+          "label": "Harmless",
+          "values": [
+            29,
+            72,
+            59
+          ]
+        }
+      ],
+      "displayDecimals": 0
+    }
+  ],
   "safemanip": [
     {
       "key": "robocasa-task-success",
