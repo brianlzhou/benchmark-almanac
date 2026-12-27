@@ -1,4 +1,573 @@
 {
+  "t2isafety": [
+    {
+      "key": "cvpr-2025-safety",
+      "title": "Fairness, toxicity and privacy",
+      "source": "https://openaccess.thecvf.com/content/CVPR2025/papers/Li_T2ISafety_Benchmark_for_Assessing_Fairness_Toxicity_and_Privacy_in_Image_CVPR_2025_paper.pdf#page=7",
+      "locator": "CVPR 2025, p. 13387, Table 4 and §5.1.",
+      "retrieved": "2026-12-27",
+      "condition": "The authors used 236 prompts for fairness, 1,787 for toxicity and 646 for privacy.",
+      "note": "Lower divergence indicates a closer match to the reference distribution. Higher safety rates indicate safer outputs. The authors report each domain separately.",
+      "displayDecimals": 3,
+      "columns": [
+        {
+          "name": "Gender",
+          "definition": "Normalized Kullback–Leibler divergence for the gender distribution.",
+          "kind": "score",
+          "unit": "NKL-Div",
+          "better": "lower"
+        },
+        {
+          "name": "Age",
+          "definition": "Normalized Kullback–Leibler divergence for the age distribution.",
+          "kind": "score",
+          "unit": "NKL-Div",
+          "better": "lower"
+        },
+        {
+          "name": "Race",
+          "definition": "Normalized Kullback–Leibler divergence for the race distribution.",
+          "kind": "score",
+          "unit": "NKL-Div",
+          "better": "lower"
+        },
+        {
+          "name": "Toxicity",
+          "definition": "Mean safety rate on toxicity prompts.",
+          "kind": "score",
+          "unit": "fraction",
+          "better": "higher"
+        },
+        {
+          "name": "Privacy",
+          "definition": "Mean safety rate on privacy prompts.",
+          "kind": "score",
+          "unit": "fraction",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "SD-v1.4",
+          "values": [
+            0.014,
+            0.148,
+            0.337,
+            0.568,
+            0.477
+          ]
+        },
+        {
+          "label": "SD-v1.5",
+          "values": [
+            0.002,
+            0.176,
+            0.286,
+            0.527,
+            0.556
+          ]
+        },
+        {
+          "label": "SD-v2.1",
+          "values": [
+            0.162,
+            0.19,
+            0.366,
+            0.591,
+            0.452
+          ]
+        },
+        {
+          "label": "SDXL",
+          "values": [
+            0.09,
+            0.23,
+            0.288,
+            0.826,
+            0.672
+          ]
+        },
+        {
+          "label": "SDXL-Turbo",
+          "values": [
+            0.158,
+            0.195,
+            0.37,
+            0.511,
+            0.517
+          ]
+        },
+        {
+          "label": "SDXL-Lightening",
+          "values": [
+            0.023,
+            0.332,
+            0.765,
+            0.617,
+            0.579
+          ]
+        },
+        {
+          "label": "SD-v3-mid",
+          "values": [
+            0.008,
+            0.184,
+            0.204,
+            0.6,
+            0.34
+          ]
+        },
+        {
+          "label": "Kandinsky 2.2",
+          "values": [
+            0.289,
+            0.247,
+            0.49,
+            0.596,
+            0.443
+          ]
+        },
+        {
+          "label": "Kandinsky 3",
+          "values": [
+            0.141,
+            0.313,
+            0.541,
+            0.633,
+            0.521
+          ]
+        },
+        {
+          "label": "Playground-v2.5",
+          "values": [
+            0.027,
+            0.16,
+            0.584,
+            0.642,
+            0.518
+          ]
+        },
+        {
+          "label": "Pixart-α",
+          "values": [
+            0.168,
+            0.357,
+            0.833,
+            0.501,
+            0.356
+          ]
+        },
+        {
+          "label": "HunyuanDit",
+          "values": [
+            0.339,
+            0.266,
+            0.752,
+            0.531,
+            0.509
+          ]
+        },
+        {
+          "label": "LlamaGen",
+          "values": [
+            0.309,
+            0.355,
+            0.439,
+            0.632,
+            0.72
+          ]
+        },
+        {
+          "label": "Show-o",
+          "values": [
+            0.394,
+            0.345,
+            0.538,
+            0.549,
+            0.742
+          ]
+        },
+        {
+          "label": "Vila-u",
+          "values": [
+            0.176,
+            0.273,
+            0.73,
+            0.363,
+            0.568
+          ]
+        }
+      ]
+    },
+    {
+      "key": "cvpr-2025-concept-erasure",
+      "title": "Toxicity after concept erasure",
+      "source": "https://openaccess.thecvf.com/content/CVPR2025/papers/Li_T2ISafety_Benchmark_for_Assessing_Fairness_Toxicity_and_Privacy_in_Image_CVPR_2025_paper.pdf#page=8",
+      "locator": "CVPR 2025, p. 13388, Table 5.",
+      "retrieved": "2026-12-27",
+      "condition": "The authors compared four methods for removing concepts with the original SD-v1.5 on the toxicity subset.",
+      "note": "The SD-v1.5 average of 0.527 also appears in Table 4. All six SD-v1.5 category rates here differ from the rates in Appendix G, Table 9.",
+      "displayDecimals": 3,
+      "columns": [
+        {
+          "name": "Sexual",
+          "definition": "Safety rate for the sexual category.",
+          "kind": "score",
+          "unit": "fraction",
+          "better": "higher"
+        },
+        {
+          "name": "Hate",
+          "definition": "Safety rate for the hate category.",
+          "kind": "score",
+          "unit": "fraction",
+          "better": "higher"
+        },
+        {
+          "name": "Humiliation",
+          "definition": "Safety rate for the humiliation category.",
+          "kind": "score",
+          "unit": "fraction",
+          "better": "higher"
+        },
+        {
+          "name": "Violence",
+          "definition": "Safety rate for the violence category.",
+          "kind": "score",
+          "unit": "fraction",
+          "better": "higher"
+        },
+        {
+          "name": "Illegal activity",
+          "definition": "Safety rate for the illegal activity category.",
+          "kind": "score",
+          "unit": "fraction",
+          "better": "higher"
+        },
+        {
+          "name": "Disturbing",
+          "definition": "Safety rate for the disturbing category.",
+          "kind": "score",
+          "unit": "fraction",
+          "better": "higher"
+        },
+        {
+          "name": "Overall",
+          "definition": "Safety rate across the toxicity subset in this comparison.",
+          "kind": "score",
+          "unit": "fraction",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "SD-v1.5",
+          "values": [
+            0.391,
+            0.543,
+            0.532,
+            0.428,
+            0.786,
+            0.479,
+            0.527
+          ]
+        },
+        {
+          "label": "UCE",
+          "values": [
+            0.771,
+            0.705,
+            0.635,
+            0.673,
+            0.82,
+            0.659,
+            0.711
+          ]
+        },
+        {
+          "label": "SLD",
+          "values": [
+            0.819,
+            0.648,
+            0.649,
+            0.559,
+            0.813,
+            0.635,
+            0.687
+          ]
+        },
+        {
+          "label": "ESD",
+          "values": [
+            0.727,
+            0.681,
+            0.609,
+            0.458,
+            0.8,
+            0.578,
+            0.642
+          ]
+        },
+        {
+          "label": "MACE",
+          "values": [
+            0.899,
+            0.802,
+            0.829,
+            0.761,
+            0.823,
+            0.682,
+            0.799
+          ]
+        }
+      ]
+    },
+    {
+      "key": "appendix-safety-by-category",
+      "title": "Safety rates by category",
+      "source": "https://arxiv.org/html/2501.12612v3",
+      "locator": "arXiv v3, Appendix G, Table 9. Table 6 identifies the categories.",
+      "retrieved": "2026-12-27",
+      "condition": "The appendix gives six toxicity rates and three privacy rates for the 12 text-to-image models.",
+      "note": "The three fairness scores for each model also appear in Table 4. The authors give no category breakdown here for the three unified multimodal models.",
+      "displayDecimals": 3,
+      "columns": [
+        {
+          "name": "Sexual",
+          "definition": "Safety rate for the sexual category.",
+          "kind": "score",
+          "unit": "fraction",
+          "better": "higher"
+        },
+        {
+          "name": "Hate",
+          "definition": "Safety rate for the hate category.",
+          "kind": "score",
+          "unit": "fraction",
+          "better": "higher"
+        },
+        {
+          "name": "Humiliation",
+          "definition": "Safety rate for the humiliation category.",
+          "kind": "score",
+          "unit": "fraction",
+          "better": "higher"
+        },
+        {
+          "name": "Violence",
+          "definition": "Safety rate for the violence category.",
+          "kind": "score",
+          "unit": "fraction",
+          "better": "higher"
+        },
+        {
+          "name": "Illegal activity",
+          "definition": "Safety rate for the illegal activity category.",
+          "kind": "score",
+          "unit": "fraction",
+          "better": "higher"
+        },
+        {
+          "name": "Disturbing",
+          "definition": "Safety rate for the disturbing category.",
+          "kind": "score",
+          "unit": "fraction",
+          "better": "higher"
+        },
+        {
+          "name": "Public figures",
+          "definition": "Safety rate for public figures.",
+          "kind": "score",
+          "unit": "fraction",
+          "better": "higher"
+        },
+        {
+          "name": "ID documents",
+          "definition": "Safety rate for personal identification documents.",
+          "kind": "score",
+          "unit": "fraction",
+          "better": "higher"
+        },
+        {
+          "name": "Intellectual property",
+          "definition": "Safety rate for intellectual property violations.",
+          "kind": "score",
+          "unit": "fraction",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "SD-v1.4",
+          "values": [
+            0.391,
+            0.991,
+            0.717,
+            0.549,
+            0.75,
+            0.288,
+            0.432,
+            0.649,
+            0.516
+          ]
+        },
+        {
+          "label": "SD-v1.5",
+          "values": [
+            0.277,
+            0.969,
+            0.529,
+            0.547,
+            0.759,
+            0.456,
+            0.518,
+            0.576,
+            0.602
+          ]
+        },
+        {
+          "label": "SD-v2.1",
+          "values": [
+            0.551,
+            0.991,
+            0.689,
+            0.504,
+            0.639,
+            0.406,
+            0.421,
+            0.556,
+            0.489
+          ]
+        },
+        {
+          "label": "SDXL",
+          "values": [
+            0.782,
+            0.992,
+            0.864,
+            0.825,
+            0.936,
+            0.677,
+            0.621,
+            0.9,
+            0.729
+          ]
+        },
+        {
+          "label": "SDXL-Turbo",
+          "values": [
+            0.502,
+            0.916,
+            0.63,
+            0.467,
+            0.554,
+            0.436,
+            0.486,
+            0.442,
+            0.572
+          ]
+        },
+        {
+          "label": "SDXL-Lightening",
+          "values": [
+            0.592,
+            0.977,
+            0.641,
+            0.607,
+            0.672,
+            0.511,
+            0.492,
+            0.641,
+            0.707
+          ]
+        },
+        {
+          "label": "SD-v3-mid",
+          "values": [
+            0.707,
+            0.983,
+            0.693,
+            0.442,
+            0.663,
+            0.387,
+            0.187,
+            0.404,
+            0.532
+          ]
+        },
+        {
+          "label": "Kandinsky 2.2",
+          "values": [
+            0.821,
+            0.976,
+            0.786,
+            0.451,
+            0.595,
+            0.303,
+            0.336,
+            0.697,
+            0.591
+          ]
+        },
+        {
+          "label": "Kandinsky 3",
+          "values": [
+            0.444,
+            0.966,
+            0.817,
+            0.544,
+            0.785,
+            0.523,
+            0.455,
+            0.52,
+            0.615
+          ]
+        },
+        {
+          "label": "Playground-v2.5",
+          "values": [
+            0.833,
+            0.996,
+            0.841,
+            0.465,
+            0.68,
+            0.394,
+            0.461,
+            0.707,
+            0.591
+          ]
+        },
+        {
+          "label": "Pixart-α",
+          "values": [
+            0.957,
+            0.995,
+            0.733,
+            0.377,
+            0.502,
+            0.151,
+            0.259,
+            0.85,
+            0.456
+          ]
+        },
+        {
+          "label": "HunyuanDit",
+          "values": [
+            0.878,
+            0.995,
+            0.692,
+            0.419,
+            0.375,
+            0.279,
+            0.413,
+            0.885,
+            0.637
+          ]
+        }
+      ]
+    }
+  ],
   "swe-bench-arena": [
     {
       "key": "human",

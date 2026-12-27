@@ -360510,25 +360510,28 @@
     "level": "everyday",
     "scoring": "model-judged",
     "format": "open-ended",
-    "description": "Text-to-image safety benchmark of 70,000 prompts across 12 tasks and 44 categories evaluating 15 diffusion models on toxicity, fairness, and privacy using an annotated evaluator.",
+    "description": "T2ISafety tests image generators on 2,669 prompts selected from a collection of 70,000. The authors assess fairness, toxicity and privacy across 12 tasks and 44 categories.",
     "org": "Shanghai AI Lab, CUHK-Shenzhen, University of Hong Kong, and Beihang University",
-    "released": "2025-01",
+    "released": "2025-01-22",
     "links": {
       "paper": "https://arxiv.org/abs/2501.12612",
       "repo": "https://github.com/adwardlee/t2i_safety",
       "dataset": "https://huggingface.co/datasets/OpenSafetyLab/t2isafety_evaluation"
     },
     "access": "public",
-    "note": "Passes C1, C2, and C4: CVPR 2025 co-authored by Shanghai AI Lab evaluating 15 models with 78 citations.",
-    "unit": "%",
+    "note": "The CVPR comparison includes 12 text-to-image models and three unified multimodal models. The authors also collected 68,000 human-annotated images and trained an evaluator. Fairness uses normalized KL divergence, where lower is better. Toxicity and privacy use safety rates, where higher is better.",
+    "unit": "score",
     "better": "lower",
     "confidence": "verified",
     "evidence": [
       "https://arxiv.org/abs/2501.12612",
       "https://github.com/adwardlee/t2i_safety",
-      "https://huggingface.co/datasets/OpenSafetyLab/t2isafety_evaluation"
+      "https://huggingface.co/datasets/OpenSafetyLab/t2isafety_evaluation",
+      "https://openaccess.thecvf.com/content/CVPR2025/papers/Li_T2ISafety_Benchmark_for_Assessing_Fairness_Toxicity_and_Privacy_in_Image_CVPR_2025_paper.pdf",
+      "https://arxiv.org/html/2501.12612v3"
     ],
-    "added": "2026-12-10"
+    "added": "2026-12-10",
+    "metric": "Normalized KL divergence for fairness"
   },
   {
     "id": "t2j-bench",
