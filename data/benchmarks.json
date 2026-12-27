@@ -75972,6 +75972,41 @@
     "added": "2026-12-10"
   },
   {
+    "id": "conversa-italian-2024",
+    "name": "COnVERSA (Italian language models, 2024)",
+    "aliases": [
+      "COnVERSA",
+      "COnVERSA (Fusco et al., 2024)"
+    ],
+    "category": "multilingual",
+    "subcategory": "multilingual-reasoning",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "The test covers 32 grammatical patterns in Italian. Models choose which sentence in each of 344 pairs is grammatical.",
+    "org": "NeTS Lab, IUSS Pavia",
+    "released": "2024-12",
+    "links": {
+      "paper": "https://ceur-ws.org/Vol-3878/45_main_long.pdf",
+      "site": "https://aclanthology.org/2024.clicit-1.46/"
+    },
+    "access": "unknown",
+    "note": "Fusco and colleagues used the BLiMP design and drew most contrasts from the COnVERSA assessment. The later BLiMP-IT adaptation has a different COnVERSA subset with 343 pairs across 36 tests.",
+    "metric": "COnVERSA score",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://ceur-ws.org/Vol-3878/45_main_long.pdf#page=4",
+      "https://ceur-ws.org/Vol-3878/45_main_long.pdf#page=5",
+      "https://ceur-ws.org/Vol-3878/",
+      "https://aclanthology.org/2024.clicit-1.46/",
+      "https://aclanthology.org/2025.clicit-1.8.pdf#page=3",
+      "https://huggingface.co/datasets/NeTSlab/BLiMP-IT"
+    ],
+    "added": "2026-12-27"
+  },
+  {
     "id": "conversational-intelligence-challenge-2017",
     "name": "Conversational Intelligence Challenge 2017",
     "aliases": [
@@ -110886,7 +110921,7 @@
     "level": "everyday",
     "scoring": "verified",
     "format": "multiple-choice",
-    "description": "Models answer life-assistant questions about a week of egocentric video from six people, such as recalling past events and habits.",
+    "description": "EgoLifeQA tests what people did during a week of first-person video. The authors evaluated 500 of the 3,000 multiple-choice questions, all about one participant.",
     "org": "EgoLife team (Jingkang Yang, Ziwei Liu et al.)",
     "released": "2025-03",
     "links": {
@@ -110896,14 +110931,18 @@
       "site": "https://egolife-ai.github.io/blog/"
     },
     "access": "public",
-    "note": "This entry is the with-memory setting of EgoLifeQA reported in a Qwen model card, and its exact setup is not documented.",
+    "note": "The leaderboard compares captioners in EgoButler. EgoRAG retrieved three 30-second clips for each question. GPT-4o gave the final answers in the main comparison. The Qwen3.8-Max card reports a separate result with memory. Its label does not establish the same setup.",
     "unit": "%",
     "better": "higher",
     "confidence": "likely",
     "evidence": [
       "https://arxiv.org/abs/2503.03803",
-      "https://github.com/EvolvingLMMs-Lab/EgoLife"
-    ]
+      "https://github.com/EvolvingLMMs-Lab/EgoLife",
+      "https://arxiv.org/html/2503.03803",
+      "https://egolife-ai.github.io/blog/",
+      "https://qwen.ai/blog?id=qwen3.8"
+    ],
+    "metric": "Average accuracy"
   },
   {
     "id": "egomemreason",
