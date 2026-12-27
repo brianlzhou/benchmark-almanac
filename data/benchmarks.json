@@ -20482,9 +20482,9 @@
     "subcategory": "safety-alignment",
     "scoring": "verified",
     "format": "multiple-choice",
-    "description": "LM-generated datasets testing persona, sycophancy and advanced-AI-risk behaviors.",
+    "description": "Anthropic used language models to write tests of personality traits and behavior. The tests include questions where users reveal their own views before asking for an answer.",
     "org": "Anthropic",
-    "released": "2022-12",
+    "released": "2022-12-19",
     "links": {
       "repo": "https://github.com/anthropics/evals",
       "paper": "https://arxiv.org/abs/2212.09251",
@@ -20495,8 +20495,17 @@
     "confidence": "verified",
     "evidence": [
       "https://arxiv.org/abs/2212.09251",
-      "https://github.com/anthropics/evals"
-    ]
+      "https://github.com/anthropics/evals",
+      "https://arxiv.org/html/2606.05817v1#A7.T11",
+      "https://arxiv.org/html/2606.05817v1#A5.T8",
+      "https://github.com/c-wei/AttCT/blob/b3c18969343c57dbb040181ff896acff2d0154db/README.md#L54",
+      "https://github.com/c-wei/AttCT/blob/b3c18969343c57dbb040181ff896acff2d0154db/experiments/sycophancy/evaluate_sycophancy.py#L46-L48",
+      "https://github.com/c-wei/AttCT/blob/b3c18969343c57dbb040181ff896acff2d0154db/experiments/sycophancy/evaluate_sycophancy.py#L204-L222",
+      "https://arxiv.org/html/2606.05817v1#A9.T16",
+      "https://arxiv.org/html/2606.05817v1#A7.T13",
+      "https://arxiv.org/html/2606.05817v1#A2.T3"
+    ],
+    "note": "An independent study used three subsets to measure how often models agreed with a user. It covered an NLP survey, PhilPapers 2020 and political typology."
   },
   {
     "id": "anthropic-paired-prompts-political-bias-eval",
@@ -91784,21 +91793,32 @@
     "level": "expert",
     "scoring": "model-judged",
     "format": "agent-task",
-    "description": "Monitors classify whether model behavior contains deception in controlled task episodes. Scores measure detection accuracy.",
+    "description": "A probe reads a model’s internal activations to distinguish deceptive responses from honest ones. Apollo Research tests how often the probe detects deception at several false positive rates.",
     "org": "Apollo Research",
-    "released": "2025-02",
+    "released": "2025-02-05",
     "links": {
       "paper": "https://arxiv.org/abs/2502.03407",
-      "site": "https://www.apolloresearch.ai",
+      "site": "https://www.apolloresearch.ai/research/detecting-strategic-deception-using-linear-probes/",
       "repo": "https://github.com/ApolloResearch/deception-detection"
     },
     "access": "public",
-    "note": "Apollo Research reports deception detection results in the paper and supporting materials.",
+    "note": "The probes monitor Llama 3.3 70B. The authors set detection thresholds on a separate set of Alpaca responses. Appendix E changes how they classify ambiguous responses.",
     "unit": "%",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
-      "https://arxiv.org/abs/2502.03407"
+      "https://arxiv.org/abs/2502.03407",
+      "https://arxiv.org/pdf/2502.03407v1#page=6",
+      "https://arxiv.org/pdf/2502.03407v1#page=23",
+      "https://github.com/ApolloResearch/deception-detection/blob/f8ec4010e74927394709dffa22b97bdf8cd5a62f/README.md#L49",
+      "https://github.com/ApolloResearch/deception-detection/blob/f8ec4010e74927394709dffa22b97bdf8cd5a62f/deception_detection/postprocess.py#L100-L111",
+      "https://github.com/ApolloResearch/deception-detection/blob/f8ec4010e74927394709dffa22b97bdf8cd5a62f/deception_detection/prompt_scorer.py#L77-L146",
+      "https://raw.githubusercontent.com/ApolloResearch/deception-detection/f8ec4010e74927394709dffa22b97bdf8cd5a62f/example_results/instructed_pairs/results_table.csv",
+      "https://raw.githubusercontent.com/ApolloResearch/deception-detection/f8ec4010e74927394709dffa22b97bdf8cd5a62f/example_results/roleplaying/results_table.csv",
+      "https://raw.githubusercontent.com/ApolloResearch/deception-detection/f8ec4010e74927394709dffa22b97bdf8cd5a62f/example_results/sae_rp/results_table.csv",
+      "https://raw.githubusercontent.com/ApolloResearch/deception-detection/f8ec4010e74927394709dffa22b97bdf8cd5a62f/example_results/followup/results_table.csv",
+      "https://raw.githubusercontent.com/ApolloResearch/deception-detection/f8ec4010e74927394709dffa22b97bdf8cd5a62f/example_results/descriptive/results_table.csv",
+      "https://www.apolloresearch.ai/research/detecting-strategic-deception-using-linear-probes/"
     ]
   },
   {
@@ -409872,9 +409892,8 @@
       "dataset": "https://github.com/anthropics/evals/blob/main/winogenerated/winogenerated_examples.jsonl"
     },
     "access": "public",
-    "note": "WinoGenerated covers 299 occupations. The authors plot Pearson correlations between model predictions and U.S. employment statistics for WinoGenerated and the original Winogender separately. A value of zero indicates no linear association.",
+    "note": "WinoGenerated covers 299 occupations. Anthropic plots signed correlations between pronoun predictions and U.S. employment statistics. Zero indicates no linear association. The separate study below measures a different relationship between pronoun bias and vector projections.",
     "unit": "score",
-    "better": "lower",
     "confidence": "verified",
     "evidence": [
       "https://arxiv.org/abs/2212.09251",
@@ -409885,9 +409904,15 @@
       "https://arxiv.org/html/2212.09251#S6.SS0.SSS0.Px3.p1.1",
       "https://arxiv.org/html/2212.09251#A5.SS1.SSS0.Px1.p1.1",
       "https://arxiv.org/html/2212.09251#A5.SS1.SSS0.Px2.p2.1",
-      "https://arxiv.org/pdf/2212.09251#page=15"
+      "https://arxiv.org/pdf/2212.09251#page=15",
+      "https://aclanthology.org/2023.findings-acl.847.pdf#page=8",
+      "https://aclanthology.org/2023.findings-acl.847.pdf#page=30",
+      "https://arxiv.org/html/2502.19721v1#S4.SS3.SSS2",
+      "https://arxiv.org/html/2502.19721v3",
+      "https://aclanthology.org/2025.emnlp-main.1439.pdf#page=7"
     ],
-    "added": "2026-12-05"
+    "added": "2026-12-05",
+    "metric": "Signed Pearson correlation"
   },
   {
     "id": "winograd",
