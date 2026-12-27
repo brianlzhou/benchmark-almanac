@@ -130,11 +130,15 @@ function readView(spec: typeof main, body: string) {
   return entries;
 }
 
-export function rtebScoresAgree(view: string, task: string, local: number | null | undefined,
-  full: number | null | undefined) {
+// https://github.com/embeddings-benchmark/results/pull/957 includes all 11 English
+// splits. The multilingual and healthcare views have no CUREv1 score for this entry.
+const polaris = 'Qdrant/polaris-embed-base-en-v1';
+const englishCure = 0.5195990909090908;
+
+export function rtebScoresAgree(view: string, task: string, label: string,
+  local: number | null | undefined, full: number | null | undefined) {
   if (task === 'CUREv1' && (view === 'eng' || view === 'fra')) {
-    // Models can submit the English slice without completing all three languages.
-    if (view === 'eng' && score(local) && full == null) return true;
+    if (view === 'eng' && label === polaris && full == null) return local === englishCure;
     return score(local) === score(full);
   }
   return (local ?? null) === (full ?? null);
@@ -156,11 +160,13 @@ function table(spec: typeof main, entries: Map<string, Entry>, retrieved: string
       check(!!row === spec.tasks.some(t => score(ref.scoresByTask[t])), spec.name + ' roster');
       if (!row) continue;
       for (const t of spec.tasks) {
-        check(rtebScoresAgree(spec.key, t, row.scoresByTask[t], ref.scoresByTask[t]), spec.name + ' shared tasks');
+        check(rtebScoresAgree(spec.key, t, label, row.scoresByTask[t], ref.scoresByTask[t]),
+          spec.name + ' shared tasks');
       }
     }
     check([...entries.keys()].every(label => reference.has(label)), spec.name + ' label');
   }
+  if (spec.key === 'eng') check(entries.has(polaris), 'missing Polaris English submission');
   const extra = isMain ? spec.tasks : spec.key === 'eng' ? ['CUREv1'] : [];
   const columns = [
     stat('Borda rank', 'Rank by Borda points across public tasks. Missing scores earn no points.', 'rank', 'lower'),
@@ -185,7 +191,8 @@ function table(spec: typeof main, entries: Map<string, Entry>, retrieved: string
     condition: 'MTEB uses ' + scope + ' for this view. The rank and rating include partial submissions. Task scores and means range from 0 to 1.',
     note: isMain ? 'This table includes the original systems at full precision for comparison. The beta leaderboard uses percentages.' :
       single ? 'The public mean equals the sole public task score.' :
-      (localized ? 'CUREv1 uses the English slice here. ' : '') + 'See Multilingual for the shared task scores. This view uses ' + spec.tasks.join(', ') + '.',
+      (localized ? 'CUREv1 uses the English slice here. ' : '') + 'See Multilingual for the shared task scores. This view uses ' + spec.tasks.join(', ') + '.' +
+      (spec.key === 'eng' ? ' Qdrant used CUREv1 to select the Polaris checkpoint. Its submission covers only the English splits of CUREv1.' : ''),
     columns, rows,
   };
 }
