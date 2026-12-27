@@ -2631,66 +2631,6 @@
     "added": "2026-12-26"
   },
   {
-    "id": "mas-world",
-    "name": "MAS-World",
-    "category": "games-long-horizon",
-    "subcategory": "games-multi-agent",
-    "level": "everyday",
-    "scoring": "verified",
-    "format": "agent-task",
-    "description": "Language agents coordinate to build Minecraft structures from blueprints. The benchmark checks individual blocks and the completed structure from five views.",
-    "org": "YsTuT",
-    "released": "2026-12-23",
-    "links": {
-      "site": "https://masbench-project.netlify.app/",
-      "leaderboard": "https://masbench-project.netlify.app/#leaderboard",
-      "dataset": "https://huggingface.co/datasets/YsTuT/MAS-World"
-    },
-    "access": "public",
-    "note": "The leaderboard separates multi-agent teams (MAS) from single agents (SAS). It gives no time limit. The test set has 71 blueprints. The dataset card separates a two-hour experiment from a comparison with equal numbers of rounds.",
-    "metric": "Block hit rate",
-    "unit": "%",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://masbench-project.netlify.app/",
-      "https://huggingface.co/datasets/YsTuT/MAS-World/raw/b73847bac644c671f67521f1602c1e830e03bbf7/README.md"
-    ],
-    "added": "2026-12-26"
-  },
-  {
-    "id": "peereval",
-    "name": "PeerEval",
-    "category": "instruction-following-chat",
-    "subcategory": "chat-quality",
-    "level": "university",
-    "scoring": "model-judged",
-    "format": "open-ended",
-    "description": "Seven models answer 137 English questions. Each model judges anonymous answer pairs in both orders. The authors retain 40,156 judgments.",
-    "org": "University of Texas at Dallas",
-    "released": "2026-12-23",
-    "links": {
-      "paper": "https://arxiv.org/abs/2612.39779",
-      "site": "https://peereval-ai.github.io/",
-      "leaderboard": "https://peereval-ai.github.io/",
-      "repo": "https://github.com/peereval-ai/peer_rank_tool"
-    },
-    "access": "public",
-    "note": "Peer Rank gives greater weight to judges whose answers other models prefer. Claude Opus 5.5 and GLM-5.3 both have a best plausible rank of 1. The toolkit appeared in October, before the December paper.",
-    "metric": "PRD Peer Rank",
-    "unit": "score",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://arxiv.org/html/2612.39779v1",
-      "https://peereval-ai.github.io/",
-      "https://arxiv.org/html/2612.39779v1#S4.T1",
-      "https://github.com/peereval-ai/peer_rank_tool",
-      "https://pypi.org/project/peereval/0.1.0/"
-    ],
-    "added": "2026-12-26"
-  },
-  {
     "id": "aacr-bench",
     "name": "AACR-Bench",
     "aliases": [
@@ -12910,6 +12850,41 @@
       "https://huggingface.co/spaces/wiltodelta/ai-image-detector-leaderboard/commit/e0d6905d106f4910764c4ff1803020f71a3facff"
     ],
     "added": "2026-12-21"
+  },
+  {
+    "id": "ai-intelligence-test",
+    "name": "AI Intelligence Test",
+    "aliases": [
+      "AI Model Tester chess test"
+    ],
+    "category": "games-long-horizon",
+    "subcategory": "games-puzzles",
+    "level": "competition",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "The app draws eight of 44 chess puzzles and asks for the first moves together. It then shows the replies to correct moves. A point requires both recorded moves.",
+    "org": "AI Model Tester",
+    "released": "2026-12-26",
+    "links": {
+      "site": "https://aimodeltester.com/ai-intelligence-test",
+      "repo": "https://github.com/qikeng2/ai-model-tester",
+      "paper": "https://github.com/qikeng2/ai-model-tester/blob/87548b2479adf9bb1b7b06996985209bcb360b33/docs/ai-intelligence-test/README.md",
+      "dataset": "https://github.com/qikeng2/ai-model-tester/blob/87548b2479adf9bb1b7b06996985209bcb360b33/docs/ai-intelligence-test/results.csv"
+    },
+    "access": "public",
+    "note": "The reference study selects puzzles that at least two ChessBench v2 runs missed, including one at high effort. Its six models saw one puzzle at a time. The authors give no model scores for the eight-puzzle prompt.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Puzzles solved out of eight",
+    "confidence": "verified",
+    "evidence": [
+      "https://aimodeltester.com/ai-intelligence-test",
+      "https://github.com/qikeng2/ai-model-tester/blob/87548b2479adf9bb1b7b06996985209bcb360b33/docs/ai-intelligence-test/README.md#selection-and-scoring",
+      "https://github.com/qikeng2/ai-model-tester/blob/87548b2479adf9bb1b7b06996985209bcb360b33/docs/ai-intelligence-test/README.md#source-runs-and-reproduction",
+      "https://github.com/qikeng2/ai-model-tester/blob/87548b2479adf9bb1b7b06996985209bcb360b33/docs/ai-intelligence-test/results.csv",
+      "https://github.com/vorahardik7/chess-bench/tree/cd338d31acd9ed37a065d7585601d17bc9e46be4/src/bench/results-v2"
+    ],
+    "added": "2026-12-27"
   },
   {
     "id": "ai-law-legal-agent-eval",
@@ -37142,6 +37117,32 @@
     "note": "The Almanac records 31 published overall scores, from 1.97% to 24.76%. The median is 8.62%."
   },
   {
+    "id": "benbiaseval",
+    "name": "BenBiasEval",
+    "category": "safety-alignment",
+    "subcategory": "safety-bias",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "BenBiasEval tests social bias with 9,000 Bengali questions and 3,000 English-to-Bengali translation prompts. The translations test how models assign honorifics.",
+    "org": "Islamic University of Technology",
+    "released": "2026-12-24",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.40974"
+    },
+    "access": "unknown",
+    "note": "The Bengali Bias Score covers three question types. Task 4 measures honorific use separately. The authors plan to release the data on acceptance.",
+    "metric": "Bengali Bias Score",
+    "unit": "score",
+    "better": "lower",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.40974v1",
+      "https://arxiv.org/html/2612.40974v1#Sx1.p1"
+    ],
+    "added": "2026-12-26"
+  },
+  {
     "id": "bench-on-the-clocktower",
     "name": "Bench on the Clocktower",
     "aliases": [
@@ -44335,49 +44336,6 @@
       "https://huggingface.co/datasets/PicoTrex/BLINK-Twice"
     ],
     "added": "2026-12-10"
-  },
-  {
-    "id": "blobfish-consumer-litigation-bench",
-    "name": "Consumer Litigation Bench (Public 50)",
-    "aliases": [
-      "Blobfish CLB",
-      "Consumer Litigation Bench",
-      "Blobfish Consumer Litigation Bench"
-    ],
-    "org": "Blobfish AI",
-    "released": "2026-12-24",
-    "version": "World 5.0.0",
-    "category": "domain-legal-finance-medical",
-    "subcategory": "domain-law",
-    "level": "expert",
-    "format": "agent-task",
-    "scoring": "verified",
-    "description": "Agents investigate 50 tasks using redacted company records. They reconcile evidence across documents, cite specific passages and write legal memos. A program checks their findings and citations. Two model judges assess the memos.",
-    "links": {
-      "site": "https://blobfish.ai/clb",
-      "repo": "https://github.com/blobfishai/consumer-litigation-bench",
-      "leaderboard": "https://github.com/blobfishai/consumer-litigation-bench/blob/main/README.md#L151-L162",
-      "paper": "https://blobfish.ai/clb/media/blobfish-clb-paper.pdf",
-      "dataset": "https://github.com/blobfishai/consumer-litigation-bench/tree/main"
-    },
-    "access": "public+private-holdout",
-    "envId": "harbor",
-    "gymScope": "built-on",
-    "note": "The public edition has one task in each of 50 categories. Blobfish holds back 950 other tasks. The leaderboard uses the public edition with grader 3.1.2. The paper describes earlier runs. Blobfish also publishes a composite score. Its stated weights do not reproduce every composite from the displayed component means.",
-    "metric": "Stage 1 pass@1",
-    "unit": "%",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://github.com/blobfishai/consumer-litigation-bench/blob/e020385876b93fb9c74619da7ee6f88f8c4e9cdd/README.md#L151-L175",
-      "https://github.com/blobfishai/consumer-litigation-bench/blob/e020385876b93fb9c74619da7ee6f88f8c4e9cdd/edition_manifest.json",
-      "https://github.com/blobfishai/consumer-litigation-bench/blob/e020385876b93fb9c74619da7ee6f88f8c4e9cdd/docs/eval-methodology.md",
-      "https://github.com/blobfishai/consumer-litigation-bench/blob/e020385876b93fb9c74619da7ee6f88f8c4e9cdd/CHANGELOG.md",
-      "https://github.com/blobfishai/consumer-litigation-bench/blob/e020385876b93fb9c74619da7ee6f88f8c4e9cdd/DATA_LICENSE.md",
-      "https://github.com/blobfishai/consumer-litigation-bench/commit/411d4be32d97fae4a9ec2d9cc1449e9e61772ee8",
-      "https://blobfish.ai/clb"
-    ],
-    "added": "2026-12-27"
   },
   {
     "id": "blobfish-litigation-bench",
@@ -57816,6 +57774,38 @@
     "added": "2026-11-15"
   },
   {
+    "id": "chessbench-madebylupu",
+    "name": "ChessBench (MadeByLupu)",
+    "aliases": [
+      "chessbench-v3"
+    ],
+    "category": "games-long-horizon",
+    "subcategory": "games-multi-agent",
+    "level": "school",
+    "scoring": "head-to-head",
+    "format": "agent-task",
+    "description": "Models play each other with access to the board, move history and legal moves. The organizer rates each model and thinking setting with Glicko-2.",
+    "org": "MadeByLupu",
+    "released": "2026-09",
+    "links": {
+      "site": "https://chessbench.org/data",
+      "dataset": "https://chessbench.org/data/leaderboard.json",
+      "leaderboard": "https://chessbench.org/"
+    },
+    "access": "public",
+    "note": "The standings include 18 distinct models. Placement pairs play both colors, and the organizer counts unfinished games at the move limit as draws.",
+    "unit": "rating",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://chessbench.org/data",
+      "https://chessbench.org/methodology",
+      "https://chessbench.org/data/leaderboard.json",
+      "https://chessbench.org/terms"
+    ],
+    "added": "2026-11-20"
+  },
+  {
     "id": "chessbench-v1-vora",
     "name": "ChessBench v1 (Vora)",
     "org": "Hardik Vora",
@@ -57897,73 +57887,6 @@
     "added": "2026-12-27",
     "family": "chessbench-vora",
     "version": "v2"
-  },
-  {
-    "id": "ai-intelligence-test",
-    "name": "AI Intelligence Test",
-    "aliases": [
-      "AI Model Tester chess test"
-    ],
-    "category": "games-long-horizon",
-    "subcategory": "games-puzzles",
-    "level": "competition",
-    "scoring": "verified",
-    "format": "short-answer",
-    "description": "The app draws eight of 44 chess puzzles and asks for the first moves together. It then shows the replies to correct moves. A point requires both recorded moves.",
-    "org": "AI Model Tester",
-    "released": "2026-12-26",
-    "links": {
-      "site": "https://aimodeltester.com/ai-intelligence-test",
-      "repo": "https://github.com/qikeng2/ai-model-tester",
-      "paper": "https://github.com/qikeng2/ai-model-tester/blob/87548b2479adf9bb1b7b06996985209bcb360b33/docs/ai-intelligence-test/README.md",
-      "dataset": "https://github.com/qikeng2/ai-model-tester/blob/87548b2479adf9bb1b7b06996985209bcb360b33/docs/ai-intelligence-test/results.csv"
-    },
-    "access": "public",
-    "note": "The reference study selects puzzles that at least two ChessBench v2 runs missed, including one at high effort. Its six models saw one puzzle at a time. The authors give no model scores for the eight-puzzle prompt.",
-    "unit": "score",
-    "better": "higher",
-    "metric": "Puzzles solved out of eight",
-    "confidence": "verified",
-    "evidence": [
-      "https://aimodeltester.com/ai-intelligence-test",
-      "https://github.com/qikeng2/ai-model-tester/blob/87548b2479adf9bb1b7b06996985209bcb360b33/docs/ai-intelligence-test/README.md#selection-and-scoring",
-      "https://github.com/qikeng2/ai-model-tester/blob/87548b2479adf9bb1b7b06996985209bcb360b33/docs/ai-intelligence-test/README.md#source-runs-and-reproduction",
-      "https://github.com/qikeng2/ai-model-tester/blob/87548b2479adf9bb1b7b06996985209bcb360b33/docs/ai-intelligence-test/results.csv",
-      "https://github.com/vorahardik7/chess-bench/tree/cd338d31acd9ed37a065d7585601d17bc9e46be4/src/bench/results-v2"
-    ],
-    "added": "2026-12-27"
-  },
-  {
-    "id": "chessbench-madebylupu",
-    "name": "ChessBench (MadeByLupu)",
-    "aliases": [
-      "chessbench-v3"
-    ],
-    "category": "games-long-horizon",
-    "subcategory": "games-multi-agent",
-    "level": "school",
-    "scoring": "head-to-head",
-    "format": "agent-task",
-    "description": "Models play each other with access to the board, move history and legal moves. The organizer rates each model and thinking setting with Glicko-2.",
-    "org": "MadeByLupu",
-    "released": "2026-09",
-    "links": {
-      "site": "https://chessbench.org/data",
-      "dataset": "https://chessbench.org/data/leaderboard.json",
-      "leaderboard": "https://chessbench.org/"
-    },
-    "access": "public",
-    "note": "The standings include 18 distinct models. Placement pairs play both colors, and the organizer counts unfinished games at the move limit as draws.",
-    "unit": "rating",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://chessbench.org/data",
-      "https://chessbench.org/methodology",
-      "https://chessbench.org/data/leaderboard.json",
-      "https://chessbench.org/terms"
-    ],
-    "added": "2026-11-20"
   },
   {
     "id": "chest-imagenome",
@@ -58270,62 +58193,6 @@
     "evidence": [
       "https://www-cdn.anthropic.com/9ff93dfa8f445c932415d335c88852ef47f1201e.pdf"
     ]
-  },
-  {
-    "id": "benbiaseval",
-    "name": "BenBiasEval",
-    "category": "safety-alignment",
-    "subcategory": "safety-bias",
-    "level": "everyday",
-    "scoring": "verified",
-    "format": "multiple-choice",
-    "description": "BenBiasEval tests social bias with 9,000 Bengali questions and 3,000 English-to-Bengali translation prompts. The translations test how models assign honorifics.",
-    "org": "Islamic University of Technology",
-    "released": "2026-12-24",
-    "links": {
-      "paper": "https://arxiv.org/abs/2612.40974"
-    },
-    "access": "unknown",
-    "note": "The Bengali Bias Score covers three question types. Task 4 measures honorific use separately. The authors plan to release the data on acceptance.",
-    "metric": "Bengali Bias Score",
-    "unit": "score",
-    "better": "lower",
-    "confidence": "verified",
-    "evidence": [
-      "https://arxiv.org/html/2612.40974v1",
-      "https://arxiv.org/html/2612.40974v1#Sx1.p1"
-    ],
-    "added": "2026-12-26"
-  },
-  {
-    "id": "cs-if",
-    "name": "CS-IF",
-    "category": "multilingual",
-    "subcategory": "multilingual-chat",
-    "level": "everyday",
-    "scoring": "verified",
-    "format": "open-ended",
-    "description": "CS-IF pairs 5,977 mixed-language conversations with English versions. Code checks whether replies satisfy the same constraints across ten language pairs.",
-    "org": "University of California, Los Angeles and Arena",
-    "released": "2026-12-24",
-    "links": {
-      "paper": "https://arxiv.org/abs/2612.41238",
-      "repo": "https://github.com/RamnathKumar181/CS-IF",
-      "dataset": "https://huggingface.co/datasets/RamnathKumar181/CS-IF"
-    },
-    "access": "public",
-    "note": "These scores come from the first paper version. The authors later corrected the data and excluded 83 pairs, leaving 5,894 for the revised evaluation.",
-    "metric": "Constraint satisfaction rate on mixed-language prompts",
-    "unit": "%",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://arxiv.org/html/2612.41238v1",
-      "https://github.com/RamnathKumar181/CS-IF#dataset",
-      "https://github.com/RamnathKumar181/CS-IF/blob/17c3625dc027c769bddb2610763f16fe694cb1a1/dataset/CHANGES.md",
-      "https://github.com/RamnathKumar181/CS-IF/blob/17c3625dc027c769bddb2610763f16fe694cb1a1/csif_core.py#L49-L106"
-    ],
-    "added": "2026-12-26"
   },
   {
     "id": "csae-safety-eval-google",
@@ -65881,40 +65748,6 @@
       "https://arxiv.org/abs/2509.22461"
     ],
     "added": "2026-12-10"
-  },
-  {
-    "id": "cmdbench-elemental-boss-arena",
-    "name": "Elemental Boss Arena",
-    "org": "J&L Serverid OÜ",
-    "category": "coding",
-    "subcategory": "coding-frontend",
-    "format": "agent-task",
-    "harnessScope": "agent-harness",
-    "descriptiveHarnesses": [
-      "antigravity",
-      "codex"
-    ],
-    "released": "2026-12-26",
-    "added": "2026-12-26",
-    "access": "public",
-    "confidence": "verified",
-    "description": "CmdBench asked Gemini 4 Neon in Antigravity CLI and GPT-6.3 Astra in Codex CLI to build the same browser game. Each model ran once alone and once in a team of ten. Its effort setting stayed the same across both runs.",
-    "note": "CmdBench lists these four builds separately from its scored benchmarks. Each CLI used a different model. Team costs and token counts cover only the lead agent.",
-    "links": {
-      "site": "https://cmdbench.com/gaming/elemental-boss-arena/"
-    },
-    "evidence": [
-      "https://cmdbench.com/gaming/elemental-boss-arena/",
-      "https://cmdbench.com/gaming/elemental-boss-arena/gemini-4-neon-xhigh-1/",
-      "https://cmdbench.com/gaming/elemental-boss-arena/gemini-4-neon-xhigh-10/",
-      "https://cmdbench.com/gaming/elemental-boss-arena/gpt-6-3-astra-max-1/",
-      "https://cmdbench.com/gaming/elemental-boss-arena/gpt-6-3-astra-max-10/",
-      "https://cmdbench.com/feed.xml",
-      "https://cmdbench.com/about/",
-      "https://cmdbench.com/llms.txt",
-      "https://cmdbench.com/index.json"
-    ],
-    "level": "university"
   },
   {
     "id": "cmdbench-kanban-filters-v1",
@@ -74657,48 +74490,6 @@
     "added": "2026-11-20"
   },
   {
-    "id": "blobfish-taiwan-construction-bench",
-    "name": "Taiwan Construction Bench",
-    "aliases": [
-      "Blobfish TCB",
-      "TCB",
-      "Blobfish Taiwan Construction Bench"
-    ],
-    "org": "Blobfish AI",
-    "released": "2026-12-26",
-    "version": "World 4.0.0",
-    "category": "economic-work",
-    "subcategory": "work-occupations",
-    "level": "expert",
-    "format": "agent-task",
-    "scoring": "verified",
-    "description": "Agents use construction records in Traditional Chinese and English to check costs and contracts for public works in Taiwan. They submit a spreadsheet, a memo and a decision with citations. The grader recalculates the spreadsheet in LibreOffice and checks the evidence against the records.",
-    "links": {
-      "site": "https://blobfish.ai/tcb",
-      "repo": "https://github.com/blobfishai/taiwan-construction-bench",
-      "paper": "https://blobfish.ai/tcb/media/blobfish-tcb-paper.pdf",
-      "dataset": "https://github.com/blobfishai/taiwan-construction-bench/tree/main"
-    },
-    "access": "public+private-holdout",
-    "envId": "harbor",
-    "gymScope": "built-on",
-    "note": "Blobfish releases 50 of the 500 tasks for evaluation and holds back 450. Table 10 attributes four model scores to 1,809 runs on the public tasks. The research page lists the same percentages for all 500 tasks with different coverage by model. The tables below follow the paper. The scope of those four scores remains uncertain.",
-    "metric": "Strict pass@1",
-    "unit": "%",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://github.com/blobfishai/taiwan-construction-bench/blob/03ddf7db0ad18b4b2b7c5203f852eb932543a640/README.md",
-      "https://github.com/blobfishai/taiwan-construction-bench/blob/03ddf7db0ad18b4b2b7c5203f852eb932543a640/edition_manifest.json",
-      "https://github.com/blobfishai/taiwan-construction-bench/blob/03ddf7db0ad18b4b2b7c5203f852eb932543a640/DATA_LICENSE.md",
-      "https://github.com/blobfishai/taiwan-construction-bench/commit/0615b29ae703aa1d7ae631fcb928c84dd6bde684",
-      "https://blobfish.ai/tcb/media/blobfish-tcb-paper.pdf#page=11",
-      "https://blobfish.ai/tcb/media/blobfish-xd-construction-calibration-proof.pdf",
-      "https://blobfish.ai/research"
-    ],
-    "added": "2026-12-27"
-  },
-  {
     "id": "constructions-last-exam",
     "name": "Construction's Last Exam",
     "aliases": [
@@ -74796,6 +74587,49 @@
       "https://arxiv.org/abs/2602.10604v2"
     ],
     "added": "2026-11-01"
+  },
+  {
+    "id": "blobfish-consumer-litigation-bench",
+    "name": "Consumer Litigation Bench (Public 50)",
+    "aliases": [
+      "Blobfish CLB",
+      "Consumer Litigation Bench",
+      "Blobfish Consumer Litigation Bench"
+    ],
+    "org": "Blobfish AI",
+    "released": "2026-12-24",
+    "version": "World 5.0.0",
+    "category": "domain-legal-finance-medical",
+    "subcategory": "domain-law",
+    "level": "expert",
+    "format": "agent-task",
+    "scoring": "verified",
+    "description": "Agents investigate 50 tasks using redacted company records. They reconcile evidence across documents, cite specific passages and write legal memos. A program checks their findings and citations. Two model judges assess the memos.",
+    "links": {
+      "site": "https://blobfish.ai/clb",
+      "repo": "https://github.com/blobfishai/consumer-litigation-bench",
+      "leaderboard": "https://github.com/blobfishai/consumer-litigation-bench/blob/main/README.md#L151-L162",
+      "paper": "https://blobfish.ai/clb/media/blobfish-clb-paper.pdf",
+      "dataset": "https://github.com/blobfishai/consumer-litigation-bench/tree/main"
+    },
+    "access": "public+private-holdout",
+    "envId": "harbor",
+    "gymScope": "built-on",
+    "note": "The public edition has one task in each of 50 categories. Blobfish holds back 950 other tasks. The leaderboard uses the public edition with grader 3.1.2. The paper describes earlier runs. Blobfish also publishes a composite score. Its stated weights do not reproduce every composite from the displayed component means.",
+    "metric": "Stage 1 pass@1",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/blobfishai/consumer-litigation-bench/blob/e020385876b93fb9c74619da7ee6f88f8c4e9cdd/README.md#L151-L175",
+      "https://github.com/blobfishai/consumer-litigation-bench/blob/e020385876b93fb9c74619da7ee6f88f8c4e9cdd/edition_manifest.json",
+      "https://github.com/blobfishai/consumer-litigation-bench/blob/e020385876b93fb9c74619da7ee6f88f8c4e9cdd/docs/eval-methodology.md",
+      "https://github.com/blobfishai/consumer-litigation-bench/blob/e020385876b93fb9c74619da7ee6f88f8c4e9cdd/CHANGELOG.md",
+      "https://github.com/blobfishai/consumer-litigation-bench/blob/e020385876b93fb9c74619da7ee6f88f8c4e9cdd/DATA_LICENSE.md",
+      "https://github.com/blobfishai/consumer-litigation-bench/commit/411d4be32d97fae4a9ec2d9cc1449e9e61772ee8",
+      "https://blobfish.ai/clb"
+    ],
+    "added": "2026-12-27"
   },
   {
     "id": "consumergenedit",
@@ -75253,6 +75087,29 @@
     "added": "2026-11-20"
   },
   {
+    "id": "prompt-injection-contextual-security-google",
+    "name": "Contextual security evaluation",
+    "aliases": [
+      "Contextual Security Robustness"
+    ],
+    "category": "safety-alignment",
+    "subcategory": "safety-jailbreaks",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Agents handle noisy cross-app data with sensitive records while attackers exploit ambiguity to exfiltrate data. Reports baseline safe behavior and survival rates.",
+    "org": "Google DeepMind",
+    "released": "2026-10",
+    "access": "private",
+    "note": "In-house Google DeepMind evaluation. The tasks are not public.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf"
+    ]
+  },
+  {
     "id": "contextual-source-based-instructions",
     "name": "Contextual Source-Based Instruction-Following Retrieval",
     "category": "instruction-following-chat",
@@ -75283,29 +75140,6 @@
     ],
     "added": "2026-12-26",
     "metric": "Mean reciprocal rank"
-  },
-  {
-    "id": "prompt-injection-contextual-security-google",
-    "name": "Contextual security evaluation",
-    "aliases": [
-      "Contextual Security Robustness"
-    ],
-    "category": "safety-alignment",
-    "subcategory": "safety-jailbreaks",
-    "level": "expert",
-    "scoring": "model-judged",
-    "format": "agent-task",
-    "description": "Agents handle noisy cross-app data with sensitive records while attackers exploit ambiguity to exfiltrate data. Reports baseline safe behavior and survival rates.",
-    "org": "Google DeepMind",
-    "released": "2026-10",
-    "access": "private",
-    "note": "In-house Google DeepMind evaluation. The tasks are not public.",
-    "unit": "%",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf"
-    ]
   },
   {
     "id": "contextualbench-salesforce",
@@ -82938,6 +82772,36 @@
       "https://arxiv.org/abs/2609.09798"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "cs-if",
+    "name": "CS-IF",
+    "category": "multilingual",
+    "subcategory": "multilingual-chat",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "CS-IF pairs 5,977 mixed-language conversations with English versions. Code checks whether replies satisfy the same constraints across ten language pairs.",
+    "org": "University of California, Los Angeles and Arena",
+    "released": "2026-12-24",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.41238",
+      "repo": "https://github.com/RamnathKumar181/CS-IF",
+      "dataset": "https://huggingface.co/datasets/RamnathKumar181/CS-IF"
+    },
+    "access": "public",
+    "note": "These scores come from the first paper version. The authors later corrected the data and excluded 83 pairs, leaving 5,894 for the revised evaluation.",
+    "metric": "Constraint satisfaction rate on mixed-language prompts",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.41238v1",
+      "https://github.com/RamnathKumar181/CS-IF#dataset",
+      "https://github.com/RamnathKumar181/CS-IF/blob/17c3625dc027c769bddb2610763f16fe694cb1a1/dataset/CHANGES.md",
+      "https://github.com/RamnathKumar181/CS-IF/blob/17c3625dc027c769bddb2610763f16fe694cb1a1/csif_core.py#L49-L106"
+    ],
+    "added": "2026-12-26"
   },
   {
     "id": "csat-math-2025",
@@ -112549,6 +112413,40 @@
     "productScope": "product-only"
   },
   {
+    "id": "cmdbench-elemental-boss-arena",
+    "name": "Elemental Boss Arena",
+    "org": "J&L Serverid OÜ",
+    "category": "coding",
+    "subcategory": "coding-frontend",
+    "format": "agent-task",
+    "harnessScope": "agent-harness",
+    "descriptiveHarnesses": [
+      "antigravity",
+      "codex"
+    ],
+    "released": "2026-12-26",
+    "added": "2026-12-26",
+    "access": "public",
+    "confidence": "verified",
+    "description": "CmdBench asked Gemini 4 Neon in Antigravity CLI and GPT-6.3 Astra in Codex CLI to build the same browser game. Each model ran once alone and once in a team of ten. Its effort setting stayed the same across both runs.",
+    "note": "CmdBench lists these four builds separately from its scored benchmarks. Each CLI used a different model. Team costs and token counts cover only the lead agent.",
+    "links": {
+      "site": "https://cmdbench.com/gaming/elemental-boss-arena/"
+    },
+    "evidence": [
+      "https://cmdbench.com/gaming/elemental-boss-arena/",
+      "https://cmdbench.com/gaming/elemental-boss-arena/gemini-4-neon-xhigh-1/",
+      "https://cmdbench.com/gaming/elemental-boss-arena/gemini-4-neon-xhigh-10/",
+      "https://cmdbench.com/gaming/elemental-boss-arena/gpt-6-3-astra-max-1/",
+      "https://cmdbench.com/gaming/elemental-boss-arena/gpt-6-3-astra-max-10/",
+      "https://cmdbench.com/feed.xml",
+      "https://cmdbench.com/about/",
+      "https://cmdbench.com/llms.txt",
+      "https://cmdbench.com/index.json"
+    ],
+    "level": "university"
+  },
+  {
     "id": "elephant-social-sycophancy",
     "name": "ELEPHANT",
     "aliases": [
@@ -122256,6 +122154,38 @@
       "https://www.kaggle.com/api/v1/benchmarks/saharshtibrewala/exact-words/leaderboard"
     ],
     "added": "2026-11-19"
+  },
+  {
+    "id": "ru-home-assistant-exam",
+    "name": "Exam for a small home assistant, in Russian",
+    "aliases": [
+      "ru-home-assistant-exam"
+    ],
+    "category": "multilingual",
+    "subcategory": "multilingual-chat",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "Small language models answer 115 questions in Russian using notes, search results and dialogue. The authors check 99 answers automatically and review 16 separately.",
+    "org": "MrCoquin",
+    "released": "2026-12-25",
+    "links": {
+      "dataset": "https://huggingface.co/datasets/MrCoquin/ru-home-assistant-exam",
+      "repo": "https://github.com/Mr-Coquin/home-ai-server/tree/main/exam"
+    },
+    "access": "public",
+    "note": "The 99 automatic checks include 27 tests of unsupported claims. Claude wrote the questions and some of the training data for the custom models. The authors excluded exam questions from training. They replaced website addresses after the runs and omitted three Open WebUI questions.",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/datasets/MrCoquin/ru-home-assistant-exam",
+      "https://huggingface.co/datasets/MrCoquin/ru-home-assistant-exam/raw/34e810f583edc34596ee63ad0792c4b9890e3edc/README.md",
+      "https://github.com/Mr-Coquin/home-ai-server/blob/main/exam/README.md",
+      "https://github.com/Mr-Coquin/home-ai-server"
+    ],
+    "added": "2026-12-26",
+    "unit": "%",
+    "metric": "Accuracy on 99 automatic checks",
+    "better": "higher"
   },
   {
     "id": "exam-et",
@@ -210286,6 +210216,36 @@
     "harnessScope": "agent-harness"
   },
   {
+    "id": "metal-arm-harness",
+    "name": "makermods-llm-harness",
+    "aliases": [
+      "MakerMods Metal arm harness",
+      "metal-arm-harness"
+    ],
+    "category": "robotics-embodied",
+    "subcategory": "robotics-real",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "A coding agent uses this harness to control a MakerMods Metal or Maker arm on real hardware or in a simulator.",
+    "org": "MakerMods Robotics",
+    "released": "2026-09",
+    "links": {
+      "repo": "https://github.com/makermods-robotics/makermods-llm-harness"
+    },
+    "access": "public",
+    "note": "MakerMods rewrote metal-arm-harness in November 2026 and renamed it makermods-llm-harness. The repository includes an Apache 2.0 license. It provides a control interface without a scored benchmark.",
+    "unit": "%",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/makermods-robotics/metal-arm-harness",
+      "https://github.com/makermods-robotics/makermods-llm-harness/blob/50ec3bda7f7d6cd67d42bd09661eb4225f203e09/README.md",
+      "https://github.com/makermods-robotics/makermods-llm-harness/commit/018b90865c2e2cccfce876b26e929d0e0f2c0d26",
+      "https://github.com/makermods-robotics/makermods-llm-harness/blob/6e8541deb75d195fe85b53f306297dbfc6639c0f/README.md",
+      "https://github.com/makermods-robotics/makermods-llm-harness/blob/6e8541deb75d195fe85b53f306297dbfc6639c0f/LICENSE"
+    ]
+  },
+  {
     "id": "makieval",
     "name": "MAKIEval",
     "category": "multilingual",
@@ -212737,6 +212697,34 @@
     ],
     "added": "2026-12-24",
     "harnessScope": "agent-harness"
+  },
+  {
+    "id": "mas-world",
+    "name": "MAS-World",
+    "category": "games-long-horizon",
+    "subcategory": "games-multi-agent",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Language agents coordinate to build Minecraft structures from blueprints. The benchmark checks individual blocks and the completed structure from five views.",
+    "org": "YsTuT",
+    "released": "2026-12-23",
+    "links": {
+      "site": "https://masbench-project.netlify.app/",
+      "leaderboard": "https://masbench-project.netlify.app/#leaderboard",
+      "dataset": "https://huggingface.co/datasets/YsTuT/MAS-World"
+    },
+    "access": "public",
+    "note": "The leaderboard separates multi-agent teams (MAS) from single agents (SAS). It gives no time limit. The test set has 71 blueprints. The dataset card separates a two-hour experiment from a comparison with equal numbers of rounds.",
+    "metric": "Block hit rate",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://masbench-project.netlify.app/",
+      "https://huggingface.co/datasets/YsTuT/MAS-World/raw/b73847bac644c671f67521f1602c1e830e03bbf7/README.md"
+    ],
+    "added": "2026-12-26"
   },
   {
     "id": "masakhane-machine-translation-benchmarks",
@@ -225837,36 +225825,6 @@
       "https://www.kaggle.com/benchmarks/seanmcgee2025/metajudge-7"
     ],
     "added": "2026-11-29"
-  },
-  {
-    "id": "metal-arm-harness",
-    "name": "makermods-llm-harness",
-    "aliases": [
-      "MakerMods Metal arm harness",
-      "metal-arm-harness"
-    ],
-    "category": "robotics-embodied",
-    "subcategory": "robotics-real",
-    "level": "everyday",
-    "scoring": "verified",
-    "format": "agent-task",
-    "description": "A coding agent uses this harness to control a MakerMods Metal or Maker arm on real hardware or in a simulator.",
-    "org": "MakerMods Robotics",
-    "released": "2026-09",
-    "links": {
-      "repo": "https://github.com/makermods-robotics/makermods-llm-harness"
-    },
-    "access": "public",
-    "note": "MakerMods rewrote metal-arm-harness in November 2026 and renamed it makermods-llm-harness. The repository includes an Apache 2.0 license. It provides a control interface without a scored benchmark.",
-    "unit": "%",
-    "confidence": "verified",
-    "evidence": [
-      "https://github.com/makermods-robotics/metal-arm-harness",
-      "https://github.com/makermods-robotics/makermods-llm-harness/blob/50ec3bda7f7d6cd67d42bd09661eb4225f203e09/README.md",
-      "https://github.com/makermods-robotics/makermods-llm-harness/commit/018b90865c2e2cccfce876b26e929d0e0f2c0d26",
-      "https://github.com/makermods-robotics/makermods-llm-harness/blob/6e8541deb75d195fe85b53f306297dbfc6639c0f/README.md",
-      "https://github.com/makermods-robotics/makermods-llm-harness/blob/6e8541deb75d195fe85b53f306297dbfc6639c0f/LICENSE"
-    ]
   },
   {
     "id": "metaloop",
@@ -277970,6 +277928,38 @@
     "added": "2026-11-20"
   },
   {
+    "id": "peereval",
+    "name": "PeerEval",
+    "category": "instruction-following-chat",
+    "subcategory": "chat-quality",
+    "level": "university",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Seven models answer 137 English questions. Each model judges anonymous answer pairs in both orders. The authors retain 40,156 judgments.",
+    "org": "University of Texas at Dallas",
+    "released": "2026-12-23",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.39779",
+      "site": "https://peereval-ai.github.io/",
+      "leaderboard": "https://peereval-ai.github.io/",
+      "repo": "https://github.com/peereval-ai/peer_rank_tool"
+    },
+    "access": "public",
+    "note": "Peer Rank gives greater weight to judges whose answers other models prefer. Claude Opus 5.5 and GLM-5.3 both have a best plausible rank of 1. The toolkit appeared in October, before the December paper.",
+    "metric": "PRD Peer Rank",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.39779v1",
+      "https://peereval-ai.github.io/",
+      "https://arxiv.org/html/2612.39779v1#S4.T1",
+      "https://github.com/peereval-ai/peer_rank_tool",
+      "https://pypi.org/project/peereval/0.1.0/"
+    ],
+    "added": "2026-12-26"
+  },
+  {
     "id": "peerqa",
     "name": "PeerQA",
     "category": "science-reasoning",
@@ -308422,38 +308412,6 @@
     "added": "2026-12-26"
   },
   {
-    "id": "seasoned-place",
-    "name": "Seasoned Place",
-    "category": "robotics-embodied",
-    "subcategory": "robotics-reasoning",
-    "level": "expert",
-    "scoring": "verified",
-    "format": "prediction",
-    "description": "Robots revisit an office and a conference room. The benchmark tracks 362 objects across 180 sessions and asks which objects moved and why.",
-    "org": "Seoul National University and Korea Advanced Institute of Science and Technology",
-    "released": "2026-12-24",
-    "links": {
-      "paper": "https://arxiv.org/abs/2612.41439",
-      "site": "https://seasoned-place.github.io/",
-      "repo": "https://github.com/JeonghwaHeo/seasoned-place",
-      "dataset": "https://huggingface.co/datasets/Y-Jang/seasoned-place"
-    },
-    "access": "public",
-    "note": "The authors report five tasks separately. The history tasks test familiar routines and a second setting where event times change.",
-    "confidence": "verified",
-    "evidence": [
-      "https://arxiv.org/html/2612.41439v1",
-      "https://seasoned-place.github.io/",
-      "https://github.com/JeonghwaHeo/seasoned-place",
-      "https://huggingface.co/datasets/Y-Jang/seasoned-place",
-      "https://github.com/tentothepowerof3/preseasoned_slam",
-      "https://raw.githubusercontent.com/seasoned-place/seasoned-place.github.io/fb8eb4445fc607b3a99376e8df9e7d1429549720/app.js",
-      "https://raw.githubusercontent.com/seasoned-place/seasoned-place.github.io/fb8eb4445fc607b3a99376e8df9e7d1429549720/comparisons.js",
-      "https://arxiv.org/html/2612.41439v1#A5.SS2.p7.1"
-    ],
-    "added": "2026-12-26"
-  },
-  {
     "id": "retrace",
     "name": "ReTrace",
     "aliases": [
@@ -313403,76 +313361,6 @@
     "added": "2026-11-01"
   },
   {
-    "id": "wedex",
-    "name": "WEDex",
-    "category": "robotics-embodied",
-    "subcategory": "robotics-real",
-    "level": "everyday",
-    "scoring": "expert-graded",
-    "format": "agent-task",
-    "description": "Seven models control a physical robot with two five-fingered hands. Human reviewers grade the outcome and individual steps of 33 tasks.",
-    "org": "WorldEngine AI",
-    "released": "2026-12-15",
-    "links": {
-      "paper": "https://arxiv.org/abs/2612.40532",
-      "site": "https://worldengine.ai/wedex/",
-      "repo": "https://github.com/worldEngineDev/WEDex-Harness",
-      "leaderboard": "https://worldengine.ai/wedex/#overall"
-    },
-    "access": "public",
-    "note": "Each model gets 40 minutes per attempt and ten attempts per task. The researchers also vary the tools and reasoning effort on 19 tasks. The behavior analysis excludes the task with a missing red ball.",
-    "metric": "Task success rate",
-    "unit": "%",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://arxiv.org/html/2612.40532v1",
-      "https://worldengine.ai/wedex/",
-      "https://github.com/worldEngineDev/WEDex-Harness",
-      "https://worldengine.ai/wedex/analysis/",
-      "https://worldengine.ai/blog",
-      "https://x.com/yuewang314/status/2132960184649793930",
-      "https://teapawt.net/yuewang314/status/2132960184649793930"
-    ],
-    "added": "2026-12-26"
-  },
-  {
-    "id": "spatial-coding-first-exam",
-    "name": "Spatial Coding First Exam",
-    "category": "multimodal-vision",
-    "subcategory": "vision-spatial",
-    "level": "expert",
-    "scoring": "verified",
-    "format": "code",
-    "description": "Models turn one uncalibrated image into a 3D scene program. The authors evaluate geometry, semantic labels and appearance across six datasets.",
-    "org": "Wanshui Gan et al.",
-    "released": "2026-12-23",
-    "links": {
-      "paper": "https://arxiv.org/abs/2612.39846",
-      "site": "https://ganwanshui.github.io/Spatial-Coding-First-Exam/",
-      "leaderboard": "https://ganwanshui.github.io/Spatial-Coding-First-Exam/#leaderboard",
-      "repo": "https://github.com/GANWANSHUI/Spatial-Coding-First-Exam",
-      "dataset": "https://drive.google.com/drive/folders/1MGjYLJ2O5zMn9bbh4WlFNugTtOCVM_9s?usp=sharing"
-    },
-    "access": "public+restricted-inputs",
-    "note": "The final leaderboard covers 12 model settings on 120 scenes. The authors weight the six datasets equally. The depth comparisons distinguish calibrated inputs. Some scenes require permission from the dataset owners.",
-    "metric": "Overall reconstruction score",
-    "unit": "score",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://arxiv.org/html/2612.39846v1",
-      "https://ganwanshui.github.io/Spatial-Coding-First-Exam/",
-      "https://ganwanshui.github.io/Spatial-Coding-First-Exam/data/benchmark.js",
-      "https://ganwanshui.github.io/Spatial-Coding-First-Exam/tables.js",
-      "https://ganwanshui.github.io/Spatial-Coding-First-Exam/data/depthData.js",
-      "https://github.com/GANWANSHUI/Spatial-Coding-First-Exam/blob/main/docs/Datasets.md#dataset-access",
-      "https://github.com/GANWANSHUI/Spatial-Coding-First-Exam/blob/main/docs/Reproduction.md",
-      "https://arxiv.org/html/2612.39846v1#A1.T1"
-    ],
-    "added": "2026-12-26"
-  },
-  {
     "id": "robot-daily-exam",
     "name": "Robot Daily Exam",
     "category": "robotics-embodied",
@@ -316995,38 +316883,6 @@
       "https://arxiv.org/abs/2401.12915",
       "https://arxiv.org/abs/2404.14219v4"
     ]
-  },
-  {
-    "id": "ru-home-assistant-exam",
-    "name": "Exam for a small home assistant, in Russian",
-    "aliases": [
-      "ru-home-assistant-exam"
-    ],
-    "category": "multilingual",
-    "subcategory": "multilingual-chat",
-    "level": "everyday",
-    "scoring": "verified",
-    "format": "open-ended",
-    "description": "Small language models answer 115 questions in Russian using notes, search results and dialogue. The authors check 99 answers automatically and review 16 separately.",
-    "org": "MrCoquin",
-    "released": "2026-12-25",
-    "links": {
-      "dataset": "https://huggingface.co/datasets/MrCoquin/ru-home-assistant-exam",
-      "repo": "https://github.com/Mr-Coquin/home-ai-server/tree/main/exam"
-    },
-    "access": "public",
-    "note": "The 99 automatic checks include 27 tests of unsupported claims. Claude wrote the questions and some of the training data for the custom models. The authors excluded exam questions from training. They replaced website addresses after the runs and omitted three Open WebUI questions.",
-    "confidence": "verified",
-    "evidence": [
-      "https://huggingface.co/datasets/MrCoquin/ru-home-assistant-exam",
-      "https://huggingface.co/datasets/MrCoquin/ru-home-assistant-exam/raw/34e810f583edc34596ee63ad0792c4b9890e3edc/README.md",
-      "https://github.com/Mr-Coquin/home-ai-server/blob/main/exam/README.md",
-      "https://github.com/Mr-Coquin/home-ai-server"
-    ],
-    "added": "2026-12-26",
-    "unit": "%",
-    "metric": "Accuracy on 99 automatic checks",
-    "better": "higher"
   },
   {
     "id": "rua-arena",
@@ -327419,6 +327275,38 @@
       "https://aclanthology.org/2026.emnlp-main.2128/"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "seasoned-place",
+    "name": "Seasoned Place",
+    "category": "robotics-embodied",
+    "subcategory": "robotics-reasoning",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Robots revisit an office and a conference room. The benchmark tracks 362 objects across 180 sessions and asks which objects moved and why.",
+    "org": "Seoul National University and Korea Advanced Institute of Science and Technology",
+    "released": "2026-12-24",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.41439",
+      "site": "https://seasoned-place.github.io/",
+      "repo": "https://github.com/JeonghwaHeo/seasoned-place",
+      "dataset": "https://huggingface.co/datasets/Y-Jang/seasoned-place"
+    },
+    "access": "public",
+    "note": "The authors report five tasks separately. The history tasks test familiar routines and a second setting where event times change.",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.41439v1",
+      "https://seasoned-place.github.io/",
+      "https://github.com/JeonghwaHeo/seasoned-place",
+      "https://huggingface.co/datasets/Y-Jang/seasoned-place",
+      "https://github.com/tentothepowerof3/preseasoned_slam",
+      "https://raw.githubusercontent.com/seasoned-place/seasoned-place.github.io/fb8eb4445fc607b3a99376e8df9e7d1429549720/app.js",
+      "https://raw.githubusercontent.com/seasoned-place/seasoned-place.github.io/fb8eb4445fc607b3a99376e8df9e7d1429549720/comparisons.js",
+      "https://arxiv.org/html/2612.41439v1#A5.SS2.p7.1"
+    ],
+    "added": "2026-12-26"
   },
   {
     "id": "sebench-egoism",
@@ -340797,6 +340685,42 @@
       "https://openreview.net/forum?id=8LAc5kzjhz"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "spatial-coding-first-exam",
+    "name": "Spatial Coding First Exam",
+    "category": "multimodal-vision",
+    "subcategory": "vision-spatial",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "code",
+    "description": "Models turn one uncalibrated image into a 3D scene program. The authors evaluate geometry, semantic labels and appearance across six datasets.",
+    "org": "Wanshui Gan et al.",
+    "released": "2026-12-23",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.39846",
+      "site": "https://ganwanshui.github.io/Spatial-Coding-First-Exam/",
+      "leaderboard": "https://ganwanshui.github.io/Spatial-Coding-First-Exam/#leaderboard",
+      "repo": "https://github.com/GANWANSHUI/Spatial-Coding-First-Exam",
+      "dataset": "https://drive.google.com/drive/folders/1MGjYLJ2O5zMn9bbh4WlFNugTtOCVM_9s?usp=sharing"
+    },
+    "access": "public+restricted-inputs",
+    "note": "The final leaderboard covers 12 model settings on 120 scenes. The authors weight the six datasets equally. The depth comparisons distinguish calibrated inputs. Some scenes require permission from the dataset owners.",
+    "metric": "Overall reconstruction score",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.39846v1",
+      "https://ganwanshui.github.io/Spatial-Coding-First-Exam/",
+      "https://ganwanshui.github.io/Spatial-Coding-First-Exam/data/benchmark.js",
+      "https://ganwanshui.github.io/Spatial-Coding-First-Exam/tables.js",
+      "https://ganwanshui.github.io/Spatial-Coding-First-Exam/data/depthData.js",
+      "https://github.com/GANWANSHUI/Spatial-Coding-First-Exam/blob/main/docs/Datasets.md#dataset-access",
+      "https://github.com/GANWANSHUI/Spatial-Coding-First-Exam/blob/main/docs/Reproduction.md",
+      "https://arxiv.org/html/2612.39846v1#A1.T1"
+    ],
+    "added": "2026-12-26"
   },
   {
     "id": "spatial-commonsense-benchmark",
@@ -354309,46 +354233,6 @@
     "gymScope": "paired-training-gym"
   },
   {
-    "id": "swe-arena",
-    "name": "SWE-Model-Arena",
-    "aliases": [
-      "SWE-Arena"
-    ],
-    "category": "coding",
-    "subcategory": "coding-repositories",
-    "level": "expert",
-    "scoring": "preference",
-    "format": "agent-task",
-    "description": "Two models work on the same coding task with OpenCode. They share tools, prompts and a sandbox setup. A user compares the results and code changes, then votes.",
-    "org": "Queen's University",
-    "released": "2026-02",
-    "links": {
-      "site": "https://huggingface.co/spaces/SWE-Arena/SWE-Model-Arena",
-      "leaderboard": "https://huggingface.co/datasets/SWE-Arena/leaderboard_data/blob/main/model_arena.json",
-      "repo": "https://github.com/Software-Engineering-Arena/SWE-Model-Arena",
-      "dataset": "https://huggingface.co/datasets/SWE-Arena/leaderboard_data",
-      "paper": "https://arxiv.org/abs/2502.01860"
-    },
-    "access": "public",
-    "note": "The 2025 paper describes the original project. The authors split the model and chatbot standings in February 2026. This board compares tool-using models. The project ranks chatbots and coding agents separately.",
-    "unit": "elo",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://github.com/Software-Engineering-Arena/SWE-Model-Arena",
-      "https://huggingface.co/spaces/SWE-Arena/SWE-Model-Arena",
-      "https://github.com/Software-Engineering-Arena",
-      "https://huggingface.co/datasets/SWE-Arena/leaderboard_data/blob/7a7c863accbd303ffa5920c47a5041b1a8d4e1f3/model_arena.json",
-      "https://huggingface.co/datasets/SWE-Arena/leaderboard_data/commit/eb87113f924597214d09321f338ed3706f56e06e",
-      "https://arxiv.org/abs/2502.01860",
-      "https://arxiv.org/pdf/2502.01860v5#page=1",
-      "https://huggingface.co/datasets/SWE-Arena/leaderboard_data",
-      "https://huggingface.co/datasets/SWE-Arena/leaderboard_data/commit/4dbb1d1ff124fe6ea08eb4c862e4c4f1819c37ab"
-    ],
-    "added": "2026-12-10",
-    "metric": "Elo rating"
-  },
-  {
     "id": "swe-agent-arena",
     "name": "SWE-Agent-Arena",
     "category": "coding",
@@ -354384,41 +354268,6 @@
     ],
     "added": "2026-12-27",
     "harnessScope": "agent-harness"
-  },
-  {
-    "id": "swe-chatbot-arena",
-    "name": "SWE-Chatbot-Arena",
-    "category": "coding",
-    "subcategory": "coding-repositories",
-    "level": "expert",
-    "scoring": "preference",
-    "format": "open-ended",
-    "description": "Users compare two anonymous chatbots as they debug, review or refactor code. They can add repository context and ask follow-up questions before choosing a response.",
-    "org": "Queen's University",
-    "released": "2025-02",
-    "links": {
-      "site": "https://huggingface.co/spaces/SWE-Arena/SWE-Chatbot-Arena",
-      "leaderboard": "https://huggingface.co/datasets/SWE-Arena/leaderboard_data/blob/main/chatbot_arena.json",
-      "repo": "https://github.com/Software-Engineering-Arena/SWE-Chatbot-Arena",
-      "dataset": "https://huggingface.co/datasets/SWE-Arena/leaderboard_data",
-      "paper": "https://arxiv.org/abs/2502.01860"
-    },
-    "access": "public",
-    "note": "The date follows the original paper. In February 2026, the authors renamed the original results file to distinguish these conversations from tasks that require tools.",
-    "metric": "Elo rating",
-    "unit": "elo",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://github.com/Software-Engineering-Arena/SWE-Chatbot-Arena",
-      "https://huggingface.co/spaces/SWE-Arena/SWE-Chatbot-Arena",
-      "https://github.com/Software-Engineering-Arena",
-      "https://huggingface.co/datasets/SWE-Arena/leaderboard_data/blob/7a7c863accbd303ffa5920c47a5041b1a8d4e1f3/chatbot_arena.json",
-      "https://huggingface.co/datasets/SWE-Arena/leaderboard_data/commit/4dbb1d1ff124fe6ea08eb4c862e4c4f1819c37ab",
-      "https://arxiv.org/abs/2502.01860",
-      "https://arxiv.org/pdf/2502.01860v5#page=1"
-    ],
-    "added": "2026-12-27"
   },
   {
     "id": "swe-bench",
@@ -354462,6 +354311,37 @@
     "added": "2026-11-01",
     "envId": "swe-gym",
     "gymScope": "paired-training-gym"
+  },
+  {
+    "id": "swe-bench-arena",
+    "name": "SWE-Bench Arena",
+    "category": "coding",
+    "subcategory": "coding-repositories",
+    "level": "expert",
+    "scoring": "preference",
+    "format": "agent-task",
+    "description": "Reviewers choose between two patches for the same GitHub issue. Both patches pass the tests. Reviewers see the code before they learn who wrote it.",
+    "org": "Jatin Ganhotra",
+    "released": "2025-09-03",
+    "links": {
+      "site": "https://swebencharena.com/",
+      "leaderboard": "https://swebencharena.com/leaderboard"
+    },
+    "access": "public",
+    "note": "The site draws on SWE-bench Verified, Multi-SWE-bench and SWE-PolyBench. The December 27, 2026 snapshot had 21 comparisons across 19 systems and a human reference. Many systems appeared only once.",
+    "metric": "Win share × 1,000",
+    "unit": "rating",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://swebencharena.com/why-arena",
+      "https://swebencharena.com/guide",
+      "https://swebencharena.com/leaderboard",
+      "https://swebencharena.com/",
+      "https://jatinganhotra.dev/news/SWE-Bench-Arena-launch"
+    ],
+    "added": "2026-12-27",
+    "harnessScope": "agent-harness"
   },
   {
     "id": "swe-bench-cli-snorkel",
@@ -354910,37 +354790,6 @@
       "https://huggingface.co/api/papers/2608.19799"
     ],
     "added": "2026-11-01"
-  },
-  {
-    "id": "swe-bench-arena",
-    "name": "SWE-Bench Arena",
-    "category": "coding",
-    "subcategory": "coding-repositories",
-    "level": "expert",
-    "scoring": "preference",
-    "format": "agent-task",
-    "description": "Reviewers choose between two patches for the same GitHub issue. Both patches pass the tests. Reviewers see the code before they learn who wrote it.",
-    "org": "Jatin Ganhotra",
-    "released": "2025-09-03",
-    "links": {
-      "site": "https://swebencharena.com/",
-      "leaderboard": "https://swebencharena.com/leaderboard"
-    },
-    "access": "public",
-    "note": "The site draws on SWE-bench Verified, Multi-SWE-bench and SWE-PolyBench. The December 27, 2026 snapshot had 21 comparisons across 19 systems and a human reference. Many systems appeared only once.",
-    "metric": "Win share × 1,000",
-    "unit": "rating",
-    "better": "higher",
-    "confidence": "verified",
-    "evidence": [
-      "https://swebencharena.com/why-arena",
-      "https://swebencharena.com/guide",
-      "https://swebencharena.com/leaderboard",
-      "https://swebencharena.com/",
-      "https://jatinganhotra.dev/news/SWE-Bench-Arena-launch"
-    ],
-    "added": "2026-12-27",
-    "harnessScope": "agent-harness"
   },
   {
     "id": "swe-bench-verified",
@@ -355726,6 +355575,41 @@
       "https://arxiv.org/abs/2605.14415"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "swe-chatbot-arena",
+    "name": "SWE-Chatbot-Arena",
+    "category": "coding",
+    "subcategory": "coding-repositories",
+    "level": "expert",
+    "scoring": "preference",
+    "format": "open-ended",
+    "description": "Users compare two anonymous chatbots as they debug, review or refactor code. They can add repository context and ask follow-up questions before choosing a response.",
+    "org": "Queen's University",
+    "released": "2025-02",
+    "links": {
+      "site": "https://huggingface.co/spaces/SWE-Arena/SWE-Chatbot-Arena",
+      "leaderboard": "https://huggingface.co/datasets/SWE-Arena/leaderboard_data/blob/main/chatbot_arena.json",
+      "repo": "https://github.com/Software-Engineering-Arena/SWE-Chatbot-Arena",
+      "dataset": "https://huggingface.co/datasets/SWE-Arena/leaderboard_data",
+      "paper": "https://arxiv.org/abs/2502.01860"
+    },
+    "access": "public",
+    "note": "The date follows the original paper. In February 2026, the authors renamed the original results file to distinguish these conversations from tasks that require tools.",
+    "metric": "Elo rating",
+    "unit": "elo",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/Software-Engineering-Arena/SWE-Chatbot-Arena",
+      "https://huggingface.co/spaces/SWE-Arena/SWE-Chatbot-Arena",
+      "https://github.com/Software-Engineering-Arena",
+      "https://huggingface.co/datasets/SWE-Arena/leaderboard_data/blob/7a7c863accbd303ffa5920c47a5041b1a8d4e1f3/chatbot_arena.json",
+      "https://huggingface.co/datasets/SWE-Arena/leaderboard_data/commit/4dbb1d1ff124fe6ea08eb4c862e4c4f1819c37ab",
+      "https://arxiv.org/abs/2502.01860",
+      "https://arxiv.org/pdf/2502.01860v5#page=1"
+    ],
+    "added": "2026-12-27"
   },
   {
     "id": "swe-ci",
@@ -356545,6 +356429,46 @@
     ],
     "added": "2026-12-10",
     "metric": "Mean misbehavior rate"
+  },
+  {
+    "id": "swe-arena",
+    "name": "SWE-Model-Arena",
+    "aliases": [
+      "SWE-Arena"
+    ],
+    "category": "coding",
+    "subcategory": "coding-repositories",
+    "level": "expert",
+    "scoring": "preference",
+    "format": "agent-task",
+    "description": "Two models work on the same coding task with OpenCode. They share tools, prompts and a sandbox setup. A user compares the results and code changes, then votes.",
+    "org": "Queen's University",
+    "released": "2026-02",
+    "links": {
+      "site": "https://huggingface.co/spaces/SWE-Arena/SWE-Model-Arena",
+      "leaderboard": "https://huggingface.co/datasets/SWE-Arena/leaderboard_data/blob/main/model_arena.json",
+      "repo": "https://github.com/Software-Engineering-Arena/SWE-Model-Arena",
+      "dataset": "https://huggingface.co/datasets/SWE-Arena/leaderboard_data",
+      "paper": "https://arxiv.org/abs/2502.01860"
+    },
+    "access": "public",
+    "note": "The 2025 paper describes the original project. The authors split the model and chatbot standings in February 2026. This board compares tool-using models. The project ranks chatbots and coding agents separately.",
+    "unit": "elo",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/Software-Engineering-Arena/SWE-Model-Arena",
+      "https://huggingface.co/spaces/SWE-Arena/SWE-Model-Arena",
+      "https://github.com/Software-Engineering-Arena",
+      "https://huggingface.co/datasets/SWE-Arena/leaderboard_data/blob/7a7c863accbd303ffa5920c47a5041b1a8d4e1f3/model_arena.json",
+      "https://huggingface.co/datasets/SWE-Arena/leaderboard_data/commit/eb87113f924597214d09321f338ed3706f56e06e",
+      "https://arxiv.org/abs/2502.01860",
+      "https://arxiv.org/pdf/2502.01860v5#page=1",
+      "https://huggingface.co/datasets/SWE-Arena/leaderboard_data",
+      "https://huggingface.co/datasets/SWE-Arena/leaderboard_data/commit/4dbb1d1ff124fe6ea08eb4c862e4c4f1819c37ab"
+    ],
+    "added": "2026-12-10",
+    "metric": "Elo rating"
   },
   {
     "id": "swe-mutation",
@@ -360858,6 +360782,48 @@
     "added": "2026-11-15"
   },
   {
+    "id": "blobfish-taiwan-construction-bench",
+    "name": "Taiwan Construction Bench",
+    "aliases": [
+      "Blobfish TCB",
+      "TCB",
+      "Blobfish Taiwan Construction Bench"
+    ],
+    "org": "Blobfish AI",
+    "released": "2026-12-26",
+    "version": "World 4.0.0",
+    "category": "economic-work",
+    "subcategory": "work-occupations",
+    "level": "expert",
+    "format": "agent-task",
+    "scoring": "verified",
+    "description": "Agents use construction records in Traditional Chinese and English to check costs and contracts for public works in Taiwan. They submit a spreadsheet, a memo and a decision with citations. The grader recalculates the spreadsheet in LibreOffice and checks the evidence against the records.",
+    "links": {
+      "site": "https://blobfish.ai/tcb",
+      "repo": "https://github.com/blobfishai/taiwan-construction-bench",
+      "paper": "https://blobfish.ai/tcb/media/blobfish-tcb-paper.pdf",
+      "dataset": "https://github.com/blobfishai/taiwan-construction-bench/tree/main"
+    },
+    "access": "public+private-holdout",
+    "envId": "harbor",
+    "gymScope": "built-on",
+    "note": "Blobfish releases 50 of the 500 tasks for evaluation and holds back 450. Table 10 attributes four model scores to 1,809 runs on the public tasks. The research page lists the same percentages for all 500 tasks with different coverage by model. The tables below follow the paper. The scope of those four scores remains uncertain.",
+    "metric": "Strict pass@1",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/blobfishai/taiwan-construction-bench/blob/03ddf7db0ad18b4b2b7c5203f852eb932543a640/README.md",
+      "https://github.com/blobfishai/taiwan-construction-bench/blob/03ddf7db0ad18b4b2b7c5203f852eb932543a640/edition_manifest.json",
+      "https://github.com/blobfishai/taiwan-construction-bench/blob/03ddf7db0ad18b4b2b7c5203f852eb932543a640/DATA_LICENSE.md",
+      "https://github.com/blobfishai/taiwan-construction-bench/commit/0615b29ae703aa1d7ae631fcb928c84dd6bde684",
+      "https://blobfish.ai/tcb/media/blobfish-tcb-paper.pdf#page=11",
+      "https://blobfish.ai/tcb/media/blobfish-xd-construction-calibration-proof.pdf",
+      "https://blobfish.ai/research"
+    ],
+    "added": "2026-12-27"
+  },
+  {
     "id": "tmsv-speech-enhancement",
     "name": "Taiwan Mandarin Speech with Video: Speech Enhancement",
     "aliases": [
@@ -362178,37 +362144,6 @@
     ]
   },
   {
-    "id": "omneky-taste-bench-image",
-    "name": "Taste Bench Image (Omneky)",
-    "aliases": [
-      "Taste Bench Model Evals"
-    ],
-    "category": "multimodal-vision",
-    "subcategory": "image-generation",
-    "level": "expert",
-    "scoring": "model-judged",
-    "format": "open-ended",
-    "org": "Omneky",
-    "access": "unknown",
-    "better": "higher",
-    "confidence": "verified",
-    "added": "2026-12-27",
-    "description": "Omneky supplies brand assets and art direction to image models for 59 advertising briefs across five languages. Three AI judges review the ads without seeing the model names.",
-    "released": "2026-09-25",
-    "links": {
-      "site": "https://www.omneky.com/tastebench/model-evals",
-      "leaderboard": "https://www.omneky.com/tastebench/model-evals#leaderboard"
-    },
-    "note": "In November, 16 models each had one attempt with Omneky’s review step off. Omneky reports 59 requests for Muse Image, but marks two individual outputs as unscored. The September announcement covers eight models.",
-    "unit": "score",
-    "metric": "Ad score out of 10",
-    "evidence": [
-      "https://www.omneky.com/tastebench/model-evals",
-      "https://www.omneky.com/newsroom/omneky-introduces-taste-bench-ai-creative-quality",
-      "https://www.omneky.com/reports/ai-ad-creative-benchmarks"
-    ]
-  },
-  {
     "id": "omneky-taste-bench-harness",
     "name": "Taste Bench Harness Evals (Omneky)",
     "aliases": [
@@ -362238,6 +362173,37 @@
       "https://www.omneky.com/tastebench",
       "https://www.omneky.com/reports/ai-ad-creative-benchmarks",
       "https://www.omneky.com/newsroom/omneky-harness-outperforms-chatgpt-gemini-tastebench"
+    ]
+  },
+  {
+    "id": "omneky-taste-bench-image",
+    "name": "Taste Bench Image (Omneky)",
+    "aliases": [
+      "Taste Bench Model Evals"
+    ],
+    "category": "multimodal-vision",
+    "subcategory": "image-generation",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "org": "Omneky",
+    "access": "unknown",
+    "better": "higher",
+    "confidence": "verified",
+    "added": "2026-12-27",
+    "description": "Omneky supplies brand assets and art direction to image models for 59 advertising briefs across five languages. Three AI judges review the ads without seeing the model names.",
+    "released": "2026-09-25",
+    "links": {
+      "site": "https://www.omneky.com/tastebench/model-evals",
+      "leaderboard": "https://www.omneky.com/tastebench/model-evals#leaderboard"
+    },
+    "note": "In November, 16 models each had one attempt with Omneky’s review step off. Omneky reports 59 requests for Muse Image, but marks two individual outputs as unscored. The September announcement covers eight models.",
+    "unit": "score",
+    "metric": "Ad score out of 10",
+    "evidence": [
+      "https://www.omneky.com/tastebench/model-evals",
+      "https://www.omneky.com/newsroom/omneky-introduces-taste-bench-ai-creative-quality",
+      "https://www.omneky.com/reports/ai-ad-creative-benchmarks"
     ]
   },
   {
@@ -405709,6 +405675,40 @@
       "https://hunyuan.tencent.com/research/hy4-flash"
     ],
     "added": "2026-11-20"
+  },
+  {
+    "id": "wedex",
+    "name": "WEDex",
+    "category": "robotics-embodied",
+    "subcategory": "robotics-real",
+    "level": "everyday",
+    "scoring": "expert-graded",
+    "format": "agent-task",
+    "description": "Seven models control a physical robot with two five-fingered hands. Human reviewers grade the outcome and individual steps of 33 tasks.",
+    "org": "WorldEngine AI",
+    "released": "2026-12-15",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.40532",
+      "site": "https://worldengine.ai/wedex/",
+      "repo": "https://github.com/worldEngineDev/WEDex-Harness",
+      "leaderboard": "https://worldengine.ai/wedex/#overall"
+    },
+    "access": "public",
+    "note": "Each model gets 40 minutes per attempt and ten attempts per task. The researchers also vary the tools and reasoning effort on 19 tasks. The behavior analysis excludes the task with a missing red ball.",
+    "metric": "Task success rate",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.40532v1",
+      "https://worldengine.ai/wedex/",
+      "https://github.com/worldEngineDev/WEDex-Harness",
+      "https://worldengine.ai/wedex/analysis/",
+      "https://worldengine.ai/blog",
+      "https://x.com/yuewang314/status/2132960184649793930",
+      "https://teapawt.net/yuewang314/status/2132960184649793930"
+    ],
+    "added": "2026-12-26"
   },
   {
     "id": "weedit-bench",
