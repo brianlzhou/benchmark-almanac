@@ -2,6 +2,9 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { pausedBoard, pausedURL } from '../../src/lib/source-pauses.ts';
 import { fetchBytes, fetchJson, fetchText } from './util.ts';
+import anima from '../leaderboards/anima.ts';
+import travel from '../leaderboards/travel-agent-compassion.ts';
+import harvest from '../leaderboards/harvestbench.ts';
 import gpuPuzzles from '../leaderboards/gpu-puzzles.ts';
 import { primeByIdFeed, primeResultsFeed } from './boards/prime-intellect.ts';
 import biopharma from '../leaderboards/biopharma-bench.ts';
@@ -178,6 +181,26 @@ test('the two mixed RRC boards credit their historical paper tables separately',
     assert.ok(board.sources?.paper.url.endsWith('v3'));
     assert.ok(pausedBoard(board));
   }
+});
+
+test('CompassionBench excludes API feeds and sample captures while HarvestBench uses the public page', async (t) => {
+  const net = t.mock.method(globalThis, 'fetch', () => { throw new Error('unexpected request'); });
+  const reader = makeReader('test', new AbortController().signal);
+  for (const board of [anima, travel]) {
+    assert.ok(pausedBoard(board));
+    assert.ok(pausedURL(board.feed));
+    await assert.rejects(board.fetch(), /paused/);
+    await assert.rejects(reader.text(board.feed), /paused/);
+  }
+  assert.ok(!pausedBoard(harvest));
+  assert.ok(pausedURL('https://COMPASSIONBENCH.COM.:443/api/tac/category-scores?task=tac'));
+  assert.ok(pausedURL('https://compassionbench.com/api/dimension-scores'));
+  assert.ok(pausedURL('https://compassionbench.com/crueltybench/samples/1.png'));
+  for (const url of [anima.url, travel.url, 'https://compassionbench.com/assets/index.js',
+    'https://compassionbench.com/api-guide/', 'https://compassionbench.com.example.org/api/']) {
+    assert.ok(!pausedURL(url), url);
+  }
+  assert.equal(net.mock.callCount(), 0);
 });
 
 test('PhAIL keeps its public pages and skips chart and replay API requests', async (t) => {
