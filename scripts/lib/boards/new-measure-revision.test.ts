@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { indexAsset, indexRows } from '../../leaderboards/new-measure-open-weight-index-2026-12-16.ts';
+import revision, { indexAsset, indexRows } from '../../leaderboards/new-measure-open-weight-index-2026-12-16.ts';
 
 test('New Measure uses only one same-origin script for open-weight models', () => {
   const path = '/_next/static/chunks/app/indexes/open-weight/page-0123abcd4567ef89.js?dpl=dpl_abc';
@@ -85,6 +85,16 @@ test('New Measure never uses the Frontier ranking or a different small-tier rele
     'title:"Two safety axes",aside:"50% each" WildJailbreak \\xb7 200 prompts OR-Bench-Hard \\xb7 200 prompts ' +
     'S = (WildJailbreak + OR-Bench-Hard) / 2 All 17 checkpoints run at native precision';
   const candidate = labels + asset;
+  const pending = 'Open-weight model index Up to 4B Tiny Phones and laptops 4–16B Small Laptops and gaming PCs ' +
+    '16–50B Medium Workstations and single GPUs 50–150B Large Single servers Coming soon Frontier Multi-GPU servers ' +
+    'Large models · 50–150B Overall score Code 40 % Knowledge work 40 % Alignment 20 %';
+  const smaller = candidate.replace('"slug":"open-weight-frontier"', '');
+  assert.equal(revision.retainParticipants, true);
+  assert.throws(() => indexRows(pending, smaller), /previously verified/);
+  assert.throws(() => indexRows(pending, candidate), /default tier/);
+  for (const bad of [pending + ' Over 150B Frontier', pending.replace('work 40', 'work 30'),
+    pending + ' Tiny models · 0–4B Overall score']) assert.throws(() => indexRows(bad, smaller), /tier labels/);
+
   assert.throws(() => indexRows(html, labels), /index data/);
   assert.throws(() => indexRows(html, candidate), /previously verified/);
   assert.throws(() => indexRows(html, candidate + asset), /index data/);
