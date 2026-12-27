@@ -1811304,6 +1811304,1959 @@
       ]
     }
   ],
+  "tvgbench": [
+    {
+      "key": "time-r1-zero-shot",
+      "title": "Finding the right interval on the first try",
+      "source": "https://papers.nips.cc/paper_files/paper/2025/file/7801b29c93b599b8d0c44138596bdeed-Paper-Conference.pdf#page=8",
+      "locator": "Wang et al., Table 1, page 8, TVGBench columns. Section 4.1 defines R1.",
+      "retrieved": "2026-12-27",
+      "condition": "Each model predicts one time interval. The paper counts a match when the overlap with the reference interval exceeds the stated threshold.",
+      "note": "The six systems received no further training on TVGBench. The authors report three thresholds without selecting a primary one.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "R1@0.3",
+          "definition": "Share of queries where the top interval’s intersection with the reference exceeds 0.3 of their union.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "R1@0.5",
+          "definition": "Share of queries where the top interval’s intersection with the reference exceeds 0.5 of their union.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "R1@0.7",
+          "definition": "Share of queries where the top interval’s intersection with the reference exceeds 0.7 of their union.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Gemini-2.5-Pro",
+          "setting": "Zero-shot",
+          "values": [
+            39.1,
+            24.4,
+            12.8
+          ]
+        },
+        {
+          "label": "TimeChat",
+          "setting": "Zero-shot",
+          "values": [
+            22.4,
+            11.9,
+            5.3
+          ]
+        },
+        {
+          "label": "TimeSuite",
+          "setting": "Zero-shot",
+          "values": [
+            31.1,
+            18,
+            8.9
+          ]
+        },
+        {
+          "label": "VideoChat-Flash",
+          "setting": "Zero-shot",
+          "values": [
+            32.8,
+            19.8,
+            10.4
+          ]
+        },
+        {
+          "label": "TRACE",
+          "setting": "Zero-shot",
+          "values": [
+            37,
+            25.5,
+            14.6
+          ]
+        },
+        {
+          "label": "Time-R1",
+          "setting": "Zero-shot · Time-R1-7B",
+          "values": [
+            41.8,
+            29.4,
+            16.4
+          ]
+        }
+      ]
+    },
+    {
+      "key": "time-r1-query-types",
+      "title": "Overlap by query type",
+      "source": "https://papers.nips.cc/paper_files/paper/2025/file/7801b29c93b599b8d0c44138596bdeed-Paper-Conference.pdf#page=24",
+      "locator": "Wang et al., Table 5, page 24.",
+      "retrieved": "2026-12-27",
+      "condition": "The authors group each query by what it asks the model to locate. Each column shows mean intersection over union for that group.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "Environment change",
+          "definition": "Mean intersection over union for EC queries, in percentage points.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Environment state",
+          "definition": "Mean intersection over union for ES queries, in percentage points.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Complex human action",
+          "definition": "Mean intersection over union for HAC queries, in percentage points.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Procedural human action",
+          "definition": "Mean intersection over union for HAP queries, in percentage points.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Simple human action",
+          "definition": "Mean intersection over union for HAS queries, in percentage points.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Human pose",
+          "definition": "Mean intersection over union for HP queries, in percentage points.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Object attribute",
+          "definition": "Mean intersection over union for OA queries, in percentage points.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Object counting",
+          "definition": "Mean intersection over union for OC queries, in percentage points.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Complex object existence",
+          "definition": "Mean intersection over union for OEC queries, in percentage points.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Simple object existence",
+          "definition": "Mean intersection over union for OES queries, in percentage points.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Object transition",
+          "definition": "Mean intersection over union for OT queries, in percentage points.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "TimeChat",
+          "setting": "Zero-shot",
+          "values": [
+            22.3,
+            32.8,
+            16.6,
+            9.8,
+            14.6,
+            35.1,
+            15.0,
+            9.2,
+            2.4,
+            18.0,
+            10.2
+          ]
+        },
+        {
+          "label": "TimeSuite",
+          "setting": "Zero-shot",
+          "values": [
+            27.3,
+            39.6,
+            14.2,
+            12.8,
+            24.9,
+            39.6,
+            14.6,
+            13.9,
+            6.7,
+            32.6,
+            14.3
+          ]
+        },
+        {
+          "label": "TRACE",
+          "setting": "Zero-shot",
+          "values": [
+            57.1,
+            66.8,
+            25.9,
+            17.5,
+            26.5,
+            45.1,
+            17.8,
+            22.1,
+            12.5,
+            36.8,
+            24.9
+          ]
+        },
+        {
+          "label": "VideoChat-Flash",
+          "setting": "Zero-shot",
+          "values": [
+            38.3,
+            47.2,
+            12.9,
+            13.9,
+            27.1,
+            39.4,
+            14.9,
+            12.7,
+            6.5,
+            24.3,
+            12.9
+          ]
+        },
+        {
+          "label": "Gemini-2.5-Pro",
+          "setting": "Zero-shot",
+          "values": [
+            46.7,
+            45.3,
+            21.1,
+            27.6,
+            30.9,
+            39.9,
+            23.0,
+            31.1,
+            14.1,
+            35.9,
+            17.8
+          ]
+        },
+        {
+          "label": "Time-R1",
+          "setting": "Zero-shot",
+          "values": [
+            49.3,
+            65.3,
+            28.3,
+            24.3,
+            39.3,
+            56.2,
+            26.3,
+            21.8,
+            9.0,
+            32.7,
+            21.8
+          ]
+        }
+      ]
+    },
+    {
+      "key": "time-r1-base-models",
+      "title": "Five models before and after Time-R1 training",
+      "source": "https://papers.nips.cc/paper_files/paper/2025/file/7801b29c93b599b8d0c44138596bdeed-Paper-Conference.pdf#page=27",
+      "locator": "Wang et al., Table 14, page 27.",
+      "retrieved": "2026-12-27",
+      "condition": "The authors compare each base model with its own Time-R1 version. The last column adds mean intersection over union.",
+      "note": "Table 14 agrees with Table 1 on the 7B Qwen result. Table 3 instead gives 41.6%, 28.5% and 15.6% at the three thresholds. It also calls the two InternVL models InternVL3.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "R1@0.3",
+          "definition": "Share of queries where the top interval’s intersection with the reference exceeds 0.3 of their union.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "R1@0.5",
+          "definition": "Share of queries where the top interval’s intersection with the reference exceeds 0.5 of their union.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "R1@0.7",
+          "definition": "Share of queries where the top interval’s intersection with the reference exceeds 0.7 of their union.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "mIoU",
+          "definition": "For each prediction, divide the duration of overlap by the duration of the union. Average the ratios across queries.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen-2.5-VL-3B",
+          "setting": "Base",
+          "values": [
+            11.5,
+            6.5,
+            3.8,
+            8.3
+          ]
+        },
+        {
+          "label": "Qwen-2.5-VL-3B",
+          "setting": "Time-R1",
+          "values": [
+            33.5,
+            21.0,
+            10.5,
+            21.7
+          ]
+        },
+        {
+          "label": "Qwen-2.5-VL-7B",
+          "setting": "Base",
+          "values": [
+            24.9,
+            16.0,
+            8.0,
+            16.3
+          ]
+        },
+        {
+          "label": "Qwen-2.5-VL-7B",
+          "setting": "Time-R1",
+          "values": [
+            41.8,
+            29.4,
+            16.4,
+            29.2
+          ]
+        },
+        {
+          "label": "MiMo-VL-7B",
+          "setting": "Base",
+          "values": [
+            22.4,
+            12.6,
+            6.6,
+            15.7
+          ]
+        },
+        {
+          "label": "MiMo-VL-7B",
+          "setting": "Time-R1",
+          "values": [
+            41.2,
+            27.8,
+            15.1,
+            27.4
+          ]
+        },
+        {
+          "label": "InternVL-2B",
+          "setting": "Base",
+          "values": [
+            16.3,
+            6.3,
+            2.3,
+            11.7
+          ]
+        },
+        {
+          "label": "InternVL-2B",
+          "setting": "Time-R1",
+          "values": [
+            21.8,
+            9.5,
+            4.1,
+            14.8
+          ]
+        },
+        {
+          "label": "InternVL-8B",
+          "setting": "Base",
+          "values": [
+            17.4,
+            8.3,
+            3.4,
+            11.8
+          ]
+        },
+        {
+          "label": "InternVL-8B",
+          "setting": "Time-R1",
+          "values": [
+            38.0,
+            22.5,
+            9.2,
+            24.2
+          ]
+        }
+      ]
+    },
+    {
+      "key": "time-r1-training",
+      "title": "Training steps and recall",
+      "source": "https://papers.nips.cc/paper_files/paper/2025/file/7801b29c93b599b8d0c44138596bdeed-Paper-Conference.pdf#page=9",
+      "locator": "Wang et al., Table 2, page 9.",
+      "retrieved": "2026-12-27",
+      "condition": "The authors vary the timestamp-aware reward (tIoU), Gaussian filtering, repeated training passes and filtering after each pass.",
+      "note": "The complete system appears in the main results. Its recall at 0.5 reaches 29.4% after the final filtering step.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "R1@0.3",
+          "definition": "Share of queries where the top interval’s intersection with the reference exceeds 0.3 of their union.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "R1@0.5",
+          "definition": "Share of queries where the top interval’s intersection with the reference exceeds 0.5 of their union.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "R1@0.7",
+          "definition": "Share of queries where the top interval’s intersection with the reference exceeds 0.7 of their union.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Time-R1-7B",
+          "setting": "No added components",
+          "values": [
+            38.0,
+            24.8,
+            13.2
+          ]
+        },
+        {
+          "label": "Time-R1-7B",
+          "setting": "tIoU",
+          "values": [
+            36.0,
+            23.6,
+            12.9
+          ]
+        },
+        {
+          "label": "Time-R1-7B",
+          "setting": "Gaussian filtering",
+          "values": [
+            37.2,
+            25.0,
+            13.4
+          ]
+        },
+        {
+          "label": "Time-R1-7B",
+          "setting": "multiple epochs",
+          "values": [
+            39.9,
+            26.0,
+            14.2
+          ]
+        },
+        {
+          "label": "Time-R1-7B",
+          "setting": "tIoU, Gaussian filtering",
+          "values": [
+            38.4,
+            25.6,
+            14.1
+          ]
+        },
+        {
+          "label": "Time-R1-7B",
+          "setting": "tIoU, multiple epochs",
+          "values": [
+            39.4,
+            26.5,
+            16.4
+          ]
+        },
+        {
+          "label": "Time-R1-7B",
+          "setting": "tIoU, Gaussian filtering, multiple epochs",
+          "values": [
+            41.6,
+            28.5,
+            15.6
+          ]
+        }
+      ]
+    },
+    {
+      "key": "time-r1-filter",
+      "title": "Choosing training examples",
+      "source": "https://papers.nips.cc/paper_files/paper/2025/file/7801b29c93b599b8d0c44138596bdeed-Paper-Conference.pdf#page=25",
+      "locator": "Wang et al., Table 7, page 25.",
+      "retrieved": "2026-12-27",
+      "condition": "The paper compares five ways to sample training data.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "R1@0.3",
+          "definition": "Share of queries where the top interval’s intersection with the reference exceeds 0.3 of their union.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "R1@0.5",
+          "definition": "Share of queries where the top interval’s intersection with the reference exceeds 0.5 of their union.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "R1@0.7",
+          "definition": "Share of queries where the top interval’s intersection with the reference exceeds 0.7 of their union.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "mIoU",
+          "definition": "For each prediction, divide the duration of overlap by the duration of the union. Average the ratios across queries.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Time-R1",
+          "setting": "Random",
+          "values": [
+            39.4,
+            26.5,
+            16.4,
+            27.4
+          ]
+        },
+        {
+          "label": "Time-R1",
+          "setting": "Gaussian (0.3)",
+          "values": [
+            41.6,
+            28.5,
+            15.6,
+            28.6
+          ]
+        },
+        {
+          "label": "Time-R1",
+          "setting": "Gaussian (0.5)",
+          "values": [
+            40.6,
+            28.2,
+            16.0,
+            28.3
+          ]
+        },
+        {
+          "label": "Time-R1",
+          "setting": "Gaussian (0.7)",
+          "values": [
+            37.2,
+            26.9,
+            15.5,
+            26.5
+          ]
+        },
+        {
+          "label": "Time-R1",
+          "setting": "Uniform",
+          "values": [
+            40.4,
+            28.5,
+            15.9,
+            28.3
+          ]
+        }
+      ]
+    },
+    {
+      "key": "time-r1-grpo",
+      "title": "Two changes to reinforcement learning",
+      "source": "https://papers.nips.cc/paper_files/paper/2025/file/7801b29c93b599b8d0c44138596bdeed-Paper-Conference.pdf#page=25",
+      "locator": "Wang et al., Table 8, page 25.",
+      "retrieved": "2026-12-27",
+      "condition": "The authors vary whether training uses a KL penalty and a chain of thought. KL measures divergence from the reference policy.",
+      "note": "The final row has the same values as Gaussian sampling at 0.3 in Table 7.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "R1@0.3",
+          "definition": "Share of queries where the top interval’s intersection with the reference exceeds 0.3 of their union.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "R1@0.5",
+          "definition": "Share of queries where the top interval’s intersection with the reference exceeds 0.5 of their union.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "R1@0.7",
+          "definition": "Share of queries where the top interval’s intersection with the reference exceeds 0.7 of their union.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "mIoU",
+          "definition": "For each prediction, divide the duration of overlap by the duration of the union. Average the ratios across queries.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Time-R1",
+          "setting": "Neither",
+          "values": [
+            40.4,
+            29.1,
+            14.9,
+            28.1
+          ]
+        },
+        {
+          "label": "Time-R1",
+          "setting": "KL only",
+          "values": [
+            40.8,
+            27.4,
+            15.0,
+            27.7
+          ]
+        },
+        {
+          "label": "Time-R1",
+          "setting": "Chain of thought only",
+          "values": [
+            42.9,
+            29.5,
+            15.0,
+            29.1
+          ]
+        },
+        {
+          "label": "Time-R1",
+          "setting": "Both",
+          "values": [
+            41.6,
+            28.5,
+            15.6,
+            28.6
+          ]
+        }
+      ]
+    },
+    {
+      "key": "time-r1-loss",
+      "title": "Training loss by sample or by token",
+      "source": "https://papers.nips.cc/paper_files/paper/2025/file/7801b29c93b599b8d0c44138596bdeed-Paper-Conference.pdf#page=25",
+      "locator": "Wang et al., Table 9, page 25.",
+      "retrieved": "2026-12-27",
+      "condition": "GRPO computes loss by sample. DAPO computes loss by token. The paper reports the TVGBench columns separately.",
+      "note": "The DAPO row repeats the values in the last row of Table 8.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "R1@0.3",
+          "definition": "Share of queries where the top interval’s intersection with the reference exceeds 0.3 of their union.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "R1@0.5",
+          "definition": "Share of queries where the top interval’s intersection with the reference exceeds 0.5 of their union.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "R1@0.7",
+          "definition": "Share of queries where the top interval’s intersection with the reference exceeds 0.7 of their union.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "mIoU",
+          "definition": "For each prediction, divide the duration of overlap by the duration of the union. Average the ratios across queries.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Time-R1",
+          "setting": "GRPO",
+          "values": [
+            40.8,
+            28.0,
+            16.5,
+            28.4
+          ]
+        },
+        {
+          "label": "Time-R1",
+          "setting": "DAPO",
+          "values": [
+            41.6,
+            28.5,
+            15.6,
+            28.6
+          ]
+        }
+      ]
+    },
+    {
+      "key": "time-r1-sft",
+      "title": "Supervised training at two dataset sizes",
+      "source": "https://papers.nips.cc/paper_files/paper/2025/file/7801b29c93b599b8d0c44138596bdeed-Paper-Conference.pdf#page=25",
+      "locator": "Wang et al., Table 10, page 25.",
+      "retrieved": "2026-12-27",
+      "condition": "The paper compares full training with low-rank adaptation (LoRA). The labels give the training set size.",
+      "note": "The base and Time-R1 controls also appear in Table 14. At rank 64 and alpha 128, Table 11 reports different results from the 2.5K LoRA row.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "R1@0.3",
+          "definition": "Share of queries where the top interval’s intersection with the reference exceeds 0.3 of their union.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "R1@0.5",
+          "definition": "Share of queries where the top interval’s intersection with the reference exceeds 0.5 of their union.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "R1@0.7",
+          "definition": "Share of queries where the top interval’s intersection with the reference exceeds 0.7 of their union.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "mIoU",
+          "definition": "For each prediction, divide the duration of overlap by the duration of the union. Average the ratios across queries.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen-2.5-VL-7B",
+          "setting": "SFT-2.5K",
+          "values": [
+            25.9,
+            14.4,
+            5.8,
+            15.4
+          ]
+        },
+        {
+          "label": "Qwen-2.5-VL-7B",
+          "setting": "SFT-LoRA-2.5K",
+          "values": [
+            38.6,
+            24.5,
+            14.6,
+            25.9
+          ]
+        },
+        {
+          "label": "Qwen-2.5-VL-7B",
+          "setting": "SFT-LoRA-339K",
+          "values": [
+            38.9,
+            28.2,
+            15.2,
+            27.4
+          ]
+        }
+      ]
+    },
+    {
+      "key": "time-r1-lora",
+      "title": "Low-rank adaptation settings",
+      "source": "https://papers.nips.cc/paper_files/paper/2025/file/7801b29c93b599b8d0c44138596bdeed-Paper-Conference.pdf#page=26",
+      "locator": "Wang et al., Table 11, page 26.",
+      "retrieved": "2026-12-27",
+      "condition": "The first number gives the rank of the adapter. The second gives its scaling parameter, alpha.",
+      "note": "The Time-R1 control repeats the DAPO score in Table 9.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "R1@0.3",
+          "definition": "Share of queries where the top interval’s intersection with the reference exceeds 0.3 of their union.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "R1@0.5",
+          "definition": "Share of queries where the top interval’s intersection with the reference exceeds 0.5 of their union.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "R1@0.7",
+          "definition": "Share of queries where the top interval’s intersection with the reference exceeds 0.7 of their union.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "mIoU",
+          "definition": "For each prediction, divide the duration of overlap by the duration of the union. Average the ratios across queries.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "SFT-LoRA",
+          "setting": "16 / 32",
+          "values": [
+            31.4,
+            22.0,
+            11.5,
+            21.8
+          ]
+        },
+        {
+          "label": "SFT-LoRA",
+          "setting": "32 / 64",
+          "values": [
+            35.0,
+            24.2,
+            14.4,
+            24.8
+          ]
+        },
+        {
+          "label": "SFT-LoRA",
+          "setting": "64 / 128",
+          "values": [
+            38.5,
+            24.5,
+            14.6,
+            26.2
+          ]
+        },
+        {
+          "label": "SFT-LoRA",
+          "setting": "128 / 256",
+          "values": [
+            38.4,
+            25.4,
+            14.2,
+            26.4
+          ]
+        },
+        {
+          "label": "SFT-LoRA",
+          "setting": "256 / 512",
+          "values": [
+            39.1,
+            27.1,
+            15.1,
+            26.9
+          ]
+        }
+      ]
+    },
+    {
+      "key": "time-r1-epochs",
+      "title": "One or two training passes",
+      "source": "https://papers.nips.cc/paper_files/paper/2025/file/7801b29c93b599b8d0c44138596bdeed-Paper-Conference.pdf#page=26",
+      "locator": "Wang et al., Table 12, page 26.",
+      "retrieved": "2026-12-27",
+      "condition": "The authors vary training time for two rank and alpha pairs. One epoch is one pass through the training set.",
+      "note": "The five-epoch results for both pairs appear in Table 11.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "R1@0.3",
+          "definition": "Share of queries where the top interval’s intersection with the reference exceeds 0.3 of their union.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "R1@0.5",
+          "definition": "Share of queries where the top interval’s intersection with the reference exceeds 0.5 of their union.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "R1@0.7",
+          "definition": "Share of queries where the top interval’s intersection with the reference exceeds 0.7 of their union.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "mIoU",
+          "definition": "For each prediction, divide the duration of overlap by the duration of the union. Average the ratios across queries.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "SFT-LoRA",
+          "setting": "64 / 128 · 1 epoch",
+          "values": [
+            38.0,
+            25.1,
+            14.1,
+            26.6
+          ]
+        },
+        {
+          "label": "SFT-LoRA",
+          "setting": "64 / 128 · 2 epochs",
+          "values": [
+            36.9,
+            24.6,
+            14.1,
+            25.9
+          ]
+        },
+        {
+          "label": "SFT-LoRA",
+          "setting": "128 / 256 · 1 epoch",
+          "values": [
+            27.4,
+            18.1,
+            8.9,
+            18.3
+          ]
+        },
+        {
+          "label": "SFT-LoRA",
+          "setting": "128 / 256 · 2 epochs",
+          "values": [
+            37.9,
+            26.2,
+            14.4,
+            26.2
+          ]
+        }
+      ]
+    },
+    {
+      "key": "time-r1-cold-start",
+      "title": "Initial supervised training for the 3B model",
+      "source": "https://papers.nips.cc/paper_files/paper/2025/file/7801b29c93b599b8d0c44138596bdeed-Paper-Conference.pdf#page=27",
+      "locator": "Wang et al., Table 13, page 27.",
+      "retrieved": "2026-12-27",
+      "condition": "The authors train the 3B model with and without a supervised first stage. The result with that stage also appears in Table 14.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "R1@0.3",
+          "definition": "Share of queries where the top interval’s intersection with the reference exceeds 0.3 of their union.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "R1@0.5",
+          "definition": "Share of queries where the top interval’s intersection with the reference exceeds 0.5 of their union.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "R1@0.7",
+          "definition": "Share of queries where the top interval’s intersection with the reference exceeds 0.7 of their union.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "mIoU",
+          "definition": "For each prediction, divide the duration of overlap by the duration of the union. Average the ratios across queries.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen-2.5-VL-3B",
+          "setting": "Without a supervised start",
+          "values": [
+            29.0,
+            17.1,
+            8.0,
+            18.0
+          ]
+        },
+        {
+          "label": "Qwen-2.5-VL-3B",
+          "setting": "With a supervised start",
+          "values": [
+            33.5,
+            21.0,
+            10.5,
+            21.7
+          ]
+        }
+      ]
+    },
+    {
+      "key": "time-r1-reward",
+      "title": "Alternative rewards for locating the interval",
+      "source": "https://papers.nips.cc/paper_files/paper/2025/file/7801b29c93b599b8d0c44138596bdeed-Paper-Conference.pdf#page=28",
+      "locator": "Wang et al., Table 15, page 28.",
+      "retrieved": "2026-12-27",
+      "condition": "Each row changes the reward used during training. Table 15 adds mean overlap to the three recall measures in Table 4.",
+      "note": "The authors use timestamp-aware overlap and output format for their full system. Its results appear in Table 14.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "R1@0.3",
+          "definition": "Share of queries where the top interval’s intersection with the reference exceeds 0.3 of their union.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "R1@0.5",
+          "definition": "Share of queries where the top interval’s intersection with the reference exceeds 0.5 of their union.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "R1@0.7",
+          "definition": "Share of queries where the top interval’s intersection with the reference exceeds 0.7 of their union.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "mIoU",
+          "definition": "For each prediction, divide the duration of overlap by the duration of the union. Average the ratios across queries.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Time-R1",
+          "setting": "Format only",
+          "values": [
+            27.1,
+            18.0,
+            10.1,
+            18.8
+          ]
+        },
+        {
+          "label": "Time-R1",
+          "setting": "Timestamp-aware overlap only",
+          "values": [
+            40.5,
+            27.6,
+            15.4,
+            28.0
+          ]
+        },
+        {
+          "label": "Time-R1",
+          "setting": "Overlap and format",
+          "values": [
+            41.4,
+            28.0,
+            15.8,
+            28.4
+          ]
+        },
+        {
+          "label": "Time-R1",
+          "setting": "Center alignment and format",
+          "values": [
+            37.6,
+            25.9,
+            15.0,
+            26.3
+          ]
+        },
+        {
+          "label": "Time-R1",
+          "setting": "Exact match and format",
+          "values": [
+            26.5,
+            16.8,
+            9.1,
+            18.3
+          ]
+        },
+        {
+          "label": "Time-R1",
+          "setting": "Absolute error and format",
+          "values": [
+            39.1,
+            27.8,
+            14.8,
+            27.4
+          ]
+        },
+        {
+          "label": "Time-R1",
+          "setting": "Root mean square error and format",
+          "values": [
+            38.9,
+            27.0,
+            15.8,
+            27.2
+          ]
+        }
+      ]
+    },
+    {
+      "key": "time-r1-time",
+      "title": "Time to run TVGBench",
+      "source": "https://papers.nips.cc/paper_files/paper/2025/file/7801b29c93b599b8d0c44138596bdeed-Paper-Conference.pdf#page=24",
+      "locator": "Wang et al., Table 6, page 24.",
+      "retrieved": "2026-12-27",
+      "condition": "The authors timed each inference library on eight GPUs. The durations cover the evaluation run.",
+      "displayDecimals": 1,
+      "columns": [
+        {
+          "name": "With chain of thought",
+          "definition": "Elapsed time to run TVGBench with chain of thought.",
+          "unit": "minutes",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "Without chain of thought",
+          "definition": "Elapsed time to run TVGBench without chain of thought.",
+          "unit": "minutes",
+          "kind": "stat",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "vLLM",
+          "setting": "8 GPUs",
+          "values": [
+            8.3,
+            6.9
+          ]
+        },
+        {
+          "label": "Transformers",
+          "setting": "8 GPUs",
+          "values": [
+            42.0,
+            27.3
+          ]
+        }
+      ]
+    }
+  ],
+  "tvgbench-halo": [
+    {
+      "key": "uni-merge-tvgbench-halo",
+      "title": "Event detection in Uni-Merge",
+      "source": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1/blob/b20861ebb5ecebb80a0de91c27eef11001f91f72/README.md",
+      "locator": "Full 22-Benchmark Evaluation, section 2, TVGBench-Halo row and Submetric Highlights on MLLM Specialist Grounding. README lines 62, 83, 96 and 103.",
+      "retrieved": "2026-12-27",
+      "condition": "The publisher labels this out-of-distribution video evaluation TVGBench-Halo and sets effort=low and max_tokens=4096.",
+      "note": "The card omits the evaluation count, interval matching procedure and averaging method. The authors report positive recall separately.",
+      "displayDecimals": 2,
+      "columns": [
+        {
+          "name": "F1@0.5",
+          "definition": "Event detection F1 at a temporal overlap threshold of 0.5. F1 combines precision and recall.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Single-Span F1@0.5",
+          "definition": "Event detection F1 for single-span cases at a temporal overlap threshold of 0.5.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Multi-Span F1@0.5",
+          "definition": "Event detection F1 for multi-span cases at a temporal overlap threshold of 0.5.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Presence Acc",
+          "definition": "Percentage of correct decisions about whether the event occurs.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen/Qwen4-35B-A3B",
+          "setting": "Base",
+          "values": [
+            34.63,
+            22.22,
+            57.72,
+            72.92
+          ]
+        },
+        {
+          "label": "inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1",
+          "setting": "UniMerge (Ours)",
+          "values": [
+            36.22,
+            25.34,
+            59.31,
+            73.26
+          ]
+        }
+      ]
+    },
+    {
+      "key": "uni-merge-tvgbench-positive",
+      "title": "Recall on positive examples in Uni-Merge",
+      "source": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1/blob/b20861ebb5ecebb80a0de91c27eef11001f91f72/README.md",
+      "locator": "Full 22-Benchmark Evaluation, section 2, TVGBench-Positive row and Submetric Highlights on MLLM Specialist Grounding. README lines 62, 83, 98 and 104.",
+      "retrieved": "2026-12-27",
+      "condition": "The publisher labels this video evaluation TVGBench-Positive and sets effort=low and max_tokens=4096.",
+      "note": "The model card gives no sample size for positive queries. It does not say whether queries with several matches count.",
+      "displayDecimals": 2,
+      "columns": [
+        {
+          "name": "R1@0.3",
+          "definition": "Top-prediction recall on the publisher’s positive evaluation at a temporal overlap threshold of 0.3.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "R1@0.5",
+          "definition": "Top-prediction recall on the publisher’s positive evaluation at a temporal overlap threshold of 0.5.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "R1@0.7",
+          "definition": "Top-prediction recall on the publisher’s positive evaluation at a temporal overlap threshold of 0.7.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen/Qwen4-35B-A3B",
+          "setting": "Base",
+          "values": [
+            38.21,
+            26.02,
+            8.13
+          ]
+        },
+        {
+          "label": "inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1",
+          "setting": "UniMerge (Ours)",
+          "values": [
+            39.02,
+            24.39,
+            10.57
+          ]
+        }
+      ]
+    },
+    {
+      "key": "temporal-s1-full-ablation",
+      "title": "Temporal System One on all 288 examples",
+      "source": "https://huggingface.co/arpagon/qwen4-35b-a3b-temporal-s1/blob/c82bf41773f19f384ffb4154312473c789d87729/README.md",
+      "locator": "Section 2, Full TVGBench-288 Sealed Ablation, rows Arm 3 through Arm 4. README lines 64–72.",
+      "retrieved": "2026-12-27",
+      "condition": "The author evaluates three configurations on the same 288 examples. The last row uses the trained checkpoint.",
+      "note": "F1 and recall use fractions. The author gives boundary error in seconds. The final four columns show F1 at 0.5 by source dataset where available.",
+      "displayDecimals": 4,
+      "columns": [
+        {
+          "name": "F1@0.3",
+          "definition": "Event detection F1 at a temporal overlap threshold of 0.3.",
+          "unit": "fraction",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "F1@0.5",
+          "definition": "Event detection F1 at a temporal overlap threshold of 0.5.",
+          "unit": "fraction",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "F1@0.7",
+          "definition": "Event detection F1 at a temporal overlap threshold of 0.7.",
+          "unit": "fraction",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Single@0.5",
+          "definition": "Single-event F1 at a temporal overlap threshold of 0.5.",
+          "unit": "fraction",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Single@0.7",
+          "definition": "Single-event F1 at a temporal overlap threshold of 0.7.",
+          "unit": "fraction",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Multi@0.5",
+          "definition": "Multiple-event F1 at a temporal overlap threshold of 0.5.",
+          "unit": "fraction",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Pos R1@0.7",
+          "definition": "Top-prediction recall on positive cases at a temporal overlap threshold of 0.7.",
+          "unit": "fraction",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Boundary error",
+          "definition": "Median error in the time of the interval boundary.",
+          "unit": "seconds",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "Charades",
+          "definition": "Event F1 at 0.5 for Charades examples.",
+          "unit": "fraction",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "ActivityNet",
+          "definition": "Event F1 at 0.5 for ActivityNet examples.",
+          "unit": "fraction",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Ego4D-NLQ (general)",
+          "definition": "Event F1 at 0.5 for Ego4D-NLQ (general) examples.",
+          "unit": "fraction",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "HiREST",
+          "definition": "Event F1 at 0.5 for HiREST examples.",
+          "unit": "fraction",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Arm 3",
+          "setting": "Frozen Qwen4 · video first · one-layer head · 380 videos",
+          "values": [
+            0.4279,
+            0.3013,
+            0.2314,
+            0.1825,
+            0.119,
+            0.5318,
+            0.2073,
+            0.304,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Arm 3b",
+          "setting": "Frozen Qwen4 · query first · three layers and convolution · 1,200 videos",
+          "values": [
+            0.5939,
+            0.4924,
+            0.3655,
+            0.2323,
+            0.101,
+            0.8268,
+            0.2378,
+            0.337,
+            0.5,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Arm 4",
+          "setting": "Halo language LoRA and self-anchor · training checkpoint",
+          "values": [
+            0.5917,
+            0.489,
+            0.3716,
+            0.2596,
+            0.1635,
+            0.8202,
+            0.2683,
+            0.263,
+            0.5455,
+            0.6667,
+            0.3636,
+            0.3478
+          ]
+        }
+      ]
+    },
+    {
+      "key": "temporal-s1-matched-60",
+      "title": "Matched comparison on 60 examples",
+      "source": "https://huggingface.co/arpagon/qwen4-35b-a3b-temporal-s1/blob/c82bf41773f19f384ffb4154312473c789d87729/README.md",
+      "locator": "Temporal System One model card, Results 1, Matched-60 rows and footnote, lines 52–62.",
+      "retrieved": "2026-12-27",
+      "condition": "The author compares these configurations on the same 60 examples. This sample is smaller than the 288-example evaluation.",
+      "note": "The base model often returned no interval. It achieved 100% on absent events but only 0.05 recall at 0.5 on positive examples.",
+      "columns": [
+        {
+          "name": "F1@0.3",
+          "definition": "Event detection F1 at a temporal overlap threshold of 0.3.",
+          "unit": "fraction",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "F1@0.5",
+          "definition": "Event detection F1 at a temporal overlap threshold of 0.5.",
+          "unit": "fraction",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "F1@0.7",
+          "definition": "Event detection F1 at a temporal overlap threshold of 0.7.",
+          "unit": "fraction",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Multi@0.5",
+          "definition": "Multiple-event F1 at a temporal overlap threshold of 0.5.",
+          "unit": "fraction",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Pos R1@0.5",
+          "definition": "Recall at 0.5 for the first predicted interval on positive examples.",
+          "unit": "fraction",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Absent accuracy",
+          "definition": "Share of absent examples with a negative decision. A model that always abstains can get full credit here.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Brier",
+          "definition": "Brier score for probability forecasts. Lower values indicate smaller squared errors.",
+          "unit": "score",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "ECE",
+          "definition": "Expected calibration error. Lower values indicate a smaller gap between confidence and observed frequency.",
+          "unit": "score",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "Boundary error",
+          "definition": "Median error in the time of the interval boundary.",
+          "unit": "seconds",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "Latency p50",
+          "definition": "Median latency of the reported runs.",
+          "unit": "ms",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "Latency p95",
+          "definition": "The 95th percentile of the reported latency.",
+          "unit": "ms",
+          "kind": "stat",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Base Qwen4 No-Think",
+          "setting": "Prompt discourages bounding boxes",
+          "values": [
+            0.0645,
+            0.0645,
+            0.0,
+            0.0,
+            0.05,
+            100.0,
+            0.617,
+            0.617,
+            1.3,
+            261.0,
+            1597.0
+          ]
+        },
+        {
+          "label": "Arm 3",
+          "setting": "Frozen Qwen4 with a one-layer head",
+          "values": [
+            0.437,
+            0.3697,
+            0.3193,
+            0.5846,
+            0.25,
+            85.0,
+            0.179,
+            0.156,
+            0.302,
+            151.0,
+            178.0
+          ]
+        },
+        {
+          "label": "Arm 4",
+          "setting": "Halo LoRA with three layers and convolution",
+          "values": [
+            0.6095,
+            0.5333,
+            0.419,
+            0.8065,
+            0.4,
+            95.0,
+            0.123,
+            0.083,
+            0.243,
+            177.0,
+            189.0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "temporal-s1-matched-18",
+      "title": "Matched comparison on 18 examples",
+      "source": "https://huggingface.co/arpagon/qwen4-35b-a3b-temporal-s1/blob/c82bf41773f19f384ffb4154312473c789d87729/README.md",
+      "locator": "Temporal System One model card, Results 1, Matched-18 rows and footnote, lines 52–62.",
+      "retrieved": "2026-12-27",
+      "condition": "The author compares these configurations on the same 18 examples. This sample is smaller than the 288-example evaluation.",
+      "note": "The base model exhausted its token budget without a valid answer. It received full credit on absent events. The source gives no boundary error.",
+      "columns": [
+        {
+          "name": "F1@0.3",
+          "definition": "Event detection F1 at a temporal overlap threshold of 0.3.",
+          "unit": "fraction",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "F1@0.5",
+          "definition": "Event detection F1 at a temporal overlap threshold of 0.5.",
+          "unit": "fraction",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "F1@0.7",
+          "definition": "Event detection F1 at a temporal overlap threshold of 0.7.",
+          "unit": "fraction",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Multi@0.5",
+          "definition": "Multiple-event F1 at a temporal overlap threshold of 0.5.",
+          "unit": "fraction",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Pos R1@0.5",
+          "definition": "Recall at 0.5 for the first predicted interval on positive examples.",
+          "unit": "fraction",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Absent accuracy",
+          "definition": "Share of absent examples with a negative decision. A model that always abstains can get full credit here.",
+          "unit": "%",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Brier",
+          "definition": "Brier score for probability forecasts. Lower values indicate smaller squared errors.",
+          "unit": "score",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "ECE",
+          "definition": "Expected calibration error. Lower values indicate a smaller gap between confidence and observed frequency.",
+          "unit": "score",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "Boundary error",
+          "definition": "Median error in the time of the interval boundary.",
+          "unit": "seconds",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "Latency p50",
+          "definition": "Median latency of the reported runs.",
+          "unit": "ms",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "Latency p95",
+          "definition": "The 95th percentile of the reported latency.",
+          "unit": "ms",
+          "kind": "stat",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Base Qwen4 Thinking",
+          "setting": "768-token limit",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            100.0,
+            0.667,
+            0.667,
+            null,
+            37144.0,
+            59118.0
+          ]
+        },
+        {
+          "label": "Arm 4",
+          "setting": "Halo LoRA with three layers and convolution",
+          "values": [
+            0.5625,
+            0.5,
+            0.25,
+            0.6667,
+            0.5,
+            100.0,
+            0.138,
+            0.106,
+            0.383,
+            176.0,
+            188.0
+          ]
+        }
+      ]
+    }
+  ],
+  "qvhighlights": [
+    {
+      "key": "temporal-s1-matched-40",
+      "title": "Temporal System One on 40 validation examples",
+      "source": "https://huggingface.co/arpagon/qwen4-35b-a3b-temporal-s1/blob/c82bf41773f19f384ffb4154312473c789d87729/README.md",
+      "locator": "Temporal System One model card, Results 3, QVHighlights-val, Matched-40, lines 74–80.",
+      "retrieved": "2026-12-27",
+      "condition": "The author tests unedited 150-second videos from the validation set. The comparison uses event F1. The main leaderboard uses recall.",
+      "note": "Arm 4 adds a trained adapter and a temporal prediction head. Both configurations use the same 40 examples.",
+      "columns": [
+        {
+          "name": "F1@0.3",
+          "definition": "Event detection F1 at a temporal overlap threshold of 0.3.",
+          "unit": "fraction",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "F1@0.5",
+          "definition": "Event detection F1 at a temporal overlap threshold of 0.5.",
+          "unit": "fraction",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Single@0.5",
+          "definition": "Single-event F1 at a temporal overlap threshold of 0.5.",
+          "unit": "fraction",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Native Multi@0.5",
+          "definition": "F1 at 0.5 for multiple events that occur naturally in the original video.",
+          "unit": "fraction",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Presence accuracy",
+          "definition": "Share of questions for which the system correctly indicates whether the event occurs.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Brier",
+          "definition": "Brier score for probability forecasts. Lower values indicate smaller squared errors.",
+          "unit": "score",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "ECE",
+          "definition": "Expected calibration error. Lower values indicate a smaller gap between confidence and observed frequency.",
+          "unit": "score",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "Latency p50",
+          "definition": "Median latency of the reported runs.",
+          "unit": "ms",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "Latency p95",
+          "definition": "The 95th percentile of the reported latency.",
+          "unit": "ms",
+          "kind": "stat",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Base Qwen4 No-Think",
+          "setting": "Zero-shot · Matched-40",
+          "values": [
+            0.2062,
+            0.1443,
+            0.625,
+            0.0494,
+            62.5,
+            0.375,
+            0.375,
+            296.0,
+            4418.0
+          ]
+        },
+        {
+          "label": "Arm 4",
+          "setting": "Zero-shot · Matched-40",
+          "values": [
+            0.3429,
+            0.2476,
+            0.7,
+            0.1429,
+            97.5,
+            0.03,
+            0.038,
+            171.0,
+            177.0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "temporal-s1-full-132",
+      "title": "Temporal System One on 132 validation examples",
+      "source": "https://huggingface.co/arpagon/qwen4-35b-a3b-temporal-s1/blob/c82bf41773f19f384ffb4154312473c789d87729/README.md",
+      "locator": "Temporal System One model card, Results 3, QVHighlights-val, Full-132, lines 74–80.",
+      "retrieved": "2026-12-27",
+      "condition": "The author tests unedited 150-second videos from the validation set. The comparison uses event F1. The main leaderboard uses recall.",
+      "note": "Arm 4 adds a trained adapter and a temporal prediction head. The author reports only Arm 4 on this larger sample.",
+      "columns": [
+        {
+          "name": "F1@0.3",
+          "definition": "Event detection F1 at a temporal overlap threshold of 0.3.",
+          "unit": "fraction",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "F1@0.5",
+          "definition": "Event detection F1 at a temporal overlap threshold of 0.5.",
+          "unit": "fraction",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Single@0.5",
+          "definition": "Single-event F1 at a temporal overlap threshold of 0.5.",
+          "unit": "fraction",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Native Multi@0.5",
+          "definition": "F1 at 0.5 for multiple events that occur naturally in the original video.",
+          "unit": "fraction",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Presence accuracy",
+          "definition": "Share of questions for which the system correctly indicates whether the event occurs.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Brier",
+          "definition": "Brier score for probability forecasts. Lower values indicate smaller squared errors.",
+          "unit": "score",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "ECE",
+          "definition": "Expected calibration error. Lower values indicate a smaller gap between confidence and observed frequency.",
+          "unit": "score",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "Latency p50",
+          "definition": "Median latency of the reported runs.",
+          "unit": "ms",
+          "kind": "stat",
+          "better": "lower"
+        },
+        {
+          "name": "Latency p95",
+          "definition": "The 95th percentile of the reported latency.",
+          "unit": "ms",
+          "kind": "stat",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Arm 4",
+          "setting": "Zero-shot · Full-132",
+          "values": [
+            0.3621,
+            0.2672,
+            0.6538,
+            0.1591,
+            94.7,
+            0.051,
+            0.058,
+            173.0,
+            209.0
+          ]
+        }
+      ]
+    }
+  ],
   "twinenv-bench": [
     {
       "key": "original-117",
