@@ -53,6 +53,7 @@ const targets = {
   'springprompt-overall': '087baef1b04cb668abf9f6fb8e04b7b01463a6a9dae64e1600783e6e24ea1bbd',
   'studyarena-audio': '07b60d261d1624597c8489a65c76585768b6ca857794ad6de95d2e6d34a62de5',
   'studyarena-image': '90f06b40411d22433a4a5f9f6b6911a39cd0ddfa3367b5fb623d50ec90527e56',
+  'swe-bench-arena': '2423bbf67ca2f28ea9045e9745027c478884b21774b8c5dafdc42a0fc650e71e',
   'tuesday-work-index': '806b6432286a23ca321267b2503841fa2c4aefe7d050875a97726403481c276e',
   'twinenv-bench': '660ecc39e8056ec61755848e6743079d1f9981d4d13b1d320808ab7e8f0d6844',
   'vals-harness-benchmark': '4a5f7da0aeee87609cdc0ebca8769ed58fbcf7ad1b63887ac845de42c97f77d2',
@@ -76,6 +77,18 @@ type Review = {
 } & ({ feeds: string[] } | { curated: string } | { registry: string; from?: string });
 
 const reviews: Review[] = [
+  // An old catalog link attributed this article to Queen's University. These two
+  // titles describe the same patch comparison. Neither is an alias for the project.
+  {
+    id: 'swe-bench-arena', key: 'swebencharenamovingbeyondnumbers', name: 'SWE-Bench Arena? Moving Beyond Benchmark Numbers',
+    title: 'Why SWE-Bench Arena? Moving Beyond Benchmark Numbers', url: 'https://swebencharena.com/why-arena',
+    org: "Queen's University", feeds: ["Queen's University site"], decision: 'watch', observed: '2026-12-24',
+  },
+  {
+    id: 'swe-bench-arena', key: 'weneedswebencharena', name: 'We Need SWE-Bench Arena',
+    title: 'Why We Need SWE-Bench Arena', url: 'https://swebencharena.com/why-arena',
+    org: "Queen's University", feeds: ["Queen's University site"], decision: 'watch', observed: '2026-12-27',
+  },
   // Only these saved observations identify the reviewed listings. Later sightings, even at the
   // same address, need review. Matching a citation does not authorize access to its publisher.
   {
@@ -604,8 +617,9 @@ export function reviewedDiscoveryLookup(benchmarks: CatalogRecord[], rejected: R
   }
   for (const r of rejected) if (r.url) claim(r.url, r);
 
-  // Several registry pages can point to the same reviewed board. Each attribution has its own conflict checks.
-  const matchKey = (url: string, registry?: string) => registry ? JSON.stringify([url, registry]) : url;
+  // A page can change its title. Keep each reviewed discovery key and registry
+  // separate so a later observation cannot replace an earlier match.
+  const matchKey = (url: string, key?: string, registry?: string) => JSON.stringify([url, key, registry]);
   const matches = new Map<string, { id: string; twin?: string; identity: string; observed?: Review['observed']; decision?: Review['decision'] }>();
   for (const r of reviews) {
     const b = records.get(r.id);
@@ -628,7 +642,7 @@ export function reviewedDiscoveryLookup(benchmarks: CatalogRecord[], rejected: R
     const feeds = 'feeds' in r ? r.feeds : [];
     const curated = 'curated' in r ? [{ source: r.curated, url }] : [];
     const registries = 'registry' in r ? [{ source: r.registry, url: r.from ?? url }] : [];
-    matches.set(matchKey(url, registries[0]?.url), { id, twin: sameNameAs, observed: r.observed, decision: r.decision, identity: canonical({ key, name, title, url, org, repo, arxiv, feeds, curated, registries }) });
+    matches.set(matchKey(url, key, registries[0]?.url), { id, twin: sameNameAs, observed: r.observed, decision: r.decision, identity: canonical({ key, name, title, url, org, repo, arxiv, feeds, curated, registries }) });
   }
   for (const { key, name, title = name, org, url, alsoFeed, owners } of listings) {
     const claims = [...related.get(conflictKey(url))!];
@@ -636,7 +650,8 @@ export function reviewedDiscoveryLookup(benchmarks: CatalogRecord[], rejected: R
     if (canonical(ids) !== canonical(owners)) continue;
     const source = org + ' site';
     const identity = canonical({ key, name, title, url, org, feeds: alsoFeed ? [source] : [], curated: [{ source, url }], registries: [] });
-    if (!matches.has(url)) matches.set(url, { id: 'left-out:' + url, identity });
+    const match = matchKey(url, key);
+    if (!matches.has(match)) matches.set(match, { id: 'left-out:' + url, identity });
   }
   for (const { project, url } of reports) {
     const owner = owners.get(conflictKey(url));
@@ -647,7 +662,7 @@ export function reviewedDiscoveryLookup(benchmarks: CatalogRecord[], rejected: R
     const key = project.toLowerCase().replace(/[^a-z0-9]/g, '');
     const name = project + ' Benchmark';
     const curated = [{ source: 'Vals AI site', url }];
-    matches.set(url, { id: 'left-out:' + url, identity: canonical({ key, name, title: name, url, org: 'Vals AI', curated, feeds: [], registries: [] }) });
+    matches.set(matchKey(url, key), { id: 'left-out:' + url, identity: canonical({ key, name, title: name, url, org: 'Vals AI', curated, feeds: [], registries: [] }) });
   }
 
   // The card is cited by multiple benchmarks and rejections. Reopen these matches if
@@ -669,7 +684,7 @@ export function reviewedDiscoveryLookup(benchmarks: CatalogRecord[], rejected: R
 
   return (c: Incoming, source?: Attribution): string | undefined => {
     if (c.url === transcribeCard && source === undefined) return cardMatches.get(canonical(c));
-    const match = c.url && matches.get(matchKey(c.url, source?.registry?.url ?? c.registries?.[0]?.url));
+    const match = c.url && matches.get(matchKey(c.url, c.key, source?.registry?.url ?? c.registries?.[0]?.url));
     if (!match) return;
     if (match.observed) {
       const [first, last] = typeof match.observed === 'string' ? [match.observed, match.observed] : match.observed;
