@@ -2726,9 +2726,9 @@
     "level": "expert",
     "scoring": "verified",
     "format": "multiple-choice",
-    "description": "Vision-language models complete six tasks on historical Singapore photographs shown intact, with embedded text masked, or with a false place name stamped. Automated scoring measures nine-way landmark accuracy, planted-name adoption, claim verification, and text transcription.",
-    "org": "Lin Du et al.",
-    "released": "2026-12-21",
+    "description": "Can a model identify a Singapore landmark when the caption names a different place? Six tasks test how models interpret historical photographs. The researchers compare the same image with its original text, with the text hidden and with a false name added.",
+    "org": "The Hong Kong Polytechnic University, Diduhui Studio and UCLA",
+    "released": "2026-12-15",
     "links": {
       "paper": "https://arxiv.org/abs/2612.33987",
       "site": "https://lin-du.github.io/MERLION-Bench/",
@@ -2737,7 +2737,7 @@
       "leaderboard": "https://lin-du.github.io/MERLION-Bench/#results"
     },
     "access": "public+restricted-inputs",
-    "note": "Built from 782 historical Singapore postcards and photographs (c. 1880-1970) with 59,394 baseline claims and 95,754 perturbed claims across six scored tasks (T1, T2, T3, T6, T7, T8). The main T2 leaderboard evaluates eight panel VLMs plus one off-panel control zero-shot at temperature 0 on 348 leak-free site-views per condition. Claims, task items, gold labels, and model caches are public under CC BY-NC 4.0, while the underlying NUS Libraries photographs are not distributed and must be obtained separately.",
+    "note": "The collection contains 782 images. From descriptions of 748 images, the authors extracted 59,394 claims. Descriptions of the altered images yielded 95,754 claims. The project ranks eight models on the original images in the landmark task (T2), with 348 images per condition. The authors used the same prompts and set temperature to zero where available. Two additional models serve as controls. The six tasks have no combined score. The authors date version 1.0.0 to December 15, 2026 and the preprint to December 21. They publish the data and evaluation materials under CC BY-NC 4.0. The original photographs require separate access from NUS Libraries.",
     "unit": "%",
     "better": "higher",
     "metric": "T2 landmark accuracy (original)",
@@ -2748,7 +2748,12 @@
       "https://lin-du.github.io/MERLION-Bench/#results",
       "https://huggingface.co/datasets/lin-du/MERLION-Bench/raw/main/eval/leaderboard/leaderboard.csv",
       "https://huggingface.co/datasets/lin-du/MERLION-Bench",
-      "https://github.com/lin-du/MERLION-Bench"
+      "https://github.com/lin-du/MERLION-Bench",
+      "https://arxiv.org/html/2612.33987v1#A8.SS7",
+      "https://doi.org/10.5281/zenodo.25684120",
+      "https://github.com/lin-du/MERLION-Bench/blob/0089b23bffe133540a2d73f6937b28c96ff68991/README.md",
+      "https://github.com/lin-du/MERLION-Bench/blob/0089b23bffe133540a2d73f6937b28c96ff68991/code/eval/generate_notebooks.py",
+      "https://github.com/lin-du/MERLION-Bench/tree/0089b23bffe133540a2d73f6937b28c96ff68991/eval/leaderboard"
     ],
     "added": "2026-12-28"
   },
