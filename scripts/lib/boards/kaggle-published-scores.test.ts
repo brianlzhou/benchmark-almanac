@@ -84,6 +84,16 @@ test('BotBowl excludes only the reviewed unrated entries and keeps Elo in rating
   assert.deepEqual([result[0].low, result[0].score, result[0].high], [870, 1010, 1150]);
   missing.modelVersionSlug = 'new-version';
   await assert.rejects(() => botbowl.fetch(), /missing overall/);
+  missing.modelVersionName = 'Grok 4.7';
+  missing.modelVersionSlug = 'grok-4.7';
+  const task = missing.taskResults[1].result;
+  assert.ok('evaluationDate' in task);
+  for (const stamp of ['2026-12-23T23:20:58.293421Z', '2026-12-26T20:54:30.228688Z']) {
+    task.evaluationDate = stamp;
+    assert.deepEqual(await botbowl.fetch(), result);
+  }
+  task.evaluationDate = '2026-12-26T20:54:30.228689Z';
+  await assert.rejects(() => botbowl.fetch(), /missing overall/);
 });
 
 test('Doublets requires all five groups and compares the full evaluation timestamp', async t => {
