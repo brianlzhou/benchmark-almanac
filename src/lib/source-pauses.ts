@@ -83,6 +83,9 @@ export function pausedURL(url?: string): boolean {
   if (hostname.replace(/\.+$/, '') === 'app.primeintellect.ai' && pathname.startsWith('/api')) return true;
   // RoboColosseum allows the website but excludes /api/ in robots.txt (checked 2026-12-15).
   if (hostname.replace(/\.+$/, '') === 'robocolosseum.ai' && pathname.startsWith('/api/')) return true;
+  // https://compassionbench.com/robots.txt excludes the data API and sample captures.
+  if (hostname.replace(/\.+$/, '') === 'compassionbench.com' &&
+      (pathname.startsWith('/api/') || pathname.startsWith('/crueltybench/samples/'))) return true;
   // PhAIL publishes its model tables on the web but excludes /api/ in robots.txt.
   if (hostname.replace(/\.+$/, '') === 'phail.ai' && pathname.startsWith('/api/')) return true;
   // The overall index mixes licensed third-party results. Spring Prompt excludes
