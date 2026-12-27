@@ -8,7 +8,7 @@ const targets = {
   'air-bench-foundation': '9c959892f585395c58f376247fd2c115d03e5dad643181dbd4174047edad4191',
   'contextasr-bench': '57e92a19bfa97e3e28fde1162b23e1080a14cd5687ff5f3a46b03f97668d7782',
   'coraal': 'bfe83ab9db8d1712292dc8ec4425e289a312099e81e6baa289de8590c31acf21',
-  'ifeval': '56500a36447bb9383e2173fbba6bb1bed5b990d38a6d4183c35492a7b470d46c',
+  'ifeval': '76bac70390c9acfbbaa63b7343dfb13a8c78a5a16ab10ab5cf252f725efa6617',
   'open-asr-leaderboard': '7f4f8b8e2ab6eefb5703a5a0c1e0d7e40fa52bda63b0c7ec0c2670b1f47ecd55',
   'sd-qa': 'e10e12b8eefc7f1a23a75ae3bc358f7381e556a0692d97133a8fadd29620255f',
   'voicebench': '3f2f16251e3a286538e32db71befedc39f029eefc02d65ec2cf8c2194658d382',
