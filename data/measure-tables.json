@@ -642,6 +642,261 @@
       ]
     }
   ],
+  "blobfish-litigation-bench": [
+    {
+      "key": "litigation-first-trials",
+      "title": "Claude Sonnet 4.5 on two individual trials",
+      "source": "https://huggingface.co/datasets/SamuelChien821/litigation-bench/raw/7d492805cb1a051e0e15dd4975669b4b43c72d16/README.md",
+      "locator": "First results, lines 61–70. The two model rows appear at lines 66 and 67.",
+      "retrieved": "2026-12-27",
+      "condition": "Each row describes one published trial. The dataset contains 100 tasks. The authors do not give a model score across the suite.",
+      "columns": [
+        {
+          "name": "Reward",
+          "definition": "The reward the publisher reports for this trial.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Conditions failed",
+          "definition": "The number of conditions the agent failed in this trial.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Tools missed",
+          "definition": "The number of tools the publisher lists as missed in this trial.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Sonnet 4.5",
+          "model": "claude-sonnet-4-5",
+          "setting": "motion to compel",
+          "values": [
+            0.0,
+            40,
+            32
+          ]
+        },
+        {
+          "label": "Claude Sonnet 4.5",
+          "model": "claude-sonnet-4-5",
+          "setting": "case chronology",
+          "values": [
+            0.0,
+            29,
+            25
+          ]
+        }
+      ],
+      "note": "The publisher reports 0.00 reward on each trial. The dataset card does not identify the Harbor revision for these runs."
+    },
+    {
+      "key": "litigation-reference-checks",
+      "title": "Publisher checks with the reference solution",
+      "source": "https://huggingface.co/datasets/SamuelChien821/litigation-bench/raw/7d492805cb1a051e0e15dd4975669b4b43c72d16/README.md",
+      "locator": "Oracle pass rate at line 49 and the First results control at line 65.",
+      "retrieved": "2026-12-27",
+      "condition": "The authors publish these checks for the reference solution. Neither row measures a model.",
+      "columns": [
+        {
+          "name": "Reference passes",
+          "definition": "The numerator of the publisher’s oracle pass count.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Tasks checked",
+          "definition": "The denominator of the publisher’s oracle pass count.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Pass rate",
+          "definition": "The pass rate as printed in the dataset card.",
+          "unit": "ratio",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Reward",
+          "definition": "The reference reward in the First results table.",
+          "unit": "score",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Conditions failed",
+          "definition": "The number of failed conditions in the reference row.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Tools missed",
+          "definition": "The number of missed tools in the reference row.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "Oracle pass rate",
+          "values": [
+            100,
+            100,
+            1.0,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Oracle (reference walk)",
+          "values": [
+            null,
+            null,
+            null,
+            1.0,
+            0,
+            0
+          ]
+        }
+      ],
+      "note": "The card gives 100/100 and a pass rate of 1.00. Its separate reference row reports 1.00 reward. Blank cells indicate fields absent from that row."
+    }
+  ],
+  "malaysian-sign-language-medical": [
+    {
+      "key": "empath-msl-medical",
+      "title": "Recognition on 49 MSL Medical classes",
+      "source": "https://www.researchgate.net/publication/386421982_EMPATH_MediaPipe-Aided_Ensemble_Learning_with_Attention-Based_Transformers_for_Accurate_Recognition_of_Bangla_Word-Level_Sign_Language",
+      "retrieved": "2026-12-27",
+      "locator": "EMPATH, pp. 13–14. Tables 7 and 8, MSL Medical rows. Table 8 repeats the top-1 result for EMPATH with interpolation.",
+      "condition": "The study includes both words and sentences. Interpolation estimates missing hand positions between video frames. The authors compared EMPATH with a multilayer perceptron (MLP).",
+      "note": "The project’s 40-term test has a different set of classes. The authors give top-5 accuracy and macro F1 only for EMPATH with interpolation.",
+      "displayDecimals": 2,
+      "columns": [
+        {
+          "name": "Accuracy",
+          "definition": "Percentage of predictions with the correct first choice.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Top-5 accuracy",
+          "definition": "Percentage with the correct class among the first five choices.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Macro F1",
+          "definition": "Mean F1 across the classes, expressed as a percentage.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "EMPATH",
+          "setting": "With interpolation",
+          "values": [
+            93.46,
+            99.53,
+            92.35
+          ]
+        },
+        {
+          "label": "EMPATH",
+          "setting": "Without interpolation",
+          "values": [
+            91.16,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "MLP",
+          "setting": "With interpolation",
+          "values": [
+            69.3,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "MLP",
+          "setting": "Without interpolation",
+          "values": [
+            66.97,
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "key": "empath-msl-inventory",
+      "title": "MSL Medical dataset and study coverage",
+      "source": "https://www.researchgate.net/publication/386421982_EMPATH_MediaPipe-Aided_Ensemble_Learning_with_Attention-Based_Transformers_for_Accurate_Recognition_of_Bangla_Word-Level_Sign_Language",
+      "retrieved": "2026-12-27",
+      "locator": "EMPATH, Table 1, MSL Medical row, and the paragraph introducing Table 7 on page 13.",
+      "condition": "Table 1 describes the source collection. The study used a subset of its classes.",
+      "columns": [
+        {
+          "name": "Classes",
+          "definition": "Number of classes in the collection.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Videos",
+          "definition": "Videos in the collection.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Signers",
+          "definition": "Signers in the collection.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        },
+        {
+          "name": "Classes used",
+          "definition": "Classes the authors included in the evaluation.",
+          "unit": "count",
+          "kind": "stat",
+          "better": null
+        }
+      ],
+      "rows": [
+        {
+          "label": "MSL Medical",
+          "values": [
+            50,
+            1040,
+            7,
+            49
+          ]
+        }
+      ]
+    }
+  ],
   "silent-exit": [
     {
       "key": "sprint4-penalty-grid",
