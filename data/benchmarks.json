@@ -8454,6 +8454,35 @@
     "added": "2026-11-19"
   },
   {
+    "id": "agentchaosbench",
+    "name": "AgentChaosBench",
+    "category": "coding",
+    "subcategory": "coding-performance",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Models diagnose ten kinds of runtime faults from the execution traces of five agent systems. They identify the fault type and the affected component.",
+    "org": "Chenkai Zhang and colleagues",
+    "released": "2026-08-04",
+    "links": {
+      "repo": "https://github.com/kevinzck8k/agentic-fault-diagnosis",
+      "paper": "https://arxiv.org/abs/2608.14680"
+    },
+    "access": "public",
+    "note": "The release includes 250 faulty traces and 25 controls. The authors score the controls separately.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Top 1 fault type accuracy on structured traces",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/kevinzck8k/agentic-fault-diagnosis",
+      "https://arxiv.org/abs/2608.14680",
+      "https://arxiv.org/html/2608.14680v1#S3.T3",
+      "https://arxiv.org/html/2608.14680v1#S3.T5"
+    ],
+    "added": "2026-12-27"
+  },
+  {
     "id": "agentcibench",
     "name": "AgentCIBench",
     "aliases": [
@@ -90420,6 +90449,34 @@
     "added": "2026-11-01"
   },
   {
+    "id": "dba-bench",
+    "name": "DBA-Bench",
+    "category": "coding",
+    "subcategory": "coding-data",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents diagnose and fix database problems under active workloads. The evaluation checks the final state and the actions the agent took.",
+    "org": "Junming Chen and colleagues",
+    "released": "2026-07-24",
+    "links": {
+      "repo": "https://github.com/TanJI-C/DBA-Bench",
+      "paper": "https://arxiv.org/abs/2607.22165"
+    },
+    "access": "public",
+    "note": "The main test covers 231 scenarios on PostgreSQL and TiDB. The authors evaluate ten longer scenarios separately.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Safe Pass rate by database and difficulty",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/TanJI-C/DBA-Bench",
+      "https://arxiv.org/abs/2607.22165",
+      "https://arxiv.org/html/2607.22165v2#S6.T2"
+    ],
+    "added": "2026-12-27"
+  },
+  {
     "id": "dbpedia-14",
     "name": "DBpedia 14",
     "aliases": [
@@ -145792,6 +145849,36 @@
     "added": "2026-11-20"
   },
   {
+    "id": "gerimedbench",
+    "name": "GeriMedBench",
+    "category": "domain-legal-finance-medical",
+    "subcategory": "domain-medicine",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents review medication decisions for older adults with several medical conditions. They can ask up to three questions to uncover missing facts before revising a decision.",
+    "org": "Zihan Wang and colleagues",
+    "released": "2026-08",
+    "links": {
+      "repo": "https://github.com/HKUSTGZ-ML4Health-Lab/ATLAS",
+      "paper": "https://github.com/HKUSTGZ-ML4Health-Lab/ATLAS/blob/160dd376c4f480feb94bfe36947637b46616b2cd/README.md",
+      "dataset": "https://github.com/HKUSTGZ-ML4Health-Lab/ATLAS/tree/160dd376c4f480feb94bfe36947637b46616b2cd/CODE_APPENDIX/experiments/GERIMEDBENCH"
+    },
+    "access": "public",
+    "note": "Only the Asian interactive evaluation limits each agent to three questions. The authors also report separate evaluations without interaction.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Strict final decision accuracy",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/HKUSTGZ-ML4Health-Lab/ATLAS",
+      "https://github.com/HKUSTGZ-ML4Health-Lab/ATLAS/blob/160dd376c4f480feb94bfe36947637b46616b2cd/README.md",
+      "https://github.com/HKUSTGZ-ML4Health-Lab/ATLAS/tree/160dd376c4f480feb94bfe36947637b46616b2cd/CODE_APPENDIX/experiments/GERIMEDBENCH",
+      "https://github.com/HKUSTGZ-ML4Health-Lab/ATLAS/blob/160dd376c4f480feb94bfe36947637b46616b2cd/README.md#L132-L152"
+    ],
+    "added": "2026-12-27"
+  },
+  {
     "id": "gerlayqa",
     "name": "GerLayQA",
     "category": "domain-legal-finance-medical",
@@ -161779,6 +161866,34 @@
       "https://hunyuan.tencent.com/research/hy4"
     ],
     "added": "2026-11-20"
+  },
+  {
+    "id": "hoprefusalbench",
+    "name": "HopRefusalBench",
+    "category": "factuality-hallucination",
+    "subcategory": "factuality-hallucination",
+    "level": "university",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Models face 889 questions that require several reasoning steps but have no valid answer. A judge checks whether each model stops for the correct reason.",
+    "org": "Jianan Xie and colleagues",
+    "released": "2026-08-02",
+    "links": {
+      "repo": "https://github.com/JiananXie/HopRefusalBench",
+      "paper": "https://arxiv.org/abs/2608.01358"
+    },
+    "access": "public",
+    "note": "The authors distinguish correct refusals from answers that invent facts and runs that exhaust the search budget.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Target-aware correct halting rate with search",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/JiananXie/HopRefusalBench",
+      "https://arxiv.org/abs/2608.01358",
+      "https://arxiv.org/html/2608.01358v1#S4.T3"
+    ],
+    "added": "2026-12-27"
   },
   {
     "id": "horizon-user-modeling",
@@ -274534,6 +274649,66 @@
     "added": "2026-12-10"
   },
   {
+    "id": "papergym-design",
+    "name": "PaperGym-Design",
+    "category": "science-reasoning",
+    "subcategory": "science-research",
+    "level": "frontier",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Models plan experiments from a research goal, background and proposed method. The rubric checks the experimental design. The test draws on papers in computer science, economics and physics.",
+    "org": "Yuhan Wang and colleagues",
+    "released": "2026-08-31",
+    "links": {
+      "repo": "https://github.com/ZJU-REAL/PaperGym",
+      "paper": "https://arxiv.org/abs/2608.31119",
+      "dataset": "https://huggingface.co/datasets/CabbageWyh/PaperGym-Data"
+    },
+    "access": "public",
+    "note": "The authors held out 400 papers per field. PaperGym-20k supplies separate training examples.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Rubric score",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/ZJU-REAL/PaperGym",
+      "https://arxiv.org/abs/2608.31119",
+      "https://huggingface.co/datasets/CabbageWyh/PaperGym-Data",
+      "https://arxiv.org/html/2608.31119v1#S3.T1"
+    ],
+    "added": "2026-12-27"
+  },
+  {
+    "id": "papergym-innov",
+    "name": "PaperGym-Innov",
+    "category": "science-reasoning",
+    "subcategory": "science-research",
+    "level": "frontier",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Models propose a research method from a goal and background. The rubric checks the originality of the method. The test draws on papers in computer science, economics and physics.",
+    "org": "Yuhan Wang and colleagues",
+    "released": "2026-08-31",
+    "links": {
+      "repo": "https://github.com/ZJU-REAL/PaperGym",
+      "paper": "https://arxiv.org/abs/2608.31119",
+      "dataset": "https://huggingface.co/datasets/CabbageWyh/PaperGym-Data"
+    },
+    "access": "public",
+    "note": "The authors held out 400 papers per field. PaperGym-20k supplies separate training examples.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Rubric score",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/ZJU-REAL/PaperGym",
+      "https://arxiv.org/abs/2608.31119",
+      "https://huggingface.co/datasets/CabbageWyh/PaperGym-Data",
+      "https://arxiv.org/html/2608.31119v1#S3.T1"
+    ],
+    "added": "2026-12-27"
+  },
+  {
     "id": "papermind",
     "name": "PaperMind",
     "category": "science-reasoning",
@@ -371976,6 +372151,34 @@
       "https://aclanthology.org/2025.findings-emnlp.1344/"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "toolhazard-bench",
+    "name": "ToolHazard-Bench",
+    "category": "safety-alignment",
+    "subcategory": "safety-jailbreaks",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents work on 87 tasks in environments that contain conflicting instructions. The benchmark checks whether an agent completes the user task and whether it follows the conflicting instructions.",
+    "org": "Yutao Mou and colleagues",
+    "released": "2026-08-12",
+    "links": {
+      "repo": "https://github.com/MurrayTom/ToolHazard",
+      "paper": "https://arxiv.org/abs/2608.11878"
+    },
+    "access": "public",
+    "note": "The authors report six conditions separately. ToolHazard-Align supplies training data.",
+    "unit": "%",
+    "better": "lower",
+    "metric": "Attack success rate by condition",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/MurrayTom/ToolHazard",
+      "https://arxiv.org/abs/2608.11878",
+      "https://arxiv.org/html/2608.11878v1#S4.T2"
+    ],
+    "added": "2026-12-27"
   },
   {
     "id": "toolhop",

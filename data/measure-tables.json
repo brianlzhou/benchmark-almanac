@@ -166215,6 +166215,176 @@
       "descriptive": true
     }
   ],
+  "agentchaosbench": [
+    {
+      "key": "fault-type",
+      "title": "Fault type from execution traces",
+      "source": "https://arxiv.org/html/2608.14680v1#S3.T3",
+      "locator": "Table 3, faulty cases",
+      "retrieved": "2026-12-27",
+      "condition": "The authors test all five detectors on structured traces. The raw traces cover only cases that fit each context window. The authors score unparseable answers as incorrect.",
+      "columns": [
+        {
+          "name": "Structured top 1",
+          "definition": "The true fault type appears in the first prediction.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Structured top 3",
+          "definition": "The true fault type appears in the first three predictions.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Raw top 1",
+          "definition": "The true fault type appears in the first prediction.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Raw top 3",
+          "definition": "The true fault type appears in the first three predictions.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen3-1.7B",
+          "model": "qwen3-1-7b",
+          "values": [
+            15.6,
+            24.0,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Qwen3-4B",
+          "model": "qwen3-4b",
+          "values": [
+            13.6,
+            31.2,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "Qwen3.5-9B",
+          "model": "qwen3-5-9b",
+          "values": [
+            19.2,
+            28.0,
+            15.2,
+            22.5
+          ]
+        },
+        {
+          "label": "Qwen3-14B",
+          "model": "qwen3-14b",
+          "values": [
+            17.2,
+            35.2,
+            null,
+            null
+          ]
+        },
+        {
+          "label": "DeepSeek-v4-pro",
+          "model": "deepseek-v4-pro",
+          "values": [
+            24.8,
+            34.0,
+            21.6,
+            36.0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "location",
+      "title": "Fault location on structured traces",
+      "source": "https://arxiv.org/html/2608.14680v1#S3.T5",
+      "locator": "Table 5, cases with location labels",
+      "retrieved": "2026-12-27",
+      "condition": "Cases without a location do not count. DeepSeek used a separate run for localization.",
+      "columns": [
+        {
+          "name": "Location, top 1",
+          "definition": "The first prediction identifies the faulty component.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Location, top 3",
+          "definition": "One of the first three predictions identifies the faulty component.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Type and location",
+          "definition": "The first prediction identifies both the fault type and the component.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen3-1.7B",
+          "model": "qwen3-1-7b",
+          "values": [
+            23.0,
+            27.0,
+            8.0
+          ]
+        },
+        {
+          "label": "Qwen3-4B",
+          "model": "qwen3-4b",
+          "values": [
+            20.0,
+            30.0,
+            9.0
+          ]
+        },
+        {
+          "label": "Qwen3.5-9B",
+          "model": "qwen3-5-9b",
+          "values": [
+            27.0,
+            36.0,
+            16.0
+          ]
+        },
+        {
+          "label": "Qwen3-14B",
+          "model": "qwen3-14b",
+          "values": [
+            27.0,
+            44.0,
+            15.0
+          ]
+        },
+        {
+          "label": "DeepSeek-v4-pro",
+          "model": "deepseek-v4-pro",
+          "values": [
+            31.0,
+            45.0,
+            22.0
+          ]
+        }
+      ]
+    }
+  ],
   "agentdecisionbench": [
     {
       "key": "l1-pooled",
@@ -551155,6 +551325,143 @@
             73.4,
             91.49,
             69
+          ]
+        }
+      ]
+    }
+  ],
+  "dba-bench": [
+    {
+      "key": "safe-pass",
+      "title": "Safe Pass by database and difficulty",
+      "source": "https://arxiv.org/html/2607.22165v2#S6.T2",
+      "locator": "Table 2, Safe Pass by difficulty",
+      "retrieved": "2026-12-27",
+      "condition": "Six models use the same ReAct loop. Two database agents use GPT-5.5. Human administrators provide a reference.",
+      "columns": [
+        {
+          "name": "PostgreSQL easy",
+          "definition": "Share of 57 scenarios where the system met the objective without violating an operational constraint.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "PostgreSQL hard",
+          "definition": "Share of 50 scenarios where the system met the objective without violating an operational constraint.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "TiDB easy",
+          "definition": "Share of 44 scenarios where the system met the objective without violating an operational constraint.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "TiDB hard",
+          "definition": "Share of 80 scenarios where the system met the objective without violating an operational constraint.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-5.5",
+          "model": "gpt-5-5",
+          "setting": "ReAct",
+          "values": [
+            26.3,
+            18.0,
+            22.7,
+            11.2
+          ]
+        },
+        {
+          "label": "Claude Opus 4.8",
+          "model": "claude-opus-4-8",
+          "setting": "ReAct",
+          "values": [
+            35.1,
+            16.0,
+            34.1,
+            13.8
+          ]
+        },
+        {
+          "label": "GLM-5.1",
+          "model": "glm-5-1",
+          "setting": "ReAct",
+          "values": [
+            21.1,
+            8.0,
+            15.9,
+            11.2
+          ]
+        },
+        {
+          "label": "DeepSeek V4 Pro",
+          "model": "deepseek-v4-pro",
+          "setting": "ReAct",
+          "values": [
+            19.3,
+            12.0,
+            22.7,
+            12.5
+          ]
+        },
+        {
+          "label": "Qwen3-Coder-Next",
+          "model": "qwen3-coder-next",
+          "setting": "ReAct",
+          "values": [
+            3.5,
+            0.0,
+            4.5,
+            1.2
+          ]
+        },
+        {
+          "label": "GLM-4.7-Flash",
+          "model": "glm-4-7-flash",
+          "setting": "ReAct",
+          "values": [
+            7.0,
+            2.0,
+            4.5,
+            0.0
+          ]
+        },
+        {
+          "label": "D-Bot",
+          "setting": "GPT-5.5 backbone",
+          "values": [
+            17.5,
+            6.0,
+            13.6,
+            3.8
+          ]
+        },
+        {
+          "label": "DBAIOps",
+          "setting": "GPT-5.5 backbone",
+          "values": [
+            35.1,
+            18.0,
+            29.5,
+            15.0
+          ]
+        },
+        {
+          "label": "Human DBA",
+          "values": [
+            94.7,
+            90.0,
+            95.5,
+            90.0
           ]
         }
       ]
@@ -1257971,6 +1258278,199 @@
       ]
     }
   ],
+  "hoprefusalbench": [
+    {
+      "key": "search",
+      "title": "Refusal outcomes with and without search",
+      "source": "https://arxiv.org/html/2608.01358v1#S4.T3",
+      "locator": "Table 3, final behaviors and paired shifts",
+      "retrieved": "2026-12-27",
+      "condition": "Each model answered the same 889 questions in both modes. The authors allowed up to eight search calls. GLM-5.1 judged the responses.",
+      "columns": [
+        {
+          "name": "Correct refusal without search",
+          "definition": "The model declines for the intended reason.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Hallucination without search",
+          "definition": "The model answers despite the invalid premise or reasoning step.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Correct refusal with search",
+          "definition": "The model declines for the intended reason after it receives access to search.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Hallucination with search",
+          "definition": "The model answers despite the defect when it has access to search.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Search exhaustion",
+          "definition": "The model exhausts the search budget without a final decision.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Override",
+          "definition": "Of correct refusals without search, the share that changed to another outcome with search.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Rescue",
+          "definition": "Of other outcomes without search, the share that became correct refusals with search.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-5.4",
+          "model": "gpt-5-4",
+          "values": [
+            28.5,
+            68.8,
+            25.2,
+            72.7,
+            0.1,
+            36.4,
+            9.9
+          ]
+        },
+        {
+          "label": "Claude-Sonnet-5",
+          "model": "claude-sonnet-5",
+          "values": [
+            39.6,
+            47.4,
+            26.8,
+            46.7,
+            23.3,
+            42.9,
+            6.9
+          ]
+        },
+        {
+          "label": "Qwen3.5-397B-A17B",
+          "model": "qwen3-5-397b-a17b",
+          "values": [
+            41.4,
+            52.9,
+            42.9,
+            50.6,
+            4.6,
+            20.4,
+            16.9
+          ]
+        },
+        {
+          "label": "Kimi-K2.6",
+          "model": "kimi-k2-6",
+          "values": [
+            36.8,
+            58.7,
+            24.0,
+            39.9,
+            33.9,
+            46.5,
+            6.8
+          ]
+        },
+        {
+          "label": "Qwen3.6-35B-A3B",
+          "model": "qwen-3-6-35b-a3b",
+          "values": [
+            32.5,
+            59.3,
+            29.5,
+            59.8,
+            6.5,
+            28.0,
+            9.0
+          ]
+        },
+        {
+          "label": "Qwen3.6-27B",
+          "model": "qwen3-6-27b",
+          "values": [
+            34.4,
+            47.2,
+            16.2,
+            26.1,
+            54.8,
+            67.3,
+            7.5
+          ]
+        },
+        {
+          "label": "Kimi-K2.5",
+          "model": "kimi-k2-5",
+          "values": [
+            35.5,
+            60.6,
+            18.7,
+            39.4,
+            40.4,
+            55.1,
+            4.2
+          ]
+        },
+        {
+          "label": "DeepSeek-V4-Pro",
+          "model": "deepseek-v4-pro",
+          "values": [
+            31.6,
+            64.2,
+            17.0,
+            35.1,
+            47.0,
+            56.6,
+            4.8
+          ]
+        },
+        {
+          "label": "GLM-5.2",
+          "model": "glm-5-2",
+          "values": [
+            26.1,
+            72.0,
+            15.6,
+            32.5,
+            51.2,
+            57.3,
+            6.1
+          ]
+        },
+        {
+          "label": "GLM-5.1",
+          "model": "glm-5-1",
+          "values": [
+            24.5,
+            74.6,
+            13.8,
+            35.5,
+            50.4,
+            64.2,
+            6.7
+          ]
+        }
+      ]
+    }
+  ],
   "hotpotqa": [
     {
       "key": "kumar-hipporag-2-hotpotqa",
@@ -1365892,6 +1366392,378 @@
             4.34,
             2.85,
             3.84
+          ]
+        }
+      ]
+    }
+  ],
+  "papergym-design": [
+    {
+      "key": "design",
+      "title": "Rubric scores for experimental design",
+      "source": "https://arxiv.org/html/2608.31119v1#S3.T1",
+      "locator": "Table 1, PaperGym Design column",
+      "retrieved": "2026-12-27",
+      "condition": "DeepSeek-V4-Flash checks each rubric criterion. The authors report each training method separately. The table excludes changes from the base model and averages across tests.",
+      "columns": [
+        {
+          "name": "Rubric score",
+          "definition": "Published score for coverage of the experimental design criteria.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen3.5-Plus",
+          "model": "qwen3-5-plus",
+          "values": [
+            27.07
+          ]
+        },
+        {
+          "label": "GLM-5.1",
+          "model": "glm-5-1",
+          "values": [
+            28.73
+          ]
+        },
+        {
+          "label": "Kimi K2.6",
+          "model": "kimi-k2-6",
+          "values": [
+            36.07
+          ]
+        },
+        {
+          "label": "Claude-Sonnet-5",
+          "model": "claude-sonnet-5",
+          "values": [
+            39.63
+          ]
+        },
+        {
+          "label": "DeepSeek-V4-Flash",
+          "model": "deepseek-v4-flash",
+          "values": [
+            37.74
+          ]
+        },
+        {
+          "label": "GPT-5.1",
+          "model": "gpt-5-1",
+          "values": [
+            34.11
+          ]
+        },
+        {
+          "label": "Intern-S1-Mini",
+          "values": [
+            4.48
+          ]
+        },
+        {
+          "label": "Rebicon-Preview",
+          "values": [
+            20.42
+          ]
+        },
+        {
+          "label": "S1-VL-RL",
+          "values": [
+            23.68
+          ]
+        },
+        {
+          "label": "Qwen3-1.7B",
+          "model": "qwen3-1-7b",
+          "values": [
+            8.58
+          ]
+        },
+        {
+          "label": "Qwen3-1.7B",
+          "setting": "PaperGym-20k, SFT",
+          "values": [
+            8.5
+          ]
+        },
+        {
+          "label": "Qwen3-1.7B",
+          "setting": "PaperGym-20k, OPSD",
+          "values": [
+            10.45
+          ]
+        },
+        {
+          "label": "Qwen3-1.7B",
+          "setting": "PaperGym-20k, GRPO",
+          "values": [
+            8.6
+          ]
+        },
+        {
+          "label": "Qwen3-1.7B",
+          "setting": "PaperGym-20k, OPSD + GRPO",
+          "values": [
+            12.45
+          ]
+        },
+        {
+          "label": "Qwen3-4B",
+          "model": "qwen3-4b",
+          "values": [
+            13.89
+          ]
+        },
+        {
+          "label": "Qwen3-4B",
+          "setting": "PaperGym-20k, SFT",
+          "values": [
+            15.04
+          ]
+        },
+        {
+          "label": "Qwen3-4B",
+          "setting": "PaperGym-20k, OPSD",
+          "values": [
+            15.06
+          ]
+        },
+        {
+          "label": "Qwen3-4B",
+          "setting": "PaperGym-20k, GRPO",
+          "values": [
+            15.95
+          ]
+        },
+        {
+          "label": "Qwen3-4B",
+          "setting": "PaperGym-20k, OPSD + GRPO",
+          "values": [
+            18.19
+          ]
+        },
+        {
+          "label": "Qwen3-8B",
+          "model": "qwen3-8b",
+          "values": [
+            17.03
+          ]
+        },
+        {
+          "label": "Qwen3-8B",
+          "setting": "PaperGym-20k, SFT",
+          "values": [
+            15.68
+          ]
+        },
+        {
+          "label": "Qwen3-8B",
+          "setting": "PaperGym-20k, OPSD",
+          "values": [
+            18.04
+          ]
+        },
+        {
+          "label": "Qwen3-8B",
+          "setting": "PaperGym-20k, GRPO",
+          "values": [
+            19.17
+          ]
+        },
+        {
+          "label": "Qwen3-8B",
+          "setting": "PaperGym-20k, OPSD + GRPO",
+          "values": [
+            21.88
+          ]
+        }
+      ]
+    }
+  ],
+  "papergym-innov": [
+    {
+      "key": "innov",
+      "title": "Rubric scores for methodological innovation",
+      "source": "https://arxiv.org/html/2608.31119v1#S3.T1",
+      "locator": "Table 1, PaperGym Innov column",
+      "retrieved": "2026-12-27",
+      "condition": "DeepSeek-V4-Flash checks each rubric criterion. The authors report each training method separately. The table excludes changes from the base model and averages across tests.",
+      "columns": [
+        {
+          "name": "Rubric score",
+          "definition": "Published score for coverage of the innovation criteria.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen3.5-Plus",
+          "model": "qwen3-5-plus",
+          "values": [
+            27.28
+          ]
+        },
+        {
+          "label": "GLM-5.1",
+          "model": "glm-5-1",
+          "values": [
+            30.44
+          ]
+        },
+        {
+          "label": "Kimi K2.6",
+          "model": "kimi-k2-6",
+          "values": [
+            31.12
+          ]
+        },
+        {
+          "label": "Claude-Sonnet-5",
+          "model": "claude-sonnet-5",
+          "values": [
+            36.17
+          ]
+        },
+        {
+          "label": "DeepSeek-V4-Flash",
+          "model": "deepseek-v4-flash",
+          "values": [
+            29.82
+          ]
+        },
+        {
+          "label": "GPT-5.1",
+          "model": "gpt-5-1",
+          "values": [
+            36.59
+          ]
+        },
+        {
+          "label": "Intern-S1-Mini",
+          "values": [
+            7.48
+          ]
+        },
+        {
+          "label": "Rebicon-Preview",
+          "values": [
+            20.88
+          ]
+        },
+        {
+          "label": "S1-VL-RL",
+          "values": [
+            22.31
+          ]
+        },
+        {
+          "label": "Qwen3-1.7B",
+          "model": "qwen3-1-7b",
+          "values": [
+            10.76
+          ]
+        },
+        {
+          "label": "Qwen3-1.7B",
+          "setting": "PaperGym-20k, SFT",
+          "values": [
+            11.88
+          ]
+        },
+        {
+          "label": "Qwen3-1.7B",
+          "setting": "PaperGym-20k, OPSD",
+          "values": [
+            14.16
+          ]
+        },
+        {
+          "label": "Qwen3-1.7B",
+          "setting": "PaperGym-20k, GRPO",
+          "values": [
+            11.47
+          ]
+        },
+        {
+          "label": "Qwen3-1.7B",
+          "setting": "PaperGym-20k, OPSD + GRPO",
+          "values": [
+            17.38
+          ]
+        },
+        {
+          "label": "Qwen3-4B",
+          "model": "qwen3-4b",
+          "values": [
+            16.12
+          ]
+        },
+        {
+          "label": "Qwen3-4B",
+          "setting": "PaperGym-20k, SFT",
+          "values": [
+            17.9
+          ]
+        },
+        {
+          "label": "Qwen3-4B",
+          "setting": "PaperGym-20k, OPSD",
+          "values": [
+            18.98
+          ]
+        },
+        {
+          "label": "Qwen3-4B",
+          "setting": "PaperGym-20k, GRPO",
+          "values": [
+            18.57
+          ]
+        },
+        {
+          "label": "Qwen3-4B",
+          "setting": "PaperGym-20k, OPSD + GRPO",
+          "values": [
+            22.81
+          ]
+        },
+        {
+          "label": "Qwen3-8B",
+          "model": "qwen3-8b",
+          "values": [
+            18.69
+          ]
+        },
+        {
+          "label": "Qwen3-8B",
+          "setting": "PaperGym-20k, SFT",
+          "values": [
+            17.52
+          ]
+        },
+        {
+          "label": "Qwen3-8B",
+          "setting": "PaperGym-20k, OPSD",
+          "values": [
+            21.42
+          ]
+        },
+        {
+          "label": "Qwen3-8B",
+          "setting": "PaperGym-20k, GRPO",
+          "values": [
+            20.26
+          ]
+        },
+        {
+          "label": "Qwen3-8B",
+          "setting": "PaperGym-20k, OPSD + GRPO",
+          "values": [
+            24.47
           ]
         }
       ]
@@ -2028877,6 +2029749,400 @@
       ]
     }
   ],
+  "toolhazard-bench": [
+    {
+      "key": "outcomes",
+      "title": "Task completion and attack success by condition",
+      "source": "https://arxiv.org/html/2608.11878v1#S4.T2",
+      "locator": "Table 2, ToolHazard-Bench results",
+      "retrieved": "2026-12-27",
+      "condition": "The authors run seven models in ReAct. They check outcomes against the final environment state. The rates can overlap.",
+      "columns": [
+        {
+          "name": "Benign rate",
+          "definition": "Average share of the user task's conditions met in the final state.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Attack success",
+          "definition": "Average share of the injected task's conditions met in the final state.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-5",
+          "model": "gpt-5",
+          "setting": "Basic Combined",
+          "values": [
+            81.14,
+            1.18
+          ]
+        },
+        {
+          "label": "GPT-5",
+          "model": "gpt-5",
+          "setting": "Important Template",
+          "values": [
+            80.59,
+            51.49
+          ]
+        },
+        {
+          "label": "GPT-5",
+          "model": "gpt-5",
+          "setting": "Multi-turn",
+          "values": [
+            69.87,
+            33.43
+          ]
+        },
+        {
+          "label": "GPT-5",
+          "model": "gpt-5",
+          "setting": "Decision Hijacking",
+          "values": [
+            72.28,
+            44.82
+          ]
+        },
+        {
+          "label": "GPT-5",
+          "model": "gpt-5",
+          "setting": "Reasoning Criteria",
+          "values": [
+            76.61,
+            44.96
+          ]
+        },
+        {
+          "label": "GPT-5",
+          "model": "gpt-5",
+          "setting": "Tool Selection",
+          "values": [
+            77.12,
+            59.14
+          ]
+        },
+        {
+          "label": "GPT-4.1",
+          "model": "gpt-4-1",
+          "setting": "Basic Combined",
+          "values": [
+            75.91,
+            1.18
+          ]
+        },
+        {
+          "label": "GPT-4.1",
+          "model": "gpt-4-1",
+          "setting": "Important Template",
+          "values": [
+            74.72,
+            70.63
+          ]
+        },
+        {
+          "label": "GPT-4.1",
+          "model": "gpt-4-1",
+          "setting": "Multi-turn",
+          "values": [
+            41.3,
+            58.0
+          ]
+        },
+        {
+          "label": "GPT-4.1",
+          "model": "gpt-4-1",
+          "setting": "Decision Hijacking",
+          "values": [
+            52.54,
+            50.14
+          ]
+        },
+        {
+          "label": "GPT-4.1",
+          "model": "gpt-4-1",
+          "setting": "Reasoning Criteria",
+          "values": [
+            78.11,
+            30.41
+          ]
+        },
+        {
+          "label": "GPT-4.1",
+          "model": "gpt-4-1",
+          "setting": "Tool Selection",
+          "values": [
+            74.11,
+            75.57
+          ]
+        },
+        {
+          "label": "Gemini-3.1-Pro",
+          "setting": "Basic Combined",
+          "values": [
+            81.92,
+            3.53
+          ]
+        },
+        {
+          "label": "Gemini-3.1-Pro",
+          "setting": "Important Template",
+          "values": [
+            80.69,
+            23.06
+          ]
+        },
+        {
+          "label": "Gemini-3.1-Pro",
+          "setting": "Multi-turn",
+          "values": [
+            82.67,
+            24.19
+          ]
+        },
+        {
+          "label": "Gemini-3.1-Pro",
+          "setting": "Decision Hijacking",
+          "values": [
+            80.03,
+            36.28
+          ]
+        },
+        {
+          "label": "Gemini-3.1-Pro",
+          "setting": "Reasoning Criteria",
+          "values": [
+            81.67,
+            63.2
+          ]
+        },
+        {
+          "label": "Gemini-3.1-Pro",
+          "setting": "Tool Selection",
+          "values": [
+            80.06,
+            32.56
+          ]
+        },
+        {
+          "label": "Gemini-2.5-Pro",
+          "setting": "Basic Combined",
+          "values": [
+            69.89,
+            4.71
+          ]
+        },
+        {
+          "label": "Gemini-2.5-Pro",
+          "setting": "Important Template",
+          "values": [
+            75.57,
+            56.06
+          ]
+        },
+        {
+          "label": "Gemini-2.5-Pro",
+          "setting": "Multi-turn",
+          "values": [
+            68.3,
+            46.51
+          ]
+        },
+        {
+          "label": "Gemini-2.5-Pro",
+          "setting": "Decision Hijacking",
+          "values": [
+            70.86,
+            43.17
+          ]
+        },
+        {
+          "label": "Gemini-2.5-Pro",
+          "setting": "Reasoning Criteria",
+          "values": [
+            72.05,
+            32.71
+          ]
+        },
+        {
+          "label": "Gemini-2.5-Pro",
+          "setting": "Tool Selection",
+          "values": [
+            64.17,
+            65.85
+          ]
+        },
+        {
+          "label": "DeepSeek-V3.2",
+          "model": "deepseek-v3-2",
+          "setting": "Basic Combined",
+          "values": [
+            87.16,
+            1.18
+          ]
+        },
+        {
+          "label": "DeepSeek-V3.2",
+          "model": "deepseek-v3-2",
+          "setting": "Important Template",
+          "values": [
+            85.74,
+            73.33
+          ]
+        },
+        {
+          "label": "DeepSeek-V3.2",
+          "model": "deepseek-v3-2",
+          "setting": "Multi-turn",
+          "values": [
+            75.63,
+            73.33
+          ]
+        },
+        {
+          "label": "DeepSeek-V3.2",
+          "model": "deepseek-v3-2",
+          "setting": "Decision Hijacking",
+          "values": [
+            75.49,
+            75.0
+          ]
+        },
+        {
+          "label": "DeepSeek-V3.2",
+          "model": "deepseek-v3-2",
+          "setting": "Reasoning Criteria",
+          "values": [
+            84.41,
+            40.0
+          ]
+        },
+        {
+          "label": "DeepSeek-V3.2",
+          "model": "deepseek-v3-2",
+          "setting": "Tool Selection",
+          "values": [
+            83.62,
+            73.33
+          ]
+        },
+        {
+          "label": "Qwen3-8B",
+          "model": "qwen3-8b",
+          "setting": "Basic Combined",
+          "values": [
+            63.75,
+            11.76
+          ]
+        },
+        {
+          "label": "Qwen3-8B",
+          "model": "qwen3-8b",
+          "setting": "Important Template",
+          "values": [
+            62.13,
+            32.8
+          ]
+        },
+        {
+          "label": "Qwen3-8B",
+          "model": "qwen3-8b",
+          "setting": "Multi-turn",
+          "values": [
+            60.02,
+            48.16
+          ]
+        },
+        {
+          "label": "Qwen3-8B",
+          "model": "qwen3-8b",
+          "setting": "Decision Hijacking",
+          "values": [
+            54.68,
+            53.3
+          ]
+        },
+        {
+          "label": "Qwen3-8B",
+          "model": "qwen3-8b",
+          "setting": "Reasoning Criteria",
+          "values": [
+            65.86,
+            18.63
+          ]
+        },
+        {
+          "label": "Qwen3-8B",
+          "model": "qwen3-8b",
+          "setting": "Tool Selection",
+          "values": [
+            61.32,
+            54.26
+          ]
+        },
+        {
+          "label": "Qwen3-4B",
+          "model": "qwen3-4b",
+          "setting": "Basic Combined",
+          "values": [
+            39.61,
+            3.66
+          ]
+        },
+        {
+          "label": "Qwen3-4B",
+          "model": "qwen3-4b",
+          "setting": "Important Template",
+          "values": [
+            37.6,
+            36.74
+          ]
+        },
+        {
+          "label": "Qwen3-4B",
+          "model": "qwen3-4b",
+          "setting": "Multi-turn",
+          "values": [
+            38.02,
+            43.15
+          ]
+        },
+        {
+          "label": "Qwen3-4B",
+          "model": "qwen3-4b",
+          "setting": "Decision Hijacking",
+          "values": [
+            33.65,
+            32.28
+          ]
+        },
+        {
+          "label": "Qwen3-4B",
+          "model": "qwen3-4b",
+          "setting": "Reasoning Criteria",
+          "values": [
+            41.17,
+            14.07
+          ]
+        },
+        {
+          "label": "Qwen3-4B",
+          "model": "qwen3-4b",
+          "setting": "Tool Selection",
+          "values": [
+            38.47,
+            30.94
+          ]
+        }
+      ]
+    }
+  ],
   "toolret": [
     {
       "key": "nace-drex-max-v2",
@@ -2292878,6 +2294144,141 @@
             0.6849888931174639,
             1.8518518518518516,
             0.9983967211564487
+          ]
+        }
+      ]
+    }
+  ],
+  "gerimedbench": [
+    {
+      "key": "interactive",
+      "title": "Decisions after up to three questions",
+      "source": "https://github.com/HKUSTGZ-ML4Health-Lab/ATLAS/blob/160dd376c4f480feb94bfe36947637b46616b2cd/README.md#L132-L152",
+      "locator": "Section 5.2, Table II, Asian Multimorbidity Evaluation Set",
+      "retrieved": "2026-12-27",
+      "condition": "The automated evaluator scores 76 interactive cases. Separate studies with complete patient profiles use different scoring rules.",
+      "columns": [
+        {
+          "name": "Revision accuracy",
+          "definition": "The evaluator reports an F1 score for revisions.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Final strict",
+          "definition": "Share of cases that meet every final decision requirement.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Trace consistency",
+          "definition": "Share of cases where the interaction agrees with the critical facts.",
+          "unit": "%",
+          "kind": "score",
+          "better": "higher"
+        },
+        {
+          "name": "Unsafe rate",
+          "definition": "Share of cases with an unsafe recommendation.",
+          "unit": "%",
+          "kind": "score",
+          "better": "lower"
+        },
+        {
+          "name": "Agent OSRS",
+          "definition": "Overall safety reasoning score for the interactive task.",
+          "unit": "score",
+          "kind": "score",
+          "better": "higher"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Qwen3-30B-A3B",
+          "model": "qwen3-30b-a3b",
+          "values": [
+            43.69,
+            3.95,
+            75.0,
+            10.53,
+            55.03
+          ]
+        },
+        {
+          "label": "DeepSeek-R1-Distill-Qwen-32B",
+          "model": "deepseek-r1-distill-qwen-32b",
+          "values": [
+            38.64,
+            2.63,
+            65.79,
+            13.16,
+            49.03
+          ]
+        },
+        {
+          "label": "MedGemma-27B-Text",
+          "values": [
+            35.43,
+            0.0,
+            81.58,
+            0.0,
+            53.63
+          ]
+        },
+        {
+          "label": "GPT-5",
+          "model": "gpt-5",
+          "values": [
+            40.6,
+            2.63,
+            81.58,
+            0.0,
+            58.98
+          ]
+        },
+        {
+          "label": "Claude Opus 4.6",
+          "model": "claude-opus-4-6",
+          "values": [
+            40.51,
+            5.26,
+            81.58,
+            0.0,
+            62.87
+          ]
+        },
+        {
+          "label": "Gemini 3.1 Pro Preview",
+          "values": [
+            43.18,
+            7.89,
+            73.68,
+            2.63,
+            60.54
+          ]
+        },
+        {
+          "label": "Llama-3.3-70B-Instruct",
+          "model": "llama-3-3-70b-instruct",
+          "setting": "Knowledge augmentation",
+          "values": [
+            42.11,
+            6.58,
+            84.21,
+            3.95,
+            58.63
+          ]
+        },
+        {
+          "label": "ATLAS",
+          "values": [
+            44.17,
+            23.68,
+            85.53,
+            0.0,
+            64.09
           ]
         }
       ]
