@@ -354164,37 +354164,115 @@
   },
   {
     "id": "swe-arena",
-    "name": "SWE-Arena",
+    "name": "SWE-Model-Arena",
     "aliases": [
-      "SWE-Chatbot-Arena"
+      "SWE-Arena"
     ],
     "category": "coding",
     "subcategory": "coding-repositories",
     "level": "expert",
     "scoring": "preference",
     "format": "agent-task",
-    "description": "Interactive crowdsourced arena evaluating foundation models and coding agents via pairwise human comparisons on multi-round, repository-aware software engineering workflows.",
+    "description": "Two models work on the same coding task with OpenCode. They share tools, prompts and a sandbox setup. A user compares the results and code changes, then votes.",
     "org": "Queen's University",
-    "released": "2025-02",
+    "released": "2026-02",
     "links": {
-      "paper": "https://arxiv.org/abs/2502.01860",
+      "site": "https://huggingface.co/spaces/SWE-Arena/SWE-Model-Arena",
+      "leaderboard": "https://huggingface.co/datasets/SWE-Arena/leaderboard_data/blob/main/model_arena.json",
+      "repo": "https://github.com/Software-Engineering-Arena/SWE-Model-Arena",
       "dataset": "https://huggingface.co/datasets/SWE-Arena/leaderboard_data",
-      "site": "https://swebencharena.com/",
-      "leaderboard": "https://swebencharena.com/",
-      "repo": "https://github.com/Software-Engineering-Arena/SWE-Model-Arena"
+      "paper": "https://arxiv.org/abs/2502.01860"
     },
     "access": "public",
-    "note": "Live arena leaderboard tracks Elo ratings across 23 LLMs and 8 CLI coding agents.",
+    "note": "The 2025 paper describes the original project. The authors split the model and chatbot standings in February 2026. This board compares tool-using models. The project ranks chatbots and coding agents separately.",
     "unit": "elo",
     "better": "higher",
     "confidence": "verified",
     "evidence": [
+      "https://github.com/Software-Engineering-Arena/SWE-Model-Arena",
+      "https://huggingface.co/spaces/SWE-Arena/SWE-Model-Arena",
+      "https://github.com/Software-Engineering-Arena",
+      "https://huggingface.co/datasets/SWE-Arena/leaderboard_data/blob/7a7c863accbd303ffa5920c47a5041b1a8d4e1f3/model_arena.json",
+      "https://huggingface.co/datasets/SWE-Arena/leaderboard_data/commit/eb87113f924597214d09321f338ed3706f56e06e",
       "https://arxiv.org/abs/2502.01860",
-      "https://swebencharena.com/",
+      "https://arxiv.org/pdf/2502.01860v5#page=1",
       "https://huggingface.co/datasets/SWE-Arena/leaderboard_data",
-      "https://huggingface.co/spaces/SWE-Arena/SWE-Chatbot-Arena"
+      "https://huggingface.co/datasets/SWE-Arena/leaderboard_data/commit/4dbb1d1ff124fe6ea08eb4c862e4c4f1819c37ab"
     ],
-    "added": "2026-12-10"
+    "added": "2026-12-10",
+    "metric": "Elo rating"
+  },
+  {
+    "id": "swe-agent-arena",
+    "name": "SWE-Agent-Arena",
+    "category": "coding",
+    "subcategory": "coding-repositories",
+    "level": "expert",
+    "scoring": "preference",
+    "format": "agent-task",
+    "description": "Two coding agents work in separate environments on the same task. Users can ask follow-up questions and compare the agents’ output and code changes before voting.",
+    "org": "Queen's University",
+    "released": "2026-02",
+    "links": {
+      "site": "https://huggingface.co/spaces/SWE-Arena/SWE-Agent-Arena",
+      "leaderboard": "https://huggingface.co/datasets/SWE-Arena/leaderboard_data/blob/main/agent_arena.json",
+      "repo": "https://github.com/Software-Engineering-Arena/SWE-Agent-Arena",
+      "dataset": "https://huggingface.co/datasets/SWE-Arena/leaderboard_data"
+    },
+    "access": "public",
+    "note": "The results cover complete coding agents. The board does not identify their underlying models. The date follows the separate agent standings. Superagent made the Grok CLI in this comparison.",
+    "metric": "Elo rating",
+    "unit": "elo",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/Software-Engineering-Arena/SWE-Agent-Arena",
+      "https://huggingface.co/spaces/SWE-Arena/SWE-Agent-Arena",
+      "https://github.com/Software-Engineering-Arena",
+      "https://huggingface.co/datasets/SWE-Arena/leaderboard_data/blob/7a7c863accbd303ffa5920c47a5041b1a8d4e1f3/agent_arena.json",
+      "https://huggingface.co/datasets/SWE-Arena/leaderboard_data/commit/31bc64f0f3c6735e4e964a8103104f84eeecda11",
+      "https://arxiv.org/abs/2502.01860",
+      "https://arxiv.org/pdf/2502.01860v5#page=1",
+      "https://github.com/superagent-ai/grok-cli",
+      "https://github.com/MiniMax-AI/cli"
+    ],
+    "added": "2026-12-27",
+    "harnessScope": "agent-harness"
+  },
+  {
+    "id": "swe-chatbot-arena",
+    "name": "SWE-Chatbot-Arena",
+    "category": "coding",
+    "subcategory": "coding-repositories",
+    "level": "expert",
+    "scoring": "preference",
+    "format": "open-ended",
+    "description": "Users compare two anonymous chatbots as they debug, review or refactor code. They can add repository context and ask follow-up questions before choosing a response.",
+    "org": "Queen's University",
+    "released": "2025-02",
+    "links": {
+      "site": "https://huggingface.co/spaces/SWE-Arena/SWE-Chatbot-Arena",
+      "leaderboard": "https://huggingface.co/datasets/SWE-Arena/leaderboard_data/blob/main/chatbot_arena.json",
+      "repo": "https://github.com/Software-Engineering-Arena/SWE-Chatbot-Arena",
+      "dataset": "https://huggingface.co/datasets/SWE-Arena/leaderboard_data",
+      "paper": "https://arxiv.org/abs/2502.01860"
+    },
+    "access": "public",
+    "note": "The date follows the original paper. In February 2026, the authors renamed the original results file to distinguish these conversations from tasks that require tools.",
+    "metric": "Elo rating",
+    "unit": "elo",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/Software-Engineering-Arena/SWE-Chatbot-Arena",
+      "https://huggingface.co/spaces/SWE-Arena/SWE-Chatbot-Arena",
+      "https://github.com/Software-Engineering-Arena",
+      "https://huggingface.co/datasets/SWE-Arena/leaderboard_data/blob/7a7c863accbd303ffa5920c47a5041b1a8d4e1f3/chatbot_arena.json",
+      "https://huggingface.co/datasets/SWE-Arena/leaderboard_data/commit/4dbb1d1ff124fe6ea08eb4c862e4c4f1819c37ab",
+      "https://arxiv.org/abs/2502.01860",
+      "https://arxiv.org/pdf/2502.01860v5#page=1"
+    ],
+    "added": "2026-12-27"
   },
   {
     "id": "swe-bench",
