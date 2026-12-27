@@ -20,7 +20,7 @@ export interface BenchFacets {
   source?: string[];
   refresh?: string;
   runner?: string;
-  /** original, version (of another benchmark) or method (another party's method on new tests). */
+  /** original, version (of another benchmark), method (applied to new tests), or unknown. */
   basis?: string;
   /** The benchmarks a version or method run is based on. */
   basedOn?: string[];

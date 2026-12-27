@@ -36,7 +36,7 @@ if (f) {
   add('Items from', 'source');
   add('Refresh', 'refresh');
   add('Run by', 'runner');
-  if (f.basis && f.basis !== 'original' && isShownFacet('basis')) {
+  if ((f.basis === 'version' || f.basis === 'method') && isShownFacet('basis')) {
     const bases = (f.basedOn ?? []).map((c) => benchById.get(c)).filter((x) => !!x);
     const lead = f.basis === 'method' ? 'Another party’s method' : 'A version of another benchmark';
     rows.push({ label: 'Based on', items: bases.length ? bases.map((x) => ({ href: `/benchmarks/${x!.id}/`, text: x!.name })) : [link('basis', f.basis)] });

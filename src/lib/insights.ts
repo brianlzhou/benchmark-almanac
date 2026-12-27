@@ -179,7 +179,7 @@ export interface OneCallTrend {
 /** One prompt and one answer, with no environment: interaction "single" and environment "none". */
 export function isOneCall(id: string): boolean | undefined {
   const f = facetsOf(id);
-  if (!f?.interaction) return undefined;
+  if (!f?.interaction || f.interaction === 'unknown') return undefined;
   return f.interaction === 'single' && shown(f, 'environment').length === 0;
 }
 const oneCallCache = new Map<string, OneCallTrend>();
