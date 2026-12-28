@@ -1,7 +1,7 @@
 // Tests for the model discovery helpers: run with `npm test`.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { ainewsModels, boardNames, modelMentions, modelNames, newsLabelOnly, isRepack, derivedFrom, otherFamily, modelKey, modelScore, launchedModel, launchedModels, dateName, pageTitles, postsOf, labSites, LAB_SITES, SITE_RULES, type ModelFind, type ModelReader } from './models.ts';
+import { ainewsModels, boardNames, modelMentions, modelNames, newsLabelOnly, isRepack, derivedFrom, onlyRepacks, otherFamily, hfLabs, hfTrending, modelKey, modelScore, launchedModel, launchedModels, dateName, pageTitles, postsOf, labSites, LAB_SITES, SITE_RULES, type ModelFind, type ModelReader } from './models.ts';
 
 test("a lab's launch post names its model", () => {
   const lead = 'Today we are introducing our second model generation with Inkling 2 Small. It is a Mixture-of-Experts model with 594B total parameters.';
@@ -52,6 +52,42 @@ test('repackaged copies and other accounts’ fine-tunes are skipped', () => {
   assert.equal(derivedFrom(['base_model:finetune:Qwen/Qwen3.8-27B-Base'], 'Qwen'), undefined);
   assert.ok(otherFamily('Qwen3.8-27B-Longbook27-v2', 'summerAIO'));
   assert.ok(!otherFamily('Qwen3.8-Flash-Next', 'Qwen'));
+});
+
+// the tags Hugging Face gave each repo on 2026-12-28
+const HF_REPOS = [
+  { id: 'PrimeIntellect/INTELLECT-4', likes: 346, tags: ['base_model:deepseek-ai/DeepSeek-V4-Flash-Base', 'base_model:finetune:deepseek-ai/DeepSeek-V4-Flash-Base'] },
+  { id: 'PrimeIntellect/INTELLECT-4-BF16', likes: 40, tags: ['base_model:deepseek-ai/DeepSeek-V4-Flash-Base', 'base_model:finetune:deepseek-ai/DeepSeek-V4-Flash-Base'] },
+  { id: 'NousResearch/Hermes-3-Llama-3.1-8B', likes: 563, tags: ['base_model:meta-llama/Llama-3.1-8B', 'base_model:finetune:meta-llama/Llama-3.1-8B'] },
+  { id: 'tencent/Qwen3.8-27B-DSpine-b16', likes: 218, tags: ['base_model:Qwen/Qwen3.8-27B', 'base_model:finetune:Qwen/Qwen3.8-27B'] },
+  { id: 'nvidia/Example-7B-Tuner', likes: 90, tags: ['base_model:Qwen/Qwen3-8B', 'base_model:adapter:Qwen/Qwen3-8B'] },
+  { id: 'summerAIO/Qwen3.8-27B-Longbook', likes: 900, tags: ['base_model:Qwen/Qwen3.8-27B', 'base_model:finetune:Qwen/Qwen3.8-27B'] },
+  { id: 'someone/Longbook-27B', likes: 900, tags: ['base_model:Qwen/Qwen3.8-27B', 'base_model:finetune:Qwen/Qwen3.8-27B'] },
+].map((m) => ({ ...m, createdAt: new Date().toISOString(), lastModified: new Date().toISOString(), pipeline_tag: 'text-generation' }));
+const LAB_ACCOUNTS = ['PrimeIntellect', 'NousResearch', 'tencent', 'nvidia'];
+function hfReader(found: string[]): ModelReader {
+  return {
+    r: { read() {}, note() {}, json: async (url: string) => HF_REPOS.filter((m) => !url.includes('author=') || url.includes(`author=${m.id.split('/')[0]}&`)) },
+    from: new Date(Date.now() - 3 * 864e5).toISOString().slice(0, 10),
+    add: (f: { name: string }) => found.push(f.name),
+    labOf: (org?: string) => (org && LAB_ACCOUNTS.includes(org) ? org : undefined),
+    hfAccounts: LAB_ACCOUNTS,
+    seen: {},
+    finds: new Map(),
+  } as unknown as ModelReader;
+}
+
+test("a lab's model counts when it is post-trained from another lab's base", async () => {
+  const fromLabs: string[] = [];
+  await hfLabs(hfReader(fromLabs));
+  assert.deepEqual([...new Set(fromLabs)], ['INTELLECT-4', 'Hermes-3-Llama-3.1-8B']);
+  // the trending list also holds other accounts, whose fine-tunes stay out
+  const trending: string[] = [];
+  await hfTrending(hfReader(trending));
+  assert.deepEqual(trending, ['INTELLECT-4', 'Hermes-3-Llama-3.1-8B']);
+  assert.ok(onlyRepacks(['base_model:Qwen/Qwen3-8B', 'base_model:quantized:Qwen/Qwen3-8B']));
+  assert.ok(!onlyRepacks(['base_model:Qwen/Qwen3-8B', 'base_model:finetune:Qwen/Qwen3-8B']));
+  assert.ok(!onlyRepacks(undefined));
 });
 
 test('repo and prose spellings share a key', () => {
