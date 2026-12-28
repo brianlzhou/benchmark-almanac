@@ -70600,5 +70600,101 @@
         "as_written": "LHPR-VLN full test split (205 episodes), SR (NavInOne, Table 8)"
       }
     ]
+  },
+  {
+    "id": "dexmal-dm1-flash-2026-12-25",
+    "lab": "dexmal",
+    "model": "dm1-flash",
+    "date": "2026-12-25",
+    "title": "DM1-Flash (Hugging Face model card)",
+    "url": "https://huggingface.co/Dexmal/DM1-Flash",
+    "tier": "open-weights",
+    "notes": "Dexmal used one checkpoint in simulation without task-specific fine-tuning. The model card does not specify Thinking mode. RoboDojo-Sim reports a score of 44.41 and a separate success rate of 35.03%. Only the score appears here.",
+    "results": [
+      {
+        "benchmark": "libero-pro",
+        "score": 75.14,
+        "unit": "%",
+        "as_written": "LIBERO-PRO, 10,000 trials, success rate"
+      },
+      {
+        "benchmark": "robolab",
+        "score": 61.25,
+        "unit": "%",
+        "as_written": "RoboLab, 120 tasks, success rate"
+      },
+      {
+        "benchmark": "robodojo",
+        "score": 44.41,
+        "unit": "%",
+        "as_written": "RoboDojo-Sim, 42 tasks, score"
+      }
+    ]
+  },
+  {
+    "id": "vllm-semantic-router-mobius-1-2026-12-22",
+    "lab": "vllm-semantic-router",
+    "model": "mobius-1",
+    "date": "2026-12-22",
+    "title": "MOBIUS-1 (Hugging Face model card)",
+    "url": "https://huggingface.co/vllm-sr/mobius-1",
+    "tier": "open-weights",
+    "notes": "The model launched on December 22. The maker added this result on December 24. Decision Bench used its own harness through the maker’s public API on all 1,071 bench-v4 questions. The separate Decision Index runs covered only parts of those suites.",
+    "results": [
+      {
+        "benchmark": "decision-bench-atlan",
+        "score": 95.14,
+        "unit": "%",
+        "as_written": "Decision Bench (bench-v4), 1,019 / 1,071"
+      }
+    ]
+  },
+  {
+    "id": "edgeinstant-edgein-omni-2b-2026-12-15",
+    "lab": "edgeinstant",
+    "model": "edgein-omni-2b",
+    "date": "2026-12-15",
+    "title": "EdgeIn-Omni-2B evaluation",
+    "url": "https://github.com/EdgeInstant/EdgeIn-Omni-2B/blob/main/docs/release/evaluation.md",
+    "tier": "open-weights",
+    "notes": "EdgeInstant used greedy decoding with thinking off. The maker reports character error rate for AISHELL-1 and labels the English speech results as error rates. Lower is better. The table does not specify the splits or text normalization. Some tests report the best of several settings.",
+    "results": [
+      {
+        "benchmark": "aishell-1",
+        "score": 0.79,
+        "unit": "%",
+        "as_written": "AISHELL-1, character error rate"
+      },
+      {
+        "benchmark": "gigaspeech",
+        "score": 9.07,
+        "unit": "%",
+        "as_written": "GigaSpeech, error rate"
+      },
+      {
+        "benchmark": "voxpopuli",
+        "score": 6.54,
+        "unit": "%",
+        "as_written": "VoxPopuli, error rate"
+      },
+      {
+        "benchmark": "earnings-22",
+        "score": 10.67,
+        "unit": "%",
+        "as_written": "Earnings22, error rate"
+      },
+      {
+        "benchmark": "spgispeech",
+        "score": 3.05,
+        "unit": "%",
+        "as_written": "SPGISpeech, error rate"
+      },
+      {
+        "benchmark": "ted-lium",
+        "score": 2.67,
+        "unit": "%",
+        "as_written": "TED-LIUM, error rate"
+      }
+    ]
   }
 ]
