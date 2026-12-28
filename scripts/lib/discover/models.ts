@@ -67,7 +67,7 @@ export interface ModelReader {
 export const modelKey = (name: string) => key(name.replace(/^[\w.-]+\//, ''));
 
 // repackaged copies: quantized files, merges, uncensored edits, adapters, and app bundles
-const REPACK = /(GGUF|AWQ|GPTQ|EXL[23]|NVFP4|MXFP\d|FP8|FP4|INT[48]|W4A16|W8A8|BF16|bnb|MLX|ONNX|abliterat|obliterat|uncensor|heretic|LoRA|comfy|quantized|[-_]merge[sd]?\b|eagle|draft|DFlash|speculat|-Base$|-base$|-Base-)/i;
+const REPACK = /(GGUF|AWQ|GPTQ|EXL[23]|NVFP4|MXFP\d|FP8|FP4|INT[48]|W4A16|W8A8|BF16|bnb|MLX|ONNX|abliterat|obliterat|uncensor|heretic|LoRA|comfy|quantized|[-_]merge[sd]?\b|eagle|draft|DFlash|DSpine|speculat|-Base$|-base$|-Base-)/i;
 export const isRepack = (repo: string) => REPACK.test(repo.split('/').pop() ?? repo);
 // research artifacts that labs publish beside their models: training checkpoints, stages, exports and robot task fine-tunes
 const ARTIFACT = /checkpoint|[-_]stage\d|[-_]export|supplemental|[-_]s\d+$|LIBERO|RoboCasa|RoboTwin|LeRobot|ablation/i;
@@ -79,6 +79,12 @@ export function derivedFrom(tags: string[] | undefined, author: string): string 
     if (m && m[1].toLowerCase() !== author.toLowerCase()) return `${m[1]}/${m[2]}`;
   }
   return undefined;
+}
+
+/** True when Hugging Face calls a repo only a quantized copy or an adapter of its base, so it holds no model of its own. */
+export function onlyRepacks(tags: string[] | undefined): boolean {
+  const kinds = (tags ?? []).flatMap((t) => t.match(/^base_model:(finetune|quantized|adapter|merge):/)?.[1] ?? []);
+  return kinds.length > 0 && kinds.every((k) => k === 'quantized' || k === 'adapter');
 }
 
 // task types the almanac does not track: embedders, classifiers, detectors and segmenters
@@ -203,10 +209,17 @@ interface HfModel {
 }
 const EXPAND = ['createdAt', 'lastModified', 'pipeline_tag', 'tags', 'safetensors', 'cardData', 'trendingScore', 'likes'].map((e) => `expand[]=${e}`).join('&');
 
-/** A Hugging Face repo as a find, or nothing when it is a copy, another account's fine-tune or an untracked task. */
-function hfFind(m: HfModel): Found | undefined {
+/**
+ * A Hugging Face repo as a find, or nothing when it is a copy, another account's fine-tune or an untracked task.
+ *
+ * A cataloged lab's own model counts even when it is post-trained from another lab's base. Prime Intellect trained
+ * INTELLECT-4 (2026-12-18) from DeepSeek-V4-Flash-Base, and this reader dropped it until 2026-12-28.
+ */
+function hfFind(m: HfModel, lab: boolean): Found | undefined {
   const [author, repo] = m.id.split('/');
-  if (!repo || isRepack(m.id) || ARTIFACT.test(repo) || derivedFrom(m.tags, author) || otherFamily(repo, author) || UNTRACKED.has(m.pipeline_tag ?? '')) return undefined;
+  if (!repo || isRepack(m.id) || ARTIFACT.test(repo) || UNTRACKED.has(m.pipeline_tag ?? '')) return undefined;
+  const base = derivedFrom(m.tags, author);
+  if (lab ? base && onlyRepacks(m.tags) : base || otherFamily(repo, author)) return undefined;
   const total = m.safetensors?.total;
   const license = m.cardData?.license_name ?? m.cardData?.license;
   return {
@@ -241,7 +254,7 @@ export async function hfLabs(x: ModelReader) {
     for (const m of made) {
       if ((m.createdAt ?? '').slice(0, 10) < x.from) break;
       if ((m.likes ?? 0) < 25) continue;
-      const f = hfFind(m);
+      const f = hfFind(m, true);
       if (f) x.add(f, { source: `Hugging Face (${org})`, kind: 'hf-lab', url: f.url });
     }
     await new Promise((r) => setTimeout(r, 200));
@@ -251,7 +264,7 @@ export async function hfLabs(x: ModelReader) {
     for (const m of changed) {
       if (!prev || prev.has(m.id) || (m.createdAt ?? '').slice(0, 10) >= x.from) continue;
       if ((m.lastModified ?? '').slice(0, 10) < x.from || (m.likes ?? 0) < 25) continue;
-      const f = hfFind(m);
+      const f = hfFind(m, true);
       if (f) x.add({ ...f, created: m.lastModified?.slice(0, 10) }, { source: `Hugging Face (${org})`, kind: 'hf-lab', url: f.url });
     }
     // every repo either list has shown, newest last, so an old repo that changes later is not news
@@ -267,7 +280,7 @@ export async function hfTrending(x: ModelReader) {
   const since = new Date(Date.now() - 45 * 864e5).toISOString().slice(0, 10);
   list.forEach((m, i) => {
     if ((m.createdAt ?? '').slice(0, 10) < since) return;
-    const f = hfFind(m);
+    const f = hfFind(m, !!x.labOf(m.id.split('/')[0]));
     if (f) x.add(f, { source: `Hugging Face trending (#${i + 1})`, kind: 'hf-trending', url: f.url });
   });
 }
