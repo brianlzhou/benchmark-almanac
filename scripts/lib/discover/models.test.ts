@@ -54,7 +54,7 @@ test('repackaged copies and other accounts’ fine-tunes are skipped', () => {
   assert.ok(!otherFamily('Qwen3.8-Flash-Next', 'Qwen'));
 });
 
-// the tags Hugging Face gave each repo on 2026-12-28
+// INTELLECT-4, Hermes 3 and DSpine have the base_model tags Hugging Face showed on 2026-12-28. The rest are examples.
 const HF_REPOS = [
   { id: 'PrimeIntellect/INTELLECT-4', likes: 346, tags: ['base_model:deepseek-ai/DeepSeek-V4-Flash-Base', 'base_model:finetune:deepseek-ai/DeepSeek-V4-Flash-Base'] },
   { id: 'PrimeIntellect/INTELLECT-4-BF16', likes: 40, tags: ['base_model:deepseek-ai/DeepSeek-V4-Flash-Base', 'base_model:finetune:deepseek-ai/DeepSeek-V4-Flash-Base'] },
