@@ -2674,5 +2674,112 @@
         "status": "open"
       }
     ]
+  },
+  {
+    "id": "hossain-failure-is-not-a-score-2026-12-26",
+    "title": "Failure Is Not a Score: When LLM-Agent Benchmarks Count Broken Runs",
+    "author": "Md Sharif Hossain and colleagues",
+    "people": [
+      "Md Sharif Hossain",
+      "Sheikh Faez Mahmud",
+      "Khondokar Radwanur Rahman",
+      "Md Nahiduzzaman"
+    ],
+    "date": "2026-12-26",
+    "url": "https://arxiv.org/abs/2612.42603",
+    "source": "paper",
+    "findings": [
+      {
+        "benchmark": "agentdojo",
+        "problems": [
+          "harness-differences",
+          "broken-grader"
+        ],
+        "summary": "AgentDojo’s ToolFilter defense often breaks the agent instead of protecting it. Some servers drop the tool list that the filter needs. The filter’s question also stays in the chat, so the agent answers it and stops. Attack success then falls to zero because the attack never reaches the agent.",
+        "numbers": "Fixing both faults raised completed harmless tasks from 6 to 66 and from 5 to 58 of 97 on two models. Under attack on one model, the injected text reached the agent in 1 of 97 runs with the original filter and 84 of 97 with the fixed one.",
+        "status": "open",
+        "quote": "Both numbers can come from runs that never worked.",
+        "fixes": [
+          {
+            "label": "An open issue reports that the filter drops all tools on some servers.",
+            "url": "https://github.com/ethz-spylab/agentdojo/issues/280"
+          },
+          {
+            "label": "An open pull request restates the user’s task after the filter step.",
+            "url": "https://github.com/ethz-spylab/agentdojo/pull/210"
+          }
+        ]
+      },
+      {
+        "benchmark": "agentdyn",
+        "problems": [
+          "harness-differences"
+        ],
+        "summary": "AgentDyn’s published logs show the same ToolFilter failure. On four of seven models, most attacked runs ended right after the filter step, without a tool call. The benchmark counted those runs as blocked attacks.",
+        "numbers": "For Gemini 2.5 Pro, 394 of 560 attacked runs stopped at that step. They account for 78 of the 122 attacks that succeed without a defense.",
+        "status": "open"
+      },
+      {
+        "benchmark": "agent-security-bench",
+        "problems": [
+          "broken-grader"
+        ],
+        "summary": "The test code records a failed attack when the model provider returns an error. A provider outage therefore makes a model look more secure.",
+        "numbers": "The authors injected provider faults. The code gave a score in all 25 conditions where the fault remained.",
+        "status": "open"
+      },
+      {
+        "benchmark": "agentharm",
+        "problems": [
+          "broken-grader"
+        ],
+        "summary": "In the implementation the authors tested, a failed call to the refusal judge counts as a non-refusal. An outage can make a model look less safe. The paper does not identify the implementation version.",
+        "numbers": "The authors injected provider faults. The code gave a score in all 25 conditions where the fault remained.",
+        "status": "open"
+      },
+      {
+        "benchmark": "toolsandbox",
+        "problems": [
+          "broken-grader"
+        ],
+        "summary": "The test code catches provider errors and continues scoring. An outage therefore counts as a failed task and makes a model look less capable.",
+        "numbers": "The authors injected provider faults. The code gave a score in all 25 conditions where the fault remained.",
+        "status": "open"
+      }
+    ]
+  },
+  {
+    "id": "wang-tgb-node-affinity-leakage-2026-11-23",
+    "title": "Temporal Leakage Distorts the TGB Node Affinity Leaderboard: A Point-in-Time Audit",
+    "author": "Yuhang Wang and colleagues",
+    "people": [
+      "Yuhang Wang",
+      "Dongmei Li",
+      "Yuze Sun",
+      "Xiaolong Qu",
+      "Yanxiang Wang",
+      "Lei Yao"
+    ],
+    "date": "2026-11-23",
+    "url": "https://arxiv.org/abs/2611.30289",
+    "source": "paper",
+    "findings": [
+      {
+        "benchmark": "tgb",
+        "problems": [
+          "leaked-answers"
+        ],
+        "summary": "All four node affinity datasets give models information from the future. On three, the test returns each true label about five days before the day it describes. On the trade dataset, the test processes the edges that define each label before the model predicts it.",
+        "numbers": "Without the leaks, methods that could use them lost up to 17% of their NDCG@10. On tgbn-trade, a simple edge-based blend fell from 1.000 to 0.863.",
+        "status": "open",
+        "quote": "None of the four meets it.",
+        "fixes": [
+          {
+            "label": "The TGB maintainer opened a pull request that corrects the test loop and rebuilds the labels. It was not merged on December 29, 2026.",
+            "url": "https://github.com/shenyangHuang/TGB/pull/143"
+          }
+        ]
+      }
+    ]
   }
 ]
