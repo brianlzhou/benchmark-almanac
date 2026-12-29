@@ -2709561,5 +2709561,486 @@
         }
       ]
     }
+  ],
+  "weviscut-100-task-benchmark": [
+    {
+      "key": "weviscut-table-1",
+      "title": "Policies using the same editing tools",
+      "source": "https://arxiv.org/html/2610.38352v1#S6.T1",
+      "locator": "Table 1 in section 6, 100 held-out editing tasks",
+      "retrieved": "2026-12-29",
+      "condition": "All seven policies used the same tools and rendering budget for five runs on 100 tasks. Claude Opus 5 also judged how well the visuals matched the narration.",
+      "columns": [
+        {
+          "name": "SCF",
+          "definition": "Script content fidelity, mean over five runs on a scale from 0 to 100.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "SCF SD",
+          "definition": "Script content fidelity, standard deviation across the five runs.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "VNSM",
+          "definition": "Visual and narration alignment, mean over five runs on a scale from 0 to 100.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VNSM SD",
+          "definition": "Visual and narration alignment, standard deviation across the five runs.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "TPR",
+          "definition": "Timeline plan realization, mean over five runs on a scale from 0 to 100.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "TPR SD",
+          "definition": "Timeline plan realization, standard deviation across the five runs.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "LHC",
+          "definition": "Long-horizon consistency, mean over five runs on a scale from 0 to 100.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "LHC SD",
+          "definition": "Long-horizon consistency, standard deviation across the five runs.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "ERY",
+          "definition": "End-to-end rendering yield, mean over five runs on a scale from 0 to 100.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "ERY SD",
+          "definition": "End-to-end rendering yield, standard deviation across the five runs.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Overall",
+          "definition": "The authors give each of the five component means equal weight.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Calls per minute",
+          "definition": "Calls across all attempts per successful output minute.",
+          "unit": "calls",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Tokens per minute",
+          "definition": "Generated tokens across all attempts per successful output minute.",
+          "unit": "tokens",
+          "better": "lower",
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "WeVisCut (Ours)",
+          "values": [
+            88.4,
+            2.1,
+            74.6,
+            2.3,
+            94.0,
+            2.0,
+            98.8,
+            0.5,
+            96.7,
+            1.8,
+            90.5,
+            3.1,
+            2377
+          ]
+        },
+        {
+          "label": "Claude Opus 5",
+          "values": [
+            87.1,
+            1.0,
+            74.8,
+            1.1,
+            93.1,
+            1.0,
+            98.6,
+            0.4,
+            95.8,
+            1.2,
+            89.9,
+            11.6,
+            78763
+          ],
+          "model": "claude-opus-5"
+        },
+        {
+          "label": "Gemini 3.1 Pro",
+          "values": [
+            80.2,
+            1.2,
+            66.5,
+            1.3,
+            88.2,
+            1.2,
+            98.0,
+            0.5,
+            90.3,
+            1.5,
+            84.6,
+            4.5,
+            13814
+          ],
+          "model": "gemini-3-1-pro"
+        },
+        {
+          "label": "Qwen3.5-397B-A17B",
+          "values": [
+            75.8,
+            1.5,
+            64.1,
+            1.7,
+            84.6,
+            1.6,
+            96.2,
+            0.8,
+            86.9,
+            1.8,
+            81.5,
+            6.0,
+            15223
+          ],
+          "model": "qwen3-5-397b-a17b"
+        },
+        {
+          "label": "Qwen3.6-35B-A3B",
+          "values": [
+            71.9,
+            1.9,
+            56.7,
+            2.0,
+            83.4,
+            1.8,
+            97.3,
+            0.6,
+            79.4,
+            2.3,
+            77.7,
+            4.7,
+            27554
+          ],
+          "model": "qwen-3-6-35b-a3b"
+        },
+        {
+          "label": "Qwen3.6-27B",
+          "values": [
+            72.6,
+            1.4,
+            59.7,
+            1.6,
+            80.1,
+            1.5,
+            95.1,
+            0.7,
+            72.1,
+            1.9,
+            75.9,
+            3.9,
+            6742
+          ],
+          "model": "qwen3-6-27b"
+        },
+        {
+          "label": "Qwen3.5-9B",
+          "values": [
+            69.8,
+            1.6,
+            59.2,
+            1.8,
+            79.5,
+            1.7,
+            93.7,
+            0.8,
+            70.4,
+            2.1,
+            74.5,
+            3.1,
+            11883
+          ],
+          "model": "qwen3-5-9b"
+        }
+      ]
+    },
+    {
+      "key": "weviscut-table-2",
+      "title": "Editors using their own workflows",
+      "source": "https://arxiv.org/html/2610.38352v1#S6.T2",
+      "locator": "Table 2 in section 6, 100 held-out editing tasks",
+      "retrieved": "2026-12-29",
+      "condition": "Each editor used its own workflow for five runs on the same 100 tasks. Time and cost include all attempts per minute of successfully rendered video.",
+      "columns": [
+        {
+          "name": "SCF",
+          "definition": "Script content fidelity, mean over five runs on a scale from 0 to 100.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "SCF SD",
+          "definition": "Script content fidelity, standard deviation across the five runs.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "VNSM",
+          "definition": "Visual and narration alignment, mean over five runs on a scale from 0 to 100.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VNSM SD",
+          "definition": "Visual and narration alignment, standard deviation across the five runs.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "TPR",
+          "definition": "Timeline plan realization, mean over five runs on a scale from 0 to 100.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "TPR SD",
+          "definition": "Timeline plan realization, standard deviation across the five runs.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "LHC",
+          "definition": "Long-horizon consistency, mean over five runs on a scale from 0 to 100.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "LHC SD",
+          "definition": "Long-horizon consistency, standard deviation across the five runs.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "ERY",
+          "definition": "End-to-end rendering yield, mean over five runs on a scale from 0 to 100.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "ERY SD",
+          "definition": "End-to-end rendering yield, standard deviation across the five runs.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Overall",
+          "definition": "The authors give each of the five component means equal weight.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Time per minute",
+          "definition": "Wall-clock minutes per minute of completed video.",
+          "unit": "minutes",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Cost per minute",
+          "definition": "Estimated US dollars per minute of completed video.",
+          "unit": "USD",
+          "better": "lower",
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "WeVisCut (Ours)",
+          "values": [
+            88.4,
+            2.1,
+            74.6,
+            2.3,
+            94.0,
+            2.0,
+            98.8,
+            0.5,
+            96.7,
+            1.8,
+            90.5,
+            2.1,
+            0.09
+          ]
+        },
+        {
+          "label": "Crayotter",
+          "values": [
+            81.6,
+            1.3,
+            67.8,
+            1.4,
+            89.1,
+            1.3,
+            94.2,
+            0.9,
+            91.6,
+            1.4,
+            84.9,
+            8.6,
+            0.97
+          ]
+        },
+        {
+          "label": "VideoAgent",
+          "values": [
+            78.4,
+            1.5,
+            65.2,
+            1.6,
+            86.7,
+            1.5,
+            93.5,
+            0.6,
+            88.7,
+            1.7,
+            82.5,
+            10.4,
+            0.58
+          ]
+        }
+      ]
+    },
+    {
+      "key": "weviscut-table-4",
+      "title": "Blinded human ratings",
+      "source": "https://arxiv.org/html/2610.38352v1#S6.T4",
+      "locator": "Table 4 in section 6, 100 held-out editing tasks",
+      "retrieved": "2026-12-29",
+      "condition": "Three raters scored videos from each editor on the same 100 tasks without knowing the editor’s identity. They scored preference separately on a scale from 1 to 5.",
+      "columns": [
+        {
+          "name": "Theme fidelity",
+          "definition": "Mean human rating for theme fidelity on a scale from 1 to 5.",
+          "unit": "rating",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Content richness",
+          "definition": "Mean human rating for content richness on a scale from 1 to 5.",
+          "unit": "rating",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Narrative coherence",
+          "definition": "Mean human rating for narrative coherence on a scale from 1 to 5.",
+          "unit": "rating",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Editing smoothness",
+          "definition": "Mean human rating for editing smoothness on a scale from 1 to 5.",
+          "unit": "rating",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Visual quality",
+          "definition": "Mean human rating for visual quality on a scale from 1 to 5.",
+          "unit": "rating",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Overall preference",
+          "definition": "Mean human rating for overall preference on a scale from 1 to 5.",
+          "unit": "rating",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "WeVisCut (Ours)",
+          "values": [
+            4.45,
+            4.32,
+            4.58,
+            4.52,
+            4.38,
+            4.56
+          ]
+        },
+        {
+          "label": "Crayotter",
+          "values": [
+            3.58,
+            3.42,
+            3.35,
+            3.48,
+            3.55,
+            3.48
+          ]
+        },
+        {
+          "label": "VideoAgent",
+          "values": [
+            3.46,
+            3.6,
+            3.3,
+            3.42,
+            3.52,
+            3.46
+          ]
+        }
+      ]
+    }
   ]
 }

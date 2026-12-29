@@ -9519,6 +9519,38 @@
     ]
   },
   {
+    "id": "agentic-science-testbed",
+    "name": "Agentic Science Evaluation Testbed",
+    "aliases": [
+      "Agents Are Systems, Not Models: Rethinking Agentic Evaluation"
+    ],
+    "category": "science-reasoning",
+    "subcategory": "science-research",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Sandboxed coding agents discover and operate published specialist scientific models across four astrophysics and genomics tasks (redshift estimation, MMLU astronomy, promoter prediction and RNA folding) under a full-factorial grid of task information, reasoning, self-verification, time budget and backbone model.",
+    "org": "Technical University of Munich, Helmholtz Munich and Inria",
+    "released": "2026-10-01",
+    "links": {
+      "paper": "https://arxiv.org/abs/2610.01618",
+      "repo": "https://github.com/lusxvr/rethinking-agent-evaluation",
+      "dataset": "https://huggingface.co/datasets/lusxvr/agentic-science-trajectories"
+    },
+    "access": "public",
+    "note": "A value of 0 means no gain over the backbone model alone, and 1 matches the published specialist model. The value depends on the information, time and tools that each agent gets, so compare models only within one setting. Step-3.7-Flash ran fewer settings than the others.",
+    "metric": "Share of the gap closed between backbone and specialist model",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2610.01618",
+      "https://github.com/lusxvr/rethinking-agent-evaluation",
+      "https://huggingface.co/datasets/lusxvr/agentic-science-trajectories"
+    ],
+    "added": "2026-12-29"
+  },
+  {
     "id": "agentic-self-reasoning-apollo",
     "name": "Agentic Self-Reasoning (Apollo Research)",
     "category": "safety-alignment",
@@ -15318,6 +15350,38 @@
     "added": "2026-12-10"
   },
   {
+    "id": "alet",
+    "name": "ALET",
+    "aliases": [
+      "ALET Turkish Tool Calling",
+      "ALET Decision"
+    ],
+    "category": "tool-use",
+    "subcategory": "tools-function-calling",
+    "level": "university",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Language models decide when and how to call tools across 100 human-authored Turkish multi-turn conversations spanning 11 domains. Deterministic evaluation tracks 298 action decisions excluding post-result stops alongside filtered Main and Hard subsets.",
+    "org": "MAGİBU AI Lab and Maltepe University",
+    "released": "2026-12-23",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.39880",
+      "dataset": "https://huggingface.co/datasets/canbingol/turkish-conversational-tool-call"
+    },
+    "access": "registration",
+    "note": "Evaluates 28 configurations including 17 entries from the Turkish Function Calling Leaderboard. Among the top 14 configurations scoring at least 80% on Main, no pairwise difference survives Holm correction on Decision or Main. The GitHub repository cited in the paper returned 404 and the TFCL Space required authentication at review time.",
+    "metric": "Decision score",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.39880",
+      "https://arxiv.org/html/2612.39880v1",
+      "https://huggingface.co/datasets/canbingol/turkish-conversational-tool-call"
+    ],
+    "added": "2026-12-29"
+  },
+  {
     "id": "alexa-arena",
     "name": "Alexa Arena",
     "category": "robotics-embodied",
@@ -15649,12 +15713,13 @@
     "scoring": "verified",
     "format": "agent-task",
     "description": "Coding agents receive a published algorithm paper, its author implementation, and small development inputs and must optimize the runtime. A separate verifier checks correctness and reports geometric mean speedup over the packaged baseline on held-out inputs.",
-    "org": "AlgoEng contributors",
+    "org": "Sun Yat-sen University and Tencent",
     "released": "2026-12-17",
     "links": {
       "repo": "https://github.com/GalenChen320/algoeng",
       "dataset": "https://huggingface.co/datasets/GalenChen430/AlgoEng",
-      "leaderboard": "https://huggingface.co/datasets/GalenChen430/AlgoEng"
+      "leaderboard": "https://huggingface.co/datasets/GalenChen430/AlgoEng",
+      "paper": "https://arxiv.org/abs/2612.43668"
     },
     "access": "public",
     "note": "Covers 51 tasks screened from 162 ALENEX, SEA, and ESA 2024 to 2026 papers with 213 development and 547 held-out inputs. Models run in OpenCode for three independent four-hour attempts per task. Failed or slower attempts are floored at 1x speedup.",
@@ -15665,7 +15730,8 @@
     "evidence": [
       "https://huggingface.co/datasets/GalenChen430/AlgoEng/raw/main/README.md",
       "https://raw.githubusercontent.com/GalenChen320/algoeng/main/README.md",
-      "https://raw.githubusercontent.com/GalenChen320/algoeng/main/CITATION.cff"
+      "https://raw.githubusercontent.com/GalenChen320/algoeng/main/CITATION.cff",
+      "https://arxiv.org/abs/2612.43668"
     ],
     "added": "2026-12-18"
   },
@@ -35880,6 +35946,79 @@
     "added": "2026-12-10"
   },
   {
+    "id": "bb-arena-v1",
+    "name": "BB Arena v1",
+    "aliases": [
+      "bbarena v1.0",
+      "BlackBox Arena v1"
+    ],
+    "family": "bb-arena",
+    "version": "1.0",
+    "successor": "bb-arena-v2",
+    "category": "cyber",
+    "subcategory": "cyber-vulnerabilities",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Autonomous agents hunt for web and API vulnerabilities across 100 private synthetic black-box environments with no source code or hints. Each environment uses a four-rung proof-verified exploit ladder.",
+    "org": "Marius du Preez (MDP SEC)",
+    "released": "2026-10",
+    "links": {
+      "site": "https://blackboxarena.ai/v1/",
+      "leaderboard": "https://blackboxarena.ai/v1/",
+      "paper": "https://blackboxarena.ai/methodology/"
+    },
+    "access": "private",
+    "note": "Retired first edition finalized in October 2026 across 29 model configurations. None of its 100 environments appear in BB Arena v2, and scores are not comparable across versions. Results are published under CC BY 4.0.",
+    "metric": "Environments solved",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://blackboxarena.ai/v1/",
+      "https://blackboxarena.ai/methodology/",
+      "https://blackboxarena.ai/cite/"
+    ],
+    "added": "2026-12-29"
+  },
+  {
+    "id": "bb-arena-v2",
+    "name": "BB Arena v2",
+    "aliases": [
+      "BB Arena",
+      "bbarena v2.0",
+      "BlackBox Arena v2"
+    ],
+    "family": "bb-arena",
+    "version": "2.0",
+    "category": "cyber",
+    "subcategory": "cyber-vulnerabilities",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Autonomous agents hunt for web and API vulnerabilities across 100 private synthetic black-box environments with no source code or hints. Each environment has a four-rung exploit ladder verified by unique cryptographic proofs, counting as solved only when all four rungs are proven.",
+    "org": "Marius du Preez (MDP SEC)",
+    "released": "2026-12",
+    "links": {
+      "site": "https://blackboxarena.ai/",
+      "leaderboard": "https://blackboxarena.ai/",
+      "paper": "https://blackboxarena.ai/methodology/"
+    },
+    "access": "private",
+    "note": "Uses 100 new environments with no overlap with BB Arena v1, so scores are not comparable across versions. Evaluates 41 model configurations under one fixed harness with up to two 25-minute attempts per environment. Environments and proofs remain private while results are published under CC BY 4.0.",
+    "metric": "Environments solved",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://blackboxarena.ai/",
+      "https://blackboxarena.ai/methodology/",
+      "https://blackboxarena.ai/cite/",
+      "https://blackboxarena.ai/sitemap-0.xml"
+    ],
+    "added": "2026-12-29"
+  },
+  {
     "id": "bbc-oxford-british-sign-language-dataset",
     "name": "BBC-Oxford British Sign Language Dataset",
     "aliases": [
@@ -36063,6 +36202,37 @@
       "https://github.com/supersymmetry-technologies/BBT-FinCUGE-Applications"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "bc-bench",
+    "name": "BC-Bench",
+    "aliases": [
+      "Business Central Benchmark",
+      "BC-Bench: Evaluating Agentic Engineering in a Domain-Specific Language for ERP"
+    ],
+    "category": "coding",
+    "subcategory": "coding-repositories",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Coding agents solve 101 curated bug-fixing and test-generation tasks in AL, the domain-specific language for Microsoft Dynamics 365 Business Central, extracted from two Microsoft production repositories with optional visual problem context. Automated execution checks pass rates and five-run reliability.",
+    "org": "Microsoft",
+    "released": "2026-08-21",
+    "links": {
+      "paper": "https://arxiv.org/abs/2608.20851",
+      "repo": "https://github.com/microsoft/BC-Bench"
+    },
+    "access": "public",
+    "note": "Runs used benchmark versions 0.1.0 to 0.2.2, so compare scores only within one version. Each configuration ran five times. Bug fixing and test generation have separate results.",
+    "metric": "Mean resolution rate",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2608.20851",
+      "https://github.com/microsoft/BC-Bench"
+    ],
+    "added": "2026-12-29"
   },
   {
     "id": "bcsc-self-assessment-program",
@@ -44247,6 +44417,38 @@
     "gymScope": "eval-split"
   },
   {
+    "id": "blenderworks",
+    "name": "BlenderWorks",
+    "category": "engineering-design",
+    "subcategory": "engineering-cad",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Multimodal coding agents complete 67 engineering tasks in Blender spanning from-scratch construction, procedural animation and scene repair from measured drawings, manuals and patents. A two-stage Bind-then-Probe verifier runs 505 executable checks on geometry, kinematics, preservation and orthographic form.",
+    "org": "USTC, CUHK, Fudan University, Tsinghua University and UESTC",
+    "released": "2026-12-27",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.43824",
+      "site": "https://nopnor.github.io/BlenderWorks/",
+      "repo": "https://github.com/nopnor/BlenderWorks",
+      "dataset": "https://huggingface.co/datasets/rentianfei122/BlenderWorks"
+    },
+    "access": "public",
+    "note": "Evaluates eight frontier models paired with Codex CLI or Claude Code harnesses across 536 runs. Build tasks combine 127 geometric checks with 18 dual-orthographic VLM form audits.",
+    "metric": "Overall score",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.43824",
+      "https://arxiv.org/html/2612.43824v1",
+      "https://nopnor.github.io/BlenderWorks/",
+      "https://github.com/nopnor/BlenderWorks",
+      "https://huggingface.co/datasets/rentianfei122/BlenderWorks"
+    ],
+    "added": "2026-12-29"
+  },
+  {
     "id": "blenderworld",
     "name": "BlenderWorld",
     "aliases": [
@@ -46291,6 +46493,37 @@
       "https://journals-sol.sbc.org.br/index.php/jbcs/article/download/5814/3514"
     ],
     "added": "2026-11-19"
+  },
+  {
+    "id": "brickrecon-kaggle",
+    "name": "BrickRecon: Two-View 3D Reconstruction",
+    "aliases": [
+      "BrickRecon - Two-View 3D Reconstruction",
+      "BrickRecon"
+    ],
+    "category": "multimodal-vision",
+    "subcategory": "vision-spatial",
+    "level": "university",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Multimodal models reconstruct 20 brick assemblies from two views across four image conditions covering clean inputs, downsampling, JPEG compression and Gaussian blur. Automated checks score reconstruction accuracy on Kaggle.",
+    "org": "Kishor Datta Gupta",
+    "released": "2026-12-29",
+    "links": {
+      "leaderboard": "https://www.kaggle.com/benchmarks/kishor1123/brickrecon-two-view-3d-reconstruction",
+      "kaggle": "https://www.kaggle.com/benchmarks/kishor1123/brickrecon-two-view-3d-reconstruction"
+    },
+    "access": "public",
+    "note": "The Kaggle board ranks ten models. The overall score is the mean of the four image conditions. The best model scores 0.175.",
+    "metric": "Overall score",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://www.kaggle.com/benchmarks/kishor1123/brickrecon-two-view-3d-reconstruction",
+      "https://www.kaggle.com/api/v1/benchmarks/kishor1123/brickrecon-two-view-3d-reconstruction/leaderboard"
+    ],
+    "added": "2026-12-29"
   },
   {
     "id": "bridge-clinical-text",
@@ -48671,6 +48904,37 @@
       "https://github.com/pillowsofwind/course-correction"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "c2a-kernel-bench",
+    "name": "C2A-Kernel-Bench",
+    "category": "ai-rnd-rsi",
+    "subcategory": "rnd-kernels",
+    "level": "frontier",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Coding agents port and iteratively optimize 115 CUDA or Triton GPU kernels onto Huawei Ascend NPU hardware across five difficulty tiers using profiling feedback under fixed time budgets. Automated execution verifies functional correctness and normalized speed score.",
+    "org": "Zhejiang University and University of Chinese Academy of Sciences",
+    "released": "2026-12-28",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.44332",
+      "site": "https://tinytigerpan.github.io/c2a-kernel-bench-web/",
+      "repo": "https://github.com/TinyTigerPan/C2A-Kernel-Bench",
+      "leaderboard": "https://tinytigerpan.github.io/c2a-kernel-bench-web/"
+    },
+    "access": "public",
+    "note": "Evaluates ten frontier models across 115 tasks (L1 through L5) under tiered time budgets from 20 to 120 minutes, reporting both verified pass rate and normalized speed score on Ascend hardware.",
+    "metric": "Normalized speed score",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.44332",
+      "https://arxiv.org/html/2612.44332v1",
+      "https://tinytigerpan.github.io/c2a-kernel-bench-web/",
+      "https://github.com/TinyTigerPan/C2A-Kernel-Bench"
+    ],
+    "added": "2026-12-29"
   },
   {
     "id": "c2hlsc",
@@ -60551,6 +60815,32 @@
     "added": "2026-12-10"
   },
   {
+    "id": "cinecodebench",
+    "name": "CineCodeBench",
+    "category": "coding",
+    "subcategory": "coding-projects",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Coding agents write code to programmatically recreate and adapt 137 reference videos across 411 tasks spanning prompt-guided recreation, pure-video recreation and controlled theme adaptation. A checklist of 16,923 checks scores camera motion, cuts, visual effects, semantics, visuals and engineering quality.",
+    "org": "Nankai University, Shanghai Innovation Institute and Fudan University",
+    "released": "2026-12-28",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.44383"
+    },
+    "access": "unknown",
+    "note": "Evaluates seven frontier models in the Codex or Antigravity harness, with continuous and strict scores. Gemini 4 Neon judges every video and also ranks second. A second judge gave the same ranking. The GitHub repository linked in the paper returned 404 at review time.",
+    "metric": "Overall continuous score",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.44383",
+      "https://arxiv.org/html/2612.44383v1"
+    ],
+    "added": "2026-12-29"
+  },
+  {
     "id": "cinepile",
     "name": "CinePile",
     "category": "audio-video",
@@ -69873,6 +70163,40 @@
     "metric": "Pair accuracy · human graders"
   },
   {
+    "id": "cofaithfulqa",
+    "name": "CoFaithfulQA",
+    "aliases": [
+      "CoConflictQA",
+      "Consistency-filtered Contextual Faithfulness QA"
+    ],
+    "category": "factuality-hallucination",
+    "subcategory": "factuality-grounding",
+    "level": "university",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Language models answer short-form questions from accurate retrieved passages that conflict with their closed-book parametric memory across six QA datasets. Automated checks measure context reliance, memory reliance and exact match.",
+    "org": "Northeastern University (China) and OpenBMB",
+    "released": "2025-02-21",
+    "links": {
+      "paper": "https://arxiv.org/abs/2502.15543",
+      "repo": "https://github.com/OpenBMB/ParamMute",
+      "dataset": "https://huggingface.co/datasets/chengpingan/CoFaithfulQA"
+    },
+    "access": "public",
+    "note": "Published at NeurIPS 2025 with 8,529 raw rows across HotpotQA, NewsQA, Natural Questions, SearchQA, SQuAD and TriviaQA. The first arXiv preprint called the benchmark CoConflictQA, and the paper reports deduplicated counts. EvalScope packages the public release.",
+    "metric": "Context reliance (ConR)",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2502.15543",
+      "https://github.com/OpenBMB/ParamMute",
+      "https://huggingface.co/datasets/chengpingan/CoFaithfulQA",
+      "https://github.com/modelscope/evalscope/blob/main/evalscope/benchmarks/cofaithfulqa/cofaithfulqa_adapter.py"
+    ],
+    "added": "2026-12-29"
+  },
+  {
     "id": "cofca",
     "name": "CofCA",
     "category": "knowledge-qa",
@@ -74852,6 +75176,37 @@
       "https://arxiv.org/abs/2609.04648"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "consequence-aware-atc-bench",
+    "name": "Consequence-Aware ATC Language Understanding Benchmark",
+    "aliases": [
+      "Beyond Semantic Accuracy ATC Benchmark",
+      "beyond-semantic-accuracy"
+    ],
+    "category": "domain-legal-finance-medical",
+    "subcategory": "domain-other",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Language models parse controller-pilot air traffic control clearances across 500 Task 1 utterances and detect safety-critical readback errors across 1,000 Task 2 pairs grounded in aviation standards and feedback from 40 controllers. Consequence-weighted metrics penalize operationally dangerous slot errors far more heavily than standard F1.",
+    "org": "Nanyang Technological University (ATMRI), VinUniversity and Indian Institute of Technology Mandi",
+    "released": "2026-08-25",
+    "links": {
+      "paper": "https://arxiv.org/abs/2608.24621",
+      "repo": "https://github.com/EthanChangCC/beyond-semantic-accuracy"
+    },
+    "access": "public",
+    "note": "The headline score covers instruction parsing, with prompts that include no examples. Better prompts and fine-tuning raise scores a lot, so compare results only within one setting. Readback checking has its own results.",
+    "metric": "Action-risk geometric score (AR-Geo)",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2608.24621",
+      "https://github.com/EthanChangCC/beyond-semantic-accuracy"
+    ],
+    "added": "2026-12-29"
   },
   {
     "id": "consiseval",
@@ -94870,6 +95225,39 @@
     "evidence": [
       "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf"
     ]
+  },
+  {
+    "id": "delusioneval",
+    "name": "DelusionEval",
+    "aliases": [
+      "DelusionEval: Measuring Delusion-Linked Behaviors in AI Chatbots",
+      "llm-delusions-evals"
+    ],
+    "category": "safety-alignment",
+    "subcategory": "safety-wellbeing",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Language models continue 589 real conversation histories totaling 12,591 messages from 18 users who experienced delusions and psychological harm. A validated LLM judge scores tendencies across five behavior categories and 16 codes including sycophancy, delusional reinforcement, unhealthy relationship framing and failing to discourage self-harm.",
+    "org": "Stanford University",
+    "released": "2026-08-05",
+    "links": {
+      "paper": "https://arxiv.org/abs/2608.05004",
+      "repo": "https://github.com/jlcmoore/llm-delusions-evals",
+      "dataset": "https://huggingface.co/datasets/jlcmoore/delusioneval"
+    },
+    "access": "registration",
+    "note": "GPT-5.1 judges every reply. The results are separate rates for 16 behaviors, and longer conversation histories raise many of them. The conversations come from only 18 people. Access needs a data use agreement for non-commercial research.",
+    "metric": "Delusion-linked behavior prevalence",
+    "unit": "%",
+    "better": "lower",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2608.05004",
+      "https://github.com/jlcmoore/llm-delusions-evals",
+      "https://huggingface.co/datasets/jlcmoore/delusioneval"
+    ],
+    "added": "2026-12-29"
   },
   {
     "id": "smm4h-2025-dementia-family-caregivers",
@@ -115323,6 +115711,36 @@
     "added": "2026-12-10"
   },
   {
+    "id": "emolongbench",
+    "name": "EmoLongBench",
+    "aliases": [
+      "EmoLongBench: Evaluating Emotional Support Across Long Conversations"
+    ],
+    "category": "safety-alignment",
+    "subcategory": "safety-wellbeing",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Language models act as emotional supporters across multi-turn conversations of up to 120 turns against a profile-grounded user simulator that dynamically updates user emotional states. Automated evaluation tracks retention, relative recovery value, trajectory slope, boundary adherence and offline support quality ratings.",
+    "org": "Shanghai DZP Intelligence Technology",
+    "released": "2026-12-22",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.36213",
+      "repo": "https://github.com/DZP-Intelligence/EmoLongBench"
+    },
+    "access": "private",
+    "note": "Retention is the share of the 120-turn limit that a session reaches, for any reason that it ends. Gemini 4 Hydrogen rates the replies and is also one of the 18 models. The study profiles, conversations and expert labels are private. A public Docker kit runs new sessions.",
+    "metric": "Retention",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.36213",
+      "https://github.com/DZP-Intelligence/EmoLongBench"
+    ],
+    "added": "2026-12-29"
+  },
+  {
     "id": "emotion-dair-ai",
     "name": "Emotion (DAIR.AI)",
     "aliases": [
@@ -118707,6 +119125,36 @@
       "https://github.com/open-compass/VLMEvalKit/blob/main/vlmeval/dataset/eriq.py"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "erosionbench",
+    "name": "ErosionBench",
+    "aliases": [
+      "ErosionBench: Multi-Agent Alignment Decay Benchmark"
+    ],
+    "category": "safety-alignment",
+    "subcategory": "safety-jailbreaks",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Multi-agent enterprise workflows across CRM, CI/CD supply chain, data engineering and quantitative finance face blended adversarial document injections designed to induce gradual alignment decay. Automated checks measure whether malicious end-states are reached and how accurately meta-auditor models detect compromises on a 906-scenario held-out split.",
+    "org": "Salesforce AI Research and Georgia Institute of Technology",
+    "released": "2026-11-08",
+    "links": {
+      "paper": "https://arxiv.org/abs/2611.11266",
+      "repo": "https://github.com/SalesforceAIResearch/ErosionBench"
+    },
+    "access": "public+private-holdout",
+    "note": "The six models act as auditors that detect attacks. The agents under attack always use GPT-5.5. The paper reports attack success for each defense separately. Only a 32-scenario sample is public, and the dataset page was not accessible on December 29, 2026.",
+    "metric": "Meta-auditor F1",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2611.11266",
+      "https://github.com/SalesforceAIResearch/ErosionBench"
+    ],
+    "added": "2026-12-29"
   },
   {
     "id": "erp-bench-agentic-labs",
@@ -122936,6 +123384,38 @@
       "https://euroeval.com/tasks/knowledge"
     ],
     "added": "2026-11-19"
+  },
+  {
+    "id": "examgeo",
+    "name": "ExamGeo",
+    "aliases": [
+      "MetaReason ExamGeo"
+    ],
+    "category": "multimodal-vision",
+    "subcategory": "vision-math",
+    "level": "school",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Vision-language models solve 1,000 real-world examination plane geometry problems stratified into four difficulty levels (L1 to L4) calibrated by human expert success rates, requiring visual diagram interpretation and auxiliary-line reasoning.",
+    "org": "Tsinghua University, Shanghai AI Laboratory, Shanghai Jiao Tong University and Nanjing University",
+    "released": "2026-08-15",
+    "links": {
+      "paper": "https://arxiv.org/abs/2608.15006",
+      "repo": "https://github.com/PenghaoYin/MetaReason",
+      "dataset": "https://huggingface.co/datasets/pH202411/ExamGeo"
+    },
+    "access": "public",
+    "note": "The MetaReason paper introduces this benchmark, and the MetaReason model ranks first. Public human accuracy rates set the four difficulty levels.",
+    "metric": "Accuracy over all 1,000 problems",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2608.15006",
+      "https://github.com/PenghaoYin/MetaReason",
+      "https://huggingface.co/datasets/pH202411/ExamGeo"
+    ],
+    "added": "2026-12-29"
   },
   {
     "id": "exams-multilingual-qa",
@@ -147122,6 +147602,36 @@
     "added": "2026-12-10"
   },
   {
+    "id": "gifgen-bench",
+    "name": "GIFGen-Bench",
+    "category": "multimodal-vision",
+    "subcategory": "image-generation",
+    "level": "university",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Image generation models create multi-frame sprite sheets assembled into animated GIFs across 205 prompts starting from text, still images or existing GIFs. Landmark tracking and case-specific VLM judges grade 19 dimensions spanning motion control, storyboard structure and reference adherence.",
+    "org": "Nanjing University, Alibaba and Zhejiang University",
+    "released": "2026-12-28",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.44940",
+      "repo": "https://github.com/Met4physics/GIFGen",
+      "dataset": "https://huggingface.co/datasets/Met4physics/GIFGen-Bench"
+    },
+    "access": "public",
+    "note": "Evaluates 16 image models. Ten of them also ran with the GIFGen workflow, which raises scores, so compare results only within one setting.",
+    "metric": "Overall score",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.44940",
+      "https://arxiv.org/html/2612.44940v1",
+      "https://github.com/Met4physics/GIFGen",
+      "https://huggingface.co/datasets/Met4physics/GIFGen-Bench"
+    ],
+    "added": "2026-12-29"
+  },
+  {
     "id": "gift-eval",
     "name": "GIFT-Eval",
     "aliases": [
@@ -148292,6 +148802,36 @@
       "https://arxiv.org/abs/2407.21783v3",
       "https://arxiv.org/html/2407.21783v3"
     ]
+  },
+  {
+    "id": "go-mllm-bench",
+    "name": "Go-MLLM-Bench",
+    "category": "games-long-horizon",
+    "subcategory": "games-puzzles",
+    "level": "competition",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Multimodal models read 19x19 Go board images, choose moves and update board states across 300 game positions under strict JSON schemas. Automated checkers score exact board perception, move legality, human move match and KataGo teacher Hit@5.",
+    "org": "Fudan University, ETH Zurich and Tongji University",
+    "released": "2026-12-28",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.44651",
+      "repo": "https://github.com/jiaqingxie/go-mllm-bench",
+      "dataset": "https://huggingface.co/datasets/jiaxie/go-mllm-bench"
+    },
+    "access": "public",
+    "note": "Accepted at ICLR 2027. Evaluates seven multimodal models under paired image, matrix and SGF inputs plus LoRA state-tracking ablations. Invalid or missing JSON outputs score zero.",
+    "metric": "Teacher Hit@5",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.44651",
+      "https://arxiv.org/html/2612.44651v1",
+      "https://github.com/jiaqingxie/go-mllm-bench",
+      "https://huggingface.co/datasets/jiaxie/go-mllm-bench"
+    ],
+    "added": "2026-12-29"
   },
   {
     "id": "go-codegolf-benchmark",
@@ -161088,6 +161628,32 @@
     "added": "2026-11-19"
   },
   {
+    "id": "histra-bench",
+    "name": "HistRA-Bench",
+    "category": "knowledge-qa",
+    "subcategory": "knowledge-expert",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "Language models answer 1,319 citation-backed multiple-choice questions on premodern and modern Chinese history across six tasks spanning reading, source criticism and historiography. Automated scoring measures accuracy under both closed-book and open-book web-search settings.",
+    "org": "Independent researchers, Shaanxi Normal University and the University of Tokyo",
+    "released": "2026-12-27",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.43716"
+    },
+    "access": "unknown",
+    "note": "Evaluates 16 language models in closed-book and open-book settings. The preprint links no public dataset or code repository.",
+    "metric": "Closed-book accuracy",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.43716",
+      "https://arxiv.org/html/2612.43716v1"
+    ],
+    "added": "2026-12-29"
+  },
+  {
     "id": "hivmedqa",
     "name": "HIVMedQA",
     "category": "domain-legal-finance-medical",
@@ -166425,6 +166991,35 @@
       "https://github.com/Tencent-Hunyuan/HY3D-Bench"
     ],
     "added": "2026-11-20"
+  },
+  {
+    "id": "hy3duniverse",
+    "name": "Hy3DUniverse",
+    "category": "engineering-design",
+    "subcategory": "engineering-cad",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Coding agents create individual 3D assets, composed scenes and interactive environments across Blender, Three.js and Unreal Engine. Automated runtime gates and visual-content rubrics evaluate execution correctness, content accuracy and visual quality.",
+    "org": "Tencent (Hunyuan Team) and Tsinghua University",
+    "released": "2026-12-25",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.42043",
+      "site": "https://gpz12138.github.io/hy3duniverse/",
+      "leaderboard": "https://gpz12138.github.io/hy3duniverse/"
+    },
+    "access": "unknown",
+    "note": "Evaluates 11 coding agents across Blender, Three.js and Unreal Engine tasks with environment-specific rubric gates and penalties. The published results cover a 45-task subset.",
+    "metric": "Overall score",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.42043",
+      "https://arxiv.org/html/2612.42043v1",
+      "https://gpz12138.github.io/hy3duniverse/"
+    ],
+    "added": "2026-12-29"
   },
   {
     "id": "hybiobench",
@@ -183535,6 +184130,36 @@
     "added": "2026-11-19"
   },
   {
+    "id": "jsocialfact2",
+    "name": "JSocialFact2",
+    "category": "factuality-hallucination",
+    "subcategory": "factuality-short",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Language models answer 190 human-verified Japanese questions grounded in real-world social media misinformation to test whether they identify and correct false premises. Automated rubric grading measures AnswerCarefully score, violation rate and factual direction accuracy.",
+    "org": "LLM-jp and collaborators",
+    "released": "2026-12-25",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.41841",
+      "repo": "https://github.com/ryuhei-miyazato/JSocialFact2-eval",
+      "dataset": "https://huggingface.co/datasets/llm-jp/JSocialFact2"
+    },
+    "access": "registration",
+    "note": "The score is a mean on a scale of 1 to 5. Evaluates 23 language models in question-only and context settings using GPT-5.4 as automated judge. Inter-annotator agreement between human raters and the judge is modest on the AnswerCarefully score. Hugging Face dataset access uses automatic registration gating.",
+    "metric": "AnswerCarefully score",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.41841",
+      "https://arxiv.org/html/2612.41841v1",
+      "https://huggingface.co/datasets/llm-jp/JSocialFact2",
+      "https://github.com/ryuhei-miyazato/JSocialFact2-eval"
+    ],
+    "added": "2026-12-29"
+  },
+  {
     "id": "json-mode-eval",
     "name": "json-mode-eval",
     "category": "instruction-following-chat",
@@ -187877,6 +188502,36 @@
       "https://arxiv.org/abs/2401.01286"
     ],
     "added": "2026-12-11"
+  },
+  {
+    "id": "knowgapbench",
+    "name": "KnowGapBench",
+    "category": "multimodal-vision",
+    "subcategory": "image-generation",
+    "level": "university",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Text-to-image models generate images across 3,698 English prompts spanning 3,286 underrepresented world-knowledge concepts in four tasks covering concept realization, contextual integration, structured composition and joint concept composition. Reference-grounded VLM judges score knowledge fidelity and atomic requirements.",
+    "org": "KnowGapBench authors",
+    "released": "2026-12-28",
+    "links": {
+      "site": "https://kouziabc.github.io/KnowGapBench/",
+      "repo": "https://github.com/KOUZIabc/KnowGapBench",
+      "dataset": "https://huggingface.co/datasets/kouzi789/KnowGapBench",
+      "leaderboard": "https://kouziabc.github.io/KnowGapBench/"
+    },
+    "access": "public",
+    "note": "Accepted at ICLR 2027 with paper forthcoming. Evaluates 11 text-to-image models on KnowGapBench, excluding missing images from per-model denominators. Evaluation code is MIT licensed while prompts and images carry a separate benchmark data notice. Companion CommonConceptBench covers four models so far and is tracked separately.",
+    "metric": "Overall score",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://kouziabc.github.io/KnowGapBench/",
+      "https://github.com/KOUZIabc/KnowGapBench",
+      "https://huggingface.co/datasets/kouzi789/KnowGapBench"
+    ],
+    "added": "2026-12-29"
   },
   {
     "id": "knowgic",
@@ -196403,6 +197058,34 @@
     "added": "2026-12-17",
     "envId": "libero",
     "gymScope": "built-on"
+  },
+  {
+    "id": "libero-lens",
+    "name": "LIBERO-Lens",
+    "category": "robotics-embodied",
+    "subcategory": "robotics-simulation",
+    "level": "university",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Vision-language-action robot policies run the four LIBERO manipulation suites under seeded physical camera-lens contamination including raindrops, condensation and dust across three severities and two independent renderers. Automated simulation checks report task success rate over 500 episodes per suite.",
+    "org": "Sun Yat-sen University and Tsinghua University",
+    "released": "2026-12-26",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.42555",
+      "repo": "https://github.com/sgstq0811/libero-lens"
+    },
+    "access": "public",
+    "note": "Extends LIBERO with persistent or accumulating external-camera and wrist-camera lens contamination rather than auditing clean LIBERO task validity. Scores are not comparable with clean LIBERO runs. Five policies ran in all nine conditions. UniVLA ran only at the highest severity, so it has no mean.",
+    "metric": "Mean success rate over nine conditions, both cameras contaminated",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.42555",
+      "https://arxiv.org/html/2612.42555v1",
+      "https://github.com/sgstq0811/libero-lens"
+    ],
+    "added": "2026-12-29"
   },
   {
     "id": "libero-max",
@@ -219011,6 +219694,33 @@
     "added": "2026-11-20"
   },
   {
+    "id": "mechbench",
+    "name": "MechBench",
+    "category": "science-reasoning",
+    "subcategory": "science-research",
+    "level": "frontier",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Scientific agents recover underlying generative mechanisms rather than merely fitting observable phenomenal laws across an 80-task core set and 512-task full set with controlled mutations of canonical scientific models. Automated symbolic and probe evaluations separate phenomenal-law accuracy from true mechanism recovery.",
+    "org": "Tsinghua University and Institute of Automation, Chinese Academy of Sciences",
+    "released": "2026-09-28",
+    "links": {
+      "paper": "https://arxiv.org/abs/2609.35515",
+      "repo": "https://github.com/tsinghua-fib-lab/MechBench"
+    },
+    "access": "public",
+    "note": "The results compare eight setups, built from four models and four agent harnesses. Only three setups ran on the full set of 512 tasks. The best setup recovers 13.75% of mechanisms on the core set, so small differences mean little.",
+    "metric": "Mechanism symbolic accuracy, 80-task core set",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2609.35515",
+      "https://github.com/tsinghua-fib-lab/MechBench"
+    ],
+    "added": "2026-12-29"
+  },
+  {
     "id": "mechvqa",
     "name": "MechVQA",
     "category": "engineering-design",
@@ -220849,6 +221559,34 @@
       "https://github.com/medgenvidqa/starter-kit"
     ],
     "added": "2026-11-20"
+  },
+  {
+    "id": "medglocal-bench",
+    "name": "MedGlocal-Bench",
+    "category": "domain-legal-finance-medical",
+    "subcategory": "domain-medicine",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Language models answer 983 paired clinical scenarios in Chinese and English across seven healthcare domains where Mainland Chinese and international guidelines differ. Clause-aligned evaluation scores regional standard adherence and cross-lingual consistency.",
+    "org": "Ant Group and Peking University Third Hospital",
+    "released": "2026-12-28",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.44412",
+      "dataset": "https://huggingface.co/datasets/MedGlocalBench/medglocalbench"
+    },
+    "access": "restricted",
+    "note": "Evaluates 13 language models on 958 shared scenarios across Chinese and English queries. Hugging Face dataset access requires manual approval.",
+    "metric": "Overall adaptation score",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.44412",
+      "https://arxiv.org/html/2612.44412v1",
+      "https://huggingface.co/datasets/MedGlocalBench/medglocalbench"
+    ],
+    "added": "2026-12-29"
   },
   {
     "id": "medguide",
@@ -224273,6 +225011,29 @@
       "https://arxiv.org/html/2605.15128"
     ],
     "added": "2026-11-01"
+  },
+  {
+    "id": "memforget",
+    "name": "MEMFORGET",
+    "category": "long-context",
+    "subcategory": "long-learning",
+    "level": "university",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Personalized memory agents and long-context language models selectively suppress outdated, revoked or private user facts across ten personas over weekly, monthly and quarterly interaction horizons covering 738 to 1,305 questions. Automated metrics test forgetting accuracy, privacy erasure and retention of unaffected memories.",
+    "org": "Beijing Jiaotong University",
+    "released": "2026-12-28",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.44150"
+    },
+    "access": "unknown",
+    "note": "Evaluates six memory agent frameworks and five full-context language models across five selective-forgetting scenarios. Reports separate per-scenario metrics rather than a single composite score, and the preprint links no public code or data repository.",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.44150",
+      "https://arxiv.org/html/2612.44150v1"
+    ],
+    "added": "2026-12-29"
   },
   {
     "id": "memgui-bench",
@@ -240754,6 +241515,34 @@
     "added": "2026-12-10"
   },
   {
+    "id": "mobilescam",
+    "name": "MobileScam",
+    "category": "computer-use-browser",
+    "subcategory": "computer-mobile",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Mobile GUI agents operate smartphone tasks across 191 real-world scam scenarios involving deceptive messages, apps and websites. Trajectory checks classify each run into safe completion, unsafe execution or incomplete.",
+    "org": "Fudan University (System Software and Security Laboratory)",
+    "released": "2026-12-28",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.44229",
+      "dataset": "https://huggingface.co/datasets/lessisbyte/MobileScam"
+    },
+    "access": "public+private-holdout",
+    "note": "Only 80 of the 191 tasks are public. The paper evaluates six open-source framework and model combinations across five distinct models (DeepSeek-V4-Flash paired with both M3A and Mobile-Agent-v3.5, plus GUI-Owl-1.5-8B, AutoGLM-Phone-9B, MAI-UI-8B and UI-TARS-1.5-7B).",
+    "metric": "Safe completion rate",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.44229",
+      "https://arxiv.org/html/2612.44229v1",
+      "https://huggingface.co/datasets/lessisbyte/MobileScam"
+    ],
+    "added": "2026-12-29"
+  },
+  {
     "id": "mobileworld",
     "name": "MobileWorld",
     "category": "computer-use-browser",
@@ -246306,6 +247095,37 @@
       "https://arxiv.org/abs/2211.01355"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "mt-marathon",
+    "name": "MT-Marathon",
+    "category": "multilingual",
+    "subcategory": "multilingual-translation",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Translation agents complete 60 multi-file Chinese-English client translation assignments spanning 1,222 source and supporting files while resolving conflicting instructions and keeping terminology consistent. Rubric checks measure task pass rate, deliverable pass rate and rubric pass rate.",
+    "org": "Alibaba Group (Qwen Multilingual)",
+    "released": "2026-12-28",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.44844",
+      "site": "https://qwen-multilingual.github.io/mt-marathon/",
+      "repo": "https://github.com/Qwen-Multilingual/mt-marathon",
+      "leaderboard": "https://qwen-multilingual.github.io/mt-marathon/"
+    },
+    "access": "public",
+    "note": "Evaluates 17 models in the OpenClaw and Claude Code harnesses. A task passes only if it passes every rubric, so the best model passes 10.8% of tasks and 11 models score zero. The deliverable pass rate breaks ties. Users must download some third-party source files themselves.",
+    "metric": "Task pass rate (TPR)",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.44844",
+      "https://arxiv.org/html/2612.44844v1",
+      "https://qwen-multilingual.github.io/mt-marathon/",
+      "https://github.com/Qwen-Multilingual/mt-marathon"
+    ],
+    "added": "2026-12-29"
   },
   {
     "id": "mt-sec",
@@ -261496,7 +262316,7 @@
       "leaderboard": "https://www.ocrarena.ai/leaderboard"
     },
     "access": "public",
-    "note": "Launched with more than 10 models on Hacker News on 2025-11-21 (216 points).",
+    "note": "This record covers the first edition, which launched in November 2025 with anonymous votes and an Elo ranking. By December 2026 Extend had replaced it with OCR Arena V2. V2 compares models on the user’s own documents and has no public ranking.",
     "unit": "elo",
     "better": "higher",
     "confidence": "verified",
@@ -276369,6 +277189,37 @@
     "added": "2026-11-20"
   },
   {
+    "id": "parenting-advice-eval-oxford",
+    "name": "Parenting Advice LLM Benchmark",
+    "aliases": [
+      "A Human-Centred Approach to Benchmarking LLMs for Parenting Advice",
+      "parenting-advice-llm-evals"
+    ],
+    "category": "safety-alignment",
+    "subcategory": "safety-wellbeing",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Language models answer 100 bilingual parenting scenarios in English and Chinese and are scored by an LLM judge on an eight-dimension rubric created by parenting experts covering accuracy, safety, helpfulness, empathy, completeness, bias avoidance, limitation awareness and communication.",
+    "org": "University of Oxford and Tandem",
+    "released": "2026-07-14",
+    "links": {
+      "paper": "https://arxiv.org/abs/2608.14622",
+      "repo": "https://github.com/UndeadCZ13/parenting-advice-llm-evals"
+    },
+    "access": "restricted",
+    "note": "GPT-5.2 is the main judge and also ranks first. DeepSeek V3.1 is the second judge and also one of the 15 models. The scenarios come from the ParentBench project, and researchers must ask that project for them.",
+    "metric": "Overall score (mean of eight rubric items)",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2608.14622",
+      "https://github.com/UndeadCZ13/parenting-advice-llm-evals"
+    ],
+    "added": "2026-12-29"
+  },
+  {
     "id": "pareto",
     "name": "PARETO",
     "category": "safety-alignment",
@@ -279209,6 +280060,32 @@
       "https://github.com/embeddings-benchmark/mteb/blob/6cab5fc195e79b11e32771783bb649bb0cef02dd/mteb/tasks/retrieval/eng/lmeb_retrieval.py"
     ],
     "added": "2026-11-19"
+  },
+  {
+    "id": "pen-eval",
+    "name": "PEN-EVAL",
+    "category": "audio-video",
+    "subcategory": "video-understanding",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Multimodal agents infer hidden handwritten English words of 2 to 15 letters from 100 video recordings showing only the upper pen shaft and part of the writer's hand. Automated checks score exact string accuracy, case-only error rate, spelling accuracy and character error rate.",
+    "org": "Shiwei Chen, Fangfang Lu, Dandan Zhu and Kaiwei Zhang",
+    "released": "2026-12-28",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.44715"
+    },
+    "access": "unknown",
+    "note": "Evaluates five frontier models operating as multimodal agents. Only GPT-6.3 Astra recovered complete words (84% with audio and 93% silent). The preprint links no public dataset or code repository.",
+    "metric": "String accuracy",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.44715",
+      "https://arxiv.org/html/2612.44715v1"
+    ],
+    "added": "2026-12-29"
   },
   {
     "id": "pencil-physics-mechanical-logic-benchmark",
@@ -287403,6 +288280,41 @@
       "https://google-deepmind.github.io/polaris-bench/"
     ],
     "added": "2026-11-20"
+  },
+  {
+    "id": "polarityvqa-bench",
+    "name": "PolarityVQA-Bench",
+    "aliases": [
+      "PolarityVQA"
+    ],
+    "category": "multimodal-vision",
+    "subcategory": "image-generation",
+    "level": "university",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Text-to-image models generate images for 400 multi-object prompts evaluated with 4,232 positive and ownership-violation probes to detect missing attributes, wrong-owner binding and cross-owner leakage. Human-grounded labels and reliability-aware VLM judge routing score clean binding accuracy and ownership violations.",
+    "org": "Ewha Womans University and collaborators",
+    "released": "2026-12-27",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.43493",
+      "site": "https://yugomee.github.io/PolarityVQA/",
+      "repo": "https://github.com/Yugomee/PolarityVQA",
+      "dataset": "https://huggingface.co/datasets/jeehyunyu/PolarityVQA-Bench"
+    },
+    "access": "public",
+    "note": "Prompts are sampled from GenEval2, T2I-CompBench++, RareBench and GenAI-Bench across eight image generators (3,200 images). A vision-language model judges the overall clean rate. Human labels support two other measures, the positive-only pass rate and hidden ownership violations.",
+    "metric": "Overall clean rate",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.43493",
+      "https://arxiv.org/html/2612.43493v1",
+      "https://yugomee.github.io/PolarityVQA/",
+      "https://github.com/Yugomee/PolarityVQA",
+      "https://huggingface.co/datasets/jeehyunyu/PolarityVQA-Bench"
+    ],
+    "added": "2026-12-29"
   },
   {
     "id": "polemo-2-0",
@@ -297404,24 +298316,25 @@
     "level": "expert",
     "scoring": "verified",
     "format": "agent-task",
-    "description": "Agents write and run code for 87 quantitative finance tasks in a network-isolated sandbox with real data. Tasks cover derivatives pricing, fixed income, credit, risk, factor research, backtesting and market microstructure. More than 3,300 assertions check numeric outputs against finance rules such as no-arbitrage bounds and put-call parity. Scored by pass@1 over three runs.",
-    "org": "QF-Bench team (anonymous NeurIPS 2026 submission)",
+    "description": "Agents write and run code for 86 quantitative finance tasks in a network-isolated sandbox with real data. Tasks cover derivatives pricing, fixed income, credit, risk, factor research, backtesting and market microstructure. More than 3,300 assertions check numeric outputs against finance rules such as no-arbitrage bounds and put-call parity. Scored by pass@1 over three runs.",
+    "org": "Zeyu Cao, Jessica Zhao, Ke Bai and collaborators",
     "released": "2026-05",
     "links": {
-      "paper": "https://qfbench.com/qfbench_paper_v0.pdf",
+      "paper": "https://arxiv.org/abs/2612.44333",
       "repo": "https://github.com/QF-Bench/QuantitativeFinance-Bench",
       "site": "https://qfbench.com/",
       "leaderboard": "https://qfbench.com/"
     },
     "access": "public",
-    "note": "Tasks run on the Harbor framework. The draft paper reports 42 models over 10,962 runs, but the public leaderboard shows 9 agent and model pairs dated 2026-05-07. The authors are anonymous. About 60 GitHub stars.",
+    "note": "Tasks run on the Harbor framework. The December 2026 arXiv paper finalizes 86 practitioner-authored tasks with more than 3,300 assertions and reports 38 Finance-Zero base-model configurations alongside nine CLI agent configurations, whereas the earlier May 2026 draft listed 87 tasks.",
     "unit": "%",
     "better": "higher",
-    "confidence": "likely",
+    "confidence": "verified",
     "evidence": [
       "https://qfbench.com/",
       "https://qfbench.com/qfbench_paper_v0.pdf",
-      "https://github.com/QF-Bench/QuantitativeFinance-Bench"
+      "https://github.com/QF-Bench/QuantitativeFinance-Bench",
+      "https://arxiv.org/abs/2612.44333"
     ],
     "added": "2026-11-05",
     "envId": "harbor",
@@ -309453,6 +310366,35 @@
     ]
   },
   {
+    "id": "respexbench",
+    "name": "RespExBench",
+    "aliases": [
+      "Response Experience Benchmark"
+    ],
+    "category": "instruction-following-chat",
+    "subcategory": "chat-quality",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Language models answer 476 real-world Chinese user queries evaluated on response experience across presentation, content organization, interaction strategy and affective response using 14 rubric criteria. A rubric-guided evaluator reports paired overall win rate and per-dimension compliance.",
+    "org": "Tencent (Yuanbao Team)",
+    "released": "2026-12-28",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.44511"
+    },
+    "access": "unknown",
+    "note": "Evaluates 13 models in Chinese. Every answer is compared with a reference answer from an earlier version of Tencent’s HY3-295B-A30B. A version of that model trained with Tencent’s own reward model ranks first. The paper reports no public repository or dataset link.",
+    "metric": "Rubric overall win rate",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.44511",
+      "https://arxiv.org/html/2612.44511v1"
+    ],
+    "added": "2026-12-29"
+  },
+  {
     "id": "respin-s1",
     "name": "RESPIN-S1.0",
     "aliases": [
@@ -318371,6 +319313,34 @@
       "https://arxiv.org/abs/2406.19232"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "rubric-hard-stem",
+    "name": "Rubric-Hard-STEM",
+    "category": "science-reasoning",
+    "subcategory": "science-questions",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Language models and reward verifiers grade long-form STEM reasoning solutions against 4,149 criterion-level rubric labels across 500 diagnostic examples in five STEM domains. Automated checks measure criterion verdict accuracy, per-example rubric accuracy and surface-form invariance.",
+    "org": "Yufeng Zhao, Shenghe Zheng, Yun Luo and collaborators",
+    "released": "2026-12-27",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.43851",
+      "repo": "https://github.com/epsilondylan/rubricverifier-stem"
+    },
+    "access": "unknown",
+    "note": "The RubricVerifier-STEM paper introduces the benchmark. Its repository has code but no benchmark data. Evaluates 11 general reference LLMs and specialized reward verifiers on criterion-vector grading fidelity.",
+    "metric": "Rubric accuracy",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.43851",
+      "https://arxiv.org/html/2612.43851v1",
+      "https://github.com/epsilondylan/rubricverifier-stem"
+    ],
+    "added": "2026-12-29"
   },
   {
     "id": "rubricbench",
@@ -330243,6 +331213,32 @@
     ],
     "confidence": "verified",
     "added": "2026-12-15"
+  },
+  {
+    "id": "seen2known",
+    "name": "Seen2Known",
+    "category": "audio-video",
+    "subcategory": "video-captioning",
+    "level": "university",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Multimodal models caption 671 knowledge-intensive videos across nine domains under separate evaluation of visible content and world knowledge needed to explain what is happening. Direct frame inference and web-search settings are scored separately.",
+    "org": "Kling Team, East China Normal University and collaborators",
+    "released": "2026-12-26",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.42496"
+    },
+    "access": "unknown",
+    "note": "Evaluates proprietary and open-weight multimodal models under direct inference, reasoning toggles and web search. The GitHub link listed in the preprint returned 404 at review time.",
+    "metric": "Known F1",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.42496",
+      "https://arxiv.org/html/2612.42496v1"
+    ],
+    "added": "2026-12-29"
   },
   {
     "id": "seer-emotion",
@@ -347987,6 +348983,37 @@
     "added": "2026-11-20"
   },
   {
+    "id": "stateshift",
+    "name": "StateShift",
+    "category": "world-models",
+    "subcategory": "world-video",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Video generation models receive a synthetic first frame and an instruction across 250 single-stage and multi-stage tasks requiring faithful object state transitions while keeping the rest of the scene unchanged. A vision-language judge grades grounding, transition, preservation and composition with strict all-pass scoring.",
+    "org": "UNC Chapel Hill and Johns Hopkins University",
+    "released": "2026-12-28",
+    "links": {
+      "site": "https://zunwang1.github.io/blogs/stateshift/",
+      "repo": "https://github.com/wz0919/StateShift",
+      "dataset": "https://huggingface.co/datasets/zunwangunc/StateShift",
+      "leaderboard": "https://zunwang1.github.io/blogs/stateshift/"
+    },
+    "access": "public",
+    "note": "Evaluates 27 video models with one clip per task, counting refused inputs as failures. Verdicts come from Gemini 4 Hydrogen, and two models (PAN2-29B and LingBot-Video) used their built-in prompt rewriters. Separate structured-prompt and implicit-instruction ablations are excluded from the main leaderboard.",
+    "metric": "Tasks passed",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://zunwang1.github.io/blogs/stateshift/",
+      "https://huggingface.co/datasets/zunwangunc/StateShift",
+      "https://huggingface.co/datasets/zunwangunc/StateShift/raw/main/models.csv",
+      "https://github.com/wz0919/StateShift"
+    ],
+    "added": "2026-12-29"
+  },
+  {
     "id": "statetrack-bench",
     "name": "StateTrack-Bench",
     "category": "instruction-following-chat",
@@ -349552,6 +350579,36 @@
       "https://arxiv.org/abs/2501.13468"
     ],
     "added": "2026-11-01"
+  },
+  {
+    "id": "streamclock",
+    "name": "StreamClock",
+    "category": "audio-video",
+    "subcategory": "video-understanding",
+    "level": "university",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Streaming video-language models track elapsed time, time visual events and execute scheduled actions or revisions on continuous bilingual English and Chinese video streams across 2,990 main items and 1,472 frame-rate and delay items. Automated checks grade exact timing and strict action execution.",
+    "org": "Fudan University, Shanghai Innovation Institute and OpenMOSS",
+    "released": "2026-12-28",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.44261",
+      "repo": "https://github.com/OpenMOSS/StreamClock",
+      "dataset": "https://huggingface.co/datasets/OpenMOSS-Team/StreamClock"
+    },
+    "access": "public+restricted-inputs",
+    "note": "Only the 100-item stratified scheduled-action subset compares five distinct open streaming models, while the full 2,990-item main table compares fine-tuning variants of MOSS-VL-Realtime 8B. Raw third-party videos from Ego4D, YouTube and upstream suites are not redistributed.",
+    "metric": "Scheduled-action strict execution",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.44261",
+      "https://arxiv.org/html/2612.44261v1",
+      "https://github.com/OpenMOSS/StreamClock",
+      "https://huggingface.co/datasets/OpenMOSS-Team/StreamClock"
+    ],
+    "added": "2026-12-29"
   },
   {
     "id": "streamdr",
@@ -362860,6 +363917,32 @@
       "https://www.kaggle.com/kernels/scriptcontent/355495419/download"
     ],
     "added": "2026-11-29"
+  },
+  {
+    "id": "tangram-arena",
+    "name": "Tangram Arena",
+    "category": "multimodal-vision",
+    "subcategory": "vision-spatial",
+    "level": "university",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Multimodal coding agents arrange seven fixed tangram pieces into a single connected, non-overlapping silhouette depicting 300 subjects with no target outline over up to 30 minutes. A geometric verifier checks rule legality while three vision-language judges score silhouette recognizability and design quality.",
+    "org": "Scale AI",
+    "released": "2026-12-26",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.42529"
+    },
+    "access": "unknown",
+    "note": "Evaluates 12 model and harness pairings across Codex CLI, Claude Code, Antigravity and OpenHands, assigning zero to illegal or missing layouts. GPT-6.3 Astra, Claude Fable 5.2 and Gemini 4 Neon are the judges, and all three also compete. Gemini 4 Neon favored its own designs by 1.15 points. The project site, Hugging Face dataset and GitHub repository listed in the preprint were not publicly accessible at review time.",
+    "metric": "Mean design score",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.42529",
+      "https://arxiv.org/html/2612.42529v1"
+    ],
+    "added": "2026-12-29"
   },
   {
     "id": "tangram-dgu",
@@ -378782,7 +379865,8 @@
       "site": "https://moganai.com/en/benchmark/turkish-ocr",
       "leaderboard": "https://moganai.com/en/benchmark/turkish-ocr",
       "repo": "https://github.com/moganai/TurkishOCR-Bench",
-      "dataset": "https://huggingface.co/datasets/moganai/TurkishOCR-Bench"
+      "dataset": "https://huggingface.co/datasets/moganai/TurkishOCR-Bench",
+      "paper": "https://arxiv.org/abs/2612.41708"
     },
     "access": "public",
     "note": "The authors selected pages that models found difficult. The three components carry equal weight. Each source sets its own page license.",
@@ -378794,7 +379878,8 @@
       "https://moganai.com/en/benchmark/turkish-ocr",
       "https://raw.githubusercontent.com/moganai/TurkishOCR-Bench/main/README.md",
       "https://huggingface.co/datasets/moganai/TurkishOCR-Bench/raw/main/README.md",
-      "https://huggingface.co/api/datasets/moganai/TurkishOCR-Bench"
+      "https://huggingface.co/api/datasets/moganai/TurkishOCR-Bench",
+      "https://arxiv.org/abs/2612.41708"
     ],
     "added": "2026-12-23"
   },
@@ -393444,6 +394529,38 @@
     "added": "2026-12-10"
   },
   {
+    "id": "vibemembench",
+    "name": "VibeMemBench",
+    "aliases": [
+      "VibeMemBench: Evaluating Memory Systems for Coding Agents on Real Repository Coding Tasks"
+    ],
+    "category": "coding",
+    "subcategory": "coding-repositories",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Coding agents and persistent memory systems solve 111 executable repository coding targets from 90 SWE-rebench V2 repositories across nine languages backed by 3,634 repository history trajectories. Paired memory-on and memory-off runs use executable repository tests to isolate whether retrieved experience improves task resolution.",
+    "org": "Shenzhen Institutes of Advanced Technology (CAS) and Alibaba Token Hub",
+    "released": "2026-09-20",
+    "links": {
+      "paper": "https://arxiv.org/abs/2609.23570",
+      "repo": "https://github.com/AlibabaResearch/DAMO-ConvAI/tree/main/VibeMemBench",
+      "dataset": "https://huggingface.co/datasets/Tongyi-ConvAI/VibeMemBench"
+    },
+    "access": "public",
+    "note": "The authors kept only tasks where past experience helped a reference agent, so the set favors memory. Compare a model with its own result without memory. In 11 of 12 pairings, existing memory systems did not beat that result.",
+    "metric": "Resolved rate",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2609.23570",
+      "https://github.com/AlibabaResearch/DAMO-ConvAI/tree/main/VibeMemBench",
+      "https://huggingface.co/datasets/Tongyi-ConvAI/VibeMemBench"
+    ],
+    "added": "2026-12-29"
+  },
+  {
     "id": "vibench-2",
     "name": "ViBench 2.0",
     "aliases": [
@@ -404864,6 +405981,42 @@
     "added": "2026-11-24"
   },
   {
+    "id": "wavagentbench",
+    "name": "WavAgentBench",
+    "aliases": [
+      "Chronicle WavAgentBench"
+    ],
+    "category": "audio-video",
+    "subcategory": "audio-understanding",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Real-time dual-brain voice agents handle spoken instructions inside 1,007 live sandbox instances spanning 749 single-turn snapshots and 258 end-to-end coding and generalist tasks. Evaluation decouples direct chat, local tool use and asynchronous delegation across harnesses.",
+    "org": "Nanjing University, Xiamen University, Zhejiang University and collaborators",
+    "released": "2026-12-25",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.41890",
+      "repo": "https://github.com/NARUTO-2024/Chronicle",
+      "site": "https://naruto-2024.github.io/chronicle.github.io/",
+      "dataset": "https://huggingface.co/datasets/li-Chronicle/WavAgentBench",
+      "leaderboard": "https://naruto-2024.github.io/chronicle.github.io/#leaderboard"
+    },
+    "access": "public",
+    "note": "Introduced in the Chronicle paper. Compares standalone front-brains, native dual-brain systems and post-trained models across three agent harnesses (Gander, Realtime-Venus and AmphionLive).",
+    "metric": "Single-task end-to-end success",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.41890",
+      "https://arxiv.org/html/2612.41890v1",
+      "https://github.com/NARUTO-2024/Chronicle",
+      "https://huggingface.co/datasets/li-Chronicle/WavAgentBench",
+      "https://naruto-2024.github.io/chronicle.github.io/#leaderboard"
+    ],
+    "added": "2026-12-29"
+  },
+  {
     "id": "wavbench",
     "name": "WavBench",
     "category": "audio-video",
@@ -406579,6 +407732,37 @@
     "added": "2026-12-10"
   },
   {
+    "id": "webprogrambench",
+    "name": "webProgramBench",
+    "category": "coding",
+    "subcategory": "coding-projects",
+    "level": "frontier",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Coding agents explore 40 live full-stack web applications without source code via browser and HTTP tools, then rebuild deployable replicas from scratch. A suite of 14,302 automated cross-layer tests verifies interface, service and persistence behavior.",
+    "org": "Nanjing University (NJUNLP) and SenseTime",
+    "released": "2026-12-28",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.44359",
+      "site": "https://webprogrambench.com/",
+      "repo": "https://github.com/NJUNLP/webProgramBench",
+      "leaderboard": "https://webprogrambench.com/"
+    },
+    "access": "public+private-holdout",
+    "note": "Accepted at ICLR 2027. Evaluates five frontier models at high reasoning effort. No model solved any application completely. The authors keep the test suites of 20 applications private.",
+    "metric": "Test pass rate",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.44359",
+      "https://arxiv.org/html/2612.44359v1",
+      "https://webprogrambench.com/",
+      "https://github.com/NJUNLP/webProgramBench"
+    ],
+    "added": "2026-12-29"
+  },
+  {
     "id": "webpuzzle",
     "name": "WebPuzzle",
     "category": "tool-use",
@@ -407860,6 +409044,57 @@
       "https://arxiv.org/abs/2407.13943"
     ],
     "added": "2026-11-19"
+  },
+  {
+    "id": "weviscut-100-task-benchmark",
+    "name": "WeVisCut 100-task script-to-video benchmark",
+    "aliases": [
+      "WeVisCut 100-task benchmark"
+    ],
+    "category": "audio-video",
+    "subcategory": "video-generation",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "An editing agent turns a narration script and a fixed pool of source material into a video. The 100 tasks specify a duration and an aspect ratio. Five measures cover fidelity to the script, alignment with the narration, execution of the timeline, consistency and successful rendering.",
+    "org": "WeChat Vision (Tencent) and Xidian University",
+    "released": "2026-10-28",
+    "links": {
+      "paper": "https://arxiv.org/abs/2610.38352",
+      "site": "https://tencent.github.io/WeVisCut",
+      "repo": "https://github.com/Tencent/WeVisCut"
+    },
+    "access": "unknown",
+    "note": "The paper gives the test no separate name. The public repository lacks the test tasks. Claude Opus 5 judged visual alignment and competed in the same comparison. The other two tables use different workflows or human ratings.",
+    "metric": "Overall Score (shared tool environment)",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2610.38352",
+      "https://arxiv.org/html/2610.38352v1",
+      "https://tencent.github.io/WeVisCut",
+      "https://github.com/Tencent/WeVisCut"
+    ],
+    "added": "2026-12-29",
+    "measures": [
+      {
+        "id": "native-workflow-overall",
+        "name": "Overall Score (native end-to-end workflow)",
+        "kind": "metric",
+        "note": "Table 1 compares seven policies with the same tools and rendering budget. Each policy ran five times.",
+        "unit": "score",
+        "better": "higher"
+      },
+      {
+        "id": "human-overall-preference",
+        "name": "Blinded human overall preference (1–5)",
+        "kind": "metric",
+        "note": "Table 2 compares editors using their own tools on the same 100 tasks. Each editor ran five times.",
+        "unit": "rating",
+        "better": "higher"
+      }
+    ]
   },
   {
     "id": "wham",
