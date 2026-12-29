@@ -2710269,5 +2710269,706 @@
         }
       ]
     }
+  ],
+  "weviscut-100-task-benchmark": [
+    {
+      "key": "weviscut-table-1",
+      "title": "Policies using the same editing tools",
+      "source": "https://arxiv.org/html/2610.38352v1#S6.T1",
+      "locator": "Table 1 in section 6, 100 held-out editing tasks",
+      "retrieved": "2026-12-29",
+      "condition": "All seven policies used the same tools and rendering budget for five runs on 100 tasks. Claude Opus 5 also judged how well the visuals matched the narration.",
+      "columns": [
+        {
+          "name": "SCF",
+          "definition": "Script content fidelity, mean over five runs on a scale from 0 to 100.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "SCF SD",
+          "definition": "Script content fidelity, standard deviation across the five runs.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "VNSM",
+          "definition": "Visual and narration alignment, mean over five runs on a scale from 0 to 100.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VNSM SD",
+          "definition": "Visual and narration alignment, standard deviation across the five runs.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "TPR",
+          "definition": "Timeline plan realization, mean over five runs on a scale from 0 to 100.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "TPR SD",
+          "definition": "Timeline plan realization, standard deviation across the five runs.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "LHC",
+          "definition": "Long-horizon consistency, mean over five runs on a scale from 0 to 100.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "LHC SD",
+          "definition": "Long-horizon consistency, standard deviation across the five runs.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "ERY",
+          "definition": "End-to-end rendering yield, mean over five runs on a scale from 0 to 100.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "ERY SD",
+          "definition": "End-to-end rendering yield, standard deviation across the five runs.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Overall",
+          "definition": "The authors give each of the five component means equal weight.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Calls per minute",
+          "definition": "Calls across all attempts per successful output minute.",
+          "unit": "calls",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Tokens per minute",
+          "definition": "Generated tokens across all attempts per successful output minute.",
+          "unit": "tokens",
+          "better": "lower",
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "WeVisCut (Ours)",
+          "values": [
+            88.4,
+            2.1,
+            74.6,
+            2.3,
+            94.0,
+            2.0,
+            98.8,
+            0.5,
+            96.7,
+            1.8,
+            90.5,
+            3.1,
+            2377
+          ]
+        },
+        {
+          "label": "Claude Opus 5",
+          "values": [
+            87.1,
+            1.0,
+            74.8,
+            1.1,
+            93.1,
+            1.0,
+            98.6,
+            0.4,
+            95.8,
+            1.2,
+            89.9,
+            11.6,
+            78763
+          ],
+          "model": "claude-opus-5"
+        },
+        {
+          "label": "Gemini 3.1 Pro",
+          "values": [
+            80.2,
+            1.2,
+            66.5,
+            1.3,
+            88.2,
+            1.2,
+            98.0,
+            0.5,
+            90.3,
+            1.5,
+            84.6,
+            4.5,
+            13814
+          ],
+          "model": "gemini-3-1-pro"
+        },
+        {
+          "label": "Qwen3.5-397B-A17B",
+          "values": [
+            75.8,
+            1.5,
+            64.1,
+            1.7,
+            84.6,
+            1.6,
+            96.2,
+            0.8,
+            86.9,
+            1.8,
+            81.5,
+            6.0,
+            15223
+          ],
+          "model": "qwen3-5-397b-a17b"
+        },
+        {
+          "label": "Qwen3.6-35B-A3B",
+          "values": [
+            71.9,
+            1.9,
+            56.7,
+            2.0,
+            83.4,
+            1.8,
+            97.3,
+            0.6,
+            79.4,
+            2.3,
+            77.7,
+            4.7,
+            27554
+          ],
+          "model": "qwen-3-6-35b-a3b"
+        },
+        {
+          "label": "Qwen3.6-27B",
+          "values": [
+            72.6,
+            1.4,
+            59.7,
+            1.6,
+            80.1,
+            1.5,
+            95.1,
+            0.7,
+            72.1,
+            1.9,
+            75.9,
+            3.9,
+            6742
+          ],
+          "model": "qwen3-6-27b"
+        },
+        {
+          "label": "Qwen3.5-9B",
+          "values": [
+            69.8,
+            1.6,
+            59.2,
+            1.8,
+            79.5,
+            1.7,
+            93.7,
+            0.8,
+            70.4,
+            2.1,
+            74.5,
+            3.1,
+            11883
+          ],
+          "model": "qwen3-5-9b"
+        }
+      ]
+    },
+    {
+      "key": "weviscut-table-2",
+      "title": "Editors using their own workflows",
+      "source": "https://arxiv.org/html/2610.38352v1#S6.T2",
+      "locator": "Table 2 in section 6, 100 held-out editing tasks",
+      "retrieved": "2026-12-29",
+      "condition": "Each editor used its own workflow for five runs on the same 100 tasks. Time and cost include all attempts per minute of successfully rendered video.",
+      "columns": [
+        {
+          "name": "SCF",
+          "definition": "Script content fidelity, mean over five runs on a scale from 0 to 100.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "SCF SD",
+          "definition": "Script content fidelity, standard deviation across the five runs.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "VNSM",
+          "definition": "Visual and narration alignment, mean over five runs on a scale from 0 to 100.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "VNSM SD",
+          "definition": "Visual and narration alignment, standard deviation across the five runs.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "TPR",
+          "definition": "Timeline plan realization, mean over five runs on a scale from 0 to 100.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "TPR SD",
+          "definition": "Timeline plan realization, standard deviation across the five runs.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "LHC",
+          "definition": "Long-horizon consistency, mean over five runs on a scale from 0 to 100.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "LHC SD",
+          "definition": "Long-horizon consistency, standard deviation across the five runs.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "ERY",
+          "definition": "End-to-end rendering yield, mean over five runs on a scale from 0 to 100.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "ERY SD",
+          "definition": "End-to-end rendering yield, standard deviation across the five runs.",
+          "unit": "score",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Overall",
+          "definition": "The authors give each of the five component means equal weight.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Time per minute",
+          "definition": "Wall-clock minutes per minute of completed video.",
+          "unit": "minutes",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Cost per minute",
+          "definition": "Estimated US dollars per minute of completed video.",
+          "unit": "USD",
+          "better": "lower",
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "WeVisCut (Ours)",
+          "values": [
+            88.4,
+            2.1,
+            74.6,
+            2.3,
+            94.0,
+            2.0,
+            98.8,
+            0.5,
+            96.7,
+            1.8,
+            90.5,
+            2.1,
+            0.09
+          ]
+        },
+        {
+          "label": "Crayotter",
+          "values": [
+            81.6,
+            1.3,
+            67.8,
+            1.4,
+            89.1,
+            1.3,
+            94.2,
+            0.9,
+            91.6,
+            1.4,
+            84.9,
+            8.6,
+            0.97
+          ]
+        },
+        {
+          "label": "VideoAgent",
+          "values": [
+            78.4,
+            1.5,
+            65.2,
+            1.6,
+            86.7,
+            1.5,
+            93.5,
+            0.6,
+            88.7,
+            1.7,
+            82.5,
+            10.4,
+            0.58
+          ]
+        }
+      ]
+    },
+    {
+      "key": "weviscut-table-4",
+      "title": "Blinded human ratings",
+      "source": "https://arxiv.org/html/2610.38352v1#S6.T4",
+      "locator": "Table 4 in section 6, 100 held-out editing tasks",
+      "retrieved": "2026-12-29",
+      "condition": "Three raters scored videos from each editor on the same 100 tasks without knowing the editor’s identity. They scored preference separately on a scale from 1 to 5.",
+      "columns": [
+        {
+          "name": "Theme fidelity",
+          "definition": "Mean human rating for theme fidelity on a scale from 1 to 5.",
+          "unit": "rating",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Content richness",
+          "definition": "Mean human rating for content richness on a scale from 1 to 5.",
+          "unit": "rating",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Narrative coherence",
+          "definition": "Mean human rating for narrative coherence on a scale from 1 to 5.",
+          "unit": "rating",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Editing smoothness",
+          "definition": "Mean human rating for editing smoothness on a scale from 1 to 5.",
+          "unit": "rating",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Visual quality",
+          "definition": "Mean human rating for visual quality on a scale from 1 to 5.",
+          "unit": "rating",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Overall preference",
+          "definition": "Mean human rating for overall preference on a scale from 1 to 5.",
+          "unit": "rating",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "WeVisCut (Ours)",
+          "values": [
+            4.45,
+            4.32,
+            4.58,
+            4.52,
+            4.38,
+            4.56
+          ]
+        },
+        {
+          "label": "Crayotter",
+          "values": [
+            3.58,
+            3.42,
+            3.35,
+            3.48,
+            3.55,
+            3.48
+          ]
+        },
+        {
+          "label": "VideoAgent",
+          "values": [
+            3.46,
+            3.6,
+            3.3,
+            3.42,
+            3.52,
+            3.46
+          ]
+        }
+      ]
+    }
+  ],
+  "athenatts-bench": [
+    {
+      "key": "athena-table-ii-bench",
+      "title": "Objective scores by system and voice",
+      "source": "https://arxiv.org/html/2612.44674v1#S4.T2",
+      "locator": "Table II, first seven columns under Objective: Bench",
+      "retrieved": "2026-12-29",
+      "condition": "These scores pool three versions of each input. Each VITS voice covers a different set of 70 sentences. All other rows cover all 140 sentences.",
+      "displayDecimals": 3,
+      "columns": [
+        {
+          "name": "WER",
+          "definition": "Word error rate after back-transcription.",
+          "unit": "proportion",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "CER",
+          "definition": "Character error rate after back-transcription.",
+          "unit": "proportion",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "UTMOS",
+          "definition": "Predicted naturalness of the speech waveform.",
+          "unit": "rating",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Speaker similarity",
+          "definition": "ECAPA speaker similarity to the reference.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Judge",
+          "definition": "Overall score from the audio model.",
+          "unit": "rating",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Naturalness",
+          "definition": "Naturalness score from the audio model.",
+          "unit": "rating",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Intelligibility",
+          "definition": "Intelligibility score from the audio model.",
+          "unit": "rating",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "cb_base_F",
+          "values": [
+            0.115,
+            0.055,
+            4.018,
+            0.833,
+            3.845,
+            3.769,
+            4.545
+          ]
+        },
+        {
+          "label": "cb_base_M",
+          "values": [
+            0.103,
+            0.045,
+            3.7,
+            0.786,
+            3.995,
+            3.935,
+            4.63
+          ]
+        },
+        {
+          "label": "cb_lora_F",
+          "values": [
+            0.159,
+            0.1,
+            4.197,
+            0.872,
+            3.807,
+            3.782,
+            4.477
+          ]
+        },
+        {
+          "label": "cb_lora_M",
+          "values": [
+            0.121,
+            0.059,
+            3.695,
+            0.828,
+            3.918,
+            3.887,
+            4.541
+          ]
+        },
+        {
+          "label": "par_det_F",
+          "values": [
+            0.25,
+            0.204,
+            3.85,
+            0.77,
+            3.568,
+            3.63,
+            4.126
+          ]
+        },
+        {
+          "label": "par_det_M",
+          "values": [
+            0.211,
+            0.16,
+            3.13,
+            0.787,
+            3.674,
+            3.718,
+            4.214
+          ]
+        },
+        {
+          "label": "par_llm_F",
+          "values": [
+            0.249,
+            0.203,
+            3.82,
+            0.766,
+            3.598,
+            3.65,
+            4.159
+          ]
+        },
+        {
+          "label": "par_llm_M",
+          "values": [
+            0.21,
+            0.16,
+            3.108,
+            0.791,
+            3.667,
+            3.71,
+            4.22
+          ]
+        },
+        {
+          "label": "vits_F",
+          "values": [
+            0.247,
+            0.145,
+            3.323,
+            0.786,
+            3.405,
+            3.297,
+            4.084
+          ]
+        },
+        {
+          "label": "vits_M",
+          "values": [
+            0.315,
+            0.201,
+            2.863,
+            0.817,
+            3.411,
+            3.318,
+            4.044
+          ]
+        },
+        {
+          "label": "par_greek_male",
+          "values": [
+            0.257,
+            0.159,
+            2.696,
+            0.446,
+            2.99,
+            2.921,
+            3.627
+          ]
+        },
+        {
+          "label": "mms_F",
+          "values": [
+            0.245,
+            0.129,
+            3.474,
+            0.831,
+            3.399,
+            3.383,
+            4.074
+          ]
+        },
+        {
+          "label": "mms_M",
+          "values": [
+            0.28,
+            0.146,
+            2.966,
+            0.836,
+            3.44,
+            3.422,
+            4.034
+          ]
+        }
+      ]
+    }
   ]
 }
