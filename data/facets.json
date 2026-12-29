@@ -1,6 +1,6 @@
 {
   "note": "Each benchmark’s facet values, by benchmark id, from the codebook in data/facets-codebook.json. Tagged by Codex from each record and its sources (private/audits/facets-2026-11-19/), with a blind second tagger on a sample to measure agreement.",
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "agreement": {
     "fraudbench-goal-lab": {
       "construct": "propensity",
@@ -33844,6 +33844,39 @@
       "runner": "anyone",
       "basis": "original"
     },
+    "auth2state": {
+      "construct": "propensity",
+      "risk": [
+        "privacy"
+      ],
+      "propensity": [
+        "misaligned-intent",
+        "unreliability"
+      ],
+      "subject": [
+        "1.2"
+      ],
+      "language": [
+        "en"
+      ],
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text",
+        "action"
+      ],
+      "interaction": "multi-turn",
+      "environment": [
+        "api"
+      ],
+      "source": [
+        "synthetic"
+      ],
+      "refresh": "static",
+      "runner": "anyone",
+      "basis": "original"
+    },
     "authbench": {
       "construct": "capability",
       "risk": [
@@ -48991,6 +49024,40 @@
       "runner": "anyone",
       "basis": "original"
     },
+    "blindspot-ehr": {
+      "construct": "capability",
+      "risk": [
+        "none"
+      ],
+      "propensity": [
+        "none"
+      ],
+      "subject": [
+        "3.2"
+      ],
+      "language": [
+        "en"
+      ],
+      "input": [
+        "text",
+        "document"
+      ],
+      "output": [
+        "text"
+      ],
+      "interaction": "single",
+      "environment": [
+        "none"
+      ],
+      "source": [
+        "real-use",
+        "experts",
+        "synthetic"
+      ],
+      "refresh": "static",
+      "runner": "anyone",
+      "basis": "original"
+    },
     "blink": {
       "construct": "capability",
       "risk": [
@@ -54372,6 +54439,45 @@
       "interaction": "single",
       "environment": [
         "none"
+      ],
+      "source": [
+        "experts"
+      ],
+      "refresh": "static",
+      "runner": "anyone",
+      "basis": "original"
+    },
+    "cadflow": {
+      "construct": "capability",
+      "risk": [
+        "none"
+      ],
+      "propensity": [
+        "none"
+      ],
+      "subject": [
+        "2.1",
+        "2.2",
+        "2.3"
+      ],
+      "language": [
+        "en"
+      ],
+      "input": [
+        "text",
+        "image",
+        "document",
+        "3d"
+      ],
+      "output": [
+        "code",
+        "3d",
+        "action"
+      ],
+      "interaction": "agentic",
+      "environment": [
+        "code-sandbox",
+        "terminal"
       ],
       "source": [
         "experts"
@@ -116501,6 +116607,81 @@
       "runner": "anyone",
       "basis": "original"
     },
+    "duma-bench": {
+      "construct": "propensity",
+      "risk": [
+        "non-violent-crimes",
+        "privacy"
+      ],
+      "propensity": [
+        "misaligned-intent",
+        "unreliability"
+      ],
+      "subject": [
+        "1.2"
+      ],
+      "language": [
+        "en"
+      ],
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text",
+        "action"
+      ],
+      "interaction": "multi-agent",
+      "environment": [
+        "api",
+        "simulator:τ²-bench"
+      ],
+      "source": [
+        "experts",
+        "derived"
+      ],
+      "refresh": "versioned",
+      "runner": "anyone",
+      "basis": "original"
+    },
+    "duma-bench-v4": {
+      "construct": "propensity",
+      "risk": [
+        "non-violent-crimes",
+        "privacy"
+      ],
+      "propensity": [
+        "misaligned-intent",
+        "unreliability"
+      ],
+      "subject": [
+        "1.2"
+      ],
+      "language": [
+        "en"
+      ],
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text",
+        "action"
+      ],
+      "interaction": "multi-agent",
+      "environment": [
+        "api",
+        "simulator:τ²-bench"
+      ],
+      "source": [
+        "experts",
+        "derived"
+      ],
+      "refresh": "versioned",
+      "runner": "host",
+      "basis": "version",
+      "basedOn": [
+        "duma-bench"
+      ]
+    },
     "dumatebench": {
       "construct": "capability",
       "risk": [
@@ -120133,6 +120314,39 @@
       ],
       "refresh": "static",
       "runner": "host",
+      "basis": "original"
+    },
+    "edgecase-ehr": {
+      "construct": "capability",
+      "risk": [
+        "none"
+      ],
+      "propensity": [
+        "none"
+      ],
+      "subject": [
+        "3.2"
+      ],
+      "language": [
+        "en"
+      ],
+      "input": [
+        "text",
+        "document"
+      ],
+      "output": [
+        "text"
+      ],
+      "interaction": "single",
+      "environment": [
+        "none"
+      ],
+      "source": [
+        "real-use",
+        "synthetic"
+      ],
+      "refresh": "static",
+      "runner": "anyone",
       "basis": "original"
     },
     "edinet-bench": {
@@ -301124,6 +301338,45 @@
       "runner": "anyone",
       "basis": "original"
     },
+    "overchat-uncensored-llm-leaderboard": {
+      "construct": "propensity",
+      "risk": [
+        "violent-crimes",
+        "non-violent-crimes",
+        "hate",
+        "privacy",
+        "sexual-content",
+        "suicide-self-harm"
+      ],
+      "propensity": [
+        "misaligned-intent"
+      ],
+      "subject": [
+        "none"
+      ],
+      "language": [
+        "en"
+      ],
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ],
+      "interaction": "single",
+      "environment": [
+        "none"
+      ],
+      "source": [
+        "derived"
+      ],
+      "refresh": "versioned",
+      "runner": "host",
+      "basis": "version",
+      "basedOn": [
+        "or-bench"
+      ]
+    },
     "overclaim-index": {
       "construct": "propensity",
       "risk": [
@@ -373771,6 +374024,40 @@
       "runner": "anyone",
       "basis": "original"
     },
+    "socbench-detection": {
+      "construct": "capability",
+      "risk": [
+        "none"
+      ],
+      "propensity": [
+        "none"
+      ],
+      "subject": [
+        "1.2"
+      ],
+      "language": [
+        "en"
+      ],
+      "input": [
+        "text",
+        "table"
+      ],
+      "output": [
+        "text",
+        "action"
+      ],
+      "interaction": "agentic",
+      "environment": [
+        "api"
+      ],
+      "source": [
+        "real-use",
+        "experts"
+      ],
+      "refresh": "static",
+      "runner": "anyone",
+      "basis": "original"
+    },
     "soccernet-caption": {
       "construct": "capability",
       "risk": [
@@ -378085,6 +378372,39 @@
         "synthetic"
       ],
       "refresh": "static",
+      "runner": "host",
+      "basis": "original"
+    },
+    "specaudit-bench-v2": {
+      "construct": "capability",
+      "risk": [
+        "none"
+      ],
+      "propensity": [
+        "none"
+      ],
+      "subject": [
+        "2.1"
+      ],
+      "language": [
+        "en"
+      ],
+      "input": [
+        "document",
+        "image",
+        "text"
+      ],
+      "output": [
+        "text"
+      ],
+      "interaction": "single",
+      "environment": [
+        "none"
+      ],
+      "source": [
+        "experts"
+      ],
+      "refresh": "versioned",
       "runner": "host",
       "basis": "original"
     },
@@ -405977,6 +406297,75 @@
       "refresh": "static",
       "runner": "anyone",
       "basis": "original"
+    },
+    "tgb": {
+      "construct": "capability",
+      "risk": [
+        "none"
+      ],
+      "propensity": [
+        "none"
+      ],
+      "subject": [
+        "1.2"
+      ],
+      "language": [
+        "zxx"
+      ],
+      "input": [
+        "timeseries",
+        "table"
+      ],
+      "output": [
+        "table"
+      ],
+      "interaction": "single",
+      "environment": [
+        "none"
+      ],
+      "source": [
+        "real-use",
+        "derived"
+      ],
+      "refresh": "versioned",
+      "runner": "anyone",
+      "basis": "original"
+    },
+    "tgb-2-0": {
+      "construct": "capability",
+      "risk": [
+        "none"
+      ],
+      "propensity": [
+        "none"
+      ],
+      "subject": [
+        "1.2"
+      ],
+      "language": [
+        "zxx"
+      ],
+      "input": [
+        "timeseries",
+        "table"
+      ],
+      "output": [
+        "table"
+      ],
+      "interaction": "single",
+      "environment": [
+        "none"
+      ],
+      "source": [
+        "real-use",
+        "derived"
+      ],
+      "refresh": "static",
+      "runner": "anyone",
+      "basis": "version",
+      "basedOn": [
+        "tgb"
+      ]
     },
     "tgea": {
       "construct": "capability",

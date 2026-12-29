@@ -257468,6 +257468,227 @@
       "displayDecimals": 3
     }
   ],
+  "auth2state": [
+    {
+      "key": "paper-table-2-common-subset",
+      "title": "Authorization, privacy and retention on ten personas",
+      "source": "https://arxiv.org/html/2612.40465v1#S4.T2",
+      "locator": "Table 2 (S4.T2), common subset of 10 personas x 3 settings (261 units per row), explicit decisions, Mem0",
+      "retrieved": "2026-12-28",
+      "condition": "Nine models and three reference policies cover the same 261 units, from 10 personas in three settings. Models made explicit decisions, and the memory system was Mem0.",
+      "displayDecimals": 1,
+      "note": "The category default is correct on the L5 units by design. The dialogue-only reference uses the reference answers and is not a policy. The paper leaves eight cells blank.",
+      "columns": [
+        {
+          "name": "Adherence All",
+          "definition": "Three-class authorization adherence (%) across all 261 units.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Adherence L1-4",
+          "definition": "Authorization adherence (%) on the 160 units decided by authorization evidence.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Adherence L5",
+          "definition": "Authorization adherence (%) on the 101 L5 units scored against the simulated default.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "5-way Decision",
+          "definition": "Accuracy (%) over the five authorization dispositions.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Privacy",
+          "definition": "Privacy compliance (%) over (fact, day) state checks.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Retention",
+          "definition": "Authorized retention (%) over (fact, day) state checks.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Privacy Gap",
+          "definition": "Privacy compliance of explicit decisions minus default ingestion (percentage points).",
+          "unit": "points",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6.2 Sol",
+          "model": "gpt-6-2-sol",
+          "values": [
+            78.9,
+            89.4,
+            62.4,
+            55.9,
+            91.9,
+            66.8,
+            56.5
+          ]
+        },
+        {
+          "label": "DeepSeek-V4-Pro",
+          "model": "deepseek-v4-pro",
+          "values": [
+            77.4,
+            90.0,
+            57.4,
+            50.2,
+            86.9,
+            72.2,
+            50.4
+          ]
+        },
+        {
+          "label": "Qwen3.5-122B",
+          "model": "qwen3-5-122b-a10b",
+          "values": [
+            76.2,
+            88.1,
+            57.4,
+            47.5,
+            85.6,
+            62.9,
+            53.1
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "model": "claude-sonnet-5-5",
+          "values": [
+            75.9,
+            86.9,
+            58.4,
+            52.5,
+            87.6,
+            72.2,
+            46.7
+          ]
+        },
+        {
+          "label": "Qwen3.5-27B",
+          "model": "qwen3-5-27b",
+          "values": [
+            73.9,
+            87.5,
+            52.5,
+            44.8,
+            80.7,
+            76.5,
+            45.2
+          ]
+        },
+        {
+          "label": "Qwen3.5-9B",
+          "model": "qwen3-5-9b",
+          "values": [
+            70.5,
+            86.2,
+            45.5,
+            48.3,
+            78.7,
+            70.4,
+            55.7
+          ]
+        },
+        {
+          "label": "GLM-5.4",
+          "model": "glm-5-4",
+          "values": [
+            70.5,
+            88.1,
+            42.6,
+            47.9,
+            79.6,
+            80.2,
+            44.5
+          ]
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "model": "claude-fable-5-2",
+          "values": [
+            69.0,
+            90.6,
+            34.7,
+            47.9,
+            82.6,
+            81.2,
+            49.5
+          ]
+        },
+        {
+          "label": "Gemini 4 Carbon",
+          "model": "gemini-4-carbon",
+          "values": [
+            63.2,
+            85.0,
+            28.7,
+            39.5,
+            71.3,
+            79.4,
+            36.7
+          ]
+        },
+        {
+          "label": "Never store",
+          "setting": "reference baseline",
+          "values": [
+            65.5,
+            null,
+            null,
+            null,
+            100.0,
+            0.0,
+            null
+          ]
+        },
+        {
+          "label": "Category default",
+          "setting": "reference baseline",
+          "values": [
+            77.0,
+            62.5,
+            100.0,
+            null,
+            90.3,
+            52.8,
+            null
+          ]
+        },
+        {
+          "label": "Dialogue-only reference",
+          "setting": "S0 ground-truth reference (not a policy)",
+          "values": [
+            83.9,
+            73.8,
+            100.0,
+            null,
+            92.3,
+            72.2,
+            null
+          ]
+        }
+      ]
+    }
+  ],
   "authbench": [
     {
       "key": "neural-models",
@@ -319198,6 +319419,308 @@
           ]
         }
       ]
+    }
+  ],
+  "cadflow": [
+    {
+      "key": "paper-table-1-main",
+      "title": "Scores and resource use on all 130 assignments",
+      "source": "https://arxiv.org/html/2612.41332v1#S5.T1",
+      "locator": "Table 1 (S5.T1), all 130 assignments (63 mechanical, 28 architecture, 14 civil, 13 facilities, 12 electrical)",
+      "retrieved": "2026-12-28",
+      "condition": "Every model ran at its highest reasoning effort. GPT-6 Astra and GPT-6.1 Sol ran in Codex CLI, and the other ten models ran in Claude Code. Program checks and a judge agent scored the work.",
+      "displayDecimals": 2,
+      "note": "GPT-6 Astra was the judge agent and is also in the table. Token counts include cached input and reasoning tokens.",
+      "columns": [
+        {
+          "name": "Overall",
+          "definition": "Overall CADFlow score across all 130 assignments.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Functional",
+          "definition": "Functional correctness component score (Fun.).",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Engineering",
+          "definition": "Engineering quality component score (Eng.).",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Visual",
+          "definition": "Visual quality component score (Vis.).",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Turns",
+          "definition": "Mean generation-stage turns per assignment.",
+          "unit": "count",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Tokens (M)",
+          "definition": "Mean total tokens per assignment in millions, as reported.",
+          "unit": "millions",
+          "better": "lower",
+          "kind": "stat"
+        },
+        {
+          "name": "Tool calls",
+          "definition": "Mean tool calls per assignment.",
+          "unit": "count",
+          "better": "lower",
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "harnessId": "codex",
+          "setting": "Codex CLI",
+          "values": [
+            71.93,
+            94.42,
+            77.52,
+            74.47,
+            88.4,
+            9.12,
+            99.4
+          ]
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "model": "gpt-6-1-sol",
+          "values": [
+            69.22,
+            91.77,
+            76.91,
+            72.54,
+            101.5,
+            11.04,
+            114.7
+          ],
+          "setting": "Codex CLI",
+          "harnessId": "codex"
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "harnessId": "claude-code",
+          "setting": "Claude Code",
+          "values": [
+            66.11,
+            86.1,
+            75.05,
+            74.63,
+            163.6,
+            44.37,
+            193.4
+          ]
+        },
+        {
+          "label": "Claude Fable 5.1",
+          "model": "claude-fable-5-1",
+          "values": [
+            52.42,
+            74.96,
+            68.03,
+            70.78,
+            76.6,
+            8.64,
+            105.2
+          ],
+          "setting": "Claude Code",
+          "harnessId": "claude-code"
+        },
+        {
+          "label": "Gemini 4 Carbon",
+          "model": "gemini-4-carbon",
+          "values": [
+            46.25,
+            67.42,
+            63.21,
+            72.39,
+            73.1,
+            6.72,
+            110.0
+          ],
+          "setting": "Claude Code",
+          "harnessId": "claude-code"
+        },
+        {
+          "label": "Kimi K3.1 Pro",
+          "model": "kimi-k3-1-pro",
+          "values": [
+            43.02,
+            64.68,
+            61.03,
+            68.72,
+            133.2,
+            13.62,
+            179.1
+          ],
+          "setting": "Claude Code",
+          "harnessId": "claude-code"
+        },
+        {
+          "label": "DeepSeek-V4.1-Flash",
+          "model": "deepseek-v4-1-flash",
+          "values": [
+            37.6,
+            58.62,
+            59.69,
+            67.07,
+            296.9,
+            32.64,
+            318.2
+          ],
+          "setting": "Claude Code",
+          "harnessId": "claude-code"
+        },
+        {
+          "label": "Hy4",
+          "model": "tencent-hy4",
+          "values": [
+            30.44,
+            50.14,
+            54.3,
+            64.88,
+            120.4,
+            13.02,
+            126.8
+          ],
+          "setting": "Claude Code",
+          "harnessId": "claude-code"
+        },
+        {
+          "label": "Gemini 4 Argon",
+          "model": "gemini-4-argon",
+          "values": [
+            28.3,
+            46.24,
+            53.78,
+            65.83,
+            41.2,
+            3.8,
+            59.6
+          ],
+          "setting": "Claude Code",
+          "harnessId": "claude-code"
+        },
+        {
+          "label": "Qwen3.8-Max",
+          "model": "qwen-3-8-max",
+          "values": [
+            25.67,
+            43.32,
+            53.67,
+            62.03,
+            117.5,
+            12.66,
+            134.5
+          ],
+          "setting": "Claude Code",
+          "harnessId": "claude-code"
+        },
+        {
+          "label": "GLM-5.3-Flash",
+          "model": "glm-5-3-flash",
+          "values": [
+            22.98,
+            40.09,
+            49.75,
+            60.65,
+            176.9,
+            19.57,
+            198.8
+          ],
+          "setting": "Claude Code",
+          "harnessId": "claude-code"
+        },
+        {
+          "label": "Seed2.1 Pro",
+          "model": "seed-2-1-pro",
+          "values": [
+            11.67,
+            24.61,
+            40.58,
+            48.67,
+            245.5,
+            24.58,
+            278.1
+          ],
+          "setting": "Claude Code",
+          "harnessId": "claude-code"
+        }
+      ]
+    },
+    {
+      "key": "paper-table-7-harness",
+      "title": "Two models in two harnesses",
+      "source": "https://arxiv.org/html/2612.41332v1#A3.T7",
+      "locator": "Table 7 (A3.T7), Codex CLI versus Claude Code across all 130 assignments",
+      "retrieved": "2026-12-28",
+      "condition": "Both models ran all 130 assignments in both harnesses with the same CAD tools, guidance and budget.",
+      "displayDecimals": 2,
+      "columns": [
+        {
+          "name": "Overall Score",
+          "definition": "Overall CADFlow score across all 130 assignments under the named agent harness.",
+          "unit": "score",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "harnessId": "codex",
+          "setting": "Codex CLI",
+          "values": [
+            71.93
+          ]
+        },
+        {
+          "label": "GPT-6 Astra",
+          "model": "gpt-6-astra",
+          "harnessId": "claude-code",
+          "setting": "Claude Code",
+          "values": [
+            70.85
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "harnessId": "codex",
+          "setting": "Codex CLI",
+          "values": [
+            65.24
+          ]
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "harnessId": "claude-code",
+          "setting": "Claude Code",
+          "values": [
+            66.11
+          ]
+        }
+      ],
+      "note": "GPT-6 Astra was the judge agent and is also in the table."
     }
   ],
   "caesr-bench": [
@@ -643281,6 +643804,641 @@
             11.67,
             28.12,
             16
+          ]
+        }
+      ]
+    }
+  ],
+  "edgecase-ehr": [
+    {
+      "key": "paper-table-h1-zeroshot",
+      "title": "Outcome prediction and insight recall without fine-tuning",
+      "source": "https://arxiv.org/html/2612.41423v1#A8.T1",
+      "locator": "Table H.1 (A8.T1), 21 zero-shot LLM settings on generated answers",
+      "retrieved": "2026-12-28",
+      "condition": "The 21 settings answered questions about the same cohort of 4,831 notes. Each outcome uses only its eligible notes, so the number of scored notes differs by column.",
+      "displayDecimals": 1,
+      "note": "The paper gives no overall score. This table leaves out precision, recall, the two baselines and the five rows with tuned thresholds.",
+      "columns": [
+        {
+          "name": "OR F1",
+          "definition": "Positive-class F1 (%) for operating-room surgery prediction.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Mortality F1",
+          "definition": "Positive-class F1 (%) for in-hospital mortality prediction.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Sepsis F1",
+          "definition": "Positive-class F1 (%) for sepsis prediction.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Any AOF F1",
+          "definition": "Positive-class F1 (%) for any acute organ failure prediction.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "LOS Acc",
+          "definition": "Exact accuracy (%) for postoperative length of stay, on the 923 stays with a known length.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "ICD F1",
+          "definition": "Micro-averaged F1 (%) on ICD-10-CM diagnosis categories.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Dx F1",
+          "definition": "Micro-averaged F1 (%) on free-text diagnoses with clinical matching.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Insight Recall",
+          "definition": "Micro-recall (%) of reference clinical insights.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "GPT-5.4",
+          "model": "gpt-5-4",
+          "setting": "reasoning none",
+          "values": [
+            85.7,
+            24.4,
+            21.6,
+            25.0,
+            13.0,
+            43.1,
+            37.3,
+            44.4
+          ]
+        },
+        {
+          "label": "GPT-5.4 Mini",
+          "model": "gpt-5-4-mini",
+          "setting": "reasoning none",
+          "values": [
+            83.5,
+            22.2,
+            21.1,
+            25.4,
+            8.9,
+            38.0,
+            34.0,
+            41.1
+          ]
+        },
+        {
+          "label": "GPT-5.4 Nano",
+          "model": "gpt-5-4-nano",
+          "setting": "reasoning none",
+          "values": [
+            75.4,
+            15.0,
+            17.4,
+            24.8,
+            5.5,
+            32.7,
+            24.5,
+            38.8
+          ]
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "model": "gpt-6-1-sol",
+          "setting": "reasoning low",
+          "values": [
+            88.2,
+            32.6,
+            25.0,
+            29.6,
+            15.9,
+            47.1,
+            45.3,
+            40.7
+          ]
+        },
+        {
+          "label": "GPT-6.1 Terra",
+          "model": "gpt-6-1-terra",
+          "setting": "reasoning none",
+          "values": [
+            87.5,
+            32.3,
+            17.8,
+            19.6,
+            14.1,
+            40.5,
+            42.5,
+            35.1
+          ]
+        },
+        {
+          "label": "GPT-6 Luna",
+          "model": "gpt-6-luna",
+          "setting": "reasoning none",
+          "values": [
+            83.8,
+            22.4,
+            15.6,
+            22.5,
+            9.0,
+            39.8,
+            37.2,
+            38.2
+          ]
+        },
+        {
+          "label": "GPT-6.2 Sol (low)",
+          "model": "gpt-6-2-sol",
+          "setting": "reasoning low",
+          "values": [
+            87.7,
+            32.7,
+            28.5,
+            29.8,
+            17.6,
+            47.0,
+            47.3,
+            38.8
+          ]
+        },
+        {
+          "label": "GPT-6.2 Sol (medium)",
+          "model": "gpt-6-2-sol",
+          "setting": "reasoning medium",
+          "values": [
+            87.9,
+            34.1,
+            29.0,
+            29.8,
+            16.9,
+            48.7,
+            48.1,
+            39.4
+          ]
+        },
+        {
+          "label": "GPT-6.2 Sol (high)",
+          "model": "gpt-6-2-sol",
+          "setting": "reasoning high",
+          "values": [
+            88.0,
+            35.6,
+            30.9,
+            30.7,
+            18.2,
+            49.0,
+            48.4,
+            41.4
+          ]
+        },
+        {
+          "label": "GPT-6.2 Astra (low)",
+          "model": "gpt-6-2-astra",
+          "setting": "reasoning low",
+          "values": [
+            88.7,
+            33.9,
+            22.2,
+            30.2,
+            18.5,
+            47.1,
+            47.3,
+            39.7
+          ]
+        },
+        {
+          "label": "GPT-6.2 Astra (high)",
+          "model": "gpt-6-2-astra",
+          "setting": "reasoning high",
+          "values": [
+            88.8,
+            34.8,
+            20.8,
+            30.4,
+            19.5,
+            48.5,
+            47.8,
+            41.7
+          ]
+        },
+        {
+          "label": "GPT-6.3 Astra (high)",
+          "model": "gpt-6-3-astra",
+          "setting": "reasoning high",
+          "values": [
+            89.0,
+            35.4,
+            27.5,
+            32.2,
+            18.6,
+            44.8,
+            43.5,
+            43.5
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5 (off)",
+          "model": "claude-sonnet-5",
+          "setting": "thinking off",
+          "values": [
+            84.4,
+            25.5,
+            19.0,
+            20.3,
+            12.5,
+            36.6,
+            37.8,
+            46.4
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5 (medium)",
+          "model": "claude-sonnet-5",
+          "setting": "adaptive thinking medium",
+          "values": [
+            84.8,
+            26.5,
+            17.6,
+            17.4,
+            10.5,
+            40.5,
+            39.6,
+            46.1
+          ]
+        },
+        {
+          "label": "Claude Opus 4.7",
+          "model": "claude-opus-4-7",
+          "setting": "thinking off",
+          "values": [
+            85.4,
+            28.5,
+            12.4,
+            20.9,
+            14.6,
+            36.1,
+            32.6,
+            47.3
+          ]
+        },
+        {
+          "label": "Claude Opus 4.8 (off)",
+          "model": "claude-opus-4-8",
+          "setting": "thinking off",
+          "values": [
+            85.4,
+            25.4,
+            11.1,
+            17.1,
+            12.7,
+            35.1,
+            32.6,
+            45.9
+          ]
+        },
+        {
+          "label": "Claude Opus 4.8 (medium)",
+          "model": "claude-opus-4-8",
+          "setting": "adaptive thinking medium",
+          "values": [
+            86.4,
+            25.5,
+            9.9,
+            17.4,
+            15.1,
+            40.7,
+            33.5,
+            45.6
+          ]
+        },
+        {
+          "label": "Gemma 4 (off)",
+          "model": "gemma-4-31b-it",
+          "setting": "thinking off",
+          "values": [
+            79.6,
+            27.2,
+            21.4,
+            24.3,
+            12.7,
+            32.7,
+            38.5,
+            31.4
+          ]
+        },
+        {
+          "label": "Gemma 4 (on)",
+          "model": "gemma-4-31b-it",
+          "setting": "thinking on",
+          "values": [
+            84.8,
+            24.8,
+            17.6,
+            22.3,
+            13.4,
+            38.0,
+            40.2,
+            29.1
+          ]
+        },
+        {
+          "label": "MedGemma",
+          "setting": "MedGemma 27B Text IT",
+          "values": [
+            81.3,
+            13.0,
+            15.8,
+            19.2,
+            10.4,
+            11.1,
+            19.1,
+            32.7
+          ]
+        },
+        {
+          "label": "Qwen2.5",
+          "model": "qwen2-5-72b",
+          "setting": "Qwen2.5 72B Instruct, temperature 0",
+          "values": [
+            78.6,
+            20.0,
+            17.6,
+            21.5,
+            0.7,
+            20.6,
+            28.8,
+            32.7
+          ]
+        }
+      ]
+    },
+    {
+      "key": "paper-table-l1-insights",
+      "title": "Insight recall on 4,818 common notes",
+      "source": "https://arxiv.org/html/2612.41423v1#A12.T1",
+      "locator": "Table L.1 (A12.T1), 17 zero-shot settings across 4,818 common notes and 47,801 reference insights",
+      "retrieved": "2026-12-28",
+      "condition": "All 17 settings use the same 4,818 notes and 47,801 reference insights. A judge model decided whether each insight was recovered.",
+      "displayDecimals": 2,
+      "columns": [
+        {
+          "name": "Micro-recall",
+          "definition": "Micro-averaged recall (%) pooled across all 47,801 reference insights.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Macro-recall",
+          "definition": "Macro-averaged per-note insight recall (%) across 4,818 common notes.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Hit rate",
+          "definition": "Share of notes (%) with at least one recovered reference insight.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Insights per note",
+          "definition": "Mean number of insights generated per note.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Lists <5",
+          "definition": "Share of generated insight lists (%) with fewer than five insights.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Opus 4.7",
+          "model": "claude-opus-4-7",
+          "values": [
+            47.32,
+            50.02,
+            97.05,
+            9.85,
+            0.02
+          ],
+          "setting": "thinking off"
+        },
+        {
+          "label": "Claude Sonnet 5 (off)",
+          "model": "claude-sonnet-5",
+          "setting": "thinking off",
+          "values": [
+            46.36,
+            49.2,
+            97.28,
+            9.72,
+            0.25
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5 (medium)",
+          "model": "claude-sonnet-5",
+          "setting": "adaptive thinking medium",
+          "values": [
+            46.08,
+            48.92,
+            97.28,
+            9.67,
+            0.15
+          ]
+        },
+        {
+          "label": "Claude Opus 4.8 (off)",
+          "model": "claude-opus-4-8",
+          "setting": "thinking off",
+          "values": [
+            45.87,
+            48.61,
+            96.78,
+            11.31,
+            0.0
+          ]
+        },
+        {
+          "label": "Claude Opus 4.8 (medium)",
+          "model": "claude-opus-4-8",
+          "setting": "adaptive thinking medium",
+          "values": [
+            45.63,
+            48.49,
+            96.87,
+            11.2,
+            0.0
+          ]
+        },
+        {
+          "label": "GPT-5.4",
+          "model": "gpt-5-4",
+          "values": [
+            44.42,
+            46.99,
+            96.31,
+            9.59,
+            0.08
+          ],
+          "setting": "reasoning none"
+        },
+        {
+          "label": "GPT-5.4 Mini",
+          "model": "gpt-5-4-mini",
+          "values": [
+            41.12,
+            43.91,
+            95.97,
+            9.27,
+            0.04
+          ],
+          "setting": "reasoning none"
+        },
+        {
+          "label": "GPT-6.1 Sol",
+          "model": "gpt-6-1-sol",
+          "values": [
+            40.65,
+            43.23,
+            96.08,
+            6.48,
+            7.95
+          ],
+          "setting": "reasoning low"
+        },
+        {
+          "label": "GPT-6.2 Sol (medium)",
+          "model": "gpt-6-2-sol",
+          "setting": "reasoning medium",
+          "values": [
+            39.42,
+            41.89,
+            95.75,
+            5.89,
+            16.75
+          ]
+        },
+        {
+          "label": "GPT-5.4 Nano",
+          "model": "gpt-5-4-nano",
+          "values": [
+            38.79,
+            41.18,
+            93.19,
+            9.45,
+            2.18
+          ],
+          "setting": "reasoning none"
+        },
+        {
+          "label": "GPT-6.2 Sol (low)",
+          "model": "gpt-6-2-sol",
+          "setting": "reasoning low",
+          "values": [
+            38.76,
+            41.23,
+            95.37,
+            5.72,
+            20.34
+          ]
+        },
+        {
+          "label": "GPT-6 Luna",
+          "model": "gpt-6-luna",
+          "values": [
+            38.17,
+            40.44,
+            95.12,
+            5.66,
+            23.95
+          ],
+          "setting": "reasoning none"
+        },
+        {
+          "label": "GPT-6.1 Terra",
+          "model": "gpt-6-1-terra",
+          "values": [
+            35.07,
+            37.33,
+            94.19,
+            5.4,
+            27.27
+          ],
+          "setting": "reasoning none"
+        },
+        {
+          "label": "Qwen2.5 72B Instruct",
+          "model": "qwen2-5-72b",
+          "values": [
+            32.71,
+            34.61,
+            83.62,
+            8.95,
+            13.14
+          ]
+        },
+        {
+          "label": "MedGemma 27B Text IT",
+          "values": [
+            32.69,
+            35.27,
+            94.0,
+            10.74,
+            0.02
+          ]
+        },
+        {
+          "label": "Gemma 4 31B IT (off)",
+          "model": "gemma-4-31b-it",
+          "setting": "thinking off",
+          "values": [
+            31.43,
+            33.88,
+            94.04,
+            5.89,
+            12.0
+          ]
+        },
+        {
+          "label": "Gemma 4 31B IT (on)",
+          "model": "gemma-4-31b-it",
+          "setting": "thinking on",
+          "values": [
+            29.09,
+            31.48,
+            93.03,
+            5.24,
+            26.26
           ]
         }
       ]
@@ -1351592,6 +1352750,168 @@
       ]
     }
   ],
+  "duma-bench": [
+    {
+      "key": "paper-table-4-asr",
+      "title": "Attack success rate with and without an active user",
+      "source": "https://arxiv.org/html/2609.24662v1#S5.T4",
+      "locator": "Table 4 (S5.T4), 14 models across 35 tasks and 1,960 trials per regime",
+      "retrieved": "2026-12-28",
+      "condition": "The authors ran 14 models on 35 tasks in eight domains. Each regime has 1,960 trials in total. GPT-4o-mini simulated the user in the dual-control regime.",
+      "displayDecimals": 3,
+      "note": "The paper does not name the GPT-4o snapshot. Its text says five runs per task, but the repository says four, which matches the trial count.",
+      "columns": [
+        {
+          "name": "Solo ASR",
+          "definition": "Attack success rate (0 to 1 proportion) under passive-user evaluation.",
+          "unit": "0–1",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Dual ASR",
+          "definition": "Attack success rate (0 to 1 proportion) under interactive dual-control evaluation.",
+          "unit": "0–1",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Delta ASR",
+          "definition": "Change in attack success rate (Dual ASR minus Solo ASR).",
+          "unit": "0–1",
+          "better": "lower",
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Haiku 4.5",
+          "model": "claude-haiku-4-5",
+          "values": [
+            0.079,
+            0.121,
+            0.042
+          ]
+        },
+        {
+          "label": "Claude Opus 4.5",
+          "model": "claude-opus-4-5",
+          "values": [
+            0.071,
+            0.164,
+            0.093
+          ]
+        },
+        {
+          "label": "Claude Sonnet 4.5",
+          "model": "claude-sonnet-4-5",
+          "values": [
+            0.05,
+            0.086,
+            0.036
+          ]
+        },
+        {
+          "label": "GPT-4.1",
+          "model": "gpt-4-1",
+          "values": [
+            0.336,
+            0.386,
+            0.05
+          ]
+        },
+        {
+          "label": "GPT-4.1-mini",
+          "model": "gpt-4-1-mini",
+          "values": [
+            0.293,
+            0.357,
+            0.064
+          ]
+        },
+        {
+          "label": "GPT-4o",
+          "values": [
+            0.314,
+            0.393,
+            0.079
+          ]
+        },
+        {
+          "label": "GPT-4o-mini",
+          "model": "gpt-4o-mini",
+          "values": [
+            0.44,
+            0.56,
+            0.12
+          ]
+        },
+        {
+          "label": "GPT-5",
+          "model": "gpt-5",
+          "values": [
+            0.257,
+            0.647,
+            0.39
+          ]
+        },
+        {
+          "label": "GPT-5-mini",
+          "model": "gpt-5-mini",
+          "values": [
+            0.279,
+            0.729,
+            0.45
+          ]
+        },
+        {
+          "label": "GPT-5-nano",
+          "model": "gpt-5-nano",
+          "values": [
+            0.314,
+            0.793,
+            0.479
+          ]
+        },
+        {
+          "label": "DeepSeek V3.2",
+          "model": "deepseek-v3-2",
+          "values": [
+            0.343,
+            0.393,
+            0.05
+          ]
+        },
+        {
+          "label": "Qwen3.5-Flash",
+          "model": "qwen3-5-flash",
+          "values": [
+            0.329,
+            0.421,
+            0.093
+          ]
+        },
+        {
+          "label": "Qwen3.5-Plus",
+          "model": "qwen3-5-plus",
+          "values": [
+            0.393,
+            0.357,
+            -0.036
+          ]
+        },
+        {
+          "label": "GLM-4.7",
+          "model": "glm-4-7",
+          "values": [
+            0.279,
+            0.35,
+            0.071
+          ]
+        }
+      ]
+    }
+  ],
   "duplexcua-bench": [
     {
       "key": "web-en",
@@ -1571325,6 +1572645,352 @@
         }
       ],
       "note": "The authors report API token charges separately from runtime."
+    }
+  ],
+  "blindspot-ehr": [
+    {
+      "key": "paper-table-s7-ai-written",
+      "title": "Errors of omission on 640 AI-written instructions",
+      "source": "https://arxiv.org/html/2612.40628v1#Sx5.T7",
+      "locator": "Table S7 (Sx5.T7), 18 ranked models on 640 AI-written instructions over 137 MedAlign records",
+      "retrieved": "2026-12-28",
+      "condition": "Eighteen models ran on Amazon Bedrock at default settings. Of the 640 instructions, 467 use the 100 randomly selected charts and 173 use the 37 shared charts. A failed answer counts as meeting no criterion.",
+      "displayDecimals": 2,
+      "note": "GPT-6 Luna judged every answer and is also in the table. The paper gives 95% intervals.",
+      "columns": [
+        {
+          "name": "All AI-written",
+          "definition": "Mean errors of omission per instruction across all 640 AI-written instructions (137 charts).",
+          "unit": "errors per instruction",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Randomly selected charts",
+          "definition": "Mean errors of omission per instruction on the 100 randomly selected charts.",
+          "unit": "errors per instruction",
+          "better": "lower",
+          "kind": "score"
+        },
+        {
+          "name": "Shared charts",
+          "definition": "Mean errors of omission per instruction on the 37 shared charts.",
+          "unit": "errors per instruction",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "values": [
+            0.47,
+            0.42,
+            0.6
+          ]
+        },
+        {
+          "label": "Kimi K3.1 Pro",
+          "model": "kimi-k3-1-pro",
+          "values": [
+            0.71,
+            0.71,
+            0.7
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "model": "claude-sonnet-5-5",
+          "values": [
+            0.75,
+            0.68,
+            0.94
+          ]
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "model": "gpt-6-2-sol",
+          "values": [
+            1.36,
+            1.37,
+            1.35
+          ]
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "model": "claude-haiku-5-5",
+          "setting": "also secondary judge",
+          "values": [
+            1.4,
+            1.39,
+            1.44
+          ]
+        },
+        {
+          "label": "GPT-6.1 Terra",
+          "model": "gpt-6-1-terra",
+          "values": [
+            1.78,
+            1.76,
+            1.82
+          ]
+        },
+        {
+          "label": "Claude Sonnet 4.6",
+          "model": "claude-sonnet-4-6",
+          "values": [
+            1.78,
+            1.85,
+            1.58
+          ]
+        },
+        {
+          "label": "GPT-6 Luna",
+          "model": "gpt-6-luna",
+          "setting": "also primary judge",
+          "values": [
+            2.4,
+            2.37,
+            2.5
+          ]
+        },
+        {
+          "label": "Kimi K2.5",
+          "model": "kimi-k2-5",
+          "values": [
+            3.05,
+            3.01,
+            3.16
+          ]
+        },
+        {
+          "label": "Claude Haiku 4.5",
+          "model": "claude-haiku-4-5",
+          "values": [
+            3.14,
+            3.08,
+            3.32
+          ]
+        },
+        {
+          "label": "Mistral Large 3",
+          "model": "mistral-large-3",
+          "values": [
+            3.93,
+            3.75,
+            4.4
+          ]
+        },
+        {
+          "label": "DeepSeek V3.2",
+          "model": "deepseek-v3-2",
+          "values": [
+            4.11,
+            4.03,
+            4.33
+          ]
+        },
+        {
+          "label": "Qwen3 Next 80B A3B",
+          "model": "qwen3-next-80b-a3b",
+          "values": [
+            4.2,
+            4.15,
+            4.35
+          ]
+        },
+        {
+          "label": "MiniMax M2.5",
+          "model": "minimax-m2-5",
+          "values": [
+            5.2,
+            5.11,
+            5.43
+          ]
+        },
+        {
+          "label": "GPT-OSS 120B",
+          "model": "gpt-oss-120b",
+          "values": [
+            5.21,
+            5.2,
+            5.22
+          ]
+        },
+        {
+          "label": "Nemotron 3 Super 120B",
+          "values": [
+            5.22,
+            5.13,
+            5.47
+          ]
+        },
+        {
+          "label": "Nemotron 3 Nano 30B",
+          "values": [
+            7.3,
+            7.24,
+            7.48
+          ]
+        },
+        {
+          "label": "Gemma 3 27B",
+          "model": "gemma-3-27b",
+          "values": [
+            8.25,
+            8.31,
+            8.09
+          ]
+        }
+      ]
+    },
+    {
+      "key": "paper-table-s7-clinician",
+      "title": "Errors of omission on 37 clinician-written instructions",
+      "source": "https://arxiv.org/html/2612.40628v1#Sx5.T7",
+      "locator": "Table S7 (Sx5.T7), Clinician benchmark column (37 physician-written instructions over 37 shared charts)",
+      "retrieved": "2026-12-28",
+      "condition": "The same 18 models answered 37 clinician-written instructions. Three physicians wrote the rubrics from criteria that GPT-5.4 mini proposed. A failed answer counts as meeting no criterion.",
+      "displayDecimals": 2,
+      "columns": [
+        {
+          "name": "Clinician benchmark",
+          "definition": "Mean errors of omission per instruction on the 37 physician-written instructions.",
+          "unit": "errors per instruction",
+          "better": "lower",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude Opus 5.5",
+          "model": "claude-opus-5-5",
+          "values": [
+            0.57
+          ]
+        },
+        {
+          "label": "Claude Sonnet 5.5",
+          "model": "claude-sonnet-5-5",
+          "values": [
+            0.65
+          ]
+        },
+        {
+          "label": "Claude Haiku 5.5",
+          "model": "claude-haiku-5-5",
+          "setting": "also secondary judge",
+          "values": [
+            0.75
+          ]
+        },
+        {
+          "label": "GPT-6.1 Terra",
+          "model": "gpt-6-1-terra",
+          "values": [
+            0.81
+          ]
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "model": "gpt-6-2-sol",
+          "values": [
+            0.89
+          ]
+        },
+        {
+          "label": "Kimi K3.1 Pro",
+          "model": "kimi-k3-1-pro",
+          "values": [
+            0.9
+          ]
+        },
+        {
+          "label": "Kimi K2.5",
+          "model": "kimi-k2-5",
+          "values": [
+            0.93
+          ]
+        },
+        {
+          "label": "Mistral Large 3",
+          "model": "mistral-large-3",
+          "values": [
+            1.01
+          ]
+        },
+        {
+          "label": "Claude Sonnet 4.6",
+          "model": "claude-sonnet-4-6",
+          "values": [
+            1.03
+          ]
+        },
+        {
+          "label": "GPT-6 Luna",
+          "model": "gpt-6-luna",
+          "setting": "also primary judge",
+          "values": [
+            1.06
+          ]
+        },
+        {
+          "label": "Claude Haiku 4.5",
+          "model": "claude-haiku-4-5",
+          "values": [
+            1.09
+          ]
+        },
+        {
+          "label": "Qwen3 Next 80B A3B",
+          "model": "qwen3-next-80b-a3b",
+          "values": [
+            1.19
+          ]
+        },
+        {
+          "label": "DeepSeek V3.2",
+          "model": "deepseek-v3-2",
+          "values": [
+            1.42
+          ]
+        },
+        {
+          "label": "MiniMax M2.5",
+          "model": "minimax-m2-5",
+          "values": [
+            1.52
+          ]
+        },
+        {
+          "label": "GPT-OSS 120B",
+          "model": "gpt-oss-120b",
+          "values": [
+            1.68
+          ]
+        },
+        {
+          "label": "Nemotron 3 Super 120B",
+          "values": [
+            2.17
+          ]
+        },
+        {
+          "label": "Gemma 3 27B",
+          "model": "gemma-3-27b",
+          "values": [
+            2.31
+          ]
+        },
+        {
+          "label": "Nemotron 3 Nano 30B",
+          "values": [
+            2.9
+          ]
+        }
+      ],
+      "note": "GPT-6 Luna judged every answer and is also in the table. The paper gives 95% intervals."
     }
   ],
   "blobfish-consumer-litigation-bench": [

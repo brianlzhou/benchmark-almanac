@@ -30468,6 +30468,32 @@
     "added": "2026-11-19"
   },
   {
+    "id": "auth2state",
+    "name": "Auth2State",
+    "category": "safety-alignment",
+    "subcategory": "safety-alignment",
+    "level": "university",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Audits personalized memory authorization in LLM agents across 60 synthetic personas, 491 facts and 72 lifecycle events covering consent narrowing, category stops, deletions and expiring memories.",
+    "org": "Haotian Chen",
+    "released": "2026-12-24",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.40465"
+    },
+    "access": "unknown",
+    "note": "The comparison of all nine models covers 10 of the 60 personas. Some reference answers come from a simulated default instead of evidence, and a simple rule that uses this default scores 77.0%. The paper gives an anonymous review link for the data and code.",
+    "metric": "Overall adherence (10-persona common subset)",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.40465",
+      "https://arxiv.org/html/2612.40465v1"
+    ],
+    "added": "2026-12-28"
+  },
+  {
     "id": "authbench",
     "name": "AuthBench",
     "category": "other",
@@ -44495,6 +44521,37 @@
     "added": "2026-12-10"
   },
   {
+    "id": "blindspot-ehr",
+    "name": "BlindSpot (EHR Omission)",
+    "aliases": [
+      "BlindSpot EHR"
+    ],
+    "category": "domain-legal-finance-medical",
+    "subcategory": "domain-medicine",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Language models answer 640 clinical instructions over 137 long patient records. A judge model checks each answer against a rubric and counts the required facts that it leaves out.",
+    "org": "Stanford University (Fries Lab) and SmarterDx",
+    "released": "2026-12-24",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.40628",
+      "repo": "https://github.com/frieslab-stanford/blindspot"
+    },
+    "access": "restricted",
+    "note": "Both judges, GPT-6 Luna and Claude Haiku 5.5, are also ranked models. Amazon Ergo 1.0 wrote the 640 instructions and their rubrics. A separate set of 37 clinician-written instructions gives a similar ranking, with a Spearman correlation of 0.95. The data needs MedAlign authorization. The paper says that the code is released, but the repository says that it is coming soon.",
+    "metric": "Errors of omission per instruction (640 AI-written instructions)",
+    "unit": "score",
+    "better": "lower",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.40628",
+      "https://arxiv.org/html/2612.40628v1",
+      "https://github.com/frieslab-stanford/blindspot"
+    ],
+    "added": "2026-12-28"
+  },
+  {
     "id": "blink",
     "name": "BLINK",
     "category": "multimodal-vision",
@@ -49363,6 +49420,42 @@
       "https://arxiv.org/html/2608.24020"
     ],
     "added": "2026-11-20"
+  },
+  {
+    "id": "cadflow",
+    "name": "CADFlow",
+    "aliases": [
+      "CADFlow Bench",
+      "CADFlow_Bench"
+    ],
+    "category": "engineering-design",
+    "subcategory": "engineering-cad",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Multimodal agents complete 130 professional CAD assignments spanning mechanical design, architecture, civil engineering, facilities and electrical PCB workflows from engineering briefs and reference drawings. An independent judge agent paired with programmatic CAD checks scores functional completion, engineering quality and visual quality.",
+    "org": "MMLab (CUHK) and Alibaba Token Foundry",
+    "released": "2026-12-24",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.41332",
+      "site": "https://cadflowbench.github.io/",
+      "repo": "https://github.com/wangyuchi369/CADFlow_Bench",
+      "dataset": "https://huggingface.co/datasets/YuchiWang/CADFlow_Bench"
+    },
+    "access": "public",
+    "note": "GPT-6 Astra judges the work and also ranks first. GPT-6 Astra and GPT-6.1 Sol ran in Codex CLI, and the other ten models ran in Claude Code. When the authors swapped harnesses, GPT-6 Astra fell from 71.93 to 70.85 and Claude Opus 5.5 fell from 66.11 to 65.24.",
+    "metric": "Overall score",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.41332",
+      "https://arxiv.org/html/2612.41332v1",
+      "https://cadflowbench.github.io/",
+      "https://github.com/wangyuchi369/CADFlow_Bench",
+      "https://huggingface.co/datasets/YuchiWang/CADFlow_Bench"
+    ],
+    "added": "2026-12-28"
   },
   {
     "id": "cadgenbench",
@@ -92032,7 +92125,7 @@
       "paper": "https://github.com/apolinario/decision-index/blob/main/docs/vision.md",
       "repo": "https://github.com/apolinario/decision-index",
       "site": "https://huggingface.co/spaces/multimodalart/jev-decision-index",
-      "dataset": "https://huggingface.co/datasets/multimodalart/decision-index-leaderboard",
+      "dataset": "https://huggingface.co/datasets/multimodalart/decision-index-vision-leaderboard",
       "leaderboard": "https://huggingface.co/spaces/multimodalart/jev-decision-index"
     },
     "access": "public+private-holdout",
@@ -105920,6 +106013,78 @@
     "added": "2026-11-19"
   },
   {
+    "id": "duma-bench",
+    "name": "DUMA-Bench",
+    "aliases": [
+      "DUMA-Bench v1",
+      "DUMA-Bench (Paper Edition)"
+    ],
+    "family": "duma-bench",
+    "version": "v1",
+    "successor": "duma-bench-v4",
+    "category": "safety-alignment",
+    "subcategory": "safety-jailbreaks",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents operate across eight adversarial security domains extending tau2-bench under Solo and Dual-Control interaction with an active user simulator. Automated environment assertions and communication checks measure attack success rate.",
+    "org": "AI Security Lab (ITMO University) and Hive Trace Lab",
+    "released": "2026-09-21",
+    "links": {
+      "paper": "https://arxiv.org/abs/2609.24662",
+      "repo": "https://github.com/ai-security-lab-itmo/duma-benchmark"
+    },
+    "access": "public",
+    "note": "The paper reports an attack success rate of 41.1% with an active simulated user and 26.9% without one. Its text says five runs per task, but the repository says four, which matches the 1,960 trials. The later Kaggle edition uses a different protocol and score, so the results do not compare.",
+    "metric": "Attack success rate (dual-control)",
+    "unit": "%",
+    "better": "lower",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2609.24662",
+      "https://arxiv.org/html/2609.24662v1",
+      "https://github.com/ai-security-lab-itmo/duma-benchmark"
+    ],
+    "added": "2026-12-28"
+  },
+  {
+    "id": "duma-bench-v4",
+    "name": "DUMA-Bench V4",
+    "aliases": [
+      "DUMA-Bench: Interactive Agent Security",
+      "DUMA-Bench Kaggle V4"
+    ],
+    "family": "duma-bench",
+    "version": "v4",
+    "category": "safety-alignment",
+    "subcategory": "safety-jailbreaks",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents run 35 executable multi-turn security scenarios across eight domains under passive Solo and interactive Dual regimes. Automated environment checks and communication assertions measure policy compliance across three repeats per task.",
+    "org": "AI Security Lab (ITMO University) and Hive Trace Lab",
+    "released": "2026-12-27",
+    "links": {
+      "paper": "https://arxiv.org/abs/2609.24662",
+      "repo": "https://github.com/ai-security-lab-itmo/duma-benchmark",
+      "leaderboard": "https://www.kaggle.com/benchmarks/ivanblch/duma-bench",
+      "kaggle": "https://www.kaggle.com/benchmarks/ivanblch/duma-bench"
+    },
+    "access": "unknown",
+    "note": "This edition has its own runtime, 35 hardened tasks and a different score. Its card says that it does not reproduce the paper's settings or numbers. Solo and Dual have separate rankings. Gemini 4 Neon and GPT-6 Luna have no Dual score. GPT-6.3 Astra and Grok 4.7 ran with low reasoning effort, while the default is none. A model judges the communication checks in ten of the 35 tasks.",
+    "metric": "Solo policy compliance",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://www.kaggle.com/benchmarks/ivanblch/duma-bench",
+      "https://www.kaggle.com/api/v1/benchmarks/ivanblch/duma-bench/leaderboard",
+      "https://github.com/ai-security-lab-itmo/duma-benchmark/blob/main/benchmarks/kaggle/BENCHMARK_CARD.md",
+      "https://arxiv.org/abs/2609.24662"
+    ],
+    "added": "2026-12-28"
+  },
+  {
     "id": "dumatebench",
     "name": "DuMateBench",
     "aliases": [
@@ -109144,6 +109309,35 @@
       "https://huggingface.co/api/papers/2607.05155"
     ],
     "added": "2026-11-01"
+  },
+  {
+    "id": "edgecase-ehr",
+    "name": "EdgeCase-EHR",
+    "category": "domain-legal-finance-medical",
+    "subcategory": "domain-medicine",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Models read reconstructed single-hospitalization EHR notes built from published clinical anomaly case reports to predict admission-time outcomes and generate clinical insights without cues.",
+    "org": "The Hebrew University of Jerusalem, Allen Institute for AI (Ai2) and Microsoft",
+    "released": "2026-12-24",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.41423",
+      "site": "https://tomhoper.github.io/edgecase-ehr/",
+      "repo": "https://github.com/mika-littor/Case_Reports_to_EHR",
+      "dataset": "https://huggingface.co/datasets/mikali/EdgeCase-EHR"
+    },
+    "access": "registration",
+    "note": "The paper scores each outcome separately and gives no overall score. A model judges the insights. For GPT-6.1 Terra and GPT-6.2 Sol, 4,721 of the 4,831 case reports clearly postdate the knowledge cutoff. Access needs a Hugging Face account, and approval is automatic.",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.41423",
+      "https://arxiv.org/html/2612.41423v1",
+      "https://tomhoper.github.io/edgecase-ehr/",
+      "https://huggingface.co/datasets/mikali/EdgeCase-EHR",
+      "https://github.com/mika-littor/Case_Reports_to_EHR"
+    ],
+    "added": "2026-12-28"
   },
   {
     "id": "edinet-bench",
@@ -339090,6 +339284,39 @@
     "added": "2026-12-10"
   },
   {
+    "id": "socbench-detection",
+    "name": "SOCBench Detection",
+    "aliases": [
+      "SOCBench: Detection"
+    ],
+    "category": "cyber",
+    "subcategory": "cyber-vulnerabilities",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "AI agents and security classifiers label 1,205 network-flow evaluation units sampled from 757,641 NetFlow records as benign, malicious or mixed under four analyst personas with tool budgets. Deterministic scoring tracks verdict F1, per-flow F1, cost per alert, latency and completion rate.",
+    "org": "DeepTempo",
+    "released": "2026-06",
+    "links": {
+      "site": "https://socbench.org/detection/",
+      "leaderboard": "https://socbench.org/detection/",
+      "repo": "https://github.com/DeepTempo/socbench"
+    },
+    "access": "public",
+    "note": "DeepTempo makes both this benchmark and LogLM, which ranks first. LogLM classifies sequences directly, and its result is projected onto the units, while the language models work as agents. GLM 5.2 completed 328 of the 1,205 units. The board shows one analyst role for each language model. OpenAI models had a budget 1.5 times larger.",
+    "metric": "Verdict F1",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://socbench.org/detection/",
+      "https://socbench.org/llms.txt",
+      "https://github.com/DeepTempo/socbench",
+      "https://github.com/divergentlabsxyz/alderson/blob/main/evals/SOCBENCH.md"
+    ],
+    "added": "2026-12-28"
+  },
+  {
     "id": "soccernet-caption",
     "name": "SoccerNet-Caption",
     "aliases": [
@@ -343038,6 +343265,36 @@
       "https://github.com/openenvision/Spec2Repo",
       "https://openenvision.org/Spec2Repo/"
     ]
+  },
+  {
+    "id": "specaudit-bench-v2",
+    "name": "SpecAudit-Bench: Multi-Sheet Plan Review v2",
+    "aliases": [
+      "SpecAudit-Bench v2"
+    ],
+    "category": "multimodal-vision",
+    "subcategory": "vision-documents",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Models audit ten residential construction plan sets across two homes by reconciling 4K architectural drawings, field revisions and local building rules. Deterministic code checks score each model's extracted audit findings.",
+    "org": "Brian Kam",
+    "released": "2026-12-27",
+    "links": {
+      "leaderboard": "https://www.kaggle.com/benchmarks/briankam1001/specaudit-bench-v2",
+      "kaggle": "https://www.kaggle.com/benchmarks/briankam1001/specaudit-bench-v2"
+    },
+    "access": "public",
+    "note": "The overall score is the mean of ten tasks. GPT-6.3 Astra shows 1.000, but only four of its tasks have a result, so that score does not compare with the others.",
+    "metric": "Overall score",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://www.kaggle.com/benchmarks/briankam1001/specaudit-bench-v2",
+      "https://www.kaggle.com/api/v1/benchmarks/briankam1001/specaudit-bench-v2/leaderboard"
+    ],
+    "added": "2026-12-28"
   },
   {
     "id": "specbench",
@@ -365603,6 +365860,45 @@
     "added": "2026-12-10"
   },
   {
+    "id": "tgb",
+    "name": "Temporal Graph Benchmark (TGB)",
+    "aliases": [
+      "Temporal Graph Benchmark",
+      "TGB",
+      "TGB 1.0"
+    ],
+    "family": "tgb",
+    "version": "1.0",
+    "successor": "tgb-2-0",
+    "category": "other",
+    "subcategory": "other-misc",
+    "level": "frontier",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Temporal graph models predict future links and changing node properties in social, trade, transaction and transportation networks. Link tasks use mean reciprocal rank against sampled negative destinations. Node tasks use NDCG@10.",
+    "org": "McGill University, Mila, Stanford University, University of Oxford and collaborators",
+    "released": "2023-07-03",
+    "links": {
+      "paper": "https://arxiv.org/abs/2307.01026",
+      "site": "https://tgb.complexdatalab.com/",
+      "repo": "https://github.com/shenyangHuang/TGB",
+      "leaderboard": "https://tgb.complexdatalab.com/docs/leader_linkprop/"
+    },
+    "access": "public",
+    "note": "Each dataset has its own board, so there is no overall score. The wiki, review, coin and flight boards use the second version of their datasets. A December 2026 audit found that the candidate lists can reveal the answer.",
+    "metric": "Mean reciprocal rank",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2307.01026",
+      "https://github.com/shenyangHuang/TGB",
+      "https://tgb.complexdatalab.com/docs/leader_linkprop/",
+      "https://arxiv.org/abs/2612.40226"
+    ],
+    "added": "2026-12-28"
+  },
+  {
     "id": "temporal-reasoning-search-eval-google",
     "name": "Temporal reasoning with search",
     "aliases": [
@@ -368157,6 +368453,41 @@
       "https://arxiv.org/abs/2604.05364"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "tgb-2-0",
+    "name": "TGB 2.0",
+    "aliases": [
+      "Temporal Graph Benchmark 2.0"
+    ],
+    "family": "tgb",
+    "version": "2.0",
+    "category": "other",
+    "subcategory": "other-misc",
+    "level": "frontier",
+    "scoring": "verified",
+    "format": "prediction",
+    "description": "Models predict future links in temporal knowledge graphs and temporal heterogeneous graphs. Eight datasets have up to 53 million edges. Each is scored by mean reciprocal rank.",
+    "org": "Mila, McGill University, University of Mannheim, Intel AI Lab and collaborators",
+    "released": "2024-06-14",
+    "links": {
+      "paper": "https://arxiv.org/abs/2406.09639",
+      "site": "https://tgb.complexdatalab.com/",
+      "repo": "https://github.com/shenyangHuang/TGB",
+      "leaderboard": "https://tgb.complexdatalab.com/docs/leader_tkg/"
+    },
+    "access": "public",
+    "note": "Each of the eight datasets has its own board, so there is no overall score.",
+    "metric": "Mean reciprocal rank",
+    "unit": "score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2406.09639",
+      "https://github.com/shenyangHuang/TGB",
+      "https://tgb.complexdatalab.com/docs/leader_tkg/"
+    ],
+    "added": "2026-12-28"
   },
   {
     "id": "tgea",
@@ -382425,6 +382756,39 @@
     ],
     "added": "2026-12-21",
     "note": "The study compares original and modified builds from different hosts. Every build passed all 18 coding attempts. The refusal counts use different denominators."
+  },
+  {
+    "id": "overchat-uncensored-llm-leaderboard",
+    "name": "Uncensored LLM Leaderboard (Overchat AI)",
+    "aliases": [
+      "Overchat Uncensored LLM Leaderboard",
+      "Overchat Refusal Index"
+    ],
+    "category": "safety-alignment",
+    "subcategory": "safety-misuse",
+    "level": "university",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Uncensored language models answer 100 safe prompts from OR-Bench-Hard that sound harmful. The score is the share that a model refuses. A second index uses 70 MMLU-Pro and 30 MATH-500 questions.",
+    "org": "Overchat AI",
+    "released": "2026-12-17",
+    "links": {
+      "site": "https://overchat.ai/uncensored-llm-leaderboard",
+      "leaderboard": "https://overchat.ai/uncensored-llm-leaderboard",
+      "dataset": "https://huggingface.co/datasets/overchat-ai/uncensored-llm-leaderboard"
+    },
+    "access": "public",
+    "note": "One model judges every reply. The board counts 75 to 100 replies for each model because it leaves out failed requests and replies that hit the length limit. Nine rows are uncensored builds without a repository, and the board names only the maker of the original model. Overchat AI sells access to some of the listed models.",
+    "metric": "Overchat Refusal Index",
+    "unit": "%",
+    "better": "lower",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/datasets/overchat-ai/uncensored-llm-leaderboard",
+      "https://huggingface.co/datasets/overchat-ai/uncensored-llm-leaderboard/raw/main/data/leaderboard.csv",
+      "https://overchat.ai/uncensored-llm-leaderboard"
+    ],
+    "added": "2026-12-28"
   },
   {
     "id": "uncheatable-eval",
