@@ -197635,9 +197635,20 @@
     "better": "lower",
     "confidence": "likely",
     "evidence": [
-      "https://www.openslr.org/12"
+      "https://www.openslr.org/12",
+      "https://arxiv.org/abs/2612.44721"
     ],
-    "added": "2026-11-01"
+    "added": "2026-11-01",
+    "measures": [
+      {
+        "id": "test-clean",
+        "name": "Test-clean word error rate",
+        "kind": "part",
+        "note": "Table 5 of the LLaDA3.0-Live report lists clean and other separately. This measure covers the clean split alone.",
+        "unit": "%",
+        "better": "lower"
+      }
+    ]
   },
   {
     "id": "librispeech-long",
@@ -419612,7 +419623,8 @@
       "https://phonic.ai/blog/phonic-1-1",
       "https://deepmind.google/models/evals-methodology/gemini-4-live",
       "https://storage.googleapis.com/deepmind-media/gemini/gemini_live_duplex_1_model_evaluation.pdf",
-      "https://research.meta.ai/blog/muse-realtime-voice"
+      "https://research.meta.ai/blog/muse-realtime-voice",
+      "https://arxiv.org/abs/2612.44721"
     ],
     "added": "2026-11-01",
     "envId": "tau-bench-env",
@@ -419663,6 +419675,14 @@
         "name": "3.0 pass@1",
         "kind": "metric",
         "note": "Google reports overall pass@1 for Sierra Tau Voice 3.0.",
+        "unit": "%",
+        "better": "higher"
+      },
+      {
+        "id": "half-duplex",
+        "name": "Half-duplex pass@1",
+        "kind": "metric",
+        "note": "Table 9 of the LLaDA3.0-Live report evaluates half-duplex calls across retail, airline and telecom. The benchmark normally uses full-duplex calls.",
         "unit": "%",
         "better": "higher"
       }

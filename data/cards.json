@@ -70639,13 +70639,19 @@
     "title": "MOBIUS-1 (Hugging Face model card)",
     "url": "https://huggingface.co/vllm-sr/mobius-1",
     "tier": "open-weights",
-    "notes": "The model launched on December 22. The maker added this result on December 24. Decision Bench used its own harness through the maker’s public API on all 1,071 bench-v4 questions. The separate Decision Index runs covered only parts of those suites.",
+    "notes": "The model launched on December 22. The maker added the Decision Bench result on December 24. That test used its own harness through the maker’s public API on all 1,071 bench-v4 questions. The Decision Index score is the maker’s complete run of the public suite. Its 74.02 on a held-back part is left out. The vision score is left out because it covers only the public part.",
     "results": [
       {
         "benchmark": "decision-bench-atlan",
         "score": 95.14,
         "unit": "%",
         "as_written": "Decision Bench (bench-v4), 1,019 / 1,071"
+      },
+      {
+        "benchmark": "decision-index-v0-3",
+        "score": 73.47,
+        "unit": "index",
+        "as_written": "Jev Decision Index, public suite (edition 0.3), complete run submitted to the board"
       }
     ]
   },
@@ -70694,6 +70700,555 @@
         "score": 2.67,
         "unit": "%",
         "as_written": "TED-LIUM, error rate"
+      }
+    ]
+  },
+  {
+    "id": "tencent-wevisdoc-2b-2026-09-16",
+    "lab": "tencent",
+    "model": "wevisdoc-2b",
+    "date": "2026-09-16",
+    "title": "WeVisDoc (Hugging Face model card)",
+    "url": "https://huggingface.co/tencent/WeVisDoc-2B",
+    "tier": "open-weights",
+    "notes": "These are Tencent’s own results, each the mean of three inference runs. The PureDocBench score is the mean of its clean, digital and real tracks.",
+    "results": [
+      {
+        "benchmark": "omnidocbench-1-6",
+        "score": 95.06,
+        "unit": "score",
+        "as_written": "OmniDocBench v1.6 Overall, WeVisDoc-2B"
+      },
+      {
+        "benchmark": "puredocbench",
+        "score": 73.86,
+        "unit": "score",
+        "as_written": "PureDocBench Avg₃, WeVisDoc-2B"
+      }
+    ]
+  },
+  {
+    "id": "tencent-wevisdoc-4b-2026-09-16",
+    "lab": "tencent",
+    "model": "wevisdoc-4b",
+    "date": "2026-09-16",
+    "title": "WeVisDoc (Hugging Face model card)",
+    "url": "https://huggingface.co/tencent/WeVisDoc-4B",
+    "tier": "open-weights",
+    "notes": "These are Tencent’s own results, each the mean of three inference runs. The PureDocBench score is the mean of its clean, digital and real tracks.",
+    "results": [
+      {
+        "benchmark": "omnidocbench-1-6",
+        "score": 95.38,
+        "unit": "score",
+        "as_written": "OmniDocBench v1.6 Overall, WeVisDoc-4B"
+      },
+      {
+        "benchmark": "puredocbench",
+        "score": 75.54,
+        "unit": "score",
+        "as_written": "PureDocBench Avg₃, WeVisDoc-4B"
+      }
+    ]
+  },
+  {
+    "id": "ant-group-ling-3-0-flash-vl-2026-09-10",
+    "lab": "ant-group",
+    "model": "ling-3-0-flash-vl",
+    "date": "2026-09-10",
+    "title": "Ling-3.0-flash-VL (Hugging Face model card)",
+    "url": "https://huggingface.co/inclusionAI/Ling-3.0-flash-VL",
+    "tier": "open-weights",
+    "notes": "Ant Group reports these scores in its benchmark chart. Thinking is on by default. The chart does not identify which runs used Python.",
+    "results": [
+      {
+        "benchmark": "countbench",
+        "score": 97.33,
+        "unit": "%",
+        "as_written": "CountBench"
+      },
+      {
+        "benchmark": "worldvqa",
+        "score": 45.67,
+        "unit": "%",
+        "as_written": "WorldVQA"
+      },
+      {
+        "benchmark": "mmmu-pro",
+        "score": 79.0,
+        "unit": "%",
+        "as_written": "MMMU-Pro"
+      },
+      {
+        "benchmark": "math-vision-mathvision",
+        "score": 84.87,
+        "unit": "%",
+        "as_written": "MathVision"
+      },
+      {
+        "benchmark": "omnidocbench-1-5",
+        "score": 91.35,
+        "unit": "score",
+        "as_written": "OmniDocBench1.5"
+      },
+      {
+        "benchmark": "charxiv",
+        "score": 81.3,
+        "unit": "%",
+        "as_written": "CharXiv_RQ"
+      },
+      {
+        "benchmark": "mmsearch",
+        "score": 79.0,
+        "unit": "%",
+        "as_written": "MMSearch"
+      },
+      {
+        "benchmark": "claw-eval-mm",
+        "score": 59.9,
+        "unit": "%",
+        "as_written": "ClawEval-MM"
+      },
+      {
+        "benchmark": "webvoyager",
+        "score": 90.83,
+        "unit": "%",
+        "as_written": "WebVoyager"
+      },
+      {
+        "benchmark": "vision2web",
+        "score": 57.69,
+        "unit": "%",
+        "as_written": "Vision2Web"
+      }
+    ]
+  },
+  {
+    "id": "tencent-wevisone-vl-2b-2026-10-27",
+    "lab": "tencent",
+    "model": "wevisone-vl-2b",
+    "date": "2026-10-27",
+    "title": "WeVisOne-VL: Unified Visual Perception from Objects to Pixels (Tencent)",
+    "url": "https://arxiv.org/abs/2610.31329",
+    "tier": "open-weights",
+    "notes": "Tencent reports these results for the 2B model in Tables 3, 4 and 7. The segmentation scores use different overlap metrics for ReasonSeg and Ref-ZOM.",
+    "results": [
+      {
+        "benchmark": "weref-bench-tencent",
+        "score": 73.2,
+        "unit": "%",
+        "as_written": "WeRef-Bench F1 mean"
+      },
+      {
+        "benchmark": "countqa",
+        "score": 47.9,
+        "unit": "%",
+        "as_written": "CountQA Exact-match accuracy (%)"
+      },
+      {
+        "benchmark": "pixmo-count",
+        "score": 88.1,
+        "unit": "%",
+        "as_written": "PixMo-Count test Exact-match accuracy (%)"
+      },
+      {
+        "benchmark": "reasonseg",
+        "score": 56.9,
+        "unit": "%",
+        "as_written": "ReasonSeg test gIoU"
+      },
+      {
+        "benchmark": "ref-zom",
+        "score": 73.4,
+        "unit": "%",
+        "as_written": "Ref-ZOM cIoU"
+      }
+    ]
+  },
+  {
+    "id": "emergent-knowledge-kestrel-1-6-2026-12-27",
+    "lab": "emergent-knowledge",
+    "model": "kestrel-1-6",
+    "date": "2026-12-27",
+    "title": "Kestrel 1.6 (Hugging Face model card)",
+    "url": "https://huggingface.co/Emergent-Knowledge/kestrel-1.6",
+    "tier": "open-weights",
+    "notes": "These are the maker’s own zero-shot runs on the Open SLM Leaderboard suite, scored by likelihood normalized by character length. ArithMark-3 and the maker’s index are left out because the catalog does not list them.",
+    "results": [
+      {
+        "benchmark": "arc-easy",
+        "score": 63.05,
+        "unit": "%",
+        "as_written": "ARC-Easy"
+      },
+      {
+        "benchmark": "arc-challenge",
+        "score": 34.04,
+        "unit": "%",
+        "as_written": "ARC-Challenge"
+      },
+      {
+        "benchmark": "hellaswag",
+        "score": 44.88,
+        "unit": "%",
+        "as_written": "HellaSwag"
+      },
+      {
+        "benchmark": "piqa",
+        "score": 68.55,
+        "unit": "%",
+        "as_written": "PIQA"
+      }
+    ]
+  },
+  {
+    "id": "ant-digital-dt-ocr-1-0-2026-12-28",
+    "lab": "ant-digital",
+    "model": "dt-ocr-1-0",
+    "date": "2026-12-28",
+    "title": "DT-OCR-1.0 (Hugging Face model card)",
+    "url": "https://huggingface.co/inclusionAI/DT-OCR-1.0",
+    "tier": "open-weights",
+    "notes": "Ant Digital tested the full pipeline with the PP-DocLayoutV4 layout model.",
+    "results": [
+      {
+        "benchmark": "omnidocbench-1-6",
+        "score": 97.83,
+        "unit": "score",
+        "as_written": "OmniDocBench v1.6 Overall (1,651 pages)"
+      },
+      {
+        "benchmark": "real5-omnidocbench",
+        "score": 94.07,
+        "unit": "%",
+        "as_written": "Real5-OmniDocBench Overall"
+      }
+    ]
+  },
+  {
+    "id": "ant-digital-lingdt-decision-fast-1-1-2026-12-28",
+    "lab": "ant-digital",
+    "model": "lingdt-decision-fast-1-1",
+    "date": "2026-12-28",
+    "title": "LingDT-Decision-Fast-1.1 (Ant Digital model card)",
+    "url": "https://huggingface.co/antdigital-ai/LingDT-Decision-Fast-1.1",
+    "tier": "open-weights",
+    "notes": "This is Ant Digital’s own result from its single-choice chart. The other tests there are subsets, private sets or tests that the catalog does not list.",
+    "results": [
+      {
+        "benchmark": "banking77",
+        "score": 93.41,
+        "unit": "%",
+        "as_written": "Single-choice BANKING77-3080"
+      }
+    ]
+  },
+  {
+    "id": "ant-group-llada-3-0-live-2026-12-28",
+    "lab": "ant-group",
+    "model": "llada-3-0-live",
+    "date": "2026-12-28",
+    "title": "LLaDA3.0-Live technical report (arXiv)",
+    "url": "https://arxiv.org/abs/2612.44721",
+    "tier": "open-weights",
+    "notes": "Ant Group reports these results in Tables 4, 5, 9 and 10. The LibriSpeech score covers only the clean split. The τ-Voice run used half-duplex speech. All three background models gave the same Full-Duplex-Bench v3 score. The paper does not identify the MMAU and VoiceBench editions.",
+    "results": [
+      {
+        "benchmark": "mmau-pro",
+        "score": 57.77,
+        "unit": "%",
+        "as_written": "MMAU-Pro"
+      },
+      {
+        "benchmark": "mmar",
+        "score": 64.6,
+        "unit": "%",
+        "as_written": "MMAR"
+      },
+      {
+        "benchmark": "mmsu",
+        "score": 68.68,
+        "unit": "%",
+        "as_written": "MMSU"
+      },
+      {
+        "benchmark": "big-bench-audio",
+        "score": 98.1,
+        "unit": "%",
+        "as_written": "BBA"
+      },
+      {
+        "benchmark": "muchomusic",
+        "score": 57.58,
+        "unit": "%",
+        "as_written": "MuChoMusic"
+      },
+      {
+        "benchmark": "audiomarathon",
+        "score": 63.8,
+        "unit": "%",
+        "as_written": "AudioMarathon"
+      },
+      {
+        "benchmark": "mmlu-pro",
+        "score": 50.0,
+        "unit": "%",
+        "as_written": "MMLU-Pro"
+      },
+      {
+        "benchmark": "supergpqa",
+        "score": 29.06,
+        "unit": "%",
+        "as_written": "SuperGPQA"
+      },
+      {
+        "benchmark": "agieval",
+        "score": 56.3,
+        "unit": "%",
+        "as_written": "AGIEval"
+      },
+      {
+        "benchmark": "c-eval",
+        "score": 69.09,
+        "unit": "%",
+        "as_written": "CEval"
+      },
+      {
+        "benchmark": "cmmlu",
+        "score": 74.77,
+        "unit": "%",
+        "as_written": "CMMLU"
+      },
+      {
+        "benchmark": "math-500",
+        "score": 79.8,
+        "unit": "%",
+        "as_written": "MATH-500"
+      },
+      {
+        "benchmark": "olympiadbench",
+        "score": 45.78,
+        "unit": "%",
+        "as_written": "OlympiadBench"
+      },
+      {
+        "benchmark": "omni-math",
+        "score": 25.9,
+        "unit": "%",
+        "as_written": "OmniMath"
+      },
+      {
+        "benchmark": "aime-2025",
+        "score": 33.33,
+        "unit": "%",
+        "as_written": "AIME-25"
+      },
+      {
+        "benchmark": "big-bench-hard",
+        "score": 80.5,
+        "unit": "%",
+        "as_written": "BBH"
+      },
+      {
+        "benchmark": "kor-bench",
+        "score": 51.6,
+        "unit": "%",
+        "as_written": "KorBench"
+      },
+      {
+        "benchmark": "bird-sql",
+        "score": 36.64,
+        "unit": "%",
+        "as_written": "BIRD-SQL"
+      },
+      {
+        "benchmark": "cruxeval",
+        "score": 67.12,
+        "unit": "%",
+        "as_written": "CruxEval"
+      },
+      {
+        "benchmark": "humaneval-plus",
+        "score": 73.17,
+        "unit": "%",
+        "as_written": "HumanEval+"
+      },
+      {
+        "benchmark": "mbpp-plus",
+        "score": 72.49,
+        "unit": "%",
+        "as_written": "MBPP+"
+      },
+      {
+        "benchmark": "multipl-e",
+        "score": 64.21,
+        "unit": "%",
+        "as_written": "MultiPL-E"
+      },
+      {
+        "benchmark": "aishell-1",
+        "score": 1.39,
+        "unit": "%",
+        "as_written": "AISHELL-1, character error rate"
+      },
+      {
+        "benchmark": "wenetspeech-test-meeting",
+        "score": 5.95,
+        "unit": "%",
+        "as_written": "WenetSpeech meeting, character error rate"
+      },
+      {
+        "benchmark": "wenetspeech-test-net",
+        "score": 5.58,
+        "unit": "%",
+        "as_written": "WenetSpeech net, character error rate"
+      },
+      {
+        "benchmark": "librispeech",
+        "score": 1.55,
+        "unit": "%",
+        "as_written": "LibriSpeech clean, word error rate",
+        "measure": "test-clean"
+      },
+      {
+        "benchmark": "full-duplex-bench-3",
+        "score": 53.0,
+        "unit": "%",
+        "as_written": "Full-Duplex-Bench v3, Pass@1"
+      },
+      {
+        "benchmark": "tau-voice",
+        "score": 18.6,
+        "unit": "%",
+        "as_written": "τ-Voice, half-duplex overall Pass@1",
+        "measure": "half-duplex"
+      }
+    ]
+  },
+  {
+    "id": "vllm-semantic-router-mobius-1-flash-2026-12-28",
+    "lab": "vllm-semantic-router",
+    "model": "mobius-1-flash",
+    "date": "2026-12-28",
+    "title": "MOBIUS-1 Flash evaluation (Hugging Face)",
+    "url": "https://huggingface.co/vllm-sr/mobius-1-flash/blob/main/EVALUATION.md",
+    "tier": "open-weights",
+    "notes": "These are the maker’s own runs with each board’s tools, on the BF16 weights. The Decision Index score covers the public suite, which is the same in editions 0.3 and 0.4. Scores for its 37 parts are left out because the suite turns them into choices.",
+    "results": [
+      {
+        "benchmark": "decision-bench-atlan",
+        "score": 93.09,
+        "unit": "%",
+        "as_written": "Decision Bench (bench-v4), 997 / 1,071"
+      },
+      {
+        "benchmark": "decision-index-v0-3",
+        "score": 71.5,
+        "unit": "index",
+        "as_written": "The Jev Decision Index, public suite (37 benchmarks)"
+      }
+    ]
+  },
+  {
+    "id": "banana-peel-labs-peel-listen-1-2026-12-28",
+    "lab": "banana-peel-labs",
+    "model": "peel-listen-1",
+    "date": "2026-12-28",
+    "title": "Peel Listen 1 (Hugging Face model card)",
+    "url": "https://huggingface.co/BananaPeelLabs/peel-listen-1",
+    "tier": "open-weights",
+    "notes": "BananaPeelLabs tested the 71 MB version on the public English sets of the Open ASR Leaderboard. These are the maker’s own word error rates. The seven-set average excludes the two private tests.",
+    "results": [
+      {
+        "benchmark": "voxpopuli",
+        "score": 3.55,
+        "unit": "%",
+        "as_written": "VoxPopuli, English word error rate, 71 MB version"
+      },
+      {
+        "benchmark": "spgispeech",
+        "score": 3.56,
+        "unit": "%",
+        "as_written": "SPGISpeech, English word error rate, 71 MB version"
+      },
+      {
+        "benchmark": "earnings-22",
+        "score": 7.04,
+        "unit": "%",
+        "as_written": "Earnings-22, English word error rate, 71 MB version"
+      },
+      {
+        "benchmark": "gigaspeech",
+        "score": 7.81,
+        "unit": "%",
+        "as_written": "GigaSpeech, English word error rate, 71 MB version"
+      },
+      {
+        "benchmark": "urgent-2024",
+        "score": 11.07,
+        "unit": "%",
+        "as_written": "URGENT 2024, English word error rate, 71 MB version"
+      }
+    ]
+  },
+  {
+    "id": "llm-jp-sci-llm-jp-4-8b-thinking-2026-12-28",
+    "lab": "llm-jp",
+    "model": "sci-llm-jp-4-8b-thinking",
+    "date": "2026-12-28",
+    "title": "sci-llm-jp-4-8b-thinking (Hugging Face model card)",
+    "url": "https://huggingface.co/llm-jp/sci-llm-jp-4-8b-thinking",
+    "tier": "open-weights",
+    "notes": "These are LLM-jp’s own results at high reasoning effort. LLM-jp used GPQA Diamond in English and Japanese and AIME 2026 to choose its training data and to monitor training. SciCode-Verified and the English math part of OlympiadBench are left out because they cover different or partial task sets.",
+    "results": [
+      {
+        "benchmark": "mmlu-pro",
+        "score": 73.9,
+        "unit": "%",
+        "as_written": "MMLU-Pro"
+      },
+      {
+        "benchmark": "mmlu-prox",
+        "score": 70.7,
+        "unit": "%",
+        "as_written": "MMLU-ProX JA",
+        "measure": "ja"
+      },
+      {
+        "benchmark": "gpqa-diamond",
+        "score": 68.5,
+        "unit": "%",
+        "as_written": "GPQA Diamond EN, pass@1, mean of 8 samples"
+      },
+      {
+        "benchmark": "jgpqa",
+        "score": 68.6,
+        "unit": "%",
+        "as_written": "GPQA Diamond JA (JGPQA), pass@1, mean of 8 samples"
+      },
+      {
+        "benchmark": "hle-diamond",
+        "score": 3.2,
+        "unit": "%",
+        "as_written": "HLE-Diamond"
+      },
+      {
+        "benchmark": "aime-2024",
+        "score": 80.4,
+        "unit": "%",
+        "as_written": "AIME 2024, pass@1, mean of 8 samples"
+      },
+      {
+        "benchmark": "aime-2025",
+        "score": 73.8,
+        "unit": "%",
+        "as_written": "AIME 2025, pass@1, mean of 8 samples"
+      },
+      {
+        "benchmark": "aime-2026",
+        "score": 75.4,
+        "unit": "%",
+        "as_written": "AIME 2026, pass@1, mean of 8 samples"
       }
     ]
   }
