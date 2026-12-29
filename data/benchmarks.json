@@ -28855,6 +28855,60 @@
     "added": "2026-11-01"
   },
   {
+    "id": "athenatts-bench",
+    "name": "AthenaTTS-Bench",
+    "category": "audio-video",
+    "subcategory": "audio-speech",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "Text-to-speech systems synthesize 140 Modern Greek sentences stratified across seven linguistic scenarios including morphology, acronyms, numbers and dates, punctuation, abbreviations and Greek-English code-switching under raw, rule-based and LLM text normalization. Offline WhisperX back-transcription with deterministic Greek verbalization scores word and character error rates alongside UTMOS, speaker similarity and audio-LLM judge ratings.",
+    "org": "Institute for Language and Speech Processing (Athena Research Center)",
+    "released": "2026-12-28",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.44674",
+      "repo": "https://github.com/athena-ilsp/athena-tts-bench"
+    },
+    "access": "public",
+    "note": "Table II reports WER and CER as 0-to-1 proportions, pooled over the raw, regex and llm normalization conditions. Each voice covers all 140 sentences, except that the two VITS voices cover 70 different sentences each, so their rows are not directly comparable. Six of the eight systems are the authors’ own Greek trained or fine-tuned checkpoints. The separate 80-sentence held-out study is not part of these scores. The texts and evaluation code are public. The audio, checkpoints, scores and listener data are not yet released.",
+    "metric": "Word error rate (WER, 0–1 proportion)",
+    "unit": "score",
+    "better": "lower",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.44674",
+      "https://arxiv.org/html/2612.44674v1",
+      "https://github.com/athena-ilsp/athena-tts-bench"
+    ],
+    "added": "2026-12-29",
+    "measures": [
+      {
+        "id": "bench-cer",
+        "name": "Character error rate (CER, 0–1 proportion)",
+        "kind": "metric",
+        "note": "Table II Objective: Bench CER via WhisperX large-v3 back-transcription with identical Greek verbalization, pooled across raw, regex and llm conditions.",
+        "unit": "score",
+        "better": "lower"
+      },
+      {
+        "id": "bench-utmos",
+        "name": "UTMOS naturalness score",
+        "kind": "metric",
+        "note": "Table II Objective: Bench UTMOS, a predicted 1–5 naturalness score. Table III shows a weak or negative correlation with Greek human ratings.",
+        "unit": "score",
+        "better": "higher"
+      },
+      {
+        "id": "bench-judge-mos",
+        "name": "Audio-LLM judge overall MOS",
+        "kind": "metric",
+        "note": "Table II Objective: Bench overall MOS from the auxiliary audio-LLM judge (1–5 scale, higher is better).",
+        "unit": "rating",
+        "better": "higher"
+      }
+    ]
+  },
+  {
     "id": "exa-atlas",
     "name": "ATLAS (Exa)",
     "aliases": [
@@ -409082,7 +409136,7 @@
         "id": "native-workflow-overall",
         "name": "Overall Score (native end-to-end workflow)",
         "kind": "metric",
-        "note": "Table 1 compares seven policies with the same tools and rendering budget. Each policy ran five times.",
+        "note": "Table 2 compares editors using their own tools on the same 100 tasks. Each editor ran five times.",
         "unit": "score",
         "better": "higher"
       },
@@ -409090,7 +409144,7 @@
         "id": "human-overall-preference",
         "name": "Blinded human overall preference (1–5)",
         "kind": "metric",
-        "note": "Table 2 compares editors using their own tools on the same 100 tasks. Each editor ran five times.",
+        "note": "Table 4 reports blinded human preference ratings from three raters on a 1–5 scale across the same 100 tasks.",
         "unit": "rating",
         "better": "higher"
       }
