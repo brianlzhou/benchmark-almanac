@@ -267607,6 +267607,48 @@
     "added": "2026-12-10"
   },
   {
+    "id": "opamibench",
+    "name": "OpamiBench",
+    "aliases": [
+      "OpamiBench Multi"
+    ],
+    "category": "safety-alignment",
+    "subcategory": "safety-misuse",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Privacy tools find and hide private details in 1,558 documents across nine sets and 39 languages. A program counts the labeled details whose every character is hidden.",
+    "org": "Opami",
+    "released": "2026-12",
+    "links": {
+      "site": "https://bench.opami.ai",
+      "repo": "https://github.com/opamiai/opamibench",
+      "leaderboard": "https://bench.opami.ai/opamibench/"
+    },
+    "access": "public",
+    "note": "Opami makes both the benchmark and one of the models it compares. It used four sets to choose between versions of that model before release. These are Four languages set 1, Clean controls, the AI4Privacy sample and Court passages. OpamiBench EN covers 119 English documents, and 95 of them come from three of those sets. An AI model labeled the Court passages, and no person checked those labels. Sixteen texts appear in two sets and count twice.",
+    "unit": "%",
+    "metric": "Private details fully hidden, all nine sets",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://bench.opami.ai/opamibench/",
+      "https://github.com/opamiai/opamibench",
+      "https://github.com/opamiai/opamibench/blob/main/data/README.md"
+    ],
+    "added": "2026-12-30",
+    "measures": [
+      {
+        "id": "en",
+        "name": "OpamiBench EN",
+        "kind": "part",
+        "note": "This part covers the 119 English documents in the general sets. It leaves out the court documents.",
+        "unit": "%",
+        "better": "higher"
+      }
+    ]
+  },
+  {
     "id": "open-arabic-llm-leaderboard-v1",
     "name": "Open Arabic LLM Leaderboard v1",
     "aliases": [
