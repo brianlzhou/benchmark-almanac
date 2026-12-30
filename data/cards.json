@@ -55337,6 +55337,93 @@
     ]
   },
   {
+    "id": "llamaindex-ocria-nano-1-2026-11-23",
+    "lab": "llamaindex",
+    "model": "ocria-nano-1",
+    "date": "2026-11-23",
+    "title": "OCRia-nano-1 (Hugging Face model card)",
+    "url": "https://huggingface.co/llamaindex/OCRia-nano-1/blob/36cfbdaeb0832cc07fcf5c862775973c5fc77399/README.md",
+    "tier": "open-weights",
+    "notes": "LlamaIndex ran the model inside its LiteParse parser on a CPU, with ParseBench-2 v2.07 and OmniParseBench v1.7. LlamaIndex makes both ParseBench tests. Its December retest with newer benchmark releases gives 60.76, 74.06 and 61.2 on ParseBench-2, OmniParseBench and olmOCR-Bench.",
+    "results": [
+      {
+        "benchmark": "parsebench-2",
+        "score": 59.2,
+        "unit": "%",
+        "as_written": "ParseBench-2, LiteParse + OCRia-nano-1"
+      },
+      {
+        "benchmark": "omniparsebench",
+        "score": 74.8,
+        "unit": "score",
+        "as_written": "OmniParseBench, LiteParse + OCRia-nano-1"
+      },
+      {
+        "benchmark": "parsebench",
+        "score": 52.7,
+        "unit": "%",
+        "as_written": "ParseBench-1, LiteParse + OCRia-nano-1"
+      },
+      {
+        "benchmark": "olmocr-bench",
+        "score": 60.9,
+        "unit": "%",
+        "as_written": "olmOCR-bench, LiteParse + OCRia-nano-1"
+      }
+    ]
+  },
+  {
+    "id": "paper-instruments-ultramarine-1-5-flash-2026-12-17",
+    "lab": "paper-instruments",
+    "model": "ultramarine-1-5-flash",
+    "date": "2026-12-17",
+    "title": "Ultramarine 1.5 Flash (Paper Instruments)",
+    "url": "https://paperinstruments.com/models#evaluation-details",
+    "tier": "open-weights",
+    "notes": "The model is Inkling 2 Small with a public LoRA adapter. Paper Instruments ran these tests at xhigh effort, except BigFinanceBench, which the benchmark’s makers ran. The CoworkerBench score is one run on the lab’s own best harness, and most other models there use the official harness. The BankerToolBench score is left out because it is for version 1.2, which the catalog does not list.",
+    "results": [
+      {
+        "benchmark": "spreadsheetbench-2-verified",
+        "score": 51.0,
+        "unit": "%",
+        "as_written": "SpreadsheetBench 2 Verified, overall pass rate, mini-swe-agent harness, xhigh",
+        "harnessId": "mini-swe-agent"
+      },
+      {
+        "benchmark": "bigfinancebench",
+        "score": 68.2,
+        "unit": "%",
+        "as_written": "BigFinanceBench, rubric score over 928 questions, official board"
+      },
+      {
+        "benchmark": "apex-agents-pro",
+        "score": 29.7,
+        "unit": "%",
+        "as_written": "APEX-Agents Pro, public tasks, rubric score, mean of 4 runs, ReAct Toolbelt harness, xhigh",
+        "harnessId": "react-toolbelt"
+      },
+      {
+        "benchmark": "jobbench",
+        "score": 74.8,
+        "unit": "%",
+        "as_written": "JobBench Main-65 v2, OpenCode harness, xhigh",
+        "harnessId": "opencode"
+      },
+      {
+        "benchmark": "diligencebench",
+        "score": 61.9,
+        "unit": "%",
+        "as_written": "DiligenceBench, H3 Finance harness, xhigh"
+      },
+      {
+        "benchmark": "coworkerbench",
+        "score": 18.0,
+        "unit": "%",
+        "as_written": "CoworkerBench v1.0.0, Strict Pass@1, own harness, single run, xhigh"
+      }
+    ]
+  },
+  {
     "id": "aleph-alpha-kolibri-1-1-2026-11-23",
     "lab": "aleph-alpha",
     "model": "kolibri-1-1",
