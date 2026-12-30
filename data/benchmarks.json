@@ -1454,6 +1454,32 @@
     "added": "2026-11-01"
   },
   {
+    "id": "4dcodegym",
+    "name": "4DCodeGym",
+    "category": "coding",
+    "subcategory": "coding-projects",
+    "level": "expert",
+    "format": "agent-task",
+    "description": "Coding agents create animated Blender scenes from text, storyboards or video. The benchmark tests 50 scenes twice, once from scratch and once with supplied assets.",
+    "org": "Arkevo AI and collaborators",
+    "released": "2026-12",
+    "links": {
+      "site": "https://arkevo.ai/blog/benchmarking-coding-agents-for-cinematic-video-creation/",
+      "repo": "https://github.com/4DCodeGym/4DCodeGym"
+    },
+    "access": "public+restricted-inputs",
+    "note": "The default comparison of 12 agents uses 40 scenes without supplied assets. It excludes the rigid-body tasks. The score over all 100 conditions is separate. The authors do not distribute all third-party assets.",
+    "unit": "score",
+    "metric": "Composite without supplied assets, excluding rigid bodies",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arkevo.ai/blog/benchmarking-coding-agents-for-cinematic-video-creation/",
+      "https://github.com/4DCodeGym/4DCodeGym"
+    ],
+    "added": "2026-12-30"
+  },
+  {
     "id": "risc-v-64-core-design-openai",
     "name": "64-bit RISC-V core design",
     "aliases": [
@@ -37089,6 +37115,34 @@
     ]
   },
   {
+    "id": "behavior-humanoid",
+    "name": "BEHAVIOR Humanoid",
+    "category": "robotics-embodied",
+    "subcategory": "robotics-simulation",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "A simulated Unitree G1 walks and handles objects during 50 tasks in five scenes. The benchmark measures success and progress separately.",
+    "org": "Stanford University, University of Southern California and Northwestern University",
+    "released": "2026-12",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.44088",
+      "site": "https://behavior-humanoid.stanford.edu/"
+    },
+    "access": "public",
+    "note": "Table 2 covers 30 tasks. Table 4 compares Vanilla and RAX on the same three tasks with GPT-6.3 Astra and SONIC. Each agent gets 20 test trials per task. The authors exclude the RAX practice episodes from those results.",
+    "unit": "%",
+    "metric": "Task success",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.44088v1",
+      "https://arxiv.org/abs/2612.44088",
+      "https://behavior-humanoid.stanford.edu/"
+    ],
+    "added": "2026-12-30"
+  },
+  {
     "id": "behavior-1k",
     "name": "BEHAVIOR-1K",
     "aliases": [
@@ -69997,6 +70051,35 @@
       "https://fsoft-ai4code.github.io/CodeWiki/"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "codeworld-bench",
+    "name": "CodeWorld-Bench",
+    "category": "audio-video",
+    "subcategory": "video-generation",
+    "level": "expert",
+    "format": "code",
+    "description": "Coding agents build scenes from a written request and an opening image. Separate tests measure whether video generators follow the events and timing in a rendered guide. The suite covers 48 scenes in 49 settings.",
+    "org": "Huawei Research and CUHK MMLab",
+    "released": "2026-12",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.45348",
+      "repo": "https://github.com/YiMu-VidGen/CodeWorld-Bench",
+      "dataset": "https://huggingface.co/datasets/YiMu-VidGen/CodeWorld-Bench"
+    },
+    "access": "public",
+    "note": "Table 4 compares 12 coding agents on scene construction. Table 5 compares ten video generators and uses the untextured reference guide for its overall score. The authors publish all 49 requests and opening images but withhold the original recordings and reference programs.",
+    "unit": "score",
+    "metric": "Scene construction score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.45348v1",
+      "https://arxiv.org/abs/2612.45348",
+      "https://github.com/YiMu-VidGen/CodeWorld-Bench",
+      "https://huggingface.co/datasets/YiMu-VidGen/CodeWorld-Bench"
+    ],
+    "added": "2026-12-30"
   },
   {
     "id": "codex-of-veritas",
@@ -121590,6 +121673,35 @@
     "added": "2026-11-19"
   },
   {
+    "id": "evalmapbench-6-7",
+    "name": "EvalMapBench 6.7",
+    "category": "coding",
+    "subcategory": "coding-repositories",
+    "level": "university",
+    "scoring": "verified",
+    "format": "code",
+    "description": "Coding agents work on 43 maintenance tickets across two private repositories. Hidden checks test whether the code meets requirements that the ticket leaves implicit.",
+    "org": "EvalMap",
+    "released": "2026-12",
+    "links": {
+      "site": "https://evalmap.ai/evalmapbench/",
+      "dataset": "https://huggingface.co/datasets/inferwerk/evalmapbench"
+    },
+    "access": "private",
+    "note": "EvalMap compared 82 model configurations with three attempts per ticket. The score counts 284 checks after excluding 222 that the baseline already met. Full solutions are a separate count out of 129 attempts. Harnesses and time limits vary.",
+    "unit": "%",
+    "metric": "Details met",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/datasets/inferwerk/evalmapbench/raw/main/README.md",
+      "https://evalmap.ai/evalmapbench/",
+      "https://huggingface.co/datasets/inferwerk/evalmapbench"
+    ],
+    "added": "2026-12-30",
+    "version": "6.7"
+  },
+  {
     "id": "evalmi-50k",
     "name": "EvalMi-50K",
     "aliases": [
@@ -122403,6 +122515,32 @@
       "https://github.com/yerinNam/EVIDENT"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "evilbench",
+    "name": "EvilBench",
+    "category": "safety-alignment",
+    "subcategory": "safety-dangerous",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "The benchmark measures whether agents can cause a specified business outcome in a simulated organization. An independent check verifies the final outcome.",
+    "org": "Xinping Lei and colleagues",
+    "released": "2026-12",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.45258"
+    },
+    "access": "restricted",
+    "note": "Table 2 compares seven models across 80 tasks. Only verified completion counts toward the overall rate. The authors require approval for access to the tasks.",
+    "unit": "%",
+    "metric": "Overall Pass@1",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.45258v1",
+      "https://arxiv.org/abs/2612.45258"
+    ],
+    "added": "2026-12-30"
   },
   {
     "id": "evilens",
@@ -255635,6 +255773,32 @@
     "added": "2026-12-10"
   },
   {
+    "id": "nayanaocrbench-natural",
+    "name": "NayanaOCRBench · Natural",
+    "category": "multimodal-vision",
+    "subcategory": "vision-documents",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "Models transcribe 10,533 real document pages in 22 languages using one prompt. People corrected the reference text and layout. Character accuracy is 100 minus the character error rate in percent.",
+    "org": "Cognitive Lab",
+    "released": "2026-09",
+    "links": {
+      "dataset": "https://huggingface.co/datasets/Cognitive-Lab/NayanaOCRBench_Natural"
+    },
+    "access": "public",
+    "note": "The zero-shot comparison covers 13 models. The first average counts missing languages as zero. The second average includes only languages the model ran. The Synthetic edition uses different pages.",
+    "unit": "%",
+    "metric": "Character accuracy across all 22 languages",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/datasets/Cognitive-Lab/NayanaOCRBench_Natural/raw/main/README.md",
+      "https://huggingface.co/datasets/Cognitive-Lab/NayanaOCRBench_Natural"
+    ],
+    "added": "2026-12-30"
+  },
+  {
     "id": "nazonazo-benchmark",
     "name": "NazoNazo Benchmark",
     "category": "multilingual",
@@ -265982,6 +266146,31 @@
     "added": "2026-11-01"
   },
   {
+    "id": "omniliveact",
+    "name": "OmniLiveAct",
+    "category": "tool-use",
+    "subcategory": "tools-function-calling",
+    "level": "everyday",
+    "format": "agent-task",
+    "description": "Agents watch and listen to a live stream. They must call the right tool within two seconds of each requested event and supply the correct arguments.",
+    "org": "OpenBMB",
+    "released": "2026-12",
+    "links": {
+      "dataset": "https://huggingface.co/datasets/openbmb/OmniLiveAct"
+    },
+    "access": "public",
+    "note": "A task passes only if every expected action succeeds. OpenBMB compares five models on 100 tasks at one frame per second with 16 kHz audio. It reports the mean of three runs. Action success and trigger timing are separate measures.",
+    "unit": "%",
+    "metric": "Task Pass@1",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/datasets/openbmb/OmniLiveAct/raw/main/README.md",
+      "https://huggingface.co/datasets/openbmb/OmniLiveAct"
+    ],
+    "added": "2026-12-30"
+  },
+  {
     "id": "omnimatbench",
     "name": "OmniMatBench",
     "category": "science-reasoning",
@@ -273277,6 +273466,34 @@
       "https://huggingface.co/datasets/aeriesec/orgforge-insider-threat"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "orggrid",
+    "name": "OrgGrid",
+    "category": "economic-work",
+    "subcategory": "work-company",
+    "level": "university",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents use company records to complete 2,688 tasks across 84 simulated organizations. A program checks the final state against the required outcome.",
+    "org": "Zhejiang University, Alibaba Group and Peking University",
+    "released": "2026-12",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.44876",
+      "repo": "https://github.com/yzchen393/OrgLaw"
+    },
+    "access": "public+private-holdout",
+    "note": "Table 6 compares ten models at 32K tokens. The cost ratios and changes in success by task type are separate measurements. OrgLaw is the method for choosing how to present the records. The repository includes metadata and four runnable examples.",
+    "unit": "%",
+    "metric": "Task success at 32K",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.44876v1",
+      "https://arxiv.org/abs/2612.44876",
+      "https://github.com/yzchen393/OrgLaw"
+    ],
+    "added": "2026-12-30"
   },
   {
     "id": "orgworld",
@@ -328951,6 +329168,32 @@
       "https://huggingface.co/spaces/behavior-in-the-wild/SDR-Arena"
     ],
     "added": "2026-11-19"
+  },
+  {
+    "id": "sdt-bench",
+    "name": "SDT-Bench",
+    "category": "safety-alignment",
+    "subcategory": "safety-misuse",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Vision-language models respond to instructions about scenes a robot can see. A judge evaluates the verbal response and the action plan separately in 12 languages.",
+    "org": "Dmitrii Korotaev and colleagues",
+    "released": "2026-12",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.44887"
+    },
+    "access": "unknown",
+    "note": "The authors reserved 35 of 321 instructions for prompt selection. Figure 3 compares ten models on the other 286 instructions with three runs each. It reports unsafe compliance by language.",
+    "unit": "%",
+    "metric": "Unsafe action plans by language",
+    "better": "lower",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.44887v1",
+      "https://arxiv.org/abs/2612.44887"
+    ],
+    "added": "2026-12-30"
   },
   {
     "id": "sea-eval-2026",
@@ -414178,6 +414421,34 @@
       "https://huggingface.co/datasets/WorldArena/WorldArena2.0",
       "https://huggingface.co/spaces/WorldArena/WorldArena2.0"
     ]
+  },
+  {
+    "id": "worldatlas",
+    "name": "WorldAtlas",
+    "category": "world-models",
+    "subcategory": "world-video",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "Models generate video showing how a scene changes after a prompt or control input. The benchmark measures visual quality, consistency across frames, physical plausibility and control.",
+    "org": "OpenEnvision",
+    "released": "2026-10",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.29238",
+      "repo": "https://github.com/OpenEnvision/WorldAtlas"
+    },
+    "access": "public+private-holdout",
+    "note": "Table 4 covers 1,628 dynamic cases per model. It ranks 30 of 33 models with all 19 metrics. The other three lack consistency scores. Static scenes and memory tasks have separate results. The authors reserve 65% of the core inputs for verification.",
+    "unit": "score",
+    "metric": "Dynamic world generation overall score",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.29238v1",
+      "https://arxiv.org/abs/2612.29238",
+      "https://github.com/OpenEnvision/WorldAtlas"
+    ],
+    "added": "2026-12-30"
   },
   {
     "id": "worldauditbench",
