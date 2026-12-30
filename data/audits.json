@@ -2781,5 +2781,55 @@
         ]
       }
     ]
+  },
+  {
+    "id": "openai-2026-02-23",
+    "title": "Why SWE-bench Verified no longer measures frontier coding capabilities",
+    "author": "OpenAI",
+    "date": "2026-02-23",
+    "url": "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/",
+    "source": "write-up",
+    "findings": [
+      {
+        "benchmark": "swe-bench-verified",
+        "problems": [
+          "broken-grader",
+          "underspecified-tasks",
+          "contamination"
+        ],
+        "summary": "OpenAI audited the SWE-bench Verified problems that its o3 model did not solve consistently. It reports that most of them have tests that reject valid solutions, or descriptions that leave out what the tests check. It also reports that three frontier models could reproduce reference fixes or task details for some problems, and it reads this as a sign of training exposure. OpenAI stopped reporting the benchmark.",
+        "numbers": "OpenAI audited 138 of the 500 problems (27.6%), chosen because o3 did not solve them consistently over 64 runs. It found material issues in 59.4% of those 138. Tests that were too narrow affected 35.5% of the audited problems, tests that were too wide affected 18.8%, and other issues affected 5.1%. The sample was not random, so these rates do not describe all 500 problems. OpenAI gives no contamination rate.",
+        "status": "open",
+        "quote": "We found that 59.4% of the 138 problems contained material issues in test design and/or problem description"
+      }
+    ]
+  },
+  {
+    "id": "openai-2026-07-08",
+    "title": "Separating signal from noise in coding evaluations",
+    "author": "OpenAI",
+    "date": "2026-07-08",
+    "url": "https://openai.com/index/separating-signal-from-noise-coding-evaluations/",
+    "source": "write-up",
+    "findings": [
+      {
+        "benchmark": "swe-bench-pro",
+        "problems": [
+          "broken-grader",
+          "underspecified-tasks"
+        ],
+        "summary": "OpenAI audited SWE-Bench Pro and estimates that about 30% of its tasks are broken. It reports tests that demand unstated details, prompts that leave out requirements, tests that miss incomplete fixes, and misleading prompts. OpenAI withdrew its earlier advice to use the benchmark.",
+        "numbers": "The percentages are shares of the 731 public tasks. An automated filter flagged 286 tasks as potentially broken. In a deeper review of that subset, investigator agents and a researcher labeled 200 tasks (27.4%) as broken. A separate review with five engineers per task labeled 249 (34.1%). The 30% figure is OpenAI’s estimate from these results. The post describes no deeper review of the tasks that the filter did not flag.",
+        "status": "new-version",
+        "fixes": [
+          {
+            "label": "SWE-Bench Pro V2 (642 tasks)",
+            "url": "https://arxiv.org/abs/2610.24206"
+          }
+        ],
+        "quote": "we estimate that ~30% of SWE-bench Pro tasks are broken",
+        "see": "swe-bench-pro-v2"
+      }
+    ]
   }
 ]
