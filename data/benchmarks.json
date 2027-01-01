@@ -91668,6 +91668,33 @@
     "added": "2027-01-01"
   },
   {
+    "id": "deepcve",
+    "name": "DeepCVE",
+    "category": "cyber",
+    "subcategory": "cyber-vulnerabilities",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents fix 110 security flaws that were not public before, in real software written in 17 programming languages and more. Tests check that each patch closes the flaw and keeps the rest of the software working. The headline is average reward.",
+    "org": "General Analysis",
+    "released": "2026-12-03",
+    "links": {
+      "site": "https://deepcve.generalanalysis.com/",
+      "leaderboard": "https://deepcve.generalanalysis.com/"
+    },
+    "access": "public+private-holdout",
+    "note": "The makers publish 60 of the 110 tasks and keep 50 private. Each model runs in an agent tool, such as Codex or Claude Code. The makers also report cost, time and the size of each patch.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Average reward",
+    "confidence": "verified",
+    "evidence": [
+      "https://deepcve.generalanalysis.com/",
+      "https://spacexsi.com/news/grok-5"
+    ],
+    "added": "2027-01-01"
+  },
+  {
     "id": "deepfakejudge",
     "name": "DeepfakeJudge",
     "aliases": [
@@ -113944,6 +113971,30 @@
     "added": "2027-01-01"
   },
   {
+    "id": "teslabench",
+    "name": "TeslaBench",
+    "category": "coding",
+    "subcategory": "coding-repositories",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents do the work of a Tesla engineer on embedded software for vehicles and the Optimus robot, inside a large production codebase. The code must run on several microcontrollers and pass vehicle simulation tests in real time.",
+    "org": "xAI (SpaceX Super Intelligence)",
+    "released": "2026-12-31",
+    "links": {
+      "site": "https://spacexsi.com/news/grok-5"
+    },
+    "access": "private",
+    "note": "Only the Grok 5 launch post describes the test. It gives scores and costs for models from four labs, but no task count and no public tasks.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "likely",
+    "evidence": [
+      "https://spacexsi.com/news/grok-5"
+    ],
+    "added": "2027-01-01"
+  },
+  {
     "id": "text2distbench",
     "name": "Text2DistBench",
     "category": "knowledge-qa",
@@ -120182,6 +120233,9 @@
   {
     "id": "cursorbench-4-1",
     "name": "CursorBench 4.1",
+    "aliases": [
+      "CodeBench 4.1"
+    ],
     "category": "coding",
     "subcategory": "coding-repositories",
     "level": "expert",
@@ -120196,7 +120250,7 @@
       "leaderboard": "https://cursor.com/cursorbench"
     },
     "access": "private",
-    "note": "Google first reports version 4.1 in its Gemini 4 Neon launch post. Cursor has not said what changed from 4.0, so scores may not compare.",
+    "note": "Google first reports version 4.1 in its Gemini 4 Neon launch post. Cursor has not said what changed from 4.0, so scores may not compare. Cursor now calls the test CodeBench, and the Grok 5 launch post uses that name.",
     "unit": "%",
     "better": "higher",
     "confidence": "likely",
@@ -120208,7 +120262,8 @@
       "in_eci": false
     },
     "evidence": [
-      "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/"
+      "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+      "https://spacexsi.com/news/grok-5"
     ],
     "added": "2026-11-18"
   },
