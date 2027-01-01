@@ -1,7 +1,7 @@
 // Tests for reading launches from newsletter posts: run with `npm test`.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { ainews, ainewsLink, launchSite, parseLesswrongPosts } from './newsletters.ts';
+import { ainews, ainewsLink, epochSubstack, launchSite, parseLesswrongPosts, simonWillison } from './newsletters.ts';
 import type { Find } from './core.ts';
 import { storyBenchmarks } from './text.ts';
 
@@ -83,4 +83,20 @@ test('parseLesswrongPosts filters by date and karma and deduplicates by id', () 
     20,
   );
   assert.deepEqual(parsed.map((p) => p.id), ['a1']);
+});
+
+test('a link blog post counts when its title is a benchmark name or its text is about one', async () => {
+  const entry = (title: string, html: string, n: number) => `<entry><title>${title}</title><link href="https://simonwillison.net/2026/Dec/2${n}/p/" rel="alternate"/><published>${new Date().toISOString()}</published><summary type="html">${html.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</summary></entry>`;
+  const xml = `<feed>${entry('CompileBench: Can AI Compile 22-year-old Code?', '<p>Nice.</p>', 1)}${entry('Notes on a model', '<p>It tops a leaderboard.</p>', 2)}${entry('A walk', '<p>Pelicans.</p>', 3)}</feed>`;
+  const added: string[] = [];
+  let read = 0;
+  await simonWillison({ text: async () => xml, read: (n = 1) => { read += n; }, add: (c: { name?: string }) => { added.push(c.name!); } } as never);
+  assert.equal(read, 2);
+  assert.deepEqual(added, ['CompileBench']);
+});
+
+test("Epoch AI's posts come from its own feed, not from Substack, which refuses GitHub's computers", async () => {
+  let asked = '';
+  await epochSubstack({ text: async (u: string) => { asked = u; return '<feed></feed>'; }, read() {}, add() {} } as never);
+  assert.equal(asked, 'https://epoch.ai/atom.xml');
 });
