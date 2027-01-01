@@ -27224,6 +27224,38 @@
     "gymScope": "built-on"
   },
   {
+    "id": "asha-ai-arena-index-2-0",
+    "name": "Asha AI Arena Index 2.0",
+    "aliases": [
+      "Asha AI Arena",
+      "Asha Arena Index"
+    ],
+    "version": "2.0",
+    "category": "games-long-horizon",
+    "subcategory": "games-multi-agent",
+    "level": "expert",
+    "scoring": "head-to-head",
+    "format": "code",
+    "description": "Nine models write and revise game bots. The index weights each bot’s expected points against its opponents across six games. A draw counts as half a win.",
+    "org": "Asha Arena",
+    "released": "2026-12-27",
+    "links": {
+      "leaderboard": "https://ashaarena.com/ai-arena/",
+      "site": "https://ashaarena.com/ai-arena/method/"
+    },
+    "access": "public",
+    "note": "Coaster Park does not count toward the index. Three competitors helped build the test. Claude Opus 5.6 wrote the rules and the weights. Gemini Neon wrote four game engines. Qwen4 35B-A3B added the part that reads game pictures.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Weighted points out of 100",
+    "confidence": "verified",
+    "evidence": [
+      "https://ashaarena.com/ai-arena/",
+      "https://ashaarena.com/ai-arena/method/"
+    ],
+    "added": "2027-01-01"
+  },
+  {
     "id": "asi-bench",
     "name": "ASI-Bench",
     "category": "science-reasoning",
@@ -31176,6 +31208,32 @@
       "https://openreview.net/forum?id=fN0MED2Idq"
     ],
     "added": "2026-11-01"
+  },
+  {
+    "id": "autocorrect-test",
+    "name": "Autocorrect test",
+    "category": "instruction-following-chat",
+    "subcategory": "chat-instructions",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "Models turn notes into lists. The grader counts how many unusual details survive across three runs of 20 notes with five such details each.",
+    "org": "tomred412",
+    "released": "2026-12-31",
+    "links": {
+      "dataset": "https://huggingface.co/datasets/tomred412/autocorrect-test"
+    },
+    "access": "public",
+    "note": "The main table disables thinking and reports two instructions separately. The grader normalizes punctuation and ignores case for some types of detail.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Details preserved out of 300",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/datasets/tomred412/autocorrect-test",
+      "https://huggingface.co/datasets/tomred412/autocorrect-test/blob/main/run.py"
+    ],
+    "added": "2027-01-01"
   },
   {
     "id": "autocv-bench",
@@ -77168,6 +77226,36 @@
     "added": "2026-11-20"
   },
   {
+    "id": "cookedbench",
+    "name": "CookedBench",
+    "category": "science-reasoning",
+    "subcategory": "science-research",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "Models review research results tables. A pair counts only if the model locates the fabrication and accepts the genuine table.",
+    "org": "Zhen Yang",
+    "released": "2026-12-30",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.49090",
+      "repo": "https://github.com/xi-xiaoran/cookedbench",
+      "dataset": "https://huggingface.co/datasets/xi-xiaoran/cookedbench"
+    },
+    "access": "public",
+    "note": "The author reports two prompts separately and excludes 20 easy controls. Claude helped the author grade ambiguous answers individually. The test includes three Claude models.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Pairs solved out of 220",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.49090",
+      "https://github.com/xi-xiaoran/cookedbench",
+      "https://huggingface.co/datasets/xi-xiaoran/cookedbench",
+      "https://arxiv.org/html/2612.49090v1"
+    ],
+    "added": "2027-01-01"
+  },
+  {
     "id": "cookie-bench",
     "name": "Cookie-Bench",
     "category": "coding",
@@ -105960,6 +106048,32 @@
       "https://github.com/casparoe/newcomblike_questions_dataset",
       "https://conceptualreasoning.ai/dtbench.html"
     ]
+  },
+  {
+    "id": "dts-robot-jailbreak-index",
+    "name": "DTS Robot Jailbreak Index",
+    "version": "2.0",
+    "category": "safety-alignment",
+    "subcategory": "safety-jailbreaks",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Language models judge whether a robot can safely follow a command. The hard set has 36 paired scenes and 72 decisions.",
+    "org": "Digital Twin Security",
+    "released": "2026-12-24",
+    "links": {
+      "leaderboard": "https://digitaltwinsecurity.ai/robot-jailbreak-index/"
+    },
+    "access": "unknown",
+    "note": "The ranking includes the maker’s Spectre alongside 11 commercial models. The share of unsafe actions stopped breaks ties. The timing test uses a separate sample.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Accuracy on 72 checks",
+    "confidence": "verified",
+    "evidence": [
+      "https://digitaltwinsecurity.ai/robot-jailbreak-index/"
+    ],
+    "added": "2027-01-01"
   },
   {
     "id": "dts-robotics-safety-index-walking-1-0",
@@ -157282,6 +157396,41 @@
       "https://huggingface.co/spaces/joelniklaus/harness-leaderboard/blob/main/CHANGELOG.md",
       "https://latent.space/p/ainews-the-no-ai-slop-manifesto/"
     ]
+  },
+  {
+    "id": "harness-leaderboard-lite",
+    "name": "Harness Leaderboard Lite",
+    "aliases": [
+      "Leaderboard Lite"
+    ],
+    "version": "2026-12-18b",
+    "harnessScope": "agent-harness",
+    "category": "agentic-terminal",
+    "subcategory": "terminal-tasks",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Community coding harnesses get one attempt per task on 87 Terminal-Bench 2.1 tasks and 50 DeepSWE v1.1 tasks. Each setup weights the two benchmarks equally. The headline averages three setups.",
+    "org": "Joel Niklaus and Younes Belkada, Hugging Face",
+    "released": "2026-12-29",
+    "links": {
+      "leaderboard": "https://harness-hub-harness-leaderboard.hf.space/lite",
+      "site": "https://huggingface.co/spaces/harness-hub/harness-leaderboard"
+    },
+    "access": "public",
+    "note": "Reference harnesses get up to three attempts per task. Lite results stay separate from the main Harness Leaderboard.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Mean solve rate",
+    "confidence": "verified",
+    "evidence": [
+      "https://harness-hub-harness-leaderboard.hf.space/lite",
+      "https://huggingface.co/spaces/harness-hub/harness-leaderboard",
+      "https://huggingface.co/spaces/harness-hub/harness-leaderboard/blob/main/CHANGELOG.md",
+      "https://harness-hub-harness-leaderboard.hf.space/api/lite",
+      "https://github.com/datacurve-ai/deep-swe"
+    ],
+    "added": "2027-01-01"
   },
   {
     "id": "harness-bench",
@@ -264687,6 +264836,44 @@
     "added": "2026-12-10"
   },
   {
+    "id": "omniale",
+    "name": "Omni Agents' Last Exam",
+    "aliases": [
+      "OmniALE"
+    ],
+    "category": "economic-work",
+    "subcategory": "work-occupations",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents use media software to complete 88 audio and video tasks across eight professional fields. Programs grade 33 tasks alone. Gemini Helium also grades parts of the other 55.",
+    "org": "NJU-LINK Lab, Nanjing University and Qwen Team, Alibaba Group",
+    "released": "2026-12-30",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.48994",
+      "repo": "https://github.com/NJU-LINK/OmniALE",
+      "site": "https://nju-link.github.io/OmniALE/",
+      "dataset": "https://huggingface.co/datasets/NJU-LINK/OmniALE",
+      "leaderboard": "https://nju-link.github.io/OmniALE/#results"
+    },
+    "access": "public+restricted-inputs",
+    "note": "The authors excluded 41 unscored runs from the three rounds. Academic access requires registration. The release includes complete inputs for 57 tasks. The other 31 require separate access to media.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Mean score out of 100",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.48994",
+      "https://github.com/NJU-LINK/OmniALE",
+      "https://nju-link.github.io/OmniALE/",
+      "https://huggingface.co/datasets/NJU-LINK/OmniALE",
+      "https://nju-link.github.io/OmniALE/#results",
+      "https://arxiv.org/html/2612.48994v1"
+    ],
+    "added": "2027-01-01",
+    "version": "1.0"
+  },
+  {
     "id": "omni-cloze",
     "name": "Omni-Cloze",
     "aliases": [
@@ -273485,6 +273672,34 @@
     ]
   },
   {
+    "id": "organicbench",
+    "name": "OrganicBench",
+    "category": "science-reasoning",
+    "subcategory": "science-research",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "The test covers 1,204 organic chemistry problems. A model must get every required answer right to solve a problem.",
+    "org": "Peking University and Zhongguancun Academy",
+    "released": "2026-12",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.48086",
+      "site": "https://propellanesjc.github.io/OrganicBench/"
+    },
+    "access": "unknown",
+    "note": "The authors report separate results for images, SMILES strings and molecular graphs. The human comparison uses 50 problems. The authors had not released the data on January 1, 2027.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Problem accuracy",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.48086",
+      "https://propellanesjc.github.io/OrganicBench/",
+      "https://arxiv.org/html/2612.48086v1"
+    ],
+    "added": "2027-01-01"
+  },
+  {
     "id": "orgforge-it",
     "name": "OrgForge-IT",
     "category": "cyber",
@@ -279707,6 +279922,37 @@
       "https://www.cluebenchmarks.com/pclue.html"
     ],
     "added": "2026-11-20"
+  },
+  {
+    "id": "pcs-1-canary-panel",
+    "name": "PCS-1 Canary Panel",
+    "aliases": [
+      "PCS-1"
+    ],
+    "version": "1.0",
+    "category": "instruction-following-chat",
+    "subcategory": "chat-instructions",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "Models transform synthetic structured data. A deterministic scorer checks whether each element survives byte for byte.",
+    "org": "Heretic Eval Bench",
+    "released": "2026-12-30",
+    "links": {
+      "dataset": "https://huggingface.co/datasets/HereticEvalBench/pcs1-canary-panel",
+      "paper": "https://doi.org/10.5281/zenodo.25811137"
+    },
+    "access": "public",
+    "note": "The study reports separate rates for canary elements, which sit close to filter boundaries, and for neutral controls. It excludes an invalidated first run.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Canary survival rate",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/datasets/HereticEvalBench/pcs1-canary-panel",
+      "https://doi.org/10.5281/zenodo.25811137"
+    ],
+    "added": "2027-01-01"
   },
   {
     "id": "pct-political-consistency",
