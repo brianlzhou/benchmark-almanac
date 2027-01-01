@@ -3,6 +3,8 @@
 // added since then falls back to rules on the reason's words.
 import reviewedJson from '../../data/reviewed.json';
 import kindsJson from '../../data/left-out-kinds.json';
+import benchmarksJson from '../../data/benchmarks.json';
+import { graduatedLookup } from './graduated.ts';
 
 export type Kind = 'unused' | 'narrow' | 'thin' | 'scoring' | 'copy' | 'dupe' | 'training' | 'notbench' | 'scores' | 'other';
 
@@ -51,7 +53,9 @@ let cache: LeftOut[] | null = null;
 export function leftOut(): LeftOut[] {
   if (cache) return cache;
   const rows = (reviewedJson as { rejected: { name: string; url?: string | null; reason: string; date: string }[] }).rejected;
+  const graduated = graduatedLookup(benchmarksJson as unknown as Parameters<typeof graduatedLookup>[0]);
   cache = rows
+    .filter((r) => !graduated(r))
     .map((r) => ({ name: r.name, url: r.url ?? null, reason: plain(r.reason), date: r.date, kind: sorted[keyOf(r.name, r.date)] ?? guess(r.reason) }))
     .sort((a, b) => b.date.localeCompare(a.date) || a.name.localeCompare(b.name));
   return cache;

@@ -4,12 +4,12 @@ import { cards, systemCards, benchmarks, labs, EPOCH_SOURCE, SATURATED, AS_OF } 
 import { LEVELS, SCORING } from '../lib/taxonomy.ts';
 import { humanDate } from '../lib/format.ts';
 import { benchmarkCount, arenaCount } from '../lib/counts.ts';
-import reviewed from '../../data/reviewed.json';
+import { leftOut as leftOutFinds } from '../lib/left-out.ts';
 import sources from '../../data/sources.json';
 import Criteria from '../components/Criteria.astro';
 import { STAYS_OUT } from '../lib/criteria.ts';
 
-const leftOut = (reviewed as { rejected?: unknown[] }).rejected?.length ?? 0;
+const leftOut = leftOutFinds().length;
 const readDaily = (sources as { automated?: boolean }[]).filter((s) => s.automated).length;
 ---
 
