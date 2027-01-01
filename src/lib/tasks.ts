@@ -168,7 +168,13 @@ export function discoveryQueue<T extends Find>(finds: T[], benchmarks: Benchmark
       ids.set(key, [...(ids.get(key) ?? []), b.id]);
     }
   }
-  const papers = new Set(benchmarks.map((b) => b.links?.paper?.match(/(\d{4}\.\d{4,5})/)?.[1]).filter(Boolean));
+  const paperOf = (b?: Benchmark) => b?.links?.paper?.match(/(\d{4}\.\d{4,5})/)?.[1];
+  const papers = new Set(benchmarks.map(paperOf).filter(Boolean));
+  const records = new Map(benchmarks.map((b) => [b.id, b]));
+  // A find saved as a namesake of one record can share its name with a third test. Its own paper or repository tells them apart.
+  const repoOf = (u?: string | null) => u?.match(/github\.com\/([\w.-]+\/[\w.-]+)/i)?.[1].toLowerCase().replace(/\.git$/, '');
+  const otherTest = (f: T, b?: Benchmark) =>
+    !!(f.arxiv && paperOf(b) && f.arxiv !== paperOf(b)) || !!(repoOf(f.repo) && repoOf(b?.links?.repo) && repoOf(f.repo) !== repoOf(b?.links?.repo));
   const reviews = rejected.map((r) => typeof r === 'string' ? { name: r } : r);
   const left = new Set(reviews.map((r) => discoveryNameKey(r.name)));
   const knownSpace = spaceLookup(benchmarks, reviews);
@@ -181,7 +187,7 @@ export function discoveryQueue<T extends Find>(finds: T[], benchmarks: Benchmark
     // namesake before matching the title to the unrelated record.
     const twin = reviewedNamesake(f);
     if (twin && f.sameNameAs !== twin) return true;
-    if (ids.get(key)?.some((id) => id !== f.sameNameAs)) return false;
+    if (ids.get(key)?.some((id) => id !== f.sameNameAs && !(f.sameNameAs && otherTest(f, records.get(id))))) return false;
     return !knownSpace(f) && !knownLink(f) && !reviewed(f);
   });
   return { ready: open.filter((f) => f.decision === 'catalog'), watch: open.filter((f) => f.decision === 'watch') };

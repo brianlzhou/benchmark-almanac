@@ -184,7 +184,9 @@ export function knownFind(c: Lookup, how?: How): string | undefined {
       !c.feeds?.length && !c.curated?.length && !c.registries?.some((r) => r.source !== 'lighteval') &&
       reviewedLightEval.get(c.url) === key(c.name)) return 'left-out:' + key(c.url);
   // known when any record with the name is this test: a left-out mark, or a record it does not differ from
-  return namedIds(c.name).find((id) => id.startsWith('left-out:') || (c.sameNameAs !== id && !otherWithSameName(c, id))) ?? knownSpace(c);
+  // A find saved as a namesake of one record has its own paper or repository, so compare it with the others that way too.
+  const own = c.sameNameAs ? { ...c, introduced: true } : c;
+  return namedIds(c.name).find((id) => id.startsWith('left-out:') || (c.sameNameAs !== id && !otherWithSameName(own, id))) ?? knownSpace(c);
 }
 
 /** Saved findings omit the introduction flag. Restore it for a fresh name check unless a source review
