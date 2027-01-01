@@ -2831,5 +2831,35 @@
         "see": "swe-bench-pro-v2"
       }
     ]
+  },
+  {
+    "id": "livebench-html-grader-2026-12-18",
+    "title": "Data Analysis: the documented install cannot grade HTML targets in tablereformat",
+    "author": "alfredszhao-art",
+    "date": "2026-12-18",
+    "url": "https://github.com/LiveBench/LiveBench/issues/620",
+    "source": "write-up",
+    "findings": [
+      {
+        "benchmark": "livebench-2-0-2026-12-16",
+        "problems": [
+          "broken-grader",
+          "harness-differences"
+        ],
+        "summary": "The documented LiveBench 2.0 installation at revision 964ac16 omitted the HTML parser that the table grader needs. The grader returned zero even for a correct reference. The replay used historical public answers to questions dated June 24, 2024. The effect on the private leaderboard is unknown.",
+        "numbers": "All 870 answers to 10 HTML questions produced grading errors. After the reviewers installed lxml 6.2.1, 489 passed and 381 failed. The other 3,480 answers kept their scores and statuses.",
+        "status": "open",
+        "fixes": [
+          {
+            "label": "Proposed dependency fix and tests",
+            "url": "https://github.com/LiveBench/LiveBench/pull/624"
+          },
+          {
+            "label": "Independent replay with Python optimization off",
+            "url": "https://github.com/LiveBench/LiveBench/pull/624#issuecomment-8086170237"
+          }
+        ]
+      }
+    ]
   }
 ]
