@@ -18,14 +18,16 @@ test('Direct CursorBench sources pause before a board or discovery request', asy
   assert.equal(net.mock.callCount(), 0);
 });
 
-test('CursorBench pauses apply only to the two direct source paths', () => {
+test('CursorBench pauses apply only to the direct source paths', () => {
   for (const url of [
     'https://WWW.CURSOR.COM.:443/cursorbench/?v=4',
     'https://cursor.com/cursorbench/results',
+    'https://cursor.com/evals',
     'https://www.cursor.com/blog/composer-2#table',
   ]) assert.ok(pausedURL(url), url);
   for (const url of [
     'https://cursor.com/cursorbench-info',
+    'https://cursor.com/evals-docs',
     'https://cursor.com/blog/composer-20',
     'https://cursor.com.example.org/cursorbench',
     'https://notcursor.com/cursorbench',
