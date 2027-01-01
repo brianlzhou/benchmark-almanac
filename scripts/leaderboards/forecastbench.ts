@@ -55,6 +55,15 @@ const unspecified = (name: string) => /^(?:gpt4o|gpt4|gpt4turbo|gpt4v|gpt35turbo
 
 const board: Leaderboard = {
   benchmark: 'forecastbench',
+  headline: 'Almanac ranks entries by raw Brier score, lowest first. ForecastBench ranks public submissions by Brier Index, highest first. Its CSV also includes unranked experiments and older submissions.',
+  sources: {
+    archive: {
+      name: 'ForecastBench archive-only',
+      url: 'https://github.com/forecastingresearch/forecastbench-datasets/blob/main/leaderboards/csv/leaderboard_tournament.csv',
+      feed: FEED,
+      terms: 'ForecastBench publishes its tournament CSV under CC BY-SA 4.0. A blank Rank identifies an unranked entry.',
+    },
+  },
   parts: { brierDataset: 'Brier Dataset', brierMarket: 'Brier Market' },
   stats: { brierIndex:{name:'Brier overall index',unit:'index',better:'higher'}, datasetIndex:{name:'Brier dataset index',unit:'index',better:'higher'}, marketIndex:{name:'Brier market index',unit:'index',better:'higher'}, questions:{name:'Questions',unit:'count'}, datasetQuestions:{name:'Dataset questions',unit:'count'}, marketQuestions:{name:'Market questions',unit:'count'}, pctRankedFirst:{name:'Percent ranked first',unit:'%',better:'higher'}, pctRankedTop5:{name:'Percent ranked in top five',unit:'%',better:'higher'}, peer:{name:'Peer score',unit:'score'}, brierSkillScore:{name:'Brier skill score',unit:'score',better:'higher'}, supersBeatForecasterPBelow:{name:'Superforecaster beats forecaster p value below threshold',unit:'score',better:'lower'}, forecasterBeatsPublicP:{name:'P value for forecaster beating public',unit:'score',better:'lower'}, supersBeatForecasterP:{name:'P value for superforecasters beating forecaster',unit:'score',better:'lower'}, forecasterBeatsPublicPBelow:{name:'Forecaster beats public p value below threshold',unit:'score',better:'lower'} },
   url: 'https://www.forecastbench.org/leaderboards/',
@@ -86,8 +95,17 @@ const board: Leaderboard = {
   fetch: () => fetchForecastRows(FEED, 'Brier Overall'),
 };
 export async function fetchForecastRows(feed: string, metric: 'Overall' | 'Brier Overall' = 'Overall'): Promise<LeaderboardRow[]> {
+  return parseForecastRows(await fetchText(feed), metric);
+}
+
+// The tournament CSV includes unranked experiments. See the ForecastBench changelog for December 3, 2026.
+// An empty Rank is meaningful. A missing column is a changed format.
+export function parseForecastRows(csv: string, metric: 'Overall' | 'Brier Overall'): LeaderboardRow[] {
     const rows: LeaderboardRow[] = [];
-    const data = parseCsv(await fetchText(feed));
+    const data = parseCsv(csv);
+    if (metric === 'Brier Overall' && !data.some(r => /^[1-9]\d*$/.test(r.Rank?.trim()))) {
+      throw new Error('ForecastBench tournament has no ranked rows');
+    }
     const seen = new Set<string>();
     for (const r of data) {
       if (r['Model Organization'] === 'ForecastBench' && !r.Model?.startsWith('LLM Crowd')) continue;
@@ -127,7 +145,12 @@ export async function fetchForecastRows(feed: string, metric: 'Overall' | 'Brier
         metrics.ciLow = Number(ci[1]);
         metrics.ciHigh = Number(ci[2]);
       }
-      rows.push({ ...identity, score, submitter: r.Team, metrics });
+      const rank = r.Rank?.trim();
+      if (metric === 'Brier Overall' && (rank === undefined || (rank && !/^[1-9]\d*$/.test(rank)))) {
+        throw new Error('Invalid ForecastBench tournament rank');
+      }
+      const archive = metric === 'Brier Overall' && rank === '';
+      rows.push({ ...identity, score, submitter: r.Team, metrics, ...(archive && { source: 'archive' }) });
     }
     return rows;
 }
