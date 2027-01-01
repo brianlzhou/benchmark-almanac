@@ -180,3 +180,51 @@ test('X keeps independent launches and links from earlier attempts without retir
   assert.deepEqual(remaining(), []);
   assert.deepEqual(leads, [project, project, project]);
 });
+
+// The shape of the 13 answers that the daily scan rejected from 2026-12-22 to 2026-12-30.
+const trailing = 'model output was not valid JSON: trailing characters at line 1 column 16';
+const several = (text: string, extra = {}) => JSON.stringify({
+  type: 'result', subtype: 'error_max_structured_output_retries', is_error: true, stopReason: 'end_turn',
+  structuredOutput: null, structuredOutputError: trailing, errors: [trailing], text, ...extra,
+});
+
+test('X accepts the last of several whole answers when only Grok\'s own parser failed', async t => {
+  const found = JSON.stringify({ launches: [lead] });
+  for (const [answer, finds] of [[several(empty + empty), 0], [several(`${empty}\n${empty}${found}`), 1], [several(JSON.stringify({ launches: [placeholder] }) + empty), 0]] as const) {
+    const { reader, remaining, leads } = fixture(t, ['names']);
+    await scanX(reader, async () => answer);
+    assert.deepEqual(remaining(), []);
+    assert.equal(leads.length, finds);
+  }
+  // the daily job's wrapper exits 65 with the same answer
+  const { reader, remaining } = fixture(t, ['names']);
+  await scanX(reader, async () => { throw Object.assign(new Error('exit 65'), { code: 65, stdout: several(empty + empty) }); });
+  assert.deepEqual(remaining(), []);
+});
+
+test('X keeps a search due when several answers come with any other fault', async t => {
+  const { reader, remaining } = fixture(t, ['names']);
+  const other = 'model output was not valid JSON: EOF while parsing';
+  for (const answer of [
+    several(empty), several(empty + '{"launches":['), several(empty + 'Nothing found.' + empty), several(empty + '{}'),
+    several(empty + JSON.stringify({ launches: [placeholder] })), several(empty + empty, { stopReason: 'max_tokens' }),
+    several(empty + empty, { subtype: 'error_max_turns' }), several(empty + empty, { errors: [trailing, 'failed'] }),
+    several(empty + empty, { structuredOutputError: other, errors: [other] }), several(empty + empty, { error: 'failed' }),
+  ]) {
+    await assert.rejects(scanX(reader, async () => answer), /every X search failed/);
+    await assert.rejects(scanX(reader, async () => { throw Object.assign(new Error('exit 65'), { code: 65, stdout: answer }); }), /every X search failed/);
+    assert.deepEqual(remaining(), ['names']);
+  }
+  // any other nonzero exit is a failure, whatever the answer says
+  await assert.rejects(scanX(reader, async () => { throw Object.assign(new Error('exit 1'), { code: 1, stdout: several(empty + empty) }); }), /every X search failed/);
+  assert.deepEqual(remaining(), ['names']);
+});
+
+test('X names the real reason a Grok run failed, not the hook notice printed before it', async t => {
+  const { reader } = fixture(t, ['names']);
+  const notes: string[] = [];
+  reader.note = n => { notes.push(n); };
+  const stderr = 'Hooks loaded with 26 errors. See /hooks or grok inspect.\nError: Internal error: {\n  "message": "The model did not answer within 300s, the headless retry deadline.",\n  "error_kind": "retry_deadline"\n}\n';
+  await assert.rejects(scanX(reader, async () => { throw Object.assign(new Error('exit 1'), { code: 1, stdout: '{"type":"error"}', stderr }); }), /every X search failed/);
+  assert.ok(notes.some(n => n.endsWith(': The model did not answer within 300s, the headless retry deadline.')), notes.join(' | '));
+});

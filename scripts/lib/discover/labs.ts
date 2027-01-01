@@ -133,7 +133,7 @@ export async function labs(r: Reader) {
   }
   type M = { id: string; lastModified?: string; createdAt?: string };
   for (const org of HF_ORGS) {
-    const models = await r.json<M[]>(`https://huggingface.co/api/models?author=${org}&sort=lastModified&direction=-1&limit=10&expand[]=lastModified&expand[]=createdAt`).catch(() => [] as M[]);
+    const models = await r.json<M[]>(`https://huggingface.co/api/models?author=${org}&sort=lastModified&direction=-1&limit=10&expand[]=lastModified&expand[]=createdAt`).catch((e: Error) => (r.note(`${org} on Hugging Face failed: ${e.message}`), [] as M[]));
     for (const m of models.filter((x) => (x.lastModified ?? '').slice(0, 10) >= FROM && !COPY.test(x.id)).slice(0, 4)) {
       const card = await r.text(`https://huggingface.co/${m.id}/raw/main/README.md`).catch(() => '');
       if (!card) continue;
