@@ -166,8 +166,16 @@ const HARBOR_KEY = 'sb_publishable_Z-vuQbpvpG-PStjbh4yE0Q_e-d3MTIH';
 export async function harbor(r: Reader) {
   type V = { version: string; description: string | null; published_at: string | null; yanked_at: string | null };
   type P = { name: string; created_at: string; org: { name: string } | null; dataset_version: V[] };
-  const q = `select=name,created_at,org:org_id(name),dataset_version(version,description,published_at,yanked_at)&type=eq.dataset&visibility=eq.public&is_temporary=eq.false&created_at=gte.${FROM}&order=created_at.desc&limit=500`;
-  const list = await r.json<P[]>(`${HARBOR}/package?${q}`, { headers: { apikey: HARBOR_KEY, authorization: `Bearer ${HARBOR_KEY}` } });
+  // Ordered by name, with the date read here: the server stops a query that filters or sorts datasets by date
+  // ("canceling statement due to statement timeout", HTTP 500).
+  const q = 'select=name,created_at,org:org_id(name),dataset_version(version,description,published_at,yanked_at)&type=eq.dataset&visibility=eq.public&is_temporary=eq.false&order=name';
+  const all: P[] = [];
+  for (let offset = 0; offset < 20_000; offset += 1000) {
+    const page = await r.json<P[]>(`${HARBOR}/package?${q}&limit=1000&offset=${offset}`, { headers: { apikey: HARBOR_KEY, authorization: `Bearer ${HARBOR_KEY}` }, tries: 4, wait: 5000 });
+    all.push(...page);
+    if (page.length < 1000) break;
+  }
+  const list = all.filter((p) => p.created_at.slice(0, 10) >= FROM);
   r.read(list.length);
   for (const p of list) {
     const live = p.dataset_version.filter((v) => !v.yanked_at).sort((a, b) => (b.published_at ?? '').localeCompare(a.published_at ?? ''));

@@ -156,6 +156,24 @@ function reportedError(d: Record<string, unknown>) {
       (typeof s !== 'string' || /error|fail|abort|cancel|truncat|incomplete|timeout|max[_ -]?(tokens|turns)|length|content_filter/i.test(s)));
 }
 
+/** Grok writes `{"launches":[]}` before its searches and its answer after the last one. When one model call wrote all
+ * of it, Grok's own parser stops at the second object and reports an error, although the run ended normally. That
+ * rejected 13 finished answers from 2026-12-22 to 2026-12-30, and the scan paid for the same searches again.
+ * The last object is the answer. Every other error, and text that is not whole answers only, stays an error. */
+function lastOfSeveral(d: Record<string, unknown>): unknown {
+  const said = d.structuredOutputError;
+  if (d.structuredOutput !== null || d.subtype !== 'error_max_structured_output_retries' || d.stopReason !== 'end_turn' ||
+      typeof said !== 'string' || !said.startsWith('model output was not valid JSON: trailing characters') ||
+      !Array.isArray(d.errors) || d.errors.some((e) => e !== said) || typeof d.text !== 'string' ||
+      reportedError({ ...d, subtype: 'success', is_error: false, errors: [], structuredOutputError: undefined })) return;
+  try {
+    const answers = JSON.parse(`[${d.text.replace(/\}\s*\{/g, '},{')}]`) as ({ launches?: unknown } | null)[];
+    if (answers.length > 1 && answers.every((a) => Array.isArray(a?.launches))) return answers.at(-1);
+  } catch {
+    // a broken answer among them, so the search stays due
+  }
+}
+
 /** A zero exit code can still carry a provider error. Only a complete answer can retire a search.
  * Older CLI versions sometimes supplied the answer in text alone. An explicit structured result wins. */
 function coverageError(stdout: string): string | undefined {
@@ -165,8 +183,9 @@ function coverageError(stdout: string): string | undefined {
     if (!d || typeof d !== 'object' || Array.isArray(d)) return invalid;
     if (d.text !== undefined && typeof d.text !== 'string') return invalid;
     if (d.type !== undefined && d.type !== 'result') return invalid;
-    if (reportedError(d)) return 'Grok reported an error';
-    const answer = Object.hasOwn(d, 'structuredOutput') ? d.structuredOutput : JSON.parse(d.text);
+    const last = lastOfSeveral(d) as { launches?: unknown } | undefined;
+    if (!last && reportedError(d)) return 'Grok reported an error';
+    const answer = last ?? (Object.hasOwn(d, 'structuredOutput') ? d.structuredOutput : JSON.parse(d.text));
     if (!Array.isArray(answer?.launches) || reportedError(answer)) return invalid;
     for (const l of answer.launches) {
       if (!hasPost(l) || typeof l.date !== 'string' || !l.date.trim() ||
@@ -232,13 +251,18 @@ const RUN_SECONDS = 600;
 const AT_ONCE = 4;
 export const X_SECONDS = 2400;
 const DONE = 'xSlices';
+// The daily job's Grok wrapper exits with this code when Grok itself finished and the wrapper doubts the answer.
+const DOUBTED = 65;
 
 /** Why a Grok run failed, in a few words: the error of a killed run quotes the whole prompt. */
 const why = (e: unknown) => {
   const x = e as { killed?: boolean; signal?: string; stderr?: string; message?: string } | undefined;
   if (x?.killed || x?.signal === 'SIGTERM') return `no answer in ${RUN_SECONDS} s`;
-  const text = String(x?.stderr || x?.message || e).replace(/^Command failed:[^\n]*\n?/, '').trim();
-  return (text.split('\n').find(Boolean) ?? 'Grok failed').slice(0, 100);
+  const text = String(x?.stderr || x?.message || e).replace(/^Command failed:[^\n]*\n?/, '')
+    // Grok prints this notice first on every run here. It is about other tools' hook files and never the reason.
+    .replace(/^Hooks loaded with \d+ errors?\..*$/gm, '').trim();
+  const said = text.match(/"message":\s*"([^"]+)"/)?.[1];
+  return (said ?? text.split('\n').find(Boolean) ?? 'Grok failed').slice(0, 100);
 };
 
 export async function xGrok(r: Reader) {
@@ -293,9 +317,9 @@ export async function scanX(r: Reader, ask: (slice: XSlice) => Promise<string>) 
       return { launches: xLaunches(stdout), error: coverageError(stdout) };
     } catch (e) {
       // execFile rejects a nonzero exit, but its stdout may include an earlier valid answer.
-      const stdout = (e as { stdout?: unknown })?.stdout;
+      const { stdout, code } = (e ?? {}) as { stdout?: unknown; code?: unknown };
       if (typeof stdout !== 'string' || !stdout) throw e;
-      return { launches: xLaunches(stdout), error: why(e) };
+      return { launches: xLaunches(stdout), error: code === DOUBTED ? coverageError(stdout) : why(e) };
     } finally {
       timing.push(`${sliceId(s)} ${Math.round((Date.now() - t0) / 1000)} s`);
     }

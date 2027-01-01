@@ -127,8 +127,8 @@ export function launchSite(html: string, title: string): { name: string; url: st
  * that launches its own benchmarks (`launches`, the org it names) also gets the benchmark a post introduces, and
  * `mentions: false` skips the other names, for a publisher that writes mostly about other things.
  */
-async function newsletter(r: Reader, o: { source: string; feed: string; own: RegExp; evalSection?: RegExp; posts?: RegExp; launches?: string; mentions?: boolean; stories?: boolean }) {
-  const items = parseFeed(await r.text(o.feed)).filter((it) => it.date >= FROM && (!o.posts || o.posts.test(it.title)));
+async function newsletter(r: Reader, o: { source: string; feed: string; own: RegExp; evalSection?: RegExp; posts?: RegExp; textToo?: boolean; titles?: boolean; launches?: string; mentions?: boolean; stories?: boolean }) {
+  const items = parseFeed(await r.text(o.feed)).filter((it) => it.date >= FROM && (!o.posts || o.posts.test(o.textToo ? `${it.title} ${stripTags(it.html)}` : it.title)));
   r.read(items.length);
   for (const it of items) {
     if (o.launches) {
@@ -140,6 +140,9 @@ async function newsletter(r: Reader, o: { source: string; feed: string; own: Reg
       const site = found.length ? undefined : launchSite(it.html, it.title);
       if (site) r.add({ key: key(site.name), name: site.name, title: it.title, url: site.url, org: o.launches, introduced: true, stageA: 6, general: true }, { curated: { source: o.source, url: it.link } });
     }
+    // a link blog titles a post with the benchmark it writes about ("CompileBench: Can AI Compile 22-year-old Code?")
+    if (o.titles)
+      for (const nm of names(it.title)) r.add({ key: key(nm), name: nm, title: it.title, url: it.link, stageA: 5, general: true }, { curated: { source: o.source, url: it.link } });
     if (o.mentions === false) continue;
     // a newsletter that heads each story with a bold headline also names benchmarks whose names look like any other
     // word (Higgs-Multilingual, MatScope): storyBenchmarks reads them from the headline, the "Read more" link and the
@@ -164,12 +167,13 @@ export const zvi = (r: Reader) =>
 // Import AI leads many issues with a named benchmark, each story ending in a "Read more" link to the paper.
 export const importAi = (r: Reader) => newsletter(r, { source: 'Import AI', feed: 'https://jack-clark.net/feed/', own: /jack-clark\.net|importai\.substack\.com/, stories: true });
 
-// The Epoch Brief announces Epoch's own benchmarks and grades others under "Reviewing benchmarks".
+// Epoch AI's own feed lists its posts, reports and newsletter issues, with a summary of each. Its home page links the
+// feed. The newsletter's Substack feed refuses GitHub's computers (403 in 80 of 97 runs to 2027-01-01).
 export const epochSubstack = (r: Reader) =>
   newsletter(r, {
     source: 'The Epoch Brief',
-    feed: 'https://epochai.substack.com/feed',
-    own: /epochai\.substack\.com/,
+    feed: 'https://epoch.ai/atom.xml',
+    own: /(?:epochai\.substack\.com|\/\/(?:www\.)?epoch\.ai)/,
     evalSection: /reviewing benchmarks|how good is ai getting|new benchmark/i,
     launches: 'Epoch AI',
   });
@@ -198,9 +202,11 @@ export const lastWeekInAi = (r: Reader) =>
 export const alphasignal = (r: Reader) =>
   newsletter(r, { source: 'AlphaSignal', feed: 'https://alphasignal.ai/feed', own: /alphasignal\.ai/, evalSection: /benchmark|evals?|leaderboard/i });
 
+// Titles such as "CompileBench" hold no whole word like "benchmark", so a title can also end in Bench, and the text counts.
+const EVAL_POST = /bench(?:es|mark\w*)?\b|\bevals?\b|\bleaderboard|\barena\b/i;
 // Simon Willison's Weblog: tracks practical developer, agent, and coding benchmarks launched outside papers.
 export const simonWillison = (r: Reader) =>
-  newsletter(r, { source: "Simon Willison's Weblog", feed: 'https://simonwillison.net/atom/everything/', own: /simonwillison\.net/, posts: /\b(benchmark|eval|evals|leaderboard|arena)\b/i });
+  newsletter(r, { source: "Simon Willison's Weblog", feed: 'https://simonwillison.net/atom/everything/', own: /simonwillison\.net/, posts: EVAL_POST, textToo: true, titles: true });
 
 // METR Blog: announces METR's own autonomy, time-horizon, and capability evaluations via official RSS.
 export const metrBlog = (r: Reader) =>
@@ -255,7 +261,7 @@ export async function lesswrongEvals(r: Reader) {
         body: JSON.stringify({ query }),
         timeout: 30_000,
       })
-      .catch(() => ({ data: undefined }));
+      .catch((e: Error) => (r.note(`one tag failed: ${e.message}`), { data: undefined }));
     all.push(...(res.data?.posts?.results ?? []));
   }
   const posts = parseLesswrongPosts(all, FROM);
