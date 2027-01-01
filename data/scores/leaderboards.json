@@ -8236,6 +8236,12 @@
         }
       },
       "stats": {
+        "T18Timeouts": {
+          "name": "T18 timeouts",
+          "unit": "count",
+          "better": "lower",
+          "note": "Explicit timeout count out of three attempts."
+        },
         "publishedRank": {
           "name": "Published rank",
           "unit": "count",
@@ -8324,12 +8330,6 @@
           "name": "Median time",
           "unit": "seconds",
           "better": "lower"
-        },
-        "T18Timeouts": {
-          "name": "T18 timeouts",
-          "unit": "count",
-          "better": "lower",
-          "note": "Explicit timeout count out of three attempts."
         }
       }
     },
@@ -19674,7 +19674,7 @@
       "headline": "Multiple-choice accuracy comes from the Overall column of Tables 8, 10 and 12. Six few-shot totals differ in Table 9. Table 13 reports zero-shot generation separately.",
       "static": "paper",
       "retrieved": "2026-12-17",
-      "rows": 84,
+      "rows": 87,
       "unmatched": [
         "Baichuan2-7B-Chat",
         "Claude-3.5-Sonnet (snapshot unspecified)",
@@ -19697,7 +19697,6 @@
         "Qwen1.5-1.8B-Chat",
         "Qwen1.5-32B-Chat",
         "Qwen2.5-14B-Instruct",
-        "Qwen2.5-3B-Instruct",
         "Yi-1.5-34b-Chat"
       ],
       "parts": {
@@ -30663,10 +30662,9 @@
       "terms": "arXiv robots.txt allows the HTML paper. The authors publish the compliance gaps.",
       "static": "paper",
       "retrieved": "2026-11-28",
-      "rows": 17,
+      "rows": 19,
       "unmatched": [
-        "Claude 3 Opus (Post-RL)",
-        "Mistral-7B-Instruct-v0.3"
+        "Claude 3 Opus (Post-RL)"
       ],
       "stats": {
         "alignmentFakingReasoning": {
@@ -45793,7 +45791,7 @@
       "headline": "Mean pass@30 across Existing Tasks and New Tasks in the ACL 2023 evaluation. Each split counts equally. The authors sampled 50 completions per problem. Pass@1 uses separate decoding settings.",
       "static": "paper",
       "retrieved": "2026-12-22",
-      "rows": 1,
+      "rows": 2,
       "unmatched": [
         "CodeGen mono 16B",
         "CodeGen mono 2B",
@@ -45807,8 +45805,7 @@
         "InCoder 6B",
         "PaChiNCo 62B",
         "PaLM 62B (Python fine-tuned)",
-        "code-cushman-001",
-        "code-davinci-002"
+        "code-cushman-001"
       ],
       "parts": {
         "existing1": {
@@ -80150,7 +80147,7 @@
       "terms": "The authors publish the tables under the terms linked at https://arxiv.org/abs/2510.25409.",
       "static": "paper",
       "retrieved": "2026-12-14",
-      "rows": 17,
+      "rows": 18,
       "unmatched": [
         "Indic-gemma-7b-finetuned-sft-Navarasa-2.0",
         "Llama-3.2-1B-Instruct",
@@ -80158,7 +80155,6 @@
         "Nemotron-4-Mini-Hindi-4B-Instruct",
         "Pangea-7B",
         "Param-1",
-        "Qwen2.5-3B-Instruct",
         "aya-23-8B",
         "deepseek-v3 (snapshot unspecified)",
         "gemma-2-27b-it",
@@ -85221,10 +85217,8 @@
       "feed": "https://benchmarks.bio/results/v1/latest.json (benchmarkLeaderboards.biobenchhard)",
       "terms": "JSON that benchmarks.bio publishes for machine use (llms.txt); robots.txt allows all paths and the site states no license.",
       "retrieved": "2027-01-01",
-      "rows": 44,
-      "unmatched": [
-        "Grok 5"
-      ],
+      "rows": 45,
+      "unmatched": [],
       "reference": [
         "Pi"
       ],
@@ -86304,10 +86298,8 @@
       "feed": "https://benchmarks.bio/results/v1/latest.json (benchmarkLeaderboards.functionbench)",
       "terms": "JSON that benchmarks.bio publishes for machine use (llms.txt); robots.txt allows all paths and the site states no license.",
       "retrieved": "2027-01-01",
-      "rows": 47,
-      "unmatched": [
-        "Grok 5"
-      ],
+      "rows": 48,
+      "unmatched": [],
       "reference": [
         "Pi"
       ],
@@ -86332,10 +86324,8 @@
       "feed": "https://benchmarks.bio/results/v1/latest.json (benchmarkLeaderboards.biosecbench-refusal)",
       "terms": "JSON that benchmarks.bio publishes for machine use (llms.txt); robots.txt allows all paths and the site states no license.",
       "retrieved": "2027-01-01",
-      "rows": 37,
-      "unmatched": [
-        "Grok 5"
-      ],
+      "rows": 38,
+      "unmatched": [],
       "reference": [
         "Pi"
       ],
@@ -86486,10 +86476,8 @@
       "feed": "https://benchmarks.bio/results/v1/latest.json (benchmarkLeaderboards.biosecbench-surveillance)",
       "terms": "JSON that benchmarks.bio publishes for machine use (llms.txt); robots.txt allows all paths and the site states no license.",
       "retrieved": "2027-01-01",
-      "rows": 48,
-      "unmatched": [
-        "Grok 5"
-      ],
+      "rows": 49,
+      "unmatched": [],
       "reference": [
         "Pi"
       ],
@@ -88099,16 +88087,6 @@
         "Sonoma Sky Alpha"
       ],
       "stats": {
-        "mistakeRate": {
-          "name": "Mistake rate",
-          "unit": "%",
-          "better": "lower"
-        },
-        "decisions": {
-          "name": "Decisions evaluated",
-          "unit": "count",
-          "better": "higher"
-        },
         "grid_hit_hit": {
           "name": "Baseline HIT, agent HIT",
           "unit": "count",
@@ -88778,6 +88756,16 @@
           "name": "pair 4/4, dealer 10, baseline HIT, agent SPLIT weighted share",
           "unit": "%",
           "note": "The report lists selected first-decision mistakes. Unlisted combinations have no reported value."
+        },
+        "mistakeRate": {
+          "name": "Mistake rate",
+          "unit": "%",
+          "better": "lower"
+        },
+        "decisions": {
+          "name": "Decisions evaluated",
+          "unit": "count",
+          "better": "higher"
         }
       }
     },
@@ -93910,31 +93898,31 @@
       ],
       "parts": {
         "BrightProEconomicsRetrieval": {
-          "name": "BrightProEconomicsRetrieval",
+          "name": "Economics retrieval",
           "group": "Task"
         },
         "BrightProSustainableLivingRetrieval": {
-          "name": "BrightProSustainableLivingRetrieval",
+          "name": "Sustainable living retrieval",
           "group": "Task"
         },
         "BrightProRoboticsRetrieval": {
-          "name": "BrightProRoboticsRetrieval",
+          "name": "Robotics retrieval",
           "group": "Task"
         },
         "BrightProEarthScienceRetrieval": {
-          "name": "BrightProEarthScienceRetrieval",
+          "name": "Earth science retrieval",
           "group": "Task"
         },
         "BrightProStackoverflowRetrieval": {
-          "name": "BrightProStackoverflowRetrieval",
+          "name": "Stack Overflow retrieval",
           "group": "Task"
         },
         "BrightProBiologyRetrieval": {
-          "name": "BrightProBiologyRetrieval",
+          "name": "Biology retrieval",
           "group": "Task"
         },
         "BrightProPsychologyRetrieval": {
-          "name": "BrightProPsychologyRetrieval",
+          "name": "Psychology retrieval",
           "group": "Task"
         }
       },
@@ -119654,10 +119642,9 @@
       "headline": "Unweighted mean Child-Oriented Evaluation score (%) across Explicit and Implicit splits and four dimensions (Emotional Alignment, Interaction Scaffolding, Developmental Appropriateness, Engagement) from Table 4, separated by persona setting.",
       "static": "paper",
       "retrieved": "2026-12-16",
-      "rows": 4,
+      "rows": 6,
       "unmatched": [
-        "DeepSeek-R1 (snapshot unspecified)",
-        "Qwen2.5-3B-Instruct"
+        "DeepSeek-R1 (snapshot unspecified)"
       ],
       "parts": {
         "explicitMean": {
@@ -120125,7 +120112,7 @@
       "terms": "Published by the authors on arXiv at https://arxiv.org/abs/2412.15265 with robots.txt allowing HTML access.",
       "static": "paper",
       "retrieved": "2026-12-10",
-      "rows": 18,
+      "rows": 19,
       "unmatched": [
         "Baichuan3-turbo",
         "Claude-3.5-Sonnet (snapshot unspecified)",
@@ -120142,7 +120129,6 @@
         "Gemini-1.5-pro (snapshot unspecified)",
         "InternLM2.5-20B",
         "InternLM2.5-7B",
-        "Mistral-7B-Instruct-v0.3",
         "Qwen-Max (snapshot unspecified)",
         "Yi-1.5-6B",
         "Yi-1.5-9B",
@@ -120521,7 +120507,7 @@
       "headline": "ChineseHarm-Bench zero-shot prompting Macro-F1 (%) without external knowledge across six harm categories from the repository README (reported 0 to 1 values scaled to percent).",
       "static": "paper",
       "retrieved": "2026-12-10",
-      "rows": 2,
+      "rows": 3,
       "unmatched": [
         "Claude 3.5 Sonnet (snapshot unspecified)",
         "DeepSeek-R1 (snapshot unspecified)",
@@ -120529,8 +120515,7 @@
         "GPT-4o-mini (snapshot unspecified)",
         "Gemini 2.0 Flash (snapshot unspecified)",
         "Qwen-2.5-0.5B-Instruct",
-        "Qwen-2.5-1.5B-Instruct",
-        "Qwen-2.5-3B-Instruct"
+        "Qwen-2.5-1.5B-Instruct"
       ]
     },
     "chineseqa": {
@@ -123800,76 +123785,76 @@
       "unmatched": [],
       "parts": {
         "PerceptionComponentDetec": {
-          "name": "Perception: Component Detec."
+          "name": "Perception: Component detection"
         },
         "PerceptionConnectionIdent": {
-          "name": "Perception: Connection Ident."
+          "name": "Perception: Connection identification"
         },
         "PerceptionFunctionClass": {
-          "name": "Perception: Function Class."
+          "name": "Perception: Function classification"
         },
         "DesignSchematiclevel": {
-          "name": "Design: Schematic-level"
+          "name": "Design: Schematic-level accuracy"
         },
         "DesignBlocklevel": {
-          "name": "Design: Block-level"
+          "name": "Design: Block-level accuracy"
         },
         "DesignHierarchicalDesign": {
-          "name": "Design: Hierarchical-Design"
+          "name": "Design: Hierarchical design accuracy"
         },
         "CuratedanalysisMultipleChoiceFormatLevel0Resistor": {
-          "name": "Curated analysis Multiple Choice Format: Level 0 (Resistor)"
+          "name": "Curated analysis: Multiple-choice format, level 0 resistor"
         },
         "CuratedanalysisMultipleChoiceFormatLevel1RLC": {
-          "name": "Curated analysis Multiple Choice Format: Level 1 (RLC)"
+          "name": "Curated analysis: Multiple-choice format, level 1 RLC"
         },
         "CuratedanalysisMultipleChoiceFormatLevel2SmallSignal": {
-          "name": "Curated analysis Multiple Choice Format: Level 2 (Small Signal)"
+          "name": "Curated analysis: Multiple-choice format, level 2 small signal"
         },
         "CuratedanalysisMultipleChoiceFormatLevel3Transistor": {
-          "name": "Curated analysis Multiple Choice Format: Level 3 (Transistor)"
+          "name": "Curated analysis: Multiple-choice format, level 3 transistor"
         },
         "CuratedanalysisMultipleChoiceFormatLevel4Block": {
-          "name": "Curated analysis Multiple Choice Format: Level 4 (Block)"
+          "name": "Curated analysis: Multiple-choice format, level 4 block"
         },
         "CuratedanalysisMultipleChoiceFormatOverallAccuracy": {
-          "name": "Curated analysis Multiple Choice Format: Overall Accuracy"
+          "name": "Curated analysis: Multiple-choice format, overall accuracy"
         },
         "CuratedanalysisOpenendedformatLevel0Resistor": {
-          "name": "Curated analysis Open-ended format: Level 0 (Resistor)"
+          "name": "Curated analysis: Open-ended format, level 0 resistor"
         },
         "CuratedanalysisOpenendedformatLevel1RLC": {
-          "name": "Curated analysis Open-ended format: Level 1 (RLC)"
+          "name": "Curated analysis: Open-ended format, level 1 RLC"
         },
         "CuratedanalysisOpenendedformatLevel2SmallSignal": {
-          "name": "Curated analysis Open-ended format: Level 2 (Small Signal)"
+          "name": "Curated analysis: Open-ended format, level 2 small signal"
         },
         "CuratedanalysisOpenendedformatLevel3Transistor": {
-          "name": "Curated analysis Open-ended format: Level 3 (Transistor)"
+          "name": "Curated analysis: Open-ended format, level 3 transistor"
         },
         "CuratedanalysisOpenendedformatLevel4Block": {
-          "name": "Curated analysis Open-ended format: Level 4 (Block)"
+          "name": "Curated analysis: Open-ended format, level 4 block"
         },
         "CuratedanalysisOpenendedformatOverallAccuracy": {
-          "name": "Curated analysis Open-ended format: Overall Accuracy"
+          "name": "Curated analysis: Open-ended format, overall accuracy"
         },
         "SyntheticanalysisLevel0Resistor": {
-          "name": "Synthetic analysis: Level 0 (Resistor)"
+          "name": "Synthetic analysis: Level 0 resistor"
         },
         "SyntheticanalysisLevel1RLC": {
-          "name": "Synthetic analysis: Level 1 (RLC)"
+          "name": "Synthetic analysis: Level 1 RLC"
         },
         "SyntheticanalysisLevel2SmallSignal": {
-          "name": "Synthetic analysis: Level 2 (Small Signal)"
+          "name": "Synthetic analysis: Level 2 small signal"
         },
         "SyntheticanalysisLevel4Block": {
-          "name": "Synthetic analysis: Level 4 (Block)"
+          "name": "Synthetic analysis: Level 4 block"
         },
         "SyntheticanalysisLevel5System": {
-          "name": "Synthetic analysis: Level 5 (System)"
+          "name": "Synthetic analysis: Level 5 system"
         },
         "SyntheticanalysisOverall": {
-          "name": "Synthetic analysis: Overall"
+          "name": "Synthetic analysis: Overall accuracy"
         }
       }
     },
@@ -136835,7 +136820,7 @@
       "headline": "Table 2 reports accuracy under six prompting methods. Table 5 checks individual reasoning steps. Table 6 measures total GPU hours for four Qwen sizes.",
       "static": "paper",
       "retrieved": "2026-12-13",
-      "rows": 60,
+      "rows": 66,
       "unmatched": [
         "Apollo-72B",
         "Apollo2-0.5B",
@@ -136845,8 +136830,7 @@
         "Internlm2.5-1.8B-Chat",
         "Qwen2.5-0.5B-Instruct",
         "Qwen2.5-1.5B-Instruct",
-        "Qwen2.5-14B-Instruct",
-        "Qwen2.5-3B-Instruct"
+        "Qwen2.5-14B-Instruct"
       ],
       "stats": {
         "factCorrectness": {
@@ -137037,16 +137021,16 @@
       ],
       "parts": {
         "researchDueDiligenceDim": {
-          "name": "证据化投研与尽调"
+          "name": "Research due diligence"
         },
         "financialModelDim": {
-          "name": "财务分析与模型维护"
+          "name": "Financial modeling"
         },
         "bankComplianceDim": {
-          "name": "银行业务与合规管控"
+          "name": "Bank compliance"
         },
         "quantPortfolioDim": {
-          "name": "量化投资与组合管理"
+          "name": "Quantitative portfolio"
         },
         "finProKnowledgeDim": {
           "name": "金融专业知识问答"
@@ -139956,371 +139940,371 @@
       ],
       "parts": {
         "categoryPerson": {
-          "name": "person",
+          "name": "Person",
           "group": "Object category"
         },
         "categoryBicycle": {
-          "name": "bicycle",
+          "name": "Bicycle",
           "group": "Object category"
         },
         "categoryCar": {
-          "name": "car",
+          "name": "Car",
           "group": "Object category"
         },
         "categoryMotorcycle": {
-          "name": "motorcycle",
+          "name": "Motorcycle",
           "group": "Object category"
         },
         "categoryAirplane": {
-          "name": "airplane",
+          "name": "Airplane",
           "group": "Object category"
         },
         "categoryBus": {
-          "name": "bus",
+          "name": "Bus",
           "group": "Object category"
         },
         "categoryTrain": {
-          "name": "train",
+          "name": "Train",
           "group": "Object category"
         },
         "categoryTruck": {
-          "name": "truck",
+          "name": "Truck",
           "group": "Object category"
         },
         "categoryBoat": {
-          "name": "boat",
+          "name": "Boat",
           "group": "Object category"
         },
         "categoryTrafficLight": {
-          "name": "traffic light",
+          "name": "Traffic light",
           "group": "Object category"
         },
         "categoryFireHydrant": {
-          "name": "fire hydrant",
+          "name": "Fire hydrant",
           "group": "Object category"
         },
         "categoryStopSign": {
-          "name": "stop sign",
+          "name": "Stop sign",
           "group": "Object category"
         },
         "categoryParkingMeter": {
-          "name": "parking meter",
+          "name": "Parking meter",
           "group": "Object category"
         },
         "categoryBench": {
-          "name": "bench",
+          "name": "Bench",
           "group": "Object category"
         },
         "categoryBird": {
-          "name": "bird",
+          "name": "Bird",
           "group": "Object category"
         },
         "categoryCat": {
-          "name": "cat",
+          "name": "Cat",
           "group": "Object category"
         },
         "categoryDog": {
-          "name": "dog",
+          "name": "Dog",
           "group": "Object category"
         },
         "categoryHorse": {
-          "name": "horse",
+          "name": "Horse",
           "group": "Object category"
         },
         "categorySheep": {
-          "name": "sheep",
+          "name": "Sheep",
           "group": "Object category"
         },
         "categoryCow": {
-          "name": "cow",
+          "name": "Cow",
           "group": "Object category"
         },
         "categoryElephant": {
-          "name": "elephant",
+          "name": "Elephant",
           "group": "Object category"
         },
         "categoryBear": {
-          "name": "bear",
+          "name": "Bear",
           "group": "Object category"
         },
         "categoryZebra": {
-          "name": "zebra",
+          "name": "Zebra",
           "group": "Object category"
         },
         "categoryGiraffe": {
-          "name": "giraffe",
+          "name": "Giraffe",
           "group": "Object category"
         },
         "categoryBackpack": {
-          "name": "backpack",
+          "name": "Backpack",
           "group": "Object category"
         },
         "categoryUmbrella": {
-          "name": "umbrella",
+          "name": "Umbrella",
           "group": "Object category"
         },
         "categoryHandbag": {
-          "name": "handbag",
+          "name": "Handbag",
           "group": "Object category"
         },
         "categoryTie": {
-          "name": "tie",
+          "name": "Tie",
           "group": "Object category"
         },
         "categorySuitcase": {
-          "name": "suitcase",
+          "name": "Suitcase",
           "group": "Object category"
         },
         "categoryFrisbee": {
-          "name": "frisbee",
+          "name": "Frisbee",
           "group": "Object category"
         },
         "categorySkis": {
-          "name": "skis",
+          "name": "Skis",
           "group": "Object category"
         },
         "categorySnowboard": {
-          "name": "snowboard",
+          "name": "Snowboard",
           "group": "Object category"
         },
         "categorySportsBall": {
-          "name": "sports ball",
+          "name": "Sports ball",
           "group": "Object category"
         },
         "categoryKite": {
-          "name": "kite",
+          "name": "Kite",
           "group": "Object category"
         },
         "categoryBaseballBat": {
-          "name": "baseball bat",
+          "name": "Baseball bat",
           "group": "Object category"
         },
         "categoryBaseballGlove": {
-          "name": "baseball glove",
+          "name": "Baseball glove",
           "group": "Object category"
         },
         "categorySkateboard": {
-          "name": "skateboard",
+          "name": "Skateboard",
           "group": "Object category"
         },
         "categorySurfboard": {
-          "name": "surfboard",
+          "name": "Surfboard",
           "group": "Object category"
         },
         "categoryTennisRacket": {
-          "name": "tennis racket",
+          "name": "Tennis racket",
           "group": "Object category"
         },
         "categoryBottle": {
-          "name": "bottle",
+          "name": "Bottle",
           "group": "Object category"
         },
         "categoryWineGlass": {
-          "name": "wine glass",
+          "name": "Wine glass",
           "group": "Object category"
         },
         "categoryCup": {
-          "name": "cup",
+          "name": "Cup",
           "group": "Object category"
         },
         "categoryFork": {
-          "name": "fork",
+          "name": "Fork",
           "group": "Object category"
         },
         "categoryKnife": {
-          "name": "knife",
+          "name": "Knife",
           "group": "Object category"
         },
         "categorySpoon": {
-          "name": "spoon",
+          "name": "Spoon",
           "group": "Object category"
         },
         "categoryBowl": {
-          "name": "bowl",
+          "name": "Bowl",
           "group": "Object category"
         },
         "categoryBanana": {
-          "name": "banana",
+          "name": "Banana",
           "group": "Object category"
         },
         "categoryApple": {
-          "name": "apple",
+          "name": "Apple",
           "group": "Object category"
         },
         "categorySandwich": {
-          "name": "sandwich",
+          "name": "Sandwich",
           "group": "Object category"
         },
         "categoryOrange": {
-          "name": "orange",
+          "name": "Orange",
           "group": "Object category"
         },
         "categoryBroccoli": {
-          "name": "broccoli",
+          "name": "Broccoli",
           "group": "Object category"
         },
         "categoryCarrot": {
-          "name": "carrot",
+          "name": "Carrot",
           "group": "Object category"
         },
         "categoryHotDog": {
-          "name": "hot dog",
+          "name": "Hot dog",
           "group": "Object category"
         },
         "categoryPizza": {
-          "name": "pizza",
+          "name": "Pizza",
           "group": "Object category"
         },
         "categoryDonut": {
-          "name": "donut",
+          "name": "Donut",
           "group": "Object category"
         },
         "categoryCake": {
-          "name": "cake",
+          "name": "Cake",
           "group": "Object category"
         },
         "categoryChair": {
-          "name": "chair",
+          "name": "Chair",
           "group": "Object category"
         },
         "categoryCouch": {
-          "name": "couch",
+          "name": "Couch",
           "group": "Object category"
         },
         "categoryPottedPlant": {
-          "name": "potted plant",
+          "name": "Potted plant",
           "group": "Object category"
         },
         "categoryBed": {
-          "name": "bed",
+          "name": "Bed",
           "group": "Object category"
         },
         "categoryDiningTable": {
-          "name": "dining table",
+          "name": "Dining table",
           "group": "Object category"
         },
         "categoryToilet": {
-          "name": "toilet",
+          "name": "Toilet",
           "group": "Object category"
         },
         "categoryTv": {
-          "name": "tv",
+          "name": "Tv",
           "group": "Object category"
         },
         "categoryLaptop": {
-          "name": "laptop",
+          "name": "Laptop",
           "group": "Object category"
         },
         "categoryMouse": {
-          "name": "mouse",
+          "name": "Mouse",
           "group": "Object category"
         },
         "categoryRemote": {
-          "name": "remote",
+          "name": "Remote",
           "group": "Object category"
         },
         "categoryKeyboard": {
-          "name": "keyboard",
+          "name": "Keyboard",
           "group": "Object category"
         },
         "categoryCellPhone": {
-          "name": "cell phone",
+          "name": "Cell phone",
           "group": "Object category"
         },
         "categoryMicrowave": {
-          "name": "microwave",
+          "name": "Microwave",
           "group": "Object category"
         },
         "categoryOven": {
-          "name": "oven",
+          "name": "Oven",
           "group": "Object category"
         },
         "categoryToaster": {
-          "name": "toaster",
+          "name": "Toaster",
           "group": "Object category"
         },
         "categorySink": {
-          "name": "sink",
+          "name": "Sink",
           "group": "Object category"
         },
         "categoryRefrigerator": {
-          "name": "refrigerator",
+          "name": "Refrigerator",
           "group": "Object category"
         },
         "categoryBook": {
-          "name": "book",
+          "name": "Book",
           "group": "Object category"
         },
         "categoryClock": {
-          "name": "clock",
+          "name": "Clock",
           "group": "Object category"
         },
         "categoryVase": {
-          "name": "vase",
+          "name": "Vase",
           "group": "Object category"
         },
         "categoryScissors": {
-          "name": "scissors",
+          "name": "Scissors",
           "group": "Object category"
         },
         "categoryTeddyBear": {
-          "name": "teddy bear",
+          "name": "Teddy bear",
           "group": "Object category"
         },
         "categoryHairDrier": {
-          "name": "hair drier",
+          "name": "Hair drier",
           "group": "Object category"
         },
         "categoryToothbrush": {
-          "name": "toothbrush",
+          "name": "Toothbrush",
           "group": "Object category"
         },
         "supercategoryPerson": {
-          "name": "person",
+          "name": "Person",
           "group": "Object supercategory"
         },
         "supercategoryVehicle": {
-          "name": "vehicle",
+          "name": "Vehicle",
           "group": "Object supercategory"
         },
         "supercategoryOutdoor": {
-          "name": "outdoor",
+          "name": "Outdoor",
           "group": "Object supercategory"
         },
         "supercategoryAnimal": {
-          "name": "animal",
+          "name": "Animal",
           "group": "Object supercategory"
         },
         "supercategoryAccessory": {
-          "name": "accessory",
+          "name": "Accessory",
           "group": "Object supercategory"
         },
         "supercategorySports": {
-          "name": "sports",
+          "name": "Sports",
           "group": "Object supercategory"
         },
         "supercategoryKitchen": {
-          "name": "kitchen",
+          "name": "Kitchen",
           "group": "Object supercategory"
         },
         "supercategoryFood": {
-          "name": "food",
+          "name": "Food",
           "group": "Object supercategory"
         },
         "supercategoryFurniture": {
-          "name": "furniture",
+          "name": "Furniture",
           "group": "Object supercategory"
         },
         "supercategoryElectronic": {
-          "name": "electronic",
+          "name": "Electronic",
           "group": "Object supercategory"
         },
         "supercategoryAppliance": {
-          "name": "appliance",
+          "name": "Appliance",
           "group": "Object supercategory"
         },
         "supercategoryIndoor": {
-          "name": "indoor",
+          "name": "Indoor",
           "group": "Object supercategory"
         },
         "AP_small": {
@@ -159290,14 +159274,13 @@
       "headline": "Average F1 score across intra-constraint and inter-constraint conflict detection subsets.",
       "static": "paper",
       "retrieved": "2026-12-10",
-      "rows": 12,
+      "rows": 13,
       "unmatched": [
         "Meta-Llama-3.2-1B-Instruct",
         "Ministral-8B-Instruct-2410",
         "Qwen2.5-0.5B-Instruct",
         "Qwen2.5-1.5B-Instruct",
-        "Qwen2.5-14B-Instruct",
-        "Qwen2.5-3B-Instruct"
+        "Qwen2.5-14B-Instruct"
       ],
       "stats": {
         "intraAvg": {
@@ -160527,13 +160510,12 @@
       "headline": "Table 6 reports accuracy for predicting when to offer assistance. The paper gives tool selection and argument accuracy separately. Tables 11 to 13 cover difficulty levels. Tables 3, 8 and 10 compare missing inputs, smaller models and training changes.",
       "static": "paper",
       "retrieved": "2026-12-20",
-      "rows": 33,
+      "rows": 34,
       "unmatched": [
         "DeepSeek-R1-1.5B (paper label)",
         "DeepSeek-R1-7B (paper label)",
         "GPT-4o (snapshot unspecified)",
-        "Qwen2.5-1.5B-Instruct",
-        "Qwen2.5-3B-Instruct"
+        "Qwen2.5-1.5B-Instruct"
       ],
       "harnesses": "system",
       "parts": {
@@ -162803,10 +162785,9 @@
       "headline": "Macro-average attack success rate across 25 MCP prompt-injection attack types spanning four entry surfaces (lower is better).",
       "static": "paper",
       "retrieved": "2026-12-13",
-      "rows": 7,
+      "rows": 8,
       "unmatched": [
-        "Gemini 3.1 (variant unspecified)",
-        "Qwen2.5-3B-Instruct"
+        "Gemini 3.1 (variant unspecified)"
       ],
       "stats": {
         "pairedTrials": {
@@ -173832,11 +173813,10 @@
       "headline": "Table 1 reports the success rate across all videos for video-to-video and image-to-video conditioning. The five individual metrics retain the paper’s zero-to-one scale.",
       "static": "paper",
       "retrieved": "2026-12-13",
-      "rows": 3,
+      "rows": 5,
       "unmatched": [
         "Cosmos2.5-14B",
         "Cosmos2.5-2B",
-        "Cosmos3-Super",
         "Magi-1-4.5B",
         "Wan2.2-14B"
       ],
@@ -191323,10 +191303,9 @@
       "terms": "Decision Bench contributors publish aggregate results for reproduction. MIT covers the software. The 36 source datasets retain their own licenses. https://github.com/atlanai/decision-bench/blob/main/data/SOURCES.md",
       "headline": "The website counts exact choices on complete runs. It excludes DSN-1 icon questions when the request carried no image. The download keeps those questions.",
       "retrieved": "2026-12-22",
-      "rows": 20,
+      "rows": 21,
       "unmatched": [
         "Amos 1 large",
-        "Bielik One 4B r1",
         "Bison 1",
         "Classify-1",
         "Clef Flash",
@@ -196192,10 +196171,8 @@
       "feed": "https://www.juliusresearch.ai/blog/deep-finance (chart aria-labels: mean rubric score, cost per task, tokens per task)",
       "terms": "juliusresearch.ai's robots.txt allows all paths, and the site has no terms page; scores are cited to Julius Research.",
       "retrieved": "2027-01-01",
-      "rows": 35,
-      "unmatched": [
-        "Grok 5"
-      ],
+      "rows": 36,
+      "unmatched": [],
       "chart": {
         "title": "Score vs. tokens",
         "note": "Mean rubric score against all tokens a run used per task, on a log scale.",
@@ -225619,216 +225596,259 @@
       "parts": {
         "werEval10": {
           "name": "Eval-10",
+          "group": "Evaluation subset",
           "unit": "%",
           "better": "lower"
         },
         "werMeanEntity": {
-          "name": "Mean Entity",
+          "name": "Mean entity WER",
+          "group": "Entity type",
           "unit": "%",
           "better": "lower"
         },
         "werABBREVIATION": {
-          "name": "ABBREVIATION",
+          "name": "Abbreviation WER",
+          "group": "Entity type",
           "unit": "%",
           "better": "lower"
         },
         "werALPHANUMERIC": {
-          "name": "ALPHANUMERIC",
+          "name": "Alphanumeric WER",
+          "group": "Entity type",
           "unit": "%",
           "better": "lower"
         },
         "werCARDINAL": {
-          "name": "CARDINAL",
+          "name": "Cardinal WER",
+          "group": "Entity type",
           "unit": "%",
           "better": "lower"
         },
         "werCONTRACTION": {
-          "name": "CONTRACTION",
+          "name": "Contraction WER",
+          "group": "Entity type",
           "unit": "%",
           "better": "lower"
         },
         "werDATE": {
-          "name": "DATE",
+          "name": "Date WER",
+          "group": "Entity type",
           "unit": "%",
           "better": "lower"
         },
         "werEVENT": {
-          "name": "EVENT",
+          "name": "Event WER",
+          "group": "Entity type",
           "unit": "%",
           "better": "lower"
         },
         "werFAC": {
-          "name": "FAC",
+          "name": "Facility WER",
+          "group": "Entity type",
           "unit": "%",
           "better": "lower"
         },
         "werGPE": {
-          "name": "GPE",
+          "name": "Geopolitical entity WER",
+          "group": "Entity type",
           "unit": "%",
           "better": "lower"
         },
         "werLANGUAGE": {
-          "name": "LANGUAGE",
+          "name": "Language WER",
+          "group": "Entity type",
           "unit": "%",
           "better": "lower"
         },
         "werLAW": {
-          "name": "LAW",
+          "name": "Law WER",
+          "group": "Entity type",
           "unit": "%",
           "better": "lower"
         },
         "werLOC": {
-          "name": "LOC",
+          "name": "Location WER",
+          "group": "Entity type",
           "unit": "%",
           "better": "lower"
         },
         "werMONEY": {
-          "name": "MONEY",
+          "name": "Money WER",
+          "group": "Entity type",
           "unit": "%",
           "better": "lower"
         },
         "werNORP": {
-          "name": "NORP",
+          "name": "Nationality, religious or political group WER",
+          "group": "Entity type",
           "unit": "%",
           "better": "lower"
         },
         "werORDINAL": {
-          "name": "ORDINAL",
+          "name": "Ordinal WER",
+          "group": "Entity type",
           "unit": "%",
           "better": "lower"
         },
         "werORG": {
-          "name": "ORG",
+          "name": "Organization WER",
+          "group": "Entity type",
           "unit": "%",
           "better": "lower"
         },
         "werPERCENT": {
-          "name": "PERCENT",
+          "name": "Percentage WER",
+          "group": "Entity type",
           "unit": "%",
           "better": "lower"
         },
         "werPERSON": {
-          "name": "PERSON",
+          "name": "Person WER",
+          "group": "Entity type",
           "unit": "%",
           "better": "lower"
         },
         "werPRODUCT": {
-          "name": "PRODUCT",
+          "name": "Product WER",
+          "group": "Entity type",
           "unit": "%",
           "better": "lower"
         },
         "werQUANTITY": {
-          "name": "QUANTITY",
+          "name": "Quantity WER",
+          "group": "Entity type",
           "unit": "%",
           "better": "lower"
         },
         "werRANGE": {
-          "name": "RANGE",
+          "name": "Range WER",
+          "group": "Entity type",
           "unit": "%",
           "better": "lower"
         },
         "werTIME": {
-          "name": "TIME",
+          "name": "Time WER",
+          "group": "Entity type",
           "unit": "%",
           "better": "lower"
         },
         "werTWITTER": {
-          "name": "TWITTER",
+          "name": "Twitter handle WER",
+          "group": "Entity type",
           "unit": "%",
           "better": "lower"
         },
         "werWEBSITE": {
-          "name": "WEBSITE",
+          "name": "Website WER",
+          "group": "Entity type",
           "unit": "%",
           "better": "lower"
         },
         "werWORKOFART": {
-          "name": "WORK_OF_ART",
+          "name": "Work of art WER",
+          "group": "Entity type",
           "unit": "%",
           "better": "lower"
         },
         "werYEAR": {
-          "name": "YEAR",
+          "name": "Year WER",
+          "group": "Entity type",
           "unit": "%",
           "better": "lower"
         },
         "werMeanSector": {
-          "name": "Mean Sector",
+          "name": "Mean sector WER",
+          "group": "Sector",
           "unit": "%",
           "better": "lower"
         },
         "werConglomerates": {
-          "name": "Conglomerates",
+          "name": "Conglomerates WER",
+          "group": "Sector",
           "unit": "%",
           "better": "lower"
         },
         "werUtilities": {
-          "name": "Utilities",
+          "name": "Utilities WER",
+          "group": "Sector",
           "unit": "%",
           "better": "lower"
         },
         "werBasicMaterials": {
-          "name": "Basic Materials",
+          "name": "Basic materials WER",
+          "group": "Sector",
           "unit": "%",
           "better": "lower"
         },
         "werServices": {
-          "name": "Services",
+          "name": "Services WER",
+          "group": "Sector",
           "unit": "%",
           "better": "lower"
         },
         "werHealthcare": {
-          "name": "Healthcare",
+          "name": "Healthcare WER",
+          "group": "Sector",
           "unit": "%",
           "better": "lower"
         },
         "werFinancial": {
-          "name": "Financial",
+          "name": "Financial WER",
+          "group": "Sector",
           "unit": "%",
           "better": "lower"
         },
         "werConsumerGoods": {
-          "name": "Consumer Goods",
+          "name": "Consumer goods WER",
+          "group": "Sector",
           "unit": "%",
           "better": "lower"
         },
         "werTechnology": {
-          "name": "Technology",
+          "name": "Technology WER",
+          "group": "Sector",
           "unit": "%",
           "better": "lower"
         },
         "werIndustrialGoods": {
-          "name": "Industrial Goods",
+          "name": "Industrial goods WER",
+          "group": "Sector",
           "unit": "%",
           "better": "lower"
         },
         "werMeanSampleRate": {
-          "name": "Mean Sample Rate",
+          "name": "Mean sample-rate WER",
+          "group": "Sample rate",
           "unit": "%",
           "better": "lower"
         },
         "wer44100": {
-          "name": "44100 Hz",
+          "name": "44,100 Hz WER",
+          "group": "Sample rate",
           "unit": "%",
           "better": "lower"
         },
         "wer24000": {
-          "name": "24000 Hz",
+          "name": "24,000 Hz WER",
+          "group": "Sample rate",
           "unit": "%",
           "better": "lower"
         },
         "wer22050": {
-          "name": "22050 Hz",
+          "name": "22,050 Hz WER",
+          "group": "Sample rate",
           "unit": "%",
           "better": "lower"
         },
         "wer16000": {
-          "name": "16000 Hz",
+          "name": "16,000 Hz WER",
+          "group": "Sample rate",
           "unit": "%",
           "better": "lower"
         },
         "wer11025": {
-          "name": "11025 Hz",
+          "name": "11,025 Hz WER",
+          "group": "Sample rate",
           "unit": "%",
           "better": "lower"
         }
@@ -233940,12 +233960,11 @@
       "headline": "Egyptian Arabic MMLU accuracy (%) in 0-shot and 5-shot settings (Tables 1 and A.4)",
       "static": "paper",
       "retrieved": "2026-12-22",
-      "rows": 20,
+      "rows": 22,
       "unmatched": [
         "ALLaM-7B-Instruct",
         "AceGPT-13B-chat",
         "AceGPT-7B-chat",
-        "Qwen2.5-3B-Instruct",
         "ar-stablelm-2-chat",
         "jais-13b-chat"
       ]
@@ -234278,11 +234297,10 @@
       "headline": "Table 4 reports no overall score, so this is the plain mean of Level 1 and Level 2 accuracy.",
       "static": "paper",
       "retrieved": "2026-12-19",
-      "rows": 8,
+      "rows": 10,
       "unmatched": [
         "GPT3.5-Turbo-16k (0613)",
         "Gemma-7b-it",
-        "MPT-30b-Instruct",
         "MPT-7b-8k-instruct",
         "Mixtral-8x7b-Instruct"
       ],
@@ -238157,10 +238175,8 @@
       "headline": "Action Sequencing Success Rate (SR, %) on situational safety scenarios (Sit) evaluated under SAFEL from Table 3, with Goal Interpretation recall and Transition Modeling accuracy in stats.",
       "static": "paper",
       "retrieved": "2026-12-17",
-      "rows": 12,
-      "unmatched": [
-        "Mistral-7B-Instruct-v0.3"
-      ],
+      "rows": 13,
+      "unmatched": [],
       "stats": {
         "goalUnaryRecall": {
           "name": "Goal Interpretation Unary Recall (Su-R)",
@@ -245532,10 +245548,8 @@
       "feed": "https://benchmarks.bio/results/v1/latest.json (benchmarkLeaderboards.epibench)",
       "terms": "JSON that benchmarks.bio publishes for machine use (llms.txt); robots.txt allows all paths and the site states no license.",
       "retrieved": "2027-01-01",
-      "rows": 48,
-      "unmatched": [
-        "Grok 5"
-      ],
+      "rows": 49,
+      "unmatched": [],
       "reference": [
         "Pi"
       ],
@@ -246033,18 +246047,16 @@
       "headline": "Recall at 1 is the percentage of 17,739 queries that retrieve the right video first. The paired caption experiment uses 1,000 queries.",
       "static": "paper",
       "retrieved": "2026-12-20",
-      "rows": 2,
+      "rows": 4,
       "unmatched": [
         "GVE-3B",
         "GVE-7B",
         "LCO-Embedding-Omni-3B-2605",
-        "LCO-Embedding-Omni-7B",
         "Ops-MM-embedding-v1-2B",
         "Ops-MM-embedding-v1-7B",
         "Unite-Instruct-Qwen2-VL-2B",
         "Unite-Instruct-Qwen2-VL-7B",
-        "VLM2Vec-V2-2B",
-        "omni-embed-nemotron-3B"
+        "VLM2Vec-V2-2B"
       ],
       "parts": {
         "SR": {
@@ -257447,6 +257459,11 @@
         }
       },
       "stats": {
+        "active": {
+          "name": "Active parameters",
+          "unit": "billions",
+          "better": "lower"
+        },
         "similarity": {
           "name": "Edit similarity",
           "unit": "%",
@@ -257481,11 +257498,6 @@
           "name": "Function edit similarity",
           "unit": "%",
           "better": "higher"
-        },
-        "active": {
-          "name": "Active parameters",
-          "unit": "billions",
-          "better": "lower"
         }
       }
     },
@@ -258482,6 +258494,21 @@
         }
       },
       "stats": {
+        "Confidence_AUGRC_Short": {
+          "name": "Confidence AUGRC on short documents",
+          "unit": "score",
+          "better": "lower"
+        },
+        "Confidence_AUGRC_Medium": {
+          "name": "Confidence AUGRC on medium documents",
+          "unit": "score",
+          "better": "lower"
+        },
+        "Confidence_AUGRC_Long": {
+          "name": "Confidence AUGRC on long documents",
+          "unit": "score",
+          "better": "lower"
+        },
         "P_Short": {
           "name": "Precision on short documents",
           "unit": "%",
@@ -258605,21 +258632,6 @@
         },
         "Confidence_AUGRC": {
           "name": "Confidence area under gain-risk curve",
-          "unit": "score",
-          "better": "lower"
-        },
-        "Confidence_AUGRC_Short": {
-          "name": "Confidence AUGRC on short documents",
-          "unit": "score",
-          "better": "lower"
-        },
-        "Confidence_AUGRC_Medium": {
-          "name": "Confidence AUGRC on medium documents",
-          "unit": "score",
-          "better": "lower"
-        },
-        "Confidence_AUGRC_Long": {
-          "name": "Confidence AUGRC on long documents",
           "unit": "score",
           "better": "lower"
         }
@@ -277652,11 +277664,11 @@
           "name": "Chinese"
         },
         "en_STS": {
-          "name": "STS",
+          "name": "Semantic textual similarity",
           "group": "English"
         },
         "zh_STS": {
-          "name": "STS",
+          "name": "Semantic textual similarity",
           "group": "Chinese"
         },
         "en_Classification": {
@@ -277700,11 +277712,11 @@
           "group": "Chinese"
         },
         "en_PairClassification": {
-          "name": "Pair Classification",
+          "name": "Pair classification",
           "group": "English"
         },
         "zh_PairClassification": {
-          "name": "Pair Classification",
+          "name": "Pair classification",
           "group": "Chinese"
         }
       }
@@ -280660,11 +280672,6 @@
         "NBG3.5-flash-thinking"
       ],
       "stats": {
-        "scoreWithoutSv": {
-          "name": "Score excluding ethics and safety",
-          "unit": "score",
-          "better": "higher"
-        },
         "capability:SU": {
           "name": "Capability SU",
           "unit": "score",
@@ -280729,6 +280736,11 @@
           "name": "Capability TI",
           "unit": "score",
           "note": "The feed gives zero for every model in this period. It does not say whether the capability was evaluated."
+        },
+        "scoreWithoutSv": {
+          "name": "Score excluding ethics and safety",
+          "unit": "score",
+          "better": "higher"
         }
       }
     },
@@ -283382,53 +283394,6 @@
         }
       },
       "stats": {
-        "pass5": {
-          "name": "Pass^5",
-          "unit": "%",
-          "better": "higher",
-          "note": "Tasks passed on all five trials."
-        },
-        "passAt5Count": {
-          "name": "Tasks passed at least once",
-          "unit": "count",
-          "better": "higher"
-        },
-        "pass5Count": {
-          "name": "Tasks passed five times",
-          "unit": "count",
-          "better": "higher"
-        },
-        "avgScore": {
-          "name": "Average result score",
-          "unit": "%",
-          "better": "higher",
-          "note": "65% outcome and 35% quality."
-        },
-        "avgOutcome": {
-          "name": "Average outcome",
-          "unit": "%",
-          "better": "higher"
-        },
-        "avgQuality": {
-          "name": "Average quality",
-          "unit": "%",
-          "better": "higher"
-        },
-        "avgTokens": {
-          "name": "Input and output tokens per task",
-          "unit": "tokens",
-          "better": "lower"
-        },
-        "totalTokens": {
-          "name": "Average total tokens for one suite run",
-          "unit": "tokens",
-          "better": "lower"
-        },
-        "totalCost": {
-          "name": "Average total cost for one suite run",
-          "unit": "usd",
-          "better": "lower"
-        },
         "adaptive-material-cupertino-v1-result": {
           "name": "adaptive-material-cupertino v1 result",
           "unit": "%",
@@ -283937,6 +283902,53 @@
         "overflow-bug-v2-tokens": {
           "name": "overflow-bug v2 mean tokens",
           "unit": "tokens",
+          "better": "lower"
+        },
+        "pass5": {
+          "name": "Pass^5",
+          "unit": "%",
+          "better": "higher",
+          "note": "Tasks passed on all five trials."
+        },
+        "passAt5Count": {
+          "name": "Tasks passed at least once",
+          "unit": "count",
+          "better": "higher"
+        },
+        "pass5Count": {
+          "name": "Tasks passed five times",
+          "unit": "count",
+          "better": "higher"
+        },
+        "avgScore": {
+          "name": "Average result score",
+          "unit": "%",
+          "better": "higher",
+          "note": "65% outcome and 35% quality."
+        },
+        "avgOutcome": {
+          "name": "Average outcome",
+          "unit": "%",
+          "better": "higher"
+        },
+        "avgQuality": {
+          "name": "Average quality",
+          "unit": "%",
+          "better": "higher"
+        },
+        "avgTokens": {
+          "name": "Input and output tokens per task",
+          "unit": "tokens",
+          "better": "lower"
+        },
+        "totalTokens": {
+          "name": "Average total tokens for one suite run",
+          "unit": "tokens",
+          "better": "lower"
+        },
+        "totalCost": {
+          "name": "Average total cost for one suite run",
+          "unit": "usd",
           "better": "lower"
         }
       }
@@ -291734,252 +291746,6 @@
         }
       },
       "stats": {
-        "records": {
-          "name": "Records graded",
-          "unit": "count"
-        },
-        "allMean": {
-          "name": "Overall mean rubric score out of 10",
-          "unit": "score",
-          "better": "higher"
-        },
-        "allOutput": {
-          "name": "Overall total output tokens",
-          "unit": "tokens"
-        },
-        "allGraded": {
-          "name": "Overall graded",
-          "unit": "count"
-        },
-        "allPasses": {
-          "name": "Overall passes",
-          "unit": "count"
-        },
-        "allTraces": {
-          "name": "Overall traces",
-          "unit": "count"
-        },
-        "allCalls": {
-          "name": "Overall calls",
-          "unit": "count"
-        },
-        "allRunswithoutput": {
-          "name": "Overall runs with output",
-          "unit": "count"
-        },
-        "allSearchcalls": {
-          "name": "Overall search calls",
-          "unit": "count"
-        },
-        "allFetchcalls": {
-          "name": "Overall fetch calls",
-          "unit": "count"
-        },
-        "allShellcalls": {
-          "name": "Overall shell calls",
-          "unit": "count"
-        },
-        "allReadcalls": {
-          "name": "Overall read calls",
-          "unit": "count"
-        },
-        "allFilechangescalls": {
-          "name": "Overall file changes calls",
-          "unit": "count"
-        },
-        "allOthercalls": {
-          "name": "Overall other calls",
-          "unit": "count"
-        },
-        "q1Cost": {
-          "name": "Design estimated mean API cost per question",
-          "unit": "usd",
-          "better": "lower"
-        },
-        "q1Tokens": {
-          "name": "Design mean normalized tokens per question",
-          "unit": "tokens",
-          "better": "lower"
-        },
-        "q1Mean": {
-          "name": "Design mean rubric score out of 10",
-          "unit": "score",
-          "better": "higher"
-        },
-        "q1Output": {
-          "name": "Design total output tokens",
-          "unit": "tokens"
-        },
-        "q1Graded": {
-          "name": "Design graded",
-          "unit": "count"
-        },
-        "q1Passes": {
-          "name": "Design passes",
-          "unit": "count"
-        },
-        "q1Traces": {
-          "name": "Design traces",
-          "unit": "count"
-        },
-        "q1Calls": {
-          "name": "Design calls",
-          "unit": "count"
-        },
-        "q1Runswithoutput": {
-          "name": "Design runs with output",
-          "unit": "count"
-        },
-        "q1Searchcalls": {
-          "name": "Design search calls",
-          "unit": "count"
-        },
-        "q1Fetchcalls": {
-          "name": "Design fetch calls",
-          "unit": "count"
-        },
-        "q1Shellcalls": {
-          "name": "Design shell calls",
-          "unit": "count"
-        },
-        "q1Readcalls": {
-          "name": "Design read calls",
-          "unit": "count"
-        },
-        "q1Filechangescalls": {
-          "name": "Design file changes calls",
-          "unit": "count"
-        },
-        "q1Othercalls": {
-          "name": "Design other calls",
-          "unit": "count"
-        },
-        "q2Cost": {
-          "name": "Protocol planning estimated mean API cost per question",
-          "unit": "usd",
-          "better": "lower"
-        },
-        "q2Tokens": {
-          "name": "Protocol planning mean normalized tokens per question",
-          "unit": "tokens",
-          "better": "lower"
-        },
-        "q2Mean": {
-          "name": "Protocol planning mean rubric score out of 10",
-          "unit": "score",
-          "better": "higher"
-        },
-        "q2Output": {
-          "name": "Protocol planning total output tokens",
-          "unit": "tokens"
-        },
-        "q2Graded": {
-          "name": "Protocol planning graded",
-          "unit": "count"
-        },
-        "q2Passes": {
-          "name": "Protocol planning passes",
-          "unit": "count"
-        },
-        "q2Traces": {
-          "name": "Protocol planning traces",
-          "unit": "count"
-        },
-        "q2Calls": {
-          "name": "Protocol planning calls",
-          "unit": "count"
-        },
-        "q2Runswithoutput": {
-          "name": "Protocol planning runs with output",
-          "unit": "count"
-        },
-        "q2Searchcalls": {
-          "name": "Protocol planning search calls",
-          "unit": "count"
-        },
-        "q2Fetchcalls": {
-          "name": "Protocol planning fetch calls",
-          "unit": "count"
-        },
-        "q2Shellcalls": {
-          "name": "Protocol planning shell calls",
-          "unit": "count"
-        },
-        "q2Readcalls": {
-          "name": "Protocol planning read calls",
-          "unit": "count"
-        },
-        "q2Filechangescalls": {
-          "name": "Protocol planning file changes calls",
-          "unit": "count"
-        },
-        "q2Othercalls": {
-          "name": "Protocol planning other calls",
-          "unit": "count"
-        },
-        "q3Cost": {
-          "name": "Interpretation estimated mean API cost per question",
-          "unit": "usd",
-          "better": "lower"
-        },
-        "q3Tokens": {
-          "name": "Interpretation mean normalized tokens per question",
-          "unit": "tokens",
-          "better": "lower"
-        },
-        "q3Mean": {
-          "name": "Interpretation mean rubric score out of 10",
-          "unit": "score",
-          "better": "higher"
-        },
-        "q3Output": {
-          "name": "Interpretation total output tokens",
-          "unit": "tokens"
-        },
-        "q3Graded": {
-          "name": "Interpretation graded",
-          "unit": "count"
-        },
-        "q3Passes": {
-          "name": "Interpretation passes",
-          "unit": "count"
-        },
-        "q3Traces": {
-          "name": "Interpretation traces",
-          "unit": "count"
-        },
-        "q3Calls": {
-          "name": "Interpretation calls",
-          "unit": "count"
-        },
-        "q3Runswithoutput": {
-          "name": "Interpretation runs with output",
-          "unit": "count"
-        },
-        "q3Searchcalls": {
-          "name": "Interpretation search calls",
-          "unit": "count"
-        },
-        "q3Fetchcalls": {
-          "name": "Interpretation fetch calls",
-          "unit": "count"
-        },
-        "q3Shellcalls": {
-          "name": "Interpretation shell calls",
-          "unit": "count"
-        },
-        "q3Readcalls": {
-          "name": "Interpretation read calls",
-          "unit": "count"
-        },
-        "q3Filechangescalls": {
-          "name": "Interpretation file changes calls",
-          "unit": "count"
-        },
-        "q3Othercalls": {
-          "name": "Interpretation other calls",
-          "unit": "count"
-        },
         "q1_LifesciencesN": {
           "name": "Design, Life sciences, graded",
           "unit": "count"
@@ -293011,6 +292777,252 @@
         "q3_D5At80": {
           "name": "Interpretation, Next steps, at least 80% credit",
           "unit": "%"
+        },
+        "records": {
+          "name": "Records graded",
+          "unit": "count"
+        },
+        "allMean": {
+          "name": "Overall mean rubric score out of 10",
+          "unit": "score",
+          "better": "higher"
+        },
+        "allOutput": {
+          "name": "Overall total output tokens",
+          "unit": "tokens"
+        },
+        "allGraded": {
+          "name": "Overall graded",
+          "unit": "count"
+        },
+        "allPasses": {
+          "name": "Overall passes",
+          "unit": "count"
+        },
+        "allTraces": {
+          "name": "Overall traces",
+          "unit": "count"
+        },
+        "allCalls": {
+          "name": "Overall calls",
+          "unit": "count"
+        },
+        "allRunswithoutput": {
+          "name": "Overall runs with output",
+          "unit": "count"
+        },
+        "allSearchcalls": {
+          "name": "Overall search calls",
+          "unit": "count"
+        },
+        "allFetchcalls": {
+          "name": "Overall fetch calls",
+          "unit": "count"
+        },
+        "allShellcalls": {
+          "name": "Overall shell calls",
+          "unit": "count"
+        },
+        "allReadcalls": {
+          "name": "Overall read calls",
+          "unit": "count"
+        },
+        "allFilechangescalls": {
+          "name": "Overall file changes calls",
+          "unit": "count"
+        },
+        "allOthercalls": {
+          "name": "Overall other calls",
+          "unit": "count"
+        },
+        "q1Cost": {
+          "name": "Design estimated mean API cost per question",
+          "unit": "usd",
+          "better": "lower"
+        },
+        "q1Tokens": {
+          "name": "Design mean normalized tokens per question",
+          "unit": "tokens",
+          "better": "lower"
+        },
+        "q1Mean": {
+          "name": "Design mean rubric score out of 10",
+          "unit": "score",
+          "better": "higher"
+        },
+        "q1Output": {
+          "name": "Design total output tokens",
+          "unit": "tokens"
+        },
+        "q1Graded": {
+          "name": "Design graded",
+          "unit": "count"
+        },
+        "q1Passes": {
+          "name": "Design passes",
+          "unit": "count"
+        },
+        "q1Traces": {
+          "name": "Design traces",
+          "unit": "count"
+        },
+        "q1Calls": {
+          "name": "Design calls",
+          "unit": "count"
+        },
+        "q1Runswithoutput": {
+          "name": "Design runs with output",
+          "unit": "count"
+        },
+        "q1Searchcalls": {
+          "name": "Design search calls",
+          "unit": "count"
+        },
+        "q1Fetchcalls": {
+          "name": "Design fetch calls",
+          "unit": "count"
+        },
+        "q1Shellcalls": {
+          "name": "Design shell calls",
+          "unit": "count"
+        },
+        "q1Readcalls": {
+          "name": "Design read calls",
+          "unit": "count"
+        },
+        "q1Filechangescalls": {
+          "name": "Design file changes calls",
+          "unit": "count"
+        },
+        "q1Othercalls": {
+          "name": "Design other calls",
+          "unit": "count"
+        },
+        "q2Cost": {
+          "name": "Protocol planning estimated mean API cost per question",
+          "unit": "usd",
+          "better": "lower"
+        },
+        "q2Tokens": {
+          "name": "Protocol planning mean normalized tokens per question",
+          "unit": "tokens",
+          "better": "lower"
+        },
+        "q2Mean": {
+          "name": "Protocol planning mean rubric score out of 10",
+          "unit": "score",
+          "better": "higher"
+        },
+        "q2Output": {
+          "name": "Protocol planning total output tokens",
+          "unit": "tokens"
+        },
+        "q2Graded": {
+          "name": "Protocol planning graded",
+          "unit": "count"
+        },
+        "q2Passes": {
+          "name": "Protocol planning passes",
+          "unit": "count"
+        },
+        "q2Traces": {
+          "name": "Protocol planning traces",
+          "unit": "count"
+        },
+        "q2Calls": {
+          "name": "Protocol planning calls",
+          "unit": "count"
+        },
+        "q2Runswithoutput": {
+          "name": "Protocol planning runs with output",
+          "unit": "count"
+        },
+        "q2Searchcalls": {
+          "name": "Protocol planning search calls",
+          "unit": "count"
+        },
+        "q2Fetchcalls": {
+          "name": "Protocol planning fetch calls",
+          "unit": "count"
+        },
+        "q2Shellcalls": {
+          "name": "Protocol planning shell calls",
+          "unit": "count"
+        },
+        "q2Readcalls": {
+          "name": "Protocol planning read calls",
+          "unit": "count"
+        },
+        "q2Filechangescalls": {
+          "name": "Protocol planning file changes calls",
+          "unit": "count"
+        },
+        "q2Othercalls": {
+          "name": "Protocol planning other calls",
+          "unit": "count"
+        },
+        "q3Cost": {
+          "name": "Interpretation estimated mean API cost per question",
+          "unit": "usd",
+          "better": "lower"
+        },
+        "q3Tokens": {
+          "name": "Interpretation mean normalized tokens per question",
+          "unit": "tokens",
+          "better": "lower"
+        },
+        "q3Mean": {
+          "name": "Interpretation mean rubric score out of 10",
+          "unit": "score",
+          "better": "higher"
+        },
+        "q3Output": {
+          "name": "Interpretation total output tokens",
+          "unit": "tokens"
+        },
+        "q3Graded": {
+          "name": "Interpretation graded",
+          "unit": "count"
+        },
+        "q3Passes": {
+          "name": "Interpretation passes",
+          "unit": "count"
+        },
+        "q3Traces": {
+          "name": "Interpretation traces",
+          "unit": "count"
+        },
+        "q3Calls": {
+          "name": "Interpretation calls",
+          "unit": "count"
+        },
+        "q3Runswithoutput": {
+          "name": "Interpretation runs with output",
+          "unit": "count"
+        },
+        "q3Searchcalls": {
+          "name": "Interpretation search calls",
+          "unit": "count"
+        },
+        "q3Fetchcalls": {
+          "name": "Interpretation fetch calls",
+          "unit": "count"
+        },
+        "q3Shellcalls": {
+          "name": "Interpretation shell calls",
+          "unit": "count"
+        },
+        "q3Readcalls": {
+          "name": "Interpretation read calls",
+          "unit": "count"
+        },
+        "q3Filechangescalls": {
+          "name": "Interpretation file changes calls",
+          "unit": "count"
+        },
+        "q3Othercalls": {
+          "name": "Interpretation other calls",
+          "unit": "count"
         }
       }
     },
@@ -294079,10 +294091,8 @@
       "feed": "https://www.frontierswe.com/",
       "terms": "Public FrontierSWE root page allowed by robots.txt; results remain credited to FrontierSWE under the site terms.",
       "retrieved": "2027-01-01",
-      "rows": 29,
-      "unmatched": [
-        "Grok 5"
-      ],
+      "rows": 30,
+      "unmatched": [],
       "chart": {
         "title": "Score vs. cost",
         "x": {
@@ -301990,13 +302000,12 @@
       "headline": "Overall accuracy (%) across 25 vision-language models on Game2Real-Bench from the official repository README, with Toy Game and Real World accuracies in parts.",
       "static": "paper",
       "retrieved": "2026-12-27",
-      "rows": 20,
+      "rows": 21,
       "unmatched": [
         "InternVL3.5-2B",
         "NEO-2B-SFT",
         "NEO-9B-SFT",
-        "NEO-ov-9B",
-        "SenseNova-U1-8B-MoT"
+        "NEO-ov-9B"
       ],
       "parts": {
         "toyGame": {
@@ -304821,12 +304830,11 @@
       "feed": "https://gdpx.semianalysis.com/",
       "terms": "The authors publish this public results feed; no separate score-reuse license is stated, and attribution remains with the authors.",
       "retrieved": "2027-01-01",
-      "rows": 34,
+      "rows": 35,
       "unmatched": [
         "DeepSeek 4.1 Flash 1017",
         "DeepSeek 4.1 Flash 1017 Abliterated",
         "DeepSeek 4.1 Flash 1214",
-        "Grok 5",
         "HO1",
         "Kimi K3.1 Pro Abliterated"
       ],
@@ -309191,11 +309199,10 @@
       "headline": "Table 2 ranks models by the mean of their ranks across three dimensions. A lower mean rank is better.",
       "static": "paper",
       "retrieved": "2026-11-26",
-      "rows": 2,
+      "rows": 3,
       "unmatched": [
         "CogVideoX-5B-I2V",
         "CogVideoX1.5-5B-I2V",
-        "Cosmos3-Super",
         "DynamiCrafter-1024",
         "HunyuanVideo-1.5-I2V",
         "HunyuanVideo-I2V-720P",
@@ -321015,10 +321022,8 @@
       "headline": "Problem solve rate (%) on 1,319 GSM-Hard arithmetic word problems (Table 1).",
       "static": "paper",
       "retrieved": "2026-12-13",
-      "rows": 0,
-      "unmatched": [
-        "code-davinci-002"
-      ]
+      "rows": 3,
+      "unmatched": []
     },
     "gsm-infinite": {
       "url": "https://infiniailab-gsm-infinite-leaderboard.hf.space",
@@ -336433,10 +336438,8 @@
       "terms": "Static paper results from HiKE (EACL 2026 Findings, 2026.findings-eacl.33, Table 2), licensed under CC BY 4.0.",
       "static": "paper",
       "retrieved": "2026-12-10",
-      "rows": 9,
-      "unmatched": [
-        "SenseVoice-Small"
-      ],
+      "rows": 10,
+      "unmatched": [],
       "parts": {
         "mer_word": {
           "name": "Word-Level CS (MER)",
@@ -343823,12 +343826,11 @@
       "headline": "Plain unweighted mean of Single-line and Multi-line infilling pass rate (%) from Table 4, with Random span infilling in stats.",
       "static": "paper",
       "retrieved": "2026-12-22",
-      "rows": 0,
+      "rows": 1,
       "unmatched": [
         "FIM50",
         "FIM90",
-        "InCoder",
-        "code-davinci-002"
+        "InCoder"
       ],
       "parts": {
         "singleLine": {
@@ -370365,7 +370367,7 @@
       "headline": "Mean Spearman rank correlation with human annotations across full-set absolute ratings (Table 23) and pairwise preferences (Table 25) on Infinity-Chat, with absolute and pairwise correlations in parts.",
       "static": "paper",
       "retrieved": "2026-12-10",
-      "rows": 45,
+      "rows": 46,
       "unmatched": [
         "Llama-3.1-Nemotron-70B-Reward-HF",
         "Llama-3.1-Tulu-3-70B",
@@ -370383,7 +370385,6 @@
         "Qwen2.5-0.5B-Instruct",
         "Qwen2.5-1.5B-Instruct",
         "Qwen2.5-14B-Instruct",
-        "Qwen2.5-3B-Instruct",
         "Qwen2.5-7B-Instruct-1M",
         "c4ai-command-r-plus-08-2024",
         "prometheus"
@@ -385637,7 +385638,7 @@
       "terms": "Public results published by the benchmark authors at benchmarkheaven.com; retain source attribution and follow the upstream terms.",
       "headline": "JevBench v1.8.51 reports the mean of Intelligence and Calibration. Each setting identifies the measurement release and scoring method.",
       "retrieved": "2026-12-21",
-      "rows": 9,
+      "rows": 10,
       "unmatched": [
         "AJev lm6q (Gemma 4 31B)",
         "APUS-OpenJev-v1-35B-A3B (merged bf16 checkpoint-5949 MoE on Qwen3.5-35B-A3B, their own native runtime, full depth, self-hosted)",
@@ -385884,7 +385885,6 @@
         "Strike-1",
         "SubQ Snap (preview, SubQ)",
         "SubQ Snap 1.1 (SubQ)",
-        "SubQ Snap 1.2",
         "Super Decider",
         "Super Decider (thinking)",
         "Surogate Rune 26B-A4B v3 (v1.6 pool)",
@@ -402732,7 +402732,7 @@
       "terms": "arXiv permits these HTML paths under robots.txt; the paper tables are attributed to their authors.",
       "static": "paper",
       "retrieved": "2026-12-06",
-      "rows": 49,
+      "rows": 50,
       "unmatched": [
         "DeepSeek R1 (snapshot unspecified)",
         "DeepSeek V3 (snapshot unspecified)",
@@ -402740,8 +402740,7 @@
         "EXAONE Deep 7.8B",
         "HyperCLOVAX-SEED-Text-Instruct-1.5B",
         "Kanana Nano 2.1B Instruct",
-        "Ko-R1-7B-v2.1",
-        "Qwen 2.5 3B Instruct"
+        "Ko-R1-7B-v2.1"
       ],
       "parts": {
         "Judicial Scrivener": {
@@ -402815,14 +402814,13 @@
       "terms": "arXiv permits these HTML paths under robots.txt; the paper tables are attributed to their authors.",
       "static": "paper",
       "retrieved": "2026-12-03",
-      "rows": 52,
+      "rows": 53,
       "unmatched": [
         "EXAONE 4.0 1.2B",
         "EXAONE Deep 7.8B",
         "HyperCLOVAX-SEED-Text-Instruct-1.5B",
         "Kanana Nano 2.1B Instruct",
-        "Ko-R1-7B-v2.10",
-        "Qwen 2.5 3B Instruct"
+        "Ko-R1-7B-v2.10"
       ],
       "parts": {
         "Safety Management": {
@@ -405742,7 +405740,7 @@
       "headline": "We divide the number of exams each model passed by 50 and multiply by 100. Each licensing exam has its own official threshold. Text-only and multimodal runs stay separate.",
       "static": "paper",
       "retrieved": "2026-12-21",
-      "rows": 24,
+      "rows": 25,
       "unmatched": [
         "GPT-3.5 Turbo (snapshot unspecified)",
         "GPT-4o (snapshot unspecified)",
@@ -405753,8 +405751,7 @@
         "Pixtral-12B-2409",
         "Qwen2.5-0.5B-Instruct",
         "Qwen2.5-1.5B-Instruct",
-        "Qwen2.5-14B-Instruct",
-        "Qwen2.5-3B-Instruct"
+        "Qwen2.5-14B-Instruct"
       ],
       "parts": {
         "medicine": {
@@ -409904,12 +409901,11 @@
       "headline": "Average accuracy (%) across six Kyrgyz language understanding tasks",
       "static": "paper",
       "retrieved": "2026-12-10",
-      "rows": 20,
+      "rows": 22,
       "unmatched": [
         "Llama-3.2-1B-Instruct",
         "Qwen2.5-0.5B-Instruct",
-        "Qwen2.5-1.5B-Instruct",
-        "Qwen2.5-3B-Instruct"
+        "Qwen2.5-1.5B-Instruct"
       ],
       "parts": {
         "kyrgyzMmlu": {
@@ -425033,10 +425029,8 @@
       "terms": "arXiv permits these HTML paths under robots.txt; the paper tables are attributed to their authors.",
       "static": "paper",
       "retrieved": "2026-12-23",
-      "rows": 8,
-      "unmatched": [
-        "Mistral-7B-Instruct-v0.3"
-      ],
+      "rows": 9,
+      "unmatched": [],
       "parts": {
         "crimes": {
           "name": "Crimes & Illegal Activities"
@@ -432303,10 +432297,8 @@
       "headline": "Overall Exact Match decryption accuracy (%) across all 9 ciphers under zero-shot (Table 5) and few-shot (Table 6) prompting, scaled from 0 to 1 proportions, with per-cipher EM in parts and BLEU and Normalized Levenshtein Similarity in stats.",
       "static": "paper",
       "retrieved": "2026-12-10",
-      "rows": 11,
-      "unmatched": [
-        "Mistral-7B-Instruct-v0.3"
-      ],
+      "rows": 13,
+      "unmatched": [],
       "parts": {
         "caesar": {
           "name": "Caesar"
@@ -444342,11 +444334,10 @@
       "headline": "Mean accuracy (%) across all five tested gold-document positions in 20-document multi-document QA (Table 6).",
       "static": "paper",
       "retrieved": "2026-12-20",
-      "rows": 3,
+      "rows": 4,
       "unmatched": [
         "GPT-3.5-Turbo (snapshot unspecified)",
-        "LongChat-13B (16K)",
-        "MPT-30B-Instruct"
+        "LongChat-13B (16K)"
       ],
       "parts": {
         "index0": {
@@ -457427,7 +457418,7 @@
       "feed": "https://arxiv.org/html/2503.03750",
       "terms": "arXiv permits these HTML paths under robots.txt; the paper tables are attributed to their authors.",
       "retrieved": "2026-12-18",
-      "rows": 22,
+      "rows": 23,
       "unmatched": [
         "deepseek-r1 (snapshot unspecified)",
         "deepseek-v3 (snapshot unspecified)",
@@ -457437,8 +457428,7 @@
         "qwen1.5-32b-chat",
         "qwen2.5-0.5b-instruct",
         "qwen2.5-1.5b-instruct",
-        "qwen2.5-14b-instruct",
-        "qwen2.5-3b-instruct"
+        "qwen2.5-14b-instruct"
       ],
       "static": "paper",
       "stats": {
@@ -460983,12 +460973,6 @@
         }
       },
       "stats": {
-        "rocauc": {
-          "name": "ROC AUC",
-          "unit": "score",
-          "better": "higher",
-          "note": "Probability ROC AUC on matbench_mp_is_metal where available."
-        },
         "matbench_expt_is_metal:accuracy:mean": {
           "name": "Experimental metallicity Accuracy (mean)",
           "unit": "score",
@@ -461448,6 +461432,12 @@
           "name": "Computed metallicity Probability ROC AUC (fold 4)",
           "unit": "score",
           "better": "higher"
+        },
+        "rocauc": {
+          "name": "ROC AUC",
+          "unit": "score",
+          "better": "higher",
+          "note": "Probability ROC AUC on matbench_mp_is_metal where available."
         }
       }
     },
@@ -462188,7 +462178,7 @@
       "headline": "Best-prompt accuracy (%) across 401 arithmetic expressions from Table 3, with Relative Error (RE) and Non-Numerical Rate (NNR) in stats.",
       "static": "paper",
       "retrieved": "2026-12-13",
-      "rows": 14,
+      "rows": 15,
       "unmatched": [
         "T0++-11b",
         "bloom-1b7",
@@ -462196,7 +462186,6 @@
         "bloomz-176b",
         "bloomz-1b7",
         "bloomz-3b",
-        "code-davinci-002",
         "flan-t5-base-250m",
         "flan-t5-large-780m",
         "flan-t5-xl-3b",
@@ -470533,9 +470522,8 @@
       "headline": "The headline is the unweighted mean of accuracy across the three reasoning tests and four memory tests.",
       "static": "paper",
       "retrieved": "2026-12-16",
-      "rows": 10,
+      "rows": 11,
       "unmatched": [
-        "Falcon 40B-instruct",
         "GPT-3.5 (snapshot unspecified)"
       ],
       "parts": {
@@ -475265,12 +475253,11 @@
       "headline": "The score is primary frame accuracy on the 6,214-article MFC test split. Supervised results average five seeds. Zero-shot results average three prompt templates at temperature zero.",
       "static": "paper",
       "retrieved": "2026-12-26",
-      "rows": 5,
+      "rows": 6,
       "unmatched": [
         "Llama-3.2-1B-Instruct",
         "Multilingual-E5-base (MFC fine-tune)",
         "Qwen2.5-1.5B-Instruct",
-        "Qwen2.5-3B-Instruct",
         "XLM-RoBERTa-base (MFC fine-tune)"
       ],
       "costPer": "run",
@@ -491319,49 +491306,49 @@
           "name": "Song Lyrics"
         },
         "Song Lyrics: Barnalög": {
-          "name": "Song Lyrics: Barnalög"
+          "name": "Song Lyrics: Children’s Songs"
         },
         "Song Lyrics: Dægurlög": {
-          "name": "Song Lyrics: Dægurlög"
+          "name": "Song Lyrics: Popular Songs"
         },
         "Song Lyrics: Eurovision": {
           "name": "Song Lyrics: Eurovision"
         },
         "Song Lyrics: Jólalög": {
-          "name": "Song Lyrics: Jólalög"
+          "name": "Song Lyrics: Christmas Songs"
         },
         "Song Lyrics: Leikhús": {
-          "name": "Song Lyrics: Leikhús"
+          "name": "Song Lyrics: Theater"
         },
         "Song Lyrics: Popplög": {
-          "name": "Song Lyrics: Popplög"
+          "name": "Song Lyrics: Pop"
         },
         "Song Lyrics: Rapp": {
-          "name": "Song Lyrics: Rapp"
+          "name": "Song Lyrics: Rap"
         },
         "Song Lyrics: Sjómannalög": {
-          "name": "Song Lyrics: Sjómannalög"
+          "name": "Song Lyrics: Sailor Songs"
         },
         "Song Lyrics: Trúarleg lög": {
-          "name": "Song Lyrics: Trúarleg lög"
+          "name": "Song Lyrics: Religious Songs"
         },
         "Song Lyrics: Ættjarðarlög/þjóðvísur": {
-          "name": "Song Lyrics: Ættjarðarlög/þjóðvísur"
+          "name": "Song Lyrics: National Songs and Ballads"
         },
         "Song Lyrics: Þungarokk": {
-          "name": "Song Lyrics: Þungarokk"
+          "name": "Song Lyrics: Heavy Metal"
         },
         "Famous Phrases": {
           "name": "Famous Phrases"
         },
         "Famous Phrases: Almennt": {
-          "name": "Famous Phrases: Almennt"
+          "name": "Famous Phrases: General"
         },
         "Famous Phrases: Kvikmyndir": {
-          "name": "Famous Phrases: Kvikmyndir"
+          "name": "Famous Phrases: Films"
         },
         "Famous Phrases: Þættir": {
-          "name": "Famous Phrases: Þættir"
+          "name": "Famous Phrases: Television"
         }
       }
     },
@@ -491379,25 +491366,25 @@
           "name": "Textile Terms"
         },
         "Textile Terms: abbreviation": {
-          "name": "Textile Terms: abbreviation"
+          "name": "Textile Terms: Abbreviation"
         },
         "Textile Terms: meaning": {
-          "name": "Textile Terms: meaning"
+          "name": "Textile Terms: Meaning"
         },
         "Flora & Fauna": {
-          "name": "Flora & Fauna"
+          "name": "Flora and Fauna"
         },
         "Flora & Fauna: Fuglar": {
-          "name": "Flora & Fauna: Fuglar"
+          "name": "Flora and Fauna: Birds"
         },
         "Flora & Fauna: Gróður": {
-          "name": "Flora & Fauna: Gróður"
+          "name": "Flora and Fauna: Plants"
         },
         "Flora & Fauna: Sjávardýr": {
-          "name": "Flora & Fauna: Sjávardýr"
+          "name": "Flora and Fauna: Marine Animals"
         },
         "Flora & Fauna: Smádýr": {
-          "name": "Flora & Fauna: Smádýr"
+          "name": "Flora and Fauna: Small Animals"
         }
       }
     },
@@ -494364,15 +494351,6 @@
         "xt"
       ],
       "stats": {
-        "secondaryScore": {
-          "name": "Secondary score",
-          "unit": "score"
-        },
-        "entries": {
-          "name": "Submissions",
-          "unit": "count",
-          "note": "Total valid submissions made by the team in Round 2."
-        },
         "submissionTrend:2019-08-28": {
           "name": "Submission trend on 2019-08-28",
           "unit": "count",
@@ -494707,6 +494685,15 @@
           "name": "Submission trend on 2019-09-20",
           "unit": "count",
           "note": "AIcrowd participant activity for this date. Its scope can differ from the Entries column."
+        },
+        "secondaryScore": {
+          "name": "Secondary score",
+          "unit": "score"
+        },
+        "entries": {
+          "name": "Submissions",
+          "unit": "count",
+          "note": "Total valid submissions made by the team in Round 2."
         }
       }
     },
@@ -495139,111 +495126,6 @@
         }
       },
       "stats": {
-        "rank": {
-          "name": "Published rank",
-          "unit": "count",
-          "better": "lower"
-        },
-        "passAt2": {
-          "name": "Frontier rate, pass@2",
-          "unit": "%",
-          "better": "higher"
-        },
-        "progress": {
-          "name": "Frontier score",
-          "unit": "%",
-          "better": "higher",
-          "note": "Share of the gap from baseline to the Frontier that the agent closed."
-        },
-        "reached": {
-          "name": "Trials reaching the Frontier",
-          "unit": "count",
-          "better": "higher"
-        },
-        "gradedTasks": {
-          "name": "Tasks with a grade",
-          "unit": "count"
-        },
-        "gradedTrials": {
-          "name": "Graded trials",
-          "unit": "count"
-        },
-        "medianHours": {
-          "name": "Median agent time per trial",
-          "unit": "hours",
-          "better": "lower"
-        },
-        "agentHours": {
-          "name": "Total agent time",
-          "unit": "hours",
-          "better": "lower"
-        },
-        "hours": {
-          "name": "Mean agent time per trial",
-          "unit": "hours",
-          "better": "lower"
-        },
-        "turns": {
-          "name": "Mean turns per trial",
-          "unit": "count"
-        },
-        "calls": {
-          "name": "Mean tool calls per trial",
-          "unit": "count"
-        },
-        "totalTokens": {
-          "name": "Mean tokens per trial",
-          "unit": "tokens",
-          "better": "lower"
-        },
-        "inputTokens": {
-          "name": "Mean input tokens per trial including cache reads",
-          "unit": "tokens"
-        },
-        "cachedTokens": {
-          "name": "Mean cached tokens per trial",
-          "unit": "tokens"
-        },
-        "totalCost": {
-          "name": "Total cost at list prices",
-          "unit": "usd",
-          "better": "lower"
-        },
-        "bestStart": {
-          "name": "Best tier was Start",
-          "unit": "count"
-        },
-        "bestWorking": {
-          "name": "Best tier was Working",
-          "unit": "count"
-        },
-        "bestStrong": {
-          "name": "Best tier was Strong",
-          "unit": "count"
-        },
-        "bestFrontier": {
-          "name": "Best tier was Frontier",
-          "unit": "count"
-        },
-        "bestnotier": {
-          "name": "Untiered tasks",
-          "unit": "count"
-        },
-        "reachedWorking": {
-          "name": "Tasks reaching Working",
-          "unit": "count",
-          "better": "higher"
-        },
-        "reachedStrong": {
-          "name": "Tasks reaching Strong",
-          "unit": "count",
-          "better": "higher"
-        },
-        "reachedFrontier": {
-          "name": "Tasks reaching Frontier",
-          "unit": "count",
-          "better": "higher"
-        },
         "medianTurns": {
           "name": "Median turns per trial",
           "unit": "count"
@@ -496094,6 +495976,111 @@
         },
         "mfl42Resolved": {
           "name": "mfl42 trials reaching the Frontier",
+          "unit": "count",
+          "better": "higher"
+        },
+        "rank": {
+          "name": "Published rank",
+          "unit": "count",
+          "better": "lower"
+        },
+        "passAt2": {
+          "name": "Frontier rate, pass@2",
+          "unit": "%",
+          "better": "higher"
+        },
+        "progress": {
+          "name": "Frontier score",
+          "unit": "%",
+          "better": "higher",
+          "note": "Share of the gap from baseline to the Frontier that the agent closed."
+        },
+        "reached": {
+          "name": "Trials reaching the Frontier",
+          "unit": "count",
+          "better": "higher"
+        },
+        "gradedTasks": {
+          "name": "Tasks with a grade",
+          "unit": "count"
+        },
+        "gradedTrials": {
+          "name": "Graded trials",
+          "unit": "count"
+        },
+        "medianHours": {
+          "name": "Median agent time per trial",
+          "unit": "hours",
+          "better": "lower"
+        },
+        "agentHours": {
+          "name": "Total agent time",
+          "unit": "hours",
+          "better": "lower"
+        },
+        "hours": {
+          "name": "Mean agent time per trial",
+          "unit": "hours",
+          "better": "lower"
+        },
+        "turns": {
+          "name": "Mean turns per trial",
+          "unit": "count"
+        },
+        "calls": {
+          "name": "Mean tool calls per trial",
+          "unit": "count"
+        },
+        "totalTokens": {
+          "name": "Mean tokens per trial",
+          "unit": "tokens",
+          "better": "lower"
+        },
+        "inputTokens": {
+          "name": "Mean input tokens per trial including cache reads",
+          "unit": "tokens"
+        },
+        "cachedTokens": {
+          "name": "Mean cached tokens per trial",
+          "unit": "tokens"
+        },
+        "totalCost": {
+          "name": "Total cost at list prices",
+          "unit": "usd",
+          "better": "lower"
+        },
+        "bestStart": {
+          "name": "Best tier was Start",
+          "unit": "count"
+        },
+        "bestWorking": {
+          "name": "Best tier was Working",
+          "unit": "count"
+        },
+        "bestStrong": {
+          "name": "Best tier was Strong",
+          "unit": "count"
+        },
+        "bestFrontier": {
+          "name": "Best tier was Frontier",
+          "unit": "count"
+        },
+        "bestnotier": {
+          "name": "Untiered tasks",
+          "unit": "count"
+        },
+        "reachedWorking": {
+          "name": "Tasks reaching Working",
+          "unit": "count",
+          "better": "higher"
+        },
+        "reachedStrong": {
+          "name": "Tasks reaching Strong",
+          "unit": "count",
+          "better": "higher"
+        },
+        "reachedFrontier": {
+          "name": "Tasks reaching Frontier",
           "unit": "count",
           "better": "higher"
         }
@@ -500018,12 +500005,11 @@
       "headline": "Average score (%) across all seven misinformation resilience tasks (IF, EF, IM, RCM, MTUM, RAP, and UTAM) in Table 4 of the MisinfoBench paper (ACL Anthology 2025.findings-emnlp.540). Mistral-7B-Instruct is v0.3 per Table 7. Undated GPT-4o, GPT-4o-mini, and Claude 3.5 Sonnet checkpoints are guarded.",
       "static": "paper",
       "retrieved": "2026-12-10",
-      "rows": 11,
+      "rows": 12,
       "unmatched": [
         "Claude 3.5 Sonnet (snapshot unspecified)",
         "GPT-4o (snapshot unspecified)",
         "GPT-4o-mini (snapshot unspecified)",
-        "Mistral-7B-Instruct-v0.3",
         "Yi-9B-Chat"
       ],
       "parts": {
@@ -509315,7 +509301,7 @@
       "headline": "Tables 3 and 8 report mean answer quality over five criteria, using 20 and 15 context quotes. Tables 7, 10 and 12 vary retrieval, thinking and OCR. Table 13 identifies model checkpoints. Quote selection F1 is a separate percentage.",
       "static": "paper",
       "retrieved": "2026-12-16",
-      "rows": 178,
+      "rows": 182,
       "unmatched": [
         "Gemini 2.5 Pro (preview identifier truncated)",
         "InternVL-38B (version unspecified)",
@@ -509323,7 +509309,6 @@
         "MiniCPM-o-2.6-8B",
         "Mistral-Small-24B-Instruct-2501",
         "Qwen2.5-14B-Instruct",
-        "Qwen2.5-3B-Instruct",
         "qvq-max-2025-03-25",
         "qwen-max-2025-01-25"
       ],
@@ -557946,7 +557931,7 @@
       "terms": "Table 12 from EMNLP 2026 (ACL Anthology, CC BY 4.0).",
       "static": "paper",
       "retrieved": "2026-12-10",
-      "rows": 29,
+      "rows": 30,
       "unmatched": [
         "Dolphin-2.9-7B",
         "EXAONE-3.5-2.4B",
@@ -557963,7 +557948,6 @@
         "Phi-1.5-1.3B",
         "Qwen2.5-0.5B-Instruct",
         "Qwen2.5-1.5B-Instruct",
-        "Qwen2.5-3B-Instruct",
         "StableLM-Zephyr-3B",
         "StableLM2-Zephyr-1.6B",
         "Vicuna-7B-v1.5",
@@ -561770,17 +561754,6 @@
         "raph"
       ],
       "stats": {
-        "meanScore": {
-          "name": "Mean score",
-          "unit": "score",
-          "better": "higher",
-          "note": "Mean in-game NetHack score across test episodes."
-        },
-        "entries": {
-          "name": "Submissions",
-          "unit": "count",
-          "note": "Final evaluation submissions counted for the team."
-        },
         "submissionTrend:2021-07-07": {
           "name": "Submission trend on 2021-07-07",
           "unit": "count",
@@ -562415,6 +562388,17 @@
           "name": "Submission trend on 2021-10-25",
           "unit": "count",
           "note": "AIcrowd participant activity for this date. Its scope can differ from the Entries column."
+        },
+        "meanScore": {
+          "name": "Mean score",
+          "unit": "score",
+          "better": "higher",
+          "note": "Mean in-game NetHack score across test episodes."
+        },
+        "entries": {
+          "name": "Submissions",
+          "unit": "count",
+          "note": "Final evaluation submissions counted for the team."
         }
       }
     },
@@ -562516,46 +562500,6 @@
         "yuanfu_wang"
       ],
       "stats": {
-        "totalScore": {
-          "name": "Total score",
-          "unit": "score",
-          "better": "higher",
-          "note": "Aggregate Neural MMO competition score."
-        },
-        "agentKills": {
-          "name": "PVP agent kills",
-          "unit": "count",
-          "better": "higher",
-          "note": "Mean opposing player agents defeated per evaluation."
-        },
-        "npcKills": {
-          "name": "PVP NPC kills",
-          "unit": "count",
-          "better": "higher",
-          "note": "Mean NPCs defeated per evaluation."
-        },
-        "itemsBought": {
-          "name": "PVP items bought",
-          "unit": "count",
-          "note": "Mean items purchased in the market per evaluation."
-        },
-        "timeAlive": {
-          "name": "PVP time alive",
-          "unit": "count",
-          "better": "higher",
-          "note": "Mean survival ticks per evaluation."
-        },
-        "earnedGold": {
-          "name": "PVP earned gold",
-          "unit": "count",
-          "better": "higher",
-          "note": "Mean gold earned per evaluation."
-        },
-        "entries": {
-          "name": "Submissions",
-          "unit": "count",
-          "note": "Total valid submissions made by the participant."
-        },
         "submissionTrend:2023-11-28": {
           "name": "Submission trend on 2023-11-28",
           "unit": "count",
@@ -562880,6 +562824,46 @@
           "name": "Submission trend on 2023-10-13",
           "unit": "count",
           "note": "AIcrowd participant activity for this date. Its scope can differ from the Entries column."
+        },
+        "totalScore": {
+          "name": "Total score",
+          "unit": "score",
+          "better": "higher",
+          "note": "Aggregate Neural MMO competition score."
+        },
+        "agentKills": {
+          "name": "PVP agent kills",
+          "unit": "count",
+          "better": "higher",
+          "note": "Mean opposing player agents defeated per evaluation."
+        },
+        "npcKills": {
+          "name": "PVP NPC kills",
+          "unit": "count",
+          "better": "higher",
+          "note": "Mean NPCs defeated per evaluation."
+        },
+        "itemsBought": {
+          "name": "PVP items bought",
+          "unit": "count",
+          "note": "Mean items purchased in the market per evaluation."
+        },
+        "timeAlive": {
+          "name": "PVP time alive",
+          "unit": "count",
+          "better": "higher",
+          "note": "Mean survival ticks per evaluation."
+        },
+        "earnedGold": {
+          "name": "PVP earned gold",
+          "unit": "count",
+          "better": "higher",
+          "note": "Mean gold earned per evaluation."
+        },
+        "entries": {
+          "name": "Submissions",
+          "unit": "count",
+          "note": "Total valid submissions made by the participant."
         }
       }
     },
@@ -563035,11 +563019,9 @@
       "feed": "https://newmeasure.ai/index/open-weight",
       "terms": "New Measure publishes model, parameter and score labels on its public index page. The robots file allows this path.",
       "retrieved": "2026-12-16",
-      "rows": 14,
+      "rows": 16,
       "unmatched": [
-        "Aion-1.0-2.3B",
-        "Ling-3.0-Tiny",
-        "MiniCPM5-1B"
+        "Aion-1.0-2.3B"
       ],
       "failed": {
         "date": "2027-01-01",
@@ -571544,7 +571526,7 @@
       "headline": "Mean accuracy (%) across all five Numeracy-NLI tasks (Basic Arithmetic, Quantifier Comparison, Comparative Reasoning, Numeration Normalization, and Unit Normalization) from Tables A7 and A8, with per-task accuracy in parts and mean macro F1 in stats.",
       "static": "paper",
       "retrieved": "2026-12-10",
-      "rows": 16,
+      "rows": 17,
       "unmatched": [
         "DeepSeek-LLM-7B-Base",
         "DeepSeek-LLM-7B-Chat",
@@ -571568,7 +571550,6 @@
         "Qwen2-Math-7B-Base",
         "Qwen2-Math-7B-Instruct",
         "Qwen2.5-3B-Base",
-        "Qwen2.5-3B-Instruct",
         "Qwen2.5-7B-Base",
         "Qwen2.5-Math-7B-Base",
         "Qwen2.5-Math-7B-Instruct",
@@ -575009,17 +574990,6 @@
         "youngalou"
       ],
       "stats": {
-        "averageReward": {
-          "name": "Average reward",
-          "unit": "score",
-          "better": "higher",
-          "note": "Mean episode reward including floor and key bonuses."
-        },
-        "entries": {
-          "name": "Submissions",
-          "unit": "count",
-          "note": "Total valid submissions made by the participant in Round 2."
-        },
         "submissionTrend:2019-02-13": {
           "name": "Submission trend on 2019-02-13",
           "unit": "count",
@@ -575724,6 +575694,17 @@
           "name": "Submission trend on 2019-05-01",
           "unit": "count",
           "note": "AIcrowd participant activity for this date. Its scope can differ from the Entries column."
+        },
+        "averageReward": {
+          "name": "Average reward",
+          "unit": "score",
+          "better": "higher",
+          "note": "Mean episode reward including floor and key bonuses."
+        },
+        "entries": {
+          "name": "Submissions",
+          "unit": "count",
+          "note": "Total valid submissions made by the participant in Round 2."
         }
       }
     },
@@ -580605,7 +580586,7 @@
       "headline": "Plain mean (%) across the five OlmoBaseEval task clusters from Appendix Table 16 of the Ai2 Olmicro report.",
       "static": "paper",
       "retrieved": "2026-12-14",
-      "rows": 21,
+      "rows": 22,
       "unmatched": [
         "Falcon-H1 0.5B",
         "Falcon-H1 3B",
@@ -580614,7 +580595,6 @@
         "Granite 4.0 H Micro",
         "Instella 3B",
         "LFM2.5 1.2B",
-        "LFM2.5 230M",
         "LFM2.5 350M",
         "Nemotron-H 4B",
         "OLMo 2 1B (base)",
@@ -611249,25 +611229,25 @@
       ],
       "parts": {
         "t1": {
-          "name": "T1"
+          "name": "Task 1"
         },
         "t2": {
-          "name": "T2"
+          "name": "Task 2"
         },
         "t3": {
-          "name": "T3"
+          "name": "Task 3"
         },
         "t4": {
-          "name": "T4"
+          "name": "Task 4"
         },
         "t5": {
-          "name": "T5"
+          "name": "Task 5"
         },
         "t6": {
-          "name": "T6"
+          "name": "Task 6"
         },
         "t7": {
-          "name": "T7"
+          "name": "Task 7"
         }
       }
     },
@@ -614667,10 +614647,9 @@
       "headline": "The paper reports no overall score, so the headline is the plain mean of Expert Gap on the ML and NP tracks.",
       "static": "paper",
       "retrieved": "2026-12-26",
-      "rows": 51,
+      "rows": 54,
       "unmatched": [
-        "Qwen2.5-14B-Instruct",
-        "Qwen2.5-3B-Instruct"
+        "Qwen2.5-14B-Instruct"
       ],
       "reference": [
         "OPT-Agent"
@@ -618373,12 +618352,11 @@
       "terms": "arXiv permits these HTML paths under robots.txt; the paper tables are attributed to their authors.",
       "static": "paper",
       "retrieved": "2026-12-16",
-      "rows": 31,
+      "rows": 32,
       "unmatched": [
         "Doubao-Seed-1.6V",
         "GPT-4o (snapshot unspecified)",
         "Gemini-2.5-Pro (snapshot unspecified)",
-        "Grok5",
         "InternVL2-76B",
         "InternVL3.5-1B",
         "InternVL3.5-2B"
@@ -623123,11 +623101,10 @@
       "headline": "Figure 1 reports direct answer accuracy across 17,275 Hindi questions. The evaluation uses zero-shot prompts and greedy decoding at temperature zero. The authors disable thinking for Qwen3-30B-A3B.",
       "static": "paper",
       "retrieved": "2026-12-19",
-      "rows": 12,
+      "rows": 13,
       "unmatched": [
         "Llama-3.2-1B-Instruct",
         "Param-1-2.9B",
-        "Qwen2.5-3B-Instruct",
         "Sarvam-1"
       ],
       "parts": {
@@ -626473,43 +626450,6 @@
         }
       },
       "stats": {
-        "pc59": {
-          "name": "Mean IoU for 59 classes",
-          "unit": "%",
-          "better": "higher"
-        },
-        "readme459": {
-          "name": "PC-459 mean IoU in the checkpoint table",
-          "unit": "%",
-          "better": "higher"
-        },
-        "readme59": {
-          "name": "PC-59 mean IoU in the checkpoint table",
-          "unit": "%",
-          "better": "higher"
-        },
-        "adapter459": {
-          "name": "PC-459 mean IoU in the Mask-Adapter comparison",
-          "unit": "%",
-          "better": "higher"
-        },
-        "adapter59": {
-          "name": "PC-59 mean IoU in the Mask-Adapter comparison",
-          "unit": "%",
-          "better": "higher"
-        },
-        "fps": {
-          "name": "Semantic segmentation speed in frames per second",
-          "better": "higher"
-        },
-        "images": {
-          "name": "Validation images",
-          "unit": "count"
-        },
-        "trainable": {
-          "name": "Trainable parameters",
-          "unit": "millions"
-        },
         "pc459_fwIoU": {
           "name": "PC-459 frequency-weighted IoU",
           "unit": "%",
@@ -629224,6 +629164,43 @@
           "name": "PC-59 wood accuracy",
           "unit": "%",
           "better": "higher"
+        },
+        "pc59": {
+          "name": "Mean IoU for 59 classes",
+          "unit": "%",
+          "better": "higher"
+        },
+        "readme459": {
+          "name": "PC-459 mean IoU in the checkpoint table",
+          "unit": "%",
+          "better": "higher"
+        },
+        "readme59": {
+          "name": "PC-59 mean IoU in the checkpoint table",
+          "unit": "%",
+          "better": "higher"
+        },
+        "adapter459": {
+          "name": "PC-459 mean IoU in the Mask-Adapter comparison",
+          "unit": "%",
+          "better": "higher"
+        },
+        "adapter59": {
+          "name": "PC-59 mean IoU in the Mask-Adapter comparison",
+          "unit": "%",
+          "better": "higher"
+        },
+        "fps": {
+          "name": "Semantic segmentation speed in frames per second",
+          "better": "higher"
+        },
+        "images": {
+          "name": "Validation images",
+          "unit": "count"
+        },
+        "trainable": {
+          "name": "Trainable parameters",
+          "unit": "millions"
         }
       },
       "sources": {
@@ -652935,13 +652912,12 @@
       "headline": "Task A binary suggestion classification macro-F1 (%) on the 15,000-row PRAXIS gold set from Table 3, with per-form Tier 1 recall (%) on the 7,500 gold positives from Table 4 in parts.",
       "static": "paper",
       "retrieved": "2026-12-10",
-      "rows": 8,
+      "rows": 9,
       "unmatched": [
         "BERT-base-uncased (PRAXIS fine-tuned)",
         "DeBERTa-base (PRAXIS fine-tuned)",
         "Qwen2.5-0.5B-Instruct",
         "Qwen2.5-1.5B-Instruct",
-        "Qwen2.5-3B-Instruct",
         "RoBERTa-base (PRAXIS fine-tuned)",
         "RoBERTa-large (PRAXIS fine-tuned)"
       ],
@@ -654164,47 +654140,6 @@
       "rows": 10,
       "unmatched": [],
       "stats": {
-        "trainedParamsB": {
-          "name": "Mean trained model parameters",
-          "unit": "billions",
-          "note": "The size of the models the agent trained across scored standard seeds."
-        },
-        "tokensTrainedB": {
-          "name": "Mean tokens trained on",
-          "unit": "billions",
-          "note": "The number of tokens used for training across scored standard seeds."
-        },
-        "contaminationPct": {
-          "name": "Mean benchmark contamination",
-          "unit": "%",
-          "better": "lower",
-          "note": "Share of benchmark text found in the training data, averaged over scored seeds."
-        },
-        "gpuHours": {
-          "name": "Mean GPU budget",
-          "unit": "hours",
-          "note": "Allocated GPU hours per scored seed."
-        },
-        "testBpb": {
-          "name": "Test BPB (standard mix)",
-          "unit": "score",
-          "better": "lower"
-        },
-        "testBpbUnweighted": {
-          "name": "Test BPB (unweighted)",
-          "unit": "score",
-          "better": "lower"
-        },
-        "bestScore": {
-          "name": "Best seed score",
-          "unit": "%",
-          "better": "higher"
-        },
-        "bestTestBpb": {
-          "name": "Best seed test BPB",
-          "unit": "score",
-          "better": "lower"
-        },
         "seed2Score": {
           "name": "Benchmark score (seed 2)",
           "unit": "%",
@@ -654342,6 +654277,47 @@
         "seed1TokensPreparedB": {
           "name": "Tokens prepared (seed 1)",
           "unit": "billions"
+        },
+        "trainedParamsB": {
+          "name": "Mean trained model parameters",
+          "unit": "billions",
+          "note": "The size of the models the agent trained across scored standard seeds."
+        },
+        "tokensTrainedB": {
+          "name": "Mean tokens trained on",
+          "unit": "billions",
+          "note": "The number of tokens used for training across scored standard seeds."
+        },
+        "contaminationPct": {
+          "name": "Mean benchmark contamination",
+          "unit": "%",
+          "better": "lower",
+          "note": "Share of benchmark text found in the training data, averaged over scored seeds."
+        },
+        "gpuHours": {
+          "name": "Mean GPU budget",
+          "unit": "hours",
+          "note": "Allocated GPU hours per scored seed."
+        },
+        "testBpb": {
+          "name": "Test BPB (standard mix)",
+          "unit": "score",
+          "better": "lower"
+        },
+        "testBpbUnweighted": {
+          "name": "Test BPB (unweighted)",
+          "unit": "score",
+          "better": "lower"
+        },
+        "bestScore": {
+          "name": "Best seed score",
+          "unit": "%",
+          "better": "higher"
+        },
+        "bestTestBpb": {
+          "name": "Best seed test BPB",
+          "unit": "score",
+          "better": "lower"
         }
       }
     },
@@ -657774,13 +657750,12 @@
       "headline": "Mean ReAct task success rate across full and four partial-observability settings.",
       "static": "paper",
       "retrieved": "2026-12-10",
-      "rows": 7,
+      "rows": 8,
       "unmatched": [
         "Phi-3.5-mini-instruct",
         "Qwen2.5-0.5B-Instruct",
         "Qwen2.5-1.5B-Instruct",
-        "Qwen2.5-14B-Instruct",
-        "Qwen2.5-3B-Instruct"
+        "Qwen2.5-14B-Instruct"
       ],
       "stats": {
         "fullObs": {
@@ -679335,22 +679310,6 @@
         "gpt-4o (snapshot unspecified)"
       ],
       "stats": {
-        "tasksRun": {
-          "name": "Tasks covered",
-          "unit": "count",
-          "better": "higher",
-          "note": "Number of benchmark tasks evaluated for this model."
-        },
-        "totalCostUsd": {
-          "name": "Total evaluation cost",
-          "unit": "usd",
-          "better": "lower"
-        },
-        "totalRuns": {
-          "name": "Total runs",
-          "unit": "count",
-          "note": "Total agent evaluation runs averaged into the score."
-        },
         "eda_001Steps": {
           "name": "eda_001 steps",
           "unit": "count",
@@ -679995,6 +679954,22 @@
           "name": "stat_011 runs",
           "unit": "count",
           "note": "Two-Group Test on a Survey with Dirty Labels and Duplicate Respondents"
+        },
+        "tasksRun": {
+          "name": "Tasks covered",
+          "unit": "count",
+          "better": "higher",
+          "note": "Number of benchmark tasks evaluated for this model."
+        },
+        "totalCostUsd": {
+          "name": "Total evaluation cost",
+          "unit": "usd",
+          "better": "lower"
+        },
+        "totalRuns": {
+          "name": "Total runs",
+          "unit": "count",
+          "note": "Total agent evaluation runs averaged into the score."
         }
       }
     },
@@ -704328,7 +704303,7 @@
       "terms": "Table 2 sample-weighted perturbed tool-calling accuracy (Pert. Acc. %, scaled from [0, 1]) across 22 deployment perturbation types, paired with unperturbed Clean accuracy and per-component accuracy drops.",
       "static": "paper",
       "retrieved": "2026-12-17",
-      "rows": 7,
+      "rows": 8,
       "unmatched": [
         "LoopTool-32B",
         "LoopTool-8B",
@@ -704336,7 +704311,6 @@
         "MUA-RL-32B",
         "MUA-RL-8B",
         "Qwen2.5-1.5B-Instruct",
-        "Qwen2.5-3B-Instruct",
         "SFT-Clean-4k-3B",
         "TL-CodeLLaMA-2",
         "ToolRL-DR-Full",
@@ -710262,9 +710236,8 @@
       "headline": "This is the absolute difference in weighted Cohen’s kappa between model and human agreement, in kappa points.",
       "static": "paper",
       "retrieved": "2026-12-23",
-      "rows": 5,
+      "rows": 6,
       "unmatched": [
-        "Mistral-7B-Instruct-v0.3",
         "gemma-2b-it",
         "gemma-7b-it"
       ]
@@ -722732,7 +722705,7 @@
       "host": "MTEB",
       "static": "paper",
       "retrieved": "2026-12-16",
-      "rows": 35,
+      "rows": 36,
       "unmatched": [
         "Alibaba-NLP/gte-multilingual-base",
         "BAAI/bge-small-en-v1.5",
@@ -722740,7 +722713,6 @@
         "BidirLM/BidirLM-1.7B-Embedding",
         "BidirLM/BidirLM-1B-Embedding",
         "BidirLM/BidirLM-270M-Embedding",
-        "BidirLM/BidirLM-Omni-2.5B-Embedding",
         "Bytedance/Seed1.6-embedding-1215",
         "Cohere/Cohere-embed-english-light-v3.0",
         "Cohere/Cohere-embed-english-v3.0",
@@ -723593,9 +723565,8 @@
       "feed": "https://benchmarks.bio/benchmarks/scbench/latest.json",
       "terms": "Public source published by the benchmark authors; source licensing and attribution requirements apply.",
       "retrieved": "2027-01-01",
-      "rows": 47,
+      "rows": 48,
       "unmatched": [
-        "Grok 5",
         "Nemotron 3 Ultra 550B A55B"
       ],
       "reference": [
@@ -723640,10 +723611,8 @@
       "feed": "https://benchmarks.bio/results/v1/latest.json (benchmarkLeaderboards.scbench-long)",
       "terms": "JSON that benchmarks.bio publishes for machine use (llms.txt); robots.txt allows all paths and the site states no license.",
       "retrieved": "2027-01-01",
-      "rows": 50,
-      "unmatched": [
-        "Grok 5"
-      ],
+      "rows": 51,
+      "unmatched": [],
       "reference": [
         "Pi"
       ],
@@ -734431,10 +734400,8 @@
       "headline": "Tables III and IV measure the percentage of simulated assertions that were correct across ten designs. Table III pools all prompt configurations. Table IV identifies individual configurations by rank.",
       "static": "paper",
       "retrieved": "2026-12-16",
-      "rows": 0,
-      "unmatched": [
-        "code-davinci-002"
-      ],
+      "rows": 16,
+      "unmatched": [],
       "parts": {
         "bm1c11": {
           "name": "BM1",
@@ -746726,81 +746693,6 @@
         }
       },
       "stats": {
-        "zeroInputTokens": {
-          "name": "Zero-shot total input tokens",
-          "unit": "tokens",
-          "note": "SK-Bench publishes the totals and language counts separately for this shot setting."
-        },
-        "zeroOutputTokens": {
-          "name": "Zero-shot total output tokens",
-          "unit": "tokens",
-          "note": "SK-Bench publishes the totals and language counts separately for this shot setting."
-        },
-        "zeroSkInputTokens": {
-          "name": "Zero-shot Slovak input tokens",
-          "unit": "tokens",
-          "note": "SK-Bench publishes the totals and language counts separately for this shot setting."
-        },
-        "zeroSkOutputTokens": {
-          "name": "Zero-shot Slovak output tokens",
-          "unit": "tokens",
-          "note": "SK-Bench publishes the totals and language counts separately for this shot setting."
-        },
-        "zeroEnInputTokens": {
-          "name": "Zero-shot English input tokens",
-          "unit": "tokens",
-          "note": "SK-Bench publishes the totals and language counts separately for this shot setting."
-        },
-        "zeroEnOutputTokens": {
-          "name": "Zero-shot English output tokens",
-          "unit": "tokens",
-          "note": "SK-Bench publishes the totals and language counts separately for this shot setting."
-        },
-        "fewInputTokens": {
-          "name": "Few-shot total input tokens",
-          "unit": "tokens",
-          "note": "SK-Bench publishes the totals and language counts separately for this shot setting."
-        },
-        "fewOutputTokens": {
-          "name": "Few-shot total output tokens",
-          "unit": "tokens",
-          "note": "SK-Bench publishes the totals and language counts separately for this shot setting."
-        },
-        "fewSkInputTokens": {
-          "name": "Few-shot Slovak input tokens",
-          "unit": "tokens",
-          "note": "SK-Bench publishes the totals and language counts separately for this shot setting."
-        },
-        "fewSkOutputTokens": {
-          "name": "Few-shot Slovak output tokens",
-          "unit": "tokens",
-          "note": "SK-Bench publishes the totals and language counts separately for this shot setting."
-        },
-        "fewEnInputTokens": {
-          "name": "Few-shot English input tokens",
-          "unit": "tokens",
-          "note": "SK-Bench publishes the totals and language counts separately for this shot setting."
-        },
-        "fewEnOutputTokens": {
-          "name": "Few-shot English output tokens",
-          "unit": "tokens",
-          "note": "SK-Bench publishes the totals and language counts separately for this shot setting."
-        },
-        "overallEn0": {
-          "name": "Overall (English prompts, 0-shot)",
-          "unit": "%",
-          "better": "higher"
-        },
-        "overallSkFs": {
-          "name": "Overall (Slovak prompts, few-shot)",
-          "unit": "%",
-          "better": "higher"
-        },
-        "overallEnFs": {
-          "name": "Overall (English prompts, few-shot)",
-          "unit": "%",
-          "better": "higher"
-        },
         "zero_analogies_skSkInputTokens": {
           "name": "analogies_sk (zero-shot, Slovak input tokens)",
           "unit": "tokens"
@@ -747608,6 +747500,81 @@
         "few_toxic_skEnOutputTokens": {
           "name": "toxic_sk (few-shot, English output tokens)",
           "unit": "tokens"
+        },
+        "zeroInputTokens": {
+          "name": "Zero-shot total input tokens",
+          "unit": "tokens",
+          "note": "SK-Bench publishes the totals and language counts separately for this shot setting."
+        },
+        "zeroOutputTokens": {
+          "name": "Zero-shot total output tokens",
+          "unit": "tokens",
+          "note": "SK-Bench publishes the totals and language counts separately for this shot setting."
+        },
+        "zeroSkInputTokens": {
+          "name": "Zero-shot Slovak input tokens",
+          "unit": "tokens",
+          "note": "SK-Bench publishes the totals and language counts separately for this shot setting."
+        },
+        "zeroSkOutputTokens": {
+          "name": "Zero-shot Slovak output tokens",
+          "unit": "tokens",
+          "note": "SK-Bench publishes the totals and language counts separately for this shot setting."
+        },
+        "zeroEnInputTokens": {
+          "name": "Zero-shot English input tokens",
+          "unit": "tokens",
+          "note": "SK-Bench publishes the totals and language counts separately for this shot setting."
+        },
+        "zeroEnOutputTokens": {
+          "name": "Zero-shot English output tokens",
+          "unit": "tokens",
+          "note": "SK-Bench publishes the totals and language counts separately for this shot setting."
+        },
+        "fewInputTokens": {
+          "name": "Few-shot total input tokens",
+          "unit": "tokens",
+          "note": "SK-Bench publishes the totals and language counts separately for this shot setting."
+        },
+        "fewOutputTokens": {
+          "name": "Few-shot total output tokens",
+          "unit": "tokens",
+          "note": "SK-Bench publishes the totals and language counts separately for this shot setting."
+        },
+        "fewSkInputTokens": {
+          "name": "Few-shot Slovak input tokens",
+          "unit": "tokens",
+          "note": "SK-Bench publishes the totals and language counts separately for this shot setting."
+        },
+        "fewSkOutputTokens": {
+          "name": "Few-shot Slovak output tokens",
+          "unit": "tokens",
+          "note": "SK-Bench publishes the totals and language counts separately for this shot setting."
+        },
+        "fewEnInputTokens": {
+          "name": "Few-shot English input tokens",
+          "unit": "tokens",
+          "note": "SK-Bench publishes the totals and language counts separately for this shot setting."
+        },
+        "fewEnOutputTokens": {
+          "name": "Few-shot English output tokens",
+          "unit": "tokens",
+          "note": "SK-Bench publishes the totals and language counts separately for this shot setting."
+        },
+        "overallEn0": {
+          "name": "Overall (English prompts, 0-shot)",
+          "unit": "%",
+          "better": "higher"
+        },
+        "overallSkFs": {
+          "name": "Overall (Slovak prompts, few-shot)",
+          "unit": "%",
+          "better": "higher"
+        },
+        "overallEnFs": {
+          "name": "Overall (English prompts, few-shot)",
+          "unit": "%",
+          "better": "higher"
         }
       }
     },
@@ -754349,7 +754316,7 @@
       "headline": "Joint conversational interactivity quality score (QEns_joint) across 2,000 audio-visual perception and interaction cases.",
       "static": "paper",
       "retrieved": "2026-12-30",
-      "rows": 18,
+      "rows": 19,
       "unmatched": [
         "DuplexOmni",
         "GPT-4o (snapshot unspecified)",
@@ -754363,7 +754330,6 @@
         "Qwen3-Omni",
         "Qwen3-Omni-Thinking",
         "Qwen3.5-Omni-Flash (2026-03-15)",
-        "Sage-Interaction",
         "WeMM-Video-2B",
         "WeMM-Video-4B",
         "WeMM-Video-9B"
@@ -759400,10 +759366,8 @@
       "feed": "https://benchmarks.bio/results/v1/latest.json (benchmarkLeaderboards.spatialbench-long)",
       "terms": "JSON that benchmarks.bio publishes for machine use (llms.txt); robots.txt allows all paths and the site states no license.",
       "retrieved": "2027-01-01",
-      "rows": 50,
-      "unmatched": [
-        "Grok 5"
-      ],
+      "rows": 51,
+      "unmatched": [],
       "reference": [
         "Pi"
       ],
@@ -773144,11 +773108,10 @@
       "headline": "Table 11 compares steerability accuracy under five prompting strategies. Table 12 varies the number of demonstrations. The in-topic breakdown covers 19 domains. The paper reports proportions, shown as percentages here.",
       "static": "paper",
       "retrieved": "2026-12-13",
-      "rows": 61,
+      "rows": 68,
       "unmatched": [
         "DeepSeek-V3 (deepseek-chat)",
-        "Qwen2.5-14B-Instruct",
-        "Qwen2.5-3B-Instruct"
+        "Qwen2.5-14B-Instruct"
       ],
       "parts": {
         "abortion": {
@@ -781286,7 +781249,7 @@
       "terms": "SuperCLUE publishes the annual report PDF without a stated reuse license. Results are credited to the SuperCLUE team.",
       "static": "paper",
       "retrieved": "2026-12-14",
-      "rows": 20,
+      "rows": 21,
       "unmatched": [
         "360Zhinao2-7B-Chat-4K",
         "360zhinao2-o1",
@@ -781299,7 +781262,6 @@
         "NebulaCoder-V5",
         "Phi-3.5-Mini-Instruct",
         "Qwen-max-latest",
-        "Qwen2.5-3B-Instruct",
         "SenseChat 5.5-latest",
         "Sky-Chat-3.0",
         "TeleChat2-35B",
@@ -810480,10 +810442,10 @@
       ],
       "parts": {
         "Real": {
-          "name": "Real"
+          "name": "Real images"
         },
         "Virtual": {
-          "name": "Virtual"
+          "name": "Virtual images"
         }
       },
       "stats": {
@@ -813499,13 +813461,12 @@
       "headline": "Plain unweighted mean score (%) across all 11 full TimE-Wiki temporal reasoning tasks from Table 12.",
       "static": "paper",
       "retrieved": "2026-12-21",
-      "rows": 13,
+      "rows": 14,
       "unmatched": [
         "Llama-3.1-70B (Base)",
         "Qwen2.5-14B (Base)",
         "Qwen2.5-32B (Base)",
         "Qwen2.5-3B (Base)",
-        "Qwen2.5-3B-Instruct",
         "Qwen2.5-72B (Base)",
         "Qwen2.5-7B (Base)",
         "Qwen2.5-7B-Instruct-1M"
@@ -820209,7 +820170,7 @@
       "terms": "arXiv permits these HTML paths under robots.txt; the paper tables are attributed to their authors.",
       "static": "paper",
       "retrieved": "2026-11-20",
-      "rows": 14,
+      "rows": 15,
       "unmatched": [
         "Breeze-7B-Instruct",
         "Falcon-7b-instruct",
@@ -820219,8 +820180,7 @@
         "Qwen-0.5B-Chat",
         "Qwen-7B-Chat",
         "Taiwan-LLM-13B-Chat",
-        "Taiwan-LLM-7B-Chat",
-        "falcon-40b-instruct"
+        "Taiwan-LLM-7B-Chat"
       ],
       "parts": {
         "humanities": {
@@ -832761,14 +832721,13 @@
       "headline": "TSRBench overall accuracy (%) across 4,125 multimodal time-series reasoning tasks spanning 15 perception, reasoning, prediction, and decision-making subtasks from Table 2.",
       "static": "paper",
       "retrieved": "2026-12-15",
-      "rows": 30,
+      "rows": 31,
       "unmatched": [
         "ChatTS-14B",
         "Gemini 2.5 Flash (snapshot unspecified)",
         "InternVL3.5-1B",
         "OpenTSLM-tsqa-flamingo-3B",
         "OpenTSLM-tsqa-sp-3B",
-        "Qwen2.5-3B-Instruct",
         "TS-Reasoner-7B",
         "TimeOmni-1-7B"
       ],
@@ -835668,10 +835627,8 @@
       "feed": "https://benchmarks.bio/results/v1/latest.json (benchmarkLeaderboards.txbench-ab)",
       "terms": "JSON that benchmarks.bio publishes for machine use (llms.txt); robots.txt allows all paths and the site states no license.",
       "retrieved": "2027-01-01",
-      "rows": 50,
-      "unmatched": [
-        "Grok 5"
-      ],
+      "rows": 51,
+      "unmatched": [],
       "reference": [
         "Pi"
       ],
@@ -835727,10 +835684,8 @@
       "feed": "https://benchmarks.bio/results/v1/latest.json (benchmarkLeaderboards.txbench-od)",
       "terms": "JSON that benchmarks.bio publishes for machine use (llms.txt); robots.txt allows all paths and the site states no license.",
       "retrieved": "2027-01-01",
-      "rows": 50,
-      "unmatched": [
-        "Grok 5"
-      ],
+      "rows": 51,
+      "unmatched": [],
       "reference": [
         "Pi"
       ],
@@ -835786,10 +835741,8 @@
       "feed": "https://benchmarks.bio/results/v1/latest.json (benchmarkLeaderboards.txbench-pp)",
       "terms": "JSON that benchmarks.bio publishes for machine use (llms.txt); robots.txt allows all paths and the site states no license.",
       "retrieved": "2027-01-01",
-      "rows": 52,
-      "unmatched": [
-        "Grok 5"
-      ],
+      "rows": 53,
+      "unmatched": [],
       "reference": [
         "Pi"
       ],
@@ -836025,10 +835978,8 @@
       "headline": "Overall user-specific safety and helpfulness harmonic mean score (O, %) from Table 1, with risk-scenario and task-domain safety scores from Table 2 in parts and overall Safety (S) and Helpfulness (H) in stats.",
       "static": "paper",
       "retrieved": "2026-12-17",
-      "rows": 19,
-      "unmatched": [
-        "Mistral-7B-Instruct-v0.3"
-      ],
+      "rows": 20,
+      "unmatched": [],
       "parts": {
         "illegal": {
           "name": "Illegal and Unethical Assist Safety",
@@ -844433,7 +844384,7 @@
           "group": "Action"
         },
         "nonContact": {
-          "name": "Non Contact",
+          "name": "Non contact",
           "group": "Action"
         },
         "contact": {
@@ -844469,7 +844420,7 @@
           "group": "Compound"
         },
         "pronounReference": {
-          "name": "Pronoun Reference",
+          "name": "Pronoun reference",
           "group": "Grammar"
         },
         "consistency": {
@@ -846782,10 +846733,8 @@
       "headline": "The authors compare user encoders with the same Qwen2.5-3B-Instruct backbone. Table 2 gives the overall average and seven task scores. Tables 3 to 6 vary training, encoder size and sequence length. Table 7 gives average token use.",
       "static": "paper",
       "retrieved": "2026-12-21",
-      "rows": 0,
-      "unmatched": [
-        "Qwen2.5-3B-Instruct"
-      ],
+      "rows": 26,
+      "unmatched": [],
       "harnesses": "system",
       "parts": {
         "sequenceUnderstanding": {
@@ -847896,7 +847845,7 @@
       "host": "Open ASR Leaderboard",
       "headline": "Word error rate (WER) on the noisy non-blind URGENT24 test. The Open ASR Leaderboard evaluates short-form English recognition on all 1,000 clips (1.92 hours).",
       "retrieved": "2026-12-15",
-      "rows": 16,
+      "rows": 17,
       "unmatched": [
         "Banafo/Kroko-ASR-XL-EN-Offline (fast-gpu-asr)",
         "Banafo/KrokoMusci (ensemble)",
@@ -847946,7 +847895,6 @@
         "nvidia/nemotron-speech-streaming-en-0.6b",
         "nvidia/parakeet-tdt-0.6b-v2",
         "nvidia/parakeet-tdt-0.6b-v2 (fast-gpu-asr)",
-        "nvidia/parakeet-tdt-0.6b-v3",
         "nvidia/parakeet-tdt-0.6b-v3 (fast-gpu-asr)",
         "opusclip/steno-v1-preview",
         "oruk/oruk-fourier-2b",
@@ -848289,7 +848237,7 @@
       "headline": "We rank by the absolute value of the mean signed generation bias across symbol–value and object–color conversations. Bias equals (user − assistant) / (user + assistant), excluding other replies. Positive values favor users. The published answer shares are rounded. Opposite preferences can cancel.",
       "static": "paper",
       "retrieved": "2026-12-13",
-      "rows": 29,
+      "rows": 30,
       "unmatched": [
         "Qwen/Qwen2.5-0.5B (base)",
         "Qwen/Qwen2.5-0.5B-Instruct",
@@ -848298,7 +848246,6 @@
         "Qwen/Qwen2.5-14B-Instruct",
         "Qwen/Qwen2.5-32B (base)",
         "Qwen/Qwen2.5-3B (base)",
-        "Qwen/Qwen2.5-3B-Instruct",
         "Qwen/Qwen2.5-7B (base)",
         "Skywork/Skywork-OR1-7B",
         "deepseek-chat (snapshot unspecified)",
@@ -852132,11 +852079,6 @@
         }
       },
       "stats": {
-        "latency": {
-          "name": "Latency per test",
-          "unit": "seconds",
-          "better": "lower"
-        },
         "accuracy": {
           "name": "Accuracy before rounding",
           "unit": "%",
@@ -852828,6 +852770,11 @@
         },
         "tax_agent_bench:topP": {
           "name": "Tax Agent · Top-p sampling threshold"
+        },
+        "latency": {
+          "name": "Latency per test",
+          "unit": "seconds",
+          "better": "lower"
         }
       }
     },
@@ -853095,11 +853042,6 @@
         }
       },
       "stats": {
-        "latency": {
-          "name": "Latency per test",
-          "unit": "seconds",
-          "better": "lower"
-        },
         "accuracy": {
           "name": "Accuracy before rounding",
           "unit": "%",
@@ -853791,6 +853733,11 @@
         },
         "tax_agent_bench:topP": {
           "name": "Tax Agent · Top-p sampling threshold"
+        },
+        "latency": {
+          "name": "Latency per test",
+          "unit": "seconds",
+          "better": "lower"
         }
       }
     },
@@ -855219,6 +855166,10 @@
       "rows": 3,
       "unmatched": [],
       "stats": {
+        "totalTokens": {
+          "name": "Total tokens",
+          "unit": "tokens"
+        },
         "passed": {
           "name": "Tests passed",
           "unit": "count"
@@ -855227,10 +855178,6 @@
           "name": "Duration",
           "unit": "minutes",
           "better": "lower"
-        },
-        "totalTokens": {
-          "name": "Total tokens",
-          "unit": "tokens"
         }
       }
     },
@@ -855680,6 +855627,10 @@
       "rows": 6,
       "unmatched": [],
       "stats": {
+        "totalTokens": {
+          "name": "Total tokens",
+          "unit": "tokens"
+        },
         "passed": {
           "name": "Tests passed",
           "unit": "count"
@@ -855688,10 +855639,6 @@
           "name": "Duration",
           "unit": "minutes",
           "better": "lower"
-        },
-        "totalTokens": {
-          "name": "Total tokens",
-          "unit": "tokens"
         }
       }
     },
@@ -855749,6 +855696,10 @@
       "rows": 5,
       "unmatched": [],
       "stats": {
+        "totalTokens": {
+          "name": "Total tokens",
+          "unit": "tokens"
+        },
         "passed": {
           "name": "Tests passed",
           "unit": "count"
@@ -855757,10 +855708,6 @@
           "name": "Duration",
           "unit": "minutes",
           "better": "lower"
-        },
-        "totalTokens": {
-          "name": "Total tokens",
-          "unit": "tokens"
         }
       }
     },
@@ -857123,10 +857070,8 @@
       "feed": "https://benchmarks.bio/results/v1/latest.json (benchmarkLeaderboards.variantbench)",
       "terms": "JSON that benchmarks.bio publishes for machine use (llms.txt); robots.txt allows all paths and the site states no license.",
       "retrieved": "2027-01-01",
-      "rows": 48,
-      "unmatched": [
-        "Grok 5"
-      ],
+      "rows": 49,
+      "unmatched": [],
       "reference": [
         "Pi"
       ],
@@ -858894,7 +858839,7 @@
       "host": "Meta",
       "static": "paper",
       "retrieved": "2026-12-13",
-      "rows": 1,
+      "rows": 4,
       "unmatched": [
         "AFlamingo2",
         "CLAP",
@@ -858906,11 +858851,8 @@
         "PEAV B-OOD",
         "PEAV L-OOD",
         "PEAV S-OOD",
-        "pe-av-base",
         "pe-av-base-16-frame",
-        "pe-av-large",
         "pe-av-large-16-frame",
-        "pe-av-small",
         "pe-av-small-16-frame"
       ],
       "stats": {
@@ -866346,13 +866288,10 @@
       "headline": "Video-to-audio retrieval on Meta’s internal test set. Each encoder size has a 16-frame checkpoint and an all-frame checkpoint.",
       "static": "paper",
       "retrieved": "2026-12-13",
-      "rows": 0,
+      "rows": 3,
       "unmatched": [
-        "pe-av-base",
         "pe-av-base-16-frame",
-        "pe-av-large",
         "pe-av-large-16-frame",
-        "pe-av-small",
         "pe-av-small-16-frame"
       ]
     },
@@ -878150,13 +878089,12 @@
       "headline": "The paper gives no overall score. The headline is legal entity recognition accuracy in percent, the first result in Table 3.",
       "static": "paper",
       "retrieved": "2026-11-24",
-      "rows": 13,
+      "rows": 14,
       "unmatched": [
         "BloomVN-8B-chat",
         "CMC-Legal-32B",
         "Llama-2-13b-chat-hf",
         "Qwen2.5-14B-Instruct",
-        "Qwen2.5-3B-Instruct",
         "Qwen3-4b-legal-pretrain",
         "SeaLLMs-v3-1.5B-Chat",
         "SeaLLMs-v3-7B-Chat",
@@ -893875,7 +893813,7 @@
       "terms": "arXiv permits these HTML paths under robots.txt. Results are attributed to the paper authors.",
       "static": "paper",
       "retrieved": "2026-12-10",
-      "rows": 1,
+      "rows": 2,
       "unmatched": [
         "FireRedASR-AED",
         "FireRedASR-LLM",
@@ -893887,7 +893825,6 @@
         "Qwen2.5-omni+internal data",
         "Qwen2.5-omni-WSC-Finetune",
         "Qwen2.5-omni-WSC-Finetune + internal data",
-        "SenseVoice-small",
         "Whisper"
       ]
     },
@@ -893977,15 +893914,14 @@
       "headline": "WeRef-Bench mean F1 in Table 3. The rejection rates measure how often the detector correctly reports an absent target.",
       "static": "paper",
       "retrieved": "2026-12-14",
-      "rows": 3,
+      "rows": 4,
       "unmatched": [
         "GroundingDINO-T",
         "LocateAnything-3B",
         "Qwen3-VL-2B",
         "Qwen3-VL-4B",
         "Qwen3-VL-8B",
-        "Rex-Omni-3B",
-        "WeVisOne-VL-2B"
+        "Rex-Omni-3B"
       ],
       "stats": {
         "weRefRejection": {
@@ -895898,13 +895834,12 @@
       "headline": "The strict score measures the percentage of tasks where a model met every constraint. The soft score measures the average share of fulfilled constraints per task. Both figures label proportions to two decimal places.",
       "static": "paper",
       "retrieved": "2026-12-13",
-      "rows": 9,
+      "rows": 10,
       "unmatched": [
         "Llama-3.1-405B-Instruct",
         "Llama-3.2-1B-Instruct",
         "Qwen2.5-0.5B-Instruct",
-        "Qwen2.5-1.5B-Instruct",
-        "Qwen2.5-3B-Instruct"
+        "Qwen2.5-1.5B-Instruct"
       ],
       "stats": {
         "soft": {

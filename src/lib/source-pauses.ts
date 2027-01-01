@@ -73,8 +73,9 @@ export function pausedURL(url?: string): boolean {
   if (hostname.replace(/\.+$/, '') === 'plotlightstudios.com' && /^\/api\/plotpoints(?:\/|$)/.test(pathname)) return true;
   if (hostname.replace(/\.+$/, '') === 'pmc.ncbi.nlm.nih.gov' && /^\/articles(?:\/|$)/.test(pathname)) return true;
   // Both direct CursorBench readers record restrictions on automated extraction.
+  // The chart also stands at /evals since Cursor renamed the test CodeBench (December 31, 2026).
   if (/^(?:www\.)?cursor\.com$/.test(hostname.replace(/\.+$/, '')) &&
-      /^\/(?:cursorbench|blog\/composer-2)(?:\/|$)/.test(pathname)) return true;
+      /^\/(?:cursorbench|evals|blog\/composer-2)(?:\/|$)/.test(pathname)) return true;
   // See section 3 of https://www.nvidia.com/en-us/about-nvidia/terms-of-service/ for extraction restrictions.
   if (hostname.replace(/\.+$/, '') === 'research.nvidia.com' && /^\/benchmarks\/sol-execbench(?:\/|$)/.test(pathname)) return true;
   // The AI FPL reader records a robots.txt exclusion for the WordPress API.
