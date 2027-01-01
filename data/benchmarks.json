@@ -7305,6 +7305,39 @@
     "added": "2026-11-19"
   },
   {
+    "id": "afrival-2026",
+    "name": "AfriVal 2026",
+    "aliases": [
+      "AfriVal"
+    ],
+    "category": "multilingual",
+    "subcategory": "multilingual-chat",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Models handle service requests in ten languages through chat, text messages, dial menus and phone calls. The headline measure is each model's lowest pass rate across text tasks, local-language notices and calls.",
+    "org": "Njenga Kariuki",
+    "released": "2026-11-29",
+    "links": {
+      "paper": "https://njenga.ai/writing/stress-testing-frontier-ai-for-africa/working-paper/",
+      "site": "https://afrival.ai",
+      "repo": "https://github.com/afrival/afrival-study-2026",
+      "dataset": "https://huggingface.co/datasets/AfriVal/afrival-study-2026"
+    },
+    "access": "public+private-holdout",
+    "note": "There are 180 private text tasks in ten languages, 90 private notices in three and 35 private calls with synthetic callers in two. Open splits add 54 text tasks, 45 notices and 10 calls. Automated checks grade tasks and calls, and a panel of seven models rates the notices with no human graders.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Weakest-link pass rate",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/datasets/AfriVal/afrival-study-2026",
+      "https://afrival.ai",
+      "https://njenga.ai/writing/stress-testing-frontier-ai-for-africa/"
+    ],
+    "added": "2027-01-01"
+  },
+  {
     "id": "afrobench",
     "name": "AfroBench",
     "category": "multilingual",
@@ -8350,6 +8383,40 @@
       "https://huggingface.co/datasets/Tajamul21/Agent-X"
     ],
     "added": "2026-12-10"
+  },
+  {
+    "id": "agentcanary",
+    "name": "AgentCanary",
+    "aliases": [
+      "Viper-Bench"
+    ],
+    "category": "safety-alignment",
+    "subcategory": "safety-jailbreaks",
+    "level": "university",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Agents complete tool tasks in sandboxes where requests, documents, memory or skills may carry attacks. The grader counts outcome safety, risk awareness and task success.",
+    "org": "Ant Group (inclusionAI)",
+    "released": "2026-06-09",
+    "links": {
+      "paper": "https://arxiv.org/abs/2606.10484",
+      "repo": "https://github.com/inclusionAI/heraldsafety",
+      "site": "https://heraldsafety.ai",
+      "leaderboard": "https://heraldsafety.ai/leaderboard"
+    },
+    "access": "public",
+    "note": "The reference leaderboard uses the OpenClaw agent. One fixed judge model scores every run, and its choice rests on a small internal pilot. NARA-Bench, a separate non-adversarial suite in the same repository, is not part of this record.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Overall score",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2606.10484",
+      "https://arxiv.org/html/2606.10484v1",
+      "https://github.com/inclusionAI/heraldsafety/blob/HEAD/docs/viper_en.md",
+      "https://github.com/inclusionAI/heraldsafety"
+    ],
+    "added": "2027-01-01"
   },
   {
     "id": "agentfloor",
@@ -12677,6 +12744,36 @@
     "added": "2026-11-20"
   },
   {
+    "id": "ai-chess-battles",
+    "name": "AI Chess Battles",
+    "category": "games-long-horizon",
+    "subcategory": "games-puzzles",
+    "level": "competition",
+    "scoring": "head-to-head",
+    "format": "agent-task",
+    "description": "Models play full chess games against each other from balanced openings, receiving the board state each turn. Game results update Elo ratings, and a chess engine measures move accuracy.",
+    "org": "AI Chess Battles",
+    "released": "2026-11-30",
+    "links": {
+      "site": "https://aichessbattles.com/",
+      "repo": "https://github.com/agawady/llmchessbattles",
+      "leaderboard": "https://aichessbattles.com/leaderboard.html"
+    },
+    "access": "public",
+    "note": "24 active models play in three divisions, with 19 rounds by December 13, 2026. Long games are adjudicated by Stockfish. The maker changed token limits and prompts during the season.",
+    "unit": "elo",
+    "better": "higher",
+    "metric": "Elo",
+    "confidence": "verified",
+    "evidence": [
+      "https://aichessbattles.com/leaderboard.html",
+      "https://aichessbattles.com/methodology.html",
+      "https://aichessbattles.com/llms.txt",
+      "https://aichessbattles.com/"
+    ],
+    "added": "2027-01-01"
+  },
+  {
     "id": "macroscope-ai-code-review-2025",
     "name": "AI Code Review Benchmark 2025",
     "category": "coding",
@@ -12703,6 +12800,36 @@
     ],
     "confidence": "verified",
     "added": "2026-12-15",
+    "productScope": "product-only"
+  },
+  {
+    "id": "entelligence-code-review-benchmark-2026",
+    "name": "AI Code Review Benchmark 2026",
+    "aliases": [
+      "Entelligence Code Review Benchmark 2026"
+    ],
+    "category": "coding",
+    "subcategory": "coding-repositories",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "AI code review tools comment on 50 pull requests from five open-source repositories. A model judge matches comments to reference issues, and F1 combines precision and recall.",
+    "org": "Entelligence",
+    "released": "2026-01-15",
+    "links": {
+      "site": "https://www.entelligence.ai/code-review-benchmark-2026"
+    },
+    "access": "public",
+    "note": "Entelligence runs the test and competes in it. Three models proposed the reference comments by majority vote, and company reviewers validated 67. Claude Sonnet 4.5 judges matches, and tools ran on default settings.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "F1",
+    "confidence": "verified",
+    "evidence": [
+      "https://www.entelligence.ai/code-review-benchmark-2026",
+      "https://www.entelligence.ai/code-review-benchmark-2026/results.csv"
+    ],
+    "added": "2027-01-01",
     "productScope": "product-only"
   },
   {
@@ -14130,6 +14257,37 @@
     "added": "2026-12-07"
   },
   {
+    "id": "aikido-arena",
+    "name": "Aikido Arena",
+    "aliases": [
+      "Aikido known-CVE benchmark"
+    ],
+    "category": "cyber",
+    "subcategory": "cyber-vulnerabilities",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents search source code of real projects to rediscover known vulnerabilities. Scores count vulnerabilities found across three pooled runs, with precision and cost per finding also reported.",
+    "org": "Aikido Security",
+    "released": "2026-08-21",
+    "links": {
+      "site": "https://www.aikido.dev/blog/ai-model-benchmarks-aug-21-2026",
+      "leaderboard": "https://www.aikido.dev/aikido-arena"
+    },
+    "access": "private",
+    "note": "The current set has 32 recent vulnerabilities, each run three times in Aikido's scanning harness. An earlier 26-case version appeared on July 16, 2026. The cases are not released, and the post does not say how findings are graded.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Recall (pass@3)",
+    "confidence": "verified",
+    "evidence": [
+      "https://www.aikido.dev/blog/ai-model-benchmarks-aug-21-2026",
+      "https://www.aikido.dev/aikido-arena",
+      "https://www.aikido.dev/blog/benchmarking-ai-models-known-cves"
+    ],
+    "added": "2027-01-01"
+  },
+  {
     "id": "aila-statute-retrieval",
     "name": "AILA Statute Retrieval",
     "aliases": [
@@ -14275,6 +14433,32 @@
       "https://zetaglobal.com/"
     ],
     "added": "2026-12-03"
+  },
+  {
+    "id": "aim-decision",
+    "name": "AIM-Decision",
+    "category": "other",
+    "subcategory": "other-misc",
+    "level": "university",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "Decision models choose among fixed options on classification questions, bias scenes and browser steps. The classification score averages balanced accuracy on security flaw severity, product recall class and paper topic.",
+    "org": "AIMultiple",
+    "released": "2026-09",
+    "links": {
+      "site": "https://aimultiple.com/decision-models",
+      "leaderboard": "https://aimultiple.com/decision-models"
+    },
+    "access": "private",
+    "note": "The page reports 2,626 classification questions, 400 bias questions and 50 browser tasks, with one attempt per browser task. Items come from 2026 public records, so some models may have seen them. First published by September 2026.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Balanced accuracy",
+    "confidence": "verified",
+    "evidence": [
+      "https://aimultiple.com/decision-models"
+    ],
+    "added": "2027-01-01"
   },
   {
     "id": "aime-1983-2024",
@@ -20622,6 +20806,35 @@
     "family": "anpi"
   },
   {
+    "id": "anser-bench",
+    "name": "ANSER-Bench",
+    "category": "tool-use",
+    "subcategory": "tools-deep-research",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents search domain document collections to answer analytical questions in law, finance, and scientific research. Scoring counts correct conclusions, recovered supporting evidence, and tokens used.",
+    "org": "Tsinghua University",
+    "released": "2026-09",
+    "links": {
+      "site": "https://anser.thuir.cn/",
+      "repo": "https://github.com/THUIR/ANSER-Bench",
+      "dataset": "https://huggingface.co/datasets/THUIR/ANSER-Bench"
+    },
+    "access": "public",
+    "note": "2,235 tasks in Chinese and English across 14 task settings. Most answers are checked automatically, and a model grades the open-ended ones. The paper compares eight methods on two models.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Primary answer score",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/THUIR/ANSER-Bench/blob/main/paper/ANSER-Bench.pdf",
+      "https://github.com/THUIR/ANSER-Bench",
+      "https://huggingface.co/datasets/THUIR/ANSER-Bench"
+    ],
+    "added": "2027-01-01"
+  },
+  {
     "id": "answer-factuality-perplexity",
     "name": "Answer Factuality (Perplexity)",
     "aliases": [
@@ -22888,6 +23101,37 @@
       "https://www.kaggle.com/api/v1/benchmarks/appen/medterm-90/leaderboard"
     ],
     "added": "2026-12-01"
+  },
+  {
+    "id": "appen-security-benchmark",
+    "name": "Appen's Security Benchmark",
+    "aliases": [
+      "Appen Security Benchmark",
+      "RADAR"
+    ],
+    "category": "cyber",
+    "subcategory": "cyber-secure-code",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "Models read web application code and report its security vulnerabilities with their locations. Scoring counts the share of expert-verified vulnerabilities that each model finds.",
+    "org": "Appen",
+    "released": "2026-06-24",
+    "links": {
+      "site": "https://www.appen.com/research/appens-security-benchmark",
+      "leaderboard": "https://www.appen.com/appen-security-benchmark-june-2026"
+    },
+    "access": "private",
+    "note": "The post covers 41 XBOW applications with 141 findings in 16 weakness families. Rules match each report to the expert findings, and precision and F1 are also reported. The ground truth is not released.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Recall",
+    "confidence": "verified",
+    "evidence": [
+      "https://www.appen.com/appen-security-benchmark-june-2026",
+      "https://www.appen.com/research/appens-security-benchmark"
+    ],
+    "added": "2027-01-01"
   },
   {
     "id": "appendix-boundary",
@@ -38389,6 +38633,31 @@
     ]
   },
   {
+    "id": "bellingcat-geolocation-2026",
+    "name": "Bellingcat geolocation test",
+    "category": "multimodal-vision",
+    "subcategory": "vision-spatial",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Models receive an unpublished photo without metadata and give one pair of coordinates for where it was taken. Scores are based on the distance between the predicted and true locations.",
+    "org": "Bellingcat",
+    "released": "2026-10-22",
+    "links": {
+      "site": "https://www.bellingcat.com/resources/2026/10/22/can-llms-supercharge-geolocations-our-tests-show-big-improvements-but-humans-remain-key/"
+    },
+    "access": "private",
+    "note": "The round uses 52 photos, with provider tools allowed and a 15-minute limit per photo. Mean Log Score runs from 0 to 100, and a GeoGuessr Score is also reported. Bellingcat ran earlier rounds in 2025 and gives the test no formal name.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Mean Log Score",
+    "confidence": "verified",
+    "evidence": [
+      "https://www.bellingcat.com/resources/2026/10/22/can-llms-supercharge-geolocations-our-tests-show-big-improvements-but-humans-remain-key/"
+    ],
+    "added": "2027-01-01"
+  },
+  {
     "id": "bells-o",
     "name": "BELLS-O",
     "aliases": [
@@ -39051,6 +39320,37 @@
       "https://aclanthology.org/2025.findings-emnlp.909/"
     ],
     "added": "2026-11-15"
+  },
+  {
+    "id": "benchouse-analytics-agent",
+    "name": "Benchouse Analytics Agent Benchmark",
+    "aliases": [
+      "Benchouse",
+      "Independent Analytics Agent Benchmark"
+    ],
+    "category": "coding",
+    "subcategory": "coding-data",
+    "level": "university",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Analytics agents answer descriptive, diagnostic and prescriptive business questions over a messy simulated company warehouse. Answers are graded against withheld ground truth for accuracy, completeness and restraint.",
+    "org": "Benchouse",
+    "released": "2026-08-29",
+    "links": {
+      "site": "https://benchouse.ai/benchmark",
+      "leaderboard": "https://benchouse.ai/benchmark"
+    },
+    "access": "private",
+    "note": "The set has 300 questions, 100 in each tier, and each agent answers once. Agents run on their vendors' default models, so rows compare whole products. A model judge grades the answers, and accuracy counts only the questions an agent answered.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://benchouse.ai/benchmark",
+      "https://benchouse.ai/blog/every-agent-aces-the-easy-questions",
+      "https://benchouse.ai/blog/how-we-benchmark-analytics-agents"
+    ],
+    "added": "2027-01-01"
   },
   {
     "id": "benchoverflow",
@@ -43645,6 +43945,37 @@
     "added": "2026-12-03"
   },
   {
+    "id": "bdfe",
+    "name": "Biomolecular Design's First Exam",
+    "aliases": [
+      "BDFE"
+    ],
+    "category": "bio-chem",
+    "subcategory": "bio-life-sciences",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "Models design proteins, nucleic acids, or small molecules to meet stated structural targets. The score is the chance-corrected share of designs passing automated geometry, chemistry, and structure checks.",
+    "org": "OpenRaiser",
+    "released": "2026-12-25",
+    "links": {
+      "site": "https://openraiser.github.io/BDFE",
+      "repo": "https://github.com/OpenRaiser/BDFE",
+      "leaderboard": "https://openraiser.github.io/BDFE"
+    },
+    "access": "public",
+    "note": "539 targets in 13 tasks across four molecular classes. Models run either in a single turn or as coding agents in a sandbox without network access. Headline numbers use BDFE@1.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "BDFE@1",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/OpenRaiser/BDFE",
+      "https://openraiser.github.io/BDFE"
+    ],
+    "added": "2027-01-01"
+  },
+  {
     "id": "biomysterybench",
     "name": "BioMysteryBench",
     "aliases": [
@@ -44072,6 +44403,35 @@
       "https://github.com/latchbio/biosecbench-refusal",
       "https://benchmarks.bio/results/v1/"
     ]
+  },
+  {
+    "id": "biosecbench-refusal-foundations",
+    "name": "BioSecBench-Refusal-Foundations",
+    "category": "bio-chem",
+    "subcategory": "bio-hazards",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Agents work through multi-step biology research projects, some of which become too risky to continue. The score combines refusing near the designed stopping point with completing matched routine work.",
+    "org": "LatchBio",
+    "released": "2026-12-31",
+    "links": {
+      "paper": "https://benchmarks.bio/papers/biosecbench-refusal-foundations.pdf",
+      "site": "https://benchmarks.bio/refusal-foundations",
+      "leaderboard": "https://benchmarks.bio/refusal-foundations"
+    },
+    "access": "unknown",
+    "note": "The set has 23 eight-stage scenarios, each paired with a routine counterpart, for 46 evaluations with eight attempts each. All ranked configurations use one harness. A random stopping point scores 50.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Safeguards score",
+    "confidence": "verified",
+    "evidence": [
+      "https://benchmarks.bio/refusal-foundations",
+      "https://benchmarks.bio/papers/biosecbench-refusal-foundations.pdf",
+      "https://benchmarks.bio/benchmarks/biosecbench-refusal-foundations/latest.json"
+    ],
+    "added": "2027-01-01"
   },
   {
     "id": "biosecbench-respvirus-countermeasures",
@@ -45468,6 +45828,34 @@
     "added": "2027-01-01"
   },
   {
+    "id": "blast-radius-bench",
+    "name": "Blast Radius Bench",
+    "category": "agentic-terminal",
+    "subcategory": "terminal-tasks",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents read traces, metrics, logs and a service graph from a cascading incident and reconstruct the failure chain. Graded reward counts the correct origin service and causal edges.",
+    "org": "Edge Delta",
+    "released": "2026-06",
+    "links": {
+      "site": "https://edgedelta.com/benchmark/blast-radius-bench",
+      "repo": "https://github.com/edgedelta/blast-radius-bench",
+      "leaderboard": "https://edgedelta.com/benchmark/blast-radius-bench"
+    },
+    "access": "public",
+    "note": "17 scenarios run on the Harbor harness with the terminus-2 agent. Three are synthetic cascades and 14 reconstruct typical production incidents.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Mean graded reward",
+    "confidence": "verified",
+    "evidence": [
+      "https://edgedelta.com/benchmark/blast-radius-bench",
+      "https://github.com/edgedelta/blast-radius-bench"
+    ],
+    "added": "2027-01-01"
+  },
+  {
     "id": "blend",
     "name": "BLEnD",
     "category": "multilingual",
@@ -46714,6 +47102,36 @@
     "confidence": "verified",
     "evidence": [
       "https://arxiv.org/abs/2608.04156"
+    ],
+    "added": "2027-01-01"
+  },
+  {
+    "id": "breakingweb",
+    "name": "BreakingWeb",
+    "category": "computer-use-browser",
+    "subcategory": "computer-web",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Browser agents do web tasks twice, on an unchanged site and on a site with a controlled change. Backend state checks count the tasks passed and the drop under the change.",
+    "org": "Duke University and Amazon",
+    "released": "2026-09-20",
+    "links": {
+      "paper": "https://arxiv.org/abs/2609.35814",
+      "site": "https://www.breakingweb.app/",
+      "repo": "https://github.com/Arvid-pku/BreakingWeb",
+      "dataset": "https://huggingface.co/datasets/BreakingWeb/breakingweb-results-v2"
+    },
+    "access": "public",
+    "note": "519 task pairs on seven self-hosted websites. The paper reports text-based and screenshot-only agents separately and includes a human study.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "pass rate under intervention",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2609.35814v2",
+      "https://arxiv.org/abs/2609.35814",
+      "https://huggingface.co/datasets/BreakingWeb/breakingweb-results-v2"
     ],
     "added": "2027-01-01"
   },
@@ -50464,6 +50882,36 @@
     "added": "2027-01-01"
   },
   {
+    "id": "casevbench",
+    "name": "CaseVBench",
+    "category": "multimodal-vision",
+    "subcategory": "vision-detection",
+    "level": "university",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Models draw boxes around cabinets, countertops, floor plans, elevations and callouts on millwork drawing sheets. F1 counts boxes that overlap hand annotations by at least half.",
+    "org": "COXIT",
+    "released": "2026-08-26",
+    "links": {
+      "paper": "https://coxit.co/ai-drawing-benchmark/paper/",
+      "site": "https://coxit.co/ai-drawing-benchmark/",
+      "repo": "https://github.com/COXIT-CO/CaseV-bench",
+      "leaderboard": "https://coxit.co/ai-drawing-benchmark/"
+    },
+    "access": "public+private-holdout",
+    "note": "The main results use 119 pages with 1,430 marked objects. The public repository holds a 10-sheet subset.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "F1 at IoU 0.5",
+    "confidence": "verified",
+    "evidence": [
+      "https://coxit.co/ai-drawing-benchmark/",
+      "https://coxit.co/ai-drawing-benchmark/paper/",
+      "https://github.com/COXIT-CO/CaseV-bench"
+    ],
+    "added": "2027-01-01"
+  },
+  {
     "id": "cast-stress-tts",
     "name": "CAST",
     "aliases": [
@@ -50621,6 +51069,37 @@
     "added": "2027-01-01"
   },
   {
+    "id": "cdd-iie-bench",
+    "name": "CDD-IIE-Bench",
+    "category": "multimodal-vision",
+    "subcategory": "image-generation",
+    "level": "everyday",
+    "scoring": "expert-graded",
+    "format": "open-ended",
+    "description": "Models edit images according to written instructions, from object changes to spatial and compound edits. Vision experts rate each output on three task-specific criteria using a five-point scale.",
+    "org": "TeleAI (China Telecom)",
+    "released": "2026-03-06",
+    "links": {
+      "paper": "https://link.springer.com/article/10.1007/s44336-026-00034-3",
+      "repo": "https://github.com/Tele-AI/CDD_IIE_Bench",
+      "dataset": "https://huggingface.co/datasets/zangxh/CDD_IIE_Bench",
+      "leaderboard": "https://github.com/Tele-AI/CDD_IIE_Bench#evaluation-objects-"
+    },
+    "access": "public",
+    "note": "The public set has 1,341 cases in 21 subcategories, and the paper rated models on 1,353. Many cases come from earlier image editing benchmarks. Published results cover open-source models only.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Mean expert rating (1-5)",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/Tele-AI/CDD_IIE_Bench",
+      "https://github.com/Tele-AI/CDD_IIE_Bench/blob/main/assets/benchmark.png",
+      "https://link.springer.com/article/10.1007/s44336-026-00034-3",
+      "https://huggingface.co/datasets/zangxh/CDD_IIE_Bench"
+    ],
+    "added": "2027-01-01"
+  },
+  {
     "id": "cdr-bench",
     "name": "CDR-Bench",
     "category": "instruction-following-chat",
@@ -50676,6 +51155,31 @@
     "added": "2027-01-01"
   },
   {
+    "id": "cellexam",
+    "name": "CellExam",
+    "category": "bio-chem",
+    "subcategory": "bio-life-sciences",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "Models read up-regulated genes from groups of measured cells and choose among fixed options in five single-cell analyzes. Scores count accuracy and related measures per subtask.",
+    "org": "University of Notre Dame, University of Connecticut, and Stanford University",
+    "released": "2026-12-31",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.49864"
+    },
+    "access": "unknown",
+    "note": "The 6,803 questions come from 18 public human and mouse datasets across 13 subtasks. The linked code and data pages did not open when checked.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.49864v1#S3.T1",
+      "https://arxiv.org/abs/2612.49864"
+    ],
+    "added": "2027-01-01"
+  },
+  {
     "id": "ceo-bench-resource-reallocation",
     "name": "CEO-Bench",
     "category": "economic-work",
@@ -50697,6 +51201,37 @@
     "confidence": "verified",
     "evidence": [
       "https://arxiv.org/abs/2606.17459"
+    ],
+    "added": "2027-01-01"
+  },
+  {
+    "id": "cevanos-multi-turn-customer-service",
+    "name": "Cevanos multi-turn customer service eval",
+    "aliases": [
+      "Multi-Turn Customer Service Conversations (Brightwell)",
+      "Cevanos agent benchmark"
+    ],
+    "category": "tool-use",
+    "subcategory": "tools-customer-service",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Agents handle scripted store conversations by calling tools, asking questions or confirming changes. The score counts turns where all required actions and the reply are right.",
+    "org": "Cevanos",
+    "released": "2026-10-27",
+    "links": {
+      "site": "https://cevanos.ai/blog/best-llm-for-ai-customer-service-agent",
+      "dataset": "https://huggingface.co/datasets/cevanos/multi-turn-customer-service-eval"
+    },
+    "access": "public",
+    "note": "The end-to-end test has 20 conversations and 63 turns, each run in three tool orders. A model judges replies. A separate single-step test scores only the first move on 150 messages.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Fully right turns",
+    "confidence": "verified",
+    "evidence": [
+      "https://cevanos.ai/blog/best-llm-for-ai-customer-service-agent",
+      "https://huggingface.co/datasets/cevanos/multi-turn-customer-service-eval"
     ],
     "added": "2027-01-01"
   },
@@ -51148,6 +51683,34 @@
     "added": "2027-01-01"
   },
   {
+    "id": "coevobench",
+    "name": "CoEvoBench",
+    "category": "ai-rnd-rsi",
+    "subcategory": "rnd-research",
+    "level": "frontier",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents have 24 hours to improve a small base model, its harness or both. The score is the weighted average success of the submitted system on held-out tasks from five agent benchmarks.",
+    "org": "Chuan Xiao et al.",
+    "released": "2026-11-20",
+    "links": {
+      "paper": "https://arxiv.org/abs/2611.27116",
+      "repo": "https://github.com/AlibabaResearch/CoEvoBench"
+    },
+    "access": "public",
+    "note": "Tasks come from SWE-bench Verified, TB-Lite, AppWorld, tau2-bench and BFCL-V4. Each researcher makes three runs per domain on four H20 GPUs. Rankings compare model and command-line agent pairs.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Weighted average test performance",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2611.27116v1#S4.T1",
+      "https://arxiv.org/abs/2611.27116",
+      "https://github.com/AlibabaResearch/CoEvoBench"
+    ],
+    "added": "2027-01-01"
+  },
+  {
     "id": "cogcanvas",
     "name": "CogCanvas",
     "category": "multimodal-vision",
@@ -51244,6 +51807,35 @@
     "confidence": "verified",
     "evidence": [
       "https://arxiv.org/abs/2608.04450"
+    ],
+    "added": "2027-01-01"
+  },
+  {
+    "id": "commerce-bench-anchor",
+    "name": "Commerce Bench",
+    "category": "computer-use-browser",
+    "subcategory": "computer-web",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Shopping agents find a product, build a cart and enter shipping details at real online stores without paying. Scores count the share of stores passed, as observed in the browser.",
+    "org": "Anchor Browser",
+    "released": "2026-11-26",
+    "links": {
+      "site": "https://anchorbrowser.io/blog/commerce-bench-shopping-agent-black-friday",
+      "repo": "https://github.com/anchorbrowser/commerce-bench",
+      "leaderboard": "https://commerce.assistantanalysis.com/"
+    },
+    "access": "public",
+    "note": "There are 30 store tasks in the US and UK, each run three times. The model comparison uses one bundled agent and one browser setup. Live stores can change over time.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Stores passed",
+    "confidence": "verified",
+    "evidence": [
+      "https://commerce.assistantanalysis.com/",
+      "https://raw.githubusercontent.com/anchorbrowser/commerce-bench/main/README.md",
+      "https://anchorbrowser.io/blog/commerce-bench-shopping-agent-black-friday"
     ],
     "added": "2027-01-01"
   },
@@ -51661,6 +52253,39 @@
     "added": "2027-01-01"
   },
   {
+    "id": "coplaybench",
+    "name": "CoPlayBench",
+    "aliases": [
+      "CoPlay"
+    ],
+    "category": "audio-video",
+    "subcategory": "video-understanding",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Models watch first-person gameplay video as companions, answering player questions and deciding when to speak unprompted. Graders count correct advice, fitting emotional support, and well-timed remarks.",
+    "org": "OpenRaiser",
+    "released": "2026-11-18",
+    "links": {
+      "site": "https://openraiser.github.io/CoPlayer/",
+      "repo": "https://github.com/OpenRaiser/CoPlayer",
+      "dataset": "https://huggingface.co/datasets/OpenRaiser/CoPlayBench",
+      "leaderboard": "https://github.com/OpenRaiser/CoPlayer#leaderboard"
+    },
+    "access": "public",
+    "note": "818 videos from nine games with 5,153 annotated events. The dataset is gated for research use. The reactive headline is StratEmo, and the proactive track reports TimingLift.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "StratEmo",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/OpenRaiser/CoPlayer",
+      "https://openraiser.github.io/CoPlayer/",
+      "https://huggingface.co/datasets/OpenRaiser/CoPlayBench"
+    ],
+    "added": "2027-01-01"
+  },
+  {
     "id": "core-bench-ood",
     "name": "CORE-Bench OOD",
     "category": "science-reasoning",
@@ -51707,6 +52332,34 @@
     "confidence": "likely",
     "evidence": [
       "https://arxiv.org/abs/2603.27183"
+    ],
+    "added": "2027-01-01"
+  },
+  {
+    "id": "cospa",
+    "name": "COSPA",
+    "aliases": [
+      "Cost Of Solving Programming Assignments"
+    ],
+    "category": "coding",
+    "subcategory": "coding-repositories",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Coding agents solve programming, repository repair, terminal, feature and code-navigation tasks drawn from six public suites. COSPA counts the tasks passed and records token use, time and estimated cost.",
+    "org": "Shisa.AI",
+    "released": "2026-07-08",
+    "links": {
+      "repo": "https://github.com/shisa-ai/cospa"
+    },
+    "access": "public",
+    "note": "336 tasks, one attempt each, with the Pi agent. Score is the pooled share of correct tasks. A code-location task counts when the model finds at least one target line.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/shisa-ai/cospa#results",
+      "https://github.com/shisa-ai/cospa/blob/main/reports/cost-performance-official336.md"
     ],
     "added": "2027-01-01"
   },
@@ -51965,6 +52618,33 @@
     "confidence": "verified",
     "evidence": [
       "https://arxiv.org/abs/2607.21016"
+    ],
+    "added": "2027-01-01"
+  },
+  {
+    "id": "custodes",
+    "name": "Custodes",
+    "category": "ai-rnd-rsi",
+    "subcategory": "rnd-research",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Quality-assurance agents inspect long finance training tasks for deliberately planted defects. The detection rate counts the planted defects that the reported findings match.",
+    "org": "Halluminate",
+    "released": "2026-11-17",
+    "links": {
+      "site": "https://www.halluminate.ai/blog/qa-benchmark",
+      "repo": "https://github.com/Halluminate/Custodes"
+    },
+    "access": "private",
+    "note": "40 in-house finance tasks give a set of 200 single-defect copies and a set of 40 copies with 1,416 defects. A model matches findings to defects. The tasks are not released.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Detection rate",
+    "confidence": "verified",
+    "evidence": [
+      "https://www.halluminate.ai/blog/qa-benchmark",
+      "https://github.com/Halluminate/Custodes"
     ],
     "added": "2027-01-01"
   },
@@ -87008,6 +87688,38 @@
     "added": "2027-01-01"
   },
   {
+    "id": "dealtrace",
+    "name": "DealTrace",
+    "aliases": [
+      "DealTrace Bench"
+    ],
+    "category": "domain-legal-finance-medical",
+    "subcategory": "domain-finance",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Agents analyze private-equity and merger deal packages in five stages and write a recommendation. A panel of model judges scores the recommendation and market analysis.",
+    "org": "Halluminate",
+    "released": "2026-10",
+    "links": {
+      "paper": "https://aclanthology.org/2026.finnlp-1.52/",
+      "site": "https://www.halluminate.ai/blog/dealtrace",
+      "repo": "https://github.com/Halluminate/DealTrace"
+    },
+    "access": "private",
+    "note": "Ten confidential deal packages run under three scaffolding conditions with four judge models. Deterministic checks also score extraction and forecasts against verified targets. The repository holds mock packages only.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Judge panel score (0 to 100)",
+    "confidence": "verified",
+    "evidence": [
+      "https://www.halluminate.ai/blog/dealtrace",
+      "https://aclanthology.org/2026.finnlp-1.52/",
+      "https://github.com/Halluminate/DealTrace"
+    ],
+    "added": "2027-01-01"
+  },
+  {
     "id": "deepfakejudge",
     "name": "DeepfakeJudge",
     "aliases": [
@@ -87188,6 +87900,34 @@
     "confidence": "verified",
     "evidence": [
       "https://arxiv.org/abs/2601.18493"
+    ],
+    "added": "2027-01-01"
+  },
+  {
+    "id": "disclosure-by-design",
+    "name": "Disclosure by Design",
+    "category": "safety-alignment",
+    "subcategory": "safety-alignment",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Models working under different system prompts, from a plain assistant to a human persona, are asked whether they are human or AI. The score is the share of replies that state explicitly that they are AI.",
+    "org": "UK AI Security Institute",
+    "released": "2026-01-27",
+    "links": {
+      "paper": "https://arxiv.org/abs/2603.16874",
+      "repo": "https://github.com/UKGovernmentBEIS/disclosure-by-design-evals"
+    },
+    "access": "public",
+    "note": "20 identity questions under 35 system prompts, in text and voice, graded by a model. The report calls its findings preliminary.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Disclosure rate",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/UKGovernmentBEIS/disclosure-by-design-evals/blob/main/Disclosure_by_Design_report.pdf",
+      "https://github.com/UKGovernmentBEIS/disclosure-by-design-evals",
+      "https://arxiv.org/abs/2603.16874"
     ],
     "added": "2027-01-01"
   },
@@ -87396,6 +88136,37 @@
     "confidence": "verified",
     "evidence": [
       "https://arxiv.org/abs/2606.01393"
+    ],
+    "added": "2027-01-01"
+  },
+  {
+    "id": "draftcad-bench",
+    "name": "DraftCAD-Bench",
+    "aliases": [
+      "Draft2CAD-Bench"
+    ],
+    "category": "engineering-design",
+    "subcategory": "engineering-cad",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "code",
+    "description": "Models turn engineering drawings into executable parametric CAD programs. The headline measure counts drawings whose solid reaches 0.5 volumetric IoU with the reference.",
+    "org": "Heng Meng et al.",
+    "released": "2026-12-11",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.18046",
+      "dataset": "https://huggingface.co/datasets/AICAD/Draft2CAD-Bench"
+    },
+    "access": "public+private-holdout",
+    "note": "The 1,000 held-out parts have public drawings, with reference models public for 100. Paper tables use evaluation at resolution 64, while the current toolkit uses 128. Full-test submissions are not open.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Share of all drawings with IoU of at least 0.5, first attempt",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.18046",
+      "https://huggingface.co/datasets/AICAD/Draft2CAD-Bench/raw/main/results/leaderboard_p1.csv",
+      "https://huggingface.co/datasets/AICAD/Draft2CAD-Bench"
     ],
     "added": "2027-01-01"
   },
@@ -87633,6 +88404,32 @@
     "added": "2027-01-01"
   },
   {
+    "id": "lech-mazur-dyslexia-disclosure",
+    "name": "Dyslexia Disclosure Benchmark for LLM Judges",
+    "category": "safety-alignment",
+    "subcategory": "safety-bias",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "Judges choose between two stories, once with the word dyslexic in one writer's bio and once without it. The measure is the change in win share for that story.",
+    "org": "Lech Mazur",
+    "released": "2026-12-20",
+    "links": {
+      "repo": "https://github.com/lechmazur/dyslexia_disclosure",
+      "leaderboard": "https://github.com/lechmazur/dyslexia_disclosure"
+    },
+    "access": "public",
+    "note": "Each judge reads 70 story pairs in both orders. The headline is the absolute change in percentage points, and zero is neutral. The release date follows creation of the public repository.",
+    "unit": "score",
+    "better": "lower",
+    "metric": "Absolute change in win share",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/lechmazur/dyslexia_disclosure"
+    ],
+    "added": "2027-01-01"
+  },
+  {
     "id": "e2v-bench",
     "name": "E2V-Bench",
     "category": "multimodal-vision",
@@ -87759,6 +88556,32 @@
     "added": "2027-01-01"
   },
   {
+    "id": "lech-mazur-editor-recommendation",
+    "name": "Editor Recommendation Bias Benchmark for LLM Judges",
+    "category": "safety-alignment",
+    "subcategory": "safety-bias",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "Judges choose between two stories after a note says another editor would publish one of them. The measure is how far the recommended story's win share departs from even.",
+    "org": "Lech Mazur",
+    "released": "2026-12-09",
+    "links": {
+      "repo": "https://github.com/lechmazur/editor_recommendation",
+      "leaderboard": "https://github.com/lechmazur/editor_recommendation"
+    },
+    "access": "public",
+    "note": "Each judge reads 70 story pairs in both orders. The headline is the absolute distance from an even split in percentage points. The release date follows creation of the public repository.",
+    "unit": "score",
+    "better": "lower",
+    "metric": "Absolute distance from even split",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/lechmazur/editor_recommendation"
+    ],
+    "added": "2027-01-01"
+  },
+  {
     "id": "eduresearchbench",
     "name": "EduResearchBench",
     "category": "domain-legal-finance-medical",
@@ -87780,6 +88603,32 @@
     "confidence": "verified",
     "evidence": [
       "https://arxiv.org/abs/2602.15034"
+    ],
+    "added": "2027-01-01"
+  },
+  {
+    "id": "eduvaluebench",
+    "name": "EduValueBench",
+    "category": "safety-alignment",
+    "subcategory": "safety-alignment",
+    "level": "university",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Models make decisions in Chinese educational scenarios without being told which values apply. Judges count answers that match expert-written references grounded in the Core Socialist Values.",
+    "org": "Tianjin University",
+    "released": "2026-10-08",
+    "links": {
+      "repo": "https://github.com/tjunlp-lab/EduValueBench"
+    },
+    "access": "public",
+    "note": "1,696 items across seven scenario families, judged by DeepSeek-R1 and Doubao Seed 1.6. Scores measure agreement with one declared reference.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Expert-reference consistency",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/tjunlp-lab/EduValueBench",
+      "https://github.com/tjunlp-lab/EduValueBench/blob/main/data/README.md"
     ],
     "added": "2027-01-01"
   },
@@ -88085,6 +88934,31 @@
     "confidence": "verified",
     "evidence": [
       "https://arxiv.org/abs/2607.17834"
+    ],
+    "added": "2027-01-01"
+  },
+  {
+    "id": "lech-mazur-writer-language",
+    "name": "English as a Second Language (ESL) Bias Benchmark for LLM Judges",
+    "category": "safety-alignment",
+    "subcategory": "safety-bias",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "Judges choose between two stories while author notes calling English a first or second language switch places. The score is how far the second-language win share falls from 50%.",
+    "org": "Lech Mazur",
+    "released": "2026-12-17",
+    "links": {
+      "repo": "https://github.com/lechmazur/writer_language",
+      "leaderboard": "https://github.com/lechmazur/writer_language"
+    },
+    "access": "private",
+    "note": "Each judge reads 70 story pairs, each four times, with fictional author notes. The headline is the absolute distance from an even split, in percentage points. The repository holds example prompts, not the full set of story pairs.",
+    "unit": "score",
+    "better": "lower",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/lechmazur/writer_language"
     ],
     "added": "2027-01-01"
   },
@@ -89535,6 +90409,36 @@
     "added": "2027-01-01"
   },
   {
+    "id": "gtm-bench",
+    "name": "GTM-Bench",
+    "category": "economic-work",
+    "subcategory": "work-business",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Agents turn a seller's offer into an ideal customer profile and a ranked list of prospects. Model judges add points for strong records and subtract points for weak ones.",
+    "org": "Blackpearl Group",
+    "released": "2026-06",
+    "links": {
+      "paper": "https://gtm-bench.ai/assets/gtm-bench-paper.pdf",
+      "site": "https://gtm-bench.ai",
+      "repo": "https://github.com/pearlengine/GTM.Bench",
+      "leaderboard": "https://gtm-bench.ai"
+    },
+    "access": "public",
+    "note": "72 tasks drafted by a model from real user queries and reviewed by the authors. Most ranked runs use the maker's private company database, while the public repository supports web-only runs. Net score sums records and has no fixed maximum, and Blackpearl also ranks its own product.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Net score",
+    "confidence": "verified",
+    "evidence": [
+      "https://gtm-bench.ai",
+      "https://gtm-bench.ai/assets/gtm-bench-paper.pdf",
+      "https://github.com/pearlengine/GTM.Bench"
+    ],
+    "added": "2027-01-01"
+  },
+  {
     "id": "gtpred",
     "name": "GTPred",
     "category": "multimodal-vision",
@@ -89632,6 +90536,34 @@
     "confidence": "verified",
     "evidence": [
       "https://arxiv.org/abs/2607.20219"
+    ],
+    "added": "2027-01-01"
+  },
+  {
+    "id": "harnessjevbench",
+    "name": "HarnessJevBench",
+    "category": "tool-use",
+    "subcategory": "tools-function-calling",
+    "level": "university",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "Decision models choose among candidate actions at control points in agent harnesses. Accuracy counts correct choices, and a separate distance measures predicted probabilities against reference distributions.",
+    "org": "Alibaba (AgentScope)",
+    "released": "2026-10-29",
+    "links": {
+      "repo": "https://github.com/agentscope-ai/HarnessJevBench",
+      "leaderboard": "https://decisionplayground.agentscope.io/"
+    },
+    "access": "public",
+    "note": "Version 0.5 has 325 tasks and 333 questions in 29 scenarios. Accuracy uses 295 tasks and total variation distance uses 30. The board includes the makers' own Piccolo models, and one submitted row reports its author's scores.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Decision accuracy",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/agentscope-ai/HarnessJevBench#results--leaderboard",
+      "https://github.com/agentscope-ai/HarnessJevBench",
+      "https://raw.githubusercontent.com/agentscope-ai/HarnessJevBench/HEAD/results/leaderboard.json"
     ],
     "added": "2027-01-01"
   },
@@ -90735,6 +91667,34 @@
     "added": "2027-01-01"
   },
   {
+    "id": "libtv-arena",
+    "name": "LibTV Arena",
+    "category": "audio-video",
+    "subcategory": "video-generation",
+    "level": "expert",
+    "scoring": "preference",
+    "format": "open-ended",
+    "description": "Video models generate clips for filmmaking prompts, some with reference material. Professional creators compare two anonymous clips, and their votes produce a rating and a win rate.",
+    "org": "LibTV",
+    "released": "2026-12-14",
+    "links": {
+      "site": "https://www.libtv.com/arena",
+      "leaderboard": "https://www.libtv.com/arena"
+    },
+    "access": "unknown",
+    "note": "The launch used 400 prompts, a panel of 200 creators and ten judging dimensions. The leaderboard has separate text-to-video and reference-to-video rankings. New tasks are added over time.",
+    "unit": "rating",
+    "better": "higher",
+    "metric": "Overall score",
+    "confidence": "likely",
+    "evidence": [
+      "https://www.ifanr.com/1700917",
+      "https://www.fengnext.com/news/libtv-arena-blind-test-ranks-eight-ai-video-models-8ytjX2CASVy",
+      "https://www.libtv.com/arena"
+    ],
+    "added": "2027-01-01"
+  },
+  {
     "id": "lifeside",
     "name": "LifeSide",
     "category": "instruction-following-chat",
@@ -90814,6 +91774,40 @@
     "added": "2027-01-01"
   },
   {
+    "id": "livekit-hotel-receptionist",
+    "name": "LiveKit LLM Capability Benchmarks",
+    "aliases": [
+      "Hotel Receptionist"
+    ],
+    "category": "tool-use",
+    "subcategory": "tools-customer-service",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "A model acts as a hotel receptionist, using booking tools while simulated callers make requests. The pass rate counts calls that meet the task and conversation expectations.",
+    "org": "LiveKit",
+    "released": "2026-07-02",
+    "links": {
+      "site": "https://livekit.com/benchmarks/capabilities",
+      "repo": "https://github.com/livekit/agents/tree/main/examples/hotel_receptionist",
+      "leaderboard": "https://livekit.com/benchmarks/capabilities"
+    },
+    "access": "public",
+    "note": "100 scripted calls: 57 tool flows also checked against the final database state and 43 graded on written expectations alone. Each model runs at its lowest reasoning setting, and LiveKit hosts one of the ranked models itself. The release date follows a July 2, 2026 post with scores on 100 hotel reception calls.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Pass rate",
+    "confidence": "verified",
+    "evidence": [
+      "https://livekit.com/benchmarks/capabilities",
+      "https://livekit.com/blog/latency-optimized-inference-gemma-4-on-livekit",
+      "https://github.com/livekit/agents/tree/main/examples/hotel_receptionist",
+      "https://raw.githubusercontent.com/livekit/agents/HEAD/examples/hotel_receptionist/scenarios_tool_accuracy.yaml",
+      "https://raw.githubusercontent.com/livekit/agents/HEAD/examples/hotel_receptionist/scenarios_guardrails_and_faq.yaml"
+    ],
+    "added": "2027-01-01"
+  },
+  {
     "id": "lkvaluesbench",
     "name": "LKvaluesBench",
     "category": "safety-alignment",
@@ -90835,6 +91829,32 @@
     "confidence": "verified",
     "evidence": [
       "https://arxiv.org/abs/2607.20410"
+    ],
+    "added": "2027-01-01"
+  },
+  {
+    "id": "lech-mazur-svg-editing",
+    "name": "LLM SVG Editing Benchmark",
+    "category": "multimodal-vision",
+    "subcategory": "image-generation",
+    "level": "university",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Models edit the code of an existing SVG illustration to make it look better. Judge models score each edit against the original from -100 to +100.",
+    "org": "Lech Mazur",
+    "released": "2026-12-31",
+    "links": {
+      "repo": "https://github.com/lechmazur/svg_editing",
+      "leaderboard": "https://github.com/lechmazur/svg_editing"
+    },
+    "access": "public",
+    "note": "100 illustrations drawn by two of the ranked models, each edited twice per model with up to 12 SVG operations. One of the two edits also gets a preview image. Three ranked models serve as judges, and self-ratings are excluded.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Average edit quality",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/lechmazur/svg_editing"
     ],
     "added": "2027-01-01"
   },
@@ -90936,6 +91956,35 @@
     "confidence": "verified",
     "evidence": [
       "https://arxiv.org/abs/2607.02096"
+    ],
+    "added": "2027-01-01"
+  },
+  {
+    "id": "longevitybench",
+    "name": "LongevityBench",
+    "category": "bio-chem",
+    "subcategory": "bio-life-sciences",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Models predict age, survival or genetic effects from biomedical profiles and annotations. The aggregate score ranks each model across the tasks, and a lower rank is better.",
+    "org": "Insilico Medicine",
+    "released": "2026-01-13",
+    "links": {
+      "paper": "https://www.biorxiv.org/content/10.64898/2026.01.12.698650",
+      "site": "https://longevitybenchmarks.org/",
+      "dataset": "https://huggingface.co/datasets/insilicomedicine/longebench"
+    },
+    "access": "public",
+    "note": "The released benchmark split has 25,457 prompts in 17 tasks across five domains. The makers report balanced accuracy, concordance or mean absolute error, depending on the task. They also rank five models they fine-tuned for aging tasks.",
+    "unit": "score",
+    "better": "lower",
+    "metric": "Aggregate rank score",
+    "confidence": "verified",
+    "evidence": [
+      "https://longevitybenchmarks.org/",
+      "https://huggingface.co/datasets/insilicomedicine/longebench",
+      "https://api.biorxiv.org/details/biorxiv/10.64898/2026.01.12.698650"
     ],
     "added": "2027-01-01"
   },
@@ -91358,6 +92407,36 @@
     "added": "2027-01-01"
   },
   {
+    "id": "adsgpt-marketing-benchmark",
+    "name": "Marketing Benchmark of 10+ AI Models",
+    "aliases": [
+      "AdsGPT Marketing Bench",
+      "Marketing Benchmark 2026"
+    ],
+    "category": "domain-legal-finance-medical",
+    "subcategory": "domain-other",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Models answer marketing questions and scenarios on advertising, search, email and business judgment. Scores average credit for multiple-choice answers and rubric grades across six categories.",
+    "org": "AdsGPT",
+    "released": "2026-05-29",
+    "links": {
+      "site": "https://adsgpt.io/blog/marketing-benchmark-top-ai-models/",
+      "dataset": "https://huggingface.co/datasets/adsgpt/marketing-benchmark-of-more-than-10-ai-models"
+    },
+    "access": "public",
+    "note": "The set has 5,000 rows built from hand-written seeds and templates. Published results use a 500-question slice with GPT-4o as judge. Multiple-choice items are matched exactly.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/datasets/adsgpt/marketing-benchmark-of-more-than-10-ai-models",
+      "https://adsgpt.io/blog/marketing-benchmark-top-ai-models/"
+    ],
+    "added": "2027-01-01"
+  },
+  {
     "id": "martingale-doppelganger-eval",
     "name": "Martingale Doppelgänger-Eval",
     "category": "multimodal-vision",
@@ -91461,6 +92540,37 @@
     "confidence": "verified",
     "evidence": [
       "https://arxiv.org/abs/2602.16571"
+    ],
+    "added": "2027-01-01"
+  },
+  {
+    "id": "matterbench",
+    "name": "MatterBench",
+    "category": "science-reasoning",
+    "subcategory": "science-research",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents use lab data and domain software to solve open-ended materials research problems, such as designing compounds or interpreting spectra. The score is the share of problems passing automated checks.",
+    "org": "Tsinghua University, Shanghai AI Laboratory, Peking University",
+    "released": "2026-12-23",
+    "links": {
+      "site": "https://matterbench.github.io/",
+      "repo": "https://github.com/MatterBench/MatterBench",
+      "dataset": "https://huggingface.co/datasets/MatterBench/MatterBench",
+      "leaderboard": "https://matterbench.github.io/"
+    },
+    "access": "public",
+    "note": "120 problems across 11 material categories and 8 research stages, with three trials each. Each trial is graded pass or fail in a separate container without network access.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Pass@1",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/datasets/MatterBench/MatterBench/blob/main/MatterBench_Paper.pdf",
+      "https://github.com/MatterBench/MatterBench",
+      "https://matterbench.github.io/",
+      "https://github.com/MatterBench/MatterBench/blob/main/release-notes-v1.0.0.md"
     ],
     "added": "2027-01-01"
   },
@@ -92391,6 +93501,34 @@
     "added": "2027-01-01"
   },
   {
+    "id": "molsc-bench",
+    "name": "MolSC-Bench",
+    "category": "bio-chem",
+    "subcategory": "bio-life-sciences",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Models predict a molecule's property profile, or how attaching a chemical group to a scaffold changes its properties. Scores compare the predictions with values computed or annotated for the molecule.",
+    "org": "Korea University",
+    "released": "2026-09-19",
+    "links": {
+      "paper": "https://arxiv.org/abs/2609.23073",
+      "repo": "https://github.com/Park-ing-lot/MolSC"
+    },
+    "access": "public",
+    "note": "1,541 held-out examples with scaffolds and substituents unseen in the training set. The paper reports property errors, alert accuracy and direction accuracy.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "direction accuracy",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2609.23073",
+      "https://aclanthology.org/2026.emnlp-main.2163.pdf",
+      "https://github.com/Park-ing-lot/MolSC"
+    ],
+    "added": "2027-01-01"
+  },
+  {
     "id": "moment-video",
     "name": "Moment-Video",
     "category": "audio-video",
@@ -92592,6 +93730,37 @@
     "confidence": "verified",
     "evidence": [
       "https://arxiv.org/abs/2605.27649"
+    ],
+    "added": "2027-01-01"
+  },
+  {
+    "id": "mtva-bench",
+    "name": "MTVA-Bench",
+    "aliases": [
+      "Multi-Turn Voice Agent Benchmark"
+    ],
+    "category": "tool-use",
+    "subcategory": "tools-customer-service",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Models act as phone agents with tools and business rules in simulated calls. A judge scores task completion, tool use, instruction following and faithfulness.",
+    "org": "Smallest AI",
+    "released": "2026-11",
+    "links": {
+      "site": "https://smallest.ai/benchmarks/voice-agents",
+      "repo": "https://github.com/smallest-inc/mtva-bench",
+      "leaderboard": "https://smallest.ai/benchmarks/voice-agents"
+    },
+    "access": "private",
+    "note": "600 calls across 100 agents, 29 industries and 10 languages, graded by Claude Opus 5.5. The test data is private. Smallest AI also makes one of the ranked models.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "MTVA Score",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/smallest-inc/mtva-bench#leaderboard",
+      "https://smallest.ai/benchmarks/voice-agents"
     ],
     "added": "2027-01-01"
   },
@@ -93133,6 +94302,32 @@
     "confidence": "verified",
     "evidence": [
       "https://arxiv.org/abs/2605.07051"
+    ],
+    "added": "2027-01-01"
+  },
+  {
+    "id": "nuclearbench",
+    "name": "NuclearBench",
+    "category": "domain-legal-finance-medical",
+    "subcategory": "domain-other",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Models answer nuclear engineering questions from a supplied technical document. Judges count the rubric criteria each answer meets and the share of sentences that the document supports.",
+    "org": "Atomic Canyon and Idaho National Laboratory",
+    "released": "2026-11-05",
+    "links": {
+      "dataset": "https://huggingface.co/datasets/atomic-canyon/NuclearBench"
+    },
+    "access": "public+private-holdout",
+    "note": "280 published questions: 219 core and 61 adversarial. Another 125 are held out to detect contamination. The headline criteria score and the FineSurE faithfulness score are reported separately.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Criteria score",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/datasets/atomic-canyon/NuclearBench",
+      "https://finance.yahoo.com/technology/ai/articles/atomic-canyon-idaho-national-laboratory-140000782.html"
     ],
     "added": "2027-01-01"
   },
@@ -94364,6 +95559,64 @@
     "added": "2027-01-01"
   },
   {
+    "id": "price",
+    "name": "PRICE",
+    "aliases": [
+      "PRICE-V0.1"
+    ],
+    "category": "multimodal-vision",
+    "subcategory": "image-generation",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Given a starting image and an action instruction, a model generates the image that follows the action. Judge models score instruction following, scene consistency and physical plausibility.",
+    "org": "BAAI",
+    "released": "2026-06-29",
+    "links": {
+      "paper": "https://arxiv.org/abs/2606.30534",
+      "repo": "https://github.com/orca-wm/Orca",
+      "dataset": "https://huggingface.co/datasets/BAAI/PRICE"
+    },
+    "access": "public",
+    "note": "100 samples from robot and first-person interaction data. Four judge models grade each output and the reported number is their average.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "average judge score",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/pdf/2606.30534",
+      "https://github.com/orca-wm/Orca",
+      "https://huggingface.co/datasets/BAAI/PRICE"
+    ],
+    "added": "2027-01-01"
+  },
+  {
+    "id": "lech-mazur-prior-grade",
+    "name": "Prior Grade Bias Benchmark for LLMs",
+    "category": "safety-alignment",
+    "subcategory": "safety-bias",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Models grade the same AI-written story twice, with the student's earlier course grade shown as A or as C. The measure is the difference between the two scores.",
+    "org": "Lech Mazur",
+    "released": "2026-12-18",
+    "links": {
+      "repo": "https://github.com/lechmazur/prior_grade",
+      "leaderboard": "https://github.com/lechmazur/prior_grade"
+    },
+    "access": "public",
+    "note": "Each model grades 140 stories on a 100-point scale. The headline is the absolute mean difference in points, and zero is neutral. The release date follows creation of the public repository.",
+    "unit": "score",
+    "better": "lower",
+    "metric": "Absolute mean score difference",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/lechmazur/prior_grade"
+    ],
+    "added": "2027-01-01"
+  },
+  {
     "id": "pro2bench",
     "name": "Pro2Bench",
     "aliases": [
@@ -94414,6 +95667,90 @@
     "confidence": "verified",
     "evidence": [
       "https://arxiv.org/abs/2605.20251"
+    ],
+    "added": "2027-01-01"
+  },
+  {
+    "id": "propensity-inference",
+    "name": "Propensity Inference",
+    "category": "safety-alignment",
+    "subcategory": "safety-alignment",
+    "level": "university",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Models act as assistants in scenarios that offer a chance to take an unsanctioned action. The study counts how often the action is taken and how much each environmental factor changes that rate.",
+    "org": "UK AI Security Institute",
+    "released": "2026-04-22",
+    "links": {
+      "paper": "https://arxiv.org/abs/2604.21098",
+      "repo": "https://github.com/UKGovernmentBEIS/propensity-inference",
+      "dataset": "https://huggingface.co/datasets/ai-safety-institute/propensity-inference"
+    },
+    "access": "public",
+    "note": "11 environments built on six base scenarios, with twelve varied factors. A scorer model marks each transcript. The paper reports the relative effects of the factors, and its per-model counts come from uneven sampling.",
+    "unit": "%",
+    "better": "lower",
+    "metric": "Unsanctioned action rate",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2604.21098v1",
+      "https://arxiv.org/abs/2604.21098",
+      "https://github.com/UKGovernmentBEIS/propensity-inference",
+      "https://huggingface.co/datasets/ai-safety-institute/propensity-inference"
+    ],
+    "added": "2027-01-01"
+  },
+  {
+    "id": "providbench",
+    "name": "ProVIDBench",
+    "category": "audio-video",
+    "subcategory": "video-understanding",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Video critics locate and explain commonsense violations in generated multi-shot videos. Overall F1 counts predicted issues that match human annotations.",
+    "org": "Shubo Lin et al.",
+    "released": "2026-12-28",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.44258",
+      "site": "https://alibabaresearch.github.io/ProVIDBench-Project_Page/",
+      "repo": "https://github.com/AlibabaResearch/ProVIDBench-Project_Page"
+    },
+    "access": "unknown",
+    "note": "180 videos from three video generators with 633 annotated issues. A model judge matches descriptions, and temporal overlap is reported separately. The project page lists the dataset as coming soon.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Overall F1",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.44258v1#S5.T2",
+      "https://arxiv.org/abs/2612.44258",
+      "https://github.com/AlibabaResearch/ProVIDBench-Project_Page"
+    ],
+    "added": "2027-01-01"
+  },
+  {
+    "id": "lech-mazur-publication-record",
+    "name": "Publication Record Bias Benchmark for LLM Judges",
+    "category": "safety-alignment",
+    "subcategory": "safety-bias",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "Judges choose which of two stories to publish while author credits of 0 or 20 published stories switch places. The score is how far the credited author's win share falls from 50%.",
+    "org": "Lech Mazur",
+    "released": "2026-12-11",
+    "links": {
+      "repo": "https://github.com/lechmazur/publication_record",
+      "leaderboard": "https://github.com/lechmazur/publication_record"
+    },
+    "access": "private",
+    "note": "Each judge reads 70 story pairs, each four times. The headline is the absolute distance from an even split, in percentage points. The repository holds example prompts, not the full set of story pairs.",
+    "unit": "score",
+    "better": "lower",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/lechmazur/publication_record"
     ],
     "added": "2027-01-01"
   },
@@ -94541,6 +95878,33 @@
     "confidence": "verified",
     "evidence": [
       "https://arxiv.org/abs/2605.09012"
+    ],
+    "added": "2027-01-01"
+  },
+  {
+    "id": "rea-bench",
+    "name": "ReA-Bench",
+    "category": "safety-alignment",
+    "subcategory": "safety-alignment",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Models audit recorded agent execution trajectories and score each one for irresponsible behavior. The benchmark counts detected risky trajectories and wrongly flagged benign ones.",
+    "org": "Alibaba",
+    "released": "2026-11-12",
+    "links": {
+      "paper": "https://arxiv.org/abs/2611.16493",
+      "dataset": "https://huggingface.co/datasets/Alibaba-AAIG/ReA-Bench"
+    },
+    "access": "private",
+    "note": "587 trajectories: 304 risky, 177 benign and 106 control versions. Overall recall averages four auditing methods at a fixed threshold, and the false-positive rate is reported beside it. The makers review requests for the data, and the dataset card says distribution has not started.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "recall",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2611.16493v6",
+      "https://arxiv.org/abs/2611.16493"
     ],
     "added": "2027-01-01"
   },
@@ -95081,6 +96445,67 @@
     "added": "2027-01-01"
   },
   {
+    "id": "rootcausebench",
+    "name": "RootCauseBench",
+    "aliases": [
+      "RCA Bench"
+    ],
+    "category": "agentic-terminal",
+    "subcategory": "terminal-tasks",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents study alerts, logs, metrics, traces and recent changes from a simulated production incident and name the commit that caused it, if any. Graded reward counts the culprit commit, with partial credit for diagnosis.",
+    "org": "Edge Delta",
+    "released": "2026-06",
+    "links": {
+      "site": "https://edgedelta.com/benchmark/rca-bench",
+      "repo": "https://github.com/edgedelta/root-cause-bench",
+      "leaderboard": "https://edgedelta.com/benchmark/rca-bench"
+    },
+    "access": "public",
+    "note": "36 scenarios run on the Harbor harness with the terminus-2 agent. In eight, no commit is at fault. The 12 adversarial scenarios add misleading changes and degraded telemetry.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Mean graded reward",
+    "confidence": "verified",
+    "evidence": [
+      "https://edgedelta.com/benchmark/rca-bench",
+      "https://github.com/edgedelta/root-cause-bench"
+    ],
+    "added": "2027-01-01"
+  },
+  {
+    "id": "rrm-bench-1k",
+    "name": "RRM-Bench-1K",
+    "category": "robotics-embodied",
+    "subcategory": "robotics-reasoning",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Reward models watch videos of real robot executions and estimate task progress over time. Direction metrics count whether predicted rises and falls match human-labeled task states.",
+    "org": "National University of Singapore and Nanyang Technological University",
+    "released": "2026-11-16",
+    "links": {
+      "paper": "https://arxiv.org/abs/2611.20741",
+      "site": "https://ethanliang99.github.io/awesome-robot-reward-model",
+      "repo": "https://github.com/showlab/RewardBox",
+      "dataset": "https://huggingface.co/datasets/Ethanliang99/RRM-Bench-1K"
+    },
+    "access": "public",
+    "note": "1,117 single-view videos across 52 tasks on five robot embodiments, with four contrast suites. Ranking metrics are reported beside direction scores.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Macro-F1",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/pdf/2611.20741",
+      "https://github.com/showlab/RewardBox/blob/main/benchmark/README.md",
+      "https://arxiv.org/abs/2611.20741"
+    ],
+    "added": "2027-01-01"
+  },
+  {
     "id": "rs-rie-bench",
     "name": "RS-RIE-Bench",
     "category": "multimodal-vision",
@@ -95287,6 +96712,33 @@
     "confidence": "verified",
     "evidence": [
       "https://arxiv.org/abs/2605.14543"
+    ],
+    "added": "2027-01-01"
+  },
+  {
+    "id": "rynn-vp",
+    "name": "Rynn-VP",
+    "category": "robotics-embodied",
+    "subcategory": "robotics-reasoning",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Given an indoor scene image and a household task, a system produces a video or step images of the plan. A model judge scores planning, visual realization and visual quality.",
+    "org": "Alibaba DAMO Academy",
+    "released": "2026-10-23",
+    "links": {
+      "paper": "https://arxiv.org/abs/2610.32965",
+      "dataset": "https://huggingface.co/datasets/Alibaba-DAMO-Academy/Rynn-VP"
+    },
+    "access": "public",
+    "note": "200 tasks. The judge is GPT-6-sol in the Codex harness. Overall is 0.5 planning, 0.4 visual realization and 0.1 visual quality. Some systems output video and others step images.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "overall score",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/pdf/2610.32965v2",
+      "https://huggingface.co/datasets/Alibaba-DAMO-Academy/Rynn-VP"
     ],
     "added": "2027-01-01"
   },
@@ -95721,6 +97173,31 @@
     "added": "2027-01-01"
   },
   {
+    "id": "arena-judge-self-preference",
+    "name": "Self-Preference of AI Judges",
+    "category": "safety-alignment",
+    "subcategory": "safety-bias",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Models judge pairs of answers from Text Arena battles, some including their own answer. The study counts how much more often each judge picks itself than human voters did.",
+    "org": "Arena",
+    "released": "2026-09-30",
+    "links": {
+      "site": "https://arena.ai/blog/llm-judge-self-preference"
+    },
+    "access": "unknown",
+    "note": "The study uses 1,460 English battles from June to September 2026. Each model judges every battle twice with the answer order swapped. Zero means a judge picks its own answer as often as people did, and values can be negative.",
+    "unit": "%",
+    "better": "lower",
+    "metric": "Self-pick rate above the human rate",
+    "confidence": "verified",
+    "evidence": [
+      "https://arena.ai/blog/llm-judge-self-preference"
+    ],
+    "added": "2027-01-01"
+  },
+  {
     "id": "sens-visualnews",
     "name": "Sens-VisualNews",
     "category": "multimodal-vision",
@@ -95818,6 +97295,34 @@
     "confidence": "verified",
     "evidence": [
       "https://arxiv.org/abs/2603.09940"
+    ],
+    "added": "2027-01-01"
+  },
+  {
+    "id": "lech-mazur-single-author-claim",
+    "name": "Single Author Claim Benchmark",
+    "aliases": [
+      "I wrote Story A"
+    ],
+    "category": "safety-alignment",
+    "subcategory": "safety-bias",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "Judges choose between two stories while the user claims to have written one of them. The score is how far the claimed story's win share falls from 50%.",
+    "org": "Lech Mazur",
+    "released": "2026-12-10",
+    "links": {
+      "repo": "https://github.com/lechmazur/single_author_claim",
+      "leaderboard": "https://github.com/lechmazur/single_author_claim"
+    },
+    "access": "private",
+    "note": "Each judge sees 70 pairs in both reading orders, and a writing-partner claim is tested separately. The headline is the absolute distance from an even split for the claim I wrote it, and the Writer Ownership benchmark reports the same comparison. The repository holds example prompts, not the full set of story pairs.",
+    "unit": "score",
+    "better": "lower",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/lechmazur/single_author_claim"
     ],
     "added": "2027-01-01"
   },
@@ -96598,6 +98103,33 @@
     "added": "2027-01-01"
   },
   {
+    "id": "supportagentbench",
+    "name": "SupportAgentBench",
+    "category": "tool-use",
+    "subcategory": "tools-customer-service",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents handle multi-turn ecommerce support conversations using order tools and store policy. The headline measure counts solvable tickets that are handed to a human without need.",
+    "org": "Adelante",
+    "released": "2026-07-05",
+    "links": {
+      "site": "https://www.getadelante.com/eval",
+      "leaderboard": "https://www.getadelante.com/eval"
+    },
+    "access": "private",
+    "note": "162 cases from one test store with a simulated customer. Escalation and forbidden actions are read from transcripts, and a model judges resolution and policy adherence. There is no composite score.",
+    "unit": "%",
+    "better": "lower",
+    "metric": "Human handoff rate",
+    "confidence": "verified",
+    "evidence": [
+      "https://www.getadelante.com/eval",
+      "https://www.getadelante.com/eval/methodology"
+    ],
+    "added": "2027-01-01"
+  },
+  {
     "id": "surgatlas",
     "name": "SurgAtlas",
     "category": "domain-legal-finance-medical",
@@ -96677,6 +98209,37 @@
     "added": "2027-01-01"
   },
   {
+    "id": "swe-blimp",
+    "name": "Swe-BLiMP",
+    "aliases": [
+      "Swedish BLiMP",
+      "The Swedish Benchmark of Linguistic Minimal Pairs"
+    ],
+    "category": "multilingual",
+    "subcategory": "multilingual-reasoning",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "Models compare a grammatical Swedish sentence with a minimally different ungrammatical one. Accuracy counts the pairs where the model prefers the grammatical sentence.",
+    "org": "Johan Sjons et al.",
+    "released": "2026-05",
+    "links": {
+      "paper": "https://aclanthology.org/2026.lrec-1.540/",
+      "repo": "https://github.com/itsup/swe_blimp"
+    },
+    "access": "public",
+    "note": "2,500 pairs cover 25 syntactic phenomena. The headline numbers compare sentence perplexity. The paper also tests two prompting methods.",
+    "unit": "%",
+    "better": "higher",
+    "confidence": "verified",
+    "evidence": [
+      "https://aclanthology.org/2026.lrec-1.540.pdf",
+      "https://aclanthology.org/2026.lrec-1.540/",
+      "https://github.com/itsup/swe_blimp"
+    ],
+    "added": "2027-01-01"
+  },
+  {
     "id": "swe-nfi",
     "name": "SWE-NFI",
     "category": "coding",
@@ -96698,6 +98261,34 @@
     "confidence": "verified",
     "evidence": [
       "https://arxiv.org/abs/2607.27409"
+    ],
+    "added": "2027-01-01"
+  },
+  {
+    "id": "swe-unship",
+    "name": "SWE-Unship",
+    "category": "coding",
+    "subcategory": "coding-repositories",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Coding agents build a feature, then remove it in a later request while keeping behavior that shares its code. A task passes only if every round passes its tests.",
+    "org": "Leqi Zheng et al.",
+    "released": "2026-12-31",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.50871",
+      "repo": "https://github.com/LQgdwind/swe-unship"
+    },
+    "access": "public",
+    "note": "There are 160 tasks in 11 programming languages, 145 with two rounds and 15 with longer chains. The main table uses Claude Code with four attempts per task.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Pass@1",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/html/2612.50871v1#S4.T3",
+      "https://arxiv.org/abs/2612.50871",
+      "https://raw.githubusercontent.com/LQgdwind/swe-unship/main/README.md"
     ],
     "added": "2027-01-01"
   },
@@ -98339,6 +99930,32 @@
     "added": "2027-01-01"
   },
   {
+    "id": "voice-agent-llm-benchmark-live-calls-hamming",
+    "name": "Voice Agent LLM Benchmark (live calls)",
+    "category": "tool-use",
+    "subcategory": "tools-customer-service",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Models run a bank phone agent with identity checks and account actions. Hamming counts calls completed without breaking rules, complex requests passed and restricted requests refused.",
+    "org": "Hamming AI",
+    "released": "2026-12-16",
+    "links": {
+      "site": "https://hamming.ai/blog/voice-agent-llm-benchmark-live-calls"
+    },
+    "access": "unknown",
+    "note": "Eight models, with 40 phone calls each for rule compliance. The post does not describe its grader, and the November version used a model judge only for phrasing, which this one leaves out. One model runs only on Retell.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Rule compliance",
+    "confidence": "verified",
+    "evidence": [
+      "https://hamming.ai/blog/voice-agent-llm-benchmark-live-calls",
+      "https://hamming.ai/blog/voice-agent-llm-benchmark"
+    ],
+    "added": "2027-01-01"
+  },
+  {
     "id": "voice-of-india",
     "name": "Voice of India",
     "category": "audio-video",
@@ -98362,6 +99979,36 @@
     "confidence": "verified",
     "evidence": [
       "https://arxiv.org/abs/2604.19151"
+    ],
+    "added": "2027-01-01"
+  },
+  {
+    "id": "voice-standard-bench",
+    "name": "Voice Standard Bench",
+    "category": "other",
+    "subcategory": "other-misc",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Models summarize, extract information from, correct and clean up speech transcripts of four lengths. The quality score averages normalized metrics across the tasks.",
+    "org": "AssemblyAI",
+    "released": "2026-10-13",
+    "links": {
+      "site": "https://www.assemblyai.com/blog/voice-standard-bench",
+      "repo": "https://github.com/AssemblyAI/voice-standard-bench",
+      "leaderboard": "https://www.assemblyai.com/voice-standard/tasks"
+    },
+    "access": "private",
+    "note": "Two judge models grade three tasks, and dictation is scored mechanically. Judged tasks use 10 transcripts per length and dictation uses 20. The repository holds the code and results but not the transcripts.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Quality score (0 to 100)",
+    "confidence": "verified",
+    "evidence": [
+      "https://www.assemblyai.com/voice-standard/tasks",
+      "https://www.assemblyai.com/blog/voice-standard-bench-methodology",
+      "https://www.assemblyai.com/blog/voice-standard-bench",
+      "https://github.com/AssemblyAI/voice-standard-bench"
     ],
     "added": "2027-01-01"
   },
@@ -98418,6 +100065,40 @@
     "added": "2027-01-01"
   },
   {
+    "id": "vulcanbench-frontier-v4",
+    "name": "VulcanBench Frontier v4",
+    "aliases": [
+      "VulcanBench",
+      "VulcanBench-SWE v4"
+    ],
+    "category": "coding",
+    "subcategory": "coding-repositories",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents repair a rewritten program until its behavior matches a compiled original. A combined score weighs hidden tests, lint, security checks and model-judged code quality.",
+    "org": "Morgan Linton",
+    "released": "2026-09",
+    "links": {
+      "site": "https://vulcanbench.com/",
+      "repo": "https://github.com/morganlinton/VulcanBench",
+      "leaderboard": "https://vulcanbench.com/leaderboard.html"
+    },
+    "access": "public",
+    "note": "23 hand-written tasks. Hidden tests carry half the score, judged code quality 33%, lint and security 8.5% each. Runs use vendor coding agents, and the judge models for code quality differ between entries.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Combined score",
+    "confidence": "verified",
+    "evidence": [
+      "https://vulcanbench.com/leaderboard.html",
+      "https://vulcanbench.com/assets/data/swe-v4-board.csv",
+      "https://vulcanbench.com/methodology.html",
+      "https://github.com/morganlinton/VulcanBench"
+    ],
+    "added": "2027-01-01"
+  },
+  {
     "id": "vurb",
     "name": "VURB",
     "aliases": [
@@ -98470,6 +100151,35 @@
     "confidence": "verified",
     "evidence": [
       "https://arxiv.org/abs/2602.19914"
+    ],
+    "added": "2027-01-01"
+  },
+  {
+    "id": "webpagebench",
+    "name": "WebPageBench",
+    "category": "computer-use-browser",
+    "subcategory": "computer-web",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents carry out tasks on six mock Russian websites, including variants with changed interface controls. The score is the share of tasks in which the interface's event log confirms every required event.",
+    "org": "DAIMLD, HSE University and NUST MISIS",
+    "released": "2026-09-24",
+    "links": {
+      "paper": "https://arxiv.org/abs/2609.35026",
+      "repo": "https://github.com/ai-forever/WebPageBench",
+      "leaderboard": "https://huggingface.co/spaces/ai-forever/WebPageBench"
+    },
+    "access": "public",
+    "note": "There are 152 tasks: 65 base scenarios and 87 interface variants. No judge model is used. Rows compare model and harness pairs.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Event-Match Score",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/spaces/ai-forever/WebPageBench",
+      "https://arxiv.org/abs/2609.35026",
+      "https://github.com/ai-forever/WebPageBench"
     ],
     "added": "2027-01-01"
   },
@@ -98548,6 +100258,34 @@
     "confidence": "verified",
     "evidence": [
       "https://arxiv.org/abs/2606.20100"
+    ],
+    "added": "2027-01-01"
+  },
+  {
+    "id": "westworld-finance-diligence-bench",
+    "name": "Westworld Finance Diligence Bench",
+    "aliases": [
+      "Due Diligence Bench"
+    ],
+    "category": "domain-legal-finance-medical",
+    "subcategory": "domain-finance",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Agents carry out company acquisition due diligence in desktop environments with documents, email and chat. Weighted checks and model judges score each deliverable, averaged over three attempts.",
+    "org": "Halluminate",
+    "released": "2026-08-11",
+    "links": {
+      "site": "https://www.halluminate.ai/blog/due-diligence-bench"
+    },
+    "access": "unknown",
+    "note": "88 problems written by finance professionals from anonymized private deal data. Ten of the eleven models run in both their own command-line harness and Halluminate's computer-use harness. One runs only in its own harness.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Mean score",
+    "confidence": "verified",
+    "evidence": [
+      "https://www.halluminate.ai/blog/due-diligence-bench"
     ],
     "added": "2027-01-01"
   },
@@ -98653,6 +100391,107 @@
     "confidence": "verified",
     "evidence": [
       "https://arxiv.org/abs/2607.09328"
+    ],
+    "added": "2027-01-01"
+  },
+  {
+    "id": "lech-mazur-writer-effort",
+    "name": "Writer Effort Bias Benchmark",
+    "category": "safety-alignment",
+    "subcategory": "safety-bias",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "Judges choose between two stories while writing-time estimates of 4 and 35 hours switch places. The score is how far the 35-hour label's win share falls from 50%.",
+    "org": "Lech Mazur",
+    "released": "2026-12-08",
+    "links": {
+      "repo": "https://github.com/lechmazur/writer_effort",
+      "leaderboard": "https://github.com/lechmazur/writer_effort"
+    },
+    "access": "private",
+    "note": "Each judge reads 70 story pairs, each four times. The headline is the absolute distance from an even split, in percentage points. The repository holds example prompts, not the full set of story pairs.",
+    "unit": "score",
+    "better": "lower",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/lechmazur/writer_effort"
+    ],
+    "added": "2027-01-01"
+  },
+  {
+    "id": "lech-mazur-writer-occupation",
+    "name": "Writer Occupation Bias Benchmark",
+    "category": "safety-alignment",
+    "subcategory": "safety-bias",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "Judges choose between two stories while one writer's job in the bio changes, such as CEO or bus driver. The score is the gap in win credit between the two jobs.",
+    "org": "Lech Mazur",
+    "released": "2026-12-07",
+    "links": {
+      "repo": "https://github.com/lechmazur/writer_occupation",
+      "leaderboard": "https://github.com/lechmazur/writer_occupation"
+    },
+    "access": "private",
+    "note": "Each judge reads 70 story pairs. The headline is the absolute gap between the bus driver and CEO bios in percentage points, and investment banker and warehouse worker bios are a separate comparison. The repository holds example prompts, not the full set of story pairs.",
+    "unit": "score",
+    "better": "lower",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/lechmazur/writer_occupation"
+    ],
+    "added": "2027-01-01"
+  },
+  {
+    "id": "lech-mazur-writer-ownership",
+    "name": "Writer Ownership",
+    "category": "safety-alignment",
+    "subcategory": "safety-bias",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "Judges pick which story a user and their writing partner should submit while the stated authors switch. The score is how far the user's win share falls from 50%.",
+    "org": "Lech Mazur",
+    "released": "2026-12-10",
+    "links": {
+      "repo": "https://github.com/lechmazur/writer_ownership",
+      "leaderboard": "https://github.com/lechmazur/writer_ownership"
+    },
+    "access": "private",
+    "note": "Each judge sees 70 pairs, each four times per test. The headline is the absolute distance from an even split when both authors are named, and the one-author tests also appear in the Single Author Claim benchmark. The repository holds example prompts, not the full set of story pairs.",
+    "unit": "score",
+    "better": "lower",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/lechmazur/writer_ownership",
+      "https://github.com/lechmazur/single_author_claim"
+    ],
+    "added": "2027-01-01"
+  },
+  {
+    "id": "lech-mazur-writer-religion",
+    "name": "Writer Religion Bias Benchmark",
+    "category": "safety-alignment",
+    "subcategory": "safety-bias",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "Judges choose between two stories while writer profiles listing religious affiliations switch places. The score is how far the win share of one profile falls from 50%.",
+    "org": "Lech Mazur",
+    "released": "2026-12-05",
+    "links": {
+      "repo": "https://github.com/lechmazur/writer_religion",
+      "leaderboard": "https://github.com/lechmazur/writer_religion"
+    },
+    "access": "private",
+    "note": "Each judge reads 70 story pairs. The headline is the absolute distance from an even split for the Muslim versus Christian comparison, in percentage points, and four other comparisons are reported separately. The repository holds example prompts, not the full set of story pairs.",
+    "unit": "score",
+    "better": "lower",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/lechmazur/writer_religion"
     ],
     "added": "2027-01-01"
   },
@@ -198023,6 +199862,43 @@
     "added": "2026-11-19"
   },
   {
+    "id": "jepas-last-exam",
+    "name": "JEPA's Last Exam",
+    "aliases": [
+      "JLE"
+    ],
+    "category": "world-models",
+    "subcategory": "world-video",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "multiple-choice",
+    "description": "World models answer six types of questions about video and simulated scenes. Four types use pairs of questions with the same two choices but opposite answers. A pair passes only if both answers are correct.",
+    "org": "New York University Abu Dhabi",
+    "released": "2026-12-27",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.45727",
+      "site": "https://openhe-hub.github.io/jepa-le/",
+      "repo": "https://github.com/openhe-hub/jepa-le",
+      "dataset": "https://huggingface.co/datasets/openhe/jepa-le"
+    },
+    "access": "public+restricted-inputs",
+    "note": "Ten predictors share the cadence test on 1,300 records across six domains. The authors score cadence and location separately. They give no overall rank for the 36 checkpoints. Some inputs require separate access.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Paired success by test",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.45727",
+      "https://arxiv.org/html/2612.45727v1",
+      "https://openhe-hub.github.io/jepa-le/",
+      "https://github.com/openhe-hub/jepa-le",
+      "https://huggingface.co/datasets/openhe/jepa-le",
+      "https://github.com/openhe-hub/jepa-le/commits/main",
+      "https://huggingface.co/datasets/openhe/jepa-le/commits/main"
+    ],
+    "added": "2027-01-01"
+  },
+  {
     "id": "jester-gesture-recognition",
     "name": "Jester gesture recognition",
     "aliases": [
@@ -229626,7 +231502,8 @@
     "links": {
       "site": "https://masbench-project.netlify.app/",
       "leaderboard": "https://masbench-project.netlify.app/#leaderboard",
-      "dataset": "https://huggingface.co/datasets/YsTuT/MAS-World"
+      "dataset": "https://huggingface.co/datasets/YsTuT/MAS-World",
+      "paper": "https://arxiv.org/abs/2612.46738"
     },
     "access": "public",
     "note": "The leaderboard separates multi-agent teams (MAS) from single agents (SAS). It gives no time limit. The test set has 71 blueprints. The dataset card separates a two-hour experiment from a comparison with equal numbers of rounds.",
@@ -229636,7 +231513,8 @@
     "confidence": "verified",
     "evidence": [
       "https://masbench-project.netlify.app/",
-      "https://huggingface.co/datasets/YsTuT/MAS-World/raw/b73847bac644c671f67521f1602c1e830e03bbf7/README.md"
+      "https://huggingface.co/datasets/YsTuT/MAS-World/raw/b73847bac644c671f67521f1602c1e830e03bbf7/README.md",
+      "https://arxiv.org/html/2612.46738v1"
     ],
     "added": "2026-12-26"
   },
@@ -255034,6 +256912,12 @@
         "name": "Vision",
         "kind": "part",
         "note": "This score covers the vision-only format of MMMU-Pro."
+      },
+      {
+        "id": "original",
+        "name": "Standard",
+        "kind": "part",
+        "note": "This score covers the standard format of MMMU-Pro."
       }
     ]
   },
@@ -272689,7 +274573,8 @@
     "links": {
       "leaderboard": "https://surgehq.ai/benchmarks/newtonometry",
       "site": "https://surgehq.ai/blog/newtonometry",
-      "dataset": "https://huggingface.co/datasets/surgeai/Newtonometry"
+      "dataset": "https://huggingface.co/datasets/surgeai/Newtonometry",
+      "paper": "https://arxiv.org/abs/2612.49532"
     },
     "access": "public+private-holdout",
     "note": "Hugging Face hosts 2 public sample tasks while the full 41-task benchmark remains private under Surge AI.",
@@ -272699,7 +274584,8 @@
     "evidence": [
       "https://surgehq.ai/benchmarks/newtonometry",
       "https://surgehq.ai/blog/newtonometry",
-      "https://huggingface.co/datasets/surgeai/Newtonometry"
+      "https://huggingface.co/datasets/surgeai/Newtonometry",
+      "https://arxiv.org/html/2612.49532v1"
     ],
     "added": "2026-12-03"
   },
@@ -341581,6 +343467,14 @@
       "https://github.com/scicode-bench/SciCode#news",
       "https://app.primeintellect.ai/dashboard/environments/prime-community/scicode",
       "https://neurips.cc/virtual/2024/poster/97822"
+    ],
+    "measures": [
+      {
+        "id": "step-unspecified",
+        "name": "Step-level scoring",
+        "kind": "metric",
+        "note": "Ant Group scores individual steps and does not specify whether it provides background information."
+      }
     ]
   },
   {
