@@ -199347,6 +199347,69 @@
     "added": "2026-12-10"
   },
   {
+    "id": "deploybench-factory",
+    "name": "DeployBench (Factory)",
+    "aliases": [
+      "DeployBench"
+    ],
+    "category": "robotics-embodied",
+    "subcategory": "robotics-simulation",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Language models and robot policies control two robot arms through five simulated factory orders: loading artichokes, packing boxes, sorting screws, tending a camshaft machine and folding a box. The simulator counts the units that pass the acceptance rules within ten times the time of a scripted expert.",
+    "org": "Mu Robotics",
+    "released": "2026-12-18",
+    "links": {
+      "site": "https://robotdeploybench.org/",
+      "leaderboard": "https://robotdeploybench.org/",
+      "repo": "https://github.com/robotdeploybench/deploybench",
+      "dataset": "https://huggingface.co/datasets/murobotics/deploybench-expert-dataset-v1"
+    },
+    "access": "public",
+    "note": "The score is the share of ordered units completed, averaged over three starting scenes and then over the five tasks. Each of 12 models has 15 attempts. All models see the same cameras and task text. Language models also get signals from the workcell and two tools. Four robot policies ran as community versions fine-tuned for these arms, and the LingBot version comes from an unfinished training run. The makers call the results exploratory. It is a different test from the DeployBench of xAI, which sets up research code.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Order completion",
+    "confidence": "verified",
+    "evidence": [
+      "https://robotdeploybench.org/",
+      "https://robotdeploybench.org/protocol.html",
+      "https://github.com/robotdeploybench/deploybench"
+    ],
+    "added": "2027-01-02",
+    "envId": "mujoco",
+    "gymScope": "built-on"
+  },
+  {
+    "id": "deploybench-manipulation",
+    "name": "DeployBench (Manipulation)",
+    "aliases": [
+      "DeployBench"
+    ],
+    "category": "robotics-embodied",
+    "subcategory": "robotics-simulation",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Robot policies repeat 30 simulated manipulation tasks under the conditions of real use. Three groups of tasks change the layout, the commanded value or the object step by step. Two more run ten cycles with no reset, or disturb the robot in the middle of a task.",
+    "org": "Shanghai Jiao Tong University",
+    "released": "2026-12",
+    "links": {
+      "site": "https://deploybench.github.io/"
+    },
+    "access": "unknown",
+    "note": "The project page reports success rates for five policies (π0, π0.5, VLA-JEPA, GR00T N1.6 and FastWAM), each fine-tuned on expert demonstrations, with 50 episodes or runs for each entry. It gives no overall score. The paper, code and dataset are not out yet.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Success rate",
+    "confidence": "verified",
+    "evidence": [
+      "https://deploybench.github.io/"
+    ],
+    "added": "2027-01-02"
+  },
+  {
     "id": "deployguard",
     "name": "DeployGuard",
     "category": "coding",

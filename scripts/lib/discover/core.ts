@@ -70,7 +70,7 @@ export interface How {
 }
 
 // ---- the registry, for telling new from known ----------------------------------------------------
-const registry = readJson<{ id: string; name: string; org?: string; aliases?: string[]; links?: Record<string, string> }[]>(dataPath('benchmarks.json'));
+const registry = readJson<{ id: string; name: string; org?: string; aliases?: string[]; links?: Record<string, string>; evidence?: string[] }[]>(dataPath('benchmarks.json'));
 const registryById = new Map(registry.map((b) => [b.id, b]));
 const known = new Map<string, string>();
 // arXiv id -> registry id, so a find listed under its paper title still meets the benchmark it introduced
@@ -93,6 +93,8 @@ for (const b of registry) {
   const paper = catalogPaper(b);
   if (paper && !knownPapers.has(paper)) knownPapers.set(paper, b.id);
 }
+// a record's own name comes before another record's alias: "DeployBench" alone is xAI's, which has no qualifier
+for (const b of registry) if (key(b.name).length >= 3) known.set(key(b.name), b.id);
 // finds someone already checked and left out (data/reviewed.json, shown on the New page) do not come back to the queue.
 // A left-out name often carries a gloss, "BedBench (Where Do Vision Language Models Fail at 3D Reasoning?)", or lists
 // several names, "Ada-LEval, CIBench (OpenCompass)": each name and a paper title in the parentheses count on their own.
@@ -100,7 +102,9 @@ for (const b of registry) {
 // "arithmetic" can also be the name of an unrelated paper or a new task.
 const reviewedLightEval = new Map<string, string>();
 const reviewedPath = dataPath('reviewed.json');
-const reviewed = existsSync(reviewedPath) ? readJson<{ rejected?: { name: string; url?: string }[] }>(reviewedPath) : {};
+const reviewed = existsSync(reviewedPath) ? readJson<{ added?: { url?: string }[]; rejected?: { name: string; url?: string }[] }>(reviewedPath) : {};
+// left-out mark -> the finds it stands for. One name can be left out for two different papers.
+const leftOut = new Map<string, { name: string; url?: string }[]>();
 const knownSpace = spaceLookup(registry, reviewed.rejected ?? []);
 const knownLink = reviewedLinkLookup(registry, reviewed.rejected ?? []);
 const reviewedFind = reviewedDiscoveryLookup(registry, reviewed.rejected ?? []);
@@ -116,10 +120,54 @@ if (reviewed.rejected) {
     const names = [r.name, outer, ...(outer.includes(',') ? outer.split(/\s*,\s*/) : [])];
     // a short gloss is usually an organization ("OpenCompass"), which must not block that name; a long one is a title
     if (m && m[2].split(/\s+/).length >= 4) names.push(m[2]);
-    for (const n of names) if (key(n).length >= 3 && !known.has(key(n))) known.set(key(n), `left-out:${key(r.name)}`);
+    for (const n of names) {
+      if (key(n).length < 3) continue;
+      if (!known.has(key(n))) known.set(key(n), `left-out:${key(r.name)}`);
+      const mark = known.get(key(n))!;
+      if (mark.startsWith('left-out:') && !leftOut.get(mark)?.includes(r)) leftOut.set(mark, [...(leftOut.get(mark) ?? []), r]);
+    }
     const paper = arxivId(r.url);
     if (paper && !knownPapers.has(paper)) knownPapers.set(paper, `left-out:${key(r.name)}`);
   }
+}
+/**
+ * A benchmark's own home: a GitHub repository or a website that carries its name, such as github.com/robotdeploybench/deploybench
+ * and robotdeploybench.org for DeployBench. A find with a home says which test it is, even when the source only mentions it.
+ * Copies on dataset hubs, posts, papers and shared sites are not homes.
+ */
+export function ownHome(name: string, url?: string | null): string | undefined {
+  const stem = key(name.replace(/\s*\(.*?\)\s*/g, ' ').replace(/[\s-]*v?\d+(?:\.\d+)*\s*$/i, ''));
+  if (!url || stem.length < 5 || !URL.canParse(url)) return;
+  const u = new URL(url);
+  const host = u.hostname.toLowerCase().replace(/^www\./, '');
+  if (host === 'github.com') {
+    const repo = u.pathname.match(/^\/([\w.-]+\/[\w.-]+)/)?.[1].toLowerCase().replace(/\.git$/, '');
+    return repo && key(repo).includes(stem) ? 'github.com/' + repo : undefined;
+  }
+  if (/(?:^|\.)(?:huggingface\.co|kaggle\.com|arxiv\.org|x\.com|bsky\.app|hf\.space)$/.test(host)) return;
+  return key(host.split('.').slice(0, -1).join('')).includes(stem) ? host : undefined;
+}
+// a benchmark's own home -> its record, so that a find among several namesakes meets the right one
+const homeOwner = new Map<string, string>();
+for (const b of registry) for (const url of [...Object.values(b.links ?? {}), ...(b.evidence ?? [])]) {
+  const home = ownHome(b.name, url);
+  if (home && !homeOwner.has(home)) homeOwner.set(home, b.id);
+}
+const ownerOf = (c: { name: string; url?: string; repo?: string; site?: string }) =>
+  [c.repo, c.site, c.url].map((u) => homeOwner.get(ownHome(c.name, u) ?? '')).find(Boolean);
+// every repository and website that a record or a reviewed find links
+const linkedHomes = new Set<string>();
+for (const url of [...registry.flatMap((b) => [...Object.values(b.links ?? {}), ...(b.evidence ?? [])]), ...(reviewed.added ?? []).map((a) => a.url), ...(reviewed.rejected ?? []).map((a) => a.url)]) {
+  if (!url || !URL.canParse(url)) continue;
+  const u = new URL(url);
+  const host = u.hostname.toLowerCase().replace(/^www\./, '');
+  const repo = host === 'github.com' ? u.pathname.match(/^\/([\w.-]+\/[\w.-]+)/)?.[1].toLowerCase().replace(/\.git$/, '') : undefined;
+  linkedHomes.add(repo ? 'github.com/' + repo : host);
+}
+/** The home of a find that no record and no reviewed find links. */
+function newHome(c: { name: string; url?: string; repo?: string; site?: string }): string | undefined {
+  const homes = [c.repo, c.site, c.url].map((u) => ownHome(c.name, u)).filter((h): h is string => !!h);
+  return homes.some((h) => linkedHomes.has(h)) ? undefined : homes[0];
 }
 const repoKey = (u?: string) => u?.match(/github\.com\/([\w.-]+\/[\w.-]+)/i)?.[1].toLowerCase().replace(/\.git$/, '');
 // one maker, several spellings in the catalog's org field
@@ -132,11 +180,15 @@ const orgKey = (s?: string) => key(ORG_SPELLINGS.reduce((t, [re, v]) => t.replac
 /**
  * Whether a find that introduces its own benchmark is a different test from the cataloged record with the same
  * name: its paper, repository or organization differs. Ai2's StateBench (2026) is not Microsoft's STATE-Bench.
- * A find that only mentions a name never counts, since mentions carry no paper or maker of their own.
+ * A find that only mentions a name carries no paper or maker of its own. It counts only when it links a home that
+ * no record links, and the record has another home. In December 2026 xAI's DeployBench (setting up research code)
+ * hid DeployBench (robots on factory tasks) from every source that did not name its maker.
  */
-function otherWithSameName(c: { introduced?: boolean; arxiv?: string; repo?: string; org?: string; url?: string }, id: string): boolean {
+function otherWithSameName(c: { name: string; introduced?: boolean; arxiv?: string; repo?: string; org?: string; url?: string; site?: string }, id: string): boolean {
   const b = registryById.get(id);
-  if (!b || !c.introduced) return false;
+  if (!b) return false;
+  if (newHome(c) && Object.values(b.links ?? {}).some((u) => ownHome(b.name, u))) return true;
+  if (!c.introduced) return false;
   // a find that links the record's own site is the record
   const host = (u?: string | null) => {
     try {
@@ -158,6 +210,20 @@ function otherWithSameName(c: { introduced?: boolean; arxiv?: string; repo?: str
   const first = (s?: string) => key((s ?? '').split(/[\s,(]+/).find((w) => w.length > 2 && !/^the$/i.test(w)) ?? '');
   if (first(c.org) && first(c.org) === first(b.org)) return false;
   return !!(o1 && o2 && !o1.includes(o2) && !o2.includes(o1));
+}
+/**
+ * Whether a find is a different test from every left-out find with its name: another arXiv paper, or another home.
+ * A left-out paper often meets its own repository later, so a home against a paper stays known and goes to the run's log.
+ */
+function otherThanLeftOut(c: { name: string; introduced?: boolean; arxiv?: string; repo?: string; url?: string; site?: string }, mark: string): boolean {
+  const rows = leftOut.get(mark) ?? [];
+  const ax = (c.arxiv ?? arxivId(c.url) ?? '').replace(/v\d+$/, '');
+  const home = newHome(c);
+  return rows.length > 0 && rows.every((r) => {
+    const theirs = arxivId(r.url);
+    if (c.introduced && ax && theirs) return ax !== theirs;
+    return !!home && !!ownHome(r.name, r.url);
+  });
 }
 type Lookup = Pick<Partial<Candidate>, 'key' | 'decision' | 'title' | 'feeds' | 'curated' | 'registries' | 'site' | 'dataset'> & { name: string; url?: string; arxiv?: string; repo?: string; org?: string; introduced?: boolean; sameNameAs?: string };
 /** Every record (or left-out mark) a find's name matches. */
@@ -186,7 +252,11 @@ export function knownFind(c: Lookup, how?: How): string | undefined {
   // known when any record with the name is this test: a left-out mark, or a record it does not differ from
   // A find saved as a namesake of one record has its own paper or repository, so compare it with the others that way too.
   const own = c.sameNameAs ? { ...c, introduced: true } : c;
-  return namedIds(c.name).find((id) => id.startsWith('left-out:') || (c.sameNameAs !== id && !otherWithSameName(own, id))) ?? knownSpace(c);
+  const ids = namedIds(c.name);
+  const named = ids.find((id) => id.startsWith('left-out:') ? !otherThanLeftOut(own, id) : c.sameNameAs !== id && !otherWithSameName(own, id));
+  // among several records with the name, the one whose site or repository the find links
+  const owner = named && ownerOf(c);
+  return (owner && owner !== c.sameNameAs && ids.includes(owner) ? owner : named) ?? knownSpace(c);
 }
 
 /** Saved findings omit the introduction flag. Restore it for a fresh name check unless a source review
@@ -610,6 +680,9 @@ export function makeReader(id: string, signal: AbortSignal) {
       const r = upsert(c, how);
       if ('known' in r) {
         knownIds.add(r.known);
+        // dropped for its name alone, although it links a home that no record links: say so, so a person can compare the two
+        const home = newHome(c);
+        if (home) tally.notes.push(`${c.name} (${home}) counted as ${r.known} by name only`);
         notePaper(r.known, c, id);
       } else cands.add(r.candidate);
       tally.candidates = cands.size;
