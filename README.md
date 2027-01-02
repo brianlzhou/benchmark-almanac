@@ -61,7 +61,7 @@ These TypeScript files run directly with Node 22.23.4 or later. Only `embed.ts` 
 | `node scripts/meaning-eval.ts` | Tests search by meaning against `scripts/meaning/queries.json`, plain-language requests with the benchmarks each should find, and prints recall and MRR for the dev and held-out requests. Needs the same package as `embed.ts` and the dev server (for the index builder's benchmark list). `--fallback` tests the ranking browsers without WebGPU get. |
 | `npm run og:film` | Films the link-preview loops and posters in `public/og/`. It needs ffmpeg and a Chrome or Chromium. Rerun it after a sync that changes the charts. |
 | `node scripts/submission.ts --list` | Prints the open benchmark submissions as JSON lines, with the same check the submission workflow runs. It needs the GitHub CLI, signed in. |
-| `node scripts/indexnow.ts --commit <sha> --dry-run` | Prints the pages that the deploy of that commit changed, which the IndexNow workflow sends to Bing and the other IndexNow search engines. The commit must be the live deploy. Without `--dry-run`, it sends them. |
+| `node scripts/indexnow.ts --commit <sha> --dry-run` | Prints the pages that the deploy of that commit changed, which the deploy workflow sends to Bing and the other IndexNow search engines. The commit must be the live deploy. Without `--dry-run`, it sends them. |
 | `node scripts/tasks.ts` | Prints the open tasks on the Contribute page as JSON lines. `--kind <kind>` keeps one kind. `--issues <n> [--dry]` keeps up to n of them open as "good first issue" issues, and needs `GITHUB_TOKEN` and `GITHUB_REPOSITORY`. |
 
 The discovery score has two stages. Stage A asks whether an item is a benchmark at all, from its title
@@ -85,8 +85,7 @@ mix across versions.
 | `check.yml` | Every pull request and every push to `main` | Runs the data check, the type check, the tests and the build. |
 | `discover.yml` | Every six hours at minute 41 UTC | Updates the benchmark, audit and model queues. The job opens a pull request and attempts to merge it. |
 | `sync.yml` | 03:23 and 15:23 UTC | Syncs Epoch AI, the leaderboards, GitHub facts and new abstracts. After checks and the build pass, the job opens a pull request and attempts to merge it. |
-| `deploy.yml` | A push to `main`, or the end of a `sync.yml` or `discover.yml` run | Builds the site on GitHub and uploads it to Vercel when something that the site is built from changed (`scripts/vercel-ignore.sh` decides). Merges that land during a deploy share the next one. It needs the `VERCEL_TOKEN` repository secret. |
-| `indexnow.yml` | Vercel finishes a production deploy of `main` | Sends the pages that the deploy changed to IndexNow, so Bing and the other IndexNow search engines crawl them soon. The build finds those pages by comparing each page's text with the live site's (`scripts/lib/indexnow.ts`). |
+| `deploy.yml` | A push to `main`, or the end of a `sync.yml` or `discover.yml` run | Builds the site on GitHub and uploads it to Vercel when something that the site is built from changed (`scripts/vercel-ignore.sh` decides). Merges that land during a deploy share the next one. Then it sends the changed pages to IndexNow, so Bing and the other IndexNow search engines crawl them soon (`scripts/lib/indexnow.ts` finds them). It needs the `VERCEL_TOKEN` repository secret. Vercel's own Git builds are off (`vercel.json`). |
 | `submission.yml` | A benchmark submission issue opens or changes | Replies to the issue and labels it. |
 | `tasks.yml` | Only when run by hand | Keeps up to a chosen number of Contribute-page tasks open as "good first issue" issues. It never opens a second issue for a task, never reopens a closed one, and closes an issue once the data has the answer. |
 

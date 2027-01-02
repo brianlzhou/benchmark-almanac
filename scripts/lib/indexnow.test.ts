@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
-import { FINGERPRINT, INDEXNOW_KEY, changedPaths, formatChanged, formatPages, isProductionDeploy, pageDigest, parseChanged, parsePages, sendToIndexNow } from './indexnow.ts';
+import { FINGERPRINT, INDEXNOW_KEY, changedPaths, formatChanged, formatPages, pageDigest, parseChanged, parsePages, sendToIndexNow } from './indexnow.ts';
 
 const page = (o: { title?: string; head?: string; main?: string; foot?: string }) =>
   `<html><head><title>${o.title ?? 'GPQA Diamond leaderboard'}</title><meta name="description" content="Who leads GPQA Diamond."><link rel="stylesheet" href="/_astro/a1.css"></head>` +
@@ -36,14 +36,6 @@ test('the page and list files read back what was written', () => {
   assert.deepEqual(parsePages('# commit old\n/ aaaaaaaaaaaa\n'), { commit: 'old', version: 1, pages: new Map([['/', 'aaaaaaaaaaaa']]) });
   assert.throws(() => parsePages('<!doctype html><html>'), /no commit line/);
   assert.deepEqual(parseChanged(formatChanged('abc123', 'none', ['/x/', '/y/'])), { commit: 'abc123', base: 'none', paths: ['/x/', '/y/'] });
-});
-
-test('only a finished Vercel deploy of a commit on main counts as a production deploy', () => {
-  const main = [{ name: 'main' }];
-  assert.equal(isProductionDeploy({ context: 'Vercel', state: 'success', branches: main }), true);
-  assert.equal(isProductionDeploy({ context: 'Vercel', state: 'pending', branches: main }), false);
-  assert.equal(isProductionDeploy({ context: 'Vercel', state: 'success', branches: [{ name: 'feat/x' }] }), false);
-  assert.equal(isProductionDeploy({ context: 'check', state: 'success', branches: main }), false);
 });
 
 test('the key file the site serves holds the key', () => {
