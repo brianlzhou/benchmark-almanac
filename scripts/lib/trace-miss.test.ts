@@ -16,7 +16,7 @@ test('each link gives the form in which a source could name the benchmark', () =
 });
 
 test('records are related by a link or by a name without its qualifier', () => {
-  const rows = [
+  const rows: Parameters<typeof relatives>[2] = [
     { id: 'deploybench', name: 'DeployBench', links: { paper: 'https://arxiv.org/abs/2606.05238' } },
     { id: 'deploybench-factory', name: 'DeployBench (Factory)', links: { site: 'https://www.robotdeploybench.org' } },
     { id: 'other', name: 'Other', evidence: ['https://github.com/robotdeploybench/deploybench.git'] },

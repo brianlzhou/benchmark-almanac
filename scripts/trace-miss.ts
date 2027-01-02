@@ -22,23 +22,25 @@ const host = (u: string) => (URL.canParse(u) ? new URL(u).hostname.toLowerCase()
 const repoOf = (urls: string[]) => urls.find((u) => /^https?:\/\/github\.com\/[\w.-]+\/[\w.-]+/i.test(u));
 const siteOf = (urls: string[]) => urls.find((u) => !/(?:^|\.)(?:github\.com|arxiv\.org|huggingface\.co|x\.com|kaggle\.com)$/.test(host(u)));
 
+type Find = Parameters<typeof knownFind>[0];
 /** The forms in which a source can name the benchmark, from a bare mention to its own launch. */
-export function forms(name: string, urls: string[], maker?: string) {
+export function forms(name: string, urls: string[], maker?: string): [string, Find][] {
   const base = { key: key(name), name, title: name };
   const [repo, site] = [repoOf(urls), siteOf(urls)];
   const paper = urls.map(arxivId).find(Boolean);
   const data = urls.find((u) => /huggingface\.co/i.test(u));
   const post = 'https://x.com/someone/status/1';
-  return [
-    ['a mention with no link', { ...base, url: undefined }],
+  const out: [string, Find][] = [
+    ['a mention with no link', { ...base }],
     ['a launch post, maker not named', { ...base, url: post, introduced: true }],
-    maker && ['a launch post that names the maker', { ...base, url: post, introduced: true, org: maker }],
-    site && ['a newsletter that links its site', { ...base, url: site }],
-    repo && ['a newsletter that links its repository', { ...base, url: repo, repo }],
-    repo && ['GitHub search', { ...base, url: site ?? repo, repo, site, introduced: true }],
-    paper && ['its paper', { ...base, url: `https://arxiv.org/abs/${paper}`, arxiv: paper, introduced: true }],
-    data && ['a dataset page on Hugging Face', { ...base, url: data, dataset: data.match(/huggingface\.co\/(?:datasets\/)?([\w.-]+\/[\w.-]+)/i)?.[1] }],
-  ].filter((x): x is [string, Parameters<typeof knownFind>[0]] => !!x);
+  ];
+  if (maker) out.push(['a launch post that names the maker', { ...base, url: post, introduced: true, org: maker }]);
+  if (site) out.push(['a newsletter that links its site', { ...base, url: site }]);
+  if (repo) out.push(['a newsletter that links its repository', { ...base, url: repo, repo }]);
+  if (repo) out.push(['GitHub search', { ...base, url: site ?? repo, repo, site, introduced: true }]);
+  if (paper) out.push(['its paper', { ...base, url: `https://arxiv.org/abs/${paper}`, arxiv: paper, introduced: true }]);
+  if (data) out.push(['a dataset page on Hugging Face', { ...base, url: data, dataset: data.match(/huggingface\.co\/(?:datasets\/)?([\w.-]+\/[\w.-]+)/i)?.[1] }]);
+  return out;
 }
 
 /** Records and left-out finds with the benchmark's name or one of its links. */
@@ -88,16 +90,13 @@ async function main() {
   const from = Date.parse(since) / 1000;
   const site = siteOf(urls);
   const gh = { headers: githubHeaders() };
-  const searches: [string, () => Promise<string[]>][] = [
+  type Search = [string, () => Promise<string[]>];
+  const searches: Search[] = [
     ['GitHub repositories', async () => {
       const { items } = await fetchJson<{ items: Repo[] }>(`https://api.github.com/search/repositories?q=${quote}+created:>=${since}&sort=stars&per_page=10`, gh);
       return items.map((r) => `${r.html_url}, ${r.stargazers_count} stars, ${r.created_at.slice(0, 10)}: ${(r.description ?? '').slice(0, 90)}`);
     }],
-    ...(site ? [['GitHub repositories that link its site', async () => {
-      const { items } = await fetchJson<{ items: Repo[] }>(`https://api.github.com/search/repositories?q=${encodeURIComponent(`"${host(site)}" in:readme`)}&per_page=10`, gh);
-      return items.map((r) => `${r.html_url}, ${r.stargazers_count} stars`);
-    }] as [string, () => Promise<string[]>]] : []),
-    ...(['datasets', 'spaces', 'models'] as const).map((kind): [string, () => Promise<string[]>] => [`Hugging Face ${kind}`, async () => {
+    ...(['datasets', 'spaces', 'models'] as const).map((kind): Search => [`Hugging Face ${kind}`, async () => {
       const list = await fetchJson<{ id: string; likes?: number; createdAt?: string }[]>(`https://huggingface.co/api/${kind}?search=${encodeURIComponent(name)}&sort=createdAt&direction=-1&limit=10`);
       return list.map((d) => `${kind}/${d.id}, ${d.likes ?? 0} likes, ${d.createdAt?.slice(0, 10) ?? ''}`);
     }]),
@@ -111,6 +110,10 @@ async function main() {
       return [...new Map(hits.map((h) => [h.objectID, h])).values()].map((h) => `https://news.ycombinator.com/item?id=${h.objectID}: ${h.title ?? h.story_title ?? 'comment'}`);
     }],
   ];
+  if (site) searches.push(['GitHub repositories that link its site', async () => {
+    const { items } = await fetchJson<{ items: Repo[] }>(`https://api.github.com/search/repositories?q=${encodeURIComponent(`"${host(site)}" in:readme`)}&per_page=10`, gh);
+    return items.map((r) => `${r.html_url}, ${r.stargazers_count} stars`);
+  }]);
   const found = await Promise.all(searches.map(async ([index, run]) => [index, await run().catch((e: Error) => [`failed: ${e.message.slice(0, 120)}`])] as const));
   console.log(`\n4. Public indexes since ${since}`);
   for (const [index, lines] of found) console.log(`  ${index}${lines.length ? `\n${lines.map((l) => `    ${l}`).join('\n')}` : ': nothing'}`);
