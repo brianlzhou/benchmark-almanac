@@ -81362,5 +81362,150 @@
         "as_written": "Pascal VOC Semantic Segmentation (mIoU), linear probe, 1,449 validation images"
       }
     ]
+  },
+  {
+    "id": "ant-group-singguard-rsi-4b-2026-12-31",
+    "lab": "ant-group",
+    "model": "singguard-rsi-4b",
+    "date": "2026-12-31",
+    "title": "SingGuard-RSI-4B (Hugging Face model card)",
+    "url": "https://huggingface.co/inclusionAI/SingGuard-RSI-4B",
+    "tier": "open-weights",
+    "notes": "Ant Group introduced DPA-Bench with this guard model. The released Base checkpoint processed 900 cases from 675 trajectories. The evaluation averaged unsafe probabilities across both answer orders.",
+    "results": [
+      {
+        "benchmark": "dpa-bench",
+        "score": 97.18,
+        "unit": "%",
+        "as_written": "DPA-Bench, Composite, SingGuard-RSI-Base (4B, this model)"
+      }
+    ]
+  },
+  {
+    "id": "ant-group-uni-merge-qwen3-8-27b-general-10in1-2026-12-31",
+    "lab": "ant-group",
+    "model": "uni-merge-qwen3-8-27b-general-10in1",
+    "date": "2026-12-31",
+    "title": "Uni-Merge-Qwen3.8-27B-General-10in1 model card",
+    "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.8-27B-General-10in1",
+    "tier": "open-weights",
+    "notes": "The tables highlight gains over the base model. These results come from the UniMerge column with BF16 weights. The card does not specify the LiveCodeBench window or the sample sizes for MMBench-EN, EmbSpatial and MMLU-Pro.",
+    "results": [
+      {
+        "benchmark": "mmstar",
+        "score": 73.1,
+        "unit": "%",
+        "as_written": "MMStar (UniMerge column)"
+      },
+      {
+        "benchmark": "gpqa-diamond",
+        "score": 72.2,
+        "unit": "%",
+        "as_written": "GPQA-Diamond (UniMerge column)"
+      },
+      {
+        "benchmark": "math-500",
+        "score": 85.4,
+        "unit": "%",
+        "as_written": "MATH-500 (UniMerge column)"
+      },
+      {
+        "benchmark": "livecodebench",
+        "score": 53.1,
+        "unit": "%",
+        "as_written": "LiveCodeBench (UniMerge column)",
+        "measure": "window-unspecified"
+      },
+      {
+        "benchmark": "screenspot-pro",
+        "score": 59.7,
+        "unit": "%",
+        "as_written": "ScreenSpot-Pro (UniMerge column)"
+      },
+      {
+        "benchmark": "screenspot-v2",
+        "score": 96.6,
+        "unit": "%",
+        "as_written": "ScreenSpot-v2 (UniMerge column)"
+      }
+    ]
+  },
+  {
+    "id": "ant-group-uni-merge-qwen3-5-9b-embodied-9in1-2026-12-30",
+    "lab": "ant-group",
+    "model": "uni-merge-qwen3-5-9b-embodied-9in1",
+    "date": "2026-12-30",
+    "title": "Uni-Merge-Qwen3.5-9B-Embodied-9in1 model card",
+    "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-Embodied-9in1",
+    "tier": "open-weights",
+    "notes": "The results come from the UniMerge column. The card does not specify how many questions it used for MMBench-EN, BBH and EmbSpatial. It does not explain how it combines the parts of RefSpatial-Bench.",
+    "results": [
+      {
+        "benchmark": "cvbench",
+        "score": 89.65,
+        "unit": "%",
+        "as_written": "CV-Bench (D1/D4 2D+3D) (UniMerge column)"
+      },
+      {
+        "benchmark": "mmsi-bench",
+        "score": 43.1,
+        "unit": "%",
+        "as_written": "MMSI-Bench (D2 Multi-View) (UniMerge column)"
+      },
+      {
+        "benchmark": "screenspot-pro",
+        "score": 49.72,
+        "unit": "%",
+        "as_written": "ScreenSpot-Pro (UniMerge column)"
+      },
+      {
+        "benchmark": "v",
+        "score": 85.34,
+        "unit": "%",
+        "as_written": "vstar (UniMerge column)"
+      },
+      {
+        "benchmark": "mmstar",
+        "score": 69.27,
+        "unit": "%",
+        "as_written": "MMStar (UniMerge column)"
+      },
+      {
+        "benchmark": "arc-challenge",
+        "score": 94.8,
+        "unit": "%",
+        "as_written": "ARC-Challenge (UniMerge column)"
+      }
+    ]
+  },
+  {
+    "id": "alibaba-skycua-27b-2026-12-31",
+    "lab": "alibaba",
+    "model": "skycua-27b",
+    "date": "2026-12-31",
+    "title": "SkyCUA: Towards Real-Time Computer-Use Agents",
+    "url": "https://arxiv.org/abs/2612.48821",
+    "tier": "open-weights",
+    "notes": "Table 6 reports single-screen grounding with one prediction per example. The OSWorld-G score covers 510 localization examples and 54 refusals. The paper also tests a 9B model and uses subsets for multi-step tasks.",
+    "results": [
+      {
+        "benchmark": "osworld-g",
+        "score": 69.15,
+        "unit": "%",
+        "as_written": "OSWorld-G, Qwen3.8-27B backbone, SkyCUA"
+      },
+      {
+        "benchmark": "screenspot-pro",
+        "score": 66.79,
+        "unit": "%",
+        "as_written": "ScreenSpot-Pro, Qwen3.8-27B backbone, SkyCUA"
+      },
+      {
+        "benchmark": "screenspot-v2",
+        "score": 94.5,
+        "unit": "%",
+        "as_written": "ScreenSpot-v2, Qwen3.8-27B backbone, SkyCUA"
+      }
+    ]
   }
 ]
