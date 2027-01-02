@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { paperLocation } from '../paper-location.ts';
-import { dataPath, readJson } from '../util.ts';
+import { dataPath, key, readJson } from '../util.ts';
 import { reviewedLinkLookup } from '../../../src/lib/discovery-links.ts';
 import { byKey, makeReader, touched, papersForCatalog, TODAY, knownFind, spellings, stageA, stageB, introBench, ownHome, paperName, type Candidate } from './core.ts';
 
@@ -24,6 +24,17 @@ test('only a separate first edition can also use the original name', () => {
     const name = 'Example' + suffix;
     assert.deepEqual(spellings(name), [name]);
   }
+});
+
+test('a Greek letter or a word in another script is part of the name', () => {
+  // μ-Bench, ρ-Bench, φ-Bench and Ψ-Bench all read "bench" once, so a new ω-Bench counted as Ψ-Bench
+  assert.equal(knownFind({ name: 'μ-Bench' }), 'mu-bench');
+  assert.equal(knownFind({ name: 'Mu-Bench' }), 'mu-bench');
+  assert.equal(knownFind({ name: 'Ψ-Bench' }), 'psi-bench-persuasion');
+  assert.equal(knownFind({ name: 'ω-Bench' }), undefined);
+  assert.equal(knownFind({ name: '中文-Bench' }), undefined);
+  assert.equal(key('α3-Bench'), 'alpha3bench');
+  assert.equal(key('τ²-Bench'), 'tau2bench');
 });
 
 test('a cataloged benchmark with no paper link meets a paper with its name as known', () => {
@@ -175,17 +186,19 @@ test('reviewed links distinguish Scale and peer review from their namesakes on i
     name: 'ReviewBench', title: 'ReviewGrounder: Improving Review Substantiveness with Rubric-Guided, Tool-Integrated Agents',
     url: 'https://aclanthology.org/2026.acl-long.1477/', repo: 'https://github.com/EigenTom/ReviewGrounder',
   };
-  for (const [lead, feed, twin, target] of [
-    [scale, 'X (via Grok)', 'psi-bench', 'psi-bench-scale'],
-    [review, 'ACL 2026', 'reviewbench-github', 'reviewbench-peer-review'],
+  // LangChain's ReviewBench has a launch post and no paper or repository. A paper with the name that no one
+  // has reviewed can be its paper, so it counts as that record by name, as with GDPx above.
+  for (const [lead, feed, twin, target, unreviewed] of [
+    [scale, 'X (via Grok)', 'psi-bench', 'psi-bench-scale', undefined],
+    [review, 'ACL 2026', 'reviewbench-github', 'reviewbench-peer-review', 'reviewbench-langchain'],
   ] as const) {
     assert.equal(knownFind({ ...lead, introduced: true }), target);
-    assert.equal(knownFind({ ...lead, introduced: true }, { feed: 'Other' }), undefined);
-    assert.equal(knownFind({ ...lead, introduced: true }, { curated: { source: 'Other', url: lead.url } }), undefined);
+    assert.equal(knownFind({ ...lead, introduced: true }, { feed: 'Other' }), unreviewed);
+    assert.equal(knownFind({ ...lead, introduced: true }, { curated: { source: 'Other', url: lead.url } }), unreviewed);
     assert.equal(knownFind({ ...lead, feeds: [feed], sameNameAs: twin }), target);
     assert.equal(knownFind({ ...lead, feeds: [feed], introduced: true }), target);
-    assert.equal(knownFind({ ...lead, introduced: true, url: lead.url + '?edition=2' }), undefined);
-    assert.equal(knownFind({ ...lead, introduced: true, arxiv: '2701.99999' }), undefined);
+    assert.equal(knownFind({ ...lead, introduced: true, url: lead.url + '?edition=2' }), unreviewed);
+    assert.equal(knownFind({ ...lead, introduced: true, arxiv: '2701.99999' }), unreviewed);
   }
   const launch = 'Scale Labs introduced PSI Bench, a benchmark of always-on personal AI assistants over days to weeks of simulated life';
   assert.equal(knownFind({ ...scale, introduced: true, title: launch + ', where GPT-6.3 Astra passed 51.8% of tasks' }), 'psi-bench-scale');
