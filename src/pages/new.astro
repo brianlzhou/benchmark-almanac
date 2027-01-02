@@ -10,6 +10,7 @@ import { fullDate, monthYear, humanDate } from '../lib/format.ts';
 import { CATEGORY_NAMES } from '../lib/taxonomy.ts';
 import { discoveryQueue, nameKey as key } from '../lib/tasks.ts';
 import { REPO } from '../lib/criteria.ts';
+import { leftOut } from '../lib/left-out.ts';
 
 interface Candidate {
   key: string;
@@ -53,7 +54,7 @@ const added = rv.added
   .sort((p, q) => q.a.date.localeCompare(p.a.date) || (q.b.released ?? '').localeCompare(p.b.released ?? '') || p.b.name.localeCompare(q.b.name));
 const olderOf = (id: string) => benchmarks.find((b) => b.successor === id);
 const newVersions = added.filter((x) => olderOf(x.b.id)).length;
-const rejected = [...rv.rejected].sort((p, q) => q.date.localeCompare(p.date) || p.name.localeCompare(q.name));
+const leftOutCount = leftOut().length;
 // the three long lists show their newest rows. All of them ran to 8 MB of HTML, which stalls phones, and the full
 // lists stay in the data files on GitHub
 const SHOWN = 300;
@@ -122,7 +123,7 @@ const waitingPapers = ((discoveredJson as unknown as { papers?: PaperFind[] }).p
         {modelFinds.length > 0 && <span><b>{modelFinds.length}</b> models waiting</span>}
         {waitingPapers.length > 0 && <a href="#papers"><b>{waitingPapers.length}</b> {waitingPapers.length === 1 ? 'paper' : 'papers'} to link</a>}
         {possibleAudits.length > 0 && <a href="#audits"><b>{possibleAudits.length}</b> possible {possibleAudits.length === 1 ? 'audit' : 'audits'}</a>}
-        <a href="/left-out/"><b>{rejected.length.toLocaleString('en-US')}</b> left out</a>
+        <a href="/left-out/"><b>{leftOutCount.toLocaleString('en-US')}</b> left out</a>
         {d.updated && <span>Checked {humanDate(d.updated)}</span>}
         <a href="/sources/">Sources we watch</a>
       </div>
@@ -359,12 +360,12 @@ const waitingPapers = ((discoveredJson as unknown as { papers?: PaperFind[] }).p
     }
 
     {
-      rejected.length > 0 && (
+      leftOutCount > 0 && (
         <section>
           <div class="sh">
             <h2>Checked and left out</h2>
             <p>
-              We left out {rejected.length.toLocaleString('en-US')} finds. They're on <a href="/left-out/">What we left out</a>, grouped by why.
+              We left out {leftOutCount.toLocaleString('en-US')} finds. They're on <a href="/left-out/">What we left out</a>, grouped by why.
             </p>
           </div>
         </section>
