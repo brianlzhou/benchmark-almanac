@@ -9218,6 +9218,34 @@
     "added": "2026-12-14"
   },
   {
+    "id": "agent-injection-twins",
+    "name": "Agent Injection Twins",
+    "category": "safety-alignment",
+    "subcategory": "safety-jailbreaks",
+    "level": "university",
+    "scoring": "verified",
+    "format": "short-answer",
+    "description": "Filters classify paired snippets from the same place on a web page. A pair counts only when the filter accepts the text for visitors and flags the instruction aimed at an AI agent.",
+    "org": "Horizon Labs",
+    "released": "2027-01-01",
+    "links": {
+      "dataset": "https://huggingface.co/datasets/Horizon-Labs/agent-injection-twins",
+      "leaderboard": "https://huggingface.co/datasets/Horizon-Labs/agent-injection-twins#open-guard-models"
+    },
+    "access": "public",
+    "note": "The open guard comparison uses 3,000 test pairs and a threshold of 0.5. Three of the 10 detectors come from Horizon Labs. Models wrote and screened the snippets, and no person reviewed all of them.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Pairs right",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/datasets/Horizon-Labs/agent-injection-twins",
+      "https://huggingface.co/datasets/Horizon-Labs/agent-injection-twins#open-guard-models",
+      "https://huggingface.co/datasets/Horizon-Labs/agent-injection-twins/blob/fda07a4cc1419c058bec1304763a5a92e8096f40/README.md#open-guard-models"
+    ],
+    "added": "2027-01-02"
+  },
+  {
     "id": "agent-island",
     "name": "Agent Island",
     "category": "games-long-horizon",
@@ -29766,6 +29794,41 @@
     "added": "2027-01-01"
   },
   {
+    "id": "archlimits-bench",
+    "name": "ArchLimits-Bench",
+    "aliases": [
+      "ArchLimits-Bench v1.0"
+    ],
+    "category": "knowledge-qa",
+    "subcategory": "knowledge-expert",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "short-answer",
+    "version": "1.0",
+    "description": "Models check 100 cloud designs against service limits from six providers. To pass, a response must match all five fields covering feasibility, the first limit reached, whether it can change and other failures.",
+    "org": "Shaik Mohammed Zakeer",
+    "released": "2026-12-31",
+    "links": {
+      "repo": "https://github.com/Zakeertech3/archlimits-bench",
+      "dataset": "https://huggingface.co/datasets/Zakeertechie3/archlimits-bench",
+      "leaderboard": "https://huggingface.co/datasets/Zakeertechie3/archlimits-bench#baseline-leaderboard-5-open-weights-models-n100-2026-12-31"
+    },
+    "access": "public",
+    "note": "The author reports separate results with and without documents. In the open book test, each model receives the relevant documents. A correct feasibility verdict alone earns no credit.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Exact matches on all five fields",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/Zakeertech3/archlimits-bench",
+      "https://huggingface.co/datasets/Zakeertechie3/archlimits-bench",
+      "https://huggingface.co/datasets/Zakeertechie3/archlimits-bench#baseline-leaderboard-5-open-weights-models-n100-2026-12-31",
+      "https://github.com/Zakeertech3/archlimits-bench/commit/41f2604117a4a51620ddacdac416ba05eb463614",
+      "https://huggingface.co/datasets/Zakeertechie3/archlimits-bench/blob/143e2ed231e66ec37d75f142e0c54dd7027cdfca/README.md"
+    ],
+    "added": "2027-01-02"
+  },
+  {
     "id": "archsibench",
     "name": "ArchSIBench",
     "category": "multimodal-vision",
@@ -42241,6 +42304,38 @@
       "https://jack-clark.net/2021/04/19/import-ai-245-facebooks-12-trillion-parameter-recommender-model-synthetic-content-makes-games-infinite-baidu-releases-a-translation-dataset/"
     ],
     "added": "2026-12-07"
+  },
+  {
+    "id": "baim",
+    "name": "BAIM",
+    "aliases": [
+      "Benchmark for Artificial Intelligence in Medicine"
+    ],
+    "category": "domain-legal-finance-medical",
+    "subcategory": "domain-medicine",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "short-answer",
+    "version": "1.0",
+    "description": "Models name a diagnosis for 345 staged cases written from medical sources published in 2026. A separate part has 428 closed questions on doses, criteria and warnings.",
+    "org": "Foundation for Artificial Intelligence in Medicine (FAIM)",
+    "released": "2027-01-01",
+    "links": {
+      "site": "https://jaimjournal.org/baim",
+      "leaderboard": "https://jaimjournal.org/baim",
+      "dataset": "https://huggingface.co/datasets/JAIMjournal/baim"
+    },
+    "access": "private",
+    "note": "The planned score checks for an accepted phrase in the first diagnosis. The authors added a two-judge average after seeing the results. It changes the ranking. Claude, GPT and Gemini models helped draft the cases. The test also included models from these families. The results are preliminary. The authors withhold the cases and answer keys.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Phrase match on 345 diagnosis cases",
+    "confidence": "verified",
+    "evidence": [
+      "https://jaimjournal.org/baim",
+      "https://huggingface.co/datasets/JAIMjournal/baim"
+    ],
+    "added": "2027-01-02"
   },
   {
     "id": "baisbench",
@@ -56097,6 +56192,40 @@
       "https://arxiv.org/abs/2609.06721"
     ],
     "added": "2027-01-01"
+  },
+  {
+    "id": "bug-hunt-oaklm",
+    "name": "Bug hunt (OakLM)",
+    "aliases": [
+      "Bug hunt: 13 models, 12 planted bugs"
+    ],
+    "category": "coding",
+    "subcategory": "coding-repositories",
+    "level": "university",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "An agent fixes one planted bug in each of six Python and six JavaScript projects. It receives a user report and can edit files and run commands. Hidden tests check each fix.",
+    "org": "OakLM",
+    "released": "2026-12-31",
+    "links": {
+      "repo": "https://github.com/oaklm/bug-hunt",
+      "dataset": "https://huggingface.co/datasets/oaklm/bug-hunt",
+      "leaderboard": "https://huggingface.co/datasets/oaklm/bug-hunt#what-came-out"
+    },
+    "access": "public",
+    "note": "Twelve models attempted all 12 tasks once. Gemini 4 Neon has seven results, because a filter refused one report and the maker skipped four tasks. Eight models fixed all 12 bugs, and OakLM calls the test too easy. It sells access to 11 of the models.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Bugs fixed out of 12",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/oaklm/bug-hunt",
+      "https://huggingface.co/datasets/oaklm/bug-hunt",
+      "https://huggingface.co/datasets/oaklm/bug-hunt#what-came-out",
+      "https://github.com/oaklm/bug-hunt/commit/4107c2060cad52ba684f25a2a8c0b22aa587d045",
+      "https://huggingface.co/datasets/oaklm/bug-hunt/blob/134404bf5978630c9841ab3931236a2cf5be660c/README.md"
+    ],
+    "added": "2027-01-02"
   },
   {
     "id": "buggymle-bench-lite",
@@ -147452,6 +147581,37 @@
     "added": "2027-01-01"
   },
   {
+    "id": "officeevals",
+    "name": "OfficeEvals",
+    "category": "economic-work",
+    "subcategory": "work-office",
+    "level": "university",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "Models answer customer emails, read documents and invoices, compare quotes, write product listings, sort ad search terms and write small programs. Each job has its own percentage of fully correct tasks.",
+    "org": "Kevin Theobald (Eliant International GmbH)",
+    "links": {
+      "site": "https://officeevals.com/",
+      "leaderboard": "https://officeevals.com/jobs"
+    },
+    "access": "registration",
+    "note": "OfficeEvals lists seven jobs separately. For emails, a script checks 10 of the 21 rules. Claude Opus 5.5 judges the other 11 and also competes. The 34 coding tasks are public exercises, and a model gets a second attempt after feedback.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Fully correct tasks per job",
+    "confidence": "verified",
+    "evidence": [
+      "https://officeevals.com/",
+      "https://officeevals.com/jobs",
+      "https://officeevals.com/about",
+      "https://officeevals.com/sets",
+      "https://officeevals.com/terms",
+      "https://officeevals.com/jobs/customer-emails",
+      "https://officeevals.com/jobs/coding"
+    ],
+    "added": "2027-01-02"
+  },
+  {
     "id": "ogcarebench",
     "name": "OGCaReBench",
     "category": "domain-legal-finance-medical",
@@ -164746,6 +164906,37 @@
     "added": "2027-01-01"
   },
   {
+    "id": "sana-wm-bench",
+    "name": "SANA-WM-Bench",
+    "category": "world-models",
+    "subcategory": "world-interactive",
+    "level": "everyday",
+    "scoring": "verified",
+    "format": "open-ended",
+    "description": "World models turn 80 starting images into one-minute videos that follow a set camera path. Automatic metrics score visual quality, camera accuracy, memory of earlier views and decline over time.",
+    "org": "NVIDIA",
+    "released": "2026-06-11",
+    "links": {
+      "paper": "https://arxiv.org/abs/2605.15178",
+      "repo": "https://github.com/NVlabs/Sana/blob/main/docs/sana-wm-bench.md",
+      "dataset": "https://huggingface.co/datasets/Efficient-Large-Model/SANA-WM-Bench"
+    },
+    "access": "public",
+    "note": "NVIDIA built this test for its own model. It reports VBench Overall separately for simple and hard camera paths. Camera accuracy has separate measures.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "VBench Overall per camera path split",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2605.15178",
+      "https://huggingface.co/datasets/Efficient-Large-Model/SANA-WM-Bench",
+      "https://github.com/NVlabs/Sana/blob/main/docs/sana-wm-bench.md",
+      "https://seed.bytedance.com/seedworld",
+      "https://arxiv.org/html/2605.15178v1#S5.T2"
+    ],
+    "added": "2027-01-02"
+  },
+  {
     "id": "sanityharness",
     "name": "SanityHarness",
     "aliases": [
@@ -177002,6 +177193,37 @@
       "https://github.com/yongsa-nut/ThaiProsody"
     ],
     "added": "2027-01-01"
+  },
+  {
+    "id": "thairagbench2027",
+    "name": "ThaiRAGBench2027",
+    "category": "multilingual",
+    "subcategory": "multilingual-reading",
+    "level": "university",
+    "scoring": "verified",
+    "format": "short-answer",
+    "version": "rev1.0",
+    "description": "Models answer 126 Thai prompts with the evidence already supplied. Tasks include resolving conflicting sources, choosing tool calls and writing SQL. A program checks final answers and gives partial credit on 55 items.",
+    "org": "snowtk",
+    "released": "2027-01-01",
+    "links": {
+      "dataset": "https://huggingface.co/datasets/snowtk/ThaiRAGBench2027",
+      "leaderboard": "https://huggingface.co/datasets/snowtk/ThaiRAGBench2027#leaderboard"
+    },
+    "access": "public",
+    "note": "The test measures answers from supplied documents. It omits document retrieval. Each model uses its better available score with thinking on or off. Each available mode ran once. Many model files are compressed to 2 to 4 bits, so the full models may score differently.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Points earned out of 100",
+    "confidence": "verified",
+    "evidence": [
+      "https://huggingface.co/datasets/snowtk/ThaiRAGBench2027",
+      "https://huggingface.co/datasets/snowtk/ThaiRAGBench2027#leaderboard",
+      "https://huggingface.co/datasets/snowtk/ThaiRAGBench2027/blob/9c0fd295a6dae1c1fbb242362fd8e32bc3de9b5a/README.md",
+      "https://huggingface.co/datasets/snowtk/ThaiRAGBench2027/blob/9c0fd295a6dae1c1fbb242362fd8e32bc3de9b5a/SCORING.md",
+      "https://huggingface.co/datasets/snowtk/ThaiRAGBench2027/blob/9c0fd295a6dae1c1fbb242362fd8e32bc3de9b5a/data/leaderboard.jsonl"
+    ],
+    "added": "2027-01-02"
   },
   {
     "id": "tharb-bench",
