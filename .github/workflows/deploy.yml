@@ -1,0 +1,122 @@
+name: Deploy production
+
+# Builds the site on a GitHub runner, which is free for a public repository, and uploads the finished files to
+# Vercel. Vercel bills its own builds by the minute, and one build per merge cost about $140 in the second half of
+# December 2026.
+#
+# It needs the VERCEL_TOKEN repository secret, a token scoped to the Vercel project. Without the secret, every run
+# ends early and passes.
+#
+# Merges that land while a deploy runs share the next deploy: one runs, one waits, and the one that waits builds
+# the newest main.
+on:
+  push:
+    branches: [main]
+  # sync.yml and discover.yml merge with GITHUB_TOKEN, and GitHub starts no push workflows for those merges.
+  # A run can merge and then fail a later step, so this reads main again whatever the result was.
+  workflow_run:
+    workflows: ['Sync scores', 'Discover benchmarks and models']
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Deploy even if the live site already shows the newest main'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+env:
+  # identifiers, not secrets
+  VERCEL_ORG_ID: team_Y2XQ9NHxI9oZ5SQ5uk7skubs
+  VERCEL_PROJECT_ID: prj_YPqbMsg0pLGER9n538EWYuWMvnUC
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Check for the Vercel token
+        id: config
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          if [ -n "$VERCEL_TOKEN" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::The VERCEL_TOKEN secret is not set, so this run deploys nothing."
+          fi
+
+      # the newest main, with enough history to compare it with the live commit
+      - uses: actions/checkout@v4
+        if: steps.config.outputs.ready == 'true'
+        with:
+          ref: main
+          fetch-depth: 50
+
+      - name: Check whether the live site is behind
+        id: head
+        if: steps.config.outputs.ready == 'true'
+        env:
+          FORCE: ${{ inputs.force }}
+        run: |
+          sha="$(git rev-parse HEAD)"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          live="$(curl -fsS --max-time 30 https://www.benchmarkalmanac.com/indexnow/pages.txt | head -n 1 | sed -n 's/^# commit //p' || true)"
+          echo "Newest main: $sha. Live: ${live:-unknown}."
+          if [ "$FORCE" = "true" ] || [ -z "$live" ]; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          elif [ "$live" = "$sha" ]; then
+            echo "The live site already shows this commit."
+          elif VERCEL=1 VERCEL_ENV=production VERCEL_GIT_PREVIOUS_SHA="$live" bash scripts/vercel-ignore.sh; then
+            echo "Nothing that the site is built from changed."
+          else
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-node@v4
+        if: steps.head.outputs.deploy == 'true'
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install
+        if: steps.head.outputs.deploy == 'true'
+        run: npm ci && npm install --global vercel@65.2.0
+
+      - name: Read the Vercel project settings
+        if: steps.head.outputs.deploy == 'true'
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
+
+      # the build runs package code, so it does not get the token
+      - name: Build
+        if: steps.head.outputs.deploy == 'true'
+        env:
+          VERCEL_ENV: production
+          VERCEL_GIT_COMMIT_SHA: ${{ steps.head.outputs.sha }}
+          VERCEL_GIT_COMMIT_REF: main
+        run: |
+          vercel build --prod --yes
+          # a build without this stamp would make every later run think that the live site is behind
+          grep -qx "# commit $VERCEL_GIT_COMMIT_SHA" .vercel/output/static/indexnow/pages.txt
+
+      - name: Upload to Vercel
+        if: steps.head.outputs.deploy == 'true'
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          SHA: ${{ steps.head.outputs.sha }}
+        run: vercel deploy --prebuilt --prod --archive=tgz --yes --token="$VERCEL_TOKEN" -m githubCommitSha="$SHA" -m githubCommitRef=main
+
+      - name: Send the changed pages to IndexNow
+        if: steps.head.outputs.deploy == 'true'
+        continue-on-error: true
+        env:
+          SHA: ${{ steps.head.outputs.sha }}
+        run: node scripts/indexnow.ts --commit "$SHA"
