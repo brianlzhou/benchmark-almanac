@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { paperLocation } from '../paper-location.ts';
-import { dataPath, readJson } from '../util.ts';
+import { dataPath, key, readJson } from '../util.ts';
 import { reviewedLinkLookup } from '../../../src/lib/discovery-links.ts';
 import { byKey, makeReader, touched, papersForCatalog, TODAY, knownFind, spellings, stageA, stageB, introBench, ownHome, paperName, type Candidate } from './core.ts';
 
@@ -24,6 +24,17 @@ test('only a separate first edition can also use the original name', () => {
     const name = 'Example' + suffix;
     assert.deepEqual(spellings(name), [name]);
   }
+});
+
+test('a Greek letter or a word in another script is part of the name', () => {
+  // μ-Bench, ρ-Bench, φ-Bench and Ψ-Bench all read "bench" once, so a new ω-Bench counted as Ψ-Bench
+  assert.equal(knownFind({ name: 'μ-Bench' }), 'mu-bench');
+  assert.equal(knownFind({ name: 'Mu-Bench' }), 'mu-bench');
+  assert.equal(knownFind({ name: 'Ψ-Bench' }), 'psi-bench-persuasion');
+  assert.equal(knownFind({ name: 'ω-Bench' }), undefined);
+  assert.equal(knownFind({ name: '中文-Bench' }), undefined);
+  assert.equal(key('α3-Bench'), 'alpha3bench');
+  assert.equal(key('τ²-Bench'), 'tau2bench');
 });
 
 test('a cataloged benchmark with no paper link meets a paper with its name as known', () => {

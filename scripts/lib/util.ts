@@ -30,9 +30,15 @@ function foldedName(name: string): string {
     .replace(/\b(benchmark|the)\b/g, '');
 }
 
+const GREEK: Record<string, string> = {
+  α: 'alpha', β: 'beta', γ: 'gamma', δ: 'delta', ε: 'epsilon', ζ: 'zeta', η: 'eta', θ: 'theta', ι: 'iota', κ: 'kappa', λ: 'lambda',
+  μ: 'mu', ν: 'nu', ξ: 'xi', ο: 'omicron', ρ: 'rho', σ: 'sigma', ς: 'sigma', υ: 'upsilon', φ: 'phi', χ: 'chi', ψ: 'psi', ω: 'omega',
+};
+
 /** Loose match key: "SWE-bench Verified" and "SWE Bench verified" meet; versions stay apart. */
 export function key(name: string): string {
-  return foldedName(name).replace(/[^a-z0-9]/g, '');
+  // A Greek letter is part of the name: μ-Bench and Ψ-Bench are two tests, and both would read "bench" without it.
+  return foldedName(name).replace(/[α-ω]/g, (c) => GREEK[c] ?? c).replace(/[^a-z0-9]/g, '');
 }
 
 // Model names can mix scripts. Dropping letters from 医大模型2.0 leaves only the version.

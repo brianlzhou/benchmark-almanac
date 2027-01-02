@@ -282,7 +282,11 @@ export function spellings(name: string): string[] {
   // can mean the original. Dropping the last digit of 4.1 would also match 4.0.
   const minor = noSetting.replace(/(\d+\.\d+)\.\d+$/, '$1');
   const original = minor.replace(/[\s-]+1(?:\.0)?$/, '');
-  return [...new Set([name, noV, noSetting, minor, original].filter((s) => key(s).length >= 3))];
+  return [...new Set([name, noV, noSetting, minor, original].filter((s) => key(s).length >= 3 && !onlyGeneric(s)))];
+}
+/** A name in another script can leave only a common word in its key: "中文-Bench" reads "bench". That word names no test. */
+function onlyGeneric(name: string): boolean {
+  return /^(?:bench|evals?|arena|leaderboard|exam|gym|dataset)$/.test(key(name)) && /[^\p{Script=Latin}\p{Script=Greek}\P{L}]/u.test(name);
 }
 /** The registry id for a name, if the almanac already catalogs it. */
 export function knownId(name: string): string | undefined {
