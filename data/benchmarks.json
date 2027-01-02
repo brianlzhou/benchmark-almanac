@@ -10237,6 +10237,37 @@
     "added": "2027-01-01"
   },
   {
+    "id": "agentic-aad",
+    "name": "Agentic-AAD",
+    "category": "coding",
+    "subcategory": "coding-performance",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Coding agents improve a supplied solver or build one from a problem description and development examples. Independent programs check whether each solution meets the constraints and measure its cost or gap from a reference on held-out instances.",
+    "org": "Haoze Lv et al.",
+    "released": "2026-11-26",
+    "links": {
+      "paper": "https://arxiv.org/abs/2611.36339",
+      "repo": "https://github.com/Antoniano1963/Agentic-AAD",
+      "dataset": "https://huggingface.co/datasets/Antoniano1963G/AAD-Finaltest",
+      "leaderboard": "https://github.com/Antoniano1963/Agentic-AAD#main-results"
+    },
+    "access": "public",
+    "note": "The suite has 173 development instances and 336 held-out instances across five domains. The authors freeze solvers before testing. They report valid solution counts separately for two industrial challenges.",
+    "unit": "score",
+    "better": "lower",
+    "metric": "Held-out solution quality by domain",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/Antoniano1963/Agentic-AAD#main-results",
+      "https://github.com/Antoniano1963/Agentic-AAD#benchmarks",
+      "https://huggingface.co/papers/2611.36339",
+      "https://huggingface.co/datasets/Antoniano1963G/AAD-Finaltest/raw/main/README.md"
+    ],
+    "added": "2027-01-02"
+  },
+  {
     "id": "agenticcity-bench",
     "name": "AgenticCity-Bench",
     "category": "other",
@@ -37835,6 +37866,38 @@
       "https://arxiv.org/abs/2609.40097"
     ],
     "added": "2027-01-01"
+  },
+  {
+    "id": "autodatabench-task-authoring",
+    "name": "AutoDataBench",
+    "category": "ai-rnd-rsi",
+    "subcategory": "rnd-ml-engineering",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Agents study a task and a model’s attempts, then write a new executable task for that model. Judges score coverage of the intended behaviors after checking validity, novelty and difficulty.",
+    "org": "Haotian Luo et al.",
+    "released": "2026-09-28",
+    "links": {
+      "paper": "https://arxiv.org/abs/2609.35025",
+      "site": "https://autodatabench.com/",
+      "repo": "https://github.com/StarDewXXX/AutoDataBench",
+      "dataset": "https://huggingface.co/datasets/LordNoah/AutoDataBench",
+      "leaderboard": "https://autodatabench.com/#results"
+    },
+    "access": "public",
+    "note": "Three suites supply eight original tasks each. The authors average two 45-minute runs per task, then average across tasks. The paper lists eight disqualifying defects and the README lists seven.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Mean task score (0 to 1)",
+    "confidence": "verified",
+    "evidence": [
+      "https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/2609/2609.35025v1.pdf#page=7",
+      "https://autodatabench.com/#results",
+      "https://github.com/StarDewXXX/AutoDataBench",
+      "https://huggingface.co/datasets/LordNoah/AutoDataBench/raw/main/README.md"
+    ],
+    "added": "2027-01-02"
   },
   {
     "id": "autodcworkflow",
@@ -65461,6 +65524,39 @@
       "https://arxiv.org/abs/2612.44391"
     ],
     "added": "2027-01-01"
+  },
+  {
+    "id": "code-vision-bench",
+    "name": "Code Vision Bench",
+    "category": "audio-video",
+    "subcategory": "video-understanding",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "A coding agent writes a program for each video to track objects, estimate motion or answer another visual question. The scorer checks the program’s predictions against reference annotations using a separate metric for each task.",
+    "org": "Zixuan Luo et al.",
+    "released": "2026-12-27",
+    "links": {
+      "site": "https://code-vision-model.com/",
+      "repo": "https://github.com/hokindeng/code-vision-bench",
+      "dataset": "https://huggingface.co/datasets/Omni-Reason/code-vision",
+      "leaderboard": "https://code-vision-model.com/#results"
+    },
+    "access": "public",
+    "note": "The nine tasks cover 303 samples. The project page shows first attempts, while Table 2 also reports exploratory results with retries. The authors count tasks where the agent beats the corresponding specialist on the aggregate task metric.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Tasks won against specialists",
+    "confidence": "verified",
+    "evidence": [
+      "https://code-vision-model.com/#results",
+      "https://hokindeng.com/code-vision.pdf",
+      "https://github.com/hokindeng/code-vision-bench",
+      "https://huggingface.co/datasets/Omni-Reason/code-vision/raw/main/README.md",
+      "https://api.github.com/repos/hokindeng/code-vision-bench",
+      "https://api.github.com/repos/hokindeng/code-vision-bench/events?per_page=100&page=2"
+    ],
+    "added": "2027-01-02"
   },
   {
     "id": "code-plus-plus-minimax",
@@ -124780,6 +124876,38 @@
     "added": "2027-01-01"
   },
   {
+    "id": "humanitys-endless-exam",
+    "name": "Humanity's Endless Exam",
+    "aliases": [
+      "HEE"
+    ],
+    "category": "math",
+    "subcategory": "math-research",
+    "level": "frontier",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Participants propose open problems or submit proofs, counterexamples and optimization programs in Lean or Python. Original problems earn points while they remain unsolved, and solvers earn points for verified solutions.",
+    "org": "Halley-Lab",
+    "released": "2026-12-02",
+    "links": {
+      "site": "https://halley-lab.github.io/hee/",
+      "repo": "https://github.com/Halley-Lab/hee",
+      "leaderboard": "https://halley-lab.github.io/hee/#leaderboards"
+    },
+    "access": "public",
+    "note": "The leaderboard credits contributors by role and combines reasoning settings for each model. Accepted problems move to the solved dataset when a solution passes verification. Participants choose their problems.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Contribution points",
+    "confidence": "verified",
+    "evidence": [
+      "https://halley-lab.github.io/hee/problems.json",
+      "https://halley-lab.github.io/hee/#leaderboards",
+      "https://github.com/Halley-Lab/hee"
+    ],
+    "added": "2027-01-02"
+  },
+  {
     "id": "humanitys-last-line-of-verification",
     "name": "Humanity's Last Line of Verification",
     "aliases": [
@@ -131579,6 +131707,38 @@
     "added": "2027-01-01"
   },
   {
+    "id": "lh-liveweb",
+    "name": "LH-LiveWeb",
+    "category": "computer-use-browser",
+    "subcategory": "computer-web",
+    "level": "university",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Browser agents gather information from specified websites and use it to prepare answers or files. Strict success counts tasks where the agent delivers the required files, follows the required process and meets the answer checks.",
+    "org": "Chenting Xu et al.",
+    "released": "2026-12-01",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.02298",
+      "site": "https://ace-prism.github.io/WebRelay/",
+      "repo": "https://github.com/ACE-Prism/WebRelay",
+      "leaderboard": "https://github.com/ACE-Prism/WebRelay#results-at-a-glance"
+    },
+    "access": "public",
+    "note": "The authors audited 100 tasks and allowed 150 steps per attempt. Nine tasks use coverage in place of an answer key. The repository includes the tasks and grader but omits the browser harness and trajectories.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Strict success",
+    "confidence": "verified",
+    "evidence": [
+      "https://github.com/ACE-Prism/WebRelay#results-at-a-glance",
+      "https://github.com/ACE-Prism/WebRelay/blob/main/LH-LiveWeb/JUDGING.md",
+      "https://github.com/ACE-Prism/WebRelay/blob/main/LH-LiveWeb/README.md",
+      "https://ace-prism.github.io/WebRelay/",
+      "https://huggingface.co/papers/2612.02298"
+    ],
+    "added": "2027-01-02"
+  },
+  {
     "id": "libero-ctrl",
     "name": "LIBERO-CTRL",
     "category": "robotics-embodied",
@@ -134801,6 +134961,33 @@
       "https://arxiv.org/abs/2611.10693"
     ],
     "added": "2027-01-01"
+  },
+  {
+    "id": "macrobench-image-generation",
+    "name": "MacroBench",
+    "category": "multimodal-vision",
+    "subcategory": "image-generation",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Models generate an image from instructions and up to ten reference images. A judge rates how well the output follows the request and preserves relevant details, spatial relationships or changes over time.",
+    "org": "HKU MMLab and Meituan",
+    "released": "2026-03-26",
+    "links": {
+      "paper": "https://arxiv.org/abs/2603.25319",
+      "site": "https://macro400k.github.io/"
+    },
+    "access": "unknown",
+    "note": "The authors hold out 4,000 examples across four tasks and four ranges of reference counts. Each task combines two ratings from 1 to 10 by geometric mean. One model covers only a subset of the illustration prompts.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Average",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2603.25319",
+      "https://macro400k.github.io/"
+    ],
+    "added": "2027-01-02"
   },
   {
     "id": "madbench",
@@ -148719,6 +148906,38 @@
       "https://arxiv.org/abs/2607.20121"
     ],
     "added": "2027-01-01"
+  },
+  {
+    "id": "openve-plus-plus-xie",
+    "name": "OpenVE++",
+    "aliases": [
+      "OpenVE++ Benchmark"
+    ],
+    "category": "audio-video",
+    "subcategory": "video-generation",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Models edit a video to change an action, facial expression, body movement or scene lighting. A judge rates instruction compliance, consistency with the source and visual quality.",
+    "org": "Ji Xie et al.",
+    "released": "2026-11-25",
+    "links": {
+      "paper": "https://arxiv.org/abs/2611.34941",
+      "site": "https://i2v-transfer.github.io/",
+      "repo": "https://github.com/HorizonWind2004/i2v-transfer",
+      "dataset": "https://huggingface.co/datasets/sanaka87/OpenVEPP-Bench"
+    },
+    "access": "public",
+    "note": "The test pairs 207 clips from OpenVE-3M with one instruction each. Each judge rates three aspects from 1 to 5. The overall score averages the four group means separately for each judge.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Overall",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2611.34941",
+      "https://huggingface.co/datasets/sanaka87/OpenVEPP-Bench/raw/main/README.md"
+    ],
+    "added": "2027-01-02"
   },
   {
     "id": "openvitac",
@@ -162944,6 +163163,35 @@
     "added": "2027-01-01"
   },
   {
+    "id": "rtcbench-control",
+    "name": "RTCbench",
+    "category": "coding",
+    "subcategory": "coding-scientific",
+    "level": "expert",
+    "scoring": "verified",
+    "format": "code",
+    "description": "Models write and revise Python controllers for simulated industrial plants. Each plant score averages performance in the worst 10% of scenarios, with zero credit for violating safety limits.",
+    "org": "Aias Tatsis (Acaysia)",
+    "released": "2026-08-20",
+    "links": {
+      "repo": "https://github.com/aiast1/rtcbench",
+      "leaderboard": "https://github.com/aiast1/rtcbench#the-current-standing"
+    },
+    "access": "public",
+    "note": "The September results cover ten plants with three runs per model and plant. The score uses frozen actuators as zero and a tuned reference controller as one. The developers publish the test scenarios.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Suite score (CVaR@10%)",
+    "confidence": "verified",
+    "evidence": [
+      "https://raw.githubusercontent.com/aiast1/rtcbench/main/leaderboard/aggregate_2026-09-24.json",
+      "https://github.com/aiast1/rtcbench",
+      "https://raw.githubusercontent.com/aiast1/rtcbench/main/experiments/commission.py",
+      "https://api.github.com/repos/aiast1/rtcbench/commits?per_page=100"
+    ],
+    "added": "2027-01-02"
+  },
+  {
     "id": "rtl-benchls",
     "name": "RTL-BenchLS",
     "category": "engineering-design",
@@ -163391,6 +163639,38 @@
     "added": "2027-01-01"
   },
   {
+    "id": "r3-bench-shared-budgets",
+    "name": "R³-Bench",
+    "aliases": [
+      "R3-Bench",
+      "R^3-Bench"
+    ],
+    "category": "other",
+    "subcategory": "other-misc",
+    "level": "competition",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Models divide a token or tool budget among six math, programming or abstract reasoning problems. The score counts how many problems they solve before the budget runs out.",
+    "org": "Peisong Wang et al.",
+    "released": "2026-08-17",
+    "links": {
+      "paper": "https://arxiv.org/abs/2608.16033",
+      "repo": "https://github.com/NineAbyss/R-3-Bench",
+      "dataset": "https://huggingface.co/datasets/R-3-Bench/R-3-Bench"
+    },
+    "access": "public",
+    "note": "Each domain contains 50 contests with five repeats at each budget setting. A model checks mathematical equivalence, hidden tests check programs and task-specific rules check reasoning answers. The paper also compares performance with a reference budget allocation.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Mean solved problems per six-problem suite",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2608.16033",
+      "https://huggingface.co/datasets/R-3-Bench/R-3-Bench/raw/main/README.md"
+    ],
+    "added": "2027-01-02"
+  },
+  {
     "id": "s-obi",
     "name": "S-OBI",
     "category": "multimodal-vision",
@@ -163568,6 +163848,36 @@
       "https://arxiv.org/abs/2609.09852"
     ],
     "added": "2027-01-01"
+  },
+  {
+    "id": "s3-bench-sound-scene-story",
+    "name": "S3Bench",
+    "aliases": [
+      "Sound Scene Story Benchmark",
+      "Sound Scene Story Bench"
+    ],
+    "category": "audio-video",
+    "subcategory": "audio-understanding",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Models generate audio from a story that specifies which sounds occur and when. A judge counts clips that contain all requested sounds in the correct temporal order.",
+    "org": "National Taiwan University and Amazon",
+    "released": "2026-07-15",
+    "links": {
+      "paper": "https://arxiv.org/abs/2607.13408",
+      "site": "https://kuan2jiu99.github.io/allm-feedback-tta"
+    },
+    "access": "unknown",
+    "note": "The 1,200 prompts include 200 with overlapping events. The authors reserve all prompts for evaluation. They score temporal order separately only when the clip passes the event check.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Joint Accuracy",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2607.13408"
+    ],
+    "added": "2027-01-02"
   },
   {
     "id": "sab-bench",
@@ -164796,6 +165106,31 @@
       "https://arxiv.org/abs/2605.07823"
     ],
     "added": "2027-01-01"
+  },
+  {
+    "id": "scenebench-video-generation",
+    "name": "SceneBench",
+    "category": "audio-video",
+    "subcategory": "video-generation",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Models generate videos from prompts that specify objects, events and how the scene should look. A judge checks the frames against a weighted list of requirements and the overall score averages five dimensions.",
+    "org": "Wenhao Che et al.",
+    "released": "2026-12-08",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.13012"
+    },
+    "access": "unknown",
+    "note": "Seven template families can produce 6,075 distinct goals. Table 1 separates original prompts from four prompt optimization methods. The authors exclude generated videos and evaluation logs from the planned release.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Overall",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2612.13012"
+    ],
+    "added": "2027-01-02"
   },
   {
     "id": "scenefaith",
@@ -169147,6 +169482,34 @@
       "https://huggingface.co/datasets/MathArena/smallmath"
     ],
     "added": "2027-01-01"
+  },
+  {
+    "id": "smartbench-vivo",
+    "name": "SmartBench",
+    "category": "instruction-following-chat",
+    "subcategory": "chat-instructions",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Models respond to Chinese smartphone requests such as summarizing calls, editing text and sorting notifications. A language model grades each answer out of ten using criteria for that task.",
+    "org": "vivo AI Lab and CUHK MMLab",
+    "released": "2025-03-08",
+    "links": {
+      "paper": "https://arxiv.org/abs/2503.06029",
+      "repo": "https://github.com/vivo-ai-lab/SmartBench"
+    },
+    "access": "public",
+    "note": "The benchmark covers 20 tasks in five categories. The main comparison uses full task sets and BF16 precision for on-device models. A separate phone experiment uses 50 questions per task.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Average score out of 10",
+    "confidence": "verified",
+    "evidence": [
+      "https://aclanthology.org/anthology-files/pdf/emnlp/2025.emnlp-main.194.pdf#page=6",
+      "https://github.com/vivo-ai-lab/SmartBench/raw/main/assets/BF16.jpg",
+      "https://github.com/vivo-ai-lab/SmartBench"
+    ],
+    "added": "2027-01-02"
   },
   {
     "id": "smellbench",
@@ -178058,6 +178421,34 @@
     "added": "2027-01-01"
   },
   {
+    "id": "trace-deep-research",
+    "name": "TRACE",
+    "aliases": [
+      "Trajectory-Aware Comprehensive Evaluation"
+    ],
+    "category": "tool-use",
+    "subcategory": "tools-deep-research",
+    "level": "university",
+    "scoring": "model-judged",
+    "format": "agent-task",
+    "description": "Agents search the web to answer questions that require several steps and supporting evidence. The score combines search efficiency with how well agents support claims and handle misleading information.",
+    "org": "The Chinese University of Hong Kong",
+    "released": "2026-02-05",
+    "links": {
+      "paper": "https://arxiv.org/abs/2602.21230"
+    },
+    "access": "unknown",
+    "note": "The authors generated 500 core tasks, 100 tasks on self-correction and 50 tasks with hints. Each task includes a reference sequence of steps. The paper names its task set DeepResearch-Bench, which is also the name of an older benchmark.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Trajectory Utility",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2602.21230"
+    ],
+    "added": "2027-01-02"
+  },
+  {
     "id": "trace-bench-roleplay",
     "name": "TRACE Bench",
     "category": "instruction-following-chat",
@@ -181332,6 +181723,34 @@
       "https://arxiv.org/abs/2604.02710"
     ],
     "added": "2027-01-01"
+  },
+  {
+    "id": "vabench-robot-manipulation",
+    "name": "VA-Bench",
+    "category": "robotics-embodied",
+    "subcategory": "robotics-simulation",
+    "level": "university",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Models study visual demonstrations, select camera views and direct simulated robot arms to manipulate objects. The simulator checks whether each attempt reaches the required physical state within the action budget.",
+    "org": "Dalian University of Technology and Nanyang Technological University",
+    "released": "2026-09-17",
+    "links": {
+      "paper": "https://arxiv.org/abs/2609.19554",
+      "repo": "https://github.com/zhangzhongbo2213/VABench",
+      "dataset": "https://huggingface.co/datasets/zhangzhongbo2213/VA-Bench"
+    },
+    "access": "public",
+    "note": "The main comparison covers 11 single-arm and three dual-arm tasks in RoboTwin. Each of three runs uses the same 20 seeds per task. The authors average success rates equally across tasks.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Base-task success",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2609.19554",
+      "https://huggingface.co/datasets/zhangzhongbo2213/VA-Bench/raw/main/README.md"
+    ],
+    "added": "2027-01-02"
   },
   {
     "id": "vaadinbench",
@@ -187061,6 +187480,34 @@
       "https://arxiv.org/abs/2609.01056"
     ],
     "added": "2027-01-01"
+  },
+  {
+    "id": "worldcup-arena-co-minder",
+    "name": "WorldCup Arena",
+    "category": "forecasting",
+    "subcategory": "forecasting-events",
+    "level": "everyday",
+    "scoring": "outcome",
+    "format": "prediction",
+    "description": "Models read team dossiers and make seven predictions before each World Cup match. Correct match predictions, group winners and tournament picks earn points according to fixed weights.",
+    "org": "Zhenran Wang et al.",
+    "released": "2026-08-04",
+    "links": {
+      "paper": "https://arxiv.org/abs/2608.04008",
+      "site": "https://co-minder.github.io/worldcup2026/",
+      "leaderboard": "https://co-minder.github.io/worldcup2026/"
+    },
+    "access": "public",
+    "note": "The 39-day evaluation covers all 104 matches of the 2026 World Cup. All six systems had web search. The public archive includes team dossiers, fixtures and results, but excludes raw model responses.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Total",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2608.04008",
+      "https://co-minder.github.io/worldcup2026/"
+    ],
+    "added": "2027-01-02"
   },
   {
     "id": "worldcuparena",
@@ -229438,7 +229885,8 @@
       "repo": "https://github.com/run-llama/ExtractBench",
       "site": "https://www.llamaindex.ai/blog/introducing-extractbench",
       "dataset": "https://huggingface.co/datasets/llamaindex/ExtractBench",
-      "kaggle": "https://www.kaggle.com/benchmarks/llamaindex-org/extractbench"
+      "kaggle": "https://www.kaggle.com/benchmarks/llamaindex-org/extractbench",
+      "leaderboard": "https://www.extractbench.ai/"
     },
     "access": "public",
     "note": "370 documents, 4,869 pages, 8 business domains and 67 document types. A later dataset revision added grounding boxes with documents and schemas unchanged. LlamaIndex says its own tiers now score above 93%.",
@@ -524537,6 +524985,35 @@
     "added": "2027-01-01"
   },
   {
+    "id": "delta-tau-bench-zjunlp",
+    "name": "Δτ-Bench",
+    "category": "tool-use",
+    "subcategory": "tools-apps",
+    "level": "university",
+    "scoring": "verified",
+    "format": "agent-task",
+    "description": "Agents complete user requests as tools change names, split into separate functions or combine operations. A task passes if the agent makes all database changes required by the reference solution.",
+    "org": "Zhejiang University and University College London",
+    "released": "2026-10-25",
+    "links": {
+      "paper": "https://arxiv.org/abs/2610.34238",
+      "repo": "https://github.com/zjunlp/delta-tau-bench",
+      "dataset": "https://huggingface.co/datasets/zjunlp/delta-tau-bench"
+    },
+    "access": "public",
+    "note": "The benchmark has 1,191 training tasks and 397 test tasks across 42 domains. Six successive tool catalogs share the same task split. Separate metrics measure tool retrieval and efficiency.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Task success rate",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2610.34238",
+      "https://huggingface.co/datasets/zjunlp/delta-tau-bench/raw/main/README.md",
+      "https://github.com/zjunlp/delta-tau-bench"
+    ],
+    "added": "2027-01-02"
+  },
+  {
     "id": "mu-bench-shanghai-ai-lab",
     "name": "μ-Bench (Shanghai AI Lab)",
     "aliases": [
@@ -524630,6 +525107,36 @@
       "https://arxiv.org/abs/2605.14678"
     ],
     "added": "2027-01-01"
+  },
+  {
+    "id": "pi2-bench",
+    "name": "π²-Bench",
+    "aliases": [
+      "Pi^2-Bench"
+    ],
+    "category": "long-context",
+    "subcategory": "long-reasoning",
+    "level": "everyday",
+    "scoring": "model-judged",
+    "format": "short-answer",
+    "description": "Models answer questions that combine facts from tables and long web documents. A judge model checks each short answer against the reference.",
+    "org": "Virginia Tech",
+    "released": "2026-04-06",
+    "links": {
+      "paper": "https://arxiv.org/abs/2604.05114",
+      "repo": "https://github.com/vtpss/pi-squared"
+    },
+    "access": "unknown",
+    "note": "The authors checked 228 questions by hand and kept 178 for the test set. They hold these questions out of their training data. The repository links the training data and does not name a file for the test.",
+    "unit": "%",
+    "better": "higher",
+    "metric": "Accuracy",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2604.05114",
+      "https://github.com/vtpss/pi-squared"
+    ],
+    "added": "2027-01-02"
   },
   {
     "id": "rho-bench",
@@ -525128,6 +525635,34 @@
       "https://arxiv.org/abs/2609.10226"
     ],
     "added": "2027-01-01"
+  },
+  {
+    "id": "psi-arena-counseling",
+    "name": "Ψ-Arena",
+    "aliases": [
+      "Psi-Arena"
+    ],
+    "category": "domain-legal-finance-medical",
+    "subcategory": "domain-medicine",
+    "level": "expert",
+    "scoring": "model-judged",
+    "format": "open-ended",
+    "description": "Models act as psychological counselors in conversations with simulated clients. A judge model rates each session from the views of the client, a supervisor and the counselor.",
+    "org": "Central South University, Tsinghua University, Lingxin AI and NetEase Fuxi AI Lab",
+    "released": "2025-05-06",
+    "links": {
+      "paper": "https://arxiv.org/abs/2505.03293"
+    },
+    "access": "unknown",
+    "note": "Each model meets 100 simulated clients for 25 rounds. A session passes when it meets the threshold on all three scales. GPT-4o plays the clients and gives the ratings.",
+    "unit": "score",
+    "better": "higher",
+    "metric": "Mean of three scales",
+    "confidence": "verified",
+    "evidence": [
+      "https://arxiv.org/abs/2505.03293"
+    ],
+    "added": "2027-01-02"
   },
   {
     "id": "psi-bench-persuasion",
