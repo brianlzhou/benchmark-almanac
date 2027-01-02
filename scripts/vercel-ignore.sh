@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Decides whether a commit changes the site. .github/workflows/deploy.yml runs it before each deploy, and
-# Vercel's own Git builds run it as their Ignored Build Step (vercel.json "ignoreCommand").
+# Decides whether a commit changes the site. .github/workflows/deploy.yml runs it before each deploy. Vercel's own
+# Git builds are off (vercel.json "git"). If they come back, set this script as "ignoreCommand" there.
 #
-# The exit codes are Vercel's, so they read backward:
+# The exit codes are those of Vercel's Ignored Build Step, so they read backward:
 #   exit 0 = skip this build
 #   exit 1 = build
 

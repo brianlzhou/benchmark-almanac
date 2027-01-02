@@ -9,7 +9,7 @@
 //
 // The build writes the fingerprints to /indexnow/pages.txt, reads the live site's copy, and lists the pages that are
 // new or changed in /indexnow/changed.txt (the indexnow integration in astro.config.mjs). Once the deploy is live,
-// scripts/indexnow.ts sends that list (.github/workflows/indexnow.yml).
+// scripts/indexnow.ts sends that list (.github/workflows/deploy.yml).
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -125,11 +125,6 @@ export async function writeIndexNowFiles(dist: string, commit: string, log: (s: 
   }
   writeFileSync(join(dist, CHANGED_FILE), formatChanged(commit, base, paths));
   log(`IndexNow: ${pages.size.toLocaleString('en-US')} pages fingerprinted, ${paths.length.toLocaleString('en-US')} new or changed since ${base}`);
-}
-
-/** Whether a GitHub status event is Vercel finishing a deploy of a commit on main, the branch that deploys to production. */
-export function isProductionDeploy(e: { context?: string; state?: string; branches?: { name: string }[] }): boolean {
-  return e.context === 'Vercel' && e.state === 'success' && !!e.branches?.some((b) => b.name === 'main');
 }
 
 /**

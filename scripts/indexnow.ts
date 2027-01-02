@@ -1,12 +1,11 @@
 // Sends the pages a production deploy changed to IndexNow, once the deploy is live. The build listed them in
-// /indexnow/changed.txt (scripts/lib/indexnow.ts). .github/workflows/indexnow.yml runs this with no arguments when
-// Vercel reports a finished deploy of main, and the script reads that GitHub status event.
+// /indexnow/changed.txt (scripts/lib/indexnow.ts). .github/workflows/deploy.yml runs this after each upload.
 //
 //   node scripts/indexnow.ts --commit <sha> [--dry-run]
 //
-// By hand, --commit names the deploy that must be live, and --dry-run prints the list without sending it.
-import { appendFileSync, readFileSync } from 'node:fs';
-import { CHANGED_FILE, SITE, isProductionDeploy, parseChanged, sendToIndexNow } from './lib/indexnow.ts';
+// --commit names the deploy that must be live, and --dry-run prints the list without sending it.
+import { appendFileSync } from 'node:fs';
+import { CHANGED_FILE, SITE, parseChanged, sendToIndexNow } from './lib/indexnow.ts';
 
 /** How long to wait for the deploy to show on the live site, after Vercel calls it finished. */
 const WAIT = 5 * 60_000;
@@ -18,17 +17,8 @@ const summary = (s: string) => {
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${s}\n`);
 };
 
-let commit = args.includes('--commit') ? args[args.indexOf('--commit') + 1] : undefined;
-if (!commit) {
-  if (!process.env.GITHUB_EVENT_PATH) throw new Error('Pass --commit <sha>, or run this from the IndexNow workflow');
-  const event = JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'));
-  if (!isProductionDeploy(event)) {
-    const on = (event.branches ?? []).map((b: { name: string }) => b.name).join(', ') || 'no branch';
-    console.log(`Not a finished deploy of main (${event.context} ${event.state} on ${on}), so there is nothing to send.`);
-    process.exit(0);
-  }
-  commit = event.sha as string;
-}
+const commit = args.includes('--commit') ? args[args.indexOf('--commit') + 1] : undefined;
+if (!commit) throw new Error('Pass --commit <sha>');
 
 // the live list, once it is this commit's
 type List = ReturnType<typeof parseChanged>;
