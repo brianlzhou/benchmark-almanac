@@ -65,3 +65,15 @@ test('an unverified new protocol stays in review even if its report identifies t
   assert.equal(c.related?.id, 'heretic-eval-bench');
   assert.equal(check(parse('### Name\nHeretic Eval Bench')).status, 'already-cataloged');
 });
+
+test('a submission that shares a cataloged name and links another test goes to a reviewer', () => {
+  const body = (code: string) => `### Name\n\nDeployBench\n\n### Code\n\n${code}\n`;
+  const same = check(parse(body('https://github.com/pentium3/DeployBench')));
+  assert.equal(same.status, 'already-cataloged');
+  const other = check(parse(body('https://github.com/example-lab/deploybench')));
+  assert.equal(other.status, 'needs-review');
+  assert.equal(other.related?.id, 'deploybench');
+  assert.match(reply(parse(body('https://github.com/example-lab/deploybench')), other), /Same name as another benchmark/);
+  // with no link to compare, the name still answers
+  assert.equal(check(parse('### Name\n\nDeployBench\n')).status, 'already-cataloged');
+});

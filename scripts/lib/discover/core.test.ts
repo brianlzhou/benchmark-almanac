@@ -2,8 +2,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { paperLocation } from '../paper-location.ts';
+import { dataPath, readJson } from '../util.ts';
 import { reviewedLinkLookup } from '../../../src/lib/discovery-links.ts';
-import { byKey, makeReader, touched, papersForCatalog, TODAY, knownFind, spellings, stageA, stageB, introBench, paperName, type Candidate } from './core.ts';
+import { byKey, makeReader, touched, papersForCatalog, TODAY, knownFind, spellings, stageA, stageB, introBench, ownHome, paperName, type Candidate } from './core.ts';
 
 test('a review of a minor release cannot fall back to the previous release', () => {
   for (const [version, id] of [['2.1', 'terminal-bench-2-1'], ['4.1', 'terminal-bench-4-1']]) {
@@ -35,6 +36,41 @@ test('a paper that introduces a test under a cataloged name, when the record has
   // the Collaborative Intelligence Benchmark's paper is arXiv 2611.02633
   assert.equal(knownFind({ name: 'Collaborative Intelligence Benchmark', introduced: true, arxiv: '2601.00001' }), undefined);
   assert.equal(knownFind({ name: 'Collaborative Intelligence Benchmark', introduced: true, arxiv: '2611.02633' }), 'collaborative-intelligence-benchmark');
+});
+
+test('a benchmark with a website or repository of its own is not its namesake, even when the source only mentions it', () => {
+  // xAI's DeployBench (research code, arXiv 2606.05238) hid the robotics DeployBench of December 2026
+  const other = 'https://github.com/example-lab/deploybench';
+  assert.equal(knownFind({ name: 'DeployBench' }), 'deploybench');
+  assert.equal(knownFind({ name: 'DeployBench', url: 'https://github.com/pentium3/DeployBench' }), 'deploybench');
+  assert.equal(knownFind({ name: 'DeployBench', url: other }), undefined);
+  assert.equal(knownFind({ name: 'DeployBench', url: 'https://deploybench.example.com/results' }), undefined);
+  // and one that links the factory test's own site or repository is the factory test
+  assert.equal(knownFind({ name: 'DeployBench', url: 'https://robotdeploybench.org/protocol.html' }), 'deploybench-factory');
+  assert.equal(knownFind({ name: 'DeployBench', introduced: true, url: 'https://github.com/robotdeploybench/deploybench' }), 'deploybench-factory');
+  // a post, a paper or a dataset page says nothing about which one it is
+  for (const url of ['https://x.com/someone/status/1', 'https://huggingface.co/datasets/someone/deploybench', 'https://example.com/news/deploybench']) {
+    assert.equal(knownFind({ name: 'DeployBench', url }), 'deploybench', url);
+  }
+});
+
+test('a home carries the benchmark\'s name', () => {
+  assert.equal(ownHome('DeployBench', 'https://github.com/a/deploy-bench/tree/main'), 'github.com/a/deploy-bench');
+  assert.equal(ownHome('Deploy Bench (Factory)', 'https://www.robotdeploybench.org/protocol.html'), 'robotdeploybench.org');
+  assert.equal(ownHome('DeployBench', 'https://github.com/a/evals'), undefined);
+  assert.equal(ownHome('MMMU', 'https://mmmu.example.org'), undefined); // too short to tell
+  assert.equal(ownHome('DeployBench', 'not a link'), undefined);
+});
+
+test('a find dropped for its name alone is named in the run\'s log when it links a home of its own', () => {
+  // a record with no website or repository under its own name gives nothing to compare the find with
+  const rows = readJson<{ id: string; name: string; links?: Record<string, string> }[]>(dataPath('benchmarks.json'));
+  const record = rows.find((b) => /^[A-Z][a-z]+[A-Z][A-Za-z]*Bench$/.test(b.name) && !Object.values(b.links ?? {}).some((u) => ownHome(b.name, u)) && knownFind({ name: b.name }) === b.id);
+  assert.ok(record);
+  const r = makeReader('test-names', new AbortController().signal);
+  const url = 'https://github.com/example-lab/' + record.name.toLowerCase();
+  r.add({ key: record.name.toLowerCase(), name: record.name, title: record.name, url }, { feed: 'test' });
+  assert.ok(r.tally.notes.includes(`${record.name} (${url.slice(8)}) counted as ${record.id} by name only`), r.tally.notes.join('; '));
 });
 
 test('a reviewed preprint takes precedence over a namesake and clears its stale paper suggestion', () => {

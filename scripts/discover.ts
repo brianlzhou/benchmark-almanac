@@ -24,6 +24,7 @@ import { bluesky } from './lib/discover/social.ts';
 import { xGrok, X_SECONDS } from './lib/discover/x.ts';
 import { epochHub, epochFragment, inspectEvals, evalscope, opencompass, hfOfficial, harbor, harborRegistry, primeHub, everyEvalEver, vlmevalkit, awesomeAiLeaderboard, awesomeCua, benchmarkList, hfBenchmarkResults, hfSpaces, lmEvalHarness, lmmsEval, lighteval, stanfordHelm, olmes, openbench, euroeval, hfCollections, awesomeAiBenchmarks } from './lib/discover/registries.ts';
 import { vals, arena, kaggle, fireworksSii, benchmarksBio, snorkelWp, polarisBio, evalAi, codabench } from './lib/discover/leaderboards.ts';
+import { githubSearch } from './lib/discover/github-search.ts';
 import { labs } from './lib/discover/labs.ts';
 import { sites } from './lib/discover/sites.ts';
 
@@ -91,6 +92,7 @@ const READERS: Record<string, { run: (r: Reader) => Promise<void>; seconds?: num
   'awesome-ai-leaderboard': { run: awesomeAiLeaderboard },
   'awesome-cua': { run: awesomeCua },
   benchmarklist: { run: benchmarkList },
+  'github-search': { run: githubSearch, seconds: 180 },
   'catalog-sites': { run: sites, seconds: Number(process.env.SITES_SECONDS ?? 240) },
 };
 const DEFAULT_SECONDS = 90;

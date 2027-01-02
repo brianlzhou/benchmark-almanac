@@ -10,7 +10,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { dataPath, readJson, key } from './lib/util.ts';
-import { knownId } from './lib/discover/core.ts';
+import { knownId, ownHome } from './lib/discover/core.ts';
 
 const REPO = 'brianlzhou/benchmark-almanac';
 const SITE = (process.env.SITE_URL ?? '').replace(/\/$/, '');
@@ -132,17 +132,37 @@ export function relatedReport(
   if (matches.length === 1) return matches[0];
 }
 
+/**
+ * Whether a submission with a cataloged name links a different test: another paper, another repository or another website
+ * of its own. Two teams can pick one name: xAI's DeployBench sets up research code, and Mu Robotics' DeployBench runs
+ * robot arms in a factory.
+ */
+export function anotherTest(s: Record<string, string | string[]>, b: (typeof registry)[number]): boolean {
+  const ours = [s.paper, s.code, s.data, s.leaderboard].filter(Boolean).flatMap((x) => String(x).match(/https?:\/\/[^\s)>\]]+/g) ?? []);
+  const theirs = [...Object.values(b.links ?? {}), ...(b.evidence ?? [])];
+  const known = new Set(theirs.map(linkKey));
+  const keys = ours.map(linkKey).filter((k): k is string => !!k);
+  if (keys.some((k) => known.has(k))) return false;
+  const both = (kind: string) => keys.some((k) => k.startsWith(kind)) && [...known].some((k) => k?.startsWith(kind));
+  const homes = (name: string, urls: string[]) => urls.map((u) => ownHome(name, u)).filter(Boolean);
+  const [a, c] = [homes(String(s.name ?? ''), ours), homes(b.name, theirs)];
+  return both('arxiv:') || both('gh:') || (a.length > 0 && c.length > 0 && !a.some((h) => c.includes(h)));
+}
+
 export function check(s: Submission) {
   const name = String(s.name ?? '');
   const named = name ? knownId(s.version ? `${name} ${s.version}` : name) ?? knownId(name) : undefined;
   const links = [s.paper, s.code, s.data].filter(Boolean).flatMap((x) => linksIn(String(x)));
   const linked = links.map((k) => byLink.get(k)).find(Boolean);
-  const id = named && !named.startsWith('left-out:') ? named : linked;
+  const byName = named && !named.startsWith('left-out:') ? registry.find((b) => b.id === named) : undefined;
+  // a shared name with other links is a namesake until a person compares the two
+  const namesake = byName && !linked && anotherTest(s, byName) ? byName : undefined;
+  const id = namesake ? undefined : (byName?.id ?? linked);
   const record = id ? registry.find((b) => b.id === id) : undefined;
   const rejected = !record ? (rejectedByKey.get(`name:${key(name)}`) ?? links.map((k) => rejectedByKey.get(k)).find(Boolean)) : undefined;
-  const related = !record && !rejected ? relatedReport(s, registry) : undefined;
+  const related = !record && !rejected ? (namesake ?? relatedReport(s, registry)) : undefined;
   const missing = HELPFUL.filter(([f]) => !s[f]).map(([, what]) => what);
-  return { record, related, rejected, missing, status: record ? 'already-cataloged' : rejected ? 'left-out-before' : 'needs-review' };
+  return { record, related, namesake, rejected, missing, status: record ? 'already-cataloged' : rejected ? 'left-out-before' : 'needs-review' };
 }
 
 export function reply(s: Submission, c: ReturnType<typeof check>): string {
@@ -152,7 +172,7 @@ export function reply(s: Submission, c: ReturnType<typeof check>): string {
     lines.push(`**Already here.** The almanac already has ${where}. If this is a new version, fill in *Replaces* with what changed in the tasks or the scoring. A new version gets its own record.`);
   } else if (c.related) {
     const where = SITE ? `[${c.related.name}](${SITE}/benchmarks/${c.related.id}/)` : `**${c.related.name}**`;
-    lines.push(`**Related benchmark.** The report also appears under ${where}. A reviewer will check whether the tasks or scoring changed enough for a separate entry.`);
+    lines.push(c.namesake ? `**Same name as another benchmark.** The almanac has ${where}, and your links differ from its links. A reviewer will compare the two. If they are different tests, yours gets its own entry.` : `**Related benchmark.** The report also appears under ${where}. A reviewer will check whether the tasks or scoring changed enough for a separate entry.`);
   } else if (c.rejected) {
     lines.push(`**Left out before.** A review on ${c.rejected.date} left out ${c.rejected.name}: “${c.rejected.reason}” If that has changed, edit this submission with the new evidence, and the check runs again.`);
   } else {
