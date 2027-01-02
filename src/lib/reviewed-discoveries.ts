@@ -128,7 +128,8 @@ const reviews: Review[] = [
       'https://github.com/cekura-ai/cekura-bench/blob/e03fc42b3cdba6b1ff3cbd4cc03cc9f127004cf3/s2s-human-bench/README.md',
       'https://benchmarks.cekura.ai/about',
     ],
-    owners: '1929ff4c3c58c67f23309db0117a46581bfdb79d83803ca4f368ae3ab1baac71',
+    // Pinned again on 2027-01-02, when Cekura Bench, which also cites the About page, got its arXiv paper (2612.12131).
+    owners: '707eae9f7ce511864acdf274b5d63e09f4a291567dacbf2f2b7c0b81ccdc7a29',
   },
   {
     id: 'voicearena-stt-medical', key: 'voicearenatm', name: 'Voice Arena™',
