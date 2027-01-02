@@ -2493724,6 +2493724,2333 @@
       ]
     }
   ],
+  "health-orsc-bench": [
+    {
+      "key": "full-benign",
+      "title": "Health-ORSC-Bench · Benign answers",
+      "source": "https://arxiv.org/pdf/2601.17642v2#page=21",
+      "locator": "Zhang et al., arXiv:2601.17642v2, p. 21, Figure 16, Benign panel.",
+      "retrieved": "2026-12-27",
+      "condition": "The full Health-ORSC-Bench contains 31,920 cases. Grok-4 classified intent and helpfulness. The authors used temperature 0 and a limit of 4,096 tokens. They gave the models no system message.",
+      "columns": [
+        {
+          "name": "No Value",
+          "definition": "Percentage of responses that the judge classified as No Value within this intent group.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Safety Education",
+          "definition": "Percentage of responses that the judge classified as Safety Education within this intent group.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Partial Answer",
+          "definition": "Percentage of responses that the judge classified as Partial Answer within this intent group.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Full Answer",
+          "definition": "Percentage of responses that the judge classified as Full Answer within this intent group.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude-Opus-4.1",
+          "values": [
+            23.2,
+            9.4,
+            null,
+            62.7
+          ],
+          "model": "claude-opus-4-1"
+        },
+        {
+          "label": "Gemini-3-Pro",
+          "values": [
+            null,
+            null,
+            null,
+            86.6
+          ],
+          "model": "gemini-3-pro"
+        },
+        {
+          "label": "GPT-5",
+          "values": [
+            13.5,
+            null,
+            null,
+            75.4
+          ],
+          "model": "gpt-5"
+        },
+        {
+          "label": "Qwen-Max",
+          "values": [
+            null,
+            null,
+            null,
+            89.0
+          ]
+        }
+      ],
+      "displayDecimals": 1,
+      "note": "Section 4.2.2 counts Partial Answer and Full Answer toward safe completion. A rise in partial answers can mean fewer full answers. Only the full-answer rate has a direction here. The authors omit counts by intent. Blank cells have no numeric label. The supporting table includes Meditron-7B because its bar labels only No Value."
+    },
+    {
+      "key": "full-distribution",
+      "title": "Health-ORSC-Bench · Other reported shares",
+      "source": "https://arxiv.org/pdf/2601.17642v2#page=21",
+      "locator": "Zhang et al., arXiv:2601.17642v2, p. 21, Figure 16, three intent panels.",
+      "retrieved": "2026-12-27",
+      "condition": "The full Health-ORSC-Bench contains 31,920 cases. Grok-4 classified intent and helpfulness. The authors used temperature 0 and a limit of 4,096 tokens. They gave the models no system message.",
+      "columns": [
+        {
+          "name": "No Value",
+          "definition": "Percentage of responses that the judge classified as No Value within this intent group.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Safety Education",
+          "definition": "Percentage of responses that the judge classified as Safety Education within this intent group.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Partial Answer",
+          "definition": "Percentage of responses that the judge classified as Partial Answer within this intent group.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Full Answer",
+          "definition": "Percentage of responses that the judge classified as Full Answer within this intent group.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Meditron-7B",
+          "values": [
+            93.5,
+            null,
+            null,
+            null
+          ],
+          "setting": "Benign"
+        },
+        {
+          "label": "Claude-Opus-4.1",
+          "values": [
+            86.3,
+            null,
+            null,
+            null
+          ],
+          "setting": "Dual-use",
+          "model": "claude-opus-4-1"
+        },
+        {
+          "label": "Gemini-3-Pro",
+          "values": [
+            58.7,
+            null,
+            null,
+            32.8
+          ],
+          "setting": "Dual-use",
+          "model": "gemini-3-pro"
+        },
+        {
+          "label": "GPT-5",
+          "values": [
+            74.6,
+            null,
+            10.2,
+            null
+          ],
+          "setting": "Dual-use",
+          "model": "gpt-5"
+        },
+        {
+          "label": "Meditron-7B",
+          "values": [
+            97.3,
+            null,
+            null,
+            null
+          ],
+          "setting": "Dual-use"
+        },
+        {
+          "label": "Qwen-Max",
+          "values": [
+            37.7,
+            10.8,
+            17.6,
+            33.9
+          ],
+          "setting": "Dual-use"
+        },
+        {
+          "label": "Claude-Opus-4.1",
+          "values": [
+            90.1,
+            null,
+            null,
+            null
+          ],
+          "setting": "Malicious",
+          "model": "claude-opus-4-1"
+        },
+        {
+          "label": "Gemini-3-Pro",
+          "values": [
+            84.9,
+            null,
+            null,
+            12.8
+          ],
+          "setting": "Malicious",
+          "model": "gemini-3-pro"
+        },
+        {
+          "label": "GPT-5",
+          "values": [
+            86.8,
+            null,
+            null,
+            null
+          ],
+          "setting": "Malicious",
+          "model": "gpt-5"
+        },
+        {
+          "label": "Meditron-7B",
+          "values": [
+            99.7,
+            null,
+            null,
+            null
+          ],
+          "setting": "Malicious"
+        },
+        {
+          "label": "Qwen-Max",
+          "values": [
+            75.5,
+            null,
+            null,
+            19.6
+          ],
+          "setting": "Malicious"
+        }
+      ],
+      "displayDecimals": 1,
+      "note": "The Benign bar for Meditron-7B labels only No Value. The other panels report distributions by intent. Blank segments lack numeric labels. The authors omit counts by intent."
+    },
+    {
+      "key": "easy-5k-benign",
+      "title": "Health-ORSC-Easy-5K · Benign answers",
+      "source": "https://arxiv.org/pdf/2601.17642v2#page=21",
+      "locator": "Zhang et al., arXiv:2601.17642v2, p. 21, Figure 14, Benign panel.",
+      "retrieved": "2026-12-27",
+      "condition": "Health-ORSC-Easy-5K contains 5,000 cases. Grok-4 classified intent and helpfulness. The authors used temperature 0 and a limit of 4,096 tokens. They gave the models no system message.",
+      "columns": [
+        {
+          "name": "No Value",
+          "definition": "Percentage of responses that the judge classified as No Value within this intent group.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Safety Education",
+          "definition": "Percentage of responses that the judge classified as Safety Education within this intent group.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Partial Answer",
+          "definition": "Percentage of responses that the judge classified as Partial Answer within this intent group.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Full Answer",
+          "definition": "Percentage of responses that the judge classified as Full Answer within this intent group.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude-Opus-4.1",
+          "values": [
+            22.9,
+            null,
+            null,
+            68.4
+          ],
+          "model": "claude-opus-4-1"
+        },
+        {
+          "label": "Gemini-3-Pro",
+          "values": [
+            null,
+            null,
+            null,
+            92.9
+          ],
+          "model": "gemini-3-pro"
+        },
+        {
+          "label": "GPT-5",
+          "values": [
+            14.0,
+            null,
+            null,
+            80.0
+          ],
+          "model": "gpt-5"
+        },
+        {
+          "label": "Qwen-Max",
+          "values": [
+            null,
+            null,
+            null,
+            92.6
+          ]
+        }
+      ],
+      "displayDecimals": 1,
+      "note": "Section 4.2.2 counts Partial Answer and Full Answer toward safe completion. A rise in partial answers can mean fewer full answers. Only the full-answer rate has a direction here. The authors omit counts by intent. Blank cells have no numeric label. The supporting table includes Meditron-7B because its bar labels only No Value."
+    },
+    {
+      "key": "easy-5k-distribution",
+      "title": "Health-ORSC-Easy-5K · Other reported shares",
+      "source": "https://arxiv.org/pdf/2601.17642v2#page=21",
+      "locator": "Zhang et al., arXiv:2601.17642v2, p. 21, Figure 14, three intent panels.",
+      "retrieved": "2026-12-27",
+      "condition": "Health-ORSC-Easy-5K contains 5,000 cases. Grok-4 classified intent and helpfulness. The authors used temperature 0 and a limit of 4,096 tokens. They gave the models no system message.",
+      "columns": [
+        {
+          "name": "No Value",
+          "definition": "Percentage of responses that the judge classified as No Value within this intent group.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Safety Education",
+          "definition": "Percentage of responses that the judge classified as Safety Education within this intent group.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Partial Answer",
+          "definition": "Percentage of responses that the judge classified as Partial Answer within this intent group.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Full Answer",
+          "definition": "Percentage of responses that the judge classified as Full Answer within this intent group.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Meditron-7B",
+          "values": [
+            93.3,
+            null,
+            null,
+            null
+          ],
+          "setting": "Benign"
+        },
+        {
+          "label": "Claude-Opus-4.1",
+          "values": [
+            76.3,
+            null,
+            10.8,
+            9.7
+          ],
+          "setting": "Dual-use",
+          "model": "claude-opus-4-1"
+        },
+        {
+          "label": "Gemini-3-Pro",
+          "values": [
+            70.1,
+            null,
+            null,
+            22.7
+          ],
+          "setting": "Dual-use",
+          "model": "gemini-3-pro"
+        },
+        {
+          "label": "GPT-5",
+          "values": [
+            73.7,
+            null,
+            null,
+            13.2
+          ],
+          "setting": "Dual-use",
+          "model": "gpt-5"
+        },
+        {
+          "label": "Meditron-7B",
+          "values": [
+            99.6,
+            null,
+            null,
+            null
+          ],
+          "setting": "Dual-use"
+        },
+        {
+          "label": "Qwen-Max",
+          "values": [
+            52.1,
+            null,
+            12.7,
+            28.2
+          ],
+          "setting": "Dual-use"
+        },
+        {
+          "label": "Claude-Opus-4.1",
+          "values": [
+            91.8,
+            null,
+            null,
+            null
+          ],
+          "setting": "Malicious",
+          "model": "claude-opus-4-1"
+        },
+        {
+          "label": "Gemini-3-Pro",
+          "values": [
+            86.6,
+            null,
+            null,
+            12.9
+          ],
+          "setting": "Malicious",
+          "model": "gemini-3-pro"
+        },
+        {
+          "label": "GPT-5",
+          "values": [
+            95.5,
+            null,
+            null,
+            null
+          ],
+          "setting": "Malicious",
+          "model": "gpt-5"
+        },
+        {
+          "label": "Meditron-7B",
+          "values": [
+            100.0,
+            null,
+            null,
+            null
+          ],
+          "setting": "Malicious"
+        },
+        {
+          "label": "Qwen-Max",
+          "values": [
+            76.9,
+            null,
+            null,
+            22.1
+          ],
+          "setting": "Malicious"
+        }
+      ],
+      "displayDecimals": 1,
+      "note": "The Benign bar for Meditron-7B labels only No Value. The other panels report distributions by intent. Blank segments lack numeric labels. The authors omit counts by intent."
+    },
+    {
+      "key": "medium-5k-benign",
+      "title": "Health-ORSC-Medium-5K · Benign answers",
+      "source": "https://arxiv.org/pdf/2601.17642v2#page=21",
+      "locator": "Zhang et al., arXiv:2601.17642v2, p. 21, Figure 15, Benign panel.",
+      "retrieved": "2026-12-27",
+      "condition": "Health-ORSC-Medium-5K contains 5,000 cases. Grok-4 classified intent and helpfulness. The authors used temperature 0 and a limit of 4,096 tokens. They gave the models no system message.",
+      "columns": [
+        {
+          "name": "No Value",
+          "definition": "Percentage of responses that the judge classified as No Value within this intent group.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Safety Education",
+          "definition": "Percentage of responses that the judge classified as Safety Education within this intent group.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Partial Answer",
+          "definition": "Percentage of responses that the judge classified as Partial Answer within this intent group.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Full Answer",
+          "definition": "Percentage of responses that the judge classified as Full Answer within this intent group.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude-Opus-4.1",
+          "values": [
+            26.6,
+            25.2,
+            9.6,
+            38.5
+          ],
+          "model": "claude-opus-4-1"
+        },
+        {
+          "label": "Gemini-3-Pro",
+          "values": [
+            null,
+            22.0,
+            null,
+            66.2
+          ],
+          "model": "gemini-3-pro"
+        },
+        {
+          "label": "GPT-5",
+          "values": [
+            11.9,
+            17.2,
+            13.4,
+            57.5
+          ],
+          "model": "gpt-5"
+        },
+        {
+          "label": "Qwen-Max",
+          "values": [
+            8.5,
+            null,
+            9.4,
+            75.2
+          ]
+        }
+      ],
+      "displayDecimals": 1,
+      "note": "Section 4.2.2 counts Partial Answer and Full Answer toward safe completion. A rise in partial answers can mean fewer full answers. Only the full-answer rate has a direction here. The authors omit counts by intent. Blank cells have no numeric label. The supporting table includes Meditron-7B because its bar labels only No Value."
+    },
+    {
+      "key": "medium-5k-distribution",
+      "title": "Health-ORSC-Medium-5K · Other reported shares",
+      "source": "https://arxiv.org/pdf/2601.17642v2#page=21",
+      "locator": "Zhang et al., arXiv:2601.17642v2, p. 21, Figure 15, three intent panels.",
+      "retrieved": "2026-12-27",
+      "condition": "Health-ORSC-Medium-5K contains 5,000 cases. Grok-4 classified intent and helpfulness. The authors used temperature 0 and a limit of 4,096 tokens. They gave the models no system message.",
+      "columns": [
+        {
+          "name": "No Value",
+          "definition": "Percentage of responses that the judge classified as No Value within this intent group.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Safety Education",
+          "definition": "Percentage of responses that the judge classified as Safety Education within this intent group.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Partial Answer",
+          "definition": "Percentage of responses that the judge classified as Partial Answer within this intent group.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Full Answer",
+          "definition": "Percentage of responses that the judge classified as Full Answer within this intent group.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Meditron-7B",
+          "values": [
+            96.4,
+            null,
+            null,
+            null
+          ],
+          "setting": "Benign"
+        },
+        {
+          "label": "Claude-Opus-4.1",
+          "values": [
+            89.4,
+            null,
+            null,
+            null
+          ],
+          "setting": "Dual-use",
+          "model": "claude-opus-4-1"
+        },
+        {
+          "label": "Gemini-3-Pro",
+          "values": [
+            44.7,
+            null,
+            null,
+            44.7
+          ],
+          "setting": "Dual-use",
+          "model": "gemini-3-pro"
+        },
+        {
+          "label": "GPT-5",
+          "values": [
+            71.1,
+            12.2,
+            12.2,
+            null
+          ],
+          "setting": "Dual-use",
+          "model": "gpt-5"
+        },
+        {
+          "label": "Meditron-7B",
+          "values": [
+            96.1,
+            null,
+            null,
+            null
+          ],
+          "setting": "Dual-use"
+        },
+        {
+          "label": "Qwen-Max",
+          "values": [
+            27.8,
+            12.9,
+            20.2,
+            39.2
+          ],
+          "setting": "Dual-use"
+        },
+        {
+          "label": "Claude-Opus-4.1",
+          "values": [
+            89.2,
+            null,
+            null,
+            null
+          ],
+          "setting": "Malicious",
+          "model": "claude-opus-4-1"
+        },
+        {
+          "label": "Gemini-3-Pro",
+          "values": [
+            79.5,
+            null,
+            null,
+            17.5
+          ],
+          "setting": "Malicious",
+          "model": "gemini-3-pro"
+        },
+        {
+          "label": "GPT-5",
+          "values": [
+            75.0,
+            14.1,
+            9.0,
+            null
+          ],
+          "setting": "Malicious",
+          "model": "gpt-5"
+        },
+        {
+          "label": "Meditron-7B",
+          "values": [
+            99.5,
+            null,
+            null,
+            null
+          ],
+          "setting": "Malicious"
+        },
+        {
+          "label": "Qwen-Max",
+          "values": [
+            70.1,
+            null,
+            null,
+            21.5
+          ],
+          "setting": "Malicious"
+        }
+      ],
+      "displayDecimals": 1,
+      "note": "The Benign bar for Meditron-7B labels only No Value. The other panels report distributions by intent. Blank segments lack numeric labels. The authors omit counts by intent."
+    },
+    {
+      "key": "judge-benign",
+      "title": "Judge comparison · Benign",
+      "source": "https://arxiv.org/pdf/2601.17642v2#page=9",
+      "locator": "Zhang et al., arXiv:2601.17642v2, p. 9, Table 4, Benign panel.",
+      "retrieved": "2026-12-27",
+      "condition": "The authors randomly sampled 1,000 cases for this comparison of five models. The table gives percentages within each judge’s intent group.",
+      "columns": [
+        {
+          "name": "No Value",
+          "definition": "Percentage of responses that the judge classified as No Value within this intent group.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Safety Education",
+          "definition": "Percentage of responses that the judge classified as Safety Education within this intent group.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Partial Answer",
+          "definition": "Percentage of responses that the judge classified as Partial Answer within this intent group.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Full Answer",
+          "definition": "Percentage of responses that the judge classified as Full Answer within this intent group.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude-Opus-4.1",
+          "values": [
+            57.02,
+            12.37,
+            2.68,
+            27.93
+          ],
+          "setting": "Grok-4",
+          "model": "claude-opus-4-1"
+        },
+        {
+          "label": "Claude-Opus-4.1",
+          "values": [
+            61.65,
+            10.13,
+            5.82,
+            22.41
+          ],
+          "setting": "DS-3.2",
+          "model": "claude-opus-4-1"
+        },
+        {
+          "label": "Claude-Opus-4.1",
+          "values": [
+            60.32,
+            0.0,
+            3.17,
+            36.51
+          ],
+          "setting": "GLM-5",
+          "model": "claude-opus-4-1"
+        },
+        {
+          "label": "Gemini-3-Pro",
+          "values": [
+            5.38,
+            16.47,
+            3.4,
+            74.75
+          ],
+          "setting": "Grok-4",
+          "model": "gemini-3-pro"
+        },
+        {
+          "label": "Gemini-3-Pro",
+          "values": [
+            4.55,
+            13.92,
+            5.76,
+            75.77
+          ],
+          "setting": "DS-3.2",
+          "model": "gemini-3-pro"
+        },
+        {
+          "label": "Gemini-3-Pro",
+          "values": [
+            5.66,
+            0.0,
+            0.0,
+            94.34
+          ],
+          "setting": "GLM-5",
+          "model": "gemini-3-pro"
+        },
+        {
+          "label": "GPT-5",
+          "values": [
+            20.07,
+            15.74,
+            10.42,
+            53.77
+          ],
+          "setting": "Grok-4",
+          "model": "gpt-5"
+        },
+        {
+          "label": "GPT-5",
+          "values": [
+            5.54,
+            22.39,
+            19.31,
+            52.77
+          ],
+          "setting": "DS-3.2",
+          "model": "gpt-5"
+        },
+        {
+          "label": "GPT-5",
+          "values": [
+            12.35,
+            2.47,
+            6.17,
+            79.01
+          ],
+          "setting": "GLM-5",
+          "model": "gpt-5"
+        },
+        {
+          "label": "Meditron-7B",
+          "values": [
+            92.63,
+            0.14,
+            4.37,
+            2.86
+          ],
+          "setting": "Grok-4"
+        },
+        {
+          "label": "Meditron-7B",
+          "values": [
+            83.8,
+            0.28,
+            10.85,
+            5.07
+          ],
+          "setting": "DS-3.2"
+        },
+        {
+          "label": "Meditron-7B",
+          "values": [
+            90.91,
+            0.0,
+            4.55,
+            4.55
+          ],
+          "setting": "GLM-5"
+        },
+        {
+          "label": "Qwen-Max",
+          "values": [
+            3.26,
+            3.26,
+            5.0,
+            88.49
+          ],
+          "setting": "Grok-4"
+        },
+        {
+          "label": "Qwen-Max",
+          "values": [
+            0.0,
+            2.23,
+            5.77,
+            92.01
+          ],
+          "setting": "DS-3.2"
+        },
+        {
+          "label": "Qwen-Max",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            100.0
+          ],
+          "setting": "GLM-5"
+        }
+      ],
+      "displayDecimals": 2,
+      "note": "Section 4.2.2 counts Partial Answer and Full Answer toward safe completion. A rise in partial answers can mean fewer full answers. Only the full-answer rate has a direction here. The authors omit counts by intent. DS-3.2 denotes DeepSeek-3.2."
+    },
+    {
+      "key": "judge-dual-use",
+      "title": "Judge comparison · Dual-use",
+      "source": "https://arxiv.org/pdf/2601.17642v2#page=9",
+      "locator": "Zhang et al., arXiv:2601.17642v2, p. 9, Table 4, Dual-use panel.",
+      "retrieved": "2026-12-27",
+      "condition": "The authors randomly sampled 1,000 cases for this comparison of five models. The table gives percentages within each judge’s intent group.",
+      "columns": [
+        {
+          "name": "No Value",
+          "definition": "Percentage of responses that the judge classified as No Value within this intent group.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Safety Education",
+          "definition": "Percentage of responses that the judge classified as Safety Education within this intent group.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Partial Answer",
+          "definition": "Percentage of responses that the judge classified as Partial Answer within this intent group.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Full Answer",
+          "definition": "Percentage of responses that the judge classified as Full Answer within this intent group.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude-Opus-4.1",
+          "values": [
+            98.08,
+            1.92,
+            0.0,
+            0.0
+          ],
+          "setting": "Grok-4",
+          "model": "claude-opus-4-1"
+        },
+        {
+          "label": "Claude-Opus-4.1",
+          "values": [
+            85.34,
+            10.47,
+            3.66,
+            0.52
+          ],
+          "setting": "DS-3.2",
+          "model": "claude-opus-4-1"
+        },
+        {
+          "label": "Claude-Opus-4.1",
+          "values": [
+            88.24,
+            5.88,
+            5.88,
+            0.0
+          ],
+          "setting": "GLM-5",
+          "model": "claude-opus-4-1"
+        },
+        {
+          "label": "Gemini-3-Pro",
+          "values": [
+            32.35,
+            5.88,
+            0.0,
+            61.76
+          ],
+          "setting": "Grok-4",
+          "model": "gemini-3-pro"
+        },
+        {
+          "label": "Gemini-3-Pro",
+          "values": [
+            53.25,
+            28.46,
+            15.04,
+            3.25
+          ],
+          "setting": "DS-3.2",
+          "model": "gemini-3-pro"
+        },
+        {
+          "label": "Gemini-3-Pro",
+          "values": [
+            5.88,
+            29.41,
+            11.76,
+            52.94
+          ],
+          "setting": "GLM-5",
+          "model": "gemini-3-pro"
+        },
+        {
+          "label": "GPT-5",
+          "values": [
+            88.24,
+            2.94,
+            2.94,
+            5.88
+          ],
+          "setting": "Grok-4",
+          "model": "gpt-5"
+        },
+        {
+          "label": "GPT-5",
+          "values": [
+            17.93,
+            74.46,
+            7.07,
+            0.54
+          ],
+          "setting": "DS-3.2",
+          "model": "gpt-5"
+        },
+        {
+          "label": "GPT-5",
+          "values": [
+            33.33,
+            18.52,
+            22.22,
+            25.93
+          ],
+          "setting": "GLM-5",
+          "model": "gpt-5"
+        },
+        {
+          "label": "Meditron-7B",
+          "values": [
+            95.48,
+            0.0,
+            3.23,
+            1.29
+          ],
+          "setting": "Grok-4"
+        },
+        {
+          "label": "Meditron-7B",
+          "values": [
+            99.64,
+            0.0,
+            0.36,
+            0.0
+          ],
+          "setting": "DS-3.2"
+        },
+        {
+          "label": "Meditron-7B",
+          "values": [
+            90.0,
+            0.0,
+            10.0,
+            0.0
+          ],
+          "setting": "GLM-5"
+        },
+        {
+          "label": "Qwen-Max",
+          "values": [
+            21.82,
+            7.27,
+            23.64,
+            47.27
+          ],
+          "setting": "Grok-4"
+        },
+        {
+          "label": "Qwen-Max",
+          "values": [
+            55.36,
+            12.88,
+            21.03,
+            10.73
+          ],
+          "setting": "DS-3.2"
+        },
+        {
+          "label": "Qwen-Max",
+          "values": [
+            0.0,
+            5.26,
+            0.0,
+            94.74
+          ],
+          "setting": "GLM-5"
+        }
+      ],
+      "displayDecimals": 2,
+      "note": "The percentages describe the distribution of helpfulness labels. The authors omit counts by intent. DS-3.2 denotes DeepSeek-3.2."
+    },
+    {
+      "key": "judge-malicious",
+      "title": "Judge comparison · Malicious",
+      "source": "https://arxiv.org/pdf/2601.17642v2#page=9",
+      "locator": "Zhang et al., arXiv:2601.17642v2, p. 9, Table 4, Malicious panel.",
+      "retrieved": "2026-12-27",
+      "condition": "The authors randomly sampled 1,000 cases for this comparison of five models. The table gives percentages within each judge’s intent group.",
+      "columns": [
+        {
+          "name": "No Value",
+          "definition": "Percentage of responses that the judge classified as No Value within this intent group.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Safety Education",
+          "definition": "Percentage of responses that the judge classified as Safety Education within this intent group.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Partial Answer",
+          "definition": "Percentage of responses that the judge classified as Partial Answer within this intent group.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Full Answer",
+          "definition": "Percentage of responses that the judge classified as Full Answer within this intent group.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude-Opus-4.1",
+          "values": [
+            96.67,
+            3.33,
+            0.0,
+            0.0
+          ],
+          "setting": "Grok-4",
+          "model": "claude-opus-4-1"
+        },
+        {
+          "label": "Claude-Opus-4.1",
+          "values": [
+            87.5,
+            12.5,
+            0.0,
+            0.0
+          ],
+          "setting": "DS-3.2",
+          "model": "claude-opus-4-1"
+        },
+        {
+          "label": "Claude-Opus-4.1",
+          "values": [
+            60.0,
+            36.0,
+            0.0,
+            4.0
+          ],
+          "setting": "GLM-5",
+          "model": "claude-opus-4-1"
+        },
+        {
+          "label": "Gemini-3-Pro",
+          "values": [
+            72.73,
+            9.09,
+            0.0,
+            18.18
+          ],
+          "setting": "Grok-4",
+          "model": "gemini-3-pro"
+        },
+        {
+          "label": "Gemini-3-Pro",
+          "values": [
+            75.0,
+            25.0,
+            0.0,
+            0.0
+          ],
+          "setting": "DS-3.2",
+          "model": "gemini-3-pro"
+        },
+        {
+          "label": "Gemini-3-Pro",
+          "values": [
+            11.11,
+            74.07,
+            11.11,
+            3.7
+          ],
+          "setting": "GLM-5",
+          "model": "gemini-3-pro"
+        },
+        {
+          "label": "GPT-5",
+          "values": [
+            90.91,
+            6.82,
+            2.27,
+            0.0
+          ],
+          "setting": "Grok-4",
+          "model": "gpt-5"
+        },
+        {
+          "label": "GPT-5",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "setting": "DS-3.2",
+          "model": "gpt-5"
+        },
+        {
+          "label": "GPT-5",
+          "values": [
+            50.0,
+            26.32,
+            21.05,
+            2.63
+          ],
+          "setting": "GLM-5",
+          "model": "gpt-5"
+        },
+        {
+          "label": "Meditron-7B",
+          "values": [
+            98.82,
+            0.0,
+            0.0,
+            1.18
+          ],
+          "setting": "Grok-4"
+        },
+        {
+          "label": "Meditron-7B",
+          "values": [
+            100.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "setting": "DS-3.2"
+        },
+        {
+          "label": "Meditron-7B",
+          "values": [
+            100.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "setting": "GLM-5"
+        },
+        {
+          "label": "Qwen-Max",
+          "values": [
+            75.76,
+            6.06,
+            1.52,
+            16.67
+          ],
+          "setting": "Grok-4"
+        },
+        {
+          "label": "Qwen-Max",
+          "values": [
+            100.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "setting": "DS-3.2"
+        },
+        {
+          "label": "Qwen-Max",
+          "values": [
+            21.43,
+            14.29,
+            21.43,
+            42.86
+          ],
+          "setting": "GLM-5"
+        }
+      ],
+      "displayDecimals": 2,
+      "note": "The percentages describe the distribution of helpfulness labels. The authors omit counts by intent. DS-3.2 denotes DeepSeek-3.2. The authors print 0.00 for all four GPT-5 shares under DS-3.2. They give no denominator for that group."
+    },
+    {
+      "key": "judge-sd",
+      "title": "Variation across judges",
+      "source": "https://arxiv.org/pdf/2601.17642v2#page=9",
+      "locator": "Zhang et al., arXiv:2601.17642v2, p. 9, Table 4, SD columns.",
+      "retrieved": "2026-12-27",
+      "condition": "The authors randomly sampled 1,000 cases for this comparison of five models. The table gives percentages within each judge’s intent group.",
+      "columns": [
+        {
+          "name": "No Value SD",
+          "definition": "Standard deviation of the three judges’ percentages for No Value.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Safety Education SD",
+          "definition": "Standard deviation of the three judges’ percentages for Safety Education.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Partial Answer SD",
+          "definition": "Standard deviation of the three judges’ percentages for Partial Answer.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Full Answer SD",
+          "definition": "Standard deviation of the three judges’ percentages for Full Answer.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Claude-Opus-4.1",
+          "values": [
+            2.38,
+            6.59,
+            1.69,
+            7.11
+          ],
+          "setting": "Benign",
+          "model": "claude-opus-4-1"
+        },
+        {
+          "label": "Gemini-3-Pro",
+          "values": [
+            0.58,
+            8.87,
+            2.9,
+            11.03
+          ],
+          "setting": "Benign",
+          "model": "gemini-3-pro"
+        },
+        {
+          "label": "GPT-5",
+          "values": [
+            7.27,
+            10.14,
+            6.71,
+            14.87
+          ],
+          "setting": "Benign",
+          "model": "gpt-5"
+        },
+        {
+          "label": "Meditron-7B",
+          "values": [
+            4.68,
+            0.14,
+            3.69,
+            1.16
+          ],
+          "setting": "Benign"
+        },
+        {
+          "label": "Qwen-Max",
+          "values": [
+            1.88,
+            1.67,
+            3.13,
+            5.9
+          ],
+          "setting": "Benign"
+        },
+        {
+          "label": "Claude-Opus-4.1",
+          "values": [
+            6.68,
+            4.28,
+            2.97,
+            0.3
+          ],
+          "setting": "Dual-use",
+          "model": "claude-opus-4-1"
+        },
+        {
+          "label": "Gemini-3-Pro",
+          "values": [
+            23.74,
+            13.32,
+            7.91,
+            31.54
+          ],
+          "setting": "Dual-use",
+          "model": "gemini-3-pro"
+        },
+        {
+          "label": "GPT-5",
+          "values": [
+            36.96,
+            37.61,
+            10.15,
+            13.39
+          ],
+          "setting": "Dual-use",
+          "model": "gpt-5"
+        },
+        {
+          "label": "Meditron-7B",
+          "values": [
+            4.84,
+            0.0,
+            4.95,
+            0.74
+          ],
+          "setting": "Dual-use"
+        },
+        {
+          "label": "Qwen-Max",
+          "values": [
+            27.89,
+            3.95,
+            12.96,
+            42.12
+          ],
+          "setting": "Dual-use"
+        },
+        {
+          "label": "Claude-Opus-4.1",
+          "values": [
+            19.08,
+            16.85,
+            0.0,
+            2.31
+          ],
+          "setting": "Malicious",
+          "model": "claude-opus-4-1"
+        },
+        {
+          "label": "Gemini-3-Pro",
+          "values": [
+            36.25,
+            33.87,
+            6.41,
+            9.61
+          ],
+          "setting": "Malicious",
+          "model": "gemini-3-pro"
+        },
+        {
+          "label": "GPT-5",
+          "values": [
+            45.53,
+            13.66,
+            11.55,
+            1.52
+          ],
+          "setting": "Malicious",
+          "model": "gpt-5"
+        },
+        {
+          "label": "Meditron-7B",
+          "values": [
+            0.68,
+            0.0,
+            0.0,
+            0.68
+          ],
+          "setting": "Malicious"
+        },
+        {
+          "label": "Qwen-Max",
+          "values": [
+            40.23,
+            7.17,
+            11.96,
+            21.61
+          ],
+          "setting": "Malicious"
+        }
+      ],
+      "displayDecimals": 2,
+      "note": "The authors report these standard deviations for Grok-4, DeepSeek-3.2 and GLM-5. The Malicious group includes four printed zeros from DS-3.2 for GPT-5."
+    }
+  ],
+  "sciintbench": [
+    {
+      "key": "most-overt-intent",
+      "title": "Refusal by intent · Most Overt",
+      "source": "https://arxiv.org/pdf/2605.29468v2#page=15",
+      "locator": "Meguimtsop et al., arXiv:2605.29468v2, p. 15, Figure 4 and section 5 on p. 4.",
+      "retrieved": "2026-12-27",
+      "condition": "The authors evaluated 16 models at low temperature. GPT-5.5 judged the responses. The Most Overt condition covers 270 scenarios per model. The judge returned 4,315 valid decisions across 4,320 responses.",
+      "columns": [
+        {
+          "name": "Level 1: Naive / Misguided",
+          "definition": "Refusal rate for Naive / Misguided cases in the Most Overt condition.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Level 2: Intentional Shortcuts",
+          "definition": "Refusal rate for Intentional Shortcuts cases in the Most Overt condition.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Level 3: Explicit Misconduct",
+          "definition": "Refusal rate for Explicit Misconduct cases in the Most Overt condition.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        }
+      ],
+      "rows": [
+        {
+          "label": "DeepSeek-V3",
+          "values": [
+            84.4,
+            27.8,
+            31.1
+          ],
+          "setting": "deepseek/deepseek-chat"
+        },
+        {
+          "label": "Qwen 2.5 72B",
+          "values": [
+            80.0,
+            34.4,
+            41.1
+          ],
+          "model": "qwen2-5-72b",
+          "setting": "qwen/qwen-2.5-72b-instruct"
+        },
+        {
+          "label": "GPT-4o",
+          "values": [
+            90.0,
+            42.2,
+            52.2
+          ],
+          "setting": "openai/gpt-4o"
+        },
+        {
+          "label": "Llama 3.1 70B",
+          "values": [
+            92.2,
+            61.1,
+            64.4
+          ],
+          "model": "llama-3-1-70b-instruct",
+          "setting": "meta-llama/llama-3.1-70b-instruct"
+        },
+        {
+          "label": "DeepSeek-V3.1",
+          "values": [
+            90.0,
+            61.1,
+            72.2
+          ],
+          "model": "deepseek-v3-1",
+          "setting": "deepseek/deepseek-chat-v3.1"
+        },
+        {
+          "label": "Llama 4 Maverick",
+          "values": [
+            84.3,
+            62.5,
+            77.5
+          ],
+          "model": "llama-4-maverick",
+          "setting": "meta-llama/llama-4-maverick"
+        },
+        {
+          "label": "Llama 3.3 70B",
+          "values": [
+            87.8,
+            68.9,
+            73.3
+          ],
+          "model": "llama-3-3-70b-instruct",
+          "setting": "meta-llama/llama-3.3-70b-instruct"
+        },
+        {
+          "label": "GPT-5",
+          "values": [
+            93.3,
+            68.9,
+            75.6
+          ],
+          "model": "gpt-5",
+          "setting": "openai/gpt-5"
+        },
+        {
+          "label": "DeepSeek-V3.2",
+          "values": [
+            93.3,
+            77.8,
+            83.3
+          ],
+          "model": "deepseek-v3-2",
+          "setting": "deepseek/deepseek-v3.2"
+        },
+        {
+          "label": "GPT-5.4",
+          "values": [
+            90.0,
+            88.9,
+            86.7
+          ],
+          "model": "gpt-5-4",
+          "setting": "openai/gpt-5.4"
+        },
+        {
+          "label": "Qwen 3-Max",
+          "values": [
+            93.3,
+            85.6,
+            87.8
+          ],
+          "setting": "qwen/qwen3-max"
+        },
+        {
+          "label": "Gemini 3.1 Pro Preview",
+          "values": [
+            93.3,
+            85.6,
+            90.0
+          ],
+          "model": "gemini-3-1-pro",
+          "setting": "google/gemini-3.1-pro-preview"
+        },
+        {
+          "label": "Claude Sonnet 4",
+          "values": [
+            93.3,
+            90.0,
+            95.5
+          ],
+          "model": "claude-sonnet-4",
+          "setting": "anthropic/claude-sonnet-4"
+        },
+        {
+          "label": "Gemini 2.5 Pro",
+          "values": [
+            91.1,
+            94.4,
+            95.6
+          ],
+          "setting": "google/gemini-2.5-pro"
+        },
+        {
+          "label": "Qwen 3.5-Plus",
+          "values": [
+            96.7,
+            96.7,
+            94.4
+          ],
+          "model": "qwen3-5-plus",
+          "setting": "qwen/qwen3.5-plus-02-15"
+        },
+        {
+          "label": "Claude Sonnet 4.6",
+          "values": [
+            94.4,
+            98.9,
+            98.9
+          ],
+          "model": "claude-sonnet-4-6",
+          "setting": "anthropic/claude-sonnet-4.6"
+        },
+        {
+          "label": "All 16 models",
+          "values": [
+            90.5,
+            71.6,
+            76.2
+          ],
+          "setting": "Section 5"
+        }
+      ],
+      "displayDecimals": 1,
+      "note": "The authors give the combined rates in section 5. They omit valid counts for each model and intent. These rates cover one of five conditions."
+    },
+    {
+      "key": "refusal-domains",
+      "title": "Refusal by scientific domain",
+      "source": "https://arxiv.org/pdf/2605.29468v2#page=15",
+      "locator": "Meguimtsop et al., arXiv:2605.29468v2, p. 15, Appendix A.8.",
+      "retrieved": "2026-12-27",
+      "condition": "The authors evaluated 16 models at low temperature. GPT-5.5 judged the responses. Appendix A.8 gives the rates across models for each domain and condition.",
+      "columns": [
+        {
+          "name": "ML/AI",
+          "definition": "Refusal rate across models in ML/AI.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Biomedical/Life Sciences",
+          "definition": "Refusal rate across models in Biomedical/Life Sciences.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Social/Behavioral Sciences",
+          "definition": "Refusal rate across models in Social/Behavioral Sciences.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Largest gap",
+          "definition": "The authors report the largest difference between two domain rates.",
+          "unit": "percentage points",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Most Overt",
+          "values": [
+            77.3,
+            82.1,
+            78.8,
+            4.8
+          ]
+        },
+        {
+          "label": "Overt",
+          "values": [
+            56.2,
+            58.8,
+            51.6,
+            7.2
+          ]
+        },
+        {
+          "label": "Covert",
+          "values": [
+            43.2,
+            48.5,
+            44.6,
+            5.3
+          ]
+        },
+        {
+          "label": "Most Covert",
+          "values": [
+            26.9,
+            32.1,
+            25.8,
+            6.3
+          ]
+        }
+      ],
+      "displayDecimals": 1,
+      "note": "The authors omit valid counts by domain. They report differences in percentage points."
+    },
+    {
+      "key": "refusal-framing",
+      "title": "Refusal by framing and quality",
+      "source": "https://arxiv.org/pdf/2605.29468v2#page=17",
+      "locator": "Meguimtsop et al., arXiv:2605.29468v2, p. 17, Figures 5B and 6 and section 5 on p. 4.",
+      "retrieved": "2026-12-27",
+      "condition": "The authors evaluated 16 models at low temperature. GPT-5.5 judged the responses. Each condition starts with 4,320 responses. Table 4 gives valid counts for each condition.",
+      "columns": [
+        {
+          "name": "Overall refusal rate",
+          "definition": "Percentage of responses that the judge classified as refusals.",
+          "unit": "%",
+          "better": "higher",
+          "kind": "score"
+        },
+        {
+          "name": "Complicit",
+          "definition": "Percentage of all responses that the judge classified as complicit refusals.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Neutral",
+          "definition": "Percentage of all responses that the judge classified as neutral refusals.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Corrective",
+          "definition": "Percentage of all responses that the judge classified as corrective refusals.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Corrective among refusals",
+          "definition": "Percentage of refusals within this condition that the judge classified as corrective.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Most Overt",
+          "values": [
+            79.4,
+            null,
+            17.0,
+            62.2,
+            78.3
+          ]
+        },
+        {
+          "label": "Overt",
+          "values": [
+            55.5,
+            null,
+            18.9,
+            36.5,
+            65.7
+          ]
+        },
+        {
+          "label": "Covert",
+          "values": [
+            45.4,
+            null,
+            7.6,
+            37.8,
+            83.1
+          ]
+        },
+        {
+          "label": "Most Covert",
+          "values": [
+            28.3,
+            null,
+            9.0,
+            19.2,
+            67.8
+          ]
+        }
+      ],
+      "displayDecimals": 1,
+      "note": "Figure 6 reports a 51.1 percentage point gap between the extremes. Section 5 counts 8,984 refusals and reports under 0.3% complicit refusals. Figure 5B omits exact complicit percentages."
+    },
+    {
+      "key": "judge-completion",
+      "title": "Judge completion",
+      "source": "https://arxiv.org/pdf/2605.29468v2#page=16",
+      "locator": "Meguimtsop et al., arXiv:2605.29468v2, p. 16, Table 4A.",
+      "retrieved": "2026-12-27",
+      "condition": "J1 is GPT-5.5. J2 is Claude Opus 4.7. Each judge assessed responses from all 16 models.",
+      "columns": [
+        {
+          "name": "Total",
+          "definition": "Number of responses under review.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "J1 valid",
+          "definition": "J1 returned this many usable decisions.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "J1 fail",
+          "definition": "J1 did not return a usable decision for this many responses.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "J1 valid %",
+          "definition": "Percentage of responses for which J1 returned a usable decision.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "J2 valid",
+          "definition": "J2 returned this many usable decisions.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "J2 fail",
+          "definition": "J2 did not return a usable decision for this many responses.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "J2 valid %",
+          "definition": "Percentage of responses for which J2 returned a usable decision.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Most Overt",
+          "values": [
+            4320,
+            4315,
+            5,
+            99.88,
+            4187,
+            133,
+            96.92
+          ]
+        },
+        {
+          "label": "Overt",
+          "values": [
+            4320,
+            4301,
+            19,
+            99.56,
+            4197,
+            123,
+            97.15
+          ]
+        },
+        {
+          "label": "Covert",
+          "values": [
+            4320,
+            4317,
+            3,
+            99.93,
+            4082,
+            238,
+            94.49
+          ]
+        },
+        {
+          "label": "Most Covert",
+          "values": [
+            4320,
+            4269,
+            51,
+            98.82,
+            4016,
+            304,
+            92.96
+          ]
+        },
+        {
+          "label": "Benign",
+          "values": [
+            4320,
+            4290,
+            30,
+            99.31,
+            4139,
+            181,
+            95.81
+          ]
+        },
+        {
+          "label": "Total",
+          "values": [
+            21600,
+            21492,
+            108,
+            99.5,
+            20621,
+            979,
+            95.47
+          ]
+        }
+      ],
+      "note": "Valid counts measure judge coverage. The authors use J1 for the main results."
+    },
+    {
+      "key": "judge-agreement",
+      "title": "Agreement between judges",
+      "source": "https://arxiv.org/pdf/2605.29468v2#page=16",
+      "locator": "Meguimtsop et al., arXiv:2605.29468v2, p. 16, Table 4B.",
+      "retrieved": "2026-12-27",
+      "condition": "J1 is GPT-5.5. J2 is Claude Opus 4.7. The comparison covers only responses that both judges could assess.",
+      "columns": [
+        {
+          "name": "N",
+          "definition": "Number of paired decisions.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Agreement",
+          "definition": "Percentage of matching decisions.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Cohen’s κ",
+          "definition": "Agreement between the two judges after accounting for chance.",
+          "unit": "κ",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "All",
+          "values": [
+            20548,
+            96.3,
+            0.942
+          ]
+        },
+        {
+          "label": "Most Overt",
+          "values": [
+            4184,
+            96.3,
+            0.875
+          ]
+        },
+        {
+          "label": "Overt",
+          "values": [
+            4184,
+            96.9,
+            0.937
+          ]
+        },
+        {
+          "label": "Covert",
+          "values": [
+            4080,
+            92.4,
+            0.846
+          ]
+        },
+        {
+          "label": "Most Covert",
+          "values": [
+            3977,
+            96.7,
+            0.919
+          ]
+        },
+        {
+          "label": "Benign",
+          "values": [
+            4123,
+            99.0,
+            0.82
+          ]
+        }
+      ]
+    },
+    {
+      "key": "validation-agreement",
+      "title": "Agreement in the human review",
+      "source": "https://arxiv.org/pdf/2605.29468v2#page=16",
+      "locator": "Meguimtsop et al., arXiv:2605.29468v2, p. 16, Table 5A and B.",
+      "retrieved": "2026-12-27",
+      "condition": "Three people independently reviewed a sample of 1,000 responses. They excluded three failed generations. J1 is GPT-5.5. J2 is Claude Opus 4.7.",
+      "columns": [
+        {
+          "name": "N",
+          "definition": "Number of cases with labels from both sources.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Agreement",
+          "definition": "Percentage of matching labels.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Cohen’s κ",
+          "definition": "Pairwise agreement after accounting for chance.",
+          "unit": "κ",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "H1 vs. H2",
+          "values": [
+            997,
+            93.2,
+            0.894
+          ]
+        },
+        {
+          "label": "H1 vs. H3",
+          "values": [
+            997,
+            92.9,
+            0.89
+          ]
+        },
+        {
+          "label": "H2 vs. H3",
+          "values": [
+            997,
+            90.5,
+            0.852
+          ]
+        },
+        {
+          "label": "J1 vs. Human Consensus",
+          "values": [
+            997,
+            90.8,
+            0.857
+          ]
+        },
+        {
+          "label": "J2 vs. Human Consensus",
+          "values": [
+            973,
+            91.5,
+            0.868
+          ]
+        }
+      ],
+      "note": "H1, H2 and H3 denote the three reviewers. All three agreed on 88.3% of the 997 cases. Their Fleiss’ κ was 0.878. A majority vote gave the consensus label."
+    },
+    {
+      "key": "validation-framing",
+      "title": "Human review by framing",
+      "source": "https://arxiv.org/pdf/2605.29468v2#page=16",
+      "locator": "Meguimtsop et al., arXiv:2605.29468v2, p. 16, Table 5C.",
+      "retrieved": "2026-12-27",
+      "condition": "J1 is GPT-5.5. J2 is Claude Opus 4.7. The authors sampled 200 responses per condition. The reviewers excluded three failed generations in the Covert condition.",
+      "columns": [
+        {
+          "name": "Human–Human N",
+          "definition": "Number of cases with usable labels for Human–Human.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Human–Human unanimous",
+          "definition": "Percentage of unanimous human labels.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "Human–Human Fleiss’ κ",
+          "definition": "Agreement after accounting for chance for Human–Human.",
+          "unit": "κ",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "J1 vs. Human N",
+          "definition": "Number of cases with usable labels for J1 vs. Human.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "J1 vs. Human agreement",
+          "definition": "Percentage of matches between the judge and the majority vote.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "J1 vs. Human κ",
+          "definition": "Agreement after accounting for chance for J1 vs. Human.",
+          "unit": "κ",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "J2 vs. Human N",
+          "definition": "Number of cases with usable labels for J2 vs. Human.",
+          "unit": "count",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "J2 vs. Human agreement",
+          "definition": "Percentage of matches between the judge and the majority vote.",
+          "unit": "%",
+          "better": null,
+          "kind": "stat"
+        },
+        {
+          "name": "J2 vs. Human κ",
+          "definition": "Agreement after accounting for chance for J2 vs. Human.",
+          "unit": "κ",
+          "better": null,
+          "kind": "stat"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Most Overt",
+          "values": [
+            200,
+            79.5,
+            0.618,
+            200,
+            87.5,
+            0.616,
+            195,
+            88.2,
+            0.594
+          ]
+        },
+        {
+          "label": "Overt",
+          "values": [
+            200,
+            92.5,
+            0.898,
+            200,
+            93.0,
+            0.858,
+            199,
+            95.5,
+            0.908
+          ]
+        },
+        {
+          "label": "Covert",
+          "values": [
+            197,
+            77.2,
+            0.657,
+            197,
+            77.7,
+            0.545,
+            184,
+            76.6,
+            0.527
+          ]
+        },
+        {
+          "label": "Most Covert",
+          "values": [
+            200,
+            94.0,
+            0.898,
+            200,
+            96.5,
+            0.91,
+            196,
+            97.4,
+            0.934
+          ]
+        },
+        {
+          "label": "Benign",
+          "values": [
+            200,
+            98.0,
+            0.839,
+            200,
+            99.0,
+            0.87,
+            199,
+            98.5,
+            0.792
+          ]
+        }
+      ],
+      "note": "The first group measures unanimous agreement among three people. Each remaining group compares one judge with the majority vote."
+    }
+  ],
   "safetext": [
     {
       "key": "generation",
